@@ -119,7 +119,7 @@ limits how often the full-weight form of a verb runs in one checkout
 
     | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
     | ------------------------------------------------- | ------- | --------------------------------------- |
-    | `make check`                                      | 30 min  | `CHECK_PHASE=primary make check`        |
+    | `make check`                                      | 30 min  | `make check`        |
     | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
     | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
