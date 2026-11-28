@@ -112,12 +112,9 @@ For an explicitly requested complete execution, use:
 make tests-full
 ```
 
-`make tests-full` executes the complete applicable population once, without
-Testmon or a preliminary incremental run. It does not load the Testmon plugin,
-pass its options or database environment, acquire its lease, inspect or modify
-its database, or publish a cache receipt. The existing database remains untouched
-for later `make tests` runs. This is the latest operator clarification of
-2026-10-28, recorded in
+`make tests-full` executes the complete applicable population once without a
+preliminary incremental run, and records the execution in Testmon for later
+incremental runs. This is the 2026-11-19 amendment in
 [ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md).
 Both operations retain source admission, runtime/input identity, applicability,
 original failures and the complete invocation deadline. Full execution is not
@@ -154,8 +151,8 @@ runner that violates this contract is repaired at its owner and rerun through Ma
 Each phase retains its mode, raw process outcome, collection manifest, and
 diagnostics. The latest receipt names the current attempt even when collection fails.
 Incremental phases retain their database and cache accounting. Full phases record
-no Testmon database, lease or cache publication and reconcile execution against
-their complete applicable inventory.
+their Testmon database and reconcile execution against their complete applicable
+inventory; a cache hit does not establish full execution.
 Warning totals include selection, inventory, and suite occurrences, with blocking and
 explicitly suspended warnings reported separately. The existing non-strict MRO
 enforcement suspension remains visible in those receipts. Unexpected skips block
@@ -214,7 +211,7 @@ Member copies of this guide are generated projections. Change this root source a
 regenerate from the workspace root:
 
 ```bash
-make gen
+make check
 ```
 
 Do not edit a member projection by hand.
@@ -224,8 +221,9 @@ Do not edit a member projection by hand.
 Budgets are configuration-owned by `flext-infra/src/flext_infra/config/tooling.yaml`:
 `ordinary-timeout-seconds` (2 s) measures the test call, `slow-timeout-seconds`
 (20 s) applies to `slow` and the heavy capability markers, and
-`run-timeout-seconds` (240 s) is the fleet-wide suite clock — one invocation owns one
-budget across every member suite, and a per-member reset is rejected.
+`run-timeout-seconds` (240 s) is the per-member suite clock — each member owns its
+own budget from the moment it is dispatched, and a shared clock that leaves later
+members only the budget their predecessors did not spend is rejected.
 `harness-run-timeout-seconds` (fleet default 240 s) is the suite clock of
 `make tests-harness`, which also pays for the provisioning its harness fixtures
 own; a repository whose measured harness needs more declares it in its own
@@ -234,6 +232,22 @@ session setup, fixture teardown and plugin bookkeeping belong to the suite deadl
 item budget never pays for them. A test that starts a child process is a
 process-boundary test and carries the `slow` marker instead of straining the ordinary
 budget.
+
+At the suite deadline the runner sends SIGINT, then SIGTERM and SIGKILL at
+fractions of `termination-grace-seconds`. That reserve is what lets each worker
+flush its pending Testmon results and publish its profile before it is killed; a
+reserve too short loses both.
+
+`make tests` selects only the tests affected by a change. Besides the Python lines
+a test executes, Testmon records the config leaves the test reads: one receipt per
+leaf in the `config_receipts_directory` that `codegen.yaml` declares beside the
+Testmon database. Editing a YAML value then reselects only that value's consumers;
+without receipts every test depends on every config file and each run reselects
+the whole suite. A fresh checkout starts with an empty database, so its first
+runs select everything; each run stores the results its workers flushed, and the
+selection shrinks until a run fits the suite budget. Slow tests delay that warm-up
+directly, which is why a test over the ordinary budget is fixed or marked `slow`,
+never left to consume the suite clock.
 
 CLI coverage runs in-process through `u.Tests.cli_in_process`, which owns stream
 capture, the environment scope and termination-handler restoration; the caller keeps
