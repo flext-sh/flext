@@ -1,0 +1,11 @@
+src/flext_infra/base.py
+src/flext_infra/_utilities/enforcement_catalog.py
+src/flext_infra/_utilities/_codemod/native_cascade.py
+src/flext_infra/_utilities/gate_admission.py
+src/flext_infra/_utilities/_semantic_cutover/contracts.py
+src/flext_infra/_utilities/_semantic_cutover/family_flatten.py
+src/flext_infra/codemod/_gates/runner.py
+src/flext_infra/gates/duplication.py
+src/flext_infra/refactor/_accessor/warnings.py
+src/flext_infra/services/codegen.py
+src/flext_infra/validate/fresh_import.py

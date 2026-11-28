@@ -1,0 +1,573 @@
+ci	Set up job	﻿2026-11-19T06:58:21.4000384Z Current runner version: '2.338.2'
+ci	Set up job	2026-11-19T06:58:21.4028731Z ##[group]Runner Image Provisioner
+ci	Set up job	2026-11-19T06:58:21.4029711Z Hosted Compute Agent
+ci	Set up job	2026-11-19T06:58:21.4030645Z Version: 20261103.629
+ci	Set up job	2026-11-19T06:58:21.4031355Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+ci	Set up job	2026-11-19T06:58:21.4032182Z Build Date: 2026-11-03T17:26:59Z
+ci	Set up job	2026-11-19T06:58:21.4032892Z Worker ID: {686d748d-95e8-4faf-89a4-1f6a885d2523}
+ci	Set up job	2026-11-19T06:58:21.4033693Z Region: northcentralus
+ci	Set up job	2026-11-19T06:58:21.4034310Z Cloud: Azure
+ci	Set up job	2026-11-19T06:58:21.4034905Z ##[endgroup]
+ci	Set up job	2026-11-19T06:58:21.4036474Z ##[group]Operating System
+ci	Set up job	2026-11-19T06:58:21.4037195Z Ubuntu
+ci	Set up job	2026-11-19T06:58:21.4037731Z 26.04.1
+ci	Set up job	2026-11-19T06:58:21.4038337Z LTS
+ci	Set up job	2026-11-19T06:58:21.4038915Z ##[endgroup]
+ci	Set up job	2026-11-19T06:58:21.4039515Z ##[group]Runner Image
+ci	Set up job	2026-11-19T06:58:21.4040434Z Image: ubuntu-26.04
+ci	Set up job	2026-11-19T06:58:21.4041042Z Version: 20261111.196.1
+ci	Set up job	2026-11-19T06:58:21.4042426Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261111.196/images/ubuntu/Ubuntu2604-Readme.md
+ci	Set up job	2026-11-19T06:58:21.4044286Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261111.196
+ci	Set up job	2026-11-19T06:58:21.4045298Z ##[endgroup]
+ci	Set up job	2026-11-19T06:58:21.4046484Z ##[group]GITHUB_TOKEN Permissions
+ci	Set up job	2026-11-19T06:58:21.4048823Z Contents: read
+ci	Set up job	2026-11-19T06:58:21.4049458Z Metadata: read
+ci	Set up job	2026-11-19T06:58:21.4050446Z ##[endgroup]
+ci	Set up job	2026-11-19T06:58:21.4052621Z Secret source: Actions
+ci	Set up job	2026-11-19T06:58:21.4053676Z Cache mode: write
+ci	Set up job	2026-11-19T06:58:21.4054763Z Prepare workflow directory
+ci	Set up job	2026-11-19T06:58:21.4611916Z Prepare all required actions
+ci	Set up job	2026-11-19T06:58:21.4678585Z Getting action download info
+ci	Set up job	2026-11-19T06:58:21.7498410Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+ci	Set up job	2026-11-19T06:58:21.8813919Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+ci	Set up job	2026-11-19T06:58:21.9629870Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+ci	Set up job	2026-11-19T06:58:22.1244511Z Complete job name: ci
+ci	Checkout	﻿2026-11-19T06:58:22.2060818Z ##[group]Run actions/checkout@v7
+ci	Checkout	2026-11-19T06:58:22.2061773Z with:
+ci	Checkout	2026-11-19T06:58:22.2062235Z   submodules: recursive
+ci	Checkout	2026-11-19T06:58:22.2062750Z   persist-credentials: false
+ci	Checkout	2026-11-19T06:58:22.2063274Z   fetch-depth: 0
+ci	Checkout	2026-11-19T06:58:22.2063778Z   ref: 2e972eb260f3e3b000ce432ebdf09379cfb10222
+ci	Checkout	2026-11-19T06:58:22.2064398Z   repository: flext-sh/flext-infra
+ci	Checkout	2026-11-19T06:58:22.2068430Z   token: ***
+ci	Checkout	2026-11-19T06:58:22.2068885Z   ssh-strict: true
+ci	Checkout	2026-11-19T06:58:22.2069339Z   ssh-user: git
+ci	Checkout	2026-11-19T06:58:22.2069780Z   clean: true
+ci	Checkout	2026-11-19T06:58:22.2070450Z   sparse-checkout-cone-mode: true
+ci	Checkout	2026-11-19T06:58:22.2070996Z   fetch-tags: false
+ci	Checkout	2026-11-19T06:58:22.2071460Z   show-progress: true
+ci	Checkout	2026-11-19T06:58:22.2071918Z   lfs: false
+ci	Checkout	2026-11-19T06:58:22.2072357Z   set-safe-directory: true
+ci	Checkout	2026-11-19T06:58:22.2072877Z   allow-unsafe-pr-checkout: false
+ci	Checkout	2026-11-19T06:58:22.2073633Z env:
+ci	Checkout	2026-11-19T06:58:22.2074063Z   CI: Y
+ci	Checkout	2026-11-19T06:58:22.2077929Z   GITHUB_TOKEN: ***
+ci	Checkout	2026-11-19T06:58:22.2078384Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.4252537Z Syncing repository: flext-sh/flext-infra
+ci	Checkout	2026-11-19T06:58:22.4255696Z ##[group]Getting Git version info
+ci	Checkout	2026-11-19T06:58:22.4257361Z Working directory is '/home/runner/work/flext-infra/flext-infra'
+ci	Checkout	2026-11-19T06:58:22.4259757Z [command]/usr/bin/git version
+ci	Checkout	2026-11-19T06:58:22.4307429Z git version 2.56.1
+ci	Checkout	2026-11-19T06:58:22.4345994Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.4353800Z Temporarily overriding HOME='/home/runner/work/_temp/3551adfa-cfdd-4206-99a1-d515b4de8dd7' before making global git config changes
+ci	Checkout	2026-11-19T06:58:22.4356864Z Adding repository directory to the temporary git global config as a safe directory
+ci	Checkout	2026-11-19T06:58:22.4360491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flext-infra/flext-infra
+ci	Checkout	2026-11-19T06:58:22.4429941Z Deleting the contents of '/home/runner/work/flext-infra/flext-infra'
+ci	Checkout	2026-11-19T06:58:22.4433723Z ##[group]Determining repository object format
+ci	Checkout	2026-11-19T06:58:22.4436275Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.4441323Z ##[group]Initializing the repository
+ci	Checkout	2026-11-19T06:58:22.4443114Z [command]/usr/bin/git init /home/runner/work/flext-infra/flext-infra
+ci	Checkout	2026-11-19T06:58:22.4553841Z hint: Using 'master' as the name for the initial branch. This default branch name
+ci	Checkout	2026-11-19T06:58:22.4556258Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+ci	Checkout	2026-11-19T06:58:22.4558317Z hint: to use in all of your new repositories, which will suppress this warning,
+ci	Checkout	2026-11-19T06:58:22.4560324Z hint: call:
+ci	Checkout	2026-11-19T06:58:22.4561414Z hint:
+ci	Checkout	2026-11-19T06:58:22.4562677Z hint: 	git config --global init.defaultBranch <name>
+ci	Checkout	2026-11-19T06:58:22.4564150Z hint:
+ci	Checkout	2026-11-19T06:58:22.4565548Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+ci	Checkout	2026-11-19T06:58:22.4567692Z hint: 'development'. The just-created branch can be renamed via this command:
+ci	Checkout	2026-11-19T06:58:22.4569449Z hint:
+ci	Checkout	2026-11-19T06:58:22.4570891Z hint: 	git branch -m <name>
+ci	Checkout	2026-11-19T06:58:22.4572123Z hint:
+ci	Checkout	2026-11-19T06:58:22.4573578Z hint: Disable this message with "git config set advice.defaultBranchName false"
+ci	Checkout	2026-11-19T06:58:22.4576434Z Initialized empty Git repository in /home/runner/work/flext-infra/flext-infra/.git/
+ci	Checkout	2026-11-19T06:58:22.4595388Z [command]/usr/bin/git remote add origin https://github.com/flext-sh/flext-infra
+ci	Checkout	2026-11-19T06:58:22.4653572Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.4655310Z ##[group]Disabling automatic garbage collection
+ci	Checkout	2026-11-19T06:58:22.4656754Z [command]/usr/bin/git config --local gc.auto 0
+ci	Checkout	2026-11-19T06:58:22.4723390Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.4725545Z ##[group]Setting up auth
+ci	Checkout	2026-11-19T06:58:22.4726989Z Removing SSH command configuration
+ci	Checkout	2026-11-19T06:58:22.4728828Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	Checkout	2026-11-19T06:58:22.4773048Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	Checkout	2026-11-19T06:58:22.5219603Z Removing HTTP extra header
+ci	Checkout	2026-11-19T06:58:22.5226877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	Checkout	2026-11-19T06:58:22.5267874Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	Checkout	2026-11-19T06:58:22.5564655Z Removing includeIf entries pointing to credentials config files
+ci	Checkout	2026-11-19T06:58:22.5568921Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	Checkout	2026-11-19T06:58:22.5606576Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	Checkout	2026-11-19T06:58:22.5919649Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ci	Checkout	2026-11-19T06:58:22.5963252Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/flext-infra/flext-infra/.git.path /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:22.6000582Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/flext-infra/flext-infra/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:22.6040721Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:22.6077349Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:22.6116679Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:22.6117571Z ##[group]Fetching the repository
+ci	Checkout	2026-11-19T06:58:22.6126972Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+ci	Checkout	2026-11-19T06:58:35.6270563Z From https://github.com/flext-sh/flext-infra
+ci	Checkout	2026-11-19T06:58:35.6271529Z  * [new branch]            0.12.0-dev                  -> origin/0.12.0-dev
+ci	Checkout	2026-11-19T06:58:35.6272698Z  * [new branch]            fix/deep-import-rule-own-package-20261119 -> origin/fix/deep-import-rule-own-package-20261119
+ci	Checkout	2026-11-19T06:58:35.6273946Z  * [new branch]            preserve/flext-0in0k.32-20261118 -> origin/preserve/flext-0in0k.32-20261118
+ci	Checkout	2026-11-19T06:58:35.6275170Z  * [new branch]            preserve/flext-cldup-20261118 -> origin/preserve/flext-cldup-20261118
+ci	Checkout	2026-11-19T06:58:35.6276272Z  * [new branch]            preserve/flext-infra-itkcb-20261118 -> origin/preserve/flext-infra-itkcb-20261118
+ci	Checkout	2026-11-19T06:58:35.6277439Z  * [new branch]            preserve/infra-flext-cldup.1-20261118 -> origin/preserve/infra-flext-cldup.1-20261118
+ci	Checkout	2026-11-19T06:58:35.6366472Z  * [new tag]               archive/0.20.0-dev-20261112 -> archive/0.20.0-dev-20261112
+ci	Checkout	2026-11-19T06:58:35.6368065Z  * [new tag]               archive/agent-flext-infra-jkp2-1-bare-metadata -> archive/agent-flext-infra-jkp2-1-bare-metadata
+ci	Checkout	2026-11-19T06:58:35.6369393Z  * [new tag]               archive/agent-flext-infra-jkp2-1-bare-metadata-v2 -> archive/agent-flext-infra-jkp2-1-bare-metadata-v2
+ci	Checkout	2026-11-19T06:58:35.6370967Z  * [new tag]               archive/agent-flext-infra-m8xq8-root-make-contract -> archive/agent-flext-infra-m8xq8-root-make-contract
+ci	Checkout	2026-11-19T06:58:35.6372439Z  * [new tag]               archive/agent-flext-infra-mro-gidh-managed-headers -> archive/agent-flext-infra-mro-gidh-managed-headers
+ci	Checkout	2026-11-19T06:58:35.6374016Z  * [new tag]               archive/agent-flext-infra-mro-l078-2-4-clean-clone -> archive/agent-flext-infra-mro-l078-2-4-clean-clone
+ci	Checkout	2026-11-19T06:58:35.6375573Z  * [new tag]               archive/agent-flext-infra-mro-l078-2-4-projection -> archive/agent-flext-infra-mro-l078-2-4-projection
+ci	Checkout	2026-11-19T06:58:35.6377362Z  * [new tag]               archive/agent-flext-infra-mro-p68a-35-15-28-make-baseline -> archive/agent-flext-infra-mro-p68a-35-15-28-make-baseline
+ci	Checkout	2026-11-19T06:58:35.6379564Z  * [new tag]               archive/agent-flext-infra-mro-sw2l-venv-isolation -> archive/agent-flext-infra-mro-sw2l-venv-isolation
+ci	Checkout	2026-11-19T06:58:35.6381305Z  * [new tag]               archive/agent-flext-infra-mro-wkii.17.12-vscode-cut -> archive/agent-flext-infra-mro-wkii.17.12-vscode-cut
+ci	Checkout	2026-11-19T06:58:35.6382919Z  * [new tag]               archive/agent-flext-infra-mro-wkii.17.12-vscode-cut-local -> archive/agent-flext-infra-mro-wkii.17.12-vscode-cut-local
+ci	Checkout	2026-11-19T06:58:35.6384603Z  * [new tag]               archive/agent-flext-infra-setup-submodules-p0-local -> archive/agent-flext-infra-setup-submodules-p0-local
+ci	Checkout	2026-11-19T06:58:35.6386233Z  * [new tag]               archive/agent-flext-infra-setup-submodules-p0-probe -> archive/agent-flext-infra-setup-submodules-p0-probe
+ci	Checkout	2026-11-19T06:58:35.6387708Z  * [new tag]               archive/agent-flext-infra-vscode-test-updates -> archive/agent-flext-infra-vscode-test-updates
+ci	Checkout	2026-11-19T06:58:35.6388555Z  * [new tag]               archive/feat-uo31-lane-root -> archive/feat-uo31-lane-root
+ci	Checkout	2026-11-19T06:58:35.6389437Z  * [new tag]               archive/feature-cosmos-make-codegen -> archive/feature-cosmos-make-codegen
+ci	Checkout	2026-11-19T06:58:35.6390607Z  * [new tag]               archive/fix-mro-l078-2-2-basemk-venv-infra -> archive/fix-mro-l078-2-2-basemk-venv-infra
+ci	Checkout	2026-11-19T06:58:35.6391814Z  * [new tag]               archive/fix-setup-self-contained -> archive/fix-setup-self-contained
+ci	Checkout	2026-11-19T06:58:35.6393196Z  * [new tag]               archive/rescue-flext-infra-detached-e8cfc249-20260725 -> archive/rescue-flext-infra-detached-e8cfc249-20260725
+ci	Checkout	2026-11-19T06:58:35.6394266Z  * [new tag]               archive/wip/sweep-preserve/stash-1171c1b2 -> archive/wip/sweep-preserve/stash-1171c1b2
+ci	Checkout	2026-11-19T06:58:35.6395155Z  * [new tag]               archive/wip/sweep-preserve/stash-7ee2ad2a -> archive/wip/sweep-preserve/stash-7ee2ad2a
+ci	Checkout	2026-11-19T06:58:35.6396262Z  * [new tag]               archive/wip/sweep-preserve/stash-9c445a37 -> archive/wip/sweep-preserve/stash-9c445a37
+ci	Checkout	2026-11-19T06:58:35.6397291Z  * [new tag]               attest/gates/v1/51ffa028c9339969cea4874f17f21a850464f2bc -> attest/gates/v1/51ffa028c9339969cea4874f17f21a850464f2bc
+ci	Checkout	2026-11-19T06:58:35.6398359Z  * [new tag]               attest/gates/v1/5fc03921577782119f3d34e9023d2284a6e2a465 -> attest/gates/v1/5fc03921577782119f3d34e9023d2284a6e2a465
+ci	Checkout	2026-11-19T06:58:35.6399395Z  * [new tag]               attest/gates/v1/66e5f6f0f82cd86b7d144ef2b2f3ee1c742d736a -> attest/gates/v1/66e5f6f0f82cd86b7d144ef2b2f3ee1c742d736a
+ci	Checkout	2026-11-19T06:58:35.6400873Z  * [new tag]               attest/gates/v1/9100207820a5808c3e25ff4c7dee6b0364e2b536 -> attest/gates/v1/9100207820a5808c3e25ff4c7dee6b0364e2b536
+ci	Checkout	2026-11-19T06:58:35.6401892Z  * [new tag]               attest/gates/v1/9dbe224ced8938954a61c931106fbfeabaf28d2a -> attest/gates/v1/9dbe224ced8938954a61c931106fbfeabaf28d2a
+ci	Checkout	2026-11-19T06:58:35.6402961Z  * [new tag]               attest/gates/v1/a6b5e2d94d90f3ec931c40026dd92e25baf02da5 -> attest/gates/v1/a6b5e2d94d90f3ec931c40026dd92e25baf02da5
+ci	Checkout	2026-11-19T06:58:35.6404060Z  * [new tag]               attest/gates/v1/af46343e79fab1818f52ed54fc138326692356d3 -> attest/gates/v1/af46343e79fab1818f52ed54fc138326692356d3
+ci	Checkout	2026-11-19T06:58:35.6404847Z  * [new tag]               v0.12.0                     -> v0.12.0
+ci	Checkout	2026-11-19T06:58:35.6405395Z  * [new tag]               v0.12.0rc1                  -> v0.12.0rc1
+ci	Checkout	2026-11-19T06:58:35.6405938Z  * [new tag]               v0.12.0rc2                  -> v0.12.0rc2
+ci	Checkout	2026-11-19T06:58:35.6406470Z  * [new tag]               v0.12.0rc3                  -> v0.12.0rc3
+ci	Checkout	2026-11-19T06:58:35.6407020Z  * [new tag]               v0.12.0rc4                  -> v0.12.0rc4
+ci	Checkout	2026-11-19T06:58:35.6407546Z  * [new tag]               v0.12.0rc5                  -> v0.12.0rc5
+ci	Checkout	2026-11-19T06:58:35.6409300Z [command]/usr/bin/git rev-parse --verify --quiet 2e972eb260f3e3b000ce432ebdf09379cfb10222^{object}
+ci	Checkout	2026-11-19T06:58:35.6410382Z 2e972eb260f3e3b000ce432ebdf09379cfb10222
+ci	Checkout	2026-11-19T06:58:35.6412027Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:35.6412882Z ##[group]Determining the checkout info
+ci	Checkout	2026-11-19T06:58:35.6413733Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:35.6414229Z [command]/usr/bin/git sparse-checkout disable
+ci	Checkout	2026-11-19T06:58:35.6415510Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+ci	Checkout	2026-11-19T06:58:35.6428492Z ##[group]Checking out the ref
+ci	Checkout	2026-11-19T06:58:35.6432928Z [command]/usr/bin/git checkout --progress --force 2e972eb260f3e3b000ce432ebdf09379cfb10222
+ci	Checkout	2026-11-19T06:58:35.9105202Z Note: switching to '2e972eb260f3e3b000ce432ebdf09379cfb10222'.
+ci	Checkout	2026-11-19T06:58:35.9105706Z 
+ci	Checkout	2026-11-19T06:58:35.9106026Z You are in 'detached HEAD' state. You can look around, make experimental
+ci	Checkout	2026-11-19T06:58:35.9106764Z changes and commit them, and you can discard any commits you make in this
+ci	Checkout	2026-11-19T06:58:35.9107521Z state without impacting any branches by switching back to a branch.
+ci	Checkout	2026-11-19T06:58:35.9107966Z 
+ci	Checkout	2026-11-19T06:58:35.9108234Z If you want to create a new branch to retain commits you create, you may
+ci	Checkout	2026-11-19T06:58:35.9108882Z do so (now or later) by using -c with the switch command. Example:
+ci	Checkout	2026-11-19T06:58:35.9109284Z 
+ci	Checkout	2026-11-19T06:58:35.9109434Z   git switch -c <new-branch-name>
+ci	Checkout	2026-11-19T06:58:35.9109724Z 
+ci	Checkout	2026-11-19T06:58:35.9109867Z Or undo this operation with:
+ci	Checkout	2026-11-19T06:58:35.9110352Z 
+ci	Checkout	2026-11-19T06:58:35.9110485Z   git switch -
+ci	Checkout	2026-11-19T06:58:35.9110670Z 
+ci	Checkout	2026-11-19T06:58:35.9111002Z Turn off this advice by setting config variable advice.detachedHead to false
+ci	Checkout	2026-11-19T06:58:35.9111506Z 
+ci	Checkout	2026-11-19T06:58:35.9112347Z HEAD is now at 2e972eb260 wip(preserve): uncommitted flext-infra WIP of flext-wip-flext-gmpyc (… (#2647)
+ci	Checkout	2026-11-19T06:58:35.9149584Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:35.9150193Z ##[group]Setting up auth for fetching submodules
+ci	Checkout	2026-11-19T06:58:35.9157769Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+ci	Checkout	2026-11-19T06:58:35.9203423Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:35.9238365Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+ci	Checkout	2026-11-19T06:58:35.9272693Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+ci	Checkout	2026-11-19T06:58:35.9309830Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-218496606@github.com:
+ci	Checkout	2026-11-19T06:58:35.9343731Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:35.9344273Z ##[group]Fetching submodules
+ci	Checkout	2026-11-19T06:58:35.9347969Z [command]/usr/bin/git submodule sync --recursive
+ci	Checkout	2026-11-19T06:58:35.9652541Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+ci	Checkout	2026-11-19T06:58:35.9962648Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+ci	Checkout	2026-11-19T06:58:36.0285423Z ##[endgroup]
+ci	Checkout	2026-11-19T06:58:36.0345173Z [command]/usr/bin/git log -1 --format=%H
+ci	Checkout	2026-11-19T06:58:36.0378691Z 2e972eb260f3e3b000ce432ebdf09379cfb10222
+ci	Checkout	2026-11-19T06:58:36.0389171Z ##[group]Removing auth
+ci	Checkout	2026-11-19T06:58:36.0389780Z Removing SSH command configuration
+ci	Checkout	2026-11-19T06:58:36.0392995Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	Checkout	2026-11-19T06:58:36.0431125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	Checkout	2026-11-19T06:58:36.0771510Z Removing HTTP extra header
+ci	Checkout	2026-11-19T06:58:36.0775405Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	Checkout	2026-11-19T06:58:36.0813670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	Checkout	2026-11-19T06:58:36.1109956Z Removing includeIf entries pointing to credentials config files
+ci	Checkout	2026-11-19T06:58:36.1114025Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	Checkout	2026-11-19T06:58:36.1141646Z includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git.path
+ci	Checkout	2026-11-19T06:58:36.1142269Z includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git/worktrees/*.path
+ci	Checkout	2026-11-19T06:58:36.1142988Z includeif.gitdir:/github/workspace/.git.path
+ci	Checkout	2026-11-19T06:58:36.1143552Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+ci	Checkout	2026-11-19T06:58:36.1151513Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git.path
+ci	Checkout	2026-11-19T06:58:36.1177441Z /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:36.1187078Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-63e949de\-8ff7\-441d\-a3c9\-6f9da2a83e9b\.config
+ci	Checkout	2026-11-19T06:58:36.1224494Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git/worktrees/*.path
+ci	Checkout	2026-11-19T06:58:36.1251066Z /home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:36.1271405Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/flext-infra/flext-infra/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-63e949de\-8ff7\-441d\-a3c9\-6f9da2a83e9b\.config
+ci	Checkout	2026-11-19T06:58:36.1307407Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+ci	Checkout	2026-11-19T06:58:36.1333240Z /github/runner_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:36.1341399Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-63e949de\-8ff7\-441d\-a3c9\-6f9da2a83e9b\.config
+ci	Checkout	2026-11-19T06:58:36.1378190Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+ci	Checkout	2026-11-19T06:58:36.1407187Z /github/runner_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config
+ci	Checkout	2026-11-19T06:58:36.1417377Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-63e949de\-8ff7\-441d\-a3c9\-6f9da2a83e9b\.config
+ci	Checkout	2026-11-19T06:58:36.1458489Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	Checkout	2026-11-19T06:58:36.1754092Z Removing credentials config '/home/runner/work/_temp/git-credentials-63e949de-8ff7-441d-a3c9-6f9da2a83e9b.config'
+ci	Checkout	2026-11-19T06:58:36.1764431Z ##[endgroup]
+ci	Normalize checkout modes	﻿2026-11-19T06:58:36.1974251Z ##[group]Run chmod -R go-w .
+ci	Normalize checkout modes	2026-11-19T06:58:36.1974624Z ^[[36;1mchmod -R go-w .^[[0m
+ci	Normalize checkout modes	2026-11-19T06:58:36.2032704Z shell: /usr/bin/bash -e {0}
+ci	Normalize checkout modes	2026-11-19T06:58:36.2032984Z env:
+ci	Normalize checkout modes	2026-11-19T06:58:36.2033183Z   CI: Y
+ci	Normalize checkout modes	2026-11-19T06:58:36.2035866Z   GITHUB_TOKEN: ***
+ci	Normalize checkout modes	2026-11-19T06:58:36.2036102Z ##[endgroup]
+ci	Runner temporary directory	﻿2026-11-19T06:58:36.2703424Z ##[group]Run printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+ci	Runner temporary directory	2026-11-19T06:58:36.2703942Z ^[[36;1mprintf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"^[[0m
+ci	Runner temporary directory	2026-11-19T06:58:36.2758626Z shell: /usr/bin/bash -e {0}
+ci	Runner temporary directory	2026-11-19T06:58:36.2758891Z env:
+ci	Runner temporary directory	2026-11-19T06:58:36.2759086Z   CI: Y
+ci	Runner temporary directory	2026-11-19T06:58:36.2761802Z   GITHUB_TOKEN: ***
+ci	Runner temporary directory	2026-11-19T06:58:36.2762036Z ##[endgroup]
+ci	Restore tool caches	﻿2026-11-19T06:58:36.3547998Z ##[group]Run actions/cache/restore@v6
+ci	Restore tool caches	2026-11-19T06:58:36.3548307Z with:
+ci	Restore tool caches	2026-11-19T06:58:36.3548905Z   path: __pycache__
+ci	Restore tool caches	.pytest_cache
+ci	Restore tool caches	.ruff_cache
+ci	Restore tool caches	.pyrefly_cache
+ci	Restore tool caches	.benchmarks
+ci	Restore tool caches	.hypothesis
+ci	Restore tool caches	~/.local/bin/mise
+ci	Restore tool caches	~/.cache/uv
+ci	Restore tool caches	~/.local/share/mise
+ci	Restore tool caches	!~/.local/share/mise/shims
+ci	Restore tool caches	
+ci	Restore tool caches	2026-11-19T06:58:36.3549720Z   key: Linux-3.13-tools-565441274bdba2c20c023e21b439851d6ab2012df988fa808335c900b4c9ffc3
+ci	Restore tool caches	2026-11-19T06:58:36.3550567Z   enableCrossOsArchive: false
+ci	Restore tool caches	2026-11-19T06:58:36.3550839Z   fail-on-cache-miss: false
+ci	Restore tool caches	2026-11-19T06:58:36.3551087Z   lookup-only: false
+ci	Restore tool caches	2026-11-19T06:58:36.3551318Z env:
+ci	Restore tool caches	2026-11-19T06:58:36.3551519Z   CI: Y
+ci	Restore tool caches	2026-11-19T06:58:36.3554127Z   GITHUB_TOKEN: ***
+ci	Restore tool caches	2026-11-19T06:58:36.3554387Z   TMPDIR: /home/runner/work/_temp
+ci	Restore tool caches	2026-11-19T06:58:36.3554655Z ##[endgroup]
+ci	Restore tool caches	2026-11-19T06:58:36.6033565Z Cache hit for: Linux-3.13-tools-565441274bdba2c20c023e21b439851d6ab2012df988fa808335c900b4c9ffc3
+ci	Restore tool caches	2026-11-19T06:58:37.7321108Z Received 146800640 of 731446160 (20.1%), 139.9 MBs/sec
+ci	Restore tool caches	2026-11-19T06:58:38.7416130Z Received 402653184 of 731446160 (55.0%), 190.9 MBs/sec
+ci	Restore tool caches	2026-11-19T06:58:39.7422217Z Received 620756992 of 731446160 (84.9%), 196.5 MBs/sec
+ci	Restore tool caches	2026-11-19T06:58:40.2461508Z Received 731446160 of 731446160 (100.0%), 198.6 MBs/sec
+ci	Restore tool caches	2026-11-19T06:58:40.2477076Z Cache Size: ~698 MB (731446160 B)
+ci	Restore tool caches	2026-11-19T06:58:40.2534400Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1c711061-b0f7-4246-b089-2bb267c78dcd/cache.tzst -P -C /home/runner/work/flext-infra/flext-infra --use-compress-program unzstd
+ci	Restore tool caches	2026-11-19T06:58:43.6333335Z Cache restored successfully
+ci	Restore tool caches	2026-11-19T06:58:43.9138348Z Cache restored from key: Linux-3.13-tools-565441274bdba2c20c023e21b439851d6ab2012df988fa808335c900b4c9ffc3
+ci	make setup (blocking)	﻿2026-11-19T06:58:43.9377420Z ##[group]Run CI=Y make setup
+ci	make setup (blocking)	2026-11-19T06:58:43.9377753Z ^[[36;1mCI=Y make setup^[[0m
+ci	make setup (blocking)	2026-11-19T06:58:43.9434005Z shell: /usr/bin/bash -e {0}
+ci	make setup (blocking)	2026-11-19T06:58:43.9434291Z env:
+ci	make setup (blocking)	2026-11-19T06:58:43.9434497Z   CI: Y
+ci	make setup (blocking)	2026-11-19T06:58:43.9437127Z   GITHUB_TOKEN: ***
+ci	make setup (blocking)	2026-11-19T06:58:43.9437399Z   TMPDIR: /home/runner/work/_temp
+ci	make setup (blocking)	2026-11-19T06:58:43.9437675Z ##[endgroup]
+ci	make setup (blocking)	2026-11-19T06:58:44.0047743Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 1 tool
+ci	make setup (blocking)	2026-11-19T06:58:44.1373354Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:jdx/mise^[[0m@2026.10.3  131ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.1374491Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 1/1 · installed 0 tools · 1 already installed in 132ms
+ci	make setup (blocking)	2026-11-19T06:58:44.2108505Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 12 tools
+ci	make setup (blocking)	2026-11-19T06:58:44.2142114Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:jdx/mise^[[0m@2026.10.3       2ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3019680Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgitleaks^[[0m@8.30.1                 89ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3042798Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34muv^[[0m@0.13.7                      92ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3070205Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mtaplo^[[0m@0.10.0                   94ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3115731Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34maqua:ast-grep/ast-grep^[[0m@0.51.1  99ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3222535Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mpython^[[0m@3.13.17                 110ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3381099Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34maqua:boyter/scc^[[0m@4.1.0          125ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3541442Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:kucherenko/jscpd^[[0m@5.4.3  50ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3552147Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:direnv/direnv^[[0m@2.38.2    141ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3553482Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:microsoft/waza^[[0m@0.40.1   50ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3631462Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mgithub:qltysh/qlty^[[0m@0.668.0     148ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3715998Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34maqua:j178/prek^[[0m@0.5.10          64ms · already installed
+ci	make setup (blocking)	2026-11-19T06:58:44.3717422Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 12/12 · installed 0 tools · 12 already installed in 161ms
+ci	make setup (blocking)	2026-11-19T06:58:44.4367998Z setup: mise 2026.10.3 provisioning complete
+ci	make setup (blocking)	2026-11-19T06:58:44.4368668Z setup: entering lifecycle (submodules, environment, hooks) make=/usr/bin/make
+ci	make setup (blocking)	2026-11-19T06:58:44.6879924Z Using CPython 3.13.17 interpreter at: /home/runner/.local/share/mise/installs/python/3.13.17/bin/python
+ci	make setup (blocking)	2026-11-19T06:58:44.6880750Z Creating virtual environment at: .venv
+ci	make setup (blocking)	2026-11-19T06:58:44.7145077Z    Building flext-infra @ file:///home/runner/work/flext-infra/flext-infra
+ci	make setup (blocking)	2026-11-19T06:58:45.7316281Z       Built flext-infra @ file:///home/runner/work/flext-infra/flext-infra
+ci	make setup (blocking)	2026-11-19T06:58:45.8360546Z Prepared 1 package in 1.13s
+ci	make setup (blocking)	2026-11-19T06:58:46.2075750Z Installed 151 packages in 371ms
+ci	make setup (blocking)	2026-11-19T06:58:46.2076576Z  + actionlint-py==1.7.12.25
+ci	make setup (blocking)	2026-11-19T06:58:46.2076993Z  + annotated-doc==0.0.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2077376Z  + annotated-types==0.8.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2077748Z  + attrs==26.1.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2078269Z  + babel==2.18.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2078650Z  + backrefs==8.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2078999Z  + bandit==1.9.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2079348Z  + beautifulsoup4==4.15.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2079730Z  + certifi==2026.10.23
+ci	make setup (blocking)	2026-11-19T06:58:46.2080297Z  + cffi==2.1.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2080645Z  + charset-normalizer==3.5.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2081034Z  + click==8.5.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2081479Z  + colorama==0.4.6
+ci	make setup (blocking)	2026-11-19T06:58:46.2081877Z  + coverage==7.17.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2082215Z  + cryptography==50.0.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2083274Z  + csscompressor==0.9.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2090732Z  + defusedxml==0.7.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2091065Z  + deptry==0.25.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2091384Z  + distro==1.9.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2091689Z  + editables==0.6
+ci	make setup (blocking)	2026-11-19T06:58:46.2092450Z  + editorconfig==0.17.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2092778Z  + et-xmlfile==2.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2093093Z  + execnet==2.1.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2093412Z  + filelock==4.2.9
+ci	make setup (blocking)	2026-11-19T06:58:46.2094159Z  + flext-cli==0.12.1 (from git+https://github.com/flext-sh/flext-cli.git@fd00114b7b89ae9e50ace61b0ad5fe985bd7926d)
+ci	make setup (blocking)	2026-11-19T06:58:46.2095356Z  + flext-core==0.12.1 (from git+https://github.com/flext-sh/flext-core.git@a6fa9c9e8e360beb5d4cd43139c28fe245d2fced)
+ci	make setup (blocking)	2026-11-19T06:58:46.2096364Z  + flext-infra==0.12.1 (from file:///home/runner/work/flext-infra/flext-infra)
+ci	make setup (blocking)	2026-11-19T06:58:46.2096952Z  + ghp-import==2.1.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2097497Z  + gitdb==4.0.12
+ci	make setup (blocking)	2026-11-19T06:58:46.2097814Z  + gitpython==3.2.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2098125Z  + griffelib==2.4.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2098437Z  + htmlmin2==0.1.13
+ci	make setup (blocking)	2026-11-19T06:58:46.2098743Z  + hypothesis==6.170.15
+ci	make setup (blocking)	2026-11-19T06:58:46.2099067Z  + idna==3.20
+ci	make setup (blocking)	2026-11-19T06:58:46.2099365Z  + iniconfig==2.3.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2099680Z  + jinja2==3.1.6
+ci	make setup (blocking)	2026-11-19T06:58:46.2099983Z  + jsbeautifier==2.0.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2100480Z  + jsmin==3.0.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2100787Z  + jsonschema==4.26.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2101147Z  + jsonschema-specifications==2025.9.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2101570Z  + libcst==1.9.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2101875Z  + loguru==0.7.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2102177Z  + lxml==6.1.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2102468Z  + maison==2.0.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2102776Z  + markdown==3.11.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2103101Z  + markdown-it-py==3.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2103452Z  + markupsafe==3.0.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2103768Z  + mdurl==0.1.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2104082Z  + mergedeep==1.3.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2104392Z  + mkdocs==1.6.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2104703Z  + mkdocs-autorefs==1.4.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2105062Z  + mkdocs-exclude==1.0.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2105411Z  + mkdocs-get-deps==0.2.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2105853Z  + mkdocs-git-revision-date-localized-plugin==1.6.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2106360Z  + mkdocs-material==9.8.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2106736Z  + mkdocs-material-extensions==1.3.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2107164Z  + mkdocs-mermaid2-plugin==1.2.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2107572Z  + mkdocs-minify-plugin==0.8.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2107951Z  + mkdocs-redirects==1.2.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2108315Z  + mkdocs-section-index==0.3.12
+ci	make setup (blocking)	2026-11-19T06:58:46.2108686Z  + mkdocstrings==1.0.8
+ci	make setup (blocking)	2026-11-19T06:58:46.2109039Z  + mkdocstrings-python==2.0.10
+ci	make setup (blocking)	2026-11-19T06:58:46.2109394Z  + msgpack==1.2.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2109710Z  + msgpack-types==0.8.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2110234Z  + networkx==3.7
+ci	make setup (blocking)	2026-11-19T06:58:46.2110682Z  + openpyxl==3.1.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2110995Z  + packaging==26.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2111301Z  + paginate==0.5.7
+ci	make setup (blocking)	2026-11-19T06:58:46.2111627Z  + pathspec==1.1.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2111929Z  + pillow==13.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2112242Z  + platformdirs==4.14.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2112573Z  + pluggy==1.7.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2112878Z  + properdocs==1.6.7
+ci	make setup (blocking)	2026-11-19T06:58:46.2113212Z  + py-cpuinfo2==10.1.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2113536Z  + pycparser==3.12
+ci	make setup (blocking)	2026-11-19T06:58:46.2113849Z  + pydantic==2.14.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2114167Z  + pydantic-core==2.50.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2114533Z  + pydantic-settings==2.16.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2114896Z  + pygments==2.21.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2115235Z  + pymdown-extensions==12.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2115589Z  + pyrefly==1.4.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2115886Z  + pytest==9.2.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2116213Z  + pytest-asyncio==1.4.1.post1
+ci	make setup (blocking)	2026-11-19T06:58:46.2116755Z  + pytest-benchmark==5.3.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2138203Z  + pytest-cov==7.1.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2138627Z  + pytest-markdown-docs==0.9.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2139039Z  + pytest-randomly==5.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2139322Z  + pytest-reportlog==1.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2139575Z  + pytest-testmon==2.3.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2139831Z  + pytest-timeout==2.4.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2141411Z  + pytest-xdist==3.8.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2141818Z  + python-dateutil==4.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2142152Z  + python-docx==1.2.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2142471Z  + python-dotenv==1.2.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2143068Z  + python-pptx==1.0.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2143377Z  + pytoolconfig==1.3.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2143700Z  + pyyaml==6.0.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2144072Z  + pyyaml-env-tag==1.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2144436Z  + pyyaml-ft==8.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2144766Z  + referencing==0.37.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2145069Z  + requests==2.34.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2145405Z  + requirements-parser==0.13.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2145776Z  + rich==15.0.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2146416Z  + rope==1.15.2+dc.9 (from git+https://github.com/marlon-costa-dc/rope.git@09806ca918b69994ac3a880c92cde9689f480f46)
+ci	make setup (blocking)	2026-11-19T06:58:46.2146960Z  + rpds-py==2026.9.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2147541Z  + ruamel-yaml==0.19.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2147764Z  + ruff==0.17.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2147972Z  + rumdl==0.3.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2148167Z  + ruyaml==0.91.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2148379Z  + setuptools==84.2.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2148610Z  + shellingham==1.5.4
+ci	make setup (blocking)	2026-11-19T06:58:46.2148857Z  + smmap==5.0.3
+ci	make setup (blocking)	2026-11-19T06:58:46.2149190Z  + sortedcontainers==2.4.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2149439Z  + soupsieve==4.1.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2149650Z  + stevedore==5.9.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2149856Z  + structlog==26.1.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2150300Z  + tomli==2.5.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2150530Z  + tomlkit==0.15.2
+ci	make setup (blocking)	2026-11-19T06:58:46.2150738Z  + typer==0.28.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2150965Z  + types-cachetools==7.0.0.20260713
+ci	make setup (blocking)	2026-11-19T06:58:46.2151247Z  + types-cffi==2.1.0.20260827
+ci	make setup (blocking)	2026-11-19T06:58:46.2151491Z  + types-click==7.1.8
+ci	make setup (blocking)	2026-11-19T06:58:46.2151718Z  + types-defusedxml==0.7.0.20260504
+ci	make setup (blocking)	2026-11-19T06:58:46.2151979Z  + types-docker==7.2.0.20261102
+ci	make setup (blocking)	2026-11-19T06:58:46.2152245Z  + types-grpcio==1.85.0.20261028
+ci	make setup (blocking)	2026-11-19T06:58:46.2152515Z  + types-jsonschema==4.26.0.20261006
+ci	make setup (blocking)	2026-11-19T06:58:46.2152788Z  + types-ldap3==2.9.13.20261107
+ci	make setup (blocking)	2026-11-19T06:58:46.2153040Z  + types-markdown==3.11.3.20261108
+ci	make setup (blocking)	2026-11-19T06:58:46.2153303Z  + types-networkx==3.6.1.20261108
+ci	make setup (blocking)	2026-11-19T06:58:46.2153572Z  + types-openpyxl==3.1.5.20261017
+ci	make setup (blocking)	2026-11-19T06:58:46.2153829Z  + types-paramiko==5.1.0.20261030
+ci	make setup (blocking)	2026-11-19T06:58:46.2154082Z  + types-protobuf==7.35.1.20260906
+ci	make setup (blocking)	2026-11-19T06:58:46.2154346Z  + types-psutil==7.2.2.20260906
+ci	make setup (blocking)	2026-11-19T06:58:46.2154604Z  + types-psycopg2==2.9.21.20261030
+ci	make setup (blocking)	2026-11-19T06:58:46.2154855Z  + types-pyasn1==0.6.0.20260724
+ci	make setup (blocking)	2026-11-19T06:58:46.2155102Z  + types-pyopenssl==24.1.0.20240722
+ci	make setup (blocking)	2026-11-19T06:58:46.2155385Z  + types-python-dateutil==2.9.0.20261104
+ci	make setup (blocking)	2026-11-19T06:58:46.2155677Z  + types-pyyaml==6.0.12.20261103
+ci	make setup (blocking)	2026-11-19T06:58:46.2155938Z  + types-redis==4.6.0.20241004
+ci	make setup (blocking)	2026-11-19T06:58:46.2156192Z  + types-requests==2.33.0.20261030
+ci	make setup (blocking)	2026-11-19T06:58:46.2156456Z  + types-setuptools==84.2.0.20261104
+ci	make setup (blocking)	2026-11-19T06:58:46.2156732Z  + types-tabulate==0.10.0.20261006
+ci	make setup (blocking)	2026-11-19T06:58:46.2156979Z  + types-toml==0.10.8.20260518
+ci	make setup (blocking)	2026-11-19T06:58:46.2157223Z  + typing-extensions==4.16.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2157476Z  + typing-inspection==0.4.5
+ci	make setup (blocking)	2026-11-19T06:58:46.2157717Z  + tzdata==2026.6
+ci	make setup (blocking)	2026-11-19T06:58:46.2157937Z  + urllib3==2.8.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2158145Z  + vulture==2.16
+ci	make setup (blocking)	2026-11-19T06:58:46.2158353Z  + watchdog==7.1.0
+ci	make setup (blocking)	2026-11-19T06:58:46.2158565Z  + xlsxwriter==3.3.1
+ci	make setup (blocking)	2026-11-19T06:58:46.2158792Z  + yamlfix==1.19.1
+ci	make setup (blocking)	2026-11-19T06:58:50.7393752Z setup: /home/runner/work/flext-infra/flext-infra/.venv synchronized with uv.lock
+ci	make check CHECK_PHASE=primary (blocking)	﻿2026-11-19T06:58:50.8307431Z ##[group]Run CI=Y make check CHECK_PHASE=primary
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8307845Z ^[[36;1mCI=Y make check CHECK_PHASE=primary^[[0m
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8367184Z shell: /usr/bin/bash -e {0}
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8367483Z env:
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8367689Z   CI: Y
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8370497Z   GITHUB_TOKEN: ***
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8370770Z   TMPDIR: /home/runner/work/_temp
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.8371058Z ##[endgroup]
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:50.9242633Z ==> check | project=/home/runner/work/flext-infra/flext-infra | profile=standalone
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.4923230Z INFO: check: registry initialization start
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.5512549Z INFO: check: registry initialization complete
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.6953846Z INFO: check: selection start phase=primary
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.6975574Z INFO: check: selection complete projects=1 gates=2
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.6976171Z INFO: check: preparation start identity=True
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.7747662Z INFO: check: preparation complete projects=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.9830194Z INFO: check: prerequisite planning start projects=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.9830947Z INFO: check: prerequisite planning complete gates=2
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:54.9831344Z INFO: check: prerequisite wave start gate=lint jobs=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:55.8701404Z INFO: gate_executed project=flext-infra gate=lint passed=True elapsed=0.875
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:55.8745933Z 2026-11-19T06:58:55.873102Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=882.47 failed=0 skipped=0 total_stages=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:55.8759114Z INFO: check: prerequisite wave complete gate=lint
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:55.8768974Z     [OK] lint           0 errors  (0.88s)
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:58:55.8802869Z INFO: check: prerequisite wave start gate=pyrefly jobs=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5376269Z INFO: gate_executed project=flext-infra gate=pyrefly passed=False elapsed=9.656
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5391135Z 2026-11-19T06:59:05.538694Z [error    ] stage_failed                   [flext_cli.api.FlextCli] error='pyrefly failed for flext-infra with 2101 findings' stage_id=pyrefly
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5395995Z 2026-11-19T06:59:05.539195Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=9658.64 failed=1 skipped=0 total_stages=1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5397419Z INFO: check: prerequisite wave complete gate=pyrefly
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5397978Z     [FAIL] pyrefly     2101 errors  (9.66s)
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.5399481Z INFO: pyrefly: findings; Native output receipt: /home/runner/work/flext-infra/flext-infra/.reports/gates/20261119T065852.840990Z-3092/check/37f89011-9394-4f7c-a0b8-f718c7a51e89/flext-infra/pyrefly.raw.log
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9449870Z 
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9450606Z -- check summary --
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9451310Z Total: 1  Success: 0  Failed: 1  Skipped: 0  (10.62s)
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9452561Z INFO: Reports: /home/runner/work/flext-infra/flext-infra/.reports/gates/20261119T065852.840990Z-3092/check/37f89011-9394-4f7c-a0b8-f718c7a51e89/check-report.md
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9454318Z INFO:          /home/runner/work/flext-infra/flext-infra/.reports/gates/20261119T065852.840990Z-3092/check/37f89011-9394-4f7c-a0b8-f718c7a51e89/check-report.sarif
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9455539Z INFO: Findings by project (see reports for detail):
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9456816Z INFO: flext-infra                      2101  (pyrefly=2101)
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:05.9482438Z ❌ quality checks failed for: flext-infra (2101 findings; see the check summary and reports)
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:06.1910564Z ❌ Failed to execute CLI application: CLI exited with code 1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:06.1911043Z    [OPERATION_ERROR]
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:06.2943707Z make[1]: *** [/home/runner/work/flext-infra/flext-infra/Makefile:1496: _builtin_check_all] Error 1
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:06.2946558Z make: *** [Makefile:976: check] Error 2
+ci	make check CHECK_PHASE=primary (blocking)	2026-11-19T06:59:06.2964093Z ##[error]Process completed with exit code 2.
+ci	Upload execution reports	﻿2026-11-19T06:59:06.3061797Z ##[group]Run actions/upload-artifact@v7
+ci	Upload execution reports	2026-11-19T06:59:06.3062116Z with:
+ci	Upload execution reports	2026-11-19T06:59:06.3062347Z   name: flext-ci-reports-44476028581
+ci	Upload execution reports	2026-11-19T06:59:06.3063804Z   path: .reports/**/audit-summary.json
+ci	Upload execution reports	.reports/**/audit-report.md
+ci	Upload execution reports	.reports/**/validate-summary.json
+ci	Upload execution reports	.reports/**/validate-report.md
+ci	Upload execution reports	.reports/check/**/*.sarif
+ci	Upload execution reports	.reports/check/**/*.md
+ci	Upload execution reports	.reports/gates/**/original-receipt.json
+ci	Upload execution reports	.reports/gates/**/check/**/*.sarif
+ci	Upload execution reports	.reports/gates/**/check/**/*.md
+ci	Upload execution reports	.reports/codegen-plan.json
+ci	Upload execution reports	.reports/codegen-publication.json
+ci	Upload execution reports	.reports/codegen-publication/**/*.json
+ci	Upload execution reports	.reports/setup-operations/*.json
+ci	Upload execution reports	
+ci	Upload execution reports	2026-11-19T06:59:06.3065264Z   include-hidden-files: true
+ci	Upload execution reports	2026-11-19T06:59:06.3065527Z   if-no-files-found: error
+ci	Upload execution reports	2026-11-19T06:59:06.3065768Z   retention-days: 7
+ci	Upload execution reports	2026-11-19T06:59:06.3066006Z   compression-level: 6
+ci	Upload execution reports	2026-11-19T06:59:06.3066236Z   overwrite: false
+ci	Upload execution reports	2026-11-19T06:59:06.3066451Z   archive: true
+ci	Upload execution reports	2026-11-19T06:59:06.3066656Z env:
+ci	Upload execution reports	2026-11-19T06:59:06.3066844Z   CI: Y
+ci	Upload execution reports	2026-11-19T06:59:06.3069395Z   GITHUB_TOKEN: ***
+ci	Upload execution reports	2026-11-19T06:59:06.3069697Z   TMPDIR: /home/runner/work/_temp
+ci	Upload execution reports	2026-11-19T06:59:06.3069970Z ##[endgroup]
+ci	Upload execution reports	2026-11-19T06:59:06.4771088Z With the provided path, there will be 4 files uploaded
+ci	Upload execution reports	2026-11-19T06:59:06.4772513Z Artifact name is valid!
+ci	Upload execution reports	2026-11-19T06:59:06.4773124Z Root directory input is valid!
+ci	Upload execution reports	2026-11-19T06:59:06.7508053Z Uploading artifact: flext-ci-reports-44476028581.zip
+ci	Upload execution reports	2026-11-19T06:59:06.7543224Z Beginning upload of artifact content to blob storage
+ci	Upload execution reports	2026-11-19T06:59:06.9814936Z Uploaded bytes 81034
+ci	Upload execution reports	2026-11-19T06:59:07.0153920Z Finished uploading artifact content to blob storage!
+ci	Upload execution reports	2026-11-19T06:59:07.0155040Z SHA256 digest of uploaded artifact is 9e189318bacc4b08aa96d52b56310f50d48baadfe819c13a102942ed53fe7638
+ci	Upload execution reports	2026-11-19T06:59:07.0155569Z Finalizing artifact upload
+ci	Upload execution reports	2026-11-19T06:59:07.4432101Z Artifact flext-ci-reports-44476028581 successfully finalized. Artifact ID 14506795779
+ci	Upload execution reports	2026-11-19T06:59:07.4433172Z Artifact flext-ci-reports-44476028581 has been successfully uploaded! Final size is 81034 bytes. Artifact ID is 14506795779
+ci	Upload execution reports	2026-11-19T06:59:07.4436086Z Artifact download URL: https://github.com/flext-sh/flext-infra/actions/runs/44476028581/artifacts/14506795779
+ci	Upload gate receipts on failure	﻿2026-11-19T06:59:07.4617725Z ##[group]Run actions/upload-artifact@v7
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4618057Z with:
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4618301Z   name: flext-gate-receipts-ci-44476028581
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4618621Z   path: .reports/gates/**
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4618896Z   include-hidden-files: true
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4619166Z   if-no-files-found: error
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4619425Z   retention-days: 7
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4619677Z   compression-level: 6
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4619920Z   overwrite: false
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4620430Z   archive: true
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4620669Z env:
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4620874Z   CI: Y
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4623429Z   GITHUB_TOKEN: ***
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4623705Z   TMPDIR: /home/runner/work/_temp
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.4623990Z ##[endgroup]
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.6143720Z With the provided path, there will be 9 files uploaded
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.6170885Z Artifact name is valid!
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.6171332Z Root directory input is valid!
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.8787284Z Uploading artifact: flext-gate-receipts-ci-44476028581.zip
+ci	Upload gate receipts on failure	2026-11-19T06:59:07.8827836Z Beginning upload of artifact content to blob storage
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.1248651Z Uploaded bytes 144634
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.1564494Z Finished uploading artifact content to blob storage!
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.1565336Z SHA256 digest of uploaded artifact is f71adf70784a1835bba72b7ecec158a56ef30ca60b1ac09cac0cef35aabe0711
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.1565961Z Finalizing artifact upload
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.5787192Z Artifact flext-gate-receipts-ci-44476028581 successfully finalized. Artifact ID 14506666415
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.5788068Z Artifact flext-gate-receipts-ci-44476028581 has been successfully uploaded! Final size is 144634 bytes. Artifact ID is 14506666415
+ci	Upload gate receipts on failure	2026-11-19T06:59:08.5791687Z Artifact download URL: https://github.com/flext-sh/flext-infra/actions/runs/44476028581/artifacts/14506666415
+ci	Post Checkout	﻿2026-11-19T06:59:08.6032260Z Post job cleanup.
+ci	Post Checkout	2026-11-19T06:59:08.6977174Z [command]/usr/bin/git version
+ci	Post Checkout	2026-11-19T06:59:08.7024465Z git version 2.56.1
+ci	Post Checkout	2026-11-19T06:59:08.7068597Z Temporarily overriding HOME='/home/runner/work/_temp/bed4aa5d-3412-4a09-8daa-b2add70d2a9d' before making global git config changes
+ci	Post Checkout	2026-11-19T06:59:08.7069892Z Adding repository directory to the temporary git global config as a safe directory
+ci	Post Checkout	2026-11-19T06:59:08.7074231Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/flext-infra/flext-infra
+ci	Post Checkout	2026-11-19T06:59:08.7116812Z Removing SSH command configuration
+ci	Post Checkout	2026-11-19T06:59:08.7125121Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+ci	Post Checkout	2026-11-19T06:59:08.7166499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+ci	Post Checkout	2026-11-19T06:59:08.7494626Z Removing HTTP extra header
+ci	Post Checkout	2026-11-19T06:59:08.7502041Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+ci	Post Checkout	2026-11-19T06:59:08.7543396Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+ci	Post Checkout	2026-11-19T06:59:08.7880828Z Removing includeIf entries pointing to credentials config files
+ci	Post Checkout	2026-11-19T06:59:08.7887792Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+ci	Post Checkout	2026-11-19T06:59:08.7925784Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+ci	Complete job	﻿2026-11-19T06:59:08.8405517Z Cleaning up orphan processes

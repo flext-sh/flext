@@ -1,0 +1,84 @@
+mise by @jdx – installing 12 tools
+mise ⇢ python@3.13.17                  1ms · already installed
+mise ⇢ aqua:ast-grep/ast-grep@0.51.1   1ms · already installed
+mise ⇢ taplo@0.10.0                    1ms · already installed
+mise ⇢ gitleaks@8.30.1                 1ms · already installed
+mise ⇢ uv@0.13.7                       1ms · already installed
+mise ⇢ aqua:boyter/scc@4.1.0           0ms · already installed
+mise ⇢ aqua:j178/prek@0.5.10          1ms · already installed
+mise ⇢ github:kucherenko/jscpd@5.4.2  2ms · already installed
+mise ⇢ github:direnv/direnv@2.38.2    4ms · already installed
+mise ⇢ github:qltysh/qlty@0.668.0     3ms · already installed
+mise ⇢ github:microsoft/waza@0.40.1   2ms · already installed
+mise ⇢ github:jdx/mise@2026.10.3      5ms · already installed
+mise ████████████████ 12/12 · installed 0 tools · 12 already installed in 7ms
+mise lock                                python@3.13.17 linux-x64
+mise lock                                github:jdx/mise@2026.10.3 linux-x64
+mise lock                                uv@0.13.7 linux-x64
+mise lock                                github:direnv/direnv@2.38.2 linux-x64
+mise lock                                taplo@0.10.0 linux-x64
+mise lock                                aqua:ast-grep/ast-grep@0.51.1 linux-x64
+mise lock                                gitleaks@8.30.1 linux-x64
+mise lock                                aqua:boyter/scc@4.1.0 linux-x64
+mise lock                                github:qltysh/qlty@0.668.0 linux-x64
+mise lock                                github:kucherenko/jscpd@5.4.2 linux-x64
+mise lock                                github:microsoft/waza@0.40.1 linux-x64
+mise lock                                aqua:j178/prek@0.5.10 linux-x64
+mise lock                              ✓ 48 targets checked
+setup: mise 2026.10.3 provisioning complete
+setup: entering lifecycle (submodules, environment, hooks) make=/home/marlonsc/.local/share/mise/installs/conda-make/4.4.1/bin/make
+   Building flext-infra @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-infra
+   Building flext-tests @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-tests
+   Building flext-cli @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-cli
+   Building flext-core @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-core
+   Building flext-db-oracle @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-db-oracle
+   Building flext-grpc @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-grpc
+      Built flext-core @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-core
+      Built flext-grpc @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-grpc
+      Built flext-cli @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-cli
+      Built flext-infra @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-infra
+      Built flext-db-oracle @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-db-oracle
+      Built flext-tests @ file:///home/marlonsc/flext-wip-flext-0b20f/flext-tests
+Prepared 6 packages in 1.39s
+Uninstalled 6 packages in 3ms
+Installed 6 packages in 4ms
+ ~ flext-cli==0.12.1 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-cli)
+ ~ flext-core==0.12.1 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-core)
+ ~ flext-db-oracle==0.12.0 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-db-oracle)
+ ~ flext-grpc==0.12.0 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-grpc)
+ ~ flext-infra==0.12.1 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-infra)
+ ~ flext-tests==0.12.0 (from file:///home/marlonsc/flext-wip-flext-0b20f/flext-tests)
+setup: /home/marlonsc/flext-wip-flext-0b20f/.venv synchronized with uv.lock
+[0mdirenv: loading ~/flext-wip-flext-0b20f/.envrc
+setup: installed pre-commit hook section at /home/marlonsc/flext/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-api/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-auth/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-cli/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-core/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-db-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-dbt-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-dbt-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-dbt-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-dbt-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-grpc/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-infra/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-meltano/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-observability/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-plugin/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-quality/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tap-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tap-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tap-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tap-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tap-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-target-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-target-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-target-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-target-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-target-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-tests/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-0b20f/modules/flext-web/hooks/pre-commit

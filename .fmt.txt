@@ -1,0 +1,24 @@
+==> fmt | project=/home/marlonsc/flext-wip-flext-0b20f/flext-infra | profile=workspace
+[0mdirenv: loading ~/flext-wip-flext-0b20f/flext-infra/.envrc
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=complete
+INFO: check: selection complete projects=1 gates=3
+INFO: check: preparation start identity=False
+INFO: check: preparation complete projects=1
+[1/1] flext-infra check ...
+INFO: gate_executed project=flext-infra gate=format passed=True elapsed=0.593
+2026-11-19T07:09:06.466433Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=609.94 failed=0 skipped=0 total_stages=1
+    [OK] format         0 errors  (0.59s)
+INFO: gate_executed project=flext-infra gate=markdown-format passed=True elapsed=2.007
+2026-11-19T07:09:08.531070Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=2023.31 failed=0 skipped=0 total_stages=1
+    [OK] markdown-format     0 errors  (2.01s)
+INFO: gate_executed project=flext-infra gate=markdown-code passed=True elapsed=5.24
+2026-11-19T07:09:13.795615Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=5240.25 failed=0 skipped=0 total_stages=1
+    [OK] markdown-code     0 errors  (5.24s)
+  [OK] check    flext-infra              8.02s
+
+-- check summary --
+Total: 1  Success: 1  Failed: 0  Skipped: 0  (8.02s)
+INFO: Reports: /home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/check/ca82ea58-a742-4a84-97a9-dab81af908a0/check-report.md
+INFO:          /home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/check/ca82ea58-a742-4a84-97a9-dab81af908a0/check-report.sarif

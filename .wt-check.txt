@@ -1,0 +1,44 @@
+==> check | project=/home/marlonsc/flext/flext-infra/worktrees/flext-3iq28 | profile=standalone
+[0mdirenv: loading ~/flext/flext-infra/worktrees/flext-3iq28/.envrc
+gate admission: check waiting, position 6, capacity 2, holders: mod pid 3491907 /home/marlonsc/ai-hub-wip-aihub-wfbrx, mod pid 3716162 /home/marlonsc/ai-hub/.claude/worktrees/unruffled-cannon-fd757c
+gate admission: check waiting, position 5, capacity 2, holders: mod pid 3491907 /home/marlonsc/ai-hub-wip-aihub-wfbrx, tests pid 3729422 /home/marlonsc/worktrees/flext-lazy/flext-cli
+gate admission: check waiting, position 5, capacity 2, holders: tests pid 3729422 /home/marlonsc/worktrees/flext-lazy/flext-cli
+gate admission: check waiting, position 4, capacity 2, holders: tests pid 3729422 /home/marlonsc/worktrees/flext-lazy/flext-cli, gen pid 3908657 /home/marlonsc/worktrees/flext-infra/deep-import-rule-20261119
+gate admission: check waiting, position 4, capacity 2, holders: tests pid 3729422 /home/marlonsc/worktrees/flext-lazy/flext-cli
+gate admission: check waiting, position 3, capacity 2, holders: tests pid 3729422 /home/marlonsc/worktrees/flext-lazy/flext-cli, gen pid 3969076 /home/marlonsc/ai-hub-wip-aihub-zxts7
+gate admission: check waiting, position 3, capacity 2, holders: gen pid 3969076 /home/marlonsc/ai-hub-wip-aihub-zxts7
+gate admission: check waiting, position 2, capacity 2, holders: gen pid 3969076 /home/marlonsc/ai-hub-wip-aihub-zxts7, check pid 4042310 /home/marlonsc/flext-wip-flext-xow5k
+gate admission: check waiting, position 1, capacity 2, holders: check pid 4042310 /home/marlonsc/flext-wip-flext-xow5k, check pid 4068029 /home/marlonsc/ai-hub-wip-aihub-6sls5.1
+gate admission: check admitted
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=primary
+INFO: check: selection complete projects=1 gates=2
+INFO: check: preparation start identity=True
+INFO: check: preparation complete projects=1
+INFO: check: prerequisite planning start projects=1
+INFO: check: prerequisite planning complete gates=2
+INFO: check: prerequisite wave start gate=lint jobs=1
+INFO: gate_executed project=flext-3iq28 gate=lint passed=True elapsed=2.016
+2026-11-19T07:56:30.416469Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=2032.27 failed=0 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=lint
+    [OK] lint           0 errors  (2.02s)
+INFO: check: prerequisite wave start gate=pyrefly jobs=1
+INFO: gate_executed project=flext-3iq28 gate=pyrefly passed=False elapsed=22.291
+2026-11-19T07:56:52.753147Z [error    ] stage_failed                   [flext_cli.api.FlextCli] error='pyrefly failed for flext-3iq28 with 2101 findings' stage_id=pyrefly
+2026-11-19T07:56:52.753996Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=22296.54 failed=1 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=pyrefly
+    [FAIL] pyrefly     2101 errors  (22.29s)
+INFO: pyrefly: findings; Native output receipt: /home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/.reports/gates/20261119T075624.905112Z-4116692/check/a4bb848e-1719-4c75-aad2-a99925165c6b/flext-3iq28/pyrefly.raw.log
+
+-- check summary --
+Total: 1  Success: 0  Failed: 1  Skipped: 0  (24.53s)
+INFO: Reports: /home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/.reports/gates/20261119T075624.905112Z-4116692/check/a4bb848e-1719-4c75-aad2-a99925165c6b/check-report.md
+INFO:          /home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/.reports/gates/20261119T075624.905112Z-4116692/check/a4bb848e-1719-4c75-aad2-a99925165c6b/check-report.sarif
+INFO: Findings by project (see reports for detail):
+INFO: flext-3iq28                      2101  (pyrefly=2101)
+❌ quality checks failed for: flext-3iq28 (2101 findings; see the check summary and reports)
+❌ Failed to execute CLI application: CLI exited with code 1
+   [OPERATION_ERROR]
+make[1]: *** [/home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/Makefile:1496: _builtin_check_all] Error 1
+make: *** [Makefile:976: check] Error 2

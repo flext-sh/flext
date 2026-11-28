@@ -1,0 +1,24 @@
+==> fmt | project=/home/marlonsc/flext/flext-infra/worktrees/flext-3iq28 | profile=standalone
+[0mdirenv: loading ~/flext/flext-infra/worktrees/flext-3iq28/.envrc
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=complete
+INFO: check: selection complete projects=1 gates=3
+INFO: check: preparation start identity=False
+INFO: check: preparation complete projects=1
+[1/1] flext-3iq28 check ...
+INFO: gate_executed project=flext-3iq28 gate=format passed=True elapsed=1.268
+2026-11-19T07:48:26.014040Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=1287.11 failed=0 skipped=0 total_stages=1
+    [OK] format         0 errors  (1.27s)
+INFO: gate_executed project=flext-3iq28 gate=markdown-format passed=True elapsed=1.209
+2026-11-19T07:48:27.278331Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=1209.34 failed=0 skipped=0 total_stages=1
+    [OK] markdown-format     0 errors  (1.21s)
+INFO: gate_executed project=flext-3iq28 gate=markdown-code passed=True elapsed=4.143
+2026-11-19T07:48:31.445590Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=4143.09 failed=0 skipped=0 total_stages=1
+    [OK] markdown-code     0 errors  (4.14s)
+  [OK] check    flext-3iq28              6.76s
+
+-- check summary --
+Total: 1  Success: 1  Failed: 0  Skipped: 0  (6.76s)
+INFO: Reports: /home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/.reports/check/92975feb-bc77-4d66-8582-674dd67e9869/check-report.md
+INFO:          /home/marlonsc/flext/flext-infra/worktrees/flext-3iq28/.reports/check/92975feb-bc77-4d66-8582-674dd67e9869/check-report.sarif

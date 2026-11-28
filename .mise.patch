@@ -1,0 +1,38 @@
+diff --git a/src/flext_infra/_utilities/mise_binary.py b/src/flext_infra/_utilities/mise_binary.py
+index 7a452cba00..87afa8d4c1 100644
+--- a/src/flext_infra/_utilities/mise_binary.py
++++ b/src/flext_infra/_utilities/mise_binary.py
+@@ -152,7 +152,14 @@ class FlextInfraUtilitiesMiseBinary:
+         owner_root: Path,
+         declared: tuple[str] | tuple[()],
+     ) -> p.Result[Path]:
+-        """Authenticate the reader and its installed release against the lock pin.
++        """Authenticate the installed self-managed release against the lock pin.
++
++        Why (flext-3iq28): the host reader on PATH is the shared acquisition
++        executable, whose committed release is a floor, not an identity; it is
++        only asked where the tree's pinned release is installed. That installed
++        executable is the reader, and it alone must match the lock pin. Requiring
++        the host reader itself to equal the pin failed on every host whose
++        global Mise is newer, and ``make setup`` could never satisfy it.
+ 
+         Returns:
+             The installed self-managed executable, or the physical reader when
+@@ -168,13 +175,10 @@ class FlextInfraUtilitiesMiseBinary:
+         ).flat_map(
+             lambda pinned: (
+                 FlextInfraUtilitiesMiseBinary
+-                .mise_self_identity(reader, pinned, owner_root)
+-                .flat_map(
+-                    lambda qualified: FlextInfraUtilitiesMiseBinary._managed_mise_path(
+-                        c.Infra.MISE,
+-                        owner_root,
+-                        qualified,
+-                    ),
++                ._managed_mise_path(
++                    c.Infra.MISE,
++                    owner_root,
++                    reader.resolve(strict=True),
+                 )
+                 .flat_map(
+                     lambda installed: FlextInfraUtilitiesMiseBinary.mise_self_identity(

@@ -1,0 +1,5 @@
+[0mdirenv: loading ~/flext/flext-infra/worktrees/flext-3iq28/.envrc
+Unstaged changes detected. Temporarily saving them to `/home/marlonsc/.cache/prek/patches/1795074523999-4048005.patch`
+make setup...............................................................Passed
+make check...............................................................Passed
+Restored unstaged changes from `/home/marlonsc/.cache/prek/patches/1795074523999-4048005.patch`

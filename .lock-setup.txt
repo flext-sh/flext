@@ -1,0 +1,32 @@
+mise by @jdx – installing 1 tool
+mise ⇢ github:jdx/mise@2026.10.3  7ms · already installed
+mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 8ms
+mise by @jdx – installing 12 tools
+mise ⇢ github:jdx/mise@2026.10.3       35ms · already installed
+mise ⇢ taplo@0.10.0                    273ms · already installed
+mise ⇢ uv@0.13.7                       278ms · already installed
+mise ⇢ gitleaks@8.30.1                281ms · already installed
+mise ⇢ github:direnv/direnv@2.38.2    834ms · already installed
+mise ⇢ python@3.13.17                 1.2s · already installed
+mise ⇢ github:microsoft/waza@0.40.1   923ms · already installed
+mise ⇢ aqua:ast-grep/ast-grep@0.51.1  1.3s · already installed
+mise ⇢ github:kucherenko/jscpd@5.4.3  1.0s · already installed
+mise ⇢ aqua:boyter/scc@4.1.0          1.3s · already installed
+mise ⇢ github:qltysh/qlty@0.668.0     1.3s · already installed
+mise ██████████████░░ 11/12 · 3.0s
+  aqua:j178/prek@0.5.10          resolving  2.7s
+mise ██████████████░░ 11/12 · 6.0s
+  aqua:j178/prek@0.5.10          resolving  5.7s
+mise ⇢ aqua:j178/prek@0.5.10          5.8s · already installed
+mise ████████████████ 12/12 · installed 0 tools · 12 already installed in 6.1s
+setup: mise 2026.10.3 provisioning complete
+setup: entering lifecycle (submodules, environment, hooks) make=/home/marlonsc/.local/share/mise/installs/conda-make/4.4.1/bin/make
+   Building flext-infra @ file:///home/marlonsc/flext/flext-infra/worktrees/flext-0fthr
+      Built flext-infra @ file:///home/marlonsc/flext/flext-infra/worktrees/flext-0fthr
+Prepared 1 package in 1.07s
+Uninstalled 1 package in 1ms
+Installed 1 package in 2ms
+ ~ flext-infra==0.12.1 (from file:///home/marlonsc/flext/flext-infra/worktrees/flext-0fthr)
+setup: /home/marlonsc/flext/flext-infra/worktrees/flext-0fthr/.venv synchronized with uv.lock
+[0mdirenv: loading ~/flext/flext-infra/worktrees/flext-0fthr/.envrc
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-infra/hooks/pre-commit

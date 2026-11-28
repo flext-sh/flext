@@ -1,0 +1,59 @@
+
+======================================================== ERRORS ========================================================
+________________________ ERROR collecting tests/unit/codegen/test_utility_facade_projection.py _________________________
+tests/unit/codegen/test_utility_facade_projection.py:9: in <module>
+    from tests.unit.codegen._utility_facade_projection.behavior import UtilityFacadeBehavior
+tests/unit/codegen/_utility_facade_projection/behavior.py:15: in <module>
+    from tests.unit.codegen._utility_facade_projection.publication import (
+tests/unit/codegen/_utility_facade_projection/publication.py:15: in <module>
+    from tests.unit.codegen._utility_facade_projection.owner_publication import (
+tests/unit/codegen/_utility_facade_projection/owner_publication.py:18: in <module>
+    class UtilityFacadeOwnerPublication:
+tests/unit/codegen/_utility_facade_projection/owner_publication.py:21: in UtilityFacadeOwnerPublication
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+________________________ ERROR collecting tests/unit/codegen/test_utility_facade_projection.py _________________________
+tests/unit/codegen/test_utility_facade_projection.py:9: in <module>
+    from tests.unit.codegen._utility_facade_projection.behavior import UtilityFacadeBehavior
+tests/unit/codegen/_utility_facade_projection/behavior.py:15: in <module>
+    from tests.unit.codegen._utility_facade_projection.publication import (
+tests/unit/codegen/_utility_facade_projection/publication.py:15: in <module>
+    from tests.unit.codegen._utility_facade_projection.owner_publication import (
+tests/unit/codegen/_utility_facade_projection/owner_publication.py:18: in <module>
+    class UtilityFacadeOwnerPublication:
+tests/unit/codegen/_utility_facade_projection/owner_publication.py:21: in UtilityFacadeOwnerPublication
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+__________________________ ERROR collecting tests/unit/codemod/test_rope_contract_bindings.py __________________________
+tests/unit/codemod/test_rope_contract_bindings.py:19: in <module>
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+__________________________ ERROR collecting tests/unit/codemod/test_rope_contract_bindings.py __________________________
+tests/unit/codemod/test_rope_contract_bindings.py:19: in <module>
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+_______________________________ ERROR collecting tests/unit/check/codemod_gate_tests.py ________________________________
+tests/unit/check/codemod_gate_tests.py:20: in <module>
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+_______________________________ ERROR collecting tests/unit/check/codemod_gate_tests.py ________________________________
+tests/unit/check/codemod_gate_tests.py:20: in <module>
+    @c.Tests.MARK.slow
+     ^^^^^^^^^^^^
+E   AttributeError: type object 'Tests' has no attribute 'MARK'
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+=============================================== short test summary info ================================================
+ERROR tests/unit/codegen/test_utility_facade_projection.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+ERROR tests/unit/codegen/test_utility_facade_projection.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+ERROR tests/unit/codemod/test_rope_contract_bindings.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+ERROR tests/unit/codemod/test_rope_contract_bindings.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+ERROR tests/unit/check/codemod_gate_tests.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+ERROR tests/unit/check/codemod_gate_tests.py - AttributeError: type object 'Tests' has no attribute 'MARK'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+6 errors in 1.11s

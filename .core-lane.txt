@@ -1,0 +1,3 @@
+0.51s call     tests/unit/test_lazy_exports.py::TestsFlextCoreLazyExports::test_cold_public_declarations_resolve_from_live_sources[from flext_infra import t, p, m]
+0.43s call     tests/unit/test_lazy_exports.py::TestsFlextCoreLazyExportCaching::test_cold_class_export_retains_identity_while_provider_initializes
+2357 passed in 34.49s

@@ -1,0 +1,35 @@
+==> gen | project=/home/marlonsc/flext-wip-flext-0b20f/flext-infra | profile=workspace
+gate admission: gen waiting, position 3, capacity 2, holders: mod pid 1420849 /home/marlonsc/ai-hub-wip-aihub-wfbrx, tests pid 1489820 /home/marlonsc/ai-hub-wip-aihub-f57xf
+gate admission: gen waiting, position 2, capacity 2, holders: mod pid 1420849 /home/marlonsc/ai-hub-wip-aihub-wfbrx, mod pid 1500860 /home/marlonsc/worktrees/gmn/doctor-fixes-20261119
+gate admission: gen waiting, position 2, capacity 2, holders: mod pid 1420849 /home/marlonsc/ai-hub-wip-aihub-wfbrx
+gate admission: gen waiting, position 1, capacity 2, holders: mod pid 1420849 /home/marlonsc/ai-hub-wip-aihub-wfbrx, gen pid 1506678 /home/marlonsc/ai-hub-wip-aihub-tyiys
+gate admission: gen admitted
+INFO: operation=generate root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra scope=all surface=all pid=1530108 profile=False profile_output=/home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/codegen/gen.pstats
+INFO: operation=generate root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra barrier=/home/marlonsc/flext/.git/modules/flext-infra/worktrees/flext-infra8/flext-infra.lock
+INFO: stage=planning state=start root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra
+INFO: stage=plan repositories=1
+INFO: stage=repository state=start repository=flext-infra root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra source_root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra surface=lazy-init role=workspace
+INFO: stage=lazy-init state=start root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra
+INFO: stage=lazy-init state=end root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra elapsed=8.511s files=102 effects=85
+INFO: stage=repository state=end repository=flext-infra surface=lazy-init elapsed=8.602s files=102
+INFO: stage=repository state=start repository=flext-infra root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra source_root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra surface=all role=workspace
+INFO:   stage=pyproject repository=flext-infra
+INFO: stage=facades state=start root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra
+INFO: stage=facades state=end root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra elapsed=23.951s files=8
+INFO:   stage=templates repository=flext-infra
+INFO: stage=repository state=end repository=flext-infra surface=all elapsed=59.398s files=220
+[1/1] flext-infra plan ...
+  [OK] plan     flext-infra              67.99s
+INFO: stage=planning state=end root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra elapsed=70.805s files=220 failed=False
+INFO: docs: rendered flext-infra artifacts=44 elapsed=1.39s
+INFO: stage=admission state=start root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra files=264
+INFO: stage=admission-docs state=start
+INFO: stage=admission-docs state=end files=264
+INFO: stage=admission-normalization state=start files=264
+INFO: stage=admission-normalization state=end
+INFO: stage=admission state=end root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra elapsed=4.452s failed=False
+INFO: stage=publication state=start root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra files=264
+DEBUG: file_changes: verify pid=1530108 observed=264 lock=/home/marlonsc/flext/.git/modules/flext-infra/worktrees/flext-infra8/flext-infra.lock
+INFO: stage=publication state=end root=/home/marlonsc/flext-wip-flext-0b20f/flext-infra elapsed=1.306s written=0 failed=False
+✅ generation receipt: repositories=1 planned_files=264 written_files=0 errors=0
+managed projection generation complete

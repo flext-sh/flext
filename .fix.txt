@@ -1,0 +1,32 @@
+==> fix | project=/home/marlonsc/flext-wip-flext-0b20f/flext-infra | profile=workspace
+[0mdirenv: loading ~/flext-wip-flext-0b20f/flext-infra/.envrc
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=complete
+INFO: check: selection complete projects=1 gates=3
+INFO: check: preparation start identity=False
+INFO: check: preparation complete projects=1
+[1/1] flext-infra check ...
+INFO: gate_executed project=flext-infra gate=lint passed=False elapsed=0.527
+2026-11-19T07:08:45.389344Z [error    ] stage_failed                   [flext_cli.api.FlextCli] error='lint failed for flext-infra with 1 findings' stage_id=lint
+2026-11-19T07:08:45.394436Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=590.23 failed=1 skipped=0 total_stages=1
+    [FAIL] lint           1 errors  (0.53s)
+INFO: lint: findings; Native output receipt: /home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/check/f7741277-8f0e-4d1f-abbc-5e78399df185/flext-infra/lint.raw.log
+INFO: gate_executed project=flext-infra gate=markdown passed=True elapsed=1.024
+2026-11-19T07:08:46.470624Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=1024.76 failed=0 skipped=0 total_stages=1
+    [OK] markdown       0 errors  (1.02s)
+INFO: environment python=/home/marlonsc/flext-wip-flext-0b20f/.venv/bin/python prefix=/home/marlonsc/flext-wip-flext-0b20f/.venv metadata_paths=(PosixPath('/home/marlonsc/flext-wip-flext-0b20f/.venv/lib/python3.13/site-packages'),)
+INFO: gate_executed project=flext-infra gate=deps passed=True elapsed=13.028
+2026-11-19T07:08:59.679145Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=13192.39 failed=0 skipped=0 total_stages=1
+    [OK] deps           0 errors  (13.03s)
+  [FAIL] check    flext-infra              14.92s
+
+-- check summary --
+Total: 1  Success: 0  Failed: 1  Skipped: 0  (14.92s)
+INFO: Reports: /home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/check/f7741277-8f0e-4d1f-abbc-5e78399df185/check-report.md
+INFO:          /home/marlonsc/flext-wip-flext-0b20f/flext-infra/.reports/check/f7741277-8f0e-4d1f-abbc-5e78399df185/check-report.sarif
+INFO: Findings by project (see reports for detail):
+INFO: flext-infra                         1  (lint=1)
+❌ quality checks failed for: flext-infra (1 findings; see the check summary and reports)
+make[1]: *** [/home/marlonsc/flext-wip-flext-0b20f/flext-infra/Makefile:1512: _builtin_fix_all] Error 1
+make: *** [Makefile:976: fix] Error 2

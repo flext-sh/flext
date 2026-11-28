@@ -1,0 +1,3 @@
+[0mdirenv: loading ~/flext/flext-infra/worktrees/flext-0fthr/.envrc
+make setup...............................................................Passed
+make check...............................................................Passed
