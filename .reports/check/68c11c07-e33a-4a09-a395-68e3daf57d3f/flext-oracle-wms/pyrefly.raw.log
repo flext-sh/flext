@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 13,
+      "column": 88,
+      "stop_line": 13,
+      "stop_column": 96,
+      "path": "src/flext_oracle_wms/config_models.py",
+      "code": -2,
+      "name": "unbound-name",
+      "description": "`rejected` may be uninitialized",
+      "concise_description": "`rejected` may be uninitialized",
+      "severity": "error"
+    }
+  ]
+}
