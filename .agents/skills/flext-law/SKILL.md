@@ -219,31 +219,34 @@ authorize any additional frozen rule, severity or scope change.
 
 **One pipeline is the only correction route**
 ([ADR-028 Decision 18 item 2](../../../docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18),
-operator orders 2026-11-02; epic `flext-lqfqo`). `check`, `gen` and `mod` share one
-pipeline and one rule set; `check` reports, `gen` scaffolds or conforms, `mod` refactors,
-and neither `gen` nor `mod` requires the other. The import law (Decision 10) is its bind
-stage and always runs. The work cycle, with exact forms:
+operator orders 2026-11-02; epic `flext-lqfqo`). Declaration generation, check and
+semantic refactoring share one pipeline and one rule set. Public command selection
+follows [ADR-037](../../../docs/architecture/adr/037-single-check-gate.md): local
+`make check` converges generation, repair and formatting, then runs gates; CI check
+is verify-only. `make mod` owns semantic refactoring. The import law (Decision 10)
+is the bind stage and always runs. The work cycle is:
 
 1. Perfect the law at its single owner (stage, rule YAML, Rope rule or generator), with
    fixtures and the native test. Never edit a violating source by hand.
-2. Check, every governed repository in one invocation:
-   `flext-infra refactor mod --repository-root <ws> --projects <repo>... --check`, or
-   `--laws <ENFORCE-id>...` to diagnose one law.
-3. Apply: the same command without `--check`, serialized; then `--check` reports 0, and
-   a second run changes nothing.
-4. Verify each touched repository: direct `ruff check`, `ruff format --check` and
-   `pyrefly check` on explicit paths, the fresh import of every module, and building
-   every model. Make is not evidence until it is repaired and validated.
+2. Run setup and check from the active workspace root through the canonical Make
+   dispatcher. Diagnose and repair the owner, then repeat setup after changes.
+3. For an admitted semantic refactoring, use root `make mod` with the required
+   `LAWS` or `RULES` selection declared by `make help`; do not add mod to the
+   ordinary check cycle.
+4. Apply the root [Build & Test cycle](../../../AGENTS.md#build--test): no-change projection,
+   real public runtime and tests for the affected repositories. Keep the fresh
+   import and model-construction behavior required by the active acceptance.
 5. Commit by explicit paths and record the bead evidence.
 
 The 2026-11-01 operator correction in
 [ADR-018](../../../docs/architecture/adr/018-generator-declarations.md#nested-facade-projection)
-supersedes earlier Rope-only generation requirements. `make check` performs pure
-declaration projection through the existing typed AST inventory, with no Rope
-project, source movement, consumer rewrite or semantic convergence loop. Its
-complete invocation must finish below twenty seconds; stage budgets and counters
-belong to typed configuration. `make mod` retains native Rope semantic refactoring
-and the existing projection contracts and publisher. Preserve class/member shapes,
+supersedes earlier Rope-only generation requirements. The declaration-projection
+phase within local `make check` uses the existing typed AST inventory, with no Rope
+project, source movement, consumer rewrite or semantic convergence loop. That phase
+must finish below twenty seconds; stage budgets and counters belong to typed
+configuration. The whole check also owns convergence and gates under ADR-037; its
+total duration is not the projection-phase budget. `make mod` retains native Rope
+semantic refactoring and the existing projection contracts and publisher. Preserve class/member shapes,
 bodies and public functionality; reduce coupling, complexity and the execution
 chain by composing existing CA/DI owners, not by adding wrappers or another engine.
 
@@ -307,20 +310,21 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   `help`, `build` and `clean` (ADR-037, flext-infra #2791). There is no public `gen`,
   `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
   to a fixed point locally and verify-only in CI; locks change only through
-  `make upg`; the host load queue applies only to the full forms. Order:
-  fetch + `merge --no-ff` of the tip → `make check` → runtime validation →
-  `make tests` → commit → PR → merge → release deploy; adopt other lanes' work with
+  `make upg`; the host load queue applies only to the full forms. Follow the
+  operator-approved validation and delivery cycle in the root
+  [Build & Test contract](../../../AGENTS.md#build--test); adopt other lanes' work with
   `git cherry-pick -x`. Repository-owned product commands remain
   explicit extensions. Former subverbs are absorbed into their operation owner,
   never retained as aliases or a second pipeline.
 - `tests` executes native incremental Testmon selection over the complete
   applicable population with the persistent database. It never forces a repeated
   full run or adds a second execution pass. The explicit `tests-full` operation
-  executes the complete applicable population once without Testmon or a preliminary
-  incremental run; it preserves the database untouched and uses no cache lease or
-  publication. This 2026-10-28 operator clarification supersedes the no-full-verb
-  prescription; [ADR-029](../../../docs/architecture/adr/029-always-working-one-complete-cycle.md)
-  owns the distinction. No file/full compatibility aliases are added.
+  executes the complete applicable population once, without a preliminary incremental
+  run, and records it in Testmon under the incremental environment. The 2026-11-19
+  amendment supersedes the earlier no-Testmon instruction;
+  [ADR-029](../../../docs/architecture/adr/029-always-working-one-complete-cycle.md)
+  owns the current selection, recording and configured deadline contracts. No
+  file/full compatibility aliases are added.
   The 2026-10-26 operator order requires global Ruff, Pyrefly and pytest evidence
   before advancement. Global source admission precedes native incremental pytest;
   the full applicable checks still precede completion and integration. Existing
@@ -401,13 +405,13 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   `tm`, canonical `c/t/p/m/u` contracts, the unified `conftest.py`, and typed shared
   fixtures instead of mocks, internal assertions, copied setup, or hardcoded
   project-owned values. `tests` uses the persistent Testmon database; `tests-full`
-  leaves it untouched and runs without Testmon or an incremental pre-run, as defined
-  by ADR-029 above.
+  records the complete applicable population in the same incremental environment
+  without a preliminary incremental run, as defined by the current ADR-029 above.
 - The in-process CLI runner is `u.Tests.cli_in_process`: it owns stream capture, the
   environment scope and termination-handler restoration; the caller keeps only its
   domain configuration, and a local environment/stream/signal runner is a defect.
 - Test budgets are config-owned (2 s ordinary, 20 s slow/heavy) and the 240 s suite
-  clock is fleet-wide per invocation; collection, session setup, fixture teardown and
+  clock applies to each selected project; collection, session setup, fixture teardown and
   plugin bookkeeping belong to the suite deadline. A child-process test carries the
   `slow` marker. The 60-second Make target covers non-test routes; a test suite keeps
   the config-owned runner deadline above and arms no route budget.
