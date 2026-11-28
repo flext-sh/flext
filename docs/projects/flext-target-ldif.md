@@ -1,5 +1,7 @@
 # FLEXT Target LDIF
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -34,28 +36,18 @@ layout. The package is a thin driver (ADR-006): all Singer runtime plumbing come
 
 ### Quality signals
 
-- Quality gates run through the selector-free workspace Make contract: `make setup`,
-  `make check`, `make tests`. From the workspace root these fan out across every declared
-  member; from within `flext-target-ldif/` they apply to this package only.
+- Follow the workspace [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the
+  active workspace/worktree root. Determine covered projects and gates from the
+  current receipts.
 - Lint, typing, and security verdicts are produced by the gates (ruff, pyrefly);
   consult the gate output rather than static claims in this page.
 
 ## Quick start
 
-Provision the environment and run gates from the workspace root:
-
-```bash
-make setup
-make check
-make tests
-```
-
-To run gates for this package only, invoke the selector-free per-project Makefile:
-
-```bash
-make -C flext-target-ldif check
-make -C flext-target-ldif test
-```
+Follow the [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+workspace/worktree root. It owns setup, convergent checking, real public runtime,
+tests, integration and revalidation. Attached members use that root dispatcher;
+a standalone checkout follows the same cycle from its own root.
 
 ## Architecture & modules
 
@@ -97,8 +89,8 @@ src/flext_target_ldif/
 - Tests live under the project `tests/` tree and run via `make tests` (selector-free
   workspace Make verb). Singer behavior is exercised through the target CLI and sink
   flow.
-- Pre-merge verification: `make check` (lint + typing + security gates) from the
-  workspace root or `make -C flext-target-ldif check` for this package only.
+- Pre-merge readiness requires that cycle's converged checks, public runtime,
+  tests and renewed evidence at the integration tip.
 
 ## Resources
 

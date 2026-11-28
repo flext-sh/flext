@@ -1,5 +1,7 @@
 # Reports & Validation Artifacts
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Key Subdirectories](#key-subdirectories)
@@ -15,7 +17,7 @@ lives there so you can trace statements in `docs/README.md` back to actual scan 
 
 - `lint-output/` – Ruff and Bandit logs that prove the quality gates the documentation
   mentions. Each subfolder is tagged by timestamp and test run ID.
-- `pytest/` and `stress-tests/` – Test runs from `make test` and the stress suite; the
+- `pytest/` and `stress-tests/` – Test runs from `make tests` and the stress suite; the
   raw JUnit files and coverage summaries live underneath.
 - `coverage-scan-20260202_144808` plus `coverage.xml` – Coverage snapshots that explain
   the coverage claims mentioned in the portal.
@@ -28,8 +30,8 @@ lives there so you can trace statements in `docs/README.md` back to actual scan 
 
 ## Keeping Reports Fresh
 
-1. Run the applicable selector-free root gates, including `make check` and `make test`,
-   before updating documentation references that claim a scan exists.
+1. Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including the
+   applicable `make check` and `make tests` receipts, before claiming a scan exists.
 2. After the run, copy the resulting artifact into `reports/` so the portal can still
    point to a real file.
 3. Link to the relevant artifact from anywhere in `docs/` when you declare a quality

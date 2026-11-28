@@ -1,5 +1,7 @@
 # Runbook — Rope-Gen Engine (owner, taxonomy, findings flow, resume)
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [1. Owner → responsibility](#1-owner-responsibility)
@@ -102,13 +104,12 @@ snapshot (input-CAS, authenticated)
    output and candidate identity.
 4. Preserve all WIP; implement only the explicitly assigned owner paths after fresh
    inspection. Coordinate overlapping changes instead of discarding them.
-5. In the coordinator's serialized window, follow the current root lifecycle:
-   `make setup` → `make check` → `make mod` → `make check` →
-   `make tests`, plus applicable build, public runtime and native documentation/link
-   validation. Source admission covers every governed repository and code tier before
-   native incremental Testmon admission. Prove repeated gen/fix/fmt are no-op,
-   exit-zero runs after the final relevant mutation; do not force a second full test
-   pass or substitute historical receipts.
+5. In the coordinator's serialized window, follow the
+   [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including applicable build,
+   public runtime and native documentation/link validation. Source admission covers
+   every governed repository and code tier before native incremental Testmon admission.
+   Prove unchanged-input convergence after the final relevant mutation; do not force
+   a second full test pass or substitute historical receipts.
 6. Stay in the current recovery cycle until the entire fleet has warning-free,
    finding-free integrated receipts. Owner repairs remain in that cycle; no historical
    exception or successful partial gate authorizes closure.
