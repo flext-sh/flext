@@ -36,7 +36,7 @@
 
 <!-- TOC END -->
 
-**Version**: 1.1  
+**Version**: 1.2  
 **Last Updated**: 2026-11-28  
 **Author**: Marlon Costa <marlon.costa@datacosmos.com.br> · Datacosmos  
 **Status**: Active
@@ -237,7 +237,7 @@ document B to document A where it makes sense contextually.
 
 ### When Removing Documentation
 
-1. **Remove the file** (or rename to `.bak` for audit trail)
+1. **Remove the file**; its committed Git history is the audit trail
 2. **Remove all links** to the deleted file
 3. **Update "Related Documentation" sections** in related files
 4. **Document the removal** in changelog or migration guide
@@ -253,15 +253,17 @@ document B to document A where it makes sense contextually.
 
 ### Automated Validation
 
-Use `flext-quality` tools for automated link validation:
+Follow [Build & Test](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
+from the active worktree root. The [documentation validation owner](documentation.md#generation-and-validation)
+requires the declared [complete check phase](../guides/make-commands.md#prerequisite-and-full-check-execution)
+for documentation validation and audit outside the commit-hook context. Primary
+admission alone does not prove documentation validation.
 
-```bash
-# Validate all links in workspace
-flext-docs validate_links --projects-root ~/flext
-
-# Check specific project
-flext-docs validate_links --projects-root ~/flext/flext-core
-```
+Use `make build` when the built documentation site is in scope, preserving the
+builder's strict mode and its native findings. Record the selected inventory and
+actual execution from native receipts for the declared workspace or independent
+project; a root command alone does not prove member coverage. Apply the same
+owning validation cycle after repairs or integration changes.
 
 ### Manual Validation Checklist
 
@@ -323,19 +325,12 @@ flext-docs validate_links --projects-root ~/flext/flext-core
 
 ### Automated Registry
 
-Consider implementing automated link registry using `flext-quality`:
-
-```python
-# Future: Automated link registry
-from flext_quality import link_registry
-
-# Register all links
-registry = link_registry.scan_workspace("~/flext")
-
-# Query links
-links_to_flext_core = registry.find_links(target="flext-core")
-broken_links = registry.find_broken_links()
-```
+The proposed registry would expose the governed link inventory, find references
+by target (for example, `flext-core`), and report broken links. Its implementation
+remains a future enhancement; the existing
+[documentation validation owner](documentation.md#generation-and-validation)
+remains the execution route. Reuse that owner's inventory and native receipts
+when this enhancement is admitted.
 
 ### Manual Registry
 

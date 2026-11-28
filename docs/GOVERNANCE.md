@@ -1,6 +1,6 @@
 # FLEXT Governance Router
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -119,7 +119,7 @@ through `make mod` and regenerate projections through `make check`.
 | ADR declaration                                                                                                  | Nearest workspace declaration                         |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | [Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)           | [Owner Routing, enforcement catalog](#owner-routing)  |
-| [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants) |
+| [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants-apply-to-every-slice) |
 | [Decisions 17 and 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Owner Routing, structural codemods](#owner-routing)  |
 
 ## Engineering Conformance Review
