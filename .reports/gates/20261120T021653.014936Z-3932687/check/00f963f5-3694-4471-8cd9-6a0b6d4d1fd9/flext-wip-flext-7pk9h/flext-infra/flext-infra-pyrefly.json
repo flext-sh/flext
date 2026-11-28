@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 556,
+      "column": 75,
+      "stop_line": 556,
+      "stop_column": 81,
+      "path": "tests/unit/validate/pytest_diag_tests.py",
+      "code": -2,
+      "name": "bad-assignment",
+      "description": "`int` is not assignable to dict value type `str`",
+      "concise_description": "`int` is not assignable to dict value type `str`",
+      "severity": "error"
+    }
+  ]
+}
