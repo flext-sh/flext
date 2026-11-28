@@ -1,0 +1,209 @@
+INFO: check: registry initialization start
+INFO: check: registry initialization complete
+INFO: check: selection start phase=primary
+INFO: check: selection complete projects=32 gates=2
+INFO: check: preparation start identity=True
+INFO: check: preparation complete projects=32
+INFO: check: prerequisite planning start projects=32
+INFO: check: prerequisite planning complete gates=2
+INFO: check: prerequisite wave start gate=lint jobs=32
+INFO: gate_executed project=flext-dbt-ldif gate=lint passed=True elapsed=0.807
+INFO: gate_executed project=flext-dbt-oracle-wms gate=lint passed=True elapsed=0.822
+INFO: gate_executed project=flext-api gate=lint passed=True elapsed=0.817
+INFO: gate_executed project=flext-db-oracle gate=lint passed=True elapsed=0.83
+2026-11-18T13:44:58.207712Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=832.04 failed=0 skipped=0 total_stages=1INFO: gate_executed project=flext-auth gate=lint passed=True elapsed=0.83
+
+2026-11-18T13:44:58.212565Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=838.14 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-ldap gate=lint passed=True elapsed=0.837
+2026-11-18T13:44:58.214594Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=839.58 failed=0 skipped=0 total_stages=1
+2026-11-18T13:44:58.211136Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=827.33 failed=0 skipped=0 total_stages=1
+2026-11-18T13:44:58.210662Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=836.05 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-oracle gate=lint passed=True elapsed=0.836
+2026-11-18T13:44:58.219587Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=844.68 failed=0 skipped=0 total_stages=1
+2026-11-18T13:44:58.221717Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=845.21 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-wip-flext-3bpcb gate=lint passed=True elapsed=0.862
+2026-11-18T13:44:58.244345Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=870.33 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-cli gate=lint passed=True elapsed=0.867
+2026-11-18T13:44:58.251209Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=876.51 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-core gate=lint passed=True elapsed=0.91
+2026-11-18T13:44:58.295885Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=920.65 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-oracle-oic gate=lint passed=True elapsed=0.469
+2026-11-18T13:44:58.695874Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=469.52 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-grpc gate=lint passed=True elapsed=0.485
+2026-11-18T13:44:58.704986Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=487.62 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-ldap gate=lint passed=True elapsed=0.494
+2026-11-18T13:44:58.715559Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=496.08 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-plugin gate=lint passed=True elapsed=0.463
+2026-11-18T13:44:58.720050Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=466.18 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-oracle-wms gate=lint passed=True elapsed=0.499
+2026-11-18T13:44:58.745374Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=499.62 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=lint passed=True elapsed=0.564
+2026-11-18T13:44:58.786310Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=563.93 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-observability gate=lint passed=True elapsed=0.575
+2026-11-18T13:44:58.799514Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=575.34 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-quality gate=lint passed=True elapsed=0.542
+2026-11-18T13:44:58.841376Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=542.63 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-ldif gate=lint passed=True elapsed=0.683
+2026-11-18T13:44:58.903901Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=683.33 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-ldap gate=lint passed=True elapsed=0.329
+2026-11-18T13:44:59.026501Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=329.48 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-ldif gate=lint passed=True elapsed=0.517
+2026-11-18T13:44:59.224016Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=517.35 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-oracle-oic gate=lint passed=True elapsed=0.507
+2026-11-18T13:44:59.234877Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=507.72 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-oracle gate=lint passed=True elapsed=0.528
+2026-11-18T13:44:59.245692Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=527.84 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-ldif gate=lint passed=True elapsed=0.494
+INFO: gate_executed project=flext-tap-oracle-wms gate=lint passed=True elapsed=0.557
+2026-11-18T13:44:59.302537Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=495.83 failed=0 skipped=0 total_stages=1
+2026-11-18T13:44:59.303334Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=556.68 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-ldap gate=lint passed=True elapsed=0.542
+2026-11-18T13:44:59.331159Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=542.77 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle gate=lint passed=True elapsed=0.508
+2026-11-18T13:44:59.353094Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=508.59 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle-oic gate=lint passed=True elapsed=0.478
+2026-11-18T13:44:59.385145Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=478.43 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle-wms gate=lint passed=True elapsed=0.425
+2026-11-18T13:44:59.455270Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=425.49 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-infra gate=lint passed=True elapsed=1.307
+2026-11-18T13:44:59.525425Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=1306.74 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tests gate=lint passed=True elapsed=0.302
+2026-11-18T13:44:59.527443Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=302.44 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-web gate=lint passed=True elapsed=0.287
+2026-11-18T13:44:59.529513Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=287.3 failed=0 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=lint
+    [OK] lint           0 errors  (0.86s)
+    [OK] lint           0 errors  (0.82s)
+    [OK] lint           0 errors  (0.83s)
+    [OK] lint           0 errors  (0.87s)
+    [OK] lint           0 errors  (0.91s)
+    [OK] lint           0 errors  (0.83s)
+    [OK] lint           0 errors  (0.84s)
+    [OK] lint           0 errors  (0.81s)
+    [OK] lint           0 errors  (0.84s)
+    [OK] lint           0 errors  (0.82s)
+    [OK] lint           0 errors  (0.48s)
+    [OK] lint           0 errors  (1.31s)
+    [OK] lint           0 errors  (0.49s)
+    [OK] lint           0 errors  (0.68s)
+    [OK] lint           0 errors  (0.56s)
+    [OK] lint           0 errors  (0.57s)
+    [OK] lint           0 errors  (0.47s)
+    [OK] lint           0 errors  (0.50s)
+    [OK] lint           0 errors  (0.46s)
+    [OK] lint           0 errors  (0.54s)
+    [OK] lint           0 errors  (0.33s)
+    [OK] lint           0 errors  (0.52s)
+    [OK] lint           0 errors  (0.53s)
+    [OK] lint           0 errors  (0.51s)
+    [OK] lint           0 errors  (0.56s)
+    [OK] lint           0 errors  (0.54s)
+    [OK] lint           0 errors  (0.49s)
+    [OK] lint           0 errors  (0.51s)
+    [OK] lint           0 errors  (0.48s)
+    [OK] lint           0 errors  (0.42s)
+    [OK] lint           0 errors  (0.30s)
+    [OK] lint           0 errors  (0.29s)
+INFO: check: prerequisite wave start gate=pyrefly jobs=32
+INFO: gate_executed project=flext-api gate=pyrefly passed=True elapsed=7.456
+2026-11-18T13:45:07.594346Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7456.18 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-auth gate=pyrefly passed=True elapsed=8.172
+2026-11-18T13:45:08.311300Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=8172.73 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-wip-flext-3bpcb gate=pyrefly passed=True elapsed=11.348
+2026-11-18T13:45:11.486458Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=11348.8 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-cli gate=pyrefly passed=True elapsed=18.962
+2026-11-18T13:45:19.101902Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=18962.6 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-db-oracle gate=pyrefly passed=True elapsed=11.111
+2026-11-18T13:45:19.423369Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=11111.34 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-ldap gate=pyrefly passed=True elapsed=10.806
+2026-11-18T13:45:22.293258Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=10805.89 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-core gate=pyrefly passed=True elapsed=16.812
+2026-11-18T13:45:24.407721Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=16812.01 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-ldif gate=pyrefly passed=True elapsed=5.91
+2026-11-18T13:45:25.012726Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=5910.01 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-oracle-wms gate=pyrefly passed=True elapsed=3.891
+2026-11-18T13:45:26.185807Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=3891.78 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-dbt-oracle gate=pyrefly passed=True elapsed=6.862
+2026-11-18T13:45:26.286081Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6861.89 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-grpc gate=pyrefly passed=True elapsed=7.779
+2026-11-18T13:45:32.188123Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7779.38 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-ldap gate=pyrefly passed=True elapsed=8.809
+2026-11-18T13:45:34.995579Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=8809.01 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-ldif gate=pyrefly passed=True elapsed=16.503
+2026-11-18T13:45:42.790058Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=16503.04 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-meltano gate=pyrefly passed=True elapsed=10.62
+2026-11-18T13:45:42.809223Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=10620.31 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-observability gate=pyrefly passed=True elapsed=8.226
+2026-11-18T13:45:43.222867Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=8226.5 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-oracle-wms gate=pyrefly passed=True elapsed=5.576
+2026-11-18T13:45:48.386443Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=5576.47 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-oracle-oic gate=pyrefly passed=True elapsed=6.494
+2026-11-18T13:45:49.285644Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6494.75 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-plugin gate=pyrefly passed=True elapsed=7.063
+2026-11-18T13:45:50.286871Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7063.41 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-ldap gate=pyrefly passed=True elapsed=7.215
+2026-11-18T13:45:56.501666Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7215.03 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-ldif gate=pyrefly passed=True elapsed=6.313
+2026-11-18T13:45:56.600483Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6312.88 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-quality gate=pyrefly passed=True elapsed=9.999
+2026-11-18T13:45:58.386136Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=9999.0 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-oracle gate=pyrefly passed=True elapsed=6.897
+2026-11-18T13:46:03.400196Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6897.43 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-oracle-oic gate=pyrefly passed=True elapsed=7.195
+2026-11-18T13:46:03.796584Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7195.36 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tap-oracle-wms gate=pyrefly passed=True elapsed=6.409
+2026-11-18T13:46:04.795850Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6409.06 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-ldap gate=pyrefly passed=True elapsed=7.145
+2026-11-18T13:46:10.545749Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7144.9 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-ldif gate=pyrefly passed=True elapsed=6.752
+2026-11-18T13:46:10.549499Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6752.13 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle gate=pyrefly passed=True elapsed=7.59
+2026-11-18T13:46:12.386890Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=7590.42 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle-oic gate=pyrefly passed=True elapsed=6.039
+2026-11-18T13:46:16.585789Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6038.98 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-target-oracle-wms gate=pyrefly passed=True elapsed=6.453
+2026-11-18T13:46:17.003179Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6452.86 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-tests gate=pyrefly passed=True elapsed=10.027
+2026-11-18T13:46:22.414578Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=10027.09 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-web gate=pyrefly passed=True elapsed=6.229
+2026-11-18T13:46:22.815674Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=6229.24 failed=0 skipped=0 total_stages=1
+INFO: gate_executed project=flext-infra gate=pyrefly passed=True elapsed=58.712
+2026-11-18T13:46:23.725755Z [info     ] pipeline_complete              [flext_cli.api.FlextCli] duration_ms=58712.29 failed=0 skipped=0 total_stages=1
+INFO: check: prerequisite wave complete gate=pyrefly
+    [OK] pyrefly        0 errors  (11.35s)
+    [OK] pyrefly        0 errors  (7.46s)
+    [OK] pyrefly        0 errors  (8.17s)
+    [OK] pyrefly        0 errors  (18.96s)
+    [OK] pyrefly        0 errors  (16.81s)
+    [OK] pyrefly        0 errors  (11.11s)
+    [OK] pyrefly        0 errors  (10.81s)
+    [OK] pyrefly        0 errors  (5.91s)
+    [OK] pyrefly        0 errors  (6.86s)
+    [OK] pyrefly        0 errors  (3.89s)
+    [OK] pyrefly        0 errors  (7.78s)
+    [OK] pyrefly        0 errors  (58.71s)
+    [OK] pyrefly        0 errors  (8.81s)
+    [OK] pyrefly        0 errors  (16.50s)
+    [OK] pyrefly        0 errors  (10.62s)
+    [OK] pyrefly        0 errors  (8.23s)
+    [OK] pyrefly        0 errors  (6.49s)
+    [OK] pyrefly        0 errors  (5.58s)
+    [OK] pyrefly        0 errors  (7.06s)
+    [OK] pyrefly        0 errors  (10.00s)
+    [OK] pyrefly        0 errors  (7.21s)
+    [OK] pyrefly        0 errors  (6.31s)
+    [OK] pyrefly        0 errors  (6.90s)
+    [OK] pyrefly        0 errors  (7.20s)
+    [OK] pyrefly        0 errors  (6.41s)
+    [OK] pyrefly        0 errors  (7.14s)
+    [OK] pyrefly        0 errors  (6.75s)
+    [OK] pyrefly        0 errors  (7.59s)
+    [OK] pyrefly        0 errors  (6.04s)
+    [OK] pyrefly        0 errors  (6.45s)
+    [OK] pyrefly        0 errors  (10.03s)
+    [OK] pyrefly        0 errors  (6.23s)
+
+-- check summary --
+Total: 32  Success: 32  Failed: 0  Skipped: 0  (89.34s)
+INFO: Reports: /home/marlonsc/flext-wip-flext-3bpcb/.reports/gates/20261118T134416.968321Z-4190270/check/1c0fc4ee-8ae3-422f-b3b6-bee5888e369b/check-report.md
+INFO:          /home/marlonsc/flext-wip-flext-3bpcb/.reports/gates/20261118T134416.968321Z-4190270/check/1c0fc4ee-8ae3-422f-b3b6-bee5888e369b/check-report.sarif

@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 122,
+      "row": 423
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-3bpcb/flext-infra/src/flext_infra/_utilities/dependencies.py",
+    "fix": null,
+    "location": {
+      "column": 89,
+      "row": 423
+    },
+    "message": "Line too long (121 > 88)",
+    "name": "line-too-long",
+    "noqa_row": 432,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  }
+]
