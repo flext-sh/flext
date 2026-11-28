@@ -1,5 +1,7 @@
 # FLEXT Make Commands
 
+<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Discover commands](#discover-commands)
@@ -51,12 +53,12 @@ The Make template owns separation of optional release and script sections and
 emits one final line feed for every profile, including an empty optional section.
 
 Named inputs describe data consumed by an operation, not an alternative supplier
-resolver or installation mode. Their presence in help does not select a partial
-operation. Workflow
+resolver or installation mode. Their presence in help does not change the declared
+defaults. Workflow
 admission requires the operation in every declared profile; optional input metadata
-must not reject a valid bare invocation. Common handlers keep their complete scope.
-The violations sweep consumes those same profile declarations and uses `check` for
-its read-only rules operation.
+must not reject a valid bare invocation. Common handlers keep their declared scope.
+The violations sweep consumes those same profile declarations and uses the
+verification phase of `check` for its rules verdict.
 
 Never infer a target, flag, or selector from historical documentation. When a required
 verb is missing or broken, repair the root dispatcher owner and rerun that verb.
@@ -92,9 +94,10 @@ route and net-negative simplification of redundant implementation without reduce
 functionality. No duplicate engine, fallback, shim, suppression or weakened
 configuration is acceptance. Apply global `make-check` and `verification-loop`:
 record command, CWD, exit, scope and original receipt; exercise the public runtime,
-run applicable lint/type/test/docs gates and prove repeated gen/fix/fmt are no-ops
-on the unchanged candidate. Later edits invalidate overlapping evidence. Root-only
-checks are not fleet proof; failures and unexecuted gates remain explicit.
+run applicable lint/type/test/docs gates and prove that repeated local `make check`
+leaves generation, repair and formatting at a fixed point on the unchanged candidate.
+Later edits invalidate overlapping evidence. Root-only checks are not fleet proof;
+failures and unexecuted gates remain explicit.
 
 ## Canonical workflow
 
@@ -124,9 +127,9 @@ Run each required operation explicitly from the workspace root:
 ```bash
 make setup
 make mod
+make check CHECK_PHASE=complete
 make build
 # Exercise the selected public consumer before the final tests.
-make check
 make tests
 ```
 
@@ -137,9 +140,9 @@ when dependency resolution needs to change, and then `make setup` to install tha
 resolution. Mutation and documentation generation finish before the final
 candidate's public runtime, checks and complete suite. `make build` packages that
 candidate; it does not replace runtime verification.
-Each standard verb executes its declared operation directly, without selectors that
-change its effect or phase. Domain commands may retain explicitly declared selectors
-interpreted by their owning registry; they never select a standard lifecycle's effect.
+Each standard verb executes its declared operation directly. `CHECK_PHASE` selects
+check's verification phase; convergence follows the invocation context. Domain
+commands retain only the selectors declared by their owning registry.
 
 ### Submodule Initialization and Hook Dispatch
 
@@ -154,11 +157,14 @@ uninitialized, at depth 1 and without recursion; submodules marked
 branch, HEAD, index, files, and local work: setup neither fetches, validates, nor
 rewrites them.
 
-`make help` is the complete live inventory. The approved common surface is
-`setup`, `upg`, `gen`, `mod`, `fix`, `fmt`, `check`, `tests`, `help`, `build` and
-`clean` ([ADR-003](../architecture/adr/003-workspace-tooling-hub-distribution.md)).
-Repository-owned product commands join it only through their declared
-extension owner. No compatibility alias preserves a retired common verb.
+`make help` is the complete live inventory. The common catalog declares `setup`,
+`upg`, `mod`, `check`, `tests`, `tests-full`, `tests-harness`, `help`, `build` and
+`clean`. Under [ADR-037](../architecture/adr/037-single-check-gate.md), generation,
+repair and formatting are internal phases of local `make check`; `gen`, `fix` and
+`fmt` are not public verbs. Repository-owned product commands join the catalog
+through `Infra.codegen.repository.extra_verbs` or the declared capability owner,
+including the release phases below. No compatibility alias preserves a retired
+common verb.
 
 The ordinary dispatcher executes each declared `pre-<verb>` hook, handler and
 `post-<verb>` hook once in local and CI contexts. CI supplies activation and its
@@ -173,8 +179,8 @@ Release operations belong to an explicitly declared product protocol.
 engine's phase enumeration. The same declaration produces their project Make
 handlers and workflow references; no duplicate `repository.extra_verbs` rows are
 required. Each handler invokes the existing release CLI directly.
-`PR_TITLE` supplies the optional plan title, `LANE_CHECKPOINT_REF` the optional
-versioning checkpoint and `INDEX=Y` the explicit package-index publication request.
+`PR_TITLE` supplies the optional plan title and `INDEX=Y` the explicit package-index
+publication request.
 Generation, checks and local builds never perform tagging or publication.
 The same full-owned catalog declaration authorizes a workflow update or its
 retirement when its profile or capability no longer applies. Both operations
@@ -183,16 +189,19 @@ publication; a fresh clone needs no machine-local history. Headers never elect
 ownership. Authored seeds are excluded from managed plans, and merge ownership
 does not authorize deleting an entire file.
 
-Documentation uses the existing documentation engine through each operation:
-`gen` produces sources, `fix` repairs, `fmt` formats, `check` validates and audits,
-and `build` produces the local site artifact. The typed documentation policy owns
-the applicable actions and report location. Sharing its engine does not authorize
-another composite public lifecycle. The first failed action retains its original
+Documentation uses the existing documentation engine: local `make check` owns the
+internal generation, repair and formatting phases; its complete verification phase
+validates and audits. `build` produces the local site artifact. The
+[check-phase contract](#prerequisite-and-full-check-execution) defines the context
+and phase selection. The typed documentation policy owns the applicable actions
+and report location. Sharing its engine does not authorize another composite public
+lifecycle. The first failed action retains its original
 exit status and emission. Reached, incomplete and not-reached phases remain
 explicit in the existing receipts; partial execution is never complete acceptance.
 
-The root `pre-gen` hook invokes the existing typed plan collector using
-`config/plan-collection.yaml`. That configuration alone authorizes collection.
+The root `pre-check` hook invokes the existing typed plan collector using
+`config/plan-collection.yaml` outside CI and commit-hook contexts (`CI=Y` and
+`CI=C`). That configuration alone authorizes collection.
 When disabled, the collector only plans retirement of its recorded manifest-owned
 outputs; the hook does not enable sources or expand ownership.
 
@@ -302,9 +311,10 @@ configuration values or fallback execution.
 
 ### Conformance, Environment, and Runtime Bindings
 
-The generated dispatcher invokes conformance checking only through `make check`
-and conformance repair only through its local convergence. Installing, generating,
-upgrading, rewriting or formatting does not implicitly run a global conformance
+The generated dispatcher invokes conformance checking through
+`make check CHECK_PHASE=complete` outside the commit-hook context, and conformance
+repair through local check convergence. Installing, generating, upgrading, rewriting
+or formatting does not implicitly run a global conformance
 check. Each operation still proves the prerequisites and effects it actually
 consumes. Native environment verification, input authentication and publication
 receipt verification remain required; they are not global conformance scans.
@@ -348,9 +358,10 @@ candidate. Upgrade consumes the current declarations and publishes resolution
 metadata and locks. Installation remains an explicit setup operation; an upgrade
 does not re-enter setup or invoke generation hooks.
 
-Runtime bindings are generated outputs. `setup` and `gen` render them from the
-declared configuration without migrating authored configuration or retiring its
-Git index entries. For tracked editor settings, `fix` owns the existing migration:
+Runtime bindings are generated outputs. The setup and generation owners render
+them from the declared configuration without migrating authored configuration or
+retiring its Git index entries. For tracked editor settings, the internal repair
+phase owns the existing migration:
 preserve the portable configuration in its declaration owner before retiring
 tracking and publishing the runtime-local binding. A binding refresh cannot
 silently authorize that source migration.
@@ -411,44 +422,51 @@ fresh-object identity; this rule does not extract new collection declarations.
 ### Formatter and Repair Partitioning
 
 The typed tooling and Make policy owns tool membership and capabilities; this guide
-does not maintain another gate matrix. `fix` applies declared repairs, `fmt` runs
-formatters and `check` performs read-only verification. A formatter does not become a
-second lint-repair path, and a repair does not repeat formatting.
+does not maintain another gate matrix. Local check convergence applies declared
+repairs in its internal `fix` phase and runs formatters in its internal `fmt` phase,
+then starts the selected read-only verification phase. A formatter does not become
+a second lint-repair path, and a repair does not repeat formatting.
 `make.fmt_gates` owns the formatter selection, including embedded Python in Markdown.
 The repair selection derives from the existing repair-capable catalog minus those
 formatters; a gate's reusable mutating implementation does not elect it for both
-public operations.
-Outside CI, a workspace root's `fmt` and `fix` run one checker process with
-`check run --scope all`: the root plus every governed member declared in
-`.gitmodules`, never one member Makefile after another (operator ruling
-2026-10-25). A gate whose tool natively accepts several project roots
-(`union_capable`, today Ruff format) runs once over the union of every project's
-targets and its findings are split back per project for the report; the other
-gates still run per project inside that single process. CI (`CI=Y`) keeps
-`--scope self` and evaluates only its own repository.
-`fix` also consumes the existing documentation repair owner for authored links,
-table-of-contents projections and fenced-code lint repairs. It prepares one selected
+internal phases. Each phase uses one checker invocation with the generated
+`GATE_SCOPE`, whose default is `self`. For a declared multi-project invocation,
+a gate whose tool natively accepts several project roots (`union_capable`, today
+Ruff format) runs once over the union of every project's targets and its findings
+are split back per project for the report; the other gates still run per project
+inside that single process. CI (`CI=Y`) keeps `--scope self` and skips the mutating
+convergence phases, as does the commit-hook context (`CI=C`).
+The internal repair phase also consumes the existing documentation repair owner
+for authored links, table-of-contents projections and fenced-code lint repairs.
+It prepares one selected
 docs bundle only to reuse its captured inputs and exact generated-output ownership;
 it does not publish that generation plan. Full generated files remain with their
 generator. A declared mixed Markdown file without an existing region compositor
 fails before any repair is published. Repairs compose against the captured bytes
 and use the existing guarded atomic writer.
 
-Each operation runs once for its selected inputs. Its own admission and publication
-checks remain necessary; they do not authorize a hidden global gate pass. Repeat only
-after relevant inputs change or to prove a fixed point. The accepted gate-clean
-contract requires templates and renderers to produce final STRICT bytes directly;
+Each internal phase runs once per convergence pass for its selected inputs. Its own
+admission and publication checks remain necessary; they do not authorize a hidden
+global gate pass. Convergence repeats the phases to prove a fixed point. The accepted
+gate-clean contract requires templates and renderers to produce final STRICT bytes directly;
 publication must not repair or format generated output afterward. Existing
 post-render cleanup is pending removal, not implementation proof.
 
 ### Prerequisite and Full Check Execution
 
-`make check` runs as one `flext-infra workspace check` process
+`make check` defaults to `CHECK_PHASE=primary`. With `CI` absent or set to its
+local token `N`, either phase first converges generation, repairs and formatting.
+The CI token `Y` and commit-hook token `C` skip that private convergence. Hooks
+retain their own declared context guards.
+
+After any convergence, one `flext-infra workspace check` process runs the selected
+verification phase
 ([ADR-004](../architecture/adr/004-generated-make-codegen-ssot-flext-infra.md)).
-Its captured checker
-first executes the declared `make.check_prerequisite_gates` across the complete
-selected composition. Ruff and Pyrefly are the prerequisites: every selected
-repository must finish both without errors before any remaining gate runs.
+The primary phase selects `make.check_prerequisite_gates` in every context; the
+current declaration contains Ruff and Pyrefly. Complete-phase checking selects the
+context's gate partition. Its captured checker runs the prerequisites present in
+that selected inventory before any remaining gates: every selected repository must
+finish its applicable prerequisites without errors.
 An interrupted or incomplete prerequisite inventory remains red. The checker retains
 each native result and runs each requested gate once; it never substitutes a sampled
 check or a separate implementation. Strict typing is repaired at the declaring owner,
@@ -456,17 +474,22 @@ with the generated lazy `__init__.py` and explicit `__all__` contract preserved.
 Read-only prerequisites share the existing bounded CLI signal wave across repositories;
 each native tool retains its own project configuration, report directory and result.
 Repairs retain their serial publication order.
-A repository with no applicable prerequisite still runs its remaining applicable
-gates. An empty execution never proves that repository's complete check passed.
+A complete-phase repository with no applicable prerequisite still runs its
+remaining applicable gates. An empty execution never proves that repository's
+complete check passed.
 The typed report retains the requested inventory and explicitly records pending
 applicability. Later gates elect their applicability after the prerequisites finish;
 that planning cannot delay the initial lint/type diagnostics or imply approval.
 
-The remaining captured gates follow, then the read-only projection verdict
-(`codegen conform --mode check`), lane census (outside CI), and documentation
-validation and audit. All remain mandatory. Under the commit-hook token only its
-declared commit-stage gates participate. A dirty or changing tree is never a check
-condition.
+Use `make check CHECK_PHASE=complete` for the remaining configured gates. Outside
+the commit-hook context, that phase then requires the read-only projection verdict
+(`codegen conform --mode check`) and documentation validation and audit. Under
+`CI=Y`, complete checking retains the CI gate partition; it does not run every
+local gate. Under `CI=C`, complete checking selects the declared commit-stage
+partition and omits projection and documentation validation. The generated commit
+hook requests `primary`, so it runs the prerequisites rather than that complete
+partition. A primary success is not evidence of complete verification. A dirty or
+changing tree is never a check condition.
 
 ### Runtime Integrity and Report Receipts
 
@@ -484,7 +507,7 @@ completed gate, retaining the requested inventory and actual executions. An inco
 inventory keeps the complete check red. Component consumers require every requested
 component and its native outcome; they cannot infer success for an unreached component.
 An overall Make exit never substitutes for a component verdict. Full health
-executes `make check` once and uses that execution's integrity results. Quick health
+acceptance requires the complete check phase's integrity results. Quick health
 selects only integrity through the existing checker CLI, preserving the original
 required/slow classification even if a later advisory check times out. Missing evidence
 is failure. Provisioned tools must have their runtime manifest declaration; an absent
@@ -512,10 +535,12 @@ The markdown standard lives once in `flext-infra/src/flext_infra/config/tooling.
   `make check`. rumdl is locked in `uv.lock`; the Mise npm backend remains
   retired (ADR-025). The amended Bun
   project contract for distributed JavaScript tools does not change this formatter.
-- `make check` validates without rewriting. Run generation before repair and
-  formatting, then repeat repair and formatting to prove a fixed point. Remaining
-  authored prose, link and heading defects are corrected at their source; generated
-  Markdown is corrected at its renderer, never by editing the projection.
+- Local `make check` converges generation, repair and formatting before its selected
+  verification phase; CI and commit-hook contexts skip that convergence. Request
+  `CHECK_PHASE=complete` for projection and documentation validation outside the
+  commit-hook context. Remaining authored prose, link and heading defects are
+  corrected at their source; generated Markdown is corrected at its renderer,
+  never by editing the projection.
 - `markdown-code` holds parseable embedded Python and doctest examples to the
   ruff-format contract; unparseable documentation fragments are prose and stay with the
   validator. Generated and provider-projected trees (`.agents`, `.claude`, `.gemini`,
@@ -595,11 +620,12 @@ not overwritten; no shared latest writer is published. Consumers of
 `u.Infra.check_report_findings` pass the explicit invocation directory printed by
 the CLI, never the shared base or an implicitly selected latest run.
 
-Root `make check` checks the root and governed members through the existing
-`--scope all` checker selection. A standalone checkout selects its own repository.
-The approved campaign uses selector-free public verbs from the workspace root.
-Missing governed-member coverage is corrected at the existing dispatcher
-owner, not through a member Makefile or a new selector.
+`make check` verifies the current declared repository, including when that
+repository is a workspace root. Its verification invocation does not implicitly
+select nested members; the local generation phase's managed-member scope is a
+different operation. Fleet coverage follows the declared orchestration and its
+receipts. Missing coverage is corrected at the existing dispatcher owner, not
+through an invented selector or manual member-Makefile fanout.
 
 The source template
 `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`, in its derived-paths
@@ -608,7 +634,7 @@ checkout rather than CWD. Attached members share the containing workspace's runt
 environment. A standalone checkout owns its runtime environment and runs
 `make <verb>` from its own root. A workspace member's dev group never declares
 `flext-infra`, so a member worktree without a containing superproject has no
-runtime supplier: its `setup`, `upg` and `lock` refuse before any effect with
+runtime supplier: its `setup` and `upg` refuse before any effect with
 exit 2 and point to a workspace-shaped lane that attaches the member.
 Manifest exclusions remain authoritative. Generated Make surfaces and documentation
 are changed at their template or configuration owner, then regenerated with `make check`.
@@ -669,9 +695,9 @@ their journal-backed artifact batches, including unchanged outputs, actual effec
 targets, pending effects and source/output identities. Repeated generation must have no
 relevant artifact effects; routine receipt/archive publication is evidence, not source
 drift. An exit-zero invocation or a sample of unchanged files is insufficient: bounded
-observations do not cover every generated artifact. Repeated `mod`, `fix`
-and `fmt` also require zero relevant effects. Generated projections are
-gate-clean by construction (ADR-028
+observations do not cover every generated artifact. Repeated `mod` and the
+internal repair and formatting phases also require zero relevant effects.
+Generated projections are gate-clean by construction (ADR-028
 [Decision 8](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
 one `make check` is green and a second `make check`
 changes no byte, with zero post-adjustment, manual or automated — the engine never
