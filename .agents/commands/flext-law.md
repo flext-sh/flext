@@ -21,7 +21,7 @@ affected documentation, tracker, skill, rule and command owners through root
 before implementation; consultation alone does not align a stale execution plan.
 Apply the operator's specification-preservation requirement in root `AGENTS.md`:
 present evidence and impacts and obtain an explicit operator decision before any
-simplification, reduction or deviation. For `gen`/`mod`, compose
+simplification, reduction or deviation. For declaration projection and `make mod`, compose
 [ADR-018](../../docs/architecture/adr/018-generator-declarations.md), including its
 2026-10-29 error-handling and 2026-11-01 pure-projection amendments, with
 `~/agents/rules/runtime/atomic-effects.md` for the current cooperative publication,
@@ -30,9 +30,12 @@ and verification separately.
 Source validation, generated publication and installed consumption remain separate
 receipts under the existing verification owner.
 
-`make gen` uses the existing typed AST declaration projection without Rope,
-source moves, consumer rewrites or semantic convergence. Its complete invocation
-must finish below twenty seconds; typed stage budgets remain configuration-owned.
+The declaration-projection phase within local `make check` uses the existing
+typed AST inventory without Rope, source moves, consumer rewrites or semantic
+convergence. That phase must finish below twenty seconds; typed stage budgets
+remain configuration-owned. Under [ADR-037](../../docs/architecture/adr/037-single-check-gate.md),
+local check converges generation, repair and formatting before running the gates;
+CI check is verify-only. The projection-phase budget does not bound the whole check.
 `make mod` retains native Rope for semantic discovery and refactoring and reuses
 the same projection contracts and publisher. Preserve functionality and existing
 class/member shapes while reducing coupling and the execution chain through
