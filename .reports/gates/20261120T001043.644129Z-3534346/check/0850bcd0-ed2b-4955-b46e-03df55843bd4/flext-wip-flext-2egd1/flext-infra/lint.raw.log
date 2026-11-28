@@ -1,0 +1,97 @@
+[
+  {
+    "cell": null,
+    "code": "C901",
+    "end_location": {
+      "column": 29,
+      "row": 2590
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 2590
+    },
+    "message": "`_facade_owner_prefix` is too complex (11 > 10)",
+    "name": "complex-structure",
+    "noqa_row": 2590,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/complex-structure"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 26,
+      "row": 2632
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 2632
+    },
+    "message": "`for` loop variable `start` overwritten by assignment target",
+    "name": "redefined-loop-name",
+    "noqa_row": 2632,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-loop-name"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 26,
+      "row": 2634
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 2634
+    },
+    "message": "`for` loop variable `start` overwritten by assignment target",
+    "name": "redefined-loop-name",
+    "noqa_row": 2634,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-loop-name"
+  },
+  {
+    "cell": null,
+    "code": "PLW2901",
+    "end_location": {
+      "column": 22,
+      "row": 2637
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 2637
+    },
+    "message": "`for` loop variable `start` overwritten by assignment target",
+    "name": "redefined-loop-name",
+    "noqa_row": 2637,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-loop-name"
+  },
+  {
+    "cell": null,
+    "code": "PLR0914",
+    "end_location": {
+      "column": 31,
+      "row": 2651
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 2651
+    },
+    "message": "Too many local variables (16 > 15)",
+    "name": "too-many-locals",
+    "noqa_row": 2651,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-locals"
+  }
+]

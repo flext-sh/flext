@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "PLR0914",
+    "end_location": {
+      "column": 31,
+      "row": 2671
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-2egd1/flext-infra/src/flext_infra/_utilities/facade_components.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 2671
+    },
+    "message": "Too many local variables (16 > 15)",
+    "name": "too-many-locals",
+    "noqa_row": 2671,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-locals"
+  }
+]

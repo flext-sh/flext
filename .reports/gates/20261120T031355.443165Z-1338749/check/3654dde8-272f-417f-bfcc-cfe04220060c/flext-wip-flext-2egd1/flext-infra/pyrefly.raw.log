@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 82,
+      "column": 18,
+      "stop_line": 82,
+      "stop_column": 42,
+      "path": "tests/unit/test_cli_repository_root_contract.py",
+      "code": -2,
+      "name": "missing-attribute",
+      "description": "Object of class `ResultCommandRoute` has no attribute `resolved_model_cls`",
+      "concise_description": "Object of class `ResultCommandRoute` has no attribute `resolved_model_cls`",
+      "severity": "error"
+    }
+  ]
+}
