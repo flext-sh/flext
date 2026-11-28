@@ -150,6 +150,12 @@ Source, generated consumers, runtime proof and integration remain separate state
     check acceptance are distinct typed workflow phases; neither substitutes for
     the other. Repeated full runs, cache resets and deadline inflation do not
     resolve slowness; profile and repair the causal owner.
+   A project can elect its independently prepared private checkout in effective
+   pytest tooling. The existing Make and systemd admission precedes fixture
+   election. That checkout owns its native Testmon database and sidecars.
+   Setup qualifications bind the current issuer revision and native tool
+   roles. The suite receives authenticated read-only Git and runtime inputs.
+   Every admitted worker contributes to complete incremental accounting.
 7. **One original evidence owner.** Both admission phases use the existing native
    checker, capture, diagnostic and publisher primitives. Declare their gate sets
    and dependencies once in typed workflow policy. Source admission covers every
