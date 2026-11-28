@@ -1,6 +1,6 @@
 # Documentation Standards
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -87,7 +87,7 @@ See [Python docstring standards](docstrings/PEP257-GOOGLE-RUFF.md).
 ## Generation and validation
 
 There is no common `docs` verb. Authored documentation and generator changes follow
-the [root validation cycle](../../AGENTS.md#build--test), starting with setup.
+the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), starting with setup.
 Local `make check` owns generation, repair and formatting; documentation validation
 and audit use its declared
 [complete phase](../guides/make-commands.md#prerequisite-and-full-check-execution).

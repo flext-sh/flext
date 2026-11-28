@@ -1,6 +1,6 @@
 # Roadmap
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -42,7 +42,7 @@ evidence and do not define the resume or execution route.
 ## Runtime status
 
 Fleet stability on `0.12.0-dev` is **unproved** as of this recovery update. The
-canonical [root validation cycle](../../AGENTS.md#build--test) owns operation order,
+canonical [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) owns operation order,
 applicable public runtime, native documentation/link validation and unchanged-input
 convergence proof. No new cycle starts before
 warning-free and finding-free fleet receipts on the published integrated SHAs. Later

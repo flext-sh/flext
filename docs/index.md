@@ -1,6 +1,6 @@
 # FLEXT Documentation Index
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -67,7 +67,7 @@ topology and environments and
 [ADR-004](architecture/adr/004-generated-make-codegen-ssot-flext-infra.md) for
 Make/codegen ownership.
 
-Follow the [root validation cycle](../AGENTS.md#build--test) from the active
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
 worktree root, including applicable public runtime and native documentation/link
 validation. It owns the operation order and unchanged-input convergence proof.
 These are requirements, not green receipts; see the

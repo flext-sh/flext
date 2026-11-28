@@ -1,6 +1,6 @@
 # Performance Profiling Standard
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -52,7 +52,7 @@ change.
 
 ## Canonical validation
 
-Follow the [root validation cycle](../../AGENTS.md#build--test), including setup,
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including setup,
 unchanged-input convergence and the real performance measurement before final tests.
 
 Do not invoke profilers, test runners, or other underlying tools directly. Do not add

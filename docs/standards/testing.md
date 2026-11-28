@@ -1,6 +1,6 @@
 # Testing Standards
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -120,7 +120,7 @@ FLEXT configuration, owns them.
 
 ## Canonical execution
 
-Follow the [root validation cycle](../../AGENTS.md#build--test) from the active
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
 worktree root. `make tests` uses persistent native Testmon selection; an explicitly
 required `make tests-full` executes the complete applicable population once and
 records it under the incremental Testmon environment, without a preliminary run

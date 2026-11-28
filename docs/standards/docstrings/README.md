@@ -1,6 +1,6 @@
 # FLEXT Python Docstring Standards
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -31,7 +31,7 @@ documentation never duplicates that registry.
 ## Canonical validation
 
 Run documentation and code validation through the
-[root validation cycle](../../../AGENTS.md#build--test) from the active worktree
+[root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active worktree
 root. It owns setup, unchanged-input convergence, public runtime, tests and integration.
 
 Do not invoke Ruff or another underlying tool directly. Do not add undeclared

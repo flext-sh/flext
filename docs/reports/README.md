@@ -1,6 +1,6 @@
 # Reports & Validation Artifacts
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -30,7 +30,7 @@ lives there so you can trace statements in `docs/README.md` back to actual scan 
 
 ## Keeping Reports Fresh
 
-1. Follow the [root validation cycle](../../AGENTS.md#build--test), including the
+1. Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including the
    applicable `make check` and `make tests` receipts, before claiming a scan exists.
 2. After the run, copy the resulting artifact into `reports/` so the portal can still
    point to a real file.
