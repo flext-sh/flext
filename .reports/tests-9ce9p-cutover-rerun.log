@@ -1,0 +1,74 @@
+gate admission: tests waiting, position 2, capacity 2, holders: gen pid 40149 /home/marlonsc/ai-hub-wip-aihub-972ki, gen pid 77444 /home/marlonsc/flext/flext-infra
+gate admission: tests waiting, position 1, capacity 2, holders: gen pid 77444 /home/marlonsc/flext/flext-infra, tests pid 88938 /home/marlonsc/flext-wip-flext-mq6gs/flext-infra
+gate admission: tests admitted
+INFO: pytest run receipt: /home/marlonsc/flext-wip-flext-9ce9p/flext-infra/.reports/tests/20261118T235837.193824Z-129223
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- /home/marlonsc/flext-wip-flext-9ce9p/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+benchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+Using --randomly-seed=1409655532
+rootdir: /home/marlonsc/flext-wip-flext-9ce9p/flext-infra
+configfile: pyproject.toml
+plugins: flext-tests-0.12.0, hypothesis-6.170.15, anyio-4.16.0, platformdirs-4.14.5, asyncio-1.4.1.post1, benchmark-5.3.1, cov-7.1.0, markdown-docs-0.9.2, randomly-5.0.0, reportlog-1.0.0, timeout-2.4.0, xdist-3.8.0, singer-sdk-0.54.9, flext-infra-0.12.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 2.0s
+timeout method: signal
+timeout func_only: True
+created: 4/4 workers
+4 workers [35 items]
+
+scheduling tests via LoadScopeScheduling
+
+tests/unit/codemod/test_private_import_cutover.py::TestsFlextInfraPrivateImportCutover::test_installed_facade_bases_follow_declaration_scope[qualified-module-base] 
+[gw0] [  2%] FAILED tests/unit/codemod/test_private_import_cutover.py::TestsFlextInfraPrivateImportCutover::test_installed_facade_bases_follow_declaration_scope[qualified-module-base] 
+
+======================================================= FAILURES =======================================================
+___ TestsFlextInfraPrivateImportCutover.test_installed_facade_bases_follow_declaration_scope[qualified-module-base] ____
+[gw0] linux -- Python 3.13.17 /home/marlonsc/flext-wip-flext-9ce9p/.venv/bin/python
+tests/unit/codemod/test_private_import_cutover.py:434: in test_installed_facade_bases_follow_declaration_scope
+    edits = self._edits(tmp_path, sources, consumer, statement)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/codemod/private_import_cutover_support.py:158: in _edits
+    planned = cls._plan(tmp_path, sources, consumer_path, *private_imports)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/codemod/private_import_cutover_support.py:134: in _plan
+    return u.Infra.plan_semantic_cutover(
+src/flext_infra/_utilities/_semantic_cutover/base.py:80: in plan_semantic_cutover
+    attempt = r.safe(
+../flext-core/src/flext_core/_result/composition.py:201: in wrapper
+    return cls._create_success(func(*args, **kwargs))
+                               ^^^^^^^^^^^^^^^^^^^^^
+src/flext_infra/_utilities/_semantic_cutover/base.py:144: in _plan_semantic_cutover_phase
+    return cls._plan_selected_phase_dispatch(
+src/flext_infra/_utilities/_semantic_cutover/base.py:342: in _plan_selected_phase_dispatch
+    return factory()
+           ^^^^^^^^^
+src/flext_infra/_utilities/_semantic_cutover/base.py:319: in <lambda>
+    cls._plan_private_imports(
+src/flext_infra/_utilities/_semantic_cutover/private_imports.py:495: in _plan_private_imports
+    specs, direct_specs, facades = cls._private_import_references(
+src/flext_infra/_utilities/_semantic_cutover/private_imports.py:438: in _private_import_references
+    specs, direct_specs = cls._finding_import_specs(
+src/flext_infra/_utilities/_semantic_cutover/private_imports.py:401: in _finding_import_specs
+    raise ValueError(msg)
+E   ValueError: no public facade exposes cross-owner private import lexical_sample._private.Target in /home/marlonsc/tmp/pytest-of-marlonsc/pytest-14063/popen-gw0/test_installed_facade_bases_fo0/consumer/src/consumer/service.py
+------------------------------------------------- Captured stdout call -------------------------------------------------
+INFO: rope: opening workspace at /home/marlonsc/tmp/pytest-of-marlonsc/pytest-14063/popen-gw0/test_installed_facade_bases_fo0
+INFO: rope: workspace ready in 0.22s
+- generated xml file: /home/marlonsc/flext-wip-flext-9ce9p/flext-infra/.reports/tests/20261118T235837.193824Z-129223/junit.xml -
+- generated report log file: /home/marlonsc/flext-wip-flext-9ce9p/flext-infra/.reports/tests/20261118T235837.193824Z-129223/events.jsonl -
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+================================================= slowest 25 durations =================================================
+
+(3 durations < 2s hidden.)
+=============================================== short test summary info ================================================
+FAILED tests/unit/codemod/test_private_import_cutover.py::TestsFlextInfraPrivateImportCutover::test_installed_facade_bases_follow_declaration_scope[qualified-module-base]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! xdist.dsession.Interrupted: stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+================================================== 1 failed in 4.48s ===================================================
+pytest suite: raw_return_code=2 timed_out=False forwarded_signal=None; receipt=/home/marlonsc/flext-wip-flext-9ce9p/flext-infra/.reports/tests/20261118T235837.193824Z-129223/suite-outcome.json
+Reports: /home/marlonsc/flext-wip-flext-9ce9p/flext-infra/.reports/tests/20261118T235837.193824Z-129223
+❌ Failed to execute CLI application: CLI exited with code 2
+   [OPERATION_ERROR]

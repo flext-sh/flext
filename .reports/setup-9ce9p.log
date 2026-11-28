@@ -1,0 +1,62 @@
+mise by @jdx – installing 12 tools
+mise ⇢ aqua:boyter/scc@4.1.0           2ms · already installed
+mise ⇢ taplo@0.10.0                    4ms · already installed
+mise ⇢ github:direnv/direnv@2.38.2    4ms · already installed
+mise ⇢ aqua:ast-grep/ast-grep@0.51.1  4ms · already installed
+mise ⇢ github:jdx/mise@2026.10.3      5ms · already installed
+mise ⇢ python@3.13.17                 5ms · already installed
+mise ⇢ gitleaks@8.30.1                5ms · already installed
+mise ⇢ github:qltysh/qlty@0.668.0     3ms · already installed
+mise ⇢ aqua:j178/prek@0.5.10          1ms · already installed
+mise ⇢ github:kucherenko/jscpd@5.4.2  2ms · already installed
+mise ⇢ uv@0.13.7                      6ms · already installed
+mise ⇢ github:microsoft/waza@0.40.1   2ms · already installed
+mise ████████████████ 12/12 · installed 0 tools · 12 already installed in 15ms
+setup: mise 2026.10.3 provisioning complete
+setup: entering lifecycle (submodules, environment, hooks) make=/home/marlonsc/.local/share/mise/installs/conda-make/4.4.1/bin/make
+   Building flext-infra @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-infra
+   Building flext-cli @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-cli
+   Building flext-core @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-core
+      Built flext-cli @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-cli
+      Built flext-core @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-core
+      Built flext-infra @ file:///home/marlonsc/flext-wip-flext-9ce9p/flext-infra
+Prepared 3 packages in 908ms
+Uninstalled 3 packages in 1ms
+Installed 3 packages in 4ms
+ ~ flext-cli==0.12.1 (from file:///home/marlonsc/flext-wip-flext-9ce9p/flext-cli)
+ ~ flext-core==0.12.1 (from file:///home/marlonsc/flext-wip-flext-9ce9p/flext-core)
+ ~ flext-infra==0.12.1 (from file:///home/marlonsc/flext-wip-flext-9ce9p/flext-infra)
+setup: /home/marlonsc/flext-wip-flext-9ce9p/.venv synchronized with uv.lock
+[0mdirenv: loading ~/flext-wip-flext-9ce9p/.envrc
+setup: installed pre-commit hook section at /home/marlonsc/flext/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-api/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-auth/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-cli/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-core/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-db-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-dbt-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-dbt-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-dbt-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-dbt-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-grpc/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-infra/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-meltano/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-observability/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-plugin/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-quality/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tap-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tap-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tap-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tap-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tap-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-target-ldap/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-target-ldif/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-target-oracle/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-target-oracle-oic/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-target-oracle-wms/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-tests/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/worktrees/flext-wip-flext-9ce9p/modules/flext-web/hooks/pre-commit
