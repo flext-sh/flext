@@ -126,12 +126,11 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - Each package has one thin `api.py` MRO facade and one simple generated root
   `__init__.py` with automatic lazy public exports. Custom import routers, eager
   alternatives, compatibility aliases, and duplicate facades are forbidden.
-- The project and its runtime work 100% of the time: one active slice completes
-  `gen` → `fmt` → `fix` → `mod` → `check` → `tests` in every touched repository,
-  runtime proof and the integration merge before anything else starts; nothing is
-  skipped, deferred or parked; red or incomplete work is never committed, tested or
-  pushed except to a preservation ref outside the working and integration branches
-  (ADR-029; root `AGENTS.md` contract item 9).
+- One active slice completes the root [Build & Test cycle](../../../AGENTS.md#build--test)
+  in every affected repository, including real runtime and qualified integration,
+  before another slice starts. Fix every red gate at its owner. Keep authorized
+  WIP published on its lane and PR while executing; publication does not establish
+  readiness or completion (ADR-029; root `AGENTS.md` contract item 9).
 - A removed or renamed public signature that still has consumers follows the
   deprecated-signature window (ADR-028 Decision 7; tracker memory
   `operator-ruling-2026-10-24-deprecated-signature-window`). It stays a marked
@@ -261,8 +260,10 @@ sequence. Implementation approval is separate from this documentation slice,
 which executes no runtime, gates or distribution and proves no runtime readiness.
 Universal rules and skills remain authored in `~/agents/`, not installed projections.
 
-The approved native-bootstrap target uses one root uv workspace, with declared
-submodules checked out in root CI and noneditable installation there. Locks follow
+The approved native-bootstrap target and local/CI installation modes follow
+[ADR-038](../../../docs/architecture/adr/038-reproducible-setup-runtime.md) and the
+root [Build & Test contract](../../../AGENTS.md#build--test); implementation and
+rollout still require their own acceptance. Locks follow
 ADR-030 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`,
 superseding the earlier root-only lock decision): member `uv.lock` and `mise.lock`
 are kept and formed by each member, the workspace lock is their composition, only

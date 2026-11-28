@@ -243,13 +243,11 @@ long-running WIP in the rig checkout.
   superproject environment, so a newer FLEXT owner revision moves the workspace lock
   through `make upg` first (ADR-003 Decision 5, ADR-030,
   `flext-infra/docs/guides/execution-context.md#runtime-environment`).
-- Transition (operator answer, "Converge in place, then return"): each repository's
-  existing WIP is finished in place until its commit-stage gates pass. It is then
-  committed on a lane branch (`git switch -c front/<repository>-<date>` carries the
-  WIP, so nothing is discarded) and pushed to a `preserve/*` ref. A `preserve/*`
-  branch is never merged into an integration branch: its content lands only through
-  a validated lane cut from the tip. Only then does the
-  checkout return to the `0.12.0-dev` tip. A consumer that installs this rig editable
+- Keep existing WIP on its owning lane and publish it with the branch and PR current
+  against integration, as required by the [Build & Test cycle](#build--test).
+  Preservation does not qualify a candidate for integration; complete its gates
+  and real runtime proof before landing. The rig receives the qualified integration
+  tip. A consumer that installs this rig editable
   (`make setup FLEXT=<path>`) is told before each return and re-pins in lockstep.
 - Dirty, changing, or concurrent Git state is never a prerequisite blocker for
   execution, validation, or evidence. Preserve compatible contributions, reread
@@ -353,19 +351,14 @@ These standards override conflicting completion shortcuts.
    operator before any simplification, reduction or deviation, and obtaining an
    explicit decision. A red gate, timeout or implementation difficulty grants no
    permission to change the specification.
-9. **Always working; one complete cycle at a time** (operator order 2026-10-24,
-   tracker memories `operator-order-2026-10-24-always-working-never-skip-phase`
-   and `operator-order-2026-10-24-no-incomplete-pushes`). The project and its
-   runtime work 100% of the time. Only one slice is active. It completes the full
-   cycle before anything else starts: `gen` → `fmt` → `fix` → `mod` → `check` →
-   `tests` in every repository it touches, real runtime proof, commit, push, and
-   merge to the integration branch. A phase never begins while another is
-   incomplete. Nothing is skipped, deferred or parked "for a later wave", and a red
-   found is fixed immediately at its owner. Incomplete or red code never reaches a
-   published or integration line: it is committed only on a lane branch and pushed
-   only to a `preserve/*` ref ("Rig and Lane Contract"), which is never publication
-   or integration evidence. An explanation of why something was not finished does
-   not replace finishing it.
+9. **Always working; one complete cycle at a time.** The project and its runtime
+   remain working. One active slice completes the operator-approved
+   [Build & Test cycle](#build--test) in every affected repository, including real
+   runtime and qualified integration, before another slice starts. Nothing is
+   skipped, deferred or parked; fix every red gate at its owner. Keep authorized
+   WIP committed and published on its lane with the branch and PR current against
+   integration. WIP publication does not establish readiness or completion; an
+   explanation of missing work does not replace finishing it.
 
 Apply these standards through fix, forward, adopt, and collaborate. The Rig and
 Lane Contract remains mandatory: dirty or changing Git state is not a defect
@@ -858,8 +851,8 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Root `pyproject.toml`** uses that catalog's managed merge policy. Tool configuration
   comes from the packaged `codegen.yaml` and `tooling.yaml` owners; authored dependency
   declarations and other preserved sections remain with their own source. `upg` writes
-  resolution metadata and locks, setup installs them, and gen publishes its declared
-  projections. Do not merge or hand-repair a managed projection.
+  resolution metadata and locks, setup installs them, and local `make check`
+  publishes its declared projections. Do not merge or hand-repair a managed projection.
 - **Declaration layers are pure data:**
   models/protocols/constants/typings/settings/config carry ZERO methods (only Pydantic
   Field/validators/computed_field). Behavior lives only in `u`; services, `api`,
@@ -977,22 +970,24 @@ CLI + pytest plugin, **never imported at runtime**.
     mod use the same framework, code and rules; only the functions change"; "gen and mod
     do different things … neither is a prerequisite of the other"; "one path only, no
     fallback"; epic `flext-lqfqo`):
-    - `check`, `gen` and `mod` share one pipeline: capture, classification, relocation,
-      module shape, layer zero, orchestrators, projection, the import law, rendering,
-      validation and atomic publication. `check` reports, `gen` scaffolds or conforms
-      with the same engine, templates and source, and `mod` refactors; each verb alone
-      reaches its fixed point.
+    - Check's convergence phases and admitted `mod` share one pipeline: capture,
+      classification, relocation, module shape, layer zero, orchestrators,
+      projection, the import law, rendering,
+      validation and atomic publication. Local `make check` scaffolds, conforms,
+      repairs and formats through its existing owners before verification; CI is
+      verify-only. `mod` refactors through the same engine and reaches its own
+      fixed point. ADR-037 owns the public command surface.
     - Each law is owned by exactly one stage or generalized rule, perfected with
       fixtures and the native test; duplicates, fallbacks and compatibility paths are
       exterminated without a remaining reference.
-    - `refactor mod --laws <set>` is the diagnostic and repair route for one law; the
-      import law always runs. A selector-free `make mod` runs the complete active
-      catalog to its fixed point; selection only narrows the focus (operator decision
-      2026-11-07, tracker key `operator-decision-2026-11-07-bare-mod-all-laws`).
+    - Admitted semantic refactoring uses `make mod` with the current native
+      `LAWS` or `RULES` selection; the import law remains part of its pipeline.
+      The bounded public-CLI exception and standard cycle are owned by
+      [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
       generator and engine owners plus their fixtures.
-    - Until make is repaired and validated, lint verdicts come from direct `ruff` and
-      `pyrefly`.
+    - Lint and type verdicts come from the canonical check. Repair a broken Make
+      route at its owner; do not substitute direct `ruff` or `pyrefly` commands.
     - The operator and the approved plan rank above superseded ADR text.
   - Static violation detection lives only in flext-infra's declarative rule catalog.
     Violations are banned and fixed, never waived. Current state (2026-10-24): flext-core
@@ -1048,7 +1043,8 @@ CLI + pytest plugin, **never imported at runtime**.
       any package; the import law calculates that placement.
     - Declared as one authored letter-binding rule in flext-infra's rule catalog
       (`config/rules/**`; no rule is generated) over facts the engine computes, and
-      executed for `check`, `gen` and `mod`; it claims ENFORCE-003, ENFORCE-051 and
+      executed by check, its declaration-projection phase and admitted mod; it claims
+      ENFORCE-003, ENFORCE-051 and
       ENFORCE-080, and ai-hub's hooks consume the same catalog ([ADR-028 Decision 10](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
       epic `flext-lqfqo`).
   - **Imports are lazy, maximally and without exception: nothing loads until it is
@@ -1167,8 +1163,9 @@ CLI + pytest plugin, **never imported at runtime**.
   public signature that still has consumers goes through the deprecated-signature
   window above. Everything else superseded is removed in the same cycle.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
-  every violation fix is produced by flext-infra through `gen`, `upg`, `mod`, `fix`
-  or `fmt` — a catalog rule with a `fix:`, a generator or a fixer — applied to every
+  every violation fix is produced by flext-infra through the owning phase of
+  `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
+  a `fix:`, a generator or a fixer — applied to every
   occurrence in every project. A manual edit is the exception of the exception, only
   for a genuinely unique case that no rule, generator or fixer can express, and the
   reason is stated in the commit. A recurring shape fixed by hand is a defect: write

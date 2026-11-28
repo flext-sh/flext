@@ -8,7 +8,7 @@ description: >
   refactoring, code edits, or workspace sync outside ai-hub wip.
 license: MIT
 metadata:
-  version: "3.1"
+  version: "3.2"
   updated: "2026-11-28"
   author: "Marlon Costa <marlon.costa@datacosmos.com.br>"
 ---
@@ -37,7 +37,8 @@ entry point. It does not own the WIP lifecycle.
 - One Bead, one branch, one worktree, one PR.
 - Fix at cause; no suppressions, fallbacks, shims, or mocked owners.
 - Merge commit; ADR-0038 administrative landing is integration approval.
-- Never use flext-infra or Make for workspace sync, cleanup, PR validation, or RCA.
+- Workspace sync, cleanup, PR lifecycle and RCA evidence capture belong to AI Hub.
+  Their quality gates remain the native `make check` and `make tests` owners.
 
 ## References
 

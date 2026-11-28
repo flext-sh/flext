@@ -1,6 +1,6 @@
 # Testing
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -197,9 +197,12 @@ the invocation context's gate partition and, outside the commit-hook context,
 adds projection and documentation validation. Local convergence and the CI/commit
 boundaries follow the [check-phase contract](make-commands.md#prerequisite-and-full-check-execution).
 
-The checker evaluates the current declared repository. An omitted project selection
-never expands to nested members; a root without project metadata fails even if it
-contains declared members. Fleet orchestration invokes each repository's own lifecycle.
+The lower-level checker resolves `scope=self` with no project selection to the
+current declared repository; a root without project metadata fails even if it
+contains declared members. The public `make check` route explicitly captures
+`scope=all`, including governed members. The
+[workspace scope contract](make-commands.md#workspace-vs-member-scope-dispatch)
+separates that inventory from projection and documentation scopes.
 
 Conformance can explicitly select multiple repository owners for one generation
 transaction. Lazy-init opens a separate Rope index for each selected owner and combines

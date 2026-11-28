@@ -16,8 +16,8 @@
    re-prove the integrated revision at its real entry point. Keep authorized WIP
    published while executing; publication alone does not establish readiness or
    completion.
-5. **Boundary**: never use `flext-infra` or the Makefile for workspace sync, worktree
-   cleanup, PR validation or RCA capture.
+5. **Boundary**: AI Hub owns workspace sync, worktree cleanup, PR lifecycle and RCA
+   evidence capture; `make check` and `make tests` remain their native quality gates.
 6. **Contracts**: `docs/guides/wip-session-workflow.md` and `docs/worktrees.md` in
    `ai-hub` own the full lifecycle and placement rules.
    [ADR-037](../../../../docs/architecture/adr/037-single-check-gate.md) owns the
