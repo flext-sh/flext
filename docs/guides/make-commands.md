@@ -1,6 +1,6 @@
 # FLEXT Make Commands
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -103,9 +103,9 @@ failures and unexecuted gates remain explicit.
 
 ### Bootstrap and Member Lock Composition (ADR-030)
 
-The approved `flext-0029c` native-bootstrap target uses one root uv workspace in
-local execution and root CI; CI checks out declared submodules and installs
-noneditable. Locks follow
+The approved `flext-0029c` native-bootstrap target and local/CI installation modes
+follow [ADR-038](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/038-reproducible-setup-runtime.md);
+implementation and rollout still require their own acceptance. Locks follow
 [ADR-030](../architecture/adr/030-member-locks-composition-upg-guard.md) (tracker
 memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`, superseding the
 earlier root-only lock decision): member `uv.lock` and `mise.lock` are kept and
@@ -122,56 +122,29 @@ the general workflow below remains unchanged outside that task.
 
 ### Standard Lifecycle Sequence
 
-Run setup and local convergence explicitly from the workspace root:
-
-```bash
-make setup
-make check
-```
-
-Bare `make check` runs the primary phase. If it changes relevant inputs, repeat
-`make setup` and `make check` until the candidate is stable. Complete acceptance
-remains a separate requirement: when required, run its declared phase explicitly.
+Follow the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
+from the active worktree root. It owns setup, two successive no-change checks,
+public runtime, tests, WIP publication, integration-tip merges and revalidation.
+Bare `make check` runs the primary phase. Complete acceptance remains a separate
+requirement: when required, run its declared phase explicitly.
 
 ```bash
 make check CHECK_PHASE=complete
 ```
 
-If that phase changes inputs, repeat setup and the applicable check phases before
-continuing. A primary check does not prove complete acceptance. On the stable
-candidate, build the applicable artifacts, exercise the selected public consumer,
-then run native tests:
-
-```bash
-make build
-# Exercise the selected public consumer before the final tests.
-make tests
-```
-
-Record the candidate in Git through the configured commit hook, then refresh and
-merge the current integration tip without rewriting history:
-
-```bash
-git fetch origin
-git merge --no-ff origin/0.12.0-dev
-make check
-```
-
-If the merge or check changes relevant inputs, renew setup, the applicable check
-phases, artifact builds, public runtime proof and tests for the resulting candidate.
-Earlier receipts do not validate changed inputs. The typed Make policy retains
-ownership of the declared phases and gates.
+If that phase or an integration merge changes inputs, return to the owning cycle
+and renew its affected receipts. A primary check does not prove complete acceptance.
+The typed Make policy retains ownership of the declared phases and gates.
 
 Local `check` converges generation, repair and formatting before verifying its
 declared phase. When structural
 modification is required, invoke `make mod` after setup and before primary admission
 with a `LAWS` or `RULES` selection declared by its registry. It publishes the
 dependent projections required by its own change.
-Run `make upg` explicitly
-when dependency resolution needs to change, and then `make setup` to install that
-resolution. Mutation and documentation generation finish before the final
-candidate's public runtime, checks and complete suite. `make build` packages that
-candidate; it does not replace runtime verification.
+Run `make upg` only when dependency resolution needs to change, then `make setup`
+to install that resolution and resume the cycle. Mutation and documentation
+generation finish before final runtime and test proof. `make build` packages an
+artifact when the active acceptance requires it; it does not replace runtime proof.
 Each standard verb executes its declared operation directly. `CHECK_PHASE` selects
 the verification phase declared by the typed workflow; convergence follows the
 invocation context. It does not select another operation. Domain commands retain

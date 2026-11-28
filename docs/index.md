@@ -1,5 +1,7 @@
 # FLEXT Documentation Index
 
+<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Quick Start](#quick-start)
@@ -65,11 +67,10 @@ topology and environments and
 [ADR-004](architecture/adr/004-generated-make-codegen-ssot-flext-infra.md) for
 Make/codegen ownership.
 
-Run the standard lifecycle from the active workspace root: `make setup` → `make check` →
-`make mod` → `make check` →
-`make test` → `make build`, followed by applicable public runtime and native
-documentation/link validation. Repeated gen/fix/fmt must be no-op, exit-zero runs on the
-unchanged candidate. These are requirements, not green receipts; see the
+Follow the [root validation cycle](../AGENTS.md#build--test) from the active
+worktree root, including applicable public runtime and native documentation/link
+validation. It owns the operation order and unchanged-input convergence proof.
+These are requirements, not green receipts; see the
 [stabilization runbook](ways-of-working/stabilization-checkpoint-0.12.md).
 
 Beads records execution state, not runtime truth. Local/private plans remain session
