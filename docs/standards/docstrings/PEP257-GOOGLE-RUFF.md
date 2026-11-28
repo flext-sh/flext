@@ -1,6 +1,6 @@
 # PEP 257, Google Style, and Ruff
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -126,7 +126,7 @@ fakes, stubs, patching, monkeypatch mutation, and copied setup are prohibited.
 
 ## Canonical validation
 
-Follow the [root validation cycle](../../../AGENTS.md#build--test) from the active
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
 worktree root for setup, unchanged-input convergence, public runtime, tests and integration.
 
 The test verb retains Testmon. Never invoke Ruff, a test runner, or an ad-hoc script
