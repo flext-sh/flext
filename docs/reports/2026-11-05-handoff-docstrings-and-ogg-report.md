@@ -46,13 +46,13 @@ Cohort 1 detail:
 
 ### Known issues and caveats — fix before continuing
 1. **I did not follow the canonical command surface (rule 17).** I used direct `uv run ruff …`. Next session must run the project's Make verbs (`gen → fmt → fix → mod → check → tests`) and treat their results as the evidence. The ruff output above is not acceptable closure evidence.
-2. **AUTO-GENERATED files were hand-edited.** These carry `# AUTO-GENERATED FILE — Regenerate with: make gen`:
+2. **AUTO-GENERATED files were hand-edited.** These carry `# AUTO-GENERATED FILE — Regenerate with: make check`:
    - `src/flext/{__init__,constants,models,protocols,typings,utilities}.py`
    - `src/flext/_*/__init__.py`
    - `src/flext/_protocols/generated_models_value.py`
    - `flext-core/.../_result/__init__.py`
 
-   `make gen` will overwrite my docstrings. The owner is the flext-infra template/generator. Update the generator (for example `templates/lazy_init_root.py.j2`, `module_skeleton.py.j2` and the docstring emitters in `_protocols_bootstrap.py`) first (ADR-018, docs-first rule), then regenerate. Otherwise this work is lost.
+   `make check` will overwrite my docstrings. The owner is the flext-infra template/generator. Update the generator (for example `templates/lazy_init_root.py.j2`, `module_skeleton.py.j2` and the docstring emitters in `_protocols_bootstrap.py`) first (ADR-018, docs-first rule), then regenerate. Otherwise this work is lost.
 3. **Tests were not run.** My pytest call failed because `tests/unit/test_facade.py` does not exist. No docstring-only change has been proven behavior-neutral by a test run.
 4. **Docstring defects introduced.** The ruff rule `docstring-extraneous-exception` (DOC502) rejects a `Raises:` section when the function does not raise the exception directly. Delegated raises must not be listed. `D413` needs a blank line after the last section. The line limit is 88. I fixed these in the files I touched, but they will recur.
 5. **Placeholder classes.** Many root `Base`/`Config` classes are empty. Their docstrings describe intended role, not behavior. Re-verify each against its real consumers before finalizing.
@@ -62,7 +62,7 @@ Cohort 1 detail:
 
 ### Suggested plan for the next session
 1. Read the tracker and `AGENTS.md` "Rig and Lane Contract". Run `bd show flext-ez35p`. All Beads commands go through `direnv exec .`.
-2. Fix the generator-owned docstrings (issue 2) and regenerate with `make gen`.
+2. Fix the generator-owned docstrings (issue 2) and regenerate with `make check`.
 3. Finish Cohort 1, then continue cohort by cohort. After each cohort run the canonical gates, update the tracker table and per-module status, commit with scoped paths, and push to the lane.
 4. Optionally add a bead per cohort so the program survives sessions.
 

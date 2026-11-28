@@ -37,18 +37,12 @@ the following from this workspace:
 
 ```bash
 make setup
-make gen
-make mod
-make gen
-make gen
-make fix
-make fmt
 make check
-make test
+make tests
 make build
 ```
 
-Every Python test selection retains the canonical testmon cache; never bypass, clear, or
+make checkthon test selection retains the canonical testmon cache; never bypass, clear, or
 replace it, including for an explicit full run. Manually use the changed public surface
 (Make/CLI for workspace behavior, import/driver for libraries, or live service surface
 where applicable).

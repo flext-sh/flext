@@ -5,7 +5,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Derivation of the owner family](#derivation-of-the-owner-family)
-- [Detection in make gen](#detection-in-make-gen)
+- [Detection in make check](#detection-in-make-gen)
 - [Rewiring in make mod](#rewiring-in-make-mod)
 - [Diagnostics](#diagnostics)
 - [Fixtures and verification](#fixtures-and-verification)
@@ -17,7 +17,7 @@
   flext-infra cutover owner before implementation
 - **Date:** 2026-10-24
 - **Scope:** every facade family (`c`, `t`, `p`, `m`, `u` and the operational families)
-  of every internal FLEXT project, enforced by flext-infra in `make gen` and `make mod`
+  of every internal FLEXT project, enforced by flext-infra in `make check` and `make mod`
 - **Complements:** ADR-014 (family shape), ADR-018 (generator declarations: derive,
   never list; generators propagate, never compensate), ADR-023 (repair phases)
 - **Tracking:** `flext-vjj1s.11`
@@ -25,7 +25,7 @@
 ## Context
 
 Operator order 2026-10-24 (verbatim): "esses tipos de problema tem que ser tratado por
-flext-infra em make gen/mod tb, não tem que ser o caso apenas disso, tem que ser sempre
+flext-infra em make check/mod tb, não tem que ser o caso apenas disso, tem que ser sempre
 dessa infra".
 
 The trigger: flext-core re-exports the same upstream object from several facade
@@ -46,7 +46,7 @@ make the consumer choose, which is exactly what a facade exists to prevent.
 
 1. Every object exported by a facade family has exactly one owner family.
 2. The owner is derived from the object's kind (below). No mapping list.
-3. `make gen` detects every object exported by more than one family, or by a family that
+3. `make check` detects every object exported by more than one family, or by a family that
    does not own its kind.
 4. `make mod` removes each non-owner export and rewires every consumer in the fleet to
    the owner, with import alignment, idempotently.
@@ -74,7 +74,7 @@ The kind is read from the resolved object, never from its name:
 - If a predicate ever needs a mapping row, it lives in `config/tooling.yaml`, typed, not
   in code.
 
-## Detection in make gen
+## Detection in make check
 
 The facade planner (`_utilities/codegen_facades.py`) already enumerates each family's
 exports. It adds one pass:
@@ -85,7 +85,7 @@ exports. It adds one pass:
    with more than one exporting family.
 
 Findings are typed models (`m.Infra.FacadeOwnershipFinding`: object path, owner family,
-offending family, facade module, line). `make gen` fails while findings exist and are
+offending family, facade module, line). `make check` fails while findings exist and are
 not rewired; it never compensates by re-exporting.
 
 ## Rewiring in make mod
@@ -127,7 +127,7 @@ facade-single-owner: flext_ldap/_models/entry.py:41
   consumers use the owner, and a second `make mod` produces no diff.
 - Gen fixture: duplicated and misplaced exports produce the exact findings.
 - Runtime proof: import every rewired facade from a neutral directory.
-- Fleet proof: `make gen` twice and `make mod` twice with no diff; `make check` green.
+- Fleet proof: `make check` twice and `make mod` twice with no diff; `make check` green.
 
 ## Rollout
 

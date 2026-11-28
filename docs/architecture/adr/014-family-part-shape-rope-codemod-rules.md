@@ -317,7 +317,7 @@ evidence, not published authority.
   member.
 - `make check` passes the namespace and codemod gates on the member with the family law
   active; `make tests` stays green through the canonical testmon cache.
-- `make gen` proves the generation fixed point after any export-affecting move; zero
+- `make check` proves the generation fixed point after any export-affecting move; zero
   residue (no `.bak`, no orphan files) remains in the tree.
 
 ## References

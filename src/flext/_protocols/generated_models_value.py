@@ -13,7 +13,7 @@ SPDX-License-Identifier: MIT
 
 """
 
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 from __future__ import annotations
 
 from typing import Protocol, runtime_checkable

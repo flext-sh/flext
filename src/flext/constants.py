@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Unified constants facade for the FLEXT workspace.
 
 Aggregates and exposes immutable constants across the member project hierarchy

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Unified typings facade for the FLEXT workspace.
 
 Aggregates and exposes type aliases, typed mappings, and type-system markers

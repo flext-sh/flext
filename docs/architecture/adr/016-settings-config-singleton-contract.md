@@ -90,7 +90,7 @@ this documentation reconciliation does not promote this proposed ADR to accepted
 5. **SSOT alignment of clients.** Fleet members and external consumers (`ai-hub`
    and every other declared consumer) consume the typed facade only (ADR-015
    R1); local re-implementations of env/config resolution are exterminated in the same
-   cutover, with migration through `make gen` projections — never hand-edited
+   cutover, with migration through `make check` projections — never hand-edited
    duplicates.
 
 ## Consequences

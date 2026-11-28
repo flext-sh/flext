@@ -543,3 +543,4 @@ CLAUDE.local.md
 # BEGIN ai-hub projection destinations (generated from config/workspaces.yaml; do not edit; regenerate: make workspace-config in ai-hub)
 /.moat/policy.yaml
 # END ai-hub projection destinations
+worktrees/
