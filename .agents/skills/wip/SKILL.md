@@ -20,7 +20,12 @@ and sweep. `flext-infra` is static only (`check`, `tests`).
 
 1. `ai-hub wip claim --bead <id> --path <path>`
 2. `ai-hub wip start --claim --bead <id> --path <path>`
+<<<<<<< HEAD
 3. Static gates: `make check && make tests`
+=======
+3. Static gates: `make check && make check formatting && make check repair && make mod && make check
+   CHECK_PHASE=primary && make tests && make tests-full`
+>>>>>>> refs/remotes/origin/0.12.0-dev
 4. `ai-hub wip save --bead <id>` then `check`, `ship`, `approve`, `land`, `clean`
 
 ## Key rules

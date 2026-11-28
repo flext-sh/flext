@@ -90,7 +90,11 @@ jobs:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
     # packages: read only for distributions declared in codegen
+<<<<<<< HEAD
     # ci_package_registry_read: make check/check resolve their GitHub Packages.
+=======
+    # ci_package_registry_read: make check resolves their GitHub Packages.
+>>>>>>> refs/remotes/origin/0.12.0-dev
     permissions:
       contents: read
     # Why: GitHub-hosted runners share egress IPs, so the unauthenticated
@@ -173,9 +177,12 @@ jobs:
           key: ${{ steps.tool-cache.outputs.cache-primary-key }}
 
 
+<<<<<<< HEAD
       - name: Generate documentation
         run: make check
 
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
       - name: Build site
         run: make build
 

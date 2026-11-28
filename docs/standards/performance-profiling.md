@@ -51,7 +51,10 @@ change.
 ## Canonical validation
 
 ```bash
+<<<<<<< HEAD
 make check
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check

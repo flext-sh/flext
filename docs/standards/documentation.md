@@ -87,7 +87,10 @@ There is no common `docs` verb. For authored documentation, use the canonical ro
 lifecycle and its documentation checks:
 
 ```bash
+<<<<<<< HEAD
 make check
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 ```
@@ -111,7 +114,10 @@ applicable full engineering lifecycle through the same dispatcher:
 
 ```bash
 make check
+<<<<<<< HEAD
 make check
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make mod
 make check
 make tests

@@ -37,6 +37,15 @@ the following from this workspace:
 
 ```bash
 make setup
+<<<<<<< HEAD
+=======
+make check
+make mod
+make check
+make check
+make check repair
+make check formatting
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make build

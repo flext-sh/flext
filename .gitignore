@@ -539,8 +539,11 @@ CLAUDE.local.md
 !/flext-tests/**
 !/flext-web/
 !/flext-web/**
+<<<<<<< HEAD
 
 # BEGIN ai-hub projection destinations (generated from config/workspaces.yaml; do not edit; regenerate: make workspace-config in ai-hub)
 /.moat/policy.yaml
 # END ai-hub projection destinations
 worktrees/
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev

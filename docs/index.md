@@ -66,7 +66,11 @@ topology and environments and
 Make/codegen ownership.
 
 Run the standard lifecycle from the active workspace root: `make setup` → `make check` →
+<<<<<<< HEAD
 `make mod` → `make check` → `make check` → `make check` → `make check` → `make check` →
+=======
+`make mod` → `make check` →
+>>>>>>> refs/remotes/origin/0.12.0-dev
 `make test` → `make build`, followed by applicable public runtime and native
 documentation/link validation. Repeated gen/fix/fmt must be no-op, exit-zero runs on the
 unchanged candidate. These are requirements, not green receipts; see the

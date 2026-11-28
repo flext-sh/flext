@@ -1,5 +1,10 @@
 # ADR Index
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 <!-- TOC START -->
 
 - [Published ADRs](#published-adrs)
@@ -86,7 +91,11 @@ candidate; acceptance never proves fleet stability.
 - [ADR-020: Bun installs the npm-backed mise tools fleet-wide](020-npm-installer-bun.md)
   — **SUPERSEDED** by ADR-025 (the fleet toolchain has no npm backend)
 - [ADR-021: Mandatory Unsafe-Fix Lint Repair Channel](021-mandatory-unsafe-fix-lint-repair-channel.md)
+<<<<<<< HEAD
   — **ACCEPTED** (operator law 2026-10-05: `make check` always runs
+=======
+  — **ACCEPTED** (operator law 2026-10-05: `make check` repair always runs
+>>>>>>> refs/remotes/origin/0.12.0-dev
   `ruff check --fix --unsafe-fixes --preview`; `MakeRuffSpec` requires the flag;
   supersedes the 2026-09-08 safe-only posture)
 - [ADR-022: External Consumers as Propagation Guests](022-external-consumers-propagation-guests.md)

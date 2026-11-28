@@ -127,7 +127,10 @@ fakes, stubs, patching, monkeypatch mutation, and copied setup are prohibited.
 Run validation from the workspace root:
 
 ```bash
+<<<<<<< HEAD
 make check
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check

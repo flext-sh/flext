@@ -75,15 +75,22 @@ Use the selector-free root lifecycle:
 make setup
 make check
 make mod
+<<<<<<< HEAD
 make check
 make check
+=======
+>>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make build
 ```
 
 Follow with the applicable public runtime and native documentation/link validation.
+<<<<<<< HEAD
 Require repeated `make check`, `make check` and `make check` to produce zero further effects
+=======
+Require repeated `make check` to produce zero further effects
+>>>>>>> refs/remotes/origin/0.12.0-dev
 and exit zero on the unchanged candidate. Later mutations invalidate affected receipts.
 A missing command or tool, warning, stale projection or second-run mutation is a defect
 at its canonical owner.
