@@ -196,8 +196,8 @@ The same configured clock applies to `make tests-full`. Collection,
 fixture teardown and plugin bookkeeping belong to the suite deadline, which reserves
 its own shutdown time; charging them to an item budget fails healthy runs.
 
-1. `make check` twice in every touched repository; the second run produces no change.
-2. `make check`, then `make check`, with every finding cleared.
+1. `make gen` twice in every touched repository; the second run produces no change.
+2. `make fmt`, then `make fix`, with every finding cleared.
 3. `make mod`, clean.
 4. `make check`: lint, format, types (ruff, pyrefly), rule catalog and
    every configured gate at zero findings.

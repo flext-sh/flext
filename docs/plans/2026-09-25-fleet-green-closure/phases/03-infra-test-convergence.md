@@ -45,8 +45,8 @@ exceptions, complete test accounting and public consumer behavior.
 1. Run `rtk make test` at the worktree root.
 2. Read the complete report. Repair every failure/error/warning/skip at its canonical
    owner; do not raise timeouts, retry, suppress, mock the owner, or narrow collection.
-3. After any mutation, repeat `make check`, `make mod`, two `make check` fixed-point runs,
-   `make check`, `make check`, `make check`, and full `make test` as affected by the change.
+3. After any mutation, repeat `make gen`, `make mod`, two `make gen` fixed-point runs,
+   `make fix`, `make fmt`, `make check`, and full `make test` as affected by the change.
 4. Run `rtk make build` only after the full test report is green.
 5. Obtain independent review of the complete diff. Address every finding and rerun
    invalidated gates.

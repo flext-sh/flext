@@ -132,11 +132,6 @@ Start at the workspace root:
 ```bash
 make setup
 make help
-<<<<<<< HEAD
-make check
-make check
-=======
->>>>>>> refs/remotes/origin/0.12.0-dev
 make mod
 make check
 make tests

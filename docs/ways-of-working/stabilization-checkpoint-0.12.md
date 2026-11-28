@@ -133,11 +133,7 @@ verbs without selectors at the active workspace root. Documentation corrections 
 this same cycle. Validate changed behavior through the applicable real public consumer
 before tests, and complete native documentation, executable-example, and link
 validation; a docs-only receipt does not replace the required gates. Prove that
-<<<<<<< HEAD
-repeated `make check`, `make check`, and `make check` leave the same final candidate unchanged
-=======
 repeated `make check`, and `make check` leave the same final candidate unchanged
->>>>>>> refs/remotes/origin/0.12.0-dev
 and exit zero. An overlapping edit, regeneration, or
 integration-base change invalidates the affected receipts and requires renewed
 convergence and validation. Generation convergence alone does not prove convergence of

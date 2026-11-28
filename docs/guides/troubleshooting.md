@@ -40,10 +40,6 @@ After correcting the source, use only the applicable canonical verbs:
 ```bash
 make check
 make mod
-<<<<<<< HEAD
-make check
-=======
->>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check
@@ -55,13 +51,8 @@ or cache-clearing test runs do not count as evidence.
 ## Documentation failures
 
 For stale member guides, change the matching root file under `docs/guides/` and run
-<<<<<<< HEAD
-`make check`. Generated member guides carry their source and exact regeneration command in
-the header; never patch those projections.
-=======
 `make check`. Generated member guides carry their source and exact regeneration
 command in the header; never patch those projections.
->>>>>>> refs/remotes/origin/0.12.0-dev
 
 For a docs audit failure, remove the invalid command or test-double example at the
 canonical root source. Do not add an allowlist or weaken the audit.
@@ -73,11 +64,7 @@ TODO followed by a colon while ordinary prose remains valid. A dated document th
 records a real machine path may be listed by its exact Markdown path under
 `docs_audit.historical_evidence_files`; a directory prefix does not exempt later
 documents. Add only files whose observed path is necessary to preserve the
-<<<<<<< HEAD
-historical record, then run `make check` and `make check` to verify the projection.
-=======
 historical record, then run `make check` to verify the projection.
->>>>>>> refs/remotes/origin/0.12.0-dev
 
 ## Test failures
 

@@ -34,14 +34,7 @@ parallel command surface.
 4. Regenerate managed surfaces and run the complete native gates.
 
 ```bash
-<<<<<<< HEAD
-make check
 make mod
-make check
-make check
-=======
-make mod
->>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check

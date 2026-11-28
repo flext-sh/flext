@@ -55,7 +55,7 @@ como singleton em todos os módulos (incluindo as fachadas `c,t,p,m,u`). A sess�
    leis de identidade do ADR-016 (decisão 3) — antes de mexer na implementação.
 3. **Corte raiz.** Remoção da intercepção de `__new__`; registro explícito em
    `fetch_global`; `clone` integral dentro de `singleton_disabled()`; conversão dos
-   bootstraps da frota para `fetch_global()` via projeção (`make check`), nunca edição
+   bootstraps da frota para `fetch_global()` via projeção (`make gen`), nunca edição
    manual de projeções.
 4. **Desempenho com evidência.** cProfile antes/depois nos hot paths
    (clone/override/namespace resolution); cache com invalidação por identidade;

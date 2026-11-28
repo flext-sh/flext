@@ -41,7 +41,7 @@ values are last observed in this session and other actors share the board.
   - `flext-infra` → `c3d37c8b`
   - `flext-cli` → `5e97db79`
   - `flext-core` stays `ba238c2478`.
-  - `CI=Y make check` has run once; the working tree showed only those two gitlinks
+  - `CI=Y make gen` has run once; the working tree showed only those two gitlinks
     (no generated projection changes). The second gen pass, primary check, commit,
     push, CI, and merge are **pending**.
   - Update the PR body: it currently names cli `52e69ab5` and the infra lane tip
@@ -129,7 +129,7 @@ values are last observed in this session and other actors share the board.
    `origin/0.12.0-dev --no-ff` if the base moved.
 2. Confirm the staged gitlinks are the merged integration tips above; update the PR
    body.
-3. `CI=Y make check` (second pass; must be a no-op); `CI=Y make check CHECK_PHASE=primary`.
+3. `CI=Y make gen` (second pass; must be a no-op); `CI=Y make check CHECK_PHASE=primary`.
 4. Commit with explicit paths, push, wait for CI and the Docs workflow, merge
    (`--merge`, `--admin` only if the stale-check-ruleset still blocks), verify the
    merge commit on `origin/0.12.0-dev`.
@@ -180,7 +180,7 @@ Create/refresh a root lane from the merged `origin/0.12.0-dev`:
 1. Pin the merged tips for flext-core, flext-infra, flext-cli, flext-api,
    flext-observability, flext-auth (and any other touched member). Regenerate; never
    hand-edit generated files.
-2. `CI=Y make check` twice (second no-op); `make fmt`/`make fix` no-op.
+2. `CI=Y make gen` twice (second no-op); `make fmt`/`make fix` no-op.
 3. `CI=Y make check CHECK_PHASE=primary`.
 4. `CI=N make check` complete to **32/32** in a persistent/background process; record
    the receipt path and exit 0. A 23/32 stop is not evidence.
@@ -237,7 +237,7 @@ retire the block or point to the current API, as done for `docs/architecture.md`
 | --- | --- | --- |
 | each member lane | focused gate, `CI=N make check CHECK_PHASE=primary`, `CI=N make tests` | receipt + exit 0 |
 | each member lane | `CI=N make fix`, `CI=N make fmt` | no diff, exit 0 |
-| root | `CI=Y make check` ×2 | second pass no-op |
+| root | `CI=Y make gen` ×2 | second pass no-op |
 | root | `CI=N make check` | 32/32, receipt path, exit 0 |
 | root | `CI=N make tests`, `CI=N make tests-full` | receipts, exit 0 |
 | Docs | workflow on the final merge commit | run ID + success |

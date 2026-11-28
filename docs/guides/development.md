@@ -40,14 +40,7 @@ fix, or phase selectors to narrow a standard verb.
 5. Run the native gates without bypassing their orchestration.
 
 ```bash
-<<<<<<< HEAD
-make check
 make mod
-make check
-make check
-=======
-make mod
->>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check
@@ -76,11 +69,7 @@ Testmon; a direct test-runner invocation is invalid evidence.
 ## Documentation ownership
 
 Root guides are the writable source for generated member guides. Update the root source,
-<<<<<<< HEAD
-then use `make check`; never hand-edit generated copies.
-=======
 then run `make check`; never hand-edit generated copies.
->>>>>>> refs/remotes/origin/0.12.0-dev
 
 ## Related guides
 

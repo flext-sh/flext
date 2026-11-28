@@ -31,10 +31,6 @@ documentation never duplicates that registry.
 Run documentation and code validation only from the workspace root:
 
 ```bash
-<<<<<<< HEAD
-make check
-=======
->>>>>>> refs/remotes/origin/0.12.0-dev
 make check
 make tests
 make check

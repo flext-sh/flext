@@ -57,5 +57,5 @@ until the owner decides.
 Post-fork `gen-scope` profile: candidate resolution inside each `find_occurrences` pays
 ~64ms of inference cascata (5,459 unique inferences); first lever to measure is a memo
 keyed on `(pymodule, offset) → pyname` across the occurrence searches. Measure with
-`GEN_PROFILE=1 make check-scope WHAT=lazy-init SCOPE=self` in the consumer, comparing the
+`GEN_PROFILE=1 make gen-scope WHAT=lazy-init SCOPE=self` in the consumer, comparing the
 same operation only.

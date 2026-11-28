@@ -6,7 +6,7 @@
 - `flext-0in0k.32` code landed in `origin/0.12.0-dev` as commit `8576eeadf1` (fix(codegen): compose own facade parts on the nested domain namespace (flext-0in0k.32) (#2727)). Bead `flext-0in0k.32` closed with comment recording the landing.
 - Active remaining slices from the approved plan `.kilo/plans/1795043736423-mod-enforced-pydantic-unification.md`: `flext-vjj1s.14` (LoggingProfile, branch `refactor/data-domain-logging-profile-20261119`, flext-core, uncommitted WIP preserved) and `flext-vjj1s.24` (DocumentationLanguage, blocked by `.8`), then `.13`/`.15`/`.16`.
 - Root `0.12.0-dev` carries 15 commits ahead of `origin/0.12.0-dev` (AI Hub MCP wrapper + testmon cache + pin commits + LSP parity docs). flext-core and flext-infra carry uncommitted lane WIP that must be preserved and landed via PR before the next slice.
-- Execution form for future sessions: continue on `0.12.0-dev` tip; never direct-push; submodule commit first then root gitlink in separate commit/PR; use focused `gen-scope` not full `make check`; full gen must be proven 2x no-op at integrated tip before a wave closes.
+- Execution form for future sessions: continue on `0.12.0-dev` tip; never direct-push; submodule commit first then root gitlink in separate commit/PR; use focused `gen-scope` not full `make gen`; full gen must be proven 2x no-op at integrated tip before a wave closes.
 
 ## SSOT
 
@@ -38,4 +38,4 @@ echo written
 - `flext-0in0k.32` code landed in `origin/0.12.0-dev` as commit `8576eeadf1` (fix(codegen): compose own facade parts on the nested domain namespace (flext-0in0k.32) (#2727)). Bead `flext-0in0k.32` closed with comment recording the landing.
 - Active remaining slices from the approved plan `.kilo/plans/1795043736423-mod-enforced-pydantic-unification.md`: `flext-vjj1s.14` (LoggingProfile, branch `refactor/data-domain-logging-profile-20261119`, flext-core, uncommitted WIP preserved) and `flext-vjj1s.24` (DocumentationLanguage, blocked by `.8`), then `.13`/`.15`/`.16`.
 - Root `0.12.0-dev` carries commits ahead of `origin/0.12.0-dev`. flext-core and flext-infra carry uncommitted lane WIP that must be preserved and landed via PR before the next slice.
-- Execution form for future sessions: continue on `0.12.0-dev` tip; never direct-push; submodule commit first then root gitlink in separate commit/PR; use focused `gen-scope` not full `make check`; full gen must be proven 2x no-op at integrated tip before a wave closes.
+- Execution form for future sessions: continue on `0.12.0-dev` tip; never direct-push; submodule commit first then root gitlink in separate commit/PR; use focused `gen-scope` not full `make gen`; full gen must be proven 2x no-op at integrated tip before a wave closes.
