@@ -1,0 +1,76 @@
+{
+  "errors": [
+    {
+      "line": 148,
+      "column": 22,
+      "stop_line": 148,
+      "stop_column": 50,
+      "path": "src/flext_api/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiConfigNamespace']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiConfigNamespace']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 38,
+      "column": 22,
+      "stop_line": 43,
+      "stop_column": 6,
+      "path": "src/flext_api/_constants/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiConstantsApi'], Literal['FlextApiConstantsConfig'], Literal['FlextApiConstantsEnums'], Literal['FlextApiConstantsValues']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiConstantsApi'], Literal['FlextApiConstantsConfig'], Literal['FlextApiConstantsEnums'], Literal['FlextApiConstantsValues']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 41,
+      "column": 22,
+      "stop_line": 47,
+      "stop_column": 6,
+      "path": "src/flext_api/_models/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiModelsConfig'], Literal['FlextApiModelsRequest'], Literal['FlextApiModelsResponse'], Literal['FlextApiModelsStorage'], Literal['FlextApiModelsWebhook']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiModelsConfig'], Literal['FlextApiModelsRequest'], Literal['FlextApiModelsResponse'], Literal['FlextApiModelsStorage'], Literal['FlextApiModelsWebhook']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 71,
+      "column": 22,
+      "stop_line": 87,
+      "stop_column": 6,
+      "path": "src/flext_api/_protocols/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiProtocolPluginManager'], Literal['FlextApiProtocolPlugins'], Literal['FlextApiProtocolsBaseStorage'], Literal['FlextApiProtocolsGrpc'], Literal['FlextApiProtocolsHttpClient'], Literal['FlextApiProtocolsRequest'], Literal['FlextApiProtocolsResources'], Literal['FlextApiProtocolsResponse'], Literal['FlextApiProtocolsSerialization'], Literal['FlextApiProtocolsSerializer'], Literal['FlextApiProtocolsStorage'], Literal['FlextApiProtocolsTransport'], Literal['FlextApiProtocolsTransports'], Literal['FlextApiProtocolsWebhook'], Literal['FlextApiTypesProtocolPlugin']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiProtocolPluginManager'], Literal['FlextApiProtocolPlugins'], Literal['FlextApiProtocolsBaseStorage'], Literal['FlextApiProtocolsGrpc'], Literal['FlextApiProtocolsHttpClient'], Literal['FlextApiProtocolsRequest'], Literal['FlextApiProtocolsResources'], Literal['FlextApiProtocolsResponse'], Literal['FlextApiProtocolsSerialization'], Literal['FlextApiProtocolsSerializer'], Literal['FlextApiProtocolsStorage'], Literal['FlextApiProtocolsTransport'], Literal['FlextApiProtocolsTransports'], Literal['FlextApiProtocolsWebhook'], Literal['FlextApiTypesProtocolPlugin']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 35,
+      "column": 22,
+      "stop_line": 39,
+      "stop_column": 6,
+      "path": "src/flext_api/_typings/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiTypingsBase'], Literal['FlextApiTypingsSerialization'], Literal['FlextApiTypingsTransport']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiTypingsBase'], Literal['FlextApiTypingsSerialization'], Literal['FlextApiTypingsTransport']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 35,
+      "column": 22,
+      "stop_line": 39,
+      "stop_column": 6,
+      "path": "src/flext_api/_utilities/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextApiUtilitiesRequestUtils'], Literal['FlextApiUtilitiesSerializers'], Literal['FlextApiUtilitiesTransport']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextApiUtilitiesRequestUtils'], Literal['FlextApiUtilitiesSerializers'], Literal['FlextApiUtilitiesTransport']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    }
+  ]
+}

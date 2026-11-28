@@ -1,0 +1,100 @@
+{
+  "errors": [
+    {
+      "line": 44,
+      "column": 22,
+      "stop_line": 51,
+      "stop_column": 6,
+      "path": "src/flext_auth/_constants/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthConstantsAuth'], Literal['FlextAuthConstantsAuthClaims'], Literal['FlextAuthConstantsAuthEnums'], Literal['FlextAuthConstantsAuthSecurity'], Literal['FlextAuthConstantsAuthValues'], Literal['FlextAuthConstantsBase']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthConstantsAuth'], Literal['FlextAuthConstantsAuthClaims'], Literal['FlextAuthConstantsAuthEnums'], Literal['FlextAuthConstantsAuthSecurity'], Literal['FlextAuthConstantsAuthValues'], Literal['FlextAuthConstantsBase']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 56,
+      "column": 22,
+      "stop_line": 65,
+      "stop_column": 6,
+      "path": "src/flext_auth/_models/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthModelsAuth'], Literal['FlextAuthModelsAuthCredential'], Literal['FlextAuthModelsAuthIdentity'], Literal['FlextAuthModelsAuthIdentityRequest'], Literal['FlextAuthModelsAuthProviderConfig'], Literal['FlextAuthModelsAuthResponse'], Literal['FlextAuthModelsAuthSession'], Literal['FlextAuthModelsAuthUserIdentityExtras']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthModelsAuth'], Literal['FlextAuthModelsAuthCredential'], Literal['FlextAuthModelsAuthIdentity'], Literal['FlextAuthModelsAuthIdentityRequest'], Literal['FlextAuthModelsAuthProviderConfig'], Literal['FlextAuthModelsAuthResponse'], Literal['FlextAuthModelsAuthSession'], Literal['FlextAuthModelsAuthUserIdentityExtras']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 62,
+      "column": 22,
+      "stop_line": 73,
+      "stop_column": 6,
+      "path": "src/flext_auth/_protocols/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthProtocolsAuth'], Literal['FlextAuthProtocolsAuthIdentity'], Literal['FlextAuthProtocolsAuthIdentityRequest'], Literal['FlextAuthProtocolsAuthProvider'], Literal['FlextAuthProtocolsAuthProviderConfig'], Literal['FlextAuthProtocolsAuthResponse'], Literal['FlextAuthProtocolsAuthService'], Literal['FlextAuthProtocolsAuthSession'], Literal['FlextAuthProtocolsAuthTransport'], Literal['FlextAuthProtocolsAuthUserIdentityExtras']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthProtocolsAuth'], Literal['FlextAuthProtocolsAuthIdentity'], Literal['FlextAuthProtocolsAuthIdentityRequest'], Literal['FlextAuthProtocolsAuthProvider'], Literal['FlextAuthProtocolsAuthProviderConfig'], Literal['FlextAuthProtocolsAuthResponse'], Literal['FlextAuthProtocolsAuthService'], Literal['FlextAuthProtocolsAuthSession'], Literal['FlextAuthProtocolsAuthTransport'], Literal['FlextAuthProtocolsAuthUserIdentityExtras']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 26,
+      "column": 22,
+      "stop_line": 29,
+      "stop_column": 6,
+      "path": "src/flext_auth/_typings/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthTypesAuth'], Literal['FlextAuthTypesBase']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthTypesAuth'], Literal['FlextAuthTypesBase']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 41,
+      "column": 22,
+      "stop_line": 47,
+      "stop_column": 6,
+      "path": "src/flext_auth/_utilities/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthUtilitiesAuth'], Literal['FlextAuthUtilitiesAuthResponse'], Literal['FlextAuthUtilitiesAuthSession'], Literal['FlextAuthUtilitiesAuthValidation'], Literal['FlextAuthUtilitiesManagers']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthUtilitiesAuth'], Literal['FlextAuthUtilitiesAuthResponse'], Literal['FlextAuthUtilitiesAuthSession'], Literal['FlextAuthUtilitiesAuthValidation'], Literal['FlextAuthUtilitiesManagers']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 48,
+      "column": 22,
+      "stop_line": 52,
+      "stop_column": 6,
+      "path": "src/flext_auth/_utilities/_managers/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextAuthRateLimiterManagers'], Literal['FlextAuthSessionManagers'], Literal['FlextAuthUserManagers']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextAuthRateLimiterManagers'], Literal['FlextAuthSessionManagers'], Literal['FlextAuthUserManagers']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 194,
+      "column": 69,
+      "stop_line": 194,
+      "stop_column": 75,
+      "path": "tests/unit/test_token_real_flows.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `dict[str, list[str] | str | dict[str, list[str]]]` is not assignable to parameter `claims` with type `MutableMapping[str, JsonValue]` in function `flext_auth.providers.keycloak.FlextAuthKeycloakProvider.scopes_from_claims`",
+      "concise_description": "Argument `dict[str, list[str] | str | dict[str, list[str]]]` is not assignable to parameter `claims` with type `MutableMapping[str, JsonValue]` in function `flext_auth.providers.keycloak.FlextAuthKeycloakProvider.scopes_from_claims`",
+      "severity": "error"
+    },
+    {
+      "line": 203,
+      "column": 48,
+      "stop_line": 203,
+      "stop_column": 55,
+      "path": "tests/unit/test_token_real_flows.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `dict[str, list[str] | str]` is not assignable to parameter `payload` with type `MutableMapping[str, JsonValue]` in function `flext_auth._utilities.auth_session.FlextAuthUtilitiesAuthSession.encode_token`",
+      "concise_description": "Argument `dict[str, list[str] | str]` is not assignable to parameter `payload` with type `MutableMapping[str, JsonValue]` in function `flext_auth._utilities.auth_session.FlextAuthUtilitiesAuthSession.encode_token`",
+      "severity": "error"
+    }
+  ]
+}

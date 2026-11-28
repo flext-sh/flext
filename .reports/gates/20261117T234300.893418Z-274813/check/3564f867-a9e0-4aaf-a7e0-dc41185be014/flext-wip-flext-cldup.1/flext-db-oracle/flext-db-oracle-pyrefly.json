@@ -1,0 +1,52 @@
+{
+  "errors": [
+    {
+      "line": 132,
+      "column": 22,
+      "stop_line": 132,
+      "stop_column": 52,
+      "path": "src/flext_db_oracle/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextDbOracleModelsConfig']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextDbOracleModelsConfig']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 35,
+      "column": 22,
+      "stop_line": 38,
+      "stop_column": 6,
+      "path": "src/flext_db_oracle/_constants/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextDbOracleConstantsExceptions'], Literal['FlextDbOracleConstantsValues']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextDbOracleConstantsExceptions'], Literal['FlextDbOracleConstantsValues']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 44,
+      "column": 22,
+      "stop_line": 51,
+      "stop_column": 6,
+      "path": "src/flext_db_oracle/_models/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextDbOracleCredentialModel'], Literal['FlextDbOracleModelsBase'], Literal['FlextDbOracleModelsCommand'], Literal['FlextDbOracleModelsConnection'], Literal['FlextDbOracleModelsQuery'], Literal['FlextDbOracleModelsSchema']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextDbOracleCredentialModel'], Literal['FlextDbOracleModelsBase'], Literal['FlextDbOracleModelsCommand'], Literal['FlextDbOracleModelsConnection'], Literal['FlextDbOracleModelsQuery'], Literal['FlextDbOracleModelsSchema']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    },
+    {
+      "line": 60,
+      "column": 22,
+      "stop_line": 69,
+      "stop_column": 6,
+      "path": "src/flext_db_oracle/_protocols/__init__.py",
+      "code": -2,
+      "name": "bad-argument-type",
+      "description": "Argument `tuple[Literal['FlextDbOracleProtocolsBase'], Literal['FlextDbOracleProtocolsCommandModels'], Literal['FlextDbOracleProtocolsConnection'], Literal['FlextDbOracleProtocolsConnectionModels'], Literal['FlextDbOracleProtocolsCredential'], Literal['FlextDbOracleProtocolsQuery'], Literal['FlextDbOracleProtocolsQueryModels'], Literal['FlextDbOracleProtocolsSchemaModels']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "concise_description": "Argument `tuple[Literal['FlextDbOracleProtocolsBase'], Literal['FlextDbOracleProtocolsCommandModels'], Literal['FlextDbOracleProtocolsConnection'], Literal['FlextDbOracleProtocolsConnectionModels'], Literal['FlextDbOracleProtocolsCredential'], Literal['FlextDbOracleProtocolsQuery'], Literal['FlextDbOracleProtocolsQueryModels'], Literal['FlextDbOracleProtocolsSchemaModels']]` is not assignable to parameter `deferred_members` with type `Mapping[str, Sequence[str]] | None` in function `flext_core.flextlazy_exports.FlextLazyExports.install`",
+      "severity": "error"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 43,
+      "row": 9
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-cldup.1/flext-infra/src/flext_infra/_utilities/_pyproject/overlay.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from collections.abc import Sequence",
+          "end_location": {
+            "column": 53,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `collections.abc.MutableMapping`"
+    },
+    "location": {
+      "column": 29,
+      "row": 9
+    },
+    "message": "`collections.abc.MutableMapping` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]
