@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 6,
+      "column": 22,
+      "stop_line": 6,
+      "stop_column": 24,
+      "path": "src/flext_grpc/config_models.py",
+      "code": -2,
+      "name": "missing-argument",
+      "description": "Missing argument `value` in function `Payload.__init__`",
+      "concise_description": "Missing argument `value` in function `Payload.__init__`",
+      "severity": "error"
+    }
+  ]
+}

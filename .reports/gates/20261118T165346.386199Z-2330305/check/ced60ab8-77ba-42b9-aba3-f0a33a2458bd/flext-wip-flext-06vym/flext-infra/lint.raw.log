@@ -1,0 +1,59 @@
+[
+  {
+    "cell": null,
+    "code": "D421",
+    "end_location": {
+      "column": 18,
+      "row": 83
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-06vym/flext-infra/src/flext_infra/validate/_pytest_runner/base.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 83
+    },
+    "message": "Property docstring should not start with a verb (\"Return\")",
+    "name": "property-docstring-starts-with-verb",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/property-docstring-starts-with-verb"
+  },
+  {
+    "cell": null,
+    "code": "D421",
+    "end_location": {
+      "column": 18,
+      "row": 88
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-06vym/flext-infra/src/flext_infra/validate/_pytest_runner/base.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 88
+    },
+    "message": "Property docstring should not start with a verb (\"Return\")",
+    "name": "property-docstring-starts-with-verb",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/property-docstring-starts-with-verb"
+  },
+  {
+    "cell": null,
+    "code": "PLR0904",
+    "end_location": {
+      "column": 75,
+      "row": 1126
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-06vym/flext-infra/tests/unit/validate/pytest_runner_public_tests.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 18
+    },
+    "message": "Too many public methods (21 > 20)",
+    "name": "too-many-public-methods",
+    "noqa_row": 18,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-public-methods"
+  }
+]
