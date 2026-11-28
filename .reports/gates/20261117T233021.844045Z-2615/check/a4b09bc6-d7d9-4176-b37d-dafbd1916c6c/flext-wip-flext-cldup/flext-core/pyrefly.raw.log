@@ -1,0 +1,28 @@
+{
+  "errors": [
+    {
+      "line": 386,
+      "column": 43,
+      "stop_line": 386,
+      "stop_column": 57,
+      "path": "tests/unit/test_lazy_members.py",
+      "code": -2,
+      "name": "redundant-cast",
+      "description": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+      "concise_description": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+      "severity": "error"
+    },
+    {
+      "line": 388,
+      "column": 39,
+      "stop_line": 388,
+      "stop_column": 53,
+      "path": "tests/unit/test_lazy_members.py",
+      "code": -2,
+      "name": "redundant-cast",
+      "description": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+      "concise_description": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+      "severity": "error"
+    }
+  ]
+}

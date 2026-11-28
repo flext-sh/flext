@@ -1,0 +1,2906 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "flext-infra-check",
+          "informationUri": "https://github.com/flext-sh/flext-infra",
+          "rules": [
+            {
+              "id": "redundant-cast",
+              "shortDescription": {
+                "text": "Pyrefly (pyrefly) issue"
+              },
+              "helpUri": "https://github.com/facebook/pyrefly"
+            },
+            {
+              "id": "missing-module-attribute",
+              "shortDescription": {
+                "text": "Pyrefly (pyrefly) issue"
+              },
+              "helpUri": "https://github.com/facebook/pyrefly"
+            },
+            {
+              "id": "implicit-any-lambda",
+              "shortDescription": {
+                "text": "Pyrefly (pyrefly) issue"
+              },
+              "helpUri": "https://github.com/facebook/pyrefly"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "redundant-cast",
+          "level": "error",
+          "message": {
+            "text": "Redundant cast: `type[Any]` is the same type as `type[Any]`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_lazy_members.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 386,
+                  "startColumn": 43
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "redundant-cast",
+          "level": "error",
+          "message": {
+            "text": "Redundant cast: `type[Any]` is the same type as `type[Any]`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_lazy_members.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 388,
+                  "startColumn": 39
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "missing-module-attribute",
+          "level": "error",
+          "message": {
+            "text": "Could not import `FlextPluginDiscovery` from `flext_plugin`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_api_direct.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "missing-module-attribute",
+          "level": "error",
+          "message": {
+            "text": "Could not import `FlextPluginDiscovery` from `flext_plugin`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_discovery.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "missing-module-attribute",
+          "level": "error",
+          "message": {
+            "text": "Could not import `FlextPluginDiscovery` from `flext_plugin`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 26
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "implicit-any-lambda",
+          "level": "error",
+          "message": {
+            "text": "Type of lambda parameter `item` is unknown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 147,
+                  "startColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "implicit-any-lambda",
+          "level": "error",
+          "message": {
+            "text": "Type of lambda parameter `item` is unknown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 175,
+                  "startColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "implicit-any-lambda",
+          "level": "error",
+          "message": {
+            "text": "Type of lambda parameter `item` is unknown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 193,
+                  "startColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "implicit-any-lambda",
+          "level": "error",
+          "message": {
+            "text": "Type of lambda parameter `item` is unknown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 207,
+                  "startColumn": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "implicit-any-lambda",
+          "level": "error",
+          "message": {
+            "text": "Type of lambda parameter `item` is unknown"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/unit/test_domain_ports.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 224,
+                  "startColumn": 20
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "phase": "primary",
+    "requested_gates": [
+      "lint",
+      "pyrefly"
+    ],
+    "pending_gates": [],
+    "targets": [
+      {
+        "name": "flext-wip-flext-cldup",
+        "path": "/home/marlonsc/flext-wip-flext-cldup",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "primary_root": "/home/marlonsc/flext",
+          "head_oid": "ed3813d8cefb465afcc8d9fc1557684d0cedae13",
+          "porcelain": " M .github/dependabot.yml\n M .github/scripts/check-cqrs-compliance.sh\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .github/workflows/release-plan.yml\n M .github/workflows/release.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M flext-api\n M flext-auth\n M flext-cli\n M flext-core\n M flext-db-oracle\n M flext-dbt-ldap\n M flext-dbt-ldif\n M flext-dbt-oracle\n M flext-dbt-oracle-wms\n M flext-grpc\n M flext-infra\n M flext-ldap\n M flext-ldif\n M flext-meltano\n M flext-observability\n M flext-oracle-oic\n M flext-oracle-wms\n M flext-plugin\n M pyproject.toml\n M requirements-infra.txt\n M src/flext/_models/__init__.py\n M src/flext/_protocols/__init__.py\n?? scripts/__init__.py",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup",
+          "common_dir": "/home/marlonsc/flext/.git",
+          "branch": "wip/flext-cldup",
+          "origin_remote": "git@github.com:flext-sh/flext.git",
+          "upstream_remote": null,
+          "superproject_root": null,
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup",
+          "is_worktree": true,
+          "is_submodule": false,
+          "is_attached_submodule": false,
+          "has_submodules": true,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-api",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-api",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-api",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-api",
+          "head_oid": "b4e45612f41698dd763a2b01c8865a77edb119ac",
+          "porcelain": " M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M Makefile\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M pyproject.toml\n M src/flext_api/__init__.py\n M src/flext_api/_constants/__init__.py\n M src/flext_api/_models/__init__.py\n M src/flext_api/_protocols/__init__.py\n M src/flext_api/_typings/__init__.py\n M src/flext_api/_utilities/__init__.py\n M tests/__init__.py",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-api",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-api",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-api.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-api",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-auth",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-auth",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-auth",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-auth",
+          "head_oid": "13f2e373bff4f7dbfc1c7f57c23c2ae2a6713258",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-cli.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_auth/_constants/__init__.py\n M src/flext_auth/_models/__init__.py\n M src/flext_auth/_protocols/__init__.py\n M src/flext_auth/_typings/__init__.py\n M src/flext_auth/_utilities/__init__.py\n M src/flext_auth/_utilities/_managers/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-auth",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-auth",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-auth.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-auth",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-cli",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-cli",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-cli",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-cli",
+          "head_oid": "0172a03670226f463a6c84a10553b45c4311eb6d",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-cli.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M examples/_models/__init__.py\n M examples/_protocols/__init__.py\n M pyproject.toml\n M src/flext_cli/_constants/__init__.py\n M src/flext_cli/_models/__init__.py\n M src/flext_cli/_models/_base/__init__.py\n M src/flext_cli/_models/_xlsx/__init__.py\n M src/flext_cli/_protocols/__init__.py\n M src/flext_cli/_protocols/_base/__init__.py\n M src/flext_cli/_protocols/_base/flextclimodelsbase_part_01.py\n M src/flext_cli/_protocols/_xlsx/__init__.py\n M src/flext_cli/_typings/__init__.py\n M src/flext_cli/_utilities/__init__.py\n M src/flext_cli/_utilities/_files/__init__.py\n M src/flext_cli/_utilities/_json/__init__.py\n M src/flext_cli/_utilities/_runtime/__init__.py\n M src/flext_cli/_utilities/_toml/__init__.py\n M src/flext_cli/_utilities/_yaml/__init__.py\n M tests/__init__.py\n M tests/_constants/__init__.py\n M tests/_models/__init__.py\n M tests/_protocols/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-cli",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-cli",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-cli.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-cli",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-core",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-core",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-core",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-core",
+          "head_oid": "ecc72ab26e135e09dd13a6bc8a24624ad6f4eec1",
+          "porcelain": " M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M Makefile\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M examples/_models/__init__.py\n M examples/_protocols/__init__.py\n M pyproject.toml\n M src/flext_core/_constants/__init__.py\n M src/flext_core/_models/__init__.py\n M src/flext_core/_models/_context/__init__.py\n M src/flext_core/_models/_cqrs/__init__.py\n M src/flext_core/_models/_exception_params/__init__.py\n M src/flext_core/_models/_project_metadata/__init__.py\n M src/flext_core/_protocols/__init__.py\n M src/flext_core/_protocols/_context/__init__.py\n M src/flext_core/_protocols/_cqrs/__init__.py\n M src/flext_core/_protocols/_exception_params/__init__.py\n M src/flext_core/_protocols/_project_metadata/__init__.py\n M src/flext_core/_typings/__init__.py\n M src/flext_core/_utilities/__init__.py\n M src/flext_core/_utilities/_guards/__init__.py\n M src/flext_core/_utilities/_logging/__init__.py\n M src/flext_core/flextlazy_bootstrap.py\n M src/flext_core/flextlazy_exports.py\n M src/flext_core/flextlazy_member.py\n M src/flext_core/lazy.py\n M tests/__init__.py\n M tests/_constants/__init__.py\n M tests/_models/__init__.py\n M tests/_protocols/__init__.py\n M tests/_protocols/_mixins/__init__.py\n M tests/_utilities/__init__.py\n M tests/fixtures/lazy-deferred-bases/bases/__init__.py\n D tests/fixtures/lazy-eager/probe.py\n M tests/unit/__init__.py\n M tests/unit/test_lazy_composition_parts.py\n M tests/unit/test_lazy_dotted_bases.py\n M tests/unit/test_lazy_members.py\n?? tests/fixtures/lazy-bad-base/meta/__init__.py\n?? tests/fixtures/lazy-bad-base/part.py\n?? tests/fixtures/lazy-deferred-bases/composed.py\n?? tests/fixtures/lazy-deferred-bases/routed.py\n?? tests/fixtures/lazy-deferred-capability/generic_capability.py\n?? tests/fixtures/lazy-dynamic-members/declared.py\n?? tests/fixtures/lazy-dynamic-members/empty.py\n?? tests/fixtures/lazy-dynamic-members/generic.py\n?? tests/fixtures/lazy-dynamic-members/local.py\n?? tests/fixtures/lazy-dynamic-members/other.py\n?? tests/fixtures/lazy-dynamic-members/part.py\n?? tests/unit/test_lazy_dynamic_members.py",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-core",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-core",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-core.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-core",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-db-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-db-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-db-oracle",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-db-oracle",
+          "head_oid": "d24bd518c7988524248bffaae09c32f1f08e867f",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_db_oracle/__init__.py\n M src/flext_db_oracle/_constants/__init__.py\n M src/flext_db_oracle/_models/__init__.py\n M src/flext_db_oracle/_protocols/__init__.py\n M src/flext_db_oracle/_protocols/credential.py\n M src/flext_db_oracle/_typings/__init__.py\n M src/flext_db_oracle/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-db-oracle",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-db-oracle",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-db-oracle.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-db-oracle",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-dbt-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldap",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldap",
+          "head_oid": "0d81d05a9a85e325eb2cf41539c3673f73193258",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_dbt_ldap/__init__.py\n M src/flext_dbt_ldap/_constants/__init__.py\n M src/flext_dbt_ldap/_models/__init__.py\n M src/flext_dbt_ldap/_protocols/__init__.py\n M src/flext_dbt_ldap/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-ldap",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-ldap",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-dbt-ldap.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldap",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-dbt-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldif",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldif",
+          "head_oid": "12073c914813ec02f577e6251d124e2848e555dd",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_dbt_ldif/_constants/__init__.py\n M src/flext_dbt_ldif/_models/__init__.py\n M src/flext_dbt_ldif/_protocols/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-ldif",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-ldif",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-dbt-ldif.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldif",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-dbt-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle",
+          "head_oid": "849340c85682c2d235d294e7a03ac9dd66a5065a",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-cli.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_dbt_oracle/_constants/__init__.py\n M src/flext_dbt_oracle/_models/__init__.py\n M src/flext_dbt_oracle/_protocols/__init__.py\n M src/flext_dbt_oracle/_typings/__init__.py\n M src/flext_dbt_oracle/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-oracle",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-oracle",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-dbt-oracle.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-dbt-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle-wms",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle-wms",
+          "head_oid": "2cfe402a7b43734cc95227dadf4864aa6370b739",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_dbt_oracle_wms/_constants/__init__.py\n M src/flext_dbt_oracle_wms/_models/__init__.py\n M src/flext_dbt_oracle_wms/_protocols/__init__.py\n M src/flext_dbt_oracle_wms/_typings/__init__.py\n M src/flext_dbt_oracle_wms/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-oracle-wms",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-dbt-oracle-wms",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-dbt-oracle-wms.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle-wms",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-grpc",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-grpc",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-grpc",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-grpc",
+          "head_oid": "7f7c77d43f7cf5517a92746d32a01584b7a7cf1b",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_grpc/__init__.py\n M src/flext_grpc/_constants/__init__.py\n M src/flext_grpc/_models/__init__.py\n M src/flext_grpc/_protocols/__init__.py\n M src/flext_grpc/_typings/__init__.py\n M src/flext_grpc/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh\n?? docs/__init__.py\n?? docs/architecture/__init__.py",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-grpc",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-grpc",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-grpc.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-grpc",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-infra",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-infra",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-infra",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-infra",
+          "head_oid": "623a24d65c243a283786821421e7a1cc9ef92999",
+          "porcelain": " M .github/dependabot.yml\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .github/workflows/release-plan.yml\n M .github/workflows/release.yml\n M .vscode/settings.json\n M Makefile\n M docs/guides/using-flext-cli.md\n M pyproject.toml\n M src/flext_infra/_constants/__init__.py\n M src/flext_infra/_models/__init__.py\n M src/flext_infra/_models/_codegen/__init__.py\n M src/flext_infra/_models/_codegen/lazy_init.py\n M src/flext_infra/_models/_config/__init__.py\n M src/flext_infra/_models/_git/__init__.py\n M src/flext_infra/_protocols/__init__.py\n M src/flext_infra/_protocols/_codegen/__init__.py\n M src/flext_infra/_protocols/_codegen/lazy_init.py\n M src/flext_infra/_protocols/_config/__init__.py\n M src/flext_infra/_protocols/_git/__init__.py\n M src/flext_infra/_typings/__init__.py\n M src/flext_infra/_utilities/__init__.py\n M src/flext_infra/_utilities/_codemod/__init__.py\n M src/flext_infra/_utilities/_dependency/__init__.py\n M src/flext_infra/_utilities/_docs/__init__.py\n M src/flext_infra/_utilities/_git/__init__.py\n M src/flext_infra/_utilities/_import_law/__init__.py\n M src/flext_infra/_utilities/_import_law/_policy/__init__.py\n M src/flext_infra/_utilities/_project/__init__.py\n M src/flext_infra/_utilities/_promoted/__init__.py\n M src/flext_infra/_utilities/_pyproject/__init__.py\n M src/flext_infra/_utilities/_rope/__init__.py\n M src/flext_infra/_utilities/_rope/_analysis/__init__.py\n M src/flext_infra/_utilities/_semantic_cutover/__init__.py\n M src/flext_infra/_utilities/lazy_init_plan.py\n M src/flext_infra/_utilities/lazy_init_render.py\n M src/flext_infra/_utilities/protocol_models.py\n M src/flext_infra/codegen/lazy_init.py\n M src/flext_infra/templates/lazy_init_root.py.j2\n M tests/__init__.py\n M tests/_models/__init__.py\n M tests/_protocols/__init__.py\n D tests/fixtures/lazy-deferred-capability-builtin-base/src/flext_demo/_capability/meta.py\n D tests/fixtures/lazy-deferred-capability-builtin-base/src/flext_demo/utilities.py\n D tests/fixtures/lazy-deferred-capability-flatten-after-route/examples/_capability/extra.py\n D tests/fixtures/lazy-deferred-capability-flatten-derived-route/examples/_capability/extra.py\n D tests/fixtures/lazy-deferred-capability-foreign-base/src/flext_demo/utilities.py\n M tests/unit/codegen/lazy_init_deferred_capability_tests.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh\n?? requirements-infra.txt",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-infra",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-infra",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-infra.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-infra",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-ldap",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-ldap",
+          "head_oid": "daf8de9039d2e3c1204bc6fb4c1fc69f2ad5fd7b",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_ldap/__init__.py\n M src/flext_ldap/_constants/__init__.py\n M src/flext_ldap/_models/__init__.py\n M src/flext_ldap/_protocols/__init__.py\n M src/flext_ldap/_typings/__init__.py\n M src/flext_ldap/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-ldap",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-ldap",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-ldap.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldap",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-ldif",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-ldif",
+          "head_oid": "3b2b19038974468598d04c8cb6e4178de981890e",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_ldif/_constants/__init__.py\n M src/flext_ldif/_models/__init__.py\n M src/flext_ldif/_models/_settings/__init__.py\n M src/flext_ldif/_protocols/__init__.py\n M src/flext_ldif/_protocols/_settings/__init__.py\n M src/flext_ldif/_protocols/collections.py\n M src/flext_ldif/_protocols/domain_metadata.py\n M src/flext_ldif/_typings/__init__.py\n M src/flext_ldif/_utilities/__init__.py\n M src/flext_ldif/_utilities/_acl/__init__.py\n M src/flext_ldif/_utilities/_attribute/__init__.py\n M src/flext_ldif/_utilities/_dn/__init__.py\n M src/flext_ldif/_utilities/_entry/__init__.py\n M src/flext_ldif/_utilities/_lazy/__init__.py\n M src/flext_ldif/_utilities/_metadata/__init__.py\n M src/flext_ldif/_utilities/_object_class/__init__.py\n M src/flext_ldif/_utilities/_oid/__init__.py\n M src/flext_ldif/_utilities/_parser/__init__.py\n M src/flext_ldif/_utilities/_schema/__init__.py\n M src/flext_ldif/_utilities/_server/__init__.py\n M src/flext_ldif/_utilities/_transformers/__init__.py\n M src/flext_ldif/_utilities/_validation/__init__.py\n M src/flext_ldif/_utilities/_writer/__init__.py\n M tests/__init__.py\n M tests/_utilities/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-ldif",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-ldif",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-ldif.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldif",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-meltano",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-meltano",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-meltano",
+          "head_oid": "d357f9e171b6159f856dd88e298e24d860f07ec5",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_meltano/_constants/__init__.py\n M src/flext_meltano/_models/__init__.py\n M src/flext_meltano/_protocols/__init__.py\n M src/flext_meltano/_typings/__init__.py\n M src/flext_meltano/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-meltano",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-meltano",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-meltano.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-meltano",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-observability",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-observability",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-observability",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-observability",
+          "head_oid": "d23f6561e6825e38dc99177c7b9ce6a7f5f0b35a",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-cli.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_observability/__init__.py\n M src/flext_observability/_constants/__init__.py\n M src/flext_observability/_models/__init__.py\n M src/flext_observability/_protocols/__init__.py\n M src/flext_observability/_typings/__init__.py\n M src/flext_observability/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-observability",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-observability",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-observability.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-observability",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-oic",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-oic",
+          "head_oid": "2d88d7e986b124c040eb614b309711407d34feae",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-cli.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_oracle_oic/__init__.py\n M src/flext_oracle_oic/_constants/__init__.py\n M src/flext_oracle_oic/_models/__init__.py\n M src/flext_oracle_oic/_protocols/__init__.py\n M src/flext_oracle_oic/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-oracle-oic",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-oracle-oic",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-oracle-oic.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-oic",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-wms",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-wms",
+          "head_oid": "be204fa18cc9759eca79242fc551b711c220d46b",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_oracle_wms/__init__.py\n M src/flext_oracle_wms/_constants/__init__.py\n M src/flext_oracle_wms/_models/__init__.py\n M src/flext_oracle_wms/_protocols/__init__.py\n M src/flext_oracle_wms/_typings/__init__.py\n M src/flext_oracle_wms/_utilities/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-oracle-wms",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-oracle-wms",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-oracle-wms.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-wms",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-plugin",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-plugin",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-plugin",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-plugin",
+          "head_oid": "84600f9903a2988fadf066a7ebca97b8fbfc357b",
+          "porcelain": " M .envrc\n M .github/dependabot.yml\n M .github/scripts/validate-git-hook.sh\n M .github/workflows/ci-matrix.yml\n M .github/workflows/ci.yml\n M .github/workflows/docs.yml\n M .gitignore\n M .mise.toml\n M .qlty/qlty.toml\n M .rumdl.toml\n M .sonarcloud.properties\n M .vscode/settings.json\n M Makefile\n M docs/api-reference/generated/overview.md\n M docs/guides/codemod-rules.md\n M docs/guides/configuration.md\n M docs/guides/make-commands.md\n M docs/guides/onboarding.md\n M docs/guides/testing.md\n M docs/guides/troubleshooting.md\n M docs/guides/using-flext-tests.md\n M docs/guides/using-pydantic.md\n M pyproject.toml\n M src/flext_plugin/__init__.py\n M src/flext_plugin/_constants/__init__.py\n M src/flext_plugin/_models/__init__.py\n M src/flext_plugin/_protocols/__init__.py\n M src/flext_plugin/_typings/__init__.py\n M src/flext_plugin/_utilities/__init__.py\n M src/flext_plugin/services/__init__.py\n M tests/__init__.py\n?? .github/ci-template/ci.yml\n?? .github/scripts/check-beads-policy.sh\n?? .github/scripts/check-cqrs-compliance.sh",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-plugin",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-plugin",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-plugin.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-plugin",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-quality",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-quality",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-quality",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-quality",
+          "head_oid": "2b8acb2025d67840db891262119df3c5e4d4df02",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-quality",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-quality",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-quality.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-quality",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tap-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldap",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldap",
+          "head_oid": "b3bcd80f97748f6d269e287b07e19fe8e27f3523",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-ldap",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-ldap",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tap-ldap.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldap",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tap-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldif",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldif",
+          "head_oid": "c68701f24a922f10bc47712a8deb225b3d9e5bb2",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-ldif",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-ldif",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tap-ldif.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldif",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tap-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle",
+          "head_oid": "2e5e282acf9573d5366f924ffe290012c89e8769",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tap-oracle.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tap-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-oic",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-oic",
+          "head_oid": "0996f19bcf66ea876918d5179f4b59417ef40621",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle-oic",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle-oic",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tap-oracle-oic.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-oic",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tap-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-wms",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-wms",
+          "head_oid": "3f1fb86c31713830fe53fa06af2f989460646fdc",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle-wms",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tap-oracle-wms",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tap-oracle-wms.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-wms",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-target-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldap",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldap",
+          "head_oid": "fb4a05856d551ac8afbeb2e604c0e130f351ba6f",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-ldap",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-ldap",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-target-ldap.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldap",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-target-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldif",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldif",
+          "head_oid": "552b8c9592fb7492c483b8123014c3d3ba0c1ff7",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-ldif",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-ldif",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-target-ldif.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldif",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-target-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle",
+          "head_oid": "cfa34887f5ff80d0e30059ed28aebaaaf08c1c4f",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-target-oracle.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-target-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-oic",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-oic",
+          "head_oid": "b21774ce3f3f34138c9dd3b475adf70bddab1997",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle-oic",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle-oic",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-target-oracle-oic.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-oic",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-target-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-wms",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-wms",
+          "head_oid": "b6e834b5d1bfb216be7e9e39da3de7b1226b1e2b",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle-wms",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-target-oracle-wms",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-target-oracle-wms.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-wms",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-tests",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tests",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tests",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-tests",
+          "head_oid": "c450f41d9ed8dc48ce03e088a233886e6dab843e",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tests",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-tests",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-tests.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-tests",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      },
+      {
+        "name": "flext-web",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-web",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext-wip-flext-cldup/flext-web",
+          "primary_root": "/home/marlonsc/flext-wip-flext-cldup/flext-web",
+          "head_oid": "b5a84e9b8c2c551aa91fef4a266bd709838b618f",
+          "porcelain": "",
+          "dirty": false,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-web",
+          "common_dir": "/home/marlonsc/flext/.git/worktrees/flext-wip-flext-cldup/modules/flext-web",
+          "branch": null,
+          "origin_remote": "https://github.com/flext-sh/flext-web.git",
+          "upstream_remote": null,
+          "superproject_root": "/home/marlonsc/flext-wip-flext-cldup",
+          "requested_path": "/home/marlonsc/flext-wip-flext-cldup/flext-web",
+          "is_worktree": false,
+          "is_submodule": true,
+          "is_attached_submodule": true,
+          "has_submodules": false,
+          "is_inside_work_tree": true
+        }
+      }
+    ],
+    "results": [
+      {
+        "project": "flext-wip-flext-cldup",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-wip-flext-cldup",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 1.074
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-wip-flext-cldup",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.738
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-api",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-api",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.652
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-api/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-api",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.437
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-api/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-auth",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-auth",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 1.158
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-auth/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-auth",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.822
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-auth/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-cli",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-cli",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 1.244
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-cli/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-cli",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 12.848
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-cli/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-core",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-core",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 1.256
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-core/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-core",
+              "gate": "pyrefly",
+              "passed": false,
+              "errors": [
+                "tests/unit/test_lazy_members.py:386:43 [redundant-cast] Redundant cast: `type[Any]` is the same type as `type[Any]`",
+                "tests/unit/test_lazy_members.py:388:39 [redundant-cast] Redundant cast: `type[Any]` is the same type as `type[Any]`"
+              ],
+              "duration": 12.299
+            },
+            "issues": [
+              {
+                "file": "tests/unit/test_lazy_members.py",
+                "line": 386,
+                "column": 43,
+                "code": "redundant-cast",
+                "message": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_lazy_members.py",
+                "line": 388,
+                "column": 39,
+                "code": "redundant-cast",
+                "message": "Redundant cast: `type[Any]` is the same type as `type[Any]`",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              }
+            ],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-core/pyrefly.raw.log",
+            "outcome": "findings",
+            "process": {
+              "raw_return_code": 1,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-db-oracle",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-db-oracle",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.747
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-db-oracle/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-db-oracle",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.096
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-db-oracle/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-dbt-ldap",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-dbt-ldap",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.657
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-ldap/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-dbt-ldap",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.531
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-ldap/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-dbt-ldif",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-dbt-ldif",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.654
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-ldif/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-dbt-ldif",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.329
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-ldif/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-dbt-oracle",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-dbt-oracle",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.658
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-oracle/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-dbt-oracle",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.122
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-oracle/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-dbt-oracle-wms",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-dbt-oracle-wms",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.66
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-oracle-wms/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-dbt-oracle-wms",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 3.67
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-dbt-oracle-wms/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-grpc",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-grpc",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.608
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-grpc/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-grpc",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.487
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-grpc/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-infra",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-infra",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 2.542
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-infra/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-infra",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 44.207
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-infra/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-ldap",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-ldap",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.604
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-ldap/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-ldap",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 8.19
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-ldap/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-ldif",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-ldif",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 1.202
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-ldif/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-ldif",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 11.852
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-ldif/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-meltano",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.624
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-meltano/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-meltano",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.717
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-meltano/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-observability",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-observability",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.597
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-observability/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-observability",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.495
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-observability/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-oracle-oic",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-oracle-oic",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.702
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-oracle-oic/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-oracle-oic",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.72
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-oracle-oic/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-oracle-wms",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-oracle-wms",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.586
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-oracle-wms/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-oracle-wms",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.099
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-oracle-wms/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-plugin",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-plugin",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.603
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-plugin/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-plugin",
+              "gate": "pyrefly",
+              "passed": false,
+              "errors": [
+                "tests/unit/test_api_direct.py:13:5 [missing-module-attribute] Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "tests/unit/test_discovery.py:17:26 [missing-module-attribute] Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "tests/unit/test_domain_ports.py:17:26 [missing-module-attribute] Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "tests/unit/test_domain_ports.py:147:20 [implicit-any-lambda] Type of lambda parameter `item` is unknown",
+                "tests/unit/test_domain_ports.py:175:20 [implicit-any-lambda] Type of lambda parameter `item` is unknown",
+                "tests/unit/test_domain_ports.py:193:20 [implicit-any-lambda] Type of lambda parameter `item` is unknown",
+                "tests/unit/test_domain_ports.py:207:20 [implicit-any-lambda] Type of lambda parameter `item` is unknown",
+                "tests/unit/test_domain_ports.py:224:20 [implicit-any-lambda] Type of lambda parameter `item` is unknown"
+              ],
+              "duration": 6.606
+            },
+            "issues": [
+              {
+                "file": "tests/unit/test_api_direct.py",
+                "line": 13,
+                "column": 5,
+                "code": "missing-module-attribute",
+                "message": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_discovery.py",
+                "line": 17,
+                "column": 26,
+                "code": "missing-module-attribute",
+                "message": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 17,
+                "column": 26,
+                "code": "missing-module-attribute",
+                "message": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 147,
+                "column": 20,
+                "code": "implicit-any-lambda",
+                "message": "Type of lambda parameter `item` is unknown",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 175,
+                "column": 20,
+                "code": "implicit-any-lambda",
+                "message": "Type of lambda parameter `item` is unknown",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 193,
+                "column": 20,
+                "code": "implicit-any-lambda",
+                "message": "Type of lambda parameter `item` is unknown",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 207,
+                "column": 20,
+                "code": "implicit-any-lambda",
+                "message": "Type of lambda parameter `item` is unknown",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              },
+              {
+                "file": "tests/unit/test_domain_ports.py",
+                "line": 224,
+                "column": 20,
+                "code": "implicit-any-lambda",
+                "message": "Type of lambda parameter `item` is unknown",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              }
+            ],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-plugin/pyrefly.raw.log",
+            "outcome": "findings",
+            "process": {
+              "raw_return_code": 1,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-quality",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-quality",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.702
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-quality/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-quality",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 9.099
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-quality/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tap-ldap",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tap-ldap",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.579
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-ldap/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tap-ldap",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.802
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-ldap/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tap-ldif",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tap-ldif",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.616
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-ldif/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tap-ldif",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.582
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-ldif/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tap-oracle",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tap-oracle",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.703
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tap-oracle",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.002
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tap-oracle-oic",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tap-oracle-oic",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.617
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle-oic/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tap-oracle-oic",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.101
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle-oic/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tap-oracle-wms",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tap-oracle-wms",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.515
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle-wms/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tap-oracle-wms",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.306
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tap-oracle-wms/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-target-ldap",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-target-ldap",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.496
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-ldap/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-target-ldap",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 7.423
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-ldap/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-target-ldif",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-target-ldif",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.418
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-ldif/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-target-ldif",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.197
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-ldif/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-target-oracle",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-target-oracle",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.407
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-target-oracle",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.607
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-target-oracle-oic",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-target-oracle-oic",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.501
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle-oic/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-target-oracle-oic",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.404
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle-oic/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-target-oracle-wms",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-target-oracle-wms",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.426
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle-wms/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-target-oracle-wms",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 5.809
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-target-oracle-wms/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-tests",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-tests",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.528
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tests/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-tests",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 6.579
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-tests/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      },
+      {
+        "project": "flext-web",
+        "gates": {
+          "lint": {
+            "result": {
+              "project": "flext-web",
+              "gate": "lint",
+              "passed": true,
+              "errors": [],
+              "duration": 0.493
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-web/lint.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "pyrefly": {
+            "result": {
+              "project": "flext-web",
+              "gate": "pyrefly",
+              "passed": true,
+              "errors": [],
+              "duration": 3.889
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext-wip-flext-cldup/.reports/gates/20261117T233021.844045Z-2615/check/a4b09bc6-d7d9-4176-b37d-dafbd1916c6c/flext-wip-flext-cldup/flext-web/pyrefly.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      }
+    ],
+    "selected_files": [],
+    "global_targets": [
+      {
+        "name": "flext-wip-flext-cldup",
+        "path": "/home/marlonsc/flext-wip-flext-cldup",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-api",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-api",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-auth",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-auth",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-cli",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-cli",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-core",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-core",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-db-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-db-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-dbt-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-grpc",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-grpc",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-infra",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-infra",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-meltano",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-observability",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-observability",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-plugin",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-plugin",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-quality",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-quality",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tap-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-ldap",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldap",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-ldif",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-ldif",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle-oic",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-oic",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle-wms",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-target-oracle-wms",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tests",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-tests",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-web",
+        "path": "/home/marlonsc/flext-wip-flext-cldup/flext-web",
+        "applicable_gates": [
+          "lint",
+          "pyrefly"
+        ],
+        "source_identity": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "errors": [
+    {
+      "line": 13,
+      "column": 5,
+      "stop_line": 13,
+      "stop_column": 25,
+      "path": "tests/unit/test_api_direct.py",
+      "code": -2,
+      "name": "missing-module-attribute",
+      "description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "concise_description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "severity": "error"
+    },
+    {
+      "line": 17,
+      "column": 26,
+      "stop_line": 17,
+      "stop_column": 46,
+      "path": "tests/unit/test_discovery.py",
+      "code": -2,
+      "name": "missing-module-attribute",
+      "description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "concise_description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "severity": "error"
+    },
+    {
+      "line": 17,
+      "column": 26,
+      "stop_line": 17,
+      "stop_column": 46,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "missing-module-attribute",
+      "description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "concise_description": "Could not import `FlextPluginDiscovery` from `flext_plugin`",
+      "severity": "error"
+    },
+    {
+      "line": 147,
+      "column": 20,
+      "stop_line": 147,
+      "stop_column": 24,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "implicit-any-lambda",
+      "description": "Type of lambda parameter `item` is unknown",
+      "concise_description": "Type of lambda parameter `item` is unknown",
+      "severity": "error"
+    },
+    {
+      "line": 175,
+      "column": 20,
+      "stop_line": 175,
+      "stop_column": 24,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "implicit-any-lambda",
+      "description": "Type of lambda parameter `item` is unknown",
+      "concise_description": "Type of lambda parameter `item` is unknown",
+      "severity": "error"
+    },
+    {
+      "line": 193,
+      "column": 20,
+      "stop_line": 193,
+      "stop_column": 24,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "implicit-any-lambda",
+      "description": "Type of lambda parameter `item` is unknown",
+      "concise_description": "Type of lambda parameter `item` is unknown",
+      "severity": "error"
+    },
+    {
+      "line": 207,
+      "column": 20,
+      "stop_line": 207,
+      "stop_column": 24,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "implicit-any-lambda",
+      "description": "Type of lambda parameter `item` is unknown",
+      "concise_description": "Type of lambda parameter `item` is unknown",
+      "severity": "error"
+    },
+    {
+      "line": 224,
+      "column": 20,
+      "stop_line": 224,
+      "stop_column": 24,
+      "path": "tests/unit/test_domain_ports.py",
+      "code": -2,
+      "name": "implicit-any-lambda",
+      "description": "Type of lambda parameter `item` is unknown",
+      "concise_description": "Type of lambda parameter `item` is unknown",
+      "severity": "error"
+    }
+  ]
+}
