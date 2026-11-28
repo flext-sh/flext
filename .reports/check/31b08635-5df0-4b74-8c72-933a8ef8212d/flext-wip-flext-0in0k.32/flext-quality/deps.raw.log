@@ -1,0 +1,14 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-quality report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/31b08635-5df0-4b74-8c72-933a8ef8212d/flext-wip-flext-0in0k.32/flext-quality/flext-quality-deps-94f11199761b4447bd8096444d006b2e/deptry.json
+return-code=1
+stdout:
+
+stderr:
+Scanning 61 files...
+
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-quality/pyproject.toml: DEP002 'flext-infra' defined as a dependency but not used in the codebase
+Found 1 dependency issue.
+
+For more information, see the documentation: https://deptry.com/
+
+retained-by-declared-usage=1
+report-sha256=fa5fc61b7a9826a50e9c4bc23756e25dd72e61ebb9fcb6bb701bcd9314370a80

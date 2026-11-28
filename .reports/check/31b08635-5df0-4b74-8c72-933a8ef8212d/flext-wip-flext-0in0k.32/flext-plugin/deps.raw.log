@@ -1,0 +1,11 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-plugin report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/31b08635-5df0-4b74-8c72-933a8ef8212d/flext-wip-flext-0in0k.32/flext-plugin/flext-plugin-deps-4e10c476ed954efba40008a6ee94df2f/deptry.json
+return-code=0
+stdout:
+
+stderr:
+Scanning 35 files...
+
+Success! No dependency issues found.
+
+retained-by-declared-usage=0
+report-sha256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945

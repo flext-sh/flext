@@ -1,0 +1,15 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-dbt-ldap report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/84005561-9289-4f0e-8733-d6ad79821be5/flext-wip-flext-0in0k.32/flext-dbt-ldap/flext-dbt-ldap-deps-45700eef5a914ef781207b46d1caaf54/deptry.json
+return-code=1
+stdout:
+
+stderr:
+Scanning 41 files...
+
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-dbt-ldap/pyproject.toml: DEP002 'flext-cli' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-dbt-ldap/pyproject.toml: DEP002 'flext-ldif' defined as a dependency but not used in the codebase
+Found 2 dependency issues.
+
+For more information, see the documentation: https://deptry.com/
+
+retained-by-declared-usage=2
+report-sha256=e39a98a2c565c374455f700dd04e12b3cd73258fb79b40f8ea42c74e0128eba8

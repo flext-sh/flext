@@ -1,0 +1,11 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-grpc report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/84005561-9289-4f0e-8733-d6ad79821be5/flext-wip-flext-0in0k.32/flext-grpc/flext-grpc-deps-56bec0c00b2b4f9299eabc8f1a298426/deptry.json
+return-code=0
+stdout:
+
+stderr:
+Scanning 61 files...
+
+Success! No dependency issues found.
+
+retained-by-declared-usage=0
+report-sha256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945

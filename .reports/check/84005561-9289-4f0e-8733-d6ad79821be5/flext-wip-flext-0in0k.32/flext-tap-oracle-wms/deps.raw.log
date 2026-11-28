@@ -1,0 +1,14 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-tap-oracle-wms report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/84005561-9289-4f0e-8733-d6ad79821be5/flext-wip-flext-0in0k.32/flext-tap-oracle-wms/flext-tap-oracle-wms-deps-1a1ba6cbe37f447287e20fc1d7e25375/deptry.json
+return-code=1
+stdout:
+
+stderr:
+Scanning 25 files...
+
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tap-oracle-wms/pyproject.toml: DEP002 'singer-sdk' defined as a dependency but not used in the codebase
+Found 1 dependency issue.
+
+For more information, see the documentation: https://deptry.com/
+
+retained-by-declared-usage=1
+report-sha256=5b3acf4947c00ff067c83a5429d308391fe516f82e1b68efe68525f9d5dc6227

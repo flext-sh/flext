@@ -1,0 +1,11 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-tap-oracle report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/84005561-9289-4f0e-8733-d6ad79821be5/flext-wip-flext-0in0k.32/flext-tap-oracle/flext-tap-oracle-deps-5e7108bf52af4df7b0ec75ea0a9ffb07/deptry.json
+return-code=0
+stdout:
+
+stderr:
+Scanning 30 files...
+
+Success! No dependency issues found.
+
+retained-by-declared-usage=0
+report-sha256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945

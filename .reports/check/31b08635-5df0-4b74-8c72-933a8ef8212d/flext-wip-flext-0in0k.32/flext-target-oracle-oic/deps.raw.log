@@ -1,0 +1,14 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-target-oracle-oic report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/31b08635-5df0-4b74-8c72-933a8ef8212d/flext-wip-flext-0in0k.32/flext-target-oracle-oic/flext-target-oracle-oic-deps-697d9a536c294026930d3cac23d77631/deptry.json
+return-code=1
+stdout:
+
+stderr:
+Scanning 23 files...
+
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-target-oracle-oic/pyproject.toml: DEP002 'flext-api' defined as a dependency but not used in the codebase
+Found 1 dependency issue.
+
+For more information, see the documentation: https://deptry.com/
+
+retained-by-declared-usage=1
+report-sha256=46b3eaa2943b93e5a878b9f7784518bbe2daef2285b924fddb05423872f416d9

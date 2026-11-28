@@ -1,0 +1,26 @@
+[
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'flext-cli' defined as a dependency but not used in the codebase"
+        },
+        "module": "flext-cli",
+        "location": {
+            "file": "/home/marlonsc/flext-wip-flext-0in0k.32/flext-dbt-ldap/pyproject.toml",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'flext-ldif' defined as a dependency but not used in the codebase"
+        },
+        "module": "flext-ldif",
+        "location": {
+            "file": "/home/marlonsc/flext-wip-flext-0in0k.32/flext-dbt-ldap/pyproject.toml",
+            "line": null,
+            "column": null
+        }
+    }
+]

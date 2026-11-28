@@ -1,0 +1,24 @@
+cwd=/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests report=/home/marlonsc/flext-wip-flext-0in0k.32/.reports/check/84005561-9289-4f0e-8733-d6ad79821be5/flext-wip-flext-0in0k.32/flext-tests/flext-tests-deps-3664e62b77f44fdeaa5d47307b3c6373/deptry.json
+return-code=1
+stdout:
+
+stderr:
+Scanning 118 files...
+
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'httpx2' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'hypothesis' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-asyncio' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-benchmark' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-cov' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-markdown-docs' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-randomly' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-reportlog' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-testmon' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-timeout' defined as a dependency but not used in the codebase
+/home/marlonsc/flext-wip-flext-0in0k.32/flext-tests/pyproject.toml: DEP002 'pytest-xdist' defined as a dependency but not used in the codebase
+Found 11 dependency issues.
+
+For more information, see the documentation: https://deptry.com/
+
+retained-by-declared-usage=11
+report-sha256=5500cf14dfaba70eaee28f0b57a1b5d5d2b40c37b39ca446f0fb45c620f44c56
