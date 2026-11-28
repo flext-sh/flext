@@ -1,6 +1,6 @@
 # Development Standards
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -129,7 +129,7 @@ Every test run stays inside the retained Testmon cache owned by the root test ve
 
 ## Canonical workflow
 
-Follow the [root validation cycle](../../AGENTS.md#build--test) from the active
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
 worktree root. That owner defines setup, convergence proof, public runtime, tests,
 integration and renewed validation, including when semantic refactoring, upgrades,
 built artifacts and full gates apply. `tests` requires the same scope's green check.

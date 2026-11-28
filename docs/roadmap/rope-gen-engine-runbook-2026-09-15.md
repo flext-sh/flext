@@ -1,6 +1,6 @@
 # Runbook — Rope-Gen Engine (owner, taxonomy, findings flow, resume)
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -105,7 +105,7 @@ snapshot (input-CAS, authenticated)
 4. Preserve all WIP; implement only the explicitly assigned owner paths after fresh
    inspection. Coordinate overlapping changes instead of discarding them.
 5. In the coordinator's serialized window, follow the
-   [root validation cycle](../../AGENTS.md#build--test), including applicable build,
+   [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including applicable build,
    public runtime and native documentation/link validation. Source admission covers
    every governed repository and code tier before native incremental Testmon admission.
    Prove unchanged-input convergence after the final relevant mutation; do not force

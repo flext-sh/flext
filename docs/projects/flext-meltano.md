@@ -1,6 +1,6 @@
 # FLEXT Meltano
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -36,7 +36,7 @@ one typed surface.
 
 - Lint, type-check, security, and tests run through the canonical `make` verbs; current
   status is produced by the gates, not restated here.
-- Follow the workspace [Build & Test cycle](../../AGENTS.md#build--test) from the
+- Follow the workspace [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the
   active workspace/worktree root. Determine covered projects and gates from the
   current receipts.
 
@@ -89,7 +89,7 @@ the same facade.
 
 ## Testing & quality
 
-Follow the [Build & Test cycle](../../AGENTS.md#build--test) from the active
+Follow the [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
 workspace/worktree root. It owns setup, convergent checking, real public runtime,
 tests, integration and revalidation. Attached Meltano uses that root dispatcher
 and the workspace's runtime environment. A standalone checkout or member worktree
