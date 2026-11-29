@@ -1,6 +1,6 @@
 # ADR-029 — Always Working: One Complete Cycle Per Slice
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -202,8 +202,8 @@ The same configured clock applies to `make tests-full`. Collection,
 fixture teardown and plugin bookkeeping belong to the suite deadline, which reserves
 its own shutdown time; charging them to an item budget fails healthy runs.
 
-1. `make gen` twice in every touched repository; the second run produces no change.
-2. `make fmt`, then `make fix`, with every finding cleared.
+1. `make check` twice in every touched repository; the second run produces no change.
+2. `make check`, then `make check`, with every finding cleared.
 3. `make mod`, clean.
 4. `make check`: lint, format, types (ruff, pyrefly), rule catalog and
    every configured gate at zero findings.

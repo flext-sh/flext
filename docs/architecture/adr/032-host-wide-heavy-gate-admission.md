@@ -1,6 +1,6 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -119,7 +119,7 @@ limits how often the full-weight form of a verb runs in one checkout
 
     | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
     | ------------------------------------------------- | ------- | --------------------------------------- |
-    | `make check`                                      | 30 min  | `make check`        |
+    | `make check`                                      | 30 min  | `make check`                            |
     | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
     | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
@@ -216,7 +216,7 @@ this rule bounds when any verb may start and what each verb may use.
 ## Consumers
 
 - **Generated Make verbs:** `flext-infra` regenerates every consumer Makefile
-  from the template. Consumers repin flext-infra and run `make gen` to reach the
+  from the template. Consumers repin flext-infra and run `make check` to reach the
   fixed point.
 - **ai-hub post-edit gates (`python_gates`):** the heavy tools (pyrefly,
   pytest) acquire a ticket through

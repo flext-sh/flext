@@ -1,6 +1,6 @@
 # ADR-031 — Class-Body Type Re-Exports Use Plain Assignment, Never PEP 695
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -68,7 +68,7 @@ class objects with lazy wrappers and break every such consumer.
 3. **PEP 695 `type` statements are for module-level (or genuinely lazy) type
    aliases only.** They are never used to re-export a class object through a class
    namespace.
-4. **Lint repair respects this law.** When `make fix` (ADR-021 channel) or a
+4. **Lint repair respects this law.** When `make check` (ADR-021 channel) or a
    codemod closes `UP040`, it must not convert class-body re-export assignments
    into PEP 695 statements. Rules/codemods that perform this conversion are
    `unfixable` for the class-body re-export pattern.

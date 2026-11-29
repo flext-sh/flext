@@ -68,7 +68,7 @@ read title+body
 
 ## Validation surfaces (runtime-first)
 
-- `make gen` fixed point; `make fix`/`fmt` 32/32; `make check` findings triaged with
+- `make check` fixed point; `make check`/`fmt` 32/32; `make check` findings triaged with
   owners; `make test` per-member debts documented with owner beads.
 - jscpd dedup is tracked under the duplication owner route (flext-y3qpq.2.6 / S17) — not
   run ad-hoc against projections.
@@ -128,7 +128,7 @@ read title+body
     against the settings SSOT (`FLEXT_WEB_WEB__AUTH_USERNAME/AUTH_PASSWORD`) with
     `secrets.compare_digest` and `secrets.token_urlsafe(32)`, failing loud when
     unconfigured. `secret_key` committed literal removed (env-only, fail loud in
-    `create_flask_app`). 155 tests pass; make fix 5/5; security gate 0 errors.
+    `create_flask_app`). 155 tests pass; make check 5/5; security gate 0 errors.
   - **CodeQL alert #6 CLOSED** (root 57c94b57db) —
     `py/incomplete-url-substring-sanitization` in
     `scripts/workspace/dependabot_merge.py`: `repo_slug_from_origin` accepted
@@ -162,7 +162,7 @@ read title+body
     (ImportError broke every consumer reaching flext_infra models, e.g. the whole
     flext-meltano collection) and referenced the sibling nested `SccFile` from a nested
     class body (ruff F821). Routed fields through `m`, lifted `SccFile` to module level,
-    made the two boolean test params keyword-only. `make fix` 5/5 green.
+    made the two boolean test params keyword-only. `make check` 5/5 green.
   - **Latent blocker observed**: member `.venv` lost `flext_infra` (a concurrent lane's
     setup); validated gates through the root venv without reinstalling manually.
 - **Fleet-green execution (session 0.12-stabilize, 2026-09-22)** — implementing
@@ -178,7 +178,7 @@ read title+body
     flext-api, flext-dbt-oracle-wms, flext-plugin.
   - **ENFORCE-042 fixed and PUSHED** (canonical `(FlextSettings, <upstream>Config)` MRO,
     matching flext-api): `flext-dbt-oracle@45f9350`, `flext-grpc@cf5ce3c`,
-    `flext-dbt-ldap@881d4b2` — each `runtime-census` went 1→0 and `make fix` 5/5 green.
+    `flext-dbt-ldap@881d4b2` — each `runtime-census` went 1→0 and `make check` 5/5 green.
   - **flext-meltano@deb6a138 runtime-census 0** (was 4): `FlextMeltanoConfig` MRO,
     `singer_tap.py` split into `singer_tap.py` + `tap_source_mixin.py` (ENFORCE-067),
     sqlalchemy import outside its owner removed (ENFORCE-070).
@@ -252,7 +252,7 @@ read title+body
   unproven; `.8`, `.5`, `.6`, `.7` still LIVE (symbols present at tip) — notes added.
 - **R5 security.** `flext-c2kp3` CLOSED: flext-infra `origin/0.12.0-dev` `2107ed73e`
   (lease waits up to 1800s with 1s poll, fails loud on deadline; 3 lease tests pass;
-  make fix 5/5). Live SonarCloud API reachable via `rtk curl`; the local
+  make check 5/5). Live SonarCloud API reachable via `rtk curl`; the local
   `~/sonarqube-violations` dump is absent, so `flext-2wjm` triage must use the API.
 - **R5 SonarCloud live classification.** Live API totals for the 11 open `flext-2wjm`
   children (2026-09-22): tap-oracle-wms 6, plugin 15, oracle-wms 17, oracle-oic 13,
@@ -279,7 +279,7 @@ read title+body
 - **New defect filed.** `flext-ownfp` (bug, `bugfix`): the first `bd` write rewrote the
   generated `.beads/config.yaml`, adding `issue-prefix`, a `dolt:` block and
   `dolt.mode: server`. Owner: flext-infra templates + `config/beads.yaml` identity;
-  regenerate via `make gen`, never hand-edit. Evidence: `git diff .beads/config.yaml`.
+  regenerate via `make check`, never hand-edit. Evidence: `git diff .beads/config.yaml`.
 - **Next.** R3 continues on `flext-y3qpq.*`/`flext-5fxu6.4`; R5 `flext-2wjm` live
   classification (SonarCloud API reachable via `rtk curl`; local
   `~/sonarqube-violations` dump absent); R8 execution once merge/PR permissions are

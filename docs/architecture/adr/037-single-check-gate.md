@@ -42,7 +42,7 @@ and CI could not tell a forgotten local step from a real defect.
 ## Consequences
 
 - One local command leaves the tree in its canonical state; CI proves it was run.
-- Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
+- Instructions naming `make check`, `make check`, `make check` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of
   a silent oscillation.

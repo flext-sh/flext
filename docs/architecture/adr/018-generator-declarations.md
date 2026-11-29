@@ -1,6 +1,6 @@
 # ADR-018 — Generator Declarations Law
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -57,8 +57,8 @@ Wiki generation never creates or closes Beads by itself.
   `flext-0in0k`
 - **Date:** 2026-09-20
 - **Target line:** FLEXT `0.12.0-dev`, forward baseline `0.13.0`
-- **Scope:** every FLEXT generator, detector and fix (`make gen`, `make mod`,
-  `make fix`, the namespace validator and its gates) and every consumer of them: the
+- **Scope:** every FLEXT generator, detector and fix (`make check`, `make mod`,
+  `make check`, the namespace validator and its gates) and every consumer of them: the
   `flext` workspace and its 31 members, and every external consumer workspace and its
   FLEXT subprojects.
 - **Complements:** ADR-010 (standardization via codegen), ADR-014 (family shape +
@@ -90,7 +90,7 @@ fallback in `namespace_config`), a hardcoded `TEST_RUNTIME_ALIAS_TARGETS`, `ALIA
 used as the list of who exists, hand-declared `root_packages`/`root_modules`, a
 single-part package name treated as a public root, an advisory-gate list by name, a
 guard for one `services/models.py`, and an `examples/` bypass in the validator. Every
-consumer of the generator inherited them. On 2026-09-20 the fleet `make gen` broke
+consumer of the generator inherited them. On 2026-09-20 the fleet `make check` broke
 (`flext-infra a43dcf547`) because export discovery accepted any class of a module with
 no `__all__` and rendered `from .01_basic_usage import …`.
 
@@ -143,7 +143,7 @@ bytes, parse a replacement module or inject that replacement into the native
 module cache. Repair the operation that produced the invalid candidate.
 
 The 2026-11-01 projection correction below confines this semantic refactoring
-contract to `make mod`; `make gen` consumes declarations without changing authored
+contract to `make mod`; `make check` consumes declarations without changing authored
 structure. Preserve existing class/member shapes, bodies and public functionality.
 Compose the existing typed owners through CA and explicit DI to reduce coupling
 and the execution chain; do not replace it with wrappers or another engine.
@@ -171,7 +171,7 @@ two such classes never combines their instance layouts in the facade's MRO.
 
 **Projection-engine correction, approved 2026-11-01.** The incident mandate
 supersedes the 2026-10-29 requirement to use native semantic machinery during
-generation. `make gen` projects declarations through one typed, invocation-local
+generation. `make check` projects declarations through one typed, invocation-local
 source inventory parsed with the standard-library AST. It opens no Rope projects,
 moves no modules, rewrites no consumers and runs no semantic convergence loop.
 Family composition and direct exports retain all declared module correspondence,
@@ -404,7 +404,7 @@ open. Where it differs from a bullet above, this subsection prevails.
   nothing; each stand-in has the same MRO, members and type parameters as its
   real class; and the flag of rule 6 fails once a stand-in is published.
   flext-infra carries the rejections of rule 5. The consumer proof is
-  `make gen` followed by the fresh import of each regenerated member and of one
+  `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
 - **Status (2026-11-14): decided, implementation pending.** The runtime still
   carries the metaclass until flext-core lands rules 1 to 3 and 6; the generator
@@ -567,7 +567,7 @@ An unresolved declaration or unsupported native schema contract fails before
 publication and is repaired at its owner. Source changes alone do not establish
 runtime, gate or integration acceptance.
 
-Every `make gen` derives model and service structural protocols through the
+Every `make check` derives model and service structural protocols through the
 existing flext-infra projection owner. Its input is the complete authenticated
 AST source inventory of the elected repository/workspace, including `src`,
 `tests`, `examples`, `scripts` and every other discovered Python module. These
@@ -640,7 +640,7 @@ override is a different declaration. Dependency cycles in deferred annotations
 form atomic cohorts, while illegal evaluated inheritance preserves its native
 failure. Class-size and splitting policy remain with their separate owner.
 
-No generated `model_conformance.py` witness is required or emitted. `make gen`
+No generated `model_conformance.py` witness is required or emitted. `make check`
 retires existing generated witnesses through the shared retirement publisher.
 Candidate imports and ordinary native type gates validate actual declarations and
 consumers without a separate generated assignment surface.
@@ -661,7 +661,7 @@ operation. Generation reads declared source contracts through the shared AST
 inventory, retaining aliases, module correspondence, complete field and computed
 property types, generic parameters, and inherited source contracts. Required
 supplier declarations are authenticated against the elected locked environment;
-unavailable required ancestry fails instead of dropping fields. `make gen`
+unavailable required ancestry fails instead of dropping fields. `make check`
 derives every declared projection, including absent generated outputs, on every
 invocation; `make check` compares its drift
 without mutation. Authored annotation and layout cutover, structural consumer
@@ -670,7 +670,7 @@ rewiring and obsolete-owner retirement belong to `make mod`, under
 Generation does not execute an authored codemod or invoke `make mod`. The existing
 modification candidate includes dependent protocols, facades and lazy exports
 through their existing projection owner as coherent migration effects; it neither
-invokes `make gen` nor implements another generator.
+invokes `make check` nor implements another generator.
 
 For semantic modification, the approved Rope DSL entry is
 `RopeWorkspaceDsl.protocol_projection()`, returning
@@ -882,14 +882,14 @@ transaction's partial effects, without restoring its preimages.
 
 ## Verification contract
 
-- `make gen` exits 0 in 32/32 and a second run has no diff, after every flext-infra
+- `make check` exits 0 in 32/32 and a second run has no diff, after every flext-infra
   commit of the epic — before the commit is pushed.
 - `make mod` twice is idempotent; the validator's counts above reach 0.
 - `make check` and `make tests` green in 32/32 and in every consumer; no new exclusion.
 - One unchanged observation, one read (campaign `flext-pipol`): profiling receipts
   (`make.generation_profile_path`, `modification_profile_path`) show no repeated
   parse of unchanged source across phases. Changed paths refresh incrementally
-  in the same engine; a second consecutive `make gen` has zero artifact effects.
+  in the same engine; a second consecutive `make check` has zero artifact effects.
 - Faithful partial-effect evidence (campaign `flext-pipol`): a planning failure
   leaves that transaction's live destinations untouched. A publication/validation
   failure preserves every confirmed effect and records the exact reached and
@@ -910,8 +910,8 @@ transaction's partial effects, without restoring its preimages.
   remain separately mandatory.
 - Gate-clean by construction (campaign `flext-pipol`, ADR-028
   [Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-  `make gen` followed directly by `make check` is green, and `make fmt` /
-  `make fix` are no-ops, on every repository.
+  `make check` followed directly by `make check` is green, and `make check` /
+  `make check` are no-ops, on every repository.
 - Logical LOC measured by the canonical verb before the first commit and after the last;
   the delta is recorded on `flext-0in0k`.
 - `bd lint --json` clean for every bead of the epic; each closes with SHA, command and

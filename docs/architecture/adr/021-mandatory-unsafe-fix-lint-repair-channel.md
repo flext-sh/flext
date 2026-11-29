@@ -1,6 +1,6 @@
 # ADR-021 — Mandatory Unsafe-Fix Lint Repair Channel
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -22,7 +22,7 @@
   carry the flag with post-change receipts.
 - **Date:** 2026-10-05
 - **Scope:** `flext-infra` (Make generation, `MakeRuffSpec` contract, tooling/codegen
-  SSOT comments), every generated `Makefile`, the lint repair inside `make fix`, the
+  SSOT comments), every generated `Makefile`, the lint repair inside `make check`, the
   external-consumer propagation lanes (ADR-022), and every member and consumer that
   regenerates the verb.
 - **Complements:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
@@ -43,7 +43,7 @@ An unsafe Ruff fix once deleted diagnostics: T201 removed
 The 2026-09-08 answer (flext-itpd1.5) was to make the lint repair information-safe by
 construction:
 
-- `make fix` applied Ruff's **safe fixes only**; `MakeRuffSpec` carried a
+- `make check` applied Ruff's **safe fixes only**; `MakeRuffSpec` carried a
   `_reject_unsafe_fixes` model validator that rejected `--unsafe-fixes` inside
   `make.ruff.lint_fix`, backed by the `RUFF_UNSAFE_FIXES_FLAG` constant documented as
   "never part of the lint repair";
@@ -52,7 +52,7 @@ construction:
 - an `extend-safe-fixes` channel promoted individual unsafe fixes into the repair with
   per-rule written evidence (relative-imports, TC001, N813).
 
-The posture costs more than it protects: every `make fix` pass leaves findings only
+The posture costs more than it protects: every `make check` pass leaves findings only
 unsafe fixes can close, so repairs need extra passes and manual owner work; the
 `extend-safe-fixes` channel grows rule-by-rule evidence reviews for fixes the operator
 now simply authorizes; and one tool carries two fix postures (safe-only by default,
@@ -62,7 +62,7 @@ flag absence — is the information-preservation guard.
 
 ## Decision
 
-1. **The channel is mandatory, everywhere, forever.** `make fix` always runs
+1. **The channel is mandatory, everywhere, forever.** `make check` always runs
    `ruff check --fix --unsafe-fixes --preview` in every project: members, the root, and
    every external-consumer propagation lane through the consumer's own regenerated
    verb. There is no project, selector, or lane where the lint repair drops the flag.
@@ -92,16 +92,16 @@ flag absence — is the information-preservation guard.
 
 ## Consequences
 
-- `make fix` closes strictly more findings per pass; residual repair work and extra
+- `make check` closes strictly more findings per pass; residual repair work and extra
   passes shrink fleet-wide.
 - Risk management moves from a global flag ban to per-rule declarations: the
   `unfixable` census is the audit surface, and a dangerous fix reaching the tree is
   answered by declaring its rule unfixable — never by reverting to a safe-only channel.
 - Generated surfaces change together through the canonical flow: `codegen.yaml` gains
-  the flag in `lint_fix`, `make gen` regenerates every Makefile and help text, and the
+  the flag in `lint_fix`, `make check` regenerates every Makefile and help text, and the
   propagation lanes (ADR-022) deliver the regenerated verb to external consumers as
   guests.
-- `make fix` remains "never repeat another gate's mutation" (single-pass verb law):
+- `make check` remains "never repeat another gate's mutation" (single-pass verb law):
   only the lint repair's fix strength changes, not the verb decomposition.
 
 ## Rejected alternatives
@@ -119,13 +119,13 @@ flag absence — is the information-preservation guard.
 
 - `MakeRuffSpec` round-trip: a `make.ruff` declaration without `--unsafe-fixes` fails
   validation with the requiring message; the declared one with
-  `[--preview, --fix, --unsafe-fixes]` passes and is what `make gen` projects.
-- `make gen` twice reaches a fixed point with the new declaration; every generated
+  `[--preview, --fix, --unsafe-fixes]` passes and is what `make check` projects.
+- `make check` twice reaches a fixed point with the new declaration; every generated
   Makefile's `fix` target shows `--unsafe-fixes --preview`.
-- One live `make fix` run per member proves the ruff invocation carries the flag, and
+- One live `make check` run per member proves the ruff invocation carries the flag, and
   the `unfixable` census shows no T201-class deletion (no removed `print`/`p-print`
   diagnostic anywhere in the diff).
-- `make fmt`, `make fix`, `make check`, `make mod`, `make tests` green on the changed
+- `make check`, `make check`, `make check`, `make mod`, `make tests` green on the changed
   fleet; propagation re-runs the consumer lanes through their own regenerated verbs
   (ADR-022).
 

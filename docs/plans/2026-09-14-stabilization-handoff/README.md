@@ -75,7 +75,7 @@ produzir aprovação artificial. Essa exclusão não abrange Ruff, Pyrefly,
 testes, geração, provisionamento, processos ou runtime. Um teste do infra não é
 automaticamente um custom check excluído: suas falhas precisam de diagnóstico causal.
 
-As duas execuções consecutivas de **`make gen` 17490 e 69562 encerraram com exit 0**. A
+As duas execuções consecutivas de **`make check` 17490 e 69562 encerraram com exit 0**. A
 segunda informou zero efeitos lazy-init em 220,21 s e completou as verificações de
 receipts e conformidade dos 32. O **`make check` 16946 está em andamento**: raiz
 concluída com falha por markdown (duas linhas longas já corrigidas, ainda sem nova
@@ -126,11 +126,11 @@ precisam adaptação ao merge infra mais recente e revisão antes da geração/s
 | Absorção da base na raiz | `origin/0.12.0-dev` recém-buscado em `206c02ee1d`, incorporado por `04c4d724e84203588dccd2ede473d384c49780bc`; prova base → HEAD retornou 0 naquele candidato. Isso comprova absorção, não pouso. |
 | Absorção no infra        | `1a7c784a6ae6be9d6d9125942220d83b8e85e485` incorporado na lane, ancestralidade para HEAD exit 0; não comprova merge de #731 em dev.                                                               |
 | `make setup` 61068       | Exit 0; 285 pacotes resolvidos, ldap3 instalado em 2.10.2rc4.                                                                                                                                     |
-| `make gen` 22544         | Exit 0, 32/32; três efeitos lazy-init nos pacotes LDIF `_oid`, `_oud`, `_rfc`. Não houve segunda execução comprovada sobre aquele mesmo candidato.                                                |
+| `make check` 22544       | Exit 0, 32/32; três efeitos lazy-init nos pacotes LDIF `_oid`, `_oud`, `_rfc`. Não houve segunda execução comprovada sobre aquele mesmo candidato.                                                |
 | `make test` 25454        | Concluído às 23:25:33 UTC, **exit 2**, `total=32 completed=32 passed=25 failed=7`.                                                                                                                |
-| `make fmt` 3139          | Exit 0, 32/32; formatação do candidato, sem comprovação funcional.                                                                                                                                |
-| `make gen` 17490         | Exit 0; 32 repositórios renderizados, lazy-init com zero efeitos em 333,32 s e verificações de ponto fixo/receipts concluídas.                                                                    |
-| `make gen` 69562         | Exit 0; lazy-init com zero efeitos em 220,21 s, receipts e conformidade dos 32 concluídos.                                                                                                        |
+| `make check` 3139        | Exit 0, 32/32; formatação do candidato, sem comprovação funcional.                                                                                                                                |
+| `make check` 17490       | Exit 0; 32 repositórios renderizados, lazy-init com zero efeitos em 333,32 s e verificações de ponto fixo/receipts concluídas.                                                                    |
+| `make check` 69562       | Exit 0; lazy-init com zero efeitos em 220,21 s, receipts e conformidade dos 32 concluídos.                                                                                                        |
 
 Os sete membros com falha na rodada 25454 foram
 **API, core, infra, quality, tap-oracle-wms, target-oracle e target-oracle-wms**. O
@@ -309,7 +309,7 @@ o aceite operacional.
 #### Infra
 
 Distinguir defeitos do produto de findings custom excluídos. O teste de checkout tinha
-expectativa obsoleta `gen check (blocking)`; o gerador já emitia ponto fixo por make gen
+expectativa obsoleta `gen check (blocking)`; o gerador já emitia ponto fixo por make check
 e verificação de limpeza. O reparo passou a observar comandos, preservando o contrato
 atual.
 

@@ -1,6 +1,6 @@
 # ADR-019 — Service Contract: Protocol Ports, Explicit Composition Root, Typed Operations
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -179,8 +179,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `loc_cap.max_lines` declaration; this ADR does not freeze a separate numeric cap.
    Refactors remove confirmed duplication while preserving behavior.
    Every diagnostic, generation, fix, format, check and
-   test runs through a selector-free root Make verb of the lane (`make gen`, `make fix`,
-   `make fmt`, `make check`, `make tests`); no selector, filter or raw tool is evidence.
+   test runs through a selector-free root Make verb of the lane (`make check`, `make check`,
+   `make check`, `make check`, `make tests`); no selector, filter or raw tool is evidence.
    A red has no "foreign" category: every red in a slice's blast radius is fixed at its
    owner (in its own small PR when it lives in another repository) before the slice
    lands; it is never narrowed, skipped or suppressed.
@@ -247,8 +247,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 ## Verification contract
 
-- Every slice: runtime proof through the public API, `make gen` twice with a fixed
-  point, `make fix`, `make fmt`, `make check` and `make tests` (selector-free; the
+- Every slice: runtime proof through the public API, `make check` twice with a fixed
+  point, `make check`, `make check`, `make check` and `make tests` (selector-free; the
   incremental testmon selection is the verb's own), and consumer revalidation before
   merge.
 - End to end after S5: a service with a port and a real adapter is composed at the root,

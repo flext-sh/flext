@@ -64,7 +64,7 @@ commits. 1.4 Conclude the superproject merge: resolve the 31 gitlinks to the sta
 member tips plus the doc; record a reproducible checkpoint (member SHAs + gitlinks +
 superproject SHA) in this file. 1.5 Gates: full canonical cycle from the root
 (`make setup gen mod gen gen fix fmt     check test build`) plus applicable docs/link
-and public-runtime validation; prove repeated `make gen`, `make fix`, `make fmt` are
+and public-runtime validation; prove repeated `make check`, `make check`, `make check` are
 no-op exit-0 on the unchanged candidate. Fix every failure at its owner, including
 pre-existing ones. 1.6 Only then: publish members first (fast-forward pushes), then the
 superproject gitlinks, per the recorded authorizations (known PRs: flext #263,
@@ -122,7 +122,7 @@ identity, references, inheritance, collisions and structural corrections.
   `uv`/`ruff`/`pyrefly`/`pytest`.
 - No rebase/force-push/reset/checkout-restore/stash-clean discards; explicit-path
   commits; fix-forward adoption of concurrent WIP.
-- Never hand-edit generated files (cure = `make gen`); no `# type: ignore`/`# noqa`
+- Never hand-edit generated files (cure = `make check`); no `# type: ignore`/`# noqa`
   without documented justification; no compat surface, shims or dual paths.
 - Record per increment: commands, directories, exit codes, decisive results (this file
   and the commits).
@@ -190,12 +190,12 @@ Appended below as increments land (command, cwd, exit code, decisive output).
 
 ### 2026-09-22 — Increment 2.3 (isolation + fresh-import gate; entrypoint cure)
 
-- First `make gen` in the clone failed at the manifest-origin precondition (clone
+- First `make check` in the clone failed at the manifest-origin precondition (clone
   `origin` was the local worktree path). Fixed by
   `git remote set-url origin https://github.com/flext-sh/flext.git` +
   `git remote add lane <delivery worktree>` (members already pointed at GitHub;
   transport flows through `lane` fetch + no-ff).
-- Second `make gen` (exit 1) reached `stage=verify-fresh-imports` and failed loud,
+- Second `make check` (exit 1) reached `stage=verify-fresh-imports` and failed loud,
   exactly as designed, at the first broken entrypoint:
   `flext_api: console_scripts/flext-api=flext_api.cli:main` →
   `AttributeError: module 'flext_api.cli' has no attribute 'main'`. Fleet survey found
@@ -212,7 +212,7 @@ Appended below as increments land (command, cwd, exit code, decisive output).
   duplicate).
 - Transported to the validation clone: per-member `lane` remote + fetch + no-ff merge
   (`merge: transport stabilized cli entrypoint cures from the delivery lane`), 15/15 OK.
-  `make gen` re-run evidence appended below.
+  `make check` re-run evidence appended below.
 - gen-3 (exit 1): entrypoints fixed, all 32 conforms OK; new loud failure at
   `lazy-init public export ownership is ambiguous: 2 collision(s)` — my new
   `cli.py:main` collided with pre-existing `main` owners in flext-oracle-oic (`main.py`)
@@ -291,26 +291,26 @@ Appended below as increments land (command, cwd, exit code, decisive output).
 
 ### 2026-09-22 — Increment 2 closure (cures landed on the integration tips)
 
-- Diagnosis closed (bead `flext-quexi`): the primary `make gen` FlextLazy failure was
+- Diagnosis closed (bead `flext-quexi`): the primary `make check` FlextLazy failure was
   the gen-4..gen-10 cures living only on the recovery branches — content proof: primary
   core tip carried the uncured stub (`class FlextLazy` in
   `_lazy_parts/flextlazy_part_01.py`) while the worktree carried the cure
   (`FlextLazyPart01`), and the primary infra planner did not consume
-  `BOOTSTRAP_CYCLE_EXCEPTION`. A stuck foreign `make gen` (pid 531455) sharing the
+  `BOOTSTRAP_CYCLE_EXCEPTION`. A stuck foreign `make check` (pid 531455) sharing the
   workspace transaction store caused secondary "unregistered temporary-tree" collisions;
   killed by operator authorization, store cleared.
 - Wave 1 (gen-blocking cures): recovery → `0.12.0-dev` no-ff — core `15690031c`
   (FlextLazyPart01 rename + recovered enforcement work), infra `c447d1d1e` (lazy-init
   planner bootstrap exports; union resolution kept the richer module-level factory
   `_default_fresh_import_entry_points` and the `_ORIGINS_PLACEHOLDER` constant).
-  Post-landing `make gen` GREEN on the primary (exit 0, fresh-imports passed) and the
+  Post-landing `make check` GREEN on the primary (exit 0, fresh-imports passed) and the
   fixed point was proven by repeat runs with zero dirty files on both core and infra;
   core check exit 0 (canonical gates 0; 12 pyrefly ghost-export advisories report-only
   per the warning law); pytest 208 passed earlier on the pre-cure tip.
 - Wave 2 (entrypoint/fresh-import cures): 20 members merged no-ff, all clean — plugin,
   quality, tap-ldap, tap-ldif, tap-oracle-oic, api, auth, grpc, observability, cli,
   ldap, ldif, oracle-oic, oracle-wms, target-ldap, db-oracle, dbt-ldap, dbt-ldif, tests,
-  web. Per-member `make gen` + `make check` validation loop, then serial pushes.
+  web. Per-member `make check` + `make check` validation loop, then serial pushes.
 - gen-11 idempotence (clone): evidence below.
 
 ### 2026-09-22 — Session 3: Increment 2 closure evidence, mod cures, checkpoint
@@ -321,7 +321,7 @@ Appended below as increments land (command, cwd, exit code, decisive output).
   maps widened, generated-docs ignores, pytest timeout raises); plan-log evidence
   committed `f31afe30e7`; the 13 moved gitlinks recorded as `16bd43928f`. Worktree fully
   clean at members afterwards.
-- **Delivery-worktree `make gen` (gen-1): GREEN** — exit 0,
+- **Delivery-worktree `make check` (gen-1): GREEN** — exit 0,
   `✅ project conformance complete`, all stages including `verify-fresh-imports`
   (/tmp/worktree-gen-1.log). Together with the clone's gen-10/gen-12 this closes the
   planner↔probe parity defect: bead flext-fvc6d CLOSED on this runtime evidence (cure
@@ -333,7 +333,7 @@ Appended below as increments land (command, cwd, exit code, decisive output).
   `from pydantic import ConfigDict` → `ClassVar[p.SettingsConfigDict]` via the
   `flext_core` models facade (`b4042b4290`); three root script subpackages
   (`scripts/{docs,hooks,workspace}`) received explicit `__init__.py` markers — the 3
-  ruff INP001 findings that failed every `make fix` run at the workspace root
+  ruff INP001 findings that failed every `make check` run at the workspace root
   (`7905cb3ad2`).
 - **Rope snapshot inventory guard cured** (infra `b41bbd2a7`): governed project-root
   entry modules (e.g. member-root `conftest.py`, deliberately in the ast-grep scope per
@@ -359,9 +359,9 @@ Appended below as increments land (command, cwd, exit code, decisive output).
   205 failed / 2692 passed / 34 errors (/tmp/infra-test-1.log); origin tip (23 commits:
   gen-fixed-point planner repairs, warning posture) absorbed no-ff into the lane branch
   (clean, 57 files); post-absorb rerun evidence below.
-- **Clone `make fix` findings**: same 3 INP001 (checkpoint-old root scripts — cured at
+- **Clone `make check` findings**: same 3 INP001 (checkpoint-old root scripts — cured at
   source in the delivery lane; transport pending) + member fan-out missing interpreters
-  (clone member setups pending). Clone `make fmt` root stage green; member fan-out
+  (clone member setups pending). Clone `make check` root stage green; member fan-out
   blocked the same way.
 
 ### 2026-09-22 — Session 4: integration-tip landing of the cures (primary checkouts)
@@ -370,15 +370,15 @@ Appended below as increments land (command, cwd, exit code, decisive output).
   (FlextLazyPart01 rename + recovered enforcement work), infra `c447d1d1e` (planner
   bootstrap exports; union resolution kept the richer module-level factory
   `_default_fresh_import_entry_points` + `_ORIGINS_PLACEHOLDER`). Post-landing primary
-  `make gen` GREEN and the fixed point proven (repeat runs, zero dirty on both); core
+  `make check` GREEN and the fixed point proven (repeat runs, zero dirty on both); core
   check exit 0 (canonical 0; pyrefly ghost-export advisories report-only per the warning
   law). Root cause of the earlier primary failure = cures unlanded (bead `flext-quexi`,
-  closed); secondary factor was a stuck foreign `make gen` (pid 531455) sharing the
+  closed); secondary factor was a stuck foreign `make check` (pid 531455) sharing the
   workspace transaction store — killed by operator authorization, store cleared.
 - **Wave 2 (entrypoint/fresh-import cures → `0.12.0-dev`, no-ff)**: 20 members merged
   clean (plugin, quality, tap-ldap, tap-ldif, tap-oracle-oic, api, auth, grpc,
   observability, cli, ldap, ldif, oracle-oic, oracle-wms, target-ldap, db-oracle,
-  dbt-ldap, dbt-ldif, tests, web). Per-member `make gen` all exit 0; autofix pass
+  dbt-ldap, dbt-ldif, tests, web). Per-member `make check` all exit 0; autofix pass
   committed and pushed per member. flext-cli needed `make setup` (stale site-packages
   flext_core lacked the new export map) before its fresh-import went green. flext-plugin
   arg-type trio cured at source (mutable dict materialized for `Registry.plugins`;

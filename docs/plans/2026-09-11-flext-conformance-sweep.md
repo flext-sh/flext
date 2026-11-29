@@ -66,16 +66,16 @@
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Escritor `.bak` morto na raiz     | PR flext-infra **#673** `8279c4f2`; `grep -rn persist_apply_backup flext-infra/src/` = **0**                                |
 | Linhagem preservada pós-reescrita | `git merge-base --is-ancestor 8279c4f2 origin/0.12.0-dev` → **exit 0** (a reescrita wip/reset do ator NÃO destruiu o pouso) |
-| 1.751 resíduos físicos → 0        | find `.bak/.tmp/.qlty.bkp` antes=1.751 → depois=**0**; 0 regrowth através de ciclos `make gen`                              |
+| 1.751 resíduos físicos → 0        | find `.bak/.tmp/.qlty.bkp` antes=1.751 → depois=**0**; 0 regrowth através de ciclos `make check`                            |
 | Bead `flext-tldqe`                | CLOSED (4 evidências)                                                                                                       |
 
 ### 1.2 Gitlink + docs (onda 2)
 
-| Item                | Evidência                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------ |
-| Rollup ×2           | PRs flext **#215** `9a73d0f8` e **#216** `c4f9fb1b` (ambas MERGED)                               |
-| 8 guias sem legado  | doc gates do gen verdes pós-saneamento                                                           |
-| `make gen` umbrella | **VERDE** + ponto fixo (colisão "guia protegida" era transitória — iteração de worktree do ator) |
+| Item                  | Evidência                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Rollup ×2             | PRs flext **#215** `9a73d0f8` e **#216** `c4f9fb1b` (ambas MERGED)                               |
+| 8 guias sem legado    | doc gates do gen verdes pós-saneamento                                                           |
+| `make check` umbrella | **VERDE** + ponto fixo (colisão "guia protegida" era transitória — iteração de worktree do ator) |
 
 ### 1.3 Onda do ator (absorvida)
 
@@ -105,7 +105,7 @@
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | A1  | **Pousei PRs #673/#215/#216 com CI `UNSTABLE`** (checks pending) sob autorização admin — sem rerun pós-merge completo dos gates no SHA mesclado                                                                          | Alta             | rerun parcial: gen verde no umbrella + grep raiz                                                                         | **executar `make check`/`make test` no SHA merged** antes de nova onda (`D2`)                                                                 |
 | A2  | **`sed s///g` em 8 docs** — bulk sem leitura individual; risco de frase quebrada (ex.: parágrafos explicativos sobre o flag antigo podem ter virado texto órfão)                                                         | Média            | gates de docs do gen passaram; porém é edição manual em superfície é fonte (docs/guides são fonte legítima, não geradas) | revisão humana dos 8 diffs no próximo PR (2.1.6); padrão futuro: ast-grep/`make mod` com leitura prévia                                       |
-| A3  | **Fechei `flext-tldqe` quando `make gen` ainda vermelho** (skew `requires_apply`) — a evidência "0 regrowth em ciclos de gen" era verdadeira para o escritor, mas o enunciado podia sugerir gen verde                    | Média            | fechamento agora cita escopo exato: escritor ausente ≠ pipeline verde                                                    | regra codificada na skill (§7): fechamento cita gates do escopo exato no momento do fechamento                                                |
+| A3  | **Fechei `flext-tldqe` quando `make check` ainda vermelho** (skew `requires_apply`) — a evidência "0 regrowth em ciclos de gen" era verdadeira para o escritor, mas o enunciado podia sugerir gen verde                  | Média            | fechamento agora cita escopo exato: escritor ausente ≠ pipeline verde                                                    | regra codificada na skill (§7): fechamento cita gates do escopo exato no momento do fechamento                                                |
 | A4  | **Zero alinhamento proativo com o ator** (gc mail) — descobri 3 movimentações de tip tardiamente, gerei 2 rollups de gitlink que poderiam ser 1                                                                          | Média            | lição registrada; nas próximas lanes: mensagem de frota antes, absorb origin a cada material-step                        | incluir "fleet ping" no checklist da skill                                                                                                    |
 | A5  | **Commits de `docs/plans` direto na integração `0.12.0-dev`** (`135de0efae`, `c7308e6791`) — seguindo padrão do predecessor sem questionar                                                                               | Baixo-médio      | documento vivente tem natureza de bookkeeping, mas lei exige branch de mudança                                           | **decisão pendente do operador**: (a) autorizar exceção formal p/ planos vivos, ou (b) fluxo PR-only; enquanto isso, acumular e emitir via PR |
 | A6  | Plano anterior rotulou vermelhos de check como "amarelo aceitável" — **RED é RED**; não criar bead para cada classe foi informalidade                                                                                    | Alto (corrigido) | esta revisão itemiza cada classe com bead/dono (§5)                                                                      | —                                                                                                                                             |
@@ -120,7 +120,7 @@
 Sweep não está "feito" quando minha Lane fica verde; está feito quando o ambiente
 hospedado **se mantém** conforme sob operação normal e CI. Definição de done (D1–D6):
 
-**D1 — Ponto fixo de geração por membro**: `make gen` ×2 byte-idêntico para os 32
+**D1 — Ponto fixo de geração por membro**: `make check` ×2 byte-idêntico para os 32
 membros (hoje: verde no umbrella; 9 testes ci_matrix provam drift em membro novo →
 `flext-2h0un`).
 
@@ -278,14 +278,14 @@ capsule-budget + coordenação da lane `~/agents`, cujo tree está dirty em voo 
 empurrar por cima; a revisão v2 da seção 7 decidiu NÃO Criar arquivos novos por ADR de
 budget 9.477/9.488):
 
-| Caminho                                                     | Conteúdo                                                                                                                                                                                                             |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skills/framework/flext-development/SKILL.md`               | seção "Landing law delta": pressão ≠ revoga lei de pouso; descarte de história pública exige inventário de hunks em bead; pre-push guard `make gen` ×2 byte-idênticos; pre-commit liveness pós-mutação de CI surface |
-| `skills/tool/beads/SKILL.md`                                | seção "Mutation coupling delta": bead ANTES da 1ª mutação; red → bead no mesmo turno com site/hipótese/gatilho; fechamento com 4 evidências                                                                          |
-| `skills/project-wide/shell/make-check/SKILL.md`             | seção "Idempotency pre-push guard": ×2 idêntico obrigatório; divergência 2ª passada = P0-produto; lock de journal = bead + kill owner, nunca `rm -f`                                                                 |
-| `skills/agent-wide/verification/verification-loop/SKILL.md` | seção "Investigation protocol delta": hipótese→método antes de mutar; artefatos em ARQUIVO; orçamento força no teste, nunca no limite                                                                                |
-| `rules/workflow/landing-and-sweep-law.md`                   | NOVO: descarte de história pública como efeito de produção; pressão não revoga pouso; idempotência como SLA; red capturada no turno                                                                                  |
-| `commands/implementation/conformance-sweep.md`              | NOVO: comando do ciclo completo A0→A5 do sweep                                                                                                                                                                       |
+| Caminho                                                     | Conteúdo                                                                                                                                                                                                               |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills/framework/flext-development/SKILL.md`               | seção "Landing law delta": pressão ≠ revoga lei de pouso; descarte de história pública exige inventário de hunks em bead; pre-push guard `make check` ×2 byte-idênticos; pre-commit liveness pós-mutação de CI surface |
+| `skills/tool/beads/SKILL.md`                                | seção "Mutation coupling delta": bead ANTES da 1ª mutação; red → bead no mesmo turno com site/hipótese/gatilho; fechamento com 4 evidências                                                                            |
+| `skills/project-wide/shell/make-check/SKILL.md`             | seção "Idempotency pre-push guard": ×2 idêntico obrigatório; divergência 2ª passada = P0-produto; lock de journal = bead + kill owner, nunca `rm -f`                                                                   |
+| `skills/agent-wide/verification/verification-loop/SKILL.md` | seção "Investigation protocol delta": hipótese→método antes de mutar; artefatos em ARQUIVO; orçamento força no teste, nunca no limite                                                                                  |
+| `rules/workflow/landing-and-sweep-law.md`                   | NOVO: descarte de história pública como efeito de produção; pressão não revoga pouso; idempotência como SLA; red capturada no turno                                                                                    |
+| `commands/implementation/conformance-sweep.md`              | NOVO: comando do ciclo completo A0→A5 do sweep                                                                                                                                                                         |
 
 **Resolução pendente com a lei do operador (capsule-budget)**: unificar os dois caminhos
 — ou (i) ADR expandindo a cápsula para absorver os 6 artefatos, ou (ii) condensar as
@@ -309,7 +309,7 @@ arquivos criados acima servem como RASCUNHO de conteúdo, a absorver in-place.
 | F1  | `make mod` é o único mutador estrutural sancionado | `flext-infra/Makefile` `_builtin_mod_apply` -> `refactor mod` (compõe ast-grep × Rope × LSP); invocação direta de ast-grep é sonda de pesquisa, nunca mutação                                                                                                                                                                                                           |
 | F2  | Regra plan composto em camadas herdáveis           | `flext-infra/src/flext_infra/_utilities/codemod_rules.py` — universal -> runtime-transitivo -> local; regras herdadas via distribuições instaladas (= global de graça para consumidores)                                                                                                                                                                                |
 | F3  | Catálogo SSOT de regras                            | `flext-infra/src/flext_infra/codemod/rules/**.yml` (regras de frota com snapshot-tests) + library de linguagem em `~/ai-hub/ast-grep-rules/` (anti-hardcode, agent-law contract, bans de boundary)                                                                                                                                                                      |
-| F4  | `make gen` = único estampador de projeções         | `codegen conform --mode apply`; aceite = segunda passada byte-idêntica (fixed point)                                                                                                                                                                                                                                                                                    |
+| F4  | `make check` = único estampador de projeções       | `codegen conform --mode apply`; aceite = segunda passada byte-idêntica (fixed point)                                                                                                                                                                                                                                                                                    |
 | F5  | CRG é CLI real e holística                         | binário `code-review-graph`; subcomandos: `status`, `update`, `impact --files`, `query {callers_of,callees_of,imports_of,tests_for}`, `detect-changes`, `refactor {rename,dead_code,suggest}`, `flows`, `dead-code`, `large-functions`; supervisor incremental via `ai-hub-watch-supervisor` + hub `~/.code-review-graph/crg-watch.toml` (`ai-hub-sync-crg-workspaces`) |
 | F6  | Grafo pode estar obsoleto                          | `Built at <commit>` != tip de trabalho -> `update` obrigatório ANTES de impact/query; grafo velho é evidência de nada (leitura já codificada na skill)                                                                                                                                                                                                                  |
 | F7  | Scope navigator para sites exatos                  | binário `scope` (cargo); índice fresco obrigatório; definições/referências exatas durante rewiring; grep só para literais                                                                                                                                                                                                                                               |
@@ -324,8 +324,8 @@ code-review-graph update                # grafo fresco (Built at == base de trab
 code-review-graph impact --files <unit> # blast radius
 code-review-graph query tests_for <sym> # mapa de testes/rewiring
 make mod                        # mutação estrutural via regra SSOT; ponto fixo = aceite
-make fmt                        # formatação em massa
-make gen; make gen      # projeções; 2ª == 1ª é PRÉ-PUSH GUARD
+make check                        # formatação em massa
+make check; make check      # projeções; 2ª == 1ª é PRÉ-PUSH GUARD
 make check; make test   # gates; RED permanece RED (bead no turno)
 ```
 
@@ -352,7 +352,7 @@ Branch: lane dedicada `hotfix/conformance-sweep-p` de `origin/0.12.0-dev` recém
       bloco
 - [ ] 1 codemod novo no SSOT (driver H1/H2/H3 do fixed-point) COM snapshot-test
 - [ ] Loop aplicado nas ondas P1/P2/P3
-- [ ] `make gen` ×2 idêntico em flext-infra antes de qualquer push
+- [ ] `make check` ×2 idêntico em flext-infra antes de qualquer push
 - [ ] Gates verdes no SHA integrado (pós-merge), rerun registrado
 - [ ] Instância + ondas fechadas com 4 evidências; classe `flext-3cabz` colapsada a
       estado de referência

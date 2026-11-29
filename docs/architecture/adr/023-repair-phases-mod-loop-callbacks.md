@@ -1,6 +1,6 @@
 # ADR-023 — Repair Phases as Mod-Loop Callbacks
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -118,7 +118,7 @@ standalone verbs.
 - Engine identity: `fix-namespace` and `fix-accessors` standalone on the same tree
   produce byte-identical results to the loop phases (same engines, same inputs), and a
   propagation lane (ADR-022) exercises the identical verbs in a consumer.
-- `make gen` twice is no-op on the verb projections; `make fix`, `make fmt`,
+- `make check` twice is no-op on the verb projections; `make check`, `make check`,
   `make check`, `make mod`, `make tests` green on the changed fleet.
 
 ## 0.13 unified planning reconciliation (documentation only)
