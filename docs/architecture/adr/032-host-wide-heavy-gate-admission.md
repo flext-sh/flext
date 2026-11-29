@@ -204,11 +204,14 @@ this rule bounds when any verb may start and what each verb may use.
   process tree. Nested Make and every child stay in the scope. The verb exports
   `PYTHON_CPU_COUNT=<max_processes>`, so Python worker pools size to the same
   CPUs.
-- **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
-  entries, never local edits or environment bypasses. Fixtures created by the
-  test fabric may declare `make.admission.host_load_gate: false` in their
-  untracked `config/codegen.local.yaml`; run limits remain in force. The
-  tracked project layer rejects `host_load_gate`.
+- Production projects keep the packaged host load gate enabled. Per-verb
+  adjustments use the declared `make.admission.overrides.<verb>` entries.
+  Only fixtures created by the test fabric may set
+  `make.admission.host_load_gate: false` in their untracked
+  `config/codegen.local.yaml` to exercise a generated recipe independently
+  of host load. Refusal tests keep the gate enabled. CPU and memory limits
+  apply in both cases. The tracked project layer rejects `host_load_gate`
+  and environment bypasses are forbidden.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
   When the host-budget owner publishes its snapshot, the admission reads it
