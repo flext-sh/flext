@@ -230,11 +230,11 @@ long-running WIP in the rig checkout.
   every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
   committed. It applies hotfixes through the validated gitflow route and is the base
   local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
-- Development follows the 2026-11-25 worktree-first order above; the earlier
-  rig-first instruction is superseded. Until ai-hub's worktree manager owns the
-  lifecycle, a lane is a native Git worktree and branch at the documented
-  `<rig>/worktrees/<bead-id>` path, per the global Gas City rule
-  (`~/agents/rules/coordination/gascity.md`).
+- Operate Git, GitHub and Beads through `ai-hub wip` in the target checkout's
+  shell. The coordinator resumes and closes one existing lane at a time. The
+  [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
+  reporting missing operations to AI Hub. Use the documented worktree placement
+  in the global Gas City rule (`~/agents/rules/coordination/gascity.md`).
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
