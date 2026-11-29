@@ -7,6 +7,8 @@ description:
 
 # FLEXT Law
 
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 ## Lint-rule change freeze (inviolable)
 
 Ruff is the one formatter and linter and Pyrefly the one type checker (operator order
@@ -307,11 +309,14 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   contract. Never add a replacement toggle or a guard for retired inputs. Agents never
   add `WHAT=` or `PROJECT=` to setup, generation, repair, formatting, checking, or
   testing.
-- The common Make surface is `setup`, `upg`, `mod`, `check`, `tests`, `tests-full`,
-  `help`, `build` and `clean` (ADR-037, flext-infra #2791). There is no public `gen`,
+- The common Make surface is `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
+  `tests-full`, `help`, `build` and `clean` (ADR-037, flext-infra #2791).
+  There is no public `gen`,
   `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
   to a fixed point locally and verify-only in CI; locks change only through
-  `make upg`; the host load queue applies only to the full forms. Follow the
+  `make upg`; the host load queue applies only to the full forms. `check-full`
+  requests the existing complete phase only at the operator's request under
+  ADR-037; `make check CHECK_PHASE=complete` remains supported. Follow the
   operator-approved validation and delivery cycle in the root
   [Build & Test contract](../../../AGENTS.md#build--test); adopt other lanes' work with
   `git cherry-pick -x`. Repository-owned product commands remain

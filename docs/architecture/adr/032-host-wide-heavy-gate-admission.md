@@ -1,9 +1,16 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
+
+> **Atualização (29/11/2026):** pela [ADR-037](037-single-check-gate.md), a forma
+> pública completa é `make check-full`, somente sob pedido do operador, pela fase
+> `complete` existente. `make check` continua com `primary` por padrão. As tabelas
+> e medições históricas abaixo preservam os nomes usados na decisão original.
 
 <!-- TOC START -->
 
