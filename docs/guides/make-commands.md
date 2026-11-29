@@ -1,6 +1,6 @@
 # FLEXT Make Commands
 
-<!-- Revision 2026-11-28.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -315,7 +315,7 @@ configuration values or fallback execution.
 ### Conformance, Environment, and Runtime Bindings
 
 The generated dispatcher invokes conformance checking through
-`make check` outside the commit-hook context, and conformance
+`make check CHECK_PHASE=complete` outside the commit-hook context, and conformance
 repair through local check convergence. Installing, generating, upgrading, rewriting
 or formatting does not implicitly run a global conformance
 check. Each operation still proves the prerequisites and effects it actually
@@ -715,7 +715,8 @@ observations do not cover every generated artifact. Repeated `mod` and the inter
 repair and formatting phases of local `check` also require zero relevant effects.
 Generated projections are gate-clean by construction (ADR-028
 [Decision 8](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-one `make check` is green, with zero post-adjustment, manual
+one `make check CHECK_PHASE=complete` is green and a second
+`make check CHECK_PHASE=complete` changes no byte, with zero post-adjustment, manual
 or automated — the engine never runs a fixer or formatter over its own output.
 A later effective change invalidates the
 affected runtime and gate receipts and requires their renewed validation, never a hidden
