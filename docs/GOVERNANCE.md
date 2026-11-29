@@ -116,11 +116,11 @@ through `make mod` and regenerate projections through `make check`.
 
 ### ADR-028 Decision Map
 
-| ADR declaration                                                                                                  | Nearest workspace declaration                                              |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)           | [Owner Routing, enforcement catalog](#owner-routing)                       |
+| ADR declaration                                                                                                  | Nearest workspace declaration                         |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)           | [Owner Routing, enforcement catalog](#owner-routing)  |
 | [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants-apply-to-every-slice) |
-| [Decisions 17 and 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Owner Routing, structural codemods](#owner-routing)                       |
+| [Decisions 17 and 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Owner Routing, structural codemods](#owner-routing)  |
 
 ## Engineering Conformance Review
 
@@ -134,7 +134,7 @@ not this checklist. Record decisions and evidence in the active Bead.
 | Pydantic and behavior     | Keep declaration layers data-only with permitted Pydantic validation/computed fields; use the existing `m.*` presets and typed `t.*`/`p.*` contracts. Parse owned payloads with `model_validate`/`model_validate_json`, serialize with `model_dump`; algorithms belong in `u`, reusable foundations in `base`, use cases in services, composition in `api`, and transport in `cli`. Follow the canonical `pydantic-development` skill, not a local model/helper clone.                                                                         |
 | DI and Clean Architecture | Inject `p` ports explicitly at the `api` composition root. Keep dependencies inward toward `flext-core`; services do not construct adapters, resolve hidden globals, or import build tooling at runtime. Config/settings remain layer zero. See [ADR-024](architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md); [ADR-019](architecture/adr/019-service-contract-ports-operations.md) records proposed service rationale, not independent acceptance evidence.                                                        |
 | Complete cutover          | Rewire inherited consumers, public imports, tests, scripts, examples, and executable docs through the existing semantic automation; remove the superseded owner in the same slice. No suppression, fallback, shim, compatibility alias, duplicate route, or weakened gate substitutes for root-cause repair. See [ADR-023](architecture/adr/023-repair-phases-mod-loop-callbacks.md).                                                                                                                                                          |
-| Runtime and fixed point   | Qualify integration and release through the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), with real public consumers, behavioral tests and every applicable lint/type/rule/build/docs gate. Expected config values come from typed SSOT, not frozen literals. That cycle owns operation order, source-owned convergence and renewed evidence after integration. Affected migrations must leave the unchanged candidate at a fixed point.                                                   |
+| Runtime and fixed point   | Qualify integration and release through the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), with real public consumers, behavioral tests and every applicable lint/type/rule/build/docs gate. Expected config values come from typed SSOT, not frozen literals. That cycle owns operation order, source-owned convergence and renewed evidence after integration. Affected migrations must leave the unchanged candidate at a fixed point.                                                                                                  |
 
 ## Execution Contract
 

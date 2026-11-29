@@ -1,6 +1,6 @@
 # ADR-014 — Family Part Shape Law and Rope-Driven Codemod Rules
 
-> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -322,7 +322,7 @@ evidence, not published authority.
   member.
 - `make check` passes the namespace and codemod gates on the member with the family law
   active; `make tests` stays green through the canonical testmon cache.
-- `make check` proves the generation fixed point after any export-affecting move; zero
+- `make gen` proves the generation fixed point after any export-affecting move; zero
   residue (no `.bak`, no orphan files) remains in the tree.
 
 ## References

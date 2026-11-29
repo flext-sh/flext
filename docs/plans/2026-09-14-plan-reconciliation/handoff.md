@@ -33,7 +33,7 @@ verbs must activate it automatically.
 
 The current first red remains FLEXT environment activation. In this worktree, bare
 `make setup` exited 2 because UV rejected Infra's nested workspace table. The subsequent
-`direnv exec . make check` exited 2 with `atomic source changed` after source edits
+`direnv exec . make gen` exited 2 with `atomic source changed` after source edits
 overlapped generation; that run is not accepted. Finish all edits before the next
 exclusive generation, then repeat the real setup.
 
@@ -86,7 +86,7 @@ navigation entrypoints. No substitute tracker is created here.
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FLEXT separate worktree `~/flext-worktrees/plan-reconciliation` | `direnv exec . make status`, exit 0                                                          | Environment/status only; not functional acceptance                                                                                                    |
 | Same FLEXT worktree                                             | Two `make test` runs interrupted with exit 130 after repeated import failures                | First `types.TypeAliasType` imports corrected in authored Tests modules; next failure importing `m` remains to revalidate after generator composition |
-| Same FLEXT worktree                                             | `direnv exec . make check`, session 88479, still running at this cut                         | Conform/publication progressed; Rope indexed 4,179 modules. Wait for final exit before any claim or concurrent write                                  |
+| Same FLEXT worktree                                             | `direnv exec . make gen`, session 88479, still running at this cut                           | Conform/publication progressed; Rope indexed 4,179 modules. Wait for final exit before any claim or concurrent write                                  |
 | `~/agents`                                                      | `make check`, session 3023, worker reports exit 0                                            | Ruff, 132 semantic suites, fixed point and 242 packaged resources passed for that snapshot; later test changes invalidate freshness                   |
 | `~/agents`                                                      | `make test-full` then native test rerun, worker reports exit 2; 14 passed before MCP timeout | Real stdio consumer times out after 10 seconds. Cold-cache hypothesis disproved; locate lifecycle failure without suppressing it                      |
 | `~/ai-hub`                                                      | External native test report: 188 passed, 2 failed; session exit not owned here               | Installed older producer lacks `SkillRecord.resources`; refreshed lock alone is not an installed-runtime proof                                        |
@@ -346,17 +346,17 @@ Canonical owners and exact investigation entrypoints:
 This is an immutable audit snapshot, not another tracker. Detailed earlier evidence
 remains in `flext-ro6mj.1` notes and native reports.
 
-| Cwd            | Exact command                  | Exit and decisive scope                                                            |
-| -------------- | ------------------------------ | ---------------------------------------------------------------------------------- |
-| FLEXT worktree | `direnv exec . make status`    | 0; environment/Git only, not collection                                            |
-| FLEXT worktree | `direnv exec . make check`     | 2; 32 completed, 0 passed, 32 failed, earlier snapshot                             |
-| FLEXT worktree | `direnv exec . make audit`     | 2; latest session68939 reached 32 repositories, generated differences              |
-| FLEXT worktree | `direnv exec . make mod`       | 2; session69763 expected 3 ast-grep errors, receipt contained 4; before Rope       |
-| agents         | `direnv exec . make check`     | Earlier 0 invalidated by later changes; latest47706 exit2, 13 resource type errors |
-| agents         | `direnv exec . make test-full` | Earlier 0, 10 passed; not rerun after final parser/resource changes                |
-| agents         | `direnv exec . make setup`     | 0; not overall gate proof                                                          |
-| agents         | `direnv exec . make check`     | 0; formatting only                                                                 |
-| AI Hub         | `direnv exec . make test`      | 2; session35894, 1456 collected, 67 passed, 2 failed before new publisher tests    |
+| Cwd            | Exact command                  | Exit and decisive scope                                                               |
+| -------------- | ------------------------------ | ------------------------------------------------------------------------------------- |
+| FLEXT worktree | `direnv exec . make status`    | 0; environment/Git only, not collection                                               |
+| FLEXT worktree | `direnv exec . make check`     | 2; 32 completed, 0 passed, 32 failed, earlier snapshot                                |
+| FLEXT worktree | `direnv exec . make audit`     | 2; latest session68939 reached 32 repositories, generated differences                 |
+| FLEXT worktree | `direnv exec . make mod`       | 2; session69763 expected 3 ast-grep errors, receipt contained 4; before Rope          |
+| agents         | `direnv exec . make check`     | Earlier 0 invalidated by later changes; latest47706 exit2, 13 resource type errors    |
+| agents         | `direnv exec . make test-full` | Earlier 0, 10 passed; not rerun after final parser/resource changes                   |
+| agents         | `direnv exec . make setup`     | 0; not overall gate proof                                                             |
+| agents         | `direnv exec . make fmt`       | 0; formatting only                                                                    |
+| AI Hub         | `direnv exec . make test`      | 2; session35894, 1456 collected, 67 passed, 2 failed before new publisher tests       |
 
 AI Hub report: `.reports/tests/20260914T212449.338947Z-3105774/junit.xml`. Failures were
 textual import-purity policy and metadata-derived docs title. Review the existing
@@ -388,7 +388,7 @@ identities and mutable override exposure.
    repair through `direnv exec . make mod`; generated findings are blockers at their
    generator, never permission for direct facet edits. Prove every necessary Rope
    callback consumer is propagated. Reconcile Make callers with the new fixed-effect
-   CLI, then regenerate through `make check`.
+   CLI, then regenerate through `make gen`.
 5. Supply topology-derived collection configuration and finish authenticated adapters
    for every source family. Validate CLI/YAML types, annex traversal, revision/version
    identity and retirement anti-reimport. Do not replace absent adapter support with

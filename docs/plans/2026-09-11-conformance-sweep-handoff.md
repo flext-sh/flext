@@ -43,7 +43,7 @@
 | **Worktrees de flext-infra**                    | `flext-infra/worktrees/promoted-framework-lift` (de outra lane — NÃO tocar)                                                                                                                              |
 | **~30 submódulos dirty**                        | `m` prefix (working-dirty) vs `[+SHA]` (gitlink divergente) — A0.2 triagem obrigatória ANTES de commit umbrella                                                                                          |
 | **Suíte de testes**                             | flext-infra: verde PARCIAL (27 pontuais em 6 arquivos); 9 reds ci_matrix (fixed-point pyproject.toml) + 3 timeouts make_environment + 1 ast-grep timeout (mod_circuit) + 1 git-identity (docs generator) |
-| **`make check`**                                | VERDE ×2 no escopo flext-infra repo; **PUSH ÉVitar** até fixed-point do pyproject (classe `flext-3cabz`) fechado                                                                                         |
+| **`make gen`**                                  | VERDE ×2 no escopo flext-infra repo; **PUSH ÉVitar** até fixed-point do pyproject (classe `flext-3cabz`) fechado                                                                                         |
 | **crg graph**                                   | `Built at commit 79dcca088` — STALE 2+ dias vs tip; rodar `code-review-graph update` antes de qualquer citação                                                                                           |
 | **Capsule-budget de ~/agents**                  | capsuula 9.477/9.488 (folga ~11 chars) — NÃO criar artifacts novos sem ADR; tudo novo vai in-place no corpo                                                                                              |
 
@@ -172,7 +172,7 @@ tarefa de reconciliação local; propagationpreserved: nada foi normalizado.
 
 | ADR-010 §Verification contract                                          | SLA no plano §3                      | Estado medido no tip `bff592284`                                                                                 | Conclusão                                                              |
 | ----------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| (1) `make check` ×2 byte-idempotente                                    | SLA-1 Idempotência                   | **RED** — 9 ci_matrix + classe `flext-3cabz` (prova 1ª passada de `FlextInfraCodegenProjectNew` falha em tmpdir) | **BLOQUEIA o piloto de produção**                                      |
+| (1) `make gen` ×2 byte-idempotente                                      | SLA-1 Idempotência                   | **RED** — 9 ci_matrix + classe `flext-3cabz` (prova 1ª passada de `FlextInfraCodegenProjectNew` falha em tmpdir) | **BLOQUEIA o piloto de produção**                                      |
 | (2) Standardization audit zero-drift                                    | SLA-2 Gate CI                        | RED (`flext-cpkk` P0; base vermelha = entrega vermelha pela rule `production-readiness`)                         | bloqueia                                                               |
 | (3) `make mod` zero actionable/detection-only + **rota CRG sancionada** | automação §10-11 (ciclo crg+mod+gen) | mod viável (139 regras SSOT); CRG com grafo STALE @79dcca088                                                     | piloto usa a rota já sancionada pelo ADR — não é invenção desta sessão |
 | (4) testmon canônico / budget (10s)                                     | SLA-3 Budget                         | VULNERADO (3×60s+, `flext-9wwed`)                                                                                | bloqueia                                                               |
@@ -241,7 +241,7 @@ AQUI como mapa único, e o decreto §13 deles (§10.4) governa as duas sessões.
 2. **Pino comum**: core lane `uv.lock` = `flext-infra rev=0.12.0-dev#bff592284` — MESMO
    tip que esta sessão modificou com `3000b6bc0`/`bff592284`; o `bd show ssnc7.1` (F1
    detector) deve absorver meu cleanup + o gate ci_matrix pós-fix.
-3. **Resíduo operativos da lane infra-gov**: generated surfaces do `make check` NÃO
+3. **Resíduo operativos da lane infra-gov**: generated surfaces do `make gen` NÃO
    commitadas (`M Makefile M README M docs/api-reference M pyproject.toml`) — receita:
    abrir lane, `make check`, commitar escopado ANTES do pouso; nunca lane nova. Alinha
    com meu A0.2 (triagem dirty).

@@ -11,7 +11,7 @@ recommendations. Resolve the active lane from the tracker before any command.
 <!-- TOC START -->
 
 - [1. Engine location and surfaces](#1-engine-location-and-surfaces)
-- [2. What make check generates today (facts, not intent)](#2-what-make-gen-generates-today-facts-not-intent)
+- [2. What make gen generates today (facts, not intent)](#2-what-make-gen-generates-today-facts-not-intent)
 - [3. Governing law (the "earlier decision")](#3-governing-law-the-earlier-decision)
 - [4. make mod machinery](#4-make-mod-machinery)
 - [5. SSOT surfaces the generator must derive from](#5-ssot-surfaces-the-generator-must-derive-from)
@@ -40,7 +40,7 @@ of transactional artifact publication with rollback),`protocol*models.py`,
   templates), `bootstrap/` (mise), plus root templates `lazy_init_root.py.j2`,
   `module_skeleton.py.j2`, `static_package_init.py.j2`, `version_file.py.j2`, mkdocs.
 
-## 2. What `make check` generates today (facts, not intent)
+## 2. What `make gen` generates today (facts, not intent)
 
 - `config/codegen.yaml` (2,161 lines; sections: toolchain, make, artifacts, layout,
   managed_files, scaffold, templates) declares template entries for EVERY target facet:
@@ -73,7 +73,7 @@ of transactional artifact publication with rollback),`protocol*models.py`,
   at the source; deriving beats listing; every hack's permission dies in the same commit
   as the hack.
 - **ADR-014 — Family Part Shape + Rope Codemod Rules** (§3b rope-in-gen): ONE engine,
-  two modes (`codegen init` strict/total and `conform`); `make check` is the ONLY writer
+  two modes (`codegen init` strict/total and `conform`); `make gen` is the ONLY writer
   of generated projections — hand-written split output is adoption input, never
   authority; render = `f(SSOT, templates, PINS)` (any environment input reaching the
   render is a P0 engine defect); strict/total init (union of sibling `__all__`,

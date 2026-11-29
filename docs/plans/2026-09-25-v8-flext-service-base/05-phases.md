@@ -52,7 +52,7 @@ merged (`flext-core` #499, merge `d65ba487f`); the `flext-core` integration tip 
 | E4  | Implement at the owner | File by file; repeated patterns become codemod rules (R10/R11), with a checkpoint commit before `make mod`                                                                                                                                  | Diff per file                 |
 | E5  | Tests                  | Behavioral, through public facades: happy path, failure path, must-not-trigger                                                                                                                                                              | Test names                    |
 | E6  | Docs                   | Docstrings and guides in the same commit                                                                                                                                                                                                    | Doc files                     |
-| E7  | Gates                  | Selector-free root verbs only: `make check` ×2 (fixed point), `make check`, `make check`, `make check`, `make test`; each module within 200 logical lines                                                                                         | Exit of every verb            |
+| E7  | Gates                  | Selector-free root verbs only: `make gen` ×2 (fixed point), `make fix`, `make fmt`, `make check`, `make test`; each module within 200 logical lines                                                                                         | Exit of every verb            |
 | E8  | Non-breakage           | Code-review graph `status`/`update` then `impact` on changed symbols; in the fleet validation workspace, point the member at the lane commit, `make setup`, then the root `make check` and `make test`, compared with the recorded baseline | Consumer table with exits     |
 | E9  | Landing                | Commit by paths; local pre-push gate green on the committed head (R23); `git push -u origin <branch>`; PR; CI on the head; threads resolved; merge commit; proof on the merged SHA                                                          | PR, merge SHA, CI, proof      |
 | E10 | Retire                 | Fetch and `git merge-base --is-ancestor`; delete the remote branch, the worktree and the local branch; close the bead with four sources                                                                                                     | Ancestry output, close        |
@@ -204,7 +204,7 @@ infrastructure built inside services, `u.PrivateAttr(default_factory=<facade>)`,
 (`validate/namespace_validator.py:161-182`) requires `api.py` only when services are
 composed and `cli.py` only with a console script and operations. After the infra merge,
 a core lane deletes `api.py`, `cli.py`, `base.py`, the empty `services/` (if no longer
-required) and the `flext-core` console script; `make check` regenerates the core
+required) and the `flext-core` console script; `make gen` regenerates the core
 `__init__.py` and, in the superproject, `src/flext/__init__.py`. Tests: the
 `codegen new` scaffold in `tmp_path` passes `make check`; rules pass `ast-grep test`;
 the core without skeletons passes `make check`.

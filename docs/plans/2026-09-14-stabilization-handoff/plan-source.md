@@ -77,11 +77,11 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
 4. **Makefile não valida parâmetros** (nem `APPLY`, nem `WHAT`, nem verbos, nem
    `INDEX`): valores errados falham onde o verbo os usa. Variável não consumida é
    ignorada.
-5. **AGENTS.md gerido por `make check`** com 4 regiões: (a) esqueleto geral gerido; (b)
+5. **AGENTS.md gerido por `make gen`** com 4 regiões: (a) esqueleto geral gerido; (b)
    customização externa, preservada verbatim; (c) projetos flext (só na raiz do
    workspace, derivado do SSOT); (d) totalmente custom, preservada, com aviso aos
    agentes de que mudanças ali valem só para este repo.
-6. `make check`/`make check` aplicam e reportam achados sem falhar; `make check` aplica e
+6. `make fix`/`make fmt` aplicam e reportam achados sem falhar; `make check` aplica e
    **falha** com achados remanescentes. setup/gen são bootstraps seguros: erro de
    config/consistência → WARNING, erro essencial → falha. Gerador = flext-infra do venv;
    sem validação de gitlink/tip. Bypass que duplica SSOT → exterminar e religar
@@ -147,7 +147,7 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
   execução:
   - flext-infra `runtime_census`:
     `ModuleNotFoundError flext_infra._utilities._gen_requirements` (lazy `__init__`
-    ainda aponta o módulo removido pelo A5; `make check` regenera). Revela também que
+    ainda aponta o módulo removido pelo A5; `make gen` regenera). Revela também que
     exceção de um gate derruba os demais gates do projeto.
   - flext-tests `runtime_census`: `TypeError str | ModelMetaclass` em
     `flext-tests/src/flext_tests/_typings/base.py:61` (`"TestobjectAtom"` entre aspas
@@ -174,12 +174,12 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
 
 ### Progresso 14/09 ~17:05Z (lane)
 
-- S0+S1 editados e validados com exportado (condição do shell do operador): `make check`
-  exit 0 (310 arquivos), 2ª `make check` exit 0 com `mode=apply` e 0 publicados (ponto
-  fixo); `make setup` exit 0; `make check` 32/32 passed (WARN só em flext-infra,
-  flext-target-ldap, flext-tests); `make check` 32/32 passed; `make check` em execução.
+- S0+S1 editados e validados com exportado (condição do shell do operador): `make gen`
+  exit 0 (310 arquivos), 2ª `make gen` exit 0 com `mode=apply` e 0 publicados (ponto
+  fixo); `make setup` exit 0; `make fix` 32/32 passed (WARN só em flext-infra,
+  flext-target-ldap, flext-tests); `make fmt` 32/32 passed; `make check` em execução.
   Makefile raiz sem `APPLY|CHECK_ONLY|PUBLIC_INPUTS|CHECK_CAPABLE|_builtin_gen_check`.
-- Docs-fonte: `make check` falhou uma vez por `make conform` em
+- Docs-fonte: `make gen` falhou uma vez por `make conform` em
   `docs/guides/configuration.md` (contrato de verbos do gerador de docs funcionando);
   guias, standards, ADRs, AGENTS.md e skill corrigidos.
 - S4 flext-tests: alias `NormalizationInput` corrigido (aspas + membro `RootModel`
@@ -191,7 +191,7 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
   push → PR #727 Ready → merge commit; membros por `land_members.sh` (branch, commit sem
   `[WIP]`, PR, merge commit); super adota `c2dba374e0` por merge `--no-ff`, re-rola
   gitlinks, merge commit; `~/flext` sai do isolamento de worktree (ExitWorktree) e faz
-  fetch/merge ff das integrações + `make check`, adotando WIP local por fix-forward.
+  fetch/merge ff das integrações + `make gen`, adotando WIP local por fix-forward.
 
 ### Progresso 14/09 ~17:45Z — PAUSA (handoff)
 
@@ -215,7 +215,7 @@ passos em ordem).
 
 ### Ciclo de cada fatia (sem exceção)
 
-edição no dono → `make check` ×2 (2ª sem efeito) → `make setup` → `make check` → `make check`
+edição no dono → `make gen` ×2 (2ª sem efeito) → `make setup` → `make fix` → `make fmt`
 → `make check` (tem de **executar até o fim**; achados não bloqueiam a fatia, erro de
 execução bloqueia) → grep de resíduo zero da fatia → commit `[WIP]` escopado
 (`git -C flext-infra commit -- <paths>`) → push FF → atualizar PR #727 e bead.
@@ -225,7 +225,7 @@ execução bloqueia) → grep de resíduo zero da fatia → commit `[WIP]` escop
 
 #### S0 — Checkpoint do trabalho já feito
 
-1. `make check` ×2 (regenera lazy `__init__` do `_utilities`, projeta templates P-1c).
+1. `make gen` ×2 (regenera lazy `__init__` do `_utilities`, projeta templates P-1c).
 2. Ciclo completo; 3 commits separados: (a) templates P-1c, (b) A5 `.gen`+políticas, (c)
    A4 ancestralidade.
 
@@ -273,7 +273,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   (65,86,92), ADR-010 (81),
   `flext-infra/docs/guides/{make-commands, using-flext-tests}.md`,
   `flext-infra/docs/index.md:49`. `flext-law-loop.sh.j2` `APPLY` local → `DO_APPLY`.
-- Prova: `make check` aplica; `make check WHAT=xyz` falha no uso; grep
+- Prova: `make gen` aplica; `make check WHAT=xyz` falha no uso; grep
   `APPLY|CHECK_ONLY|check_mode` = 0 em templates/config/src/tests/docs vivos; 32
   Makefiles regenerados.
 
@@ -352,7 +352,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   `ai-hub|ai_hub|aihub|agentsctl|gascity|gas city|gas_city|\.gc/|dolt-state|`
   `inherited_city|AGENTS_GAS_CITY_ROOT` = 0 em flext-infra
   src/config/templates/tests/docs vivos e nas projeções; `bd list` funciona com o
-  ambiente do operador após `make check` (sem export manual além do ambiente dele).
+  ambiente do operador após `make gen` (sem export manual além do ambiente dele).
 
 #### S3 — AGENTS.md gerido com 4 regiões
 
@@ -406,7 +406,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 - flext-core: remover `budget` de `_models/project_metadata.py:88`; `_settings.py:165`
   mapeamento `AI_HUB_`; docstrings ai-hub (`_settings.py:369`, `_config.py:209`,
   `_utilities/settings.py:17-21`).
-- Membros: `make check` na raiz projeta
+- Membros: `make gen` na raiz projeta
   Makefile/CI/pyproject/.mise/.beads/.envrc/AGENTS.md; `git rm uv.lock` nos 12 que
   rastreiam; `base.mk` legado órfão em flext-core/flext-cli/flext-api apagado após
   provar que nenhum Makefile o inclui; flext-cli: 69 projeções com marcadores de
@@ -438,7 +438,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 - `make test` na lane (flext-infra primeiro, depois frota); correção no dono de cada
   falha.
 - PR #727 → Ready → CI verde → merge commit em `0.12.0-dev`; PRs dos membros idem; super
-  re-rola gitlinks, CI verde, merge commit; `make check` na checkout do operador sem erro.
+  re-rola gitlinks, CI verde, merge commit; `make gen` na checkout do operador sem erro.
 - Retirada com prova (`git merge-base --is-ancestor` contra base recém-buscada): #226,
   #235, #231, #239, #225, `wip/duplicate/*`, worktrees/branches supersedidas; PRs
   fechados com comentário de SHAs.
@@ -450,7 +450,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 
 ### Verificação final
 
-- Root e membros: `make check` ×2 sem diff; `make setup`, `make check`, `make check`,
+- Root e membros: `make gen` ×2 sem diff; `make setup`, `make fix`, `make fmt`,
   `make check`, `make test` executam até o fim; `make check`/`make test` exit 0 no
   estado pousado.
 - Greps = 0 nos vivos: `APPLY|CHECK_ONLY|check_mode`,
@@ -496,9 +496,9 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   membros (flext-cli `55af0268`, flext-ldif `d56c2018`, flext-tap-oracle-wms `4f3c937`)
   - gitlinks avançados na raiz da lane (`ef57a57d0`: infra `3aab6ac6f` + os três).
 - Probe wave-2 OK: `FlextSettings` e `FlextInfraCodegenConform` importáveis no venv.
-- Lifecycle completo na worktree: `make setup` exit 0 (rumdl 0.2.75), `make upg` exit
-  0, `make check` ×3 com ponto fixo PROVADO (pass 3 no-op por fingerprint de diff),
-  `make check` 32/32 exit 0, `make check` 32/32 exit 0, `make check` = 14 findings.
+- Lifecycle completo na worktree: `make setup` exit 0 (rumdl 0.2.75), `make deps` exit
+  0, `make gen` ×3 com ponto fixo PROVADO (pass 3 no-op por fingerprint de diff),
+  `make fix` 32/32 exit 0, `make fmt` 32/32 exit 0, `make check` = 14 findings.
 - Triagem dos 14: 1× MD034 (meu épico) CORRIGIDO e convergido (rumdl+prettier verdes;
   resolução do conflito prettier↔MD034 em link definition quebrada = URL relativa); 12×
   duplication `_conform` = rota do executor-único (evidência em flext-y3qpq.2.6); 1×
@@ -513,7 +513,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 
 - flext-infra (membro, branch `wip/stabilize-0.12-flext-infra-20260919`, até
   `7ff88fd43`): namespace/mod verdes; dedup executado (existing_plan: 3 famílias de
-  clone deletadas — métodos MRO-shadowed); `make check`/`fmt` 0. `make test`: 2602 passed
+  clone deletadas — métodos MRO-shadowed); `make fix`/`fmt` 0. `make test`: 2602 passed
   / 156 failed — causa raiz única: strictness de dependência interna × scratch
   pyprojects dos testes (mesma família do #827); VEREDITO DE DESIGN pendente do dono
   (mail gc-wisp-5l3zf4: pins @baseline vs helper injetor).

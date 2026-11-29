@@ -1,6 +1,6 @@
 # ADR-024 — DI Config Contract: Self-Only Deltas over Derived Defaults
 
-> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -75,7 +75,7 @@ another component. The operator ordered the whole class rewritten on 2026-10-08.
 No library, workspace, or consumer declares names, paths, branches, toggles, or
 per-project keyed sections of another repository. The only composition fact a parent
 owns is its own `.gitmodules` (path, url, branch, and the `flext-managed` attribute of
-the 2026-10-02 decision); the parent's `make check` is the single writer of the minimal
+the 2026-10-02 decision); the parent's `make gen` is the single writer of the minimal
 generated reference that marks a flext subproject as its member. Governance kind is
 detected from native dependency and workspace-composition facts, never declared in
 configuration (tracker `operator-order-2026-11-02-kind-detected`).
@@ -126,11 +126,11 @@ capability at its canonical owner.
 
 A value the typed owner can derive from the repository's own tracked content is never
 declared. A declaration equal to its derived default is a defect: `make check` reports
-it and `make check` removes it.
+it and `make fix` removes it.
 
 ### D5. Pull, never push
 
-A consumer advances by its own `make upg` → `make mod` → `make check` → `make check`.
+A consumer advances by its own `make upg` → `make mod` → `make gen` → `make fix`.
 Nothing in FLEXT lists consumers or pushes into them: the manifest `external_consumers`
 section, its typed spec, the external propagation pass, the consumer list in fleet-gap
 reporting, and candidate targets stored in a manifest are deleted. A candidate target
@@ -169,8 +169,8 @@ One generic engine renders, into every repository `config/*.yaml` that overrides
 typed owner, a generator-owned marked block listing every overridable key with its
 description and its resolved default as a YAML comment. Project-owned active deltas sit
 above the block. Values come from library defaults and the repository's tracked content
-only, so the block is clone-independent and deterministic in CI. `make check` renders the
-block; `make check` drops deltas equal to their default; `make check` fails on a redundant
+only, so the block is clone-independent and deterministic in CI. `make gen` renders the
+block; `make fix` drops deltas equal to their default; `make check` fails on a redundant
 delta, an unknown key, or a stale block.
 
 ## Consequences
@@ -197,7 +197,7 @@ delta, an unknown key, or a stale block.
 
 ## Verification contract
 
-- `make check` twice is byte-identical in every repository.
+- `make gen` twice is byte-identical in every repository.
 - Composition derivation uses `.gitmodules` without a second member registry.
   The native-bootstrap target requires declared members materialized for root
   provisioning and root CI; a checkout-free remote resolver is not equivalent proof.
@@ -209,7 +209,7 @@ delta, an unknown key, or a stale block.
   without per-entry Python changes. Validate their domain records and origin,
   preserve namespace/singleton identity, and reject unknown behavior; no test
   freezes today's catalog population or configured scalar.
-- `make check` removes a redundant declaration; re-adding it turns `make check` red.
+- `make fix` removes a redundant declaration; re-adding it turns `make check` red.
 - Zero occurrences fleet-wide of redundant config keys `checkout:`, `members:`,
   `external_consumers`,
   `candidate_bootstrap_targets`, `tool_version_pins`, `codegen-overrides`,
