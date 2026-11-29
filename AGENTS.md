@@ -199,9 +199,8 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   tip.
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
-  pin updates. A merge that needs `--admin` (only review missing, required checks
-  green) runs only with the operator's authorization; ADR-0038 makes that administrative
-  landing the integration-branch approval and keeps green required checks as the gate.
+  pin updates. Under AI Hub ADR-0038, the coordinator uses an ordinary merge
+  commit. Only the operator performs an administrative merge.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
 - The orchestrating session merges, never forge auto-merge: on the exact green head,
@@ -1246,7 +1245,8 @@ CLI + pytest plugin, **never imported at runtime**.
   never discard work to pass hygiene checks. Checkpoints are not green integration.
 - **Safe retirement:** worktree/ref cleanup requires byte, index, and untracked-content
   preservation, published integration-ancestor proof, and no active session or locked
-  WIP. HEAD ancestry alone is insufficient; never retire before integration proof.
+  WIP. Reconcile obsolete contributions under
+  [fleet integration continuity](.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
 - **Executable guard contract:** fail fast on unsafe creation/removal while leaving
   preservation checkpoints and merge-forward recovery available. Implementation belongs
   to the existing infra Git service candidate (`flext-itpd1.3.26`); this is a contract,

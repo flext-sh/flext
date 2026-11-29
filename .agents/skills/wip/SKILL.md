@@ -36,7 +36,7 @@ entry point. It does not own the WIP lifecycle.
 
 - One Bead, one branch, one worktree, one PR.
 - Fix at cause; no suppressions, fallbacks, shims, or mocked owners.
-- Merge commit; ADR-0038 administrative landing is integration approval.
+- Follow the [Rig and Lane Contract](../../../AGENTS.md#rig-and-lane-contract) for merge authority and method.
 - Workspace sync, cleanup, PR lifecycle and RCA evidence capture belong to AI Hub.
   Their quality gates remain the native `make check` and `make tests` owners.
 

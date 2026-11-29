@@ -440,8 +440,13 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   duplicating work. Dirty or divergent input is preserved, attributed, and fixed forward.
 - Land independently validated member slices first. Update superproject gitlinks only
   after proving the member commits are on their respective remote integration branches.
-- Retire a branch or worktree only after fresh ancestor proof, complete WIP accounting,
-  and retirement authorization. A preservation branch is not evidence of integration.
+- Before retiring a lane, account for its commits, index, working files and
+  untracked contributions. Adopt the useful changes first. If the obsolete tip
+  still lacks ancestry, record it as the second parent of a merge on the delivery
+  lane. Verify the merge and its first parent have the same Git tree ID and
+  record it, both parents and the disposition in the Bead. Retire the lane only
+  after verifying the tip is an ancestor
+  of the freshly fetched, qualified integration revision and retirement is authorized.
 - A current lane, a published lane, and a stable integration tip are separate receipts.
   Report behind/ahead counts, unpublished WIP, and remaining red gates explicitly;
   neither a fetch nor a synchronization merge proves the integration is stable.
