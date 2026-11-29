@@ -189,7 +189,7 @@ this rule bounds when any verb may start and what each verb may use.
 - **Owner:** the generated Makefile prelude (`templates/project/base/Makefile.j2`,
   section `host admission`), configured once in `make.admission` of
   `flext-infra` `src/flext_infra/config/codegen.yaml`:
-  `max_load5` (20), `memory_limit_gb` (5),
+  `host_load_gate`, `max_load5` (20), `memory_limit_gb` (5),
   `max_processes` (2), `overrides` per declared public verb, and
   `refusal_guidance`.
 - **Admission:** on the top-level invocation (`MAKELEVEL=0`, outside CI) the verb reads
@@ -204,8 +204,11 @@ this rule bounds when any verb may start and what each verb may use.
   process tree. Nested Make and every child stay in the scope. The verb exports
   `PYTHON_CPU_COUNT=<max_processes>`, so Python worker pools size to the same
   CPUs.
-- **Exceptions:** only a declared `make.admission.overrides.<verb>` entry,
-  never a local edit or an environment bypass.
+- **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
+  entries, never local edits or environment bypasses. Fixtures created by the
+  test fabric may declare `make.admission.host_load_gate: false` in their
+  untracked `config/codegen.local.yaml`; run limits remain in force. The
+  tracked project layer rejects `host_load_gate`.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
   When the host-budget owner publishes its snapshot, the admission reads it
