@@ -211,7 +211,7 @@ this rule bounds when any verb may start and what each verb may use.
 ## Consumers
 
 - **Generated Make verbs:** `flext-infra` regenerates every consumer Makefile
-  from the template. Consumers repin flext-infra and run `make gen` to reach the
+  from the template. Consumers repin flext-infra and run `make check` to reach the
   fixed point.
 - **ai-hub post-edit gates (`python_gates`):** the heavy tools (pyrefly,
   pytest) acquire a ticket through

@@ -68,7 +68,7 @@ read title+body
 
 ## Validation surfaces (runtime-first)
 
-- `make gen` fixed point; `make fix`/`fmt` 32/32; `make check` findings triaged with
+- `make check` fixed point; `make fix`/`fmt` 32/32; `make check` findings triaged with
   owners; `make test` per-member debts documented with owner beads.
 - jscpd dedup is tracked under the duplication owner route (flext-y3qpq.2.6 / S17) — not
   run ad-hoc against projections.
@@ -279,7 +279,7 @@ read title+body
 - **New defect filed.** `flext-ownfp` (bug, `bugfix`): the first `bd` write rewrote the
   generated `.beads/config.yaml`, adding `issue-prefix`, a `dolt:` block and
   `dolt.mode: server`. Owner: flext-infra templates + `config/beads.yaml` identity;
-  regenerate via `make gen`, never hand-edit. Evidence: `git diff .beads/config.yaml`.
+  regenerate via `make check`, never hand-edit. Evidence: `git diff .beads/config.yaml`.
 - **Next.** R3 continues on `flext-y3qpq.*`/`flext-5fxu6.4`; R5 `flext-2wjm` live
   classification (SonarCloud API reachable via `rtk curl`; local
   `~/sonarqube-violations` dump absent); R8 execution once merge/PR permissions are
