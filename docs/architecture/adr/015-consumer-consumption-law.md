@@ -133,7 +133,7 @@ runtime-census consumer cutover is still pending:
 - Canonical R1–R6 text: [consumption-law](../../standards/consumption-law.md) — its R5
   carries the expanded ceremony (per-repository GitHub Releases with wheel+sdist, per-repo
   SEMVER derived by `make release-plan`, gc-mail gate windows, consumer SSOT tag-refs
-  projected by `make gen` and locked only by `make upg`); this summary stays thin on purpose.
+  projected by `make check` and locked only by `make upg`); this summary stays thin on purpose.
 
 ### R6 — Contribution Path Law
 

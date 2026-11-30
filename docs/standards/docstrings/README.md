@@ -35,7 +35,7 @@ make fix
 make fmt
 make check
 make tests
-make gen
+make check
 ```
 
 Do not invoke Ruff or another underlying tool directly. Do not add project, file,

@@ -63,7 +63,7 @@ cannot inherit fleet rules.
 ## Decision
 
 1. **Unified structural modernization.** `make mod` is the current public Make surface
-   for structural rewrites; its template invokes `refactor mod --apply`. `make gen`
+   for structural rewrites; its template invokes `refactor mod --apply`. `make check`
    invokes conform generation. Public `fix/fmt/check/test` remain; `fix-enforcement` is
    also still declared in the Make catalog. Historical removal proposals are targets,
    not proof that declared commands disappeared. `refactor ast` is registered in
