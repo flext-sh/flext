@@ -44,7 +44,7 @@ Every command runs in the lane worktree:
       blocked agent-made merges, with and without `--admin` ("Merge Without Review").
       Merges go to the operator, or the operator adds an explicit permission rule.
       #274's required checks were 3/3 green at head `f5da32acf0`.
-   3. Post-merge proof: `git fetch origin 0.12.0-dev`, then clean `make gen` ×2, then
+   3. Post-merge proof: `git fetch origin 0.12.0-dev`, then clean `make check` ×2, then
       `make check` at the merged SHA.
 2. **Fast-forward the primary `~/flext`.** It carries local commit `73cb90ea7a` and
    staged docs (#271 formatting).
@@ -65,7 +65,7 @@ Every command runs in the lane worktree:
        - flext-cli: subagent on lane `~/flext-work/v8-process-consumers/flext-cli`.
          State: see section 4.
    2. Bump the superproject pins: core ≥ `8de52fa6`, infra ≥ `a4898b561`, cli, ldif,
-      then `make gen` ×2, `make check` and PR.
+      then `make check` ×2, `make check` and PR.
    3. `make upg` at the root: clears the `mise WARN ... not in the lockfile` notice and
       unlocks `bd`.
    4. flext-web #105: logical rebase (merge `--no-ff` from the integration), revalidate
@@ -79,7 +79,7 @@ Every command runs in the lane worktree:
 
 ## 3. Open findings (each becomes a bead)
 
-1. **Fmt drift on the members.** After the root `make gen`/`check`, 30 members carry
+1. **Fmt drift on the members.** After the root `make check`/`check`, 30 members carry
    `docs/guides/using-flext-tests.md` (import order in code blocks) and some `.py`
    reformats (flext-cli `_json/_navigate.py`, flext-infra
    `tests/unit/codegen/layout_tests.py`, flext-quality
@@ -99,14 +99,14 @@ Every command runs in the lane worktree:
    false positive.
 3. **Hand edits on projections, made on the primary wip.** `codex` in `.mise.toml` and
    `dolt.mode: server`/`issue-prefix` in `.beads/config.yaml` were reverted by
-   `make gen` because they are projections. If the intent is to keep them, the change
+   `make check` because they are projections. If the intent is to keep them, the change
    goes to the SSOT: the flext-infra template or config. `codex` is an ai-hub binary.
 4. **The `u.process` failure message (#504)** embeds the item's whole `repr` (an LDIF
    `Entry` yields kilobytes). Owner: flext-core
    `c.ERR_COLLECTION_PROCESSING_FAILED_FOR_ITEM`.
 5. **flext-infra `make test-full` is still red** (the slow-tier subagent report; the
    last complete run had 18 failures under ~22 host load):
-    - `test_codegen_gen_activation` (3): the infra `make gen` takes ~54 s and the
+    - `test_codegen_gen_activation` (3): the infra `make check` takes ~54 s and the
       per-test limit is 60 s. Decision: speed up gen, or give the test a smaller subject.
     - `test_invalid_explicit_token_fails_at_the_native_mise_backend`: with a warm cache,
       `upg` skips the backend. Decision: should `upg` ignore the remote version cache
@@ -118,7 +118,7 @@ Every command runs in the lane worktree:
     - Load timeouts on tests outside the original 28. Re-run with an idle host.
 6. **Gate gap: CI runs no tests.** 2026-09-23 operator decision (commit 9214012ee,
    `config/codegen.yaml`, the test verb's `make.workflow`). Reverting is one line:
-   `{verb: test, contexts: [local, ci, pre_push]}` then `make gen`. That needs a new
+   `{verb: test, contexts: [local, ci, pre_push]}` then `make check`. That needs a new
    operator decision and a measurement against the 10-minute budget.
 7. **`make fix` red on 13 members (141 blocks).** The flext-infra `markdown-code` gate
    (`a0df83a52`, 2026-09-18) requires every ` ```python ` block to compile. The wave

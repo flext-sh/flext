@@ -1,0 +1,51 @@
+[2mmise[0m [2mby @jdx[0m – installing 12 tools
+[2mmise[0m [38;5;11m⇢[0m [34maqua:boyter/scc[0m@4.1.0           1ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:direnv/direnv[0m@2.38.2     1ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mtaplo[0m@0.10.0                    1ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:jdx/mise[0m@2026.10.3       1ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgitleaks[0m@8.30.1                 1ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mpython[0m@3.13.17                 2ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:kucherenko/jscpd[0m@5.4.2  0ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34maqua:ast-grep/ast-grep[0m@0.51.1  2ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34muv[0m@0.13.7                      2ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34maqua:j178/prek[0m@0.5.10          0ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:qltysh/qlty[0m@0.667.0     0ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:microsoft/waza[0m@0.40.0   1ms · already installed
+[2mmise[0m [36m████████████████[0m[31m[0m[2m[0m 12/12 · installed 0 tools · 12 already installed in 5ms
+setup: mise 2026.10.3 provisioning complete
+setup: entering lifecycle (submodules, environment, hooks) make=/home/marlonsc/.local/share/mise/installs/conda-make/4.4.1/bin/make
+Checked 281 packages in 42ms
+setup: /home/marlonsc/flext/.venv synchronized with uv.lock
+[0mdirenv: loading ~/flext/.envrc
+setup: installed pre-commit hook section at /home/marlonsc/flext/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-api/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-auth/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-cli/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-core/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-db-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-grpc/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-infra/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-meltano/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-observability/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-plugin/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-quality/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-tests/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-web/hooks/pre-commit

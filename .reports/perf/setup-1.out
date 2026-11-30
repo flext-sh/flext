@@ -1,0 +1,181 @@
+[2mmise[0m [2mby @jdx[0m – installing 12 tools
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:direnv/direnv[0m@2.38.2     3ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mtaplo[0m@0.10.0                    6ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34maqua:boyter/scc[0m@4.1.0           6ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:qltysh/qlty[0m@0.667.0      3ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:jdx/mise[0m@2026.10.3      7ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgitleaks[0m@8.30.1                7ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34maqua:ast-grep/ast-grep[0m@0.51.1  7ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34muv[0m@0.13.7                      7ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mpython[0m@3.13.17                 8ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:kucherenko/jscpd[0m@5.4.2  2ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34maqua:j178/prek[0m@0.5.10          2ms · already installed
+[2mmise[0m [38;5;11m⇢[0m [34mgithub:microsoft/waza[0m@0.40.0   2ms · already installed
+[2mmise[0m [36m████████████████[0m[31m[0m[2m[0m 12/12 · installed 0 tools · 12 already installed in 19ms
+setup: mise 2026.10.3 provisioning complete
+setup: entering lifecycle (submodules, environment, hooks) make=/home/marlonsc/.local/share/mise/installs/conda-make/4.4.1/bin/make
+   Building flext @ file:///home/marlonsc/flext
+   Building flext-infra @ file:///home/marlonsc/flext/flext-infra
+   Building flext-tests @ file:///home/marlonsc/flext/flext-tests
+   Building flext-api @ file:///home/marlonsc/flext/flext-api
+   Building flext-auth @ file:///home/marlonsc/flext/flext-auth
+   Building flext-cli @ file:///home/marlonsc/flext/flext-cli
+   Building flext-core @ file:///home/marlonsc/flext/flext-core
+   Building flext-db-oracle @ file:///home/marlonsc/flext/flext-db-oracle
+   Building flext-dbt-ldap @ file:///home/marlonsc/flext/flext-dbt-ldap
+   Building flext-dbt-ldif @ file:///home/marlonsc/flext/flext-dbt-ldif
+   Building flext-dbt-oracle @ file:///home/marlonsc/flext/flext-dbt-oracle
+   Building flext-dbt-oracle-wms @ file:///home/marlonsc/flext/flext-dbt-oracle-wms
+   Building flext-grpc @ file:///home/marlonsc/flext/flext-grpc
+   Building flext-ldap @ file:///home/marlonsc/flext/flext-ldap
+   Building flext-ldif @ file:///home/marlonsc/flext/flext-ldif
+   Building flext-meltano @ file:///home/marlonsc/flext/flext-meltano
+   Building flext-observability @ file:///home/marlonsc/flext/flext-observability
+   Building flext-oracle-oic @ file:///home/marlonsc/flext/flext-oracle-oic
+   Building flext-oracle-wms @ file:///home/marlonsc/flext/flext-oracle-wms
+   Building flext-plugin @ file:///home/marlonsc/flext/flext-plugin
+   Building flext-quality @ file:///home/marlonsc/flext/flext-quality
+   Building flext-tap-ldap @ file:///home/marlonsc/flext/flext-tap-ldap
+   Building flext-tap-ldif @ file:///home/marlonsc/flext/flext-tap-ldif
+   Building flext-tap-oracle @ file:///home/marlonsc/flext/flext-tap-oracle
+   Building flext-tap-oracle-oic @ file:///home/marlonsc/flext/flext-tap-oracle-oic
+   Building flext-tap-oracle-wms @ file:///home/marlonsc/flext/flext-tap-oracle-wms
+   Building flext-target-ldif @ file:///home/marlonsc/flext/flext-target-ldif
+   Building flext-target-ldap @ file:///home/marlonsc/flext/flext-target-ldap
+   Building flext-target-oracle @ file:///home/marlonsc/flext/flext-target-oracle
+   Building flext-target-oracle-oic @ file:///home/marlonsc/flext/flext-target-oracle-oic
+   Building flext-target-oracle-wms @ file:///home/marlonsc/flext/flext-target-oracle-wms
+   Building flext-web @ file:///home/marlonsc/flext/flext-web
+      Built flext-dbt-oracle-wms @ file:///home/marlonsc/flext/flext-dbt-oracle-wms
+      Built flext-dbt-ldap @ file:///home/marlonsc/flext/flext-dbt-ldap
+      Built flext-ldap @ file:///home/marlonsc/flext/flext-ldap
+      Built flext-cli @ file:///home/marlonsc/flext/flext-cli
+      Built flext-dbt-ldif @ file:///home/marlonsc/flext/flext-dbt-ldif
+      Built flext-api @ file:///home/marlonsc/flext/flext-api
+      Built flext-auth @ file:///home/marlonsc/flext/flext-auth
+      Built flext-tap-oracle @ file:///home/marlonsc/flext/flext-tap-oracle
+      Built flext-tests @ file:///home/marlonsc/flext/flext-tests
+      Built flext-tap-oracle-oic @ file:///home/marlonsc/flext/flext-tap-oracle-oic
+      Built flext-db-oracle @ file:///home/marlonsc/flext/flext-db-oracle
+      Built flext-tap-ldif @ file:///home/marlonsc/flext/flext-tap-ldif
+      Built flext-infra @ file:///home/marlonsc/flext/flext-infra
+      Built flext-tap-ldap @ file:///home/marlonsc/flext/flext-tap-ldap
+      Built flext-grpc @ file:///home/marlonsc/flext/flext-grpc
+      Built flext-ldif @ file:///home/marlonsc/flext/flext-ldif
+      Built flext-core @ file:///home/marlonsc/flext/flext-core
+      Built flext-oracle-oic @ file:///home/marlonsc/flext/flext-oracle-oic
+      Built flext-target-ldap @ file:///home/marlonsc/flext/flext-target-ldap
+      Built flext-plugin @ file:///home/marlonsc/flext/flext-plugin
+      Built flext-target-oracle @ file:///home/marlonsc/flext/flext-target-oracle
+      Built flext @ file:///home/marlonsc/flext
+      Built flext-meltano @ file:///home/marlonsc/flext/flext-meltano
+      Built flext-tap-oracle-wms @ file:///home/marlonsc/flext/flext-tap-oracle-wms
+      Built flext-oracle-wms @ file:///home/marlonsc/flext/flext-oracle-wms
+      Built flext-target-oracle-wms @ file:///home/marlonsc/flext/flext-target-oracle-wms
+      Built flext-target-ldif @ file:///home/marlonsc/flext/flext-target-ldif
+      Built flext-dbt-oracle @ file:///home/marlonsc/flext/flext-dbt-oracle
+      Built flext-quality @ file:///home/marlonsc/flext/flext-quality
+      Built flext-observability @ file:///home/marlonsc/flext/flext-observability
+      Built flext-target-oracle-oic @ file:///home/marlonsc/flext/flext-target-oracle-oic
+      Built flext-web @ file:///home/marlonsc/flext/flext-web
+Prepared 32 packages in 8.29s
+Uninstalled 45 packages in 78ms
+Installed 51 packages in 372ms
+ + ast-serialize==0.13.1
+ - cachetools==8.0.0
+ + cachetools==7.3.0
+ - click==8.5.1
+ + click==8.5.0
+ ~ flext==0.12.0 (from file:///home/marlonsc/flext)
+ ~ flext-api==0.12.0 (from file:///home/marlonsc/flext/flext-api)
+ ~ flext-auth==0.12.0 (from file:///home/marlonsc/flext/flext-auth)
+ ~ flext-cli==0.12.1 (from file:///home/marlonsc/flext/flext-cli)
+ ~ flext-core==0.12.1 (from file:///home/marlonsc/flext/flext-core)
+ ~ flext-db-oracle==0.12.0 (from file:///home/marlonsc/flext/flext-db-oracle)
+ ~ flext-dbt-ldap==0.12.0 (from file:///home/marlonsc/flext/flext-dbt-ldap)
+ ~ flext-dbt-ldif==0.12.0 (from file:///home/marlonsc/flext/flext-dbt-ldif)
+ ~ flext-dbt-oracle==0.12.0 (from file:///home/marlonsc/flext/flext-dbt-oracle)
+ ~ flext-dbt-oracle-wms==0.12.0 (from file:///home/marlonsc/flext/flext-dbt-oracle-wms)
+ ~ flext-grpc==0.12.0 (from file:///home/marlonsc/flext/flext-grpc)
+ ~ flext-infra==0.12.1 (from file:///home/marlonsc/flext/flext-infra)
+ ~ flext-ldap==0.12.0 (from file:///home/marlonsc/flext/flext-ldap)
+ ~ flext-ldif==0.12.0 (from file:///home/marlonsc/flext/flext-ldif)
+ ~ flext-meltano==0.12.0 (from file:///home/marlonsc/flext/flext-meltano)
+ ~ flext-observability==0.12.0 (from file:///home/marlonsc/flext/flext-observability)
+ ~ flext-oracle-oic==0.12.0 (from file:///home/marlonsc/flext/flext-oracle-oic)
+ ~ flext-oracle-wms==0.12.0 (from file:///home/marlonsc/flext/flext-oracle-wms)
+ ~ flext-plugin==0.12.0 (from file:///home/marlonsc/flext/flext-plugin)
+ ~ flext-quality==0.12.0 (from file:///home/marlonsc/flext/flext-quality)
+ ~ flext-tap-ldap==0.12.0 (from file:///home/marlonsc/flext/flext-tap-ldap)
+ ~ flext-tap-ldif==0.12.0 (from file:///home/marlonsc/flext/flext-tap-ldif)
+ ~ flext-tap-oracle==0.12.0 (from file:///home/marlonsc/flext/flext-tap-oracle)
+ ~ flext-tap-oracle-oic==0.12.0 (from file:///home/marlonsc/flext/flext-tap-oracle-oic)
+ ~ flext-tap-oracle-wms==0.12.0 (from file:///home/marlonsc/flext/flext-tap-oracle-wms)
+ ~ flext-target-ldap==0.12.0 (from file:///home/marlonsc/flext/flext-target-ldap)
+ ~ flext-target-ldif==0.12.0 (from file:///home/marlonsc/flext/flext-target-ldif)
+ ~ flext-target-oracle==0.12.0 (from file:///home/marlonsc/flext/flext-target-oracle)
+ ~ flext-target-oracle-oic==0.12.0 (from file:///home/marlonsc/flext/flext-target-oracle-oic)
+ ~ flext-target-oracle-wms==0.12.0 (from file:///home/marlonsc/flext/flext-target-oracle-wms)
+ ~ flext-tests==0.12.0 (from file:///home/marlonsc/flext/flext-tests)
+ ~ flext-web==0.12.0 (from file:///home/marlonsc/flext/flext-web)
+ - hypothesis==6.170.15
+ + hypothesis==6.170.14
+ + librt==0.16.0
+ + mypy==2.4.1
+ + mypy-extensions==1.2.0
+ + nodeenv==1.12.0
+ + pyright==1.1.414
+ - python-discovery==1.9.5
+ + python-discovery==1.9.4
+ - regex==2026.11.7
+ + regex==2026.9.29
+ - rope==1.15.2+dc.8 (from git+https://github.com/marlon-costa-dc/rope.git@3a0cb69024fb5f17ba32064bf6c294d016c7d9d8)
+ + rope==1.15.2+dc.6 (from git+https://github.com/marlon-costa-dc/rope.git@4cb40a6fe564c6761dcb2f4e6c79d7fb7304f96f)
+ - sse-starlette==3.7.0
+ + sse-starlette==3.6.0
+ - typer==0.28.0
+ + typer==0.27.3
+ - types-ldap3==2.9.13.20261107
+ + types-ldap3==2.9.13.20260827
+ - types-markdown==3.11.2.20261107
+ + types-markdown==3.11.2.20261029
+ - types-networkx==3.6.1.20261107
+ + types-networkx==3.6.1.20261031
+ - uncalled-for==0.6.0
+ + uncalled-for==0.4.2
+ - virtualenv==21.15.6
+ + virtualenv==21.15.5
+setup: /home/marlonsc/flext/.venv synchronized with uv.lock
+[0mdirenv: loading ~/flext/.envrc
+setup: installed pre-commit hook section at /home/marlonsc/flext/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-api/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-auth/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-cli/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-core/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-db-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-dbt-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-grpc/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-infra/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-meltano/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-observability/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-plugin/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-quality/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-tap-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-ldap/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-ldif/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle-oic/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/flext-target-oracle-wms/.beads/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-tests/hooks/pre-commit
+setup: installed pre-commit hook section at /home/marlonsc/flext/.git/modules/flext-web/hooks/pre-commit

@@ -1,0 +1,1 @@
+{"t": "scan", "ts": "2026-11-22T15:23:28Z", "session": "01a20011-0801-70c0-ae0d-3f99456fd142", "tool": "Bash", "path": "docs/architecture/adr", "agent": "worker", "client": "codex", "tool_use_id": "exec-6927bf81-74b5-4c84-a693-190f56e56080", "agent_id": "01a20095-c55d-78c3-a1ef-71fcf6a579a3", "schema_version": 1}

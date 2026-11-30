@@ -1,0 +1,7 @@
+[0mdirenv: loading ~/flext/flext-meltano/.envrc
+make setup...............................................................Passed
+make check...............................................................Passed
+remote: 
+remote: Create a pull request for 'preserve/front-flext-meltano-20261117' on GitHub by visiting:        
+remote:      https://github.com/flext-sh/flext-meltano/pull/new/preserve/front-flext-meltano-20261117        
+remote: 

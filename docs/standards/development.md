@@ -132,7 +132,7 @@ Start at the workspace root:
 ```bash
 make setup
 make help
-make gen
+make check
 make fmt
 make fix
 make mod

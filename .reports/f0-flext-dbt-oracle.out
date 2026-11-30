@@ -1,0 +1,7 @@
+[0mdirenv: loading ~/flext/flext-dbt-oracle/.envrc
+make setup...............................................................Passed
+make check...............................................................Passed
+remote: 
+remote: Create a pull request for 'preserve/front-flext-dbt-oracle-20261117' on GitHub by visiting:        
+remote:      https://github.com/flext-sh/flext-dbt-oracle/pull/new/preserve/front-flext-dbt-oracle-20261117        
+remote: 

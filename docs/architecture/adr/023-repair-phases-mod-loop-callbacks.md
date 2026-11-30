@@ -113,7 +113,7 @@ standalone verbs.
 - Engine identity: `fix-namespace` and `fix-accessors` standalone on the same tree
   produce byte-identical results to the loop phases (same engines, same inputs), and a
   propagation lane (ADR-022) exercises the identical verbs in a consumer.
-- `make gen` twice is no-op on the verb projections; `make fix`, `make fmt`,
+- `make check` twice is no-op on the verb projections; `make fix`, `make fmt`,
   `make check`, `make mod`, `make tests` green on the changed fleet.
 
 ## 0.13 unified planning reconciliation (documentation only)
