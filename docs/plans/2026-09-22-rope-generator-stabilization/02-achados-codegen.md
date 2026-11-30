@@ -11,7 +11,7 @@ recommendations. Resolve the active lane from the tracker before any command.
 <!-- TOC START -->
 
 - [1. Engine location and surfaces](#1-engine-location-and-surfaces)
-- [2. What make check generates today (facts, not intent)](#2-what-make-gen-generates-today-facts-not-intent)
+- [2. What make check generates today (facts, not intent)](#2-what-make-check-generates-today-facts-not-intent)
 - [3. Governing law (the "earlier decision")](#3-governing-law-the-earlier-decision)
 - [4. make mod machinery](#4-make-mod-machinery)
 - [5. SSOT surfaces the generator must derive from](#5-ssot-surfaces-the-generator-must-derive-from)
