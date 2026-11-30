@@ -89,7 +89,7 @@ validation of retired parameters. Remove the former `APPLY` mechanism, derived
 check-mode branches, schemas, templates, consumers, tests, and operational instructions.
 Do not replace it with another toggle.
 
-`make docs` collects and updates documentation; `make gen` generates; verification verbs
+`make docs` collects and updates documentation; `make check` generates; verification verbs
 retain their own validation responsibilities. Preserve content, environment, and
 integrity validation. Change sources and regenerate projections instead of editing
 generated Makefiles.

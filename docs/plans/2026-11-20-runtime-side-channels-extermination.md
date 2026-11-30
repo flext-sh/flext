@@ -60,7 +60,7 @@ ADR-028 D18 are inviolable.
 
 ### Fase 5 — Validation (the only proof)
 
-1. Fresh checkout → `make setup` → `make upg` → `make gen` (×2, 2nd=0) → `make fix` →
+1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) → `make fix` →
    `make fmt` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
 2. `ls .flext/executor` → "No such file or directory".
 3. `grep -rn executor Makefile *.mk` → ZERO hits.
@@ -73,7 +73,7 @@ ADR-028 D18 are inviolable.
 ## Blockers
 
 - Fase 3 blocked until Fase 2 proves repair alternative.
-- All Makefile/template changes via `make gen`, never hand-edit.
+- All Makefile/template changes via `make check`, never hand-edit.
 - Lint-rule freeze: no rule change without explicit authorization.
 
 ## ADR compliance
