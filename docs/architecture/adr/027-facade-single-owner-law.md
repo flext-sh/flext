@@ -10,7 +10,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Derivation of the owner family](#derivation-of-the-owner-family)
-- [Detection in make check](#detection-in-make-gen)
+- [Detection in make check](#detection-in-make-check)
 - [Rewiring in make mod](#rewiring-in-make-mod)
 - [Diagnostics](#diagnostics)
 - [Fixtures and verification](#fixtures-and-verification)
