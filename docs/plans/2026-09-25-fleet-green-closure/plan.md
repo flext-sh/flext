@@ -29,7 +29,7 @@ worktree, or unresolved Bead in its declared scope.
 - SonarCloud administrative issue/configuration work is outside this execution; no
   `SONAR_TOKEN` is required.
 - Canonical environment recovery through the public `flext-infra` generator is
-  authorized when a generated `.envrc` prevents `make check` from starting. All normal
+  authorized when a generated `.envrc` prevents `make gen` from starting. All normal
   diagnostics, generation and validation remain root Make operations.
 - Divergence is integrated with `git pull --no-ff`/`git merge --no-ff`; preserve and
   adopt all work. Never rebase, reset, discard, stash shared WIP, or force-push an

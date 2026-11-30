@@ -116,7 +116,7 @@ Runtime measurements:
 
 - Scaffold templates `templates/project/base/src/{api,cli,base}.py.j2` and
   `services/ping.py.j2` (`config/codegen.yaml:2111-2130,2172-2176`) apply only to
-  `codegen new`; `make check` never writes `src/*`.
+  `codegen new`; `make gen` never writes `src/*`.
 - NS-LAYOUT demands `base`/`api`/`cli` plus `services/`
   (`validate/namespace_validator.py:161-182`); that is why the kernel carries
   hand-written skeletons (WIP `6b96c31a2`, `bd5e961d0`) and a no-op console script

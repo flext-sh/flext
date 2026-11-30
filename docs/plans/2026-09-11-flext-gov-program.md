@@ -143,7 +143,7 @@ fixture committada. Sem caminhos absolutos; config keys apenas.
 
 **Próximo (ordem, comandos canônicos):**
 
-1. Detector v3 aliases + memo (lane core-gov→infra-gov), `make check`; teste unitário
+1. Detector v3 aliases + memo (lane core-gov→infra-gov), `make fix/fmt`; teste unitário
    na infra via `make test` (escopado).
 2. Prova em runtime: plantar violação sintética em `examples/` de um membro e rodar o
    detector declarativo via engine (evidência RED).
@@ -213,7 +213,7 @@ escreve seção própria referenciando R6 com link, sem duplicar texto.
    donos (lei SSOT). Ping flext-cli lane.
 3. Budgets como constants vs config SSOT (ADR-005): thresholds tail (`JSCPD_*`,
    `_DEFAULT_*` budget) migram para `config/codegen.yaml` scaffold/budget seção (dados,
-   não código) — make check projeta.
+   não código) — make gen projeta.
 4. Telemetria: `_run_gate` mede tempo/memória e grava no GateExecution (report/sarif) —
    budget vira enforcement real, não só validação de presença; warn-1-ciclo-then-hard
    (lei de estabilização 2026-09-08).

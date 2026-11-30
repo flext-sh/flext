@@ -73,7 +73,7 @@ Pausado pelo operador em 2026-09-14 ~17:45Z. Plano aprovado (SSOT de escopo e de
    base recém-buscada.
 2. **Propagar a `~/flext`**: sair do isolamento (ExitWorktree keep); em `~/flext` fetch
    e merge ff de `0.12.0-dev` no super e `git submodule update` para os gitlinks; adotar
-   WIP local por fix-forward (nunca reset/stash); rodar `make setup` e `make check` (o
+   WIP local por fix-forward (nunca reset/stash); rodar `make setup` e `make gen` (o
    erro do operador era guarda APPLY + Timeout de lock da sessão externa). Defeito
    anotado: Timeout de lock sai como traceback cru → mensagem acionável no dono
    (`codegen` transaction journal).

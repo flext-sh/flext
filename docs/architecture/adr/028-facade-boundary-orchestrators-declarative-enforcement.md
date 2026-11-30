@@ -1,6 +1,6 @@
 # ADR-028 — Facade Boundary: External Libraries, Orchestrators, Declarative Enforcement
 
-> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -253,7 +253,7 @@ corrected under bead `flext-xws5d`.
     flext-infra gen,upg,mod,fix,fmt !!!!!!!!!!!!!!!! correções manuais tem que ser A
     EXCESSÃO DA EXCESSÃO, E tem que propagar globalmente sem gerar erros, lints, fmts,
     outras violacoes". Every violation class is corrected by a flext-infra engine
-    reached through `make check`, `make upg`, `make mod`, `make check` or `make check` (a
+    reached through `make gen`, `make upg`, `make mod`, `make fix` or `make fmt` (a
     generator source, a codemod rule with fixtures, a fixer), applied to every project,
     and its output is itself clean: a fix that leaves a lint, format, type or rule
     finding anywhere is a defective fix. A manual edit is allowed only for a genuinely
@@ -261,14 +261,14 @@ corrected under bead `flext-xws5d`.
     reason is stated in the commit.
 
   2. **Generated projections are gate-clean by construction** (amended 2026-10-28,
-    campaign `flext-pipol`): every projection published by `make check` or `make mod`
+    campaign `flext-pipol`): every projection published by `make gen` or `make mod`
     passes typing, lint, format and check gates under the frozen rule catalog with
     zero post-adjustment, manual OR automated. A post-render cleanup pass — the
     engine running a fixer or formatter over its own output — is prohibited;
     cleanliness is a property of the template and renderer, and a projection that
     needs repair is repaired at its generating source. The admission proof is the
-    cycle: `make check` followed directly by `make check` is green, and `make check` /
-    `make check` are no-ops, on every repository
+    cycle: `make gen` followed directly by `make check` is green, and `make fmt` /
+    `make fix` are no-ops, on every repository
     ([ADR-018 verification contract](018-generator-declarations.md#verification-contract)).
 
 ```text
@@ -677,7 +677,7 @@ owner places imports; parallel placement routes are deleted in the same cutover.
      - **Projection exception approved 2026-11-01.** [ADR-018's pure-projection
        correction](018-generator-declarations.md#nested-facade-projection)
        supersedes this decision's Rope-only parsing and project requirements for
-       `make check` alone. Generation uses the existing typed standard-library AST
+       `make gen` alone. Generation uses the existing typed standard-library AST
        declaration inventory, opens no Rope project and performs no source movement,
        consumer rewiring or semantic convergence. Preserve existing declaration
        shapes and public contracts; the complete generation budget is below twenty

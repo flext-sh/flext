@@ -1,6 +1,6 @@
 # ADR-022 — External Consumers as Propagation Guests
 
-> **Nota (27/11/2026):** os verbos `make check`, `make check` e `make check` citados
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -28,7 +28,7 @@
 - **Complements:** ADR-003 (workspace topology — the manifest is the SSOT for who is
   in the fleet and who visits it), ADR-008 (neutral consumer boundaries), ADR-015
   (consumption law — consumers consume through published refs and their own verbs),
-  ADR-021 (the `make check` those lanes run carries the mandatory unsafe-fix channel),
+  ADR-021 (the `make fix` those lanes run carries the mandatory unsafe-fix channel),
   ADR-023 (the repair engines the lanes share with the mod loop).
 - **Tracking:** `flext-20yyv`.
 
@@ -38,7 +38,7 @@ Five repositories outside the workspace consume FLEXT as sibling checkouts, not
 submodules: `consumer-a` (integration `0.12.0-dev`), `consumer-b` (`develop`),
 `consumer-c` (`dev`), `consumer-d` (`dev`), and `consumer-e` (older Makefile generation,
 without the `fix-namespace`/`fix-accessors` verbs). When the fleet advances — locks
-move (`make upg`), projections regenerate (`make check`), repair engines gain reach
+move (`make upg`), projections regenerate (`make gen`), repair engines gain reach
 (`fix-namespace`, `fix-accessors`) — consumers drift unless the same wave reaches them.
 None of them, however, is fleet property: each keeps its own governance, its own
 integration branch, and its own review flow, and two adjacent areas
@@ -109,7 +109,7 @@ imposing fleet governance or touching what must never be automated.
   minus disabled verbs).
 - No path under a credential/backup area appears in any manifest
   entry, log, or lane diff.
-- Manifest round-trip: `make check` accepts the declared section unchanged and rejects a
+- Manifest round-trip: `make gen` accepts the declared section unchanged and rejects a
   spec missing `name`, `root`, or carrying a relative root.
 
 ## 0.13 unified planning reconciliation (documentation only)

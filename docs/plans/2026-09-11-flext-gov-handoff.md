@@ -138,10 +138,10 @@ Each approval must be reconfirmed (do not extrapolate "already approved").
 
 ```bash
 export UV_PROJECT_ENVIRONMENT=${PWD}/.venv VIRTUAL_ENV=${PWD}/.venv
-make check   # config SSOT → projections
+make gen   # config SSOT → projections
 make mod   # ast-grep scoped (--module/--namespace) + Ruff + Pyrefly + LSP
-make check   # gate fixes
-make check   # format gate
+make fix   # gate fixes
+make fmt   # format gate
 make check # full gates
 make test  # scoped tests with testmon
 code-review-graph build | update --brief | doctor | detect-changes | dead-code | impact
@@ -187,7 +187,7 @@ Confrontado código real contra docs/ADRs/skills ANTES de autorizar pouso:
 - [OK] SKAs conferidos, `bd list | grep ssnc7` refletido 1:1 no TODO do plano (fonte da
   verdade é ALWAYS `bd`, nunca o texto).
 - [OK] `infra-gov` lane: docs de gates gerados (Makefile/README/ pyproject/examples
-  docs) foram reescritos pelo `make check` — RESIDUO NÃO COMMITADO na lane (files:
+  docs) foram reescritos pelo `make gen` — RESIDUO NÃO COMMITADO na lane (files:
   `M Makefile M README.md M docs/api-reference/... M pyproject.toml`). Próximo agente
   DEVE: abrir a lane, rodar `make check` para validar dir, e commitar o generated output
   por paths escopados ANTES do pouso — não migrar para um lane novo.
