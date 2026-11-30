@@ -1,0 +1,1 @@
+{"id":"exports--tests.infra","language":"Python","rule":{"regex":"^(?:TestsFlextRootConstants|TestsFlextRootModels|TestsFlextRootProtocols|TestsFlextRootResult|TestsFlextRootTypes|TestsFlextRootUtilities|c|m|p|r|t|u)$"}}

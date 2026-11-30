@@ -1,0 +1,1 @@
+{"id":"exports--scripts","language":"Python","rule":{"regex":"^(?:api|c|config|d|e|h|m|main|p|r|s|settings|t|td|tf|tk|tm|u|x)$"}}

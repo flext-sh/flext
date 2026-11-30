@@ -1,0 +1,1 @@
+{"id":"exports--examples","language":"Python","rule":{"regex":"^(?:ExamplesFlextRootConstants|FlextRootAclProcessingExample|FlextRootAdvancedProcessingExample|FlextRootCompleteWorkflowExample|api|c|config|d|e|h|m|main|p|r|s|settings|t|td|tf|tk|tm|u|x)$"}}

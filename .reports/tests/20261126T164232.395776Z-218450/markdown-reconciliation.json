@@ -1,0 +1,302 @@
+{
+  "eligible": [],
+  "selected": [],
+  "deselected": [],
+  "diagnostics": {
+    "failed_count": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "skipped_count": 0,
+    "connectivity_skip_cases": [],
+    "collection_failed_count": 0,
+    "collection_skipped_count": 0,
+    "collection_failed_cases": [],
+    "collection_skip_cases": [],
+    "reported_node_ids": [
+      "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages",
+      "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0]",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1]",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2]",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary",
+      "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause",
+      "tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract",
+      "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package",
+      "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner",
+      "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered"
+    ],
+    "phase_outcomes": [
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2]",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2]",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2]",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner",
+        "phase": "teardown",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered",
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered",
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "node_id": "tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered",
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "markdown_attempts": [],
+    "markdown_items": [],
+    "failed_cases": [],
+    "error_traces": [],
+    "warning_lines": [],
+    "skip_cases": [],
+    "slow_entries": [
+      "5.951000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_changed_project_hook_preserves_the_native_gate_rejection",
+      "0.130000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_changed_project_hook_has_a_no_project_noop[files0]",
+      "0.113000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_acl_pipeline_grants_matching_read_permission",
+      "0.081000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_hook_failure_boundary_reports_the_native_launch_cause",
+      "0.055000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_complete_workflow_returns_completed_summary",
+      "0.053000s | tests.unit.docker_quality_mock_tests.TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages",
+      "0.033000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_advanced_pipeline_executes_declared_stages",
+      "0.030000s | tests.unit.release_packaging_tests.TestsFlextRootReleasePackaging.Tests::test_workspace_console_scripts_are_registered",
+      "0.022000s | tests.unit.release_packaging_tests.TestsFlextRootReleasePackaging.Tests::test_installed_version_matches_version_owner",
+      "0.021000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_changed_project_hook_has_a_no_project_noop[files2]",
+      "0.019000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_acl_pipeline_denies_without_acl_attributes",
+      "0.016000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_changed_project_hook_has_a_no_project_noop[files1]",
+      "0.014000s | tests.unit.docker_quality_mock_tests.TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages",
+      "0.013000s | tests.unit.infra_models_tests.TestsFlextRootInfraModels.Tests::test_module_ref_json_contract",
+      "0.012000s | tests.unit.examples_runtime_tests.TestsFlextRootExamplesRuntime.Tests::test_advanced_pipeline_rejects_unknown_stage",
+      "0.011000s | tests.unit.release_packaging_tests.TestsFlextRootReleasePackaging.Tests::test_cli_config_is_available_from_installed_package"
+    ]
+  },
+  "cache_hit": false,
+  "violations": []
+}

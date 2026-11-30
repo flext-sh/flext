@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "PLR0904",
+    "end_location": {
+      "column": 72,
+      "row": 1145
+    },
+    "filename": "/home/marlonsc/flext/worktrees/root-x-adopt/flext-ldif/src/flext_ldif/servers/_oid/acl_render.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 42
+    },
+    "message": "Too many public methods (21 > 20)",
+    "name": "too-many-public-methods",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-public-methods"
+  }
+]

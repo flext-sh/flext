@@ -1,0 +1,95 @@
+tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages
+tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes
+tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner
+
+- generated report log file: /home/marlonsc/flext/worktrees/root-x-adopt/.reports/tests/20261126T164232.395776Z-218450/testmon-selection.events.jsonl -
+---------------------------------------------------- flext-enforce -----------------------------------------------------
+INFO: mod: producer start name=codemod_file_scopes project=root-x-adopt
+INFO: mod: import graph start
+INFO: mod: import graph modules=0 file=src/flext/__init__.py
+INFO: mod: import graph finish modules=53
+INFO: mod: producer stop name=codemod_file_scopes completed=True duration=0.93s
+INFO: mod: producer start name=codemod_layout_scopes project=root-x-adopt
+INFO: mod: producer stop name=codemod_layout_scopes completed=True duration=1.64s
+INFO: mod: producer start name=codemod_declaration_scopes project=root-x-adopt
+INFO: mod: producer stop name=codemod_declaration_scopes completed=True duration=2.59s
+INFO: mod: producer start name=codemod_implementation_scopes project=root-x-adopt
+INFO: mod: producer stop name=codemod_implementation_scopes completed=True duration=0.40s
+INFO: mod: producer start name=codemod_import_header_rules project=root-x-adopt
+INFO: mod: runtime distributions start requirements=13
+INFO: mod: runtime distributions finish distributions=275
+INFO: mod: runtime dependency closure start
+INFO: mod: runtime dependency closure finish distributions=166
+INFO: mod: runtime import package metadata finish packages=263
+INFO: mod: runtime imports package=1/263 module=uvicorn selected=0
+INFO: mod: runtime imports finish modules=162
+INFO: mod: producer stop name=codemod_import_header_rules completed=True duration=3.72s
+INFO: mod: producer start name=codemod_module_member_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_module_member_rules completed=True duration=0.05s
+INFO: mod: producer start name=codemod_type_set_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_type_set_rules completed=True duration=0.02s
+INFO: mod: producer start name=codemod_compat_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_compat_rules completed=True duration=0.14s
+INFO: mod: producer start name=codemod_layer_zero_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_layer_zero_rules completed=True duration=0.20s
+INFO: mod: producer start name=codemod_external_import_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_external_import_rules completed=True duration=0.39s
+INFO: mod: producer start name=codemod_library_type_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_library_type_rules completed=True duration=0.26s
+INFO: mod: producer start name=codemod_ambient_environ_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_ambient_environ_rules completed=True duration=0.18s
+INFO: mod: producer start name=codemod_facade_member_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_facade_member_rules completed=True duration=15.76s
+INFO: mod: producer start name=codemod_facade_component_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_facade_component_rules completed=True duration=0.00s
+INFO: mod: producer start name=codemod_library_member_name_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_library_member_name_rules completed=True duration=0.10s
+INFO: mod: producer start name=codemod_composition_root_collision_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_composition_root_collision_rules completed=True duration=0.02s
+INFO: mod: producer start name=codemod_facade_member_ownership_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_facade_member_ownership_rules completed=True duration=0.07s
+INFO: mod: producer start name=codemod_partitioned_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_partitioned_rules completed=True duration=0.17s
+INFO: mod: producer start name=codemod_reverse_import_rules project=root-x-adopt
+INFO: mod: producer stop name=codemod_reverse_import_rules completed=True duration=0.24s
+INFO: mod: producer start name=codemod_own_package_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_own_package_utilities completed=True duration=0.02s
+INFO: mod: producer start name=codemod_stdlib_module_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_stdlib_module_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_runtime_package_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_runtime_package_utilities completed=True duration=0.03s
+INFO: mod: producer start name=codemod_generated_module_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_generated_module_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_package_export_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_package_export_utilities completed=True duration=0.06s
+INFO: mod: producer start name=codemod_facade_family_package_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_facade_family_package_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_facade_package_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_facade_package_utilities completed=True duration=0.00s
+INFO: mod: producer start name=codemod_alias_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_alias_utilities completed=True duration=0.04s
+INFO: mod: producer start name=codemod_imported_export_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_imported_export_utilities completed=True duration=0.02s
+INFO: mod: producer start name=codemod_compose_module_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_compose_module_utilities completed=True duration=0.06s
+INFO: mod: producer start name=codemod_requested_utilities project=root-x-adopt
+INFO: mod: producer stop name=codemod_requested_utilities completed=True duration=2.32s
+catalog active: 570 rules across 1 source kinds
+  flext_infra_rule: 570
+runtime warnings captured: 0
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+16 tests collected in 42.42s

@@ -1,0 +1,48 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/marlonsc/flext/worktrees/root-x-adopt/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+benchmark: 5.3.1 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+Using --randomly-seed=1235552764
+testmon: selection deactivated, environment: toolchain-882cbdacf6dc-594f072b-5834a665
+Help shape testmon! Tell us what saves you time and what we can improve: https://testmon.org/survey
+rootdir: /home/marlonsc/flext/worktrees/root-x-adopt
+configfile: pyproject.toml
+plugins: flext-tests-0.12.0, flext-infra-0.12.3, hypothesis-6.170.15, anyio-4.16.0, platformdirs-4.14.5, asyncio-1.4.1.post1, benchmark-5.3.1, cov-7.1.0, markdown-docs-0.9.2, randomly-5.1.0, reportlog-1.0.0, testmon-2.3.0, timeout-2.4.0, xdist-3.8.0, singer-sdk-0.54.9
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+timeout: 2.0s
+timeout method: signal
+timeout func_only: True
+collecting ... collected 16 items
+run-last-failure: no previously failed tests, not deselecting items.
+
+tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_install_workspace_packages PASSED [  6%]
+tests/unit/docker_quality_mock_tests.py::TestsFlextRootDockerQualityDockerfiles::test_quality_dockerfiles_do_not_copy_mock_packages PASSED [ 12%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files0] PASSED [ 18%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files1] PASSED [ 25%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_has_a_no_project_noop[files2] PASSED [ 31%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection PASSED [ 37%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_hook_failure_boundary_reports_the_native_launch_cause PASSED [ 43%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_complete_workflow_returns_completed_summary PASSED [ 50%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_executes_declared_stages PASSED [ 56%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_advanced_pipeline_rejects_unknown_stage PASSED [ 62%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_grants_matching_read_permission PASSED [ 68%]
+tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_acl_pipeline_denies_without_acl_attributes PASSED [ 75%]
+tests/unit/infra_models_tests.py::TestsFlextRootInfraModels::Tests::test_module_ref_json_contract PASSED         [ 81%]
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_cli_config_is_available_from_installed_package PASSED [ 87%]
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_workspace_console_scripts_are_registered PASSED [ 93%]
+tests/unit/release_packaging_tests.py::TestsFlextRootReleasePackaging::Tests::test_installed_version_matches_version_owner PASSED [100%]
+
+- generated xml file: /home/marlonsc/flext/worktrees/root-x-adopt/.reports/tests/20261126T164232.395776Z-218450/junit.xml -
+- generated report log file: /home/marlonsc/flext/worktrees/root-x-adopt/.reports/tests/20261126T164232.395776Z-218450/events.jsonl -
+---------------------------------------------------- flext-enforce -----------------------------------------------------
+catalog active: 570 rules across 1 source kinds
+  flext_infra_rule: 570
+runtime warnings captured: 0
+--------------------------------------------------- flext slow tests ---------------------------------------------------
+no test near the ordinary or slow limit
+================================================= slowest 25 durations =================================================
+5.94s call     tests/unit/examples_runtime_tests.py::TestsFlextRootExamplesRuntime::Tests::test_changed_project_hook_preserves_the_native_gate_rejection
+
+(24 durations < 2s hidden.)
+================================================= 16 passed in 15.06s ==================================================

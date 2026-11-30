@@ -1,0 +1,1 @@
+{"id":"exports--flext._models","language":"Python","rule":{"regex":"^(?:FlextModelsRootBase|FlextModelsRootConfig)$"}}

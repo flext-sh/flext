@@ -1,0 +1,1 @@
+{"id":"exports--flext._constants","language":"Python","rule":{"regex":"^(?:FlextRootConstantsBase|FlextRootConstantsConfig)$"}}
