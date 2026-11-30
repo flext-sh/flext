@@ -1,9 +1,16 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
+
+> **Atualização (29/11/2026):** pela [ADR-037](037-single-check-gate.md), a forma
+> pública completa é `make check-full`, somente sob pedido do operador, pela fase
+> `complete` existente. `make check` continua com `primary` por padrão. As tabelas
+> e medições históricas abaixo preservam os nomes usados na decisão original.
 
 <!-- TOC START -->
 
@@ -119,7 +126,7 @@ limits how often the full-weight form of a verb runs in one checkout
 
     | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
     | ------------------------------------------------- | ------- | --------------------------------------- |
-    | `make check`                                      | 30 min  | `CHECK_PHASE=primary make check`        |
+    | `make check`                                      | 30 min  | `make check`        |
     | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
     | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
@@ -189,7 +196,7 @@ this rule bounds when any verb may start and what each verb may use.
 - **Owner:** the generated Makefile prelude (`templates/project/base/Makefile.j2`,
   section `host admission`), configured once in `make.admission` of
   `flext-infra` `src/flext_infra/config/codegen.yaml`:
-  `max_load5` (20), `memory_limit_gb` (5),
+  `host_load_gate`, `max_load5` (20), `memory_limit_gb` (5),
   `max_processes` (2), `overrides` per declared public verb, and
   `refusal_guidance`.
 - **Admission:** on the top-level invocation (`MAKELEVEL=0`, outside CI) the verb reads
@@ -204,8 +211,11 @@ this rule bounds when any verb may start and what each verb may use.
   process tree. Nested Make and every child stay in the scope. The verb exports
   `PYTHON_CPU_COUNT=<max_processes>`, so Python worker pools size to the same
   CPUs.
-- **Exceptions:** only a declared `make.admission.overrides.<verb>` entry,
-  never a local edit or an environment bypass.
+- **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
+  entries, never local edits or environment bypasses. Fixtures created by the
+  test fabric may declare `make.admission.host_load_gate: false` in their
+  untracked `config/codegen.local.yaml`; run limits remain in force. The
+  tracked project layer rejects `host_load_gate`.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
   When the host-budget owner publishes its snapshot, the admission reads it

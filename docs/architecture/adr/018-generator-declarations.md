@@ -402,9 +402,10 @@ open. Where it differs from a bullet above, this subsection prevails.
   loading cases; a member added to a part after generation resolves and loads
   only its part; a name absent from the code raises `AttributeError` and loads
   nothing; each stand-in has the same MRO, members and type parameters as its
-  real class; and the flag of rule 6 fails once a stand-in is published.
+  real class; and no eager mode exists, so a generator process loads only what
+  it accesses (rule 6).
   flext-infra carries the rejections of rule 5. The consumer proof is
-  `make gen` followed by the fresh import of each regenerated member and of one
+  `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
 - **Status (2026-11-14): decided, implementation pending.** The runtime still
   carries the metaclass until flext-core lands rules 1 to 3 and 6; the generator
