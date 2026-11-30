@@ -76,7 +76,8 @@ ADR-028 D18 are inviolable.
 
 ### Fase 5 — Validation (the only proof)
 
-1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) → `make check` →
+1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) →
+   `make check` →
    `make check` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
 2. `ls .flext/executor` → "No such file or directory".
 3. `grep -rn executor Makefile *.mk` → ZERO hits.

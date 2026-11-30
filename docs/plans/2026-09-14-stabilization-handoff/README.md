@@ -75,7 +75,8 @@ produzir aprovação artificial. Essa exclusão não abrange Ruff, Pyrefly,
 testes, geração, provisionamento, processos ou runtime. Um teste do infra não é
 automaticamente um custom check excluído: suas falhas precisam de diagnóstico causal.
 
-As duas execuções consecutivas de **`make check` 17490 e 69562 encerraram com exit 0**. A
+As duas execuções consecutivas de **`make check` 17490 e 69562 encerraram com exit 0**.
+A
 segunda informou zero efeitos lazy-init em 220,21 s e completou as verificações de
 receipts e conformidade dos 32. O **`make check` 16946 está em andamento**: raiz
 concluída com falha por markdown (duas linhas longas já corrigidas, ainda sem nova
