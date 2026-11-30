@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "PLR0904",
+    "end_location": {
+      "column": 75,
+      "row": 1175
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-7pk9h/flext-infra/tests/unit/validate/pytest_runner_public_tests.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 23
+    },
+    "message": "Too many public methods (21 > 20)",
+    "name": "too-many-public-methods",
+    "noqa_row": 23,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-public-methods"
+  }
+]
