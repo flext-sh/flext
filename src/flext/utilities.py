@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Unified utilities facade for the FLEXT workspace.
 
 Aggregates and exposes pure helper functions, conversion routines, and railway
