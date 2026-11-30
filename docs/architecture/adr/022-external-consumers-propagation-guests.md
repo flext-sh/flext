@@ -33,7 +33,7 @@ Five repositories outside the workspace consume FLEXT as sibling checkouts, not
 submodules: `consumer-a` (integration `0.12.0-dev`), `consumer-b` (`develop`),
 `consumer-c` (`dev`), `consumer-d` (`dev`), and `consumer-e` (older Makefile generation,
 without the `fix-namespace`/`fix-accessors` verbs). When the fleet advances — locks
-move (`make upg`), projections regenerate (`make gen`), repair engines gain reach
+move (`make upg`), projections regenerate (`make check`), repair engines gain reach
 (`fix-namespace`, `fix-accessors`) — consumers drift unless the same wave reaches them.
 None of them, however, is fleet property: each keeps its own governance, its own
 integration branch, and its own review flow, and two adjacent areas
@@ -104,7 +104,7 @@ imposing fleet governance or touching what must never be automated.
   minus disabled verbs).
 - No path under a credential/backup area appears in any manifest
   entry, log, or lane diff.
-- Manifest round-trip: `make gen` accepts the declared section unchanged and rejects a
+- Manifest round-trip: `make check` accepts the declared section unchanged and rejects a
   spec missing `name`, `root`, or carrying a relative root.
 
 ## 0.13 unified planning reconciliation (documentation only)

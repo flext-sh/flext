@@ -66,7 +66,7 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
 - `qlty smells` default = changed-files-only; full scan exige `--all`. SARIF:
   `runs[0].results[].ruleId "qlty:<type>"`.
 - LOC caps: `enforcement_part_01.py` JÁ está a 210 (>200) — resplit obrigatório ao
-  tocar; constants part_05 (183) transborda com 8 textos — resplit via `make gen`.
+  tocar; constants part_05 (183) transborda com 8 textos — resplit via `make check`.
 - `flext-oracle-wms/pyproject.toml:406-411` é o ÚNICO projeto com
   `filterwarnings=["error",...]` — warnings de import-time viram erro de collection lá.
 - `tests/unit/test_public_api_contract.py` + `_golden_public_api.json` quebram com
@@ -90,7 +90,7 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
   returns:5, nesting:4, function_complexity:14, file_complexity:49} — semântica
   documentada `violação quando observado > max` (reproduz qlty ≥15/≥50). +
   `ENFORCEMENT_SMELL_RULE_IDS: frozenset` ENFORCE-067..074 (part_04).
-- 8 rows (problem, fix) em `ENFORCEMENT_RULES_TEXT` (part_05 → **resplit via make gen**,
+- 8 rows (problem, fix) em `ENFORCEMENT_RULES_TEXT` (part_05 → **resplit via make check**,
   183/200). Textos FLEXT-law por tipo:
   - `smell_function_parameters`: fix CONTEXTUAL — single caller → inline; option bag
     verdadeiro → UM `m.<Domain>Spec` via `model_validate(kwargs)`; API pública
@@ -99,7 +99,7 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
   - `smell_function_complexity`: decomposição OO — extrair passos coesos em métodos de
     mixin MRO/facade aninhada; `match-case` + dispatch `MappingProxyType`; combinadores
     `r[T]`.
-  - `smell_file_complexity`: part-split via `make gen`; grupos coesos → mixins `_parts/`
+  - `smell_file_complexity`: part-split via `make check`; grupos coesos → mixins `_parts/`
     compostos root-most via MRO; ≤200 LOC lógicas.
   - `smell_return_statements`: railway — colapsar escadas de return em cadeias `r[T]`
     (map/flat_map/match); guard-clauses só no head.
@@ -118,7 +118,7 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
   `_models/_enforcement/_base.py:83-93`) +
   `EnforcementSmellSource(kind, smell, threshold)` (`_sources.py`) + braço na union
   (`_catalog.py:22-31`). NOVA part `flextconstantsenforcementcatalogrows_part_05.py`
-  (via make gen) com `SMELL_ROWS` 7 rows ENFORCE-068..074;
+  (via make check) com `SMELL_ROWS` 7 rows ENFORCE-068..074;
   **description/notes construídos a partir de `ENFORCEMENT_RULES_TEXT[tag]`** (SSOT, sem
   duplicar texto). ENFORCE-067 vai em `BEARTYPE_ROWS` (part_04, headroom OK) — mesmo
   batch do binding.
@@ -127,7 +127,7 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
 
 **Warning class:** `FlextSmellViolation(FlextMroViolation)` em
 `_constants/enforcement.py` (após L36) + `FlextExceptions.SmellViolation` ClassVar
-(`exceptions.py:39`) + exports via `make gen` (root exports/typing parts/`__init__.pyi`
+(`exceptions.py:39`) + exports via `make check` (root exports/typing parts/`__init__.pyi`
 — set gerado atômico). `emit()` (`enforcement_emit.py`): categoria =
 `FlextSmellViolation` quando `rule_id in c.ENFORCEMENT_SMELL_RULE_IDS`, senão
 `FlextMroViolation`; estender derivação `_BEARTYPE_TAG_TO_RULE`/anchor para rows
@@ -198,7 +198,7 @@ CODE_SMELL (warning sempre carrega ENFORCE-NNN + anchor + Fix).
   `QLTY_BINARY_FALLBACK`, `SMELLS_QLTY_ARGS`, `SMELLS_RULE_PREFIX`, `SMELLS_RULE_TAGS`
   (MappingProxyType 8 rows); row
   `SARIF_TOOL_INFO["smells"] = ("Qlty Smells", "https://docs.qlty.sh/analysis/smells")`.
-- Wiring: import + row em `GATE_CLASSES`; `make gen` p/ export maps; `base.mk` —
+- Wiring: import + row em `GATE_CLASSES`; `make check` p/ export maps; `base.mk` —
   adicionar `smells` ao allowlist CHECK_GATES (L293-294), help (L226)
   **e ao default gate string (L298)** — detecção automática em todo `make check`/CI
   desde já (exit 0 em WARN). Relatórios por tipo grátis via
@@ -236,18 +236,18 @@ Arquivar (mv, nunca rm — política global) para `.reports/archive/qlty-legacy/
 make/cleanup/beads.**
 
 1. **B1 constants (5):** part_01 (+EnforcementSmellTag), part_04 (+categoria,
-   thresholds, rule-ids), part_05 (+8 textos → make gen resplit), NOVA catalog rows
+   thresholds, rule-ids), part_05 (+8 textos → make check resplit), NOVA catalog rows
    part_05, `enforcement_catalog_rows.py` (compor 5º parent). Inerte (binding ausente →
    sem mudança de comportamento).
 2. **B2 warning class (3 + regen):** `_constants/enforcement.py` (FlextSmellViolation),
    `enforcement_emit.py` (categoria por rule-id + derivação anchor p/ CODE_SMELL),
-   `exceptions.py`; `make gen` (set gerado atômico); atualizar
+   `exceptions.py`; `make check` (set gerado atômico); atualizar
    `_golden_public_api.json`.
 3. **B3 catálogo (4):** `_base.py` (+CODE_SMELL), `_sources.py`
    (+EnforcementSmellSource), `_catalog.py` (union), `enforcement_part_04.py`
    (smell_specs). Teste kind-coverage verde dentro do batch.
 4. **B4 runtime params (5):** `_params.py` (+max_params), `method_visitor.py` (branch
-   introspecção), `enforcement_part_01.py` (binding + **resplit make gen**, já 210 LOC),
+   introspecção), `enforcement_part_01.py` (binding + **resplit make check**, já 210 LOC),
    `enforcement_collect_part_02.py` (case widening), catalog rows part_04 (row
    ENFORCE-067 BEARTYPE — mesmo batch, senão KeyError no builder). **Pré-scan:**
    `python -W default -c "import flext_core, flext_cli"` contando FlextSmellViolation;
@@ -265,7 +265,7 @@ make/cleanup/beads.**
 8. **B8 infra gate (4 + regen):** `gates/smells.py`, `workspace_check_gates.py`
    (registry), NOVO `tests/unit/check/smells_gate_tests.py` (identity, fixture SARIF
    pura, warn-mode passa com issues, binário ausente visível, drift test tags→textos
-   core, warning emission), `gate_registry_tests.py` (+2 asserts); `make gen`.
+   core, warning emission), `gate_registry_tests.py` (+2 asserts); `make check`.
 9. **B9 não-Python:** `base.mk` (allowlist+help+default), cleanup mv, smoke
    `make check CHECK_GATES=smells` na raiz → exit 0 + contagens por tipo no report +
    warnings no stderr.
