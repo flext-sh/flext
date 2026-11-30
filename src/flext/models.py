@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Unified domain models facade for the FLEXT workspace.
 
 Aggregates and exposes domain models, entity schemas, and value objects across
