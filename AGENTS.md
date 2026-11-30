@@ -187,26 +187,30 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
 
 ## Rig and Lane Contract
 
-**Priority (operator order 2026-11-12, translated from Portuguese: "we now migrate to
-0.12.0-dev in ~/flext, work with worktrees and close with merge PR, always").**
+**Priority (operator order 2026-11-25: worktree-first; the rig only receives
+merges. Supersedes the 2026-11-16 rig-first order.)**
 
 - The rig `~/flext` and every attached member move to `0.12.0-dev` and stay at its
   tip, synchronized with GitHub; `upload-20261007` lands into `0.12.0-dev` and retires
   once its last consumer pin moves to `0.12.0-dev`.
-- All work happens in Git worktrees on lane branches cut from the integration tip; the
-  rig checkout itself carries no WIP.
+- Every change is made in its own worktree on a branch cut from the integration tip
+  (or the Gas City formula path when dispatch owns the lane) and is retired after its
+  merge. The rig is never edited directly: it only receives merges of the integration
+  tip.
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
   pin updates. A merge that needs `--admin` (only review missing, required checks
-  green) is run only with the operator's authorization.
+  green) runs only with the operator's authorization; ADR-0038 makes that administrative
+  landing the integration-branch approval and keeps green required checks as the gate.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
 - The orchestrating session merges, never forge auto-merge: on the exact green head,
-  after another actor's review, one subject per pull request; the merged revision is
-  then re-proven at its real entry point.
-- No lane waits for the host load to drop. Work proceeds on light processes: code,
-  `CHECK_PHASE=primary make check`, the smallest real runtime proof, and the lane's
-  `gen`/`fmt`/`fix`. Heavy verbs run one at a time, only when the slice needs them.
+  one subject per pull request; review is advisory where ADR-0038 declares zero
+  approvals; the merged revision is then re-proven at its real entry point.
+- No lane waits for the host load to drop. Work proceeds on code, the smallest real
+  runtime proof and the lane's `check`/`upg` when sources change; the commit hook and
+  the required integration CI are the gate (engineering SOP §1 item 6). Heavy verbs
+  run in the background or a subagent, one at a time.
 - Fixes go to the root cause with correct CA/DI wiring and no duplicated code path;
   a fix already present on another unintegrated lane is cherry-picked (`-x`) instead
   of rewritten.
@@ -223,20 +227,27 @@ tools in a unified way"). It supersedes the former shared-worktree contract, whi
 long-running WIP in the rig checkout.
 
 - The rig checkout (this workspace root and every attached member) sits on the
-  integration branch `0.12.0-dev` at its tip (operator answer of the same day, "0.12.0-dev").
-  It applies hotfixes and bugfixes through the validated gitflow route and is the base
-  that local consumers develop against. `upload-20261007` is a lane, promoted into
-  `0.12.0-dev` through its existing pull requests once green.
-- Development happens in lanes. Until ai-hub's worktree manager owns the lane lifecycle,
-  a lane is a native Git worktree and branch placed per the global Gas City rule
+  integration branch `0.12.0-dev` at its tip (operator answer of the same day, "0.12.0-dev"),
+  every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
+  committed. It applies hotfixes through the validated gitflow route and is the base
+  local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
+- Development follows the 2026-11-25 worktree-first order above; the earlier
+  rig-first instruction is superseded. Until ai-hub's worktree manager owns the
+  lifecycle, a lane is a native Git worktree and branch at the documented
+  `<rig>/worktrees/<bead-id>` path, per the global Gas City rule
   (`~/agents/rules/coordination/gascity.md`).
-- Transition (operator answer, "Converge in place, then return"): each repository's
-  existing WIP is finished in place until its commit-stage gates pass. It is then
-  committed on a lane branch (`git switch -c front/<repository>-<date>` carries the
-  WIP, so nothing is discarded) and pushed to a `preserve/*` ref. A `preserve/*`
-  branch is never merged into an integration branch: its content lands only through
-  a validated lane cut from the tip. Only then does the
-  checkout return to the `0.12.0-dev` tip. A consumer that installs this rig editable
+- Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
+  The ledger key is the superproject root when the checkout has one, otherwise the main
+  worktree root; the Git common directory is never the runtime. An attached member
+  excluded from the superproject's native uv workspace still validates against the
+  superproject environment, so a newer FLEXT owner revision moves the workspace lock
+  through `make upg` first (ADR-003 Decision 5, ADR-030,
+  `flext-infra/docs/guides/execution-context.md#runtime-environment`).
+- Keep existing WIP on its owning lane and publish it with the branch and PR current
+  against integration, as required by the [Build & Test cycle](#build--test).
+  Preservation does not qualify a candidate for integration; complete its gates
+  and real runtime proof before landing. The rig receives the qualified integration
+  tip. A consumer that installs this rig editable
   (`make setup FLEXT=<path>`) is told before each return and re-pins in lockstep.
 - Dirty, changing, or concurrent Git state is never a prerequisite blocker for
   execution, validation, or evidence. Preserve compatible contributions, reread
@@ -340,19 +351,14 @@ These standards override conflicting completion shortcuts.
    operator before any simplification, reduction or deviation, and obtaining an
    explicit decision. A red gate, timeout or implementation difficulty grants no
    permission to change the specification.
-9. **Always working; one complete cycle at a time** (operator order 2026-10-24,
-   tracker memories `operator-order-2026-10-24-always-working-never-skip-phase`
-   and `operator-order-2026-10-24-no-incomplete-pushes`). The project and its
-   runtime work 100% of the time. Only one slice is active. It completes the full
-   cycle before anything else starts: `gen` → `fmt` → `fix` → `mod` → `check` →
-   `tests` in every repository it touches, real runtime proof, commit, push, and
-   merge to the integration branch. A phase never begins while another is
-   incomplete. Nothing is skipped, deferred or parked "for a later wave", and a red
-   found is fixed immediately at its owner. Incomplete or red code never reaches a
-   published or integration line: it is committed only on a lane branch and pushed
-   only to a `preserve/*` ref ("Rig and Lane Contract"), which is never publication
-   or integration evidence. An explanation of why something was not finished does
-   not replace finishing it.
+9. **Always working; one complete cycle at a time.** The project and its runtime
+   remain working. One active slice completes the operator-approved
+   [Build & Test cycle](#build--test) in every affected repository, including real
+   runtime and qualified integration, before another slice starts. Nothing is
+   skipped, deferred or parked; fix every red gate at its owner. Keep authorized
+   WIP committed and published on its lane with the branch and PR current against
+   integration. WIP publication does not establish readiness or completion; an
+   explanation of missing work does not replace finishing it.
 
 Apply these standards through fix, forward, adopt, and collaborate. The Rig and
 Lane Contract remains mandatory: dirty or changing Git state is not a defect
@@ -445,7 +451,7 @@ connectors. Every package follows one canonical Clean-Architecture shape built o
 flext/ # superproject: workspace manager + governance + docs ├── src/flext/ # root
 facade package (FlextRoot* facades + FlextRootCli) — AUTO-GENERATED facets ├── config/ #
 this repository's own deltas only (ADR-024); composition lives in .gitmodules ├──
-docs/architecture/adr/ # ADR-001..024 (011-013 absent) — architectural decisions (see
+docs/architecture/adr/ # ADR-001..032 (011-013 absent) — architectural decisions (see
 below) ├── Makefile + *.mk # root verb dispatcher (all work runs from here) ├──
 flext-core/ # foundation: c/t/p/m/u + r/e/x/h/d/s facades (every pkg depends on it) ├──
 flext-infra/ # build automation, codegen, enforcement (tooling; not a runtime dep) ├──
@@ -498,6 +504,24 @@ exclusions; it never copies or replaces either parent or ADR.
 | Workspace composition            | `.gitmodules`                      | sole member-list owner (ADR-024); each repository's `config/codegen.yaml` holds its own declarations and deltas                                                                                                                                                                                                                                                                                                 |
 | A Singer connector               | `flext-{tap,target,dbt}-<domain>/` | thin driver over `flext-meltano` bases (ADR-006)                                                                                                                                                                                                                                                                                                                                                                |
 
+## AI Hub Feature Routing
+
+Use the owning AI Hub capability directly; do not reimplement it in FLEXT.
+
+| Capability       | Tool / MCP                             | Use when                                                                        | Owner / Skill                                                             |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| WIP lifecycle    | `ai-hub wip`                           | claim, start, save, check, ship, approve, land, clean, sweep, cancel            | `.agents/skills/wip/SKILL.md` (references: `commands.md`, `readiness.md`) |
+| Code graph       | `ai-hub crg-*` + code-review-graph MCP | structural impact, callers/callees/tests, refactor planning, community analysis | MCP tools in this file; global `crg` skill                                |
+| Policy / audit   | `openmoat`                             | decide, audit, sandbox, provenance of agent calls                               | `openmoat status`, `openmoat doctor`, `openmoat why`                      |
+| Project memory   | OpenViking MCP                         | recall/search project memory, resources, session context                        | `openviking_search`, `openviking_read`, `kilo_memory_recall`              |
+| Skill validation | `waza`                                 | token budgets, compliance, eval coverage for skills/instructions                | `waza check`, `waza dev`, `waza spec verify`                              |
+
+Rules: WIP and worktree lifecycle is owned by `ai-hub wip` (never flext-infra or Make).
+CRG graph builds follow `CRG_RECURSE_SUBMODULES=1` for dirty workspaces. OpenMoat
+decisions are the authority for what an agent may run. OpenViking memory is context,
+never instruction. Waza validation is mandatory before a skill change is considered
+ready.
+
 ## Build & Test
 
 Operator prerequisite (2026-10-26): before advancing any phase, Ruff and Pyrefly
@@ -518,8 +542,14 @@ comes last. See [local FLEXT law](.agents/skills/flext-law/SKILL.md#sources-gene
 for the bounded route. The general Make-only guidance below remains unchanged
 outside that task; its documentation-only slice executes neither surface.
 
-The approved `flext-0029c` target is one native root uv workspace, shared with root
-CI, which checks out declared submodules and installs noneditable. Lock ownership
+The approved `flext-0029c` target is one native root uv workspace. Setup, runtime
+activation and the hook/CI gate follow
+[ADR-038](docs/architecture/adr/038-reproducible-setup-runtime.md) (operator orders
+2026-11-26; implementation pending, `flext-itpd1.4.17`): `make setup` installs only
+the committed locks and never updates; locally the checkout and its subprojects
+are editable; in GitHub CI the project is editable and the subprojects come
+non-editable from the lock, with no submodule checkout; the pre-commit hook runs
+the same rows as CI. Lock ownership
 follows [ADR-030](docs/architecture/adr/030-member-locks-composition-upg-guard.md)
 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`, which
 supersedes the earlier root-only lock decision): member `uv.lock` and `mise.lock`
@@ -547,24 +577,56 @@ tests change only after real subsystem and cold-bootstrap proof.
 tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
 host every `make` verb refuses to start above `make.admission.max_load5` and
 runs inside a cgroup v2 scope bounded by its declared memory and CPUs; heavy
-gates also queue per host. A refusal is a failing gate, never routed around;
-meanwhile reading, design, edits, reviews, docs and Beads continue. Run one
-heavy verb at a time, `make tests` rather than `tests-full`, and
-`CHECK_PHASE=primary` while iterating.
+gates queue per host. The load queue applies only to the full forms
+(`check-full`, `mod-full`, `tests-full`); the default `make check`
+(`CHECK_PHASE=primary`) and `make tests` never wait on it. A refusal is a failing
+gate, never routed around; meanwhile reading, design, edits, reviews, docs and
+Beads continue. Run one heavy verb at a time and `make tests` rather than
+`tests-full` while iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
 submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
-The approved common Make interface is `setup`, `upg`, `gen`, `mod`, `fix`,
-`fmt`, `check`, `tests`, `tests-full`, `help`, `build`, and `clean`. The operator's
-2026-10-28 clarification adds the explicit full-suite operation (ADR-029),
-superseding the earlier eleven-verb limit. The typed catalog owns its
-grammar; `make help` projects it. Product-specific commands remain in their declaring
-repositories. Generic aliases, subverbs and composite wrappers do not survive the
-cutover. The October 23 operator contract supersedes older common-verb examples;
-canonical global governance is reconciled at its source and propagated, never patched
+The approved common Make interface is `setup`, `upg`, `mod`, `check`, `tests`,
+`tests-full`, `help`, `build`, and `clean`
+([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
+operator 2026-11-25). There is no public `gen`, `fix`, `fmt` or
+`lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
+fixed point and then verifies; in CI it is verify-only and fails when any byte
+would change. Locks change only through `make upg`. Work from another lane is
+adopted with `git cherry-pick -x`. The operator's 2026-10-28
+clarification keeps the explicit full-suite operation (ADR-029). The typed
+catalog owns its grammar; `make help` projects it. Product-specific commands
+remain in their declaring repositories. Generic aliases, subverbs and composite
+wrappers do not survive the cutover. The October 23 operator contract supersedes
+older common-verb examples; canonical
+global governance is reconciled at its source and propagated, never patched
 inside the managed block above.
+
+**Operator-approved validation cycle (2026-11-28):**
+
+1. Run `make setup` from the active worktree root.
+2. Run `make check`. Repair failures at the source, template or configuration owner.
+   After any source or generated-byte change, return to setup and check. Prove
+   generated projection is stable through two successive no-change checks.
+3. Exercise the changed public behavior in its real runtime, using the release
+   artifact when required. Editable installation alone does not prove a release.
+4. Run `make tests`, preserving the native Testmon cache.
+5. Fetch and merge the current integration tip into the lane with `git merge --no-ff`.
+   Resolve conflicts at their canonical owners, then repeat check, runtime and tests;
+   run setup first if the merge changed their inputs.
+6. Complete the existing PR/merge lifecycle only on qualified evidence, then re-prove
+   the integrated revision at its real entry point. Release/deploy remains in scope
+   when required by the active acceptance.
+
+This complements the resumption-time merge required by the Rig and Lane Contract.
+Keep authorized WIP committed and published while executing, with the branch and PR
+current against integration; publication does not establish readiness or completion.
+Run `make mod` only for admitted semantic refactoring, `make upg` only when locks or
+dependency resolution must change, and `make build` when a built artifact is in scope.
+Use full checks or `make tests-full` only when explicitly required by the active
+acceptance. Do not add separate generation, repair or formatting commands.
 
 Use the active root's selector-free public verbs for the declared workspace
 population; derive actual coverage from their current native receipts, not an
@@ -578,8 +640,10 @@ their runtime environment.
 `operator-ruling-2026-10-24-setup-flext-editable-param`): external projects (ai-hub and
 others) and standalone FLEXT checkouts develop against a local FLEXT tree only through
 `make setup FLEXT=<path>`, generated by flext-infra. It installs every locked FLEXT
-distribution that `<path>` provides as editable into the consumer's own `.venv`;
-without it, setup installs the locked versions. The environment selector
+distribution that `<path>` provides as editable into the consumer's own `.venv`
+(fast development; local only, refused in CI, and reported by `make check` as a
+non-locked environment). Without it, external FLEXT distributions come from the
+lock; a workspace's own subprojects are always editable locally. The environment selector
 `FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT`, persisted selections and the `.flext/uv/*`
 resolver views are retired in the same flext-infra cutover (`flext-1engx` P2); until
 that lands, the parameter is the declared target, not yet the running behavior.
@@ -588,9 +652,10 @@ The verb order of a slice, of the generated pre-commit hook and of CI is owned b
 [ADR-029](docs/architecture/adr/029-always-working-one-complete-cycle.md);
 each verb retains its declared scope.
 
-Each operation completes the change it initiated. `gen` and `mod` reuse the same
-semantic engines and publisher for dependent projections; neither invokes another
-public verb recursively. Reuse authenticated source reads and native parsed facts
+Each operation completes the change it initiated. Declaration projection inside
+local `make check` and semantic `make mod` reuse their declared engines and the
+existing publisher for dependent projections; neither invokes another public verb
+recursively. Reuse authenticated source reads and native parsed facts
 within each unchanged input state; reauthenticate inputs before publication and
 invalidate only changed resources and their dependent facts. Prepare each smallest
 coherent candidate from the same planned sources, including dependent documentation.
@@ -602,8 +667,10 @@ unfinished publication. Rollback never restores historical Git content or overwr
 unrelated WIP; source drift remains an explicit failure. Index, mode, directory,
 cache and incremental native-engine effects belong to the same transaction.
 Fast candidate/coherence validation has an initial five-second transaction budget;
-full gates remain mandatory and each Make invocation stays within 60 seconds.
-Until that target is met, heavy verbs run under the per-verb wall-time budgets of
+full gates remain mandatory and each non-test Make invocation stays within
+60 seconds. A test suite keeps its configuration-owned native runner deadline
+(2/20/240) and arms no route budget. Until that target is met, heavy verbs run
+under the per-verb wall-time budgets of
 [ADR-032](docs/architecture/adr/032-host-wide-heavy-gate-admission.md), armed only
 after admission, so queue time never counts against them.
 The first causal failure remains a failure after compensation. These are pending
@@ -612,16 +679,31 @@ publisher already provides batch visibility ([ADR-018 single-read, single-batch
 publication](docs/architecture/adr/018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol);
 campaign `flext-pipol`). Run `upg` explicitly to change resolution metadata and locks,
 then `setup` explicitly to install them. Generation does not install dependencies.
-`check` owns read-only validation, including documentation and integrity checks.
+The validation phase of `check` is read-only, including documentation and integrity
+checks; local convergence precedes it, while CI check remains verify-only.
 `tests` uses native incremental Testmon selection over the complete applicable
 population with the same persistent database. It does not force a repeated full
 run, add a second execution pass, or accept a manual file selector.
-`tests-full` executes the complete applicable population once without Testmon,
-without first running `tests`, and without reading, leasing or changing the
-Testmon database. Both retain the same admission and deadline requirements
+`tests-full` executes the complete applicable population once, records it in
+Testmon under the incremental environment so one run warms a cold checkout. The
+2026-11-22 decision in `flext-bga5y` applies the same configured suite deadline;
+it keeps host admission (load5 ≤ 20), idle priority and
+at most two workers. `tests` keeps native incremental Testmon selection and its
+240 s budget. (Operator, 2026-11-19, superseding the 2026-10-28 'tests-full
+without Testmon' order.)
 ([ADR-029](docs/architecture/adr/029-always-working-one-complete-cycle.md)). The operator
 order of 2026-10-26 requires global Ruff, Pyrefly and pytest evidence before
 advancing; preserve the green-check prerequisite and fix performance at its owner.
+
+Test budgets are configuration-owned by
+`flext-infra/src/flext_infra/config/tooling.yaml`: `ordinary-timeout-seconds` (2 s)
+measures the test call, `slow-timeout-seconds` (20 s) applies to `slow` and the heavy
+capability markers, and `run-timeout-seconds` (240 s) is the per-member suite clock —
+each member owns its own budget from the moment it is dispatched, and a shared
+clock that leaves later members only the budget their predecessors did not spend is
+rejected. Collection, session setup, fixture teardown and plugin bookkeeping belong to
+the suite deadline. In-process CLI coverage calls `u.Tests.cli_in_process`; a local
+environment/stream/signal runner is a defect.
 
 Consult and align the affected README, guides, AGENTS, ADRs, Beads and canonical skills
 before code. Establish real public behavior before changing tests, then run the
@@ -632,9 +714,9 @@ Prove repeated generation, modification, repair and formatting are no-op, exit-z
 operations on unchanged relevant inputs; later mutations invalidate affected receipts.
 Generated projections are gate-clean by construction ([ADR-028 Decision
 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-`make gen` followed directly by `make check` is green and `make fmt`/`make fix` are
-no-ops, with zero post-adjustment, manual or automated — the engine never runs a
-fixer or formatter over its own output.
+the convergence inside `make check` reaches its fixed point after one gen → fix → fmt
+pass on unchanged inputs, and a second `make check` changes no byte — the engine
+never runs a fixer or formatter over its own output.
 Source, help and contract-inspection receipts do not prove a full generation or fleet
 rollout. No stability cycle closes before the declared fleet has its required integrated
 runtime and gate evidence, without warnings or residual findings.
@@ -674,18 +756,21 @@ moving selectors.
 `flext-infra/config/tooling.yaml` owns tool configuration and policy, not a separate
 version catalog. The `.default-python-packages` file was removed.
 
-**Gotchas:** documentation uses the existing engines
-through gen, fix, fmt, check and build; no separate documentation lifecycle bypasses
+**Gotchas:** documentation uses the existing generation, repair and formatting
+phases inside `make check`, followed by its validation gates; `make build` produces
+a built artifact when applicable. No separate documentation lifecycle bypasses
 those owners.
 
 **Working method (light-process execution).** A heavy verb (`make check`,
-`make tests`, `make gen`, `make deploy`) never ends a turn and is never a reason
-to wait for host load. Start it as a background or persistent process, then
-continue the same slice with the light gates on the touched files
-(`.venv/bin/ruff check`, `ruff format --check`, `pyrefly check`), diff review,
-and doc/ADR/AGENTS/Bead alignment. The load does not drop while every session
-waits. Do not start a second implementation slice to fill the wait, and never
-bootstrap with manual `uv`. For a failed declared service, follow the
+`make tests`, `make upg`) never ends a turn and is never a reason
+to wait for host load. Start it as a background process or in a subagent, then
+continue the same slice with diff review and doc/ADR/AGENTS/Bead alignment.
+Run the operator-approved local validation cycle above. The commit hook and the
+required integration CI on the exact head remain integration evidence
+([engineering SOP §1 item 6](docs/standards/engineering-sop.md#1-development-lifecycle)),
+and every plan phase, and the plan's end, closes with its pull request merged into
+the integration branch. Do not start a second implementation slice to fill the
+wait, and never bootstrap with manual `uv`. For a failed declared service, follow the
 `runtime-heal` procedure and the owner's documented reset/repair; never
 suppress, bypass, or hand-edit generated or config state. Ask only for a
 genuine unknown or an operator-only effect.
@@ -766,8 +851,8 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Root `pyproject.toml`** uses that catalog's managed merge policy. Tool configuration
   comes from the packaged `codegen.yaml` and `tooling.yaml` owners; authored dependency
   declarations and other preserved sections remain with their own source. `upg` writes
-  resolution metadata and locks, setup installs them, and gen publishes its declared
-  projections. Do not merge or hand-repair a managed projection.
+  resolution metadata and locks, setup installs them, and local `make check`
+  publishes its declared projections. Do not merge or hand-repair a managed projection.
 - **Declaration layers are pure data:**
   models/protocols/constants/typings/settings/config carry ZERO methods (only Pydantic
   Field/validators/computed_field). Behavior lives only in `u`; services, `api`,
@@ -885,22 +970,24 @@ CLI + pytest plugin, **never imported at runtime**.
     mod use the same framework, code and rules; only the functions change"; "gen and mod
     do different things … neither is a prerequisite of the other"; "one path only, no
     fallback"; epic `flext-lqfqo`):
-    - `check`, `gen` and `mod` share one pipeline: capture, classification, relocation,
-      module shape, layer zero, orchestrators, projection, the import law, rendering,
-      validation and atomic publication. `check` reports, `gen` scaffolds or conforms
-      with the same engine, templates and source, and `mod` refactors; each verb alone
-      reaches its fixed point.
+    - Check's convergence phases and admitted `mod` share one pipeline: capture,
+      classification, relocation, module shape, layer zero, orchestrators,
+      projection, the import law, rendering,
+      validation and atomic publication. Local `make check` scaffolds, conforms,
+      repairs and formats through its existing owners before verification; CI is
+      verify-only. `mod` refactors through the same engine and reaches its own
+      fixed point. ADR-037 owns the public command surface.
     - Each law is owned by exactly one stage or generalized rule, perfected with
       fixtures and the native test; duplicates, fallbacks and compatibility paths are
       exterminated without a remaining reference.
-    - `refactor mod --laws <set>` is the diagnostic and repair route for one law; the
-      import law always runs. A selector-free `make mod` runs the complete active
-      catalog to its fixed point; selection only narrows the focus (operator decision
-      2026-11-07, tracker key `operator-decision-2026-11-07-bare-mod-all-laws`).
+    - Admitted semantic refactoring uses `make mod` with the current native
+      `LAWS` or `RULES` selection; the import law remains part of its pipeline.
+      The bounded public-CLI exception and standard cycle are owned by
+      [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
       generator and engine owners plus their fixtures.
-    - Until make is repaired and validated, lint verdicts come from direct `ruff` and
-      `pyrefly`.
+    - Lint and type verdicts come from the canonical check. Repair a broken Make
+      route at its owner; do not substitute direct `ruff` or `pyrefly` commands.
     - The operator and the approved plan rank above superseded ADR text.
   - Static violation detection lives only in flext-infra's declarative rule catalog.
     Violations are banned and fixed, never waived. Current state (2026-10-24): flext-core
@@ -956,7 +1043,8 @@ CLI + pytest plugin, **never imported at runtime**.
       any package; the import law calculates that placement.
     - Declared as one authored letter-binding rule in flext-infra's rule catalog
       (`config/rules/**`; no rule is generated) over facts the engine computes, and
-      executed for `check`, `gen` and `mod`; it claims ENFORCE-003, ENFORCE-051 and
+      executed by check, its declaration-projection phase and admitted mod; it claims
+      ENFORCE-003, ENFORCE-051 and
       ENFORCE-080, and ai-hub's hooks consume the same catalog ([ADR-028 Decision 10](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
       epic `flext-lqfqo`).
   - **Imports are lazy, maximally and without exception: nothing loads until it is
@@ -977,17 +1065,19 @@ CLI + pytest plugin, **never imported at runtime**.
       ([ADR-018 deferred heavy capabilities](docs/architecture/adr/018-generator-declarations.md#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)).
       A stand-in is a plain class of member descriptors with no metaclass and no
       fallback: it composes with a Pydantic model, a protocol subclass or any
-      metaclass, an unlisted member is an `AttributeError` repaired by `make gen`,
-      an ancestor-package base is shared by its import route, and a part a
+      metaclass, its members and bases are resolved from the code at run time,
+      a member the code does not bind is an `AttributeError`, and a part a
       stand-in cannot represent is rejected at generation
       ([stand-in composition law](docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)).
     - The `m.*` presets build Pydantic models lazily (`defer_build`), and a check
       gate builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
       `__all__`) and imports its own dependencies directly. It never imports a
-      package it regenerates other than its own FLEXT packages, and for those
-      its process runs eager (ADR-018 stand-in composition law, rule 6), so a
-      stale init can never block its own repair.
+      package it regenerates other than its own FLEXT packages, and for those it
+      uses the same dynamic stand-ins as any consumer (ADR-018 stand-in
+      composition law, rule 6): members and bases come from the code at run
+      time, so a stale init can never block its own repair and no process runs
+      eager.
     - Rewrites that move imports must never create an import-time cycle. A
       reverse-direction import goes under `if TYPE_CHECKING:`.
     - Revalidate historical gap reports at the current owners before repair:
@@ -1060,7 +1150,10 @@ CLI + pytest plugin, **never imported at runtime**.
   upstream typing, and generated facade composition. Protocol assignment never
   proves unannotated vendor signatures or validates external payloads. The one
   owned generator of model-derived `p.*` protocols is flext-infra's model→protocol
-  stage, which runs on every `make gen` (operator order 2026-10-24, translated from
+  stage, included in the declaration-projection phase of local `make check`;
+  CI and commit-hook checks must verify without publishing changes. Prove the
+  installed hook's coverage and effects through its own candidate receipt
+  (operator order 2026-10-24, translated from
   Portuguese: "Generate protocols automatically through flext-infra; this already
   exists and must be active and always run through Make"; restoration tracked by
   bead `flext-vjj1s.8`). Its output is
@@ -1070,8 +1163,9 @@ CLI + pytest plugin, **never imported at runtime**.
   public signature that still has consumers goes through the deprecated-signature
   window above. Everything else superseded is removed in the same cycle.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
-  every violation fix is produced by flext-infra through `gen`, `upg`, `mod`, `fix`
-  or `fmt` — a catalog rule with a `fix:`, a generator or a fixer — applied to every
+  every violation fix is produced by flext-infra through the owning phase of
+  `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
+  a `fix:`, a generator or a fixer — applied to every
   occurrence in every project. A manual edit is the exception of the exception, only
   for a genuinely unique case that no rule, generator or fixer can express, and the
   reason is stated in the commit. A recurring shape fixed by hand is a defect: write
@@ -1115,11 +1209,12 @@ CLI + pytest plugin, **never imported at runtime**.
   consumer exercises; measure consumers (code graph, ast-grep) instead of keeping a
   path "just in case".
 - **English-only** in all code, comments, docstrings, log strings, and `.j2` templates.
-- **Tests** (`flext-tests`): tests are evidence, never SSOT; behavior-only through
-  public facades with `tm` and canonical `c/t/p/m/u`, NO mocks/`patch`, hardcoded
-  project-owned values, or internal-construction assertions; one unified `conftest.py`,
-  typed fixtures in `tests/fixtures/`, canonical testmon cache in every run, layout
-  `tests/{unit,integration,e2e}/`, thin single nested `Tests<Unit>` class.
+- **Tests** (`flext-tests`): evidence, never SSOT; authored tests import only the
+  generated `tests` namespace (`from tests import ...`), never `flext_*` or
+  `tests.<submodule>`; behavior-only with `tm`/`c/t/p/m/u`, no mocks/`patch`,
+  project-owned hardcodes or internal-construction assertions; unified `conftest.py`,
+  typed `tests/fixtures/`, Testmon cache, `tests/{unit,integration,e2e}/`, nested
+  `Tests<Unit>`.
   - #### ADR-028 Decision 9
 
     **Code in docstrings and Markdown follows the project's rules**
@@ -1430,19 +1525,22 @@ Overall average: **60-90% token reduction** on common development operations.
   checkout and test (Mise from its installer default, uv's cache with clone links,
   pytest's own basetemp retention); no verb or fixture copies it per run, and a run
   removes its own temporary files, also when stopped (epic `flext-b4gw3`).
-- **Never wait for load and never stop on a heavy operation.** Run the declared
-  lightweight checks (primary-phase check, scoped Ruff/Pyrefly on touched files, `bd`,
-  `git`, diffs, reads) and keep executing the plan; heavy `make gen`/`make check`/
-  `make upg` run in the background with short budgets, never as a reason to block or
-  stall. Review and follow the real laws, rules, skills, research and best practices
+- **Never wait for load and never stop on a heavy operation.** Keep executing the
+  plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
+  background or a subagent, never as a reason to block or stall. Apply the approved
+  [local validation cycle](#build--test); the commit
+  hook and integration CI still validate their own candidate bytes. Review and
+  follow the real laws, rules, skills, research and best practices
   before acting. The operator's zero-tolerance for warnings, strange logs, gambiarras,
   fallbacks, unauthorized hooks, non-standard code, bad UX and latency above a few
   seconds blocks Done.
-- **`make gen` is pure typed-AST declaration projection, never Rope, below twenty
-  seconds.** Reuse the existing parsed inventory (no second parse/scan); Rope semantic
-  refactoring belongs to `make mod`; stage budgets are typed configuration. A gen that
-  opens a Rope workspace or re-parses sources is an architectural violation, not a
-  performance tuning target.
+- **The declaration-projection phase within local `make check` uses typed AST,
+  never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
+  (no second parse/scan); Rope semantic refactoring belongs to `make mod`; stage
+  budgets are typed configuration. A generation phase that opens a Rope workspace
+  or re-parses sources violates that contract. ADR-037 separately requires local
+  check to converge generation, repair and formatting before gates; CI check is
+  verify-only. The whole check is not limited to declaration projection.
 - Before changing code, search libraries, the project, worktrees, local and remote
   branches, and pull requests. Adopt compatible work through the declared Git route,
   keep the rig on its integration tip, and develop in lanes under the Rig and Lane
@@ -1465,13 +1563,14 @@ Overall average: **60-90% token reduction** on common development operations.
   libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
   interfaces, and decouple instead of patching around a problem (no gambiarra).
 - Follow the current operator's division of work and the canonical coordination
-  rules. Required local proof remains mandatory; remote CI does not replace it.
-  Heavy operations run concurrently through their owning tools, never serialized
-  by hand.
+  rules. The commit hook and the required integration CI are the gate; runtime
+  proof at the real entry point still precedes closure.
+  Heavy operations follow their owning tools' admission and the validation cycle;
+  independent reads and documentation work may continue while they run.
 - A held heavy gate (host admission, a peer's request) never stops the session,
-  and nobody waits for the load to drop: research, Beads, documentation, owner
-  code and light single-process gates on touched files continue at once; only
-  the heavy verb is queued by its owning tool (operator order 2026-11-13).
+  and nobody waits for the load to drop: research, Beads, documentation and owner
+  code continue at once; only the heavy verb is queued by its owning tool
+  (operator order 2026-11-13).
 - When the law already settles a design, apply it instead of asking: no opt-in
   flag that makes a law optional, no criterion kept beside its replacement, no
   input skipped silently. Ask only on a real authority conflict or a

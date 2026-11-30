@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext. Typings package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -23,8 +23,4 @@ install_lazy_exports(
     globals(),
     {"FlextRootTypingsBase": ".base", "FlextRootTypingsConfig": ".config"},
     public_exports=__all__,
-    deferred_members={
-        "FlextRootTypingsBase": (),
-        "FlextRootTypingsConfig": (),
-    },
 )

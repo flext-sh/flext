@@ -31,6 +31,7 @@
 # Dispatcher-based command surface (Make SSOT)
 !scripts/
 scripts/*.py
+!scripts/__init__.py
 scripts/*.sh
 scripts/*.md
 scripts/maintenance/
@@ -116,6 +117,7 @@ scripts/maintenance/
 .claude/shell-snapshots/
 .claude/worktrees/
 .claude/settings.local.json.bak
+.trigger-tree/
 
 # WHITELIST: Agent skills owned by the workspace root
 !.agents/skills/
@@ -134,6 +136,9 @@ scripts/maintenance/
 
 # Private local config layers
 /config/*.local.yaml
+
+# Host command policy projection (runtime state, never source)
+/.moat/policy.yaml
 
 # Gas City skill projections (runtime state, never source)
 .agents/skills/.gc-skill-ownership.json
@@ -160,6 +165,13 @@ scripts/maintenance/
 # RESIDUE: never track backups or repo-local policy copies
 *.bak
 config/build-constraints.txt
+
+# Local runtime and transient state (never source)
+/.build/
+/.runtime/
+/.test-tmp/
+/.zcode/
+/.mise-lock-transaction.lock
 
 # Aider AI data
 .aider/
@@ -212,7 +224,6 @@ fix-report.json
 *.rej
 
 # Python caches inside allowed directories
-**/.mypy_cache/
 **/.ruff_cache/
 **/.pytest_cache/
 **/.hypothesis/
@@ -395,7 +406,6 @@ __pyrefly_virtual__/
 .doltcfg/
 .hypothesis/
 .mimosa/
-.mypy_cache/
 .omo/
 .pylance_cache/
 .pytest_cache/

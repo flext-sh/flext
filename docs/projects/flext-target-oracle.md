@@ -1,5 +1,7 @@
 # FLEXT Target Oracle
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -34,28 +36,18 @@ this package owns the Oracle-specific loader pattern and CQRS command surfaces.
 
 ### Quality signals
 
-- Quality gates run through the selector-free workspace Make contract: `make setup`,
-  `make check`, `make test`. From the workspace root these fan out across every declared
-  member; from within `flext-target-oracle/` they apply to this package only.
+- Follow the workspace [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the
+  active workspace/worktree root. Determine covered projects and gates from the
+  current receipts.
 - Lint, typing, and security verdicts are produced by the gates (ruff, pyrefly);
   consult the gate output rather than static claims in this page.
 
 ## Quick start
 
-Provision the environment and run gates from the workspace root:
-
-```bash
-make setup
-make check
-make test
-```
-
-To run gates for this package only, invoke the selector-free per-project Makefile:
-
-```bash
-make -C flext-target-oracle check
-make -C flext-target-oracle test
-```
+Follow the [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+workspace/worktree root. It owns setup, convergent checking, real public runtime,
+tests, integration and revalidation. Attached members use that root dispatcher;
+a standalone checkout follows the same cycle from its own root.
 
 Pipe Singer JSONL into the target through the console script:
 
@@ -114,10 +106,10 @@ src/flext_target_oracle/
 
 ## Testing & quality
 
-- Tests live under the project `tests/` tree and run via `make test` (selector-free
+- Tests live under the project `tests/` tree and run via `make tests` (selector-free
   workspace Make verb). Singer behavior is exercised through the CLI and sink flow.
-- Pre-merge verification: `make check` (lint + typing + security gates) from the
-  workspace root or `make -C flext-target-oracle check` for this package only.
+- Pre-merge readiness requires that cycle's converged checks, public runtime,
+  tests and renewed evidence at the integration tip.
 
 ## Resources
 

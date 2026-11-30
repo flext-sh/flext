@@ -1,5 +1,10 @@
 # ADR Index
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 <!-- TOC START -->
 
 - [Published ADRs](#published-adrs)
@@ -20,8 +25,8 @@ root and member `AGENTS.md` files route and enforce that decision, while skills 
 supporting docs consume it without creating a competing design. Beads own work scope,
 ownership, status, and evidence, not architecture. Proposed ADRs are not accepted
 contracts, and an accepted ADR is not proof that its implementation is complete. Record
-implementation and acceptance evidence in Beads. `TODO.md` is a generated Beads
-projection; update its owner, never the projection by hand.
+implementation and acceptance evidence in Beads. A generated `TODO.md` projection, where
+present, is updated through its owner, never by hand.
 
 Catalog classifications describe recorded decision maturity, not fresh runtime receipts.
 Historical implementation labels require revalidation on the current integrated
@@ -86,7 +91,7 @@ candidate; acceptance never proves fleet stability.
 - [ADR-020: Bun installs the npm-backed mise tools fleet-wide](020-npm-installer-bun.md)
   — **SUPERSEDED** by ADR-025 (the fleet toolchain has no npm backend)
 - [ADR-021: Mandatory Unsafe-Fix Lint Repair Channel](021-mandatory-unsafe-fix-lint-repair-channel.md)
-  — **ACCEPTED** (operator law 2026-10-05: `make fix` always runs
+  — **ACCEPTED** (operator law 2026-10-05: `make check` repair always runs
   `ruff check --fix --unsafe-fixes --preview`; `MakeRuffSpec` requires the flag;
   supersedes the 2026-09-08 safe-only posture)
 - [ADR-022: External Consumers as Propagation Guests](022-external-consumers-propagation-guests.md)
@@ -121,8 +126,9 @@ candidate; acceptance never proves fleet stability.
   [Decision 15](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15),
   [Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16),
   [Decision 17](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17),
+  [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18),
   and
-  [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18).
+  [Decision 19](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-19).
   Implementation tracking: `flext-43iz8` for Decision 5 static-enforcement migration,
   `flext-1engx.15` for Decisions 16–17 and zero-quality exit, `flext-13s6n` for Decision
   18 rule projection. Decision 8 was amended 2026-10-28 (generated projections are
@@ -160,6 +166,16 @@ candidate; acceptance never proves fleet stability.
   owned by flext-infra: 2 slots, 1 under high host pressure published by the
   host-budget owner; liveness lock plus heartbeat TTL; admission sits outside the
   verb's wall-time budget; nothing retried or skipped)
+- [ADR-033: AI Hub MCP Project Environment Activation](033-ai-hub-mcp-project-environment.md)
+  — **SUPERSEDED** by ADR-036
+- [ADR-034: Kilo LSP Configuration Parity with OpenCode](034-kilo-lsp-opencode-parity.md)
+  — **SUPERSEDED** by ADR-036
+- [ADR-035: Kilo Code OpenMoat/OpenCode Configuration Alignment](035-kilo-openmoat-config-alignment.md)
+  — **SUPERSEDED** by ADR-036
+- [ADR-036: Flext Carries No AI Hub Configuration](036-flext-consumes-no-ai-hub-configuration.md)
+  — **ACCEPTED** (2026-11-24; AI Hub owns projecting its MCP and hooks into agent
+  homes, including kilo; this workspace carries no AI Hub configuration, wrapper or
+  runtime paths; supersedes ADR-033, ADR-034 and ADR-035)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

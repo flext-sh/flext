@@ -10,7 +10,7 @@
 **Regras (AGENTS.md + decisão do repositório):**
 
 0. **Overrides** — Seguir sempre o modelo padrão de `pyproject.toml` projetado de
-   `config/tooling.yaml` por `make gen`. Não adicionar overrides de Ruff ou Pyrefly fora
+   `config/tooling.yaml` por `make check`. Não adicionar overrides de Ruff ou Pyrefly fora
    desse padrão. Ruff é o único formatador e linter e Pyrefly o único verificador de
    tipos (ordem do operador 2026-11-13 `ag-6w7a`).
 
@@ -69,5 +69,5 @@
     `t` em `**all**` de `tests/typings.py`. **Singer\*Message**: `model_validate({...})`
     em `utilities.py`. Check passa sem override adicional.
 
-Regra: qualquer novo override deve seguir o padrão (módulo específico, comentário de
-fronteira, registro aqui).
+Regra: qualquer novo override deve ser um axioma declarado no SSOT de tooling
+(`flext-infra/config/tooling.yaml`); este documento não é um registro de exceções.

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext. Protocols package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -34,12 +34,8 @@ install_lazy_exports(
         "FlextRootProtocolsConfig": ".config",
     },
     public_exports=__all__,
-    deferred_members={
-        "FlextModelsRootProtocolsGeneratedValue": ("Value",),
-        "FlextRootProtocolsBase": (),
-        "FlextRootProtocolsConfig": (
-            "PipelinePayload",
-            "PipelineStageData",
-        ),
-    },
+    deferred_members=(
+        "FlextModelsRootProtocolsGeneratedValue",
+        "FlextRootProtocolsConfig",
+    ),
 )

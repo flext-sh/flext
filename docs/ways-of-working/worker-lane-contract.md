@@ -1,5 +1,7 @@
 # FLEXT Worker Lane Contract
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Canonical authorities](#canonical-authorities)
@@ -47,13 +49,9 @@ bypass them.
 
 ## 2. Gates only through root Make verbs
 
-Never invoke bare `ruff`, `pyrefly`, `pytest`, or `uv`. Use the dispatcher:
-
-```bash
-make gen
-make check
-make test
-```
+Never invoke bare `ruff`, `pyrefly`, `pytest`, or `uv`. Use the dispatcher through
+the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including setup,
+unchanged-input convergence, public runtime and tests on the candidate.
 
 Follow `canonical-commands.md` for test verbs, selection, and cache policy.
 

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext. Models package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -23,11 +23,5 @@ install_lazy_exports(
     globals(),
     {"FlextModelsRootBase": ".base", "FlextModelsRootConfig": ".config"},
     public_exports=__all__,
-    deferred_members={
-        "FlextModelsRootBase": (),
-        "FlextModelsRootConfig": (
-            "PipelinePayload",
-            "PipelineStageData",
-        ),
-    },
+    deferred_members=("FlextModelsRootConfig",),
 )

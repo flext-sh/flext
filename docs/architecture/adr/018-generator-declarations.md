@@ -1,5 +1,10 @@
 # ADR-018 — Generator Declarations Law
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 ## Offline dependency and architecture references (amended 2026-10-28)
 
 **Accepted target; acquisition, publication and runtime acceptance are pending.**
@@ -222,6 +227,16 @@ declaration.
   composes model mixins that stay real: a stand-in cannot join a Pydantic
   metaclass. A stand-in is only valid for a namespace mixin, never for a class
   that is instantiated or subclasses a third-party type (amended 2026-11-12).
+- **Declared service facades (amended 2026-11-19).** Asked "Autoriza o gerador a
+  criar stand-ins para fachadas de serviço?", the operator answered "Sim,
+  autorizo"; asked "Converto os 19 serviços em mixins puros para o CLI ficar
+  mais rápido?", the operator answered "Sim, converter" (bead `dcos-cwh.21`). A
+  project may declare root facade classes beyond the namespace families in
+  `deferred_facades`; the generator then defers every in-package class such a
+  facade composes by MRO, under the same stand-in checks (rule 5). The service
+  base stays on the facade class itself, never on a part: each part is a plain
+  mixin, so the stand-in joins no Pydantic metaclass. A project that declares
+  nothing keeps every service part real.
 - **Shared member index (amended 2026-11-13).** The operator chose on
   2026-11-13 that the generator shares the index instead of copying it, with no
   gate change (bead `flext-2ayig.6`). A stand-in lists only the names bound in its
@@ -353,23 +368,22 @@ open. Where it differs from a bullet above, this subsection prevails.
    the runtime rejects it when it builds the stand-in. A class the package's
    own import-time code reads (the modules of its eager dunder bindings, such
    as `__version__`, and what they import from the package) is not deferred:
-   it loads at import anyway, and importing a package must publish no
-   stand-in, so the eager flag of rule 6 can still be set first.
-6. **A generator process runs eager.** The generator imports its own FLEXT
-   packages (`flext_infra/codegen/lazy_init.py` imports the flext-infra
-   facades, which compose flext-cli and flext-core), so when it regenerates one
-   of them a stale initializer must not block the repair; every other package
-   it regenerates it never imports. The generation entry sets one process flag
-   before the first facade is read, and `FlextLazy` then publishes the real
-   classes; setting the flag after a stand-in was published fails, so a process
-   never mixes stand-ins and real classes. No environment variable selects it.
-   Measured cost: the facade import of a generator process goes from 1.9 s to
-   5.8 s; every other process keeps the deferred import. A part missing from an
-   export map still fails, as before.
+   it loads at import anyway, the one binding that is eager by construction.
+6. **A generator process uses the same dynamic stand-ins as any consumer.**
+   The generator imports its own FLEXT packages
+   (`flext_infra/codegen/lazy_init.py` imports the flext-infra facades, which
+   compose flext-cli and flext-core), so a stale initializer must not block the
+   repair. It does not, because a stand-in resolves its members and bases from
+   the part's own code at run time (rules 2 and 4): the initializer carries no
+   member or base list, so the code is always the authority. There is no
+   process flag and no environment variable that switches the process to eager
+   classes, and no total load at startup: only what an access needs loads, and
+   a name the code does not bind fails. A part missing from an export map still
+   fails, as before.
 7. **A published letter names its class, and a module-less ancestor is a
    package.** A base read through another package's letter
-   (`from flext_ldif import p`) is shared by that route under rule 4, and the
-   runtime resolves it to the class the letter is bound to; a base read through
+   (`from flext_ldif import p`) resolves through that package's export under
+   rule 4, to the class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
    sub-packages receives its generated initializer, so `import scripts.hooks`
@@ -438,9 +452,10 @@ imports each of the five letters and loads none of them.
   names its package, never its declaring module: the module path bypasses the
   stand-in and loads the library.
 - **Generator.** A PEP 695 `type` statement in a class body is a member. A base
-  declared by an ancestor package is shared by its import route (stand-in
-  composition law, rule 4). A class that binds no member and names no base is
-  not deferred; a composition part is deferred through its bases (rule 5). A
+  declared by an ancestor package resolves at run time through that package's
+  export (stand-in composition law, rule 4). A class that binds no member and
+  names no base is not deferred; a composition part is deferred through its
+  bases (rule 5). A
   class with a base from a declared distribution is an adapter and is not
   deferred; any other unresolvable base still fails generation.
 - **Acceptance.** For each of `c`, `t`, `p`, `m` and `u`, a fresh process
@@ -870,7 +885,7 @@ transaction's partial effects, without restoring its preimages.
 - `make gen` exits 0 in 32/32 and a second run has no diff, after every flext-infra
   commit of the epic — before the commit is pushed.
 - `make mod` twice is idempotent; the validator's counts above reach 0.
-- `make check` and `make test` green in 32/32 and in every consumer; no new exclusion.
+- `make check` and `make tests` green in 32/32 and in every consumer; no new exclusion.
 - One unchanged observation, one read (campaign `flext-pipol`): profiling receipts
   (`make.generation_profile_path`, `modification_profile_path`) show no repeated
   parse of unchanged source across phases. Changed paths refresh incrementally

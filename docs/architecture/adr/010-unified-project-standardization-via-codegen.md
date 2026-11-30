@@ -1,5 +1,10 @@
 # ADR-010 — Unified project standardization via flext-infra codegen and flext-tests
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+>
 > **Amended by ADR-018** (generator declarations): its filename-to-letter tables, closed
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
@@ -268,8 +273,12 @@ every consumer must follow; consumer adoption and enforcement are tracked in Bea
 
 ### 3b. Semantic discovery and automated rewiring
 
-Class and symbol movement is derived from live sources: typed module paths, AST/Rope
-identities, and LSP reference resolution. A checked-in list that maps individual
+Class and symbol movement is derived from live sources: typed module paths, Rope
+identities, and LSP reference resolution. Rope is the only authority for source facts
+(operator decision 2026-11-21): syntax, scopes, bindings and typing identities such as
+`typing.Final` are read through the Rope project, never through `ast` or a regex
+over source lines (first cutover: the constants consolidator, bead `flext-ezljc`).
+A checked-in list that maps individual
 classes, files, confidence labels, or rewrite targets is a second owner and is
 prohibited. Unknown or ambiguous ownership fails at the classifier; it never falls back
 to a guessed namespace or an inert/manual-review entry.
@@ -369,7 +378,8 @@ tip or authorize another execution route. The versioned recovery contract is
 - [ADR-008 — Neutral consumer boundaries](008-neutral-consumer-boundaries.md)
 - [ADR-009 — Ecosystem coordination](009-ecosystem-coordination-and-library-evaluation.md)
 - [Ecosystem coordination](../ecosystem-coordination.md)
-- SSOT: `flext-infra/config/codegen.yaml`, `flext-infra/config/tooling.yaml`; templates
+- SSOT: `flext-infra/src/flext_infra/config/codegen.yaml`,
+  `flext-infra/src/flext_infra/config/tooling.yaml`; templates
   under `flext_infra/templates/project/base/`.
 
 ## 0.13 unified planning reconciliation (documentation only)

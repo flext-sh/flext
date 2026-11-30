@@ -1,5 +1,7 @@
 # Testing Standards
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Public boundary](#public-boundary)
@@ -118,35 +120,29 @@ FLEXT configuration, owns them.
 
 ## Canonical execution
 
-Run the native verbs from the workspace root:
-
-```bash
-make tests
-make tests-full
-```
-
-`tests` uses the persistent Testmon cache. `tests-full` runs the complete applicable
-population without Testmon and provides suite timing evidence. The shared
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+worktree root. `make tests` uses persistent native Testmon selection; an explicitly
+required `make tests-full` executes the complete applicable population once and
+records it under the incremental Testmon environment, without a preliminary run
+([ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md)). The shared
 [canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
 owns the time limits; the `flext-infra` tooling configuration and runner apply them.
 
-Use only the scope supported by the root dispatcher. Keep Testmon state and run
-the complete quality gate through its root owner:
+Use only the scope supported by the root dispatcher. Keep Testmon state and obtain
+the same scope's green check before tests; primary admission does not establish
+complete check acceptance.
 
-```bash
-make check
-```
-
-If either verb is missing or broken, repair the dispatcher owner and rerun the same
+If a canonical verb is missing or broken, repair the dispatcher owner and rerun the same
 canonical command.
 
 ## Generated copies
 
 Generated member guides are projections of root documentation. Change the root source
-and regenerate with `make gen`; never edit a projection directly.
+and regenerate with `make check`; never edit a projection directly.
 
 ## Related
 
 - `AGENTS.md` — workspace engineering law
 - `.agents/skills/flext-law/SKILL.md` — FLEXT architecture law
+- [Engineering SOP](engineering-sop.md)
 - [Testing guide](../guides/testing.md)

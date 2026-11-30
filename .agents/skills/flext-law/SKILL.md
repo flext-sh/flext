@@ -126,12 +126,11 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - Each package has one thin `api.py` MRO facade and one simple generated root
   `__init__.py` with automatic lazy public exports. Custom import routers, eager
   alternatives, compatibility aliases, and duplicate facades are forbidden.
-- The project and its runtime work 100% of the time: one active slice completes
-  `gen` → `fmt` → `fix` → `mod` → `check` → `tests` in every touched repository,
-  runtime proof and the integration merge before anything else starts; nothing is
-  skipped, deferred or parked; red or incomplete work is never committed, tested or
-  pushed except to a preservation ref outside the working and integration branches
-  (ADR-029; root `AGENTS.md` contract item 9).
+- One active slice completes the root [Build & Test cycle](../../../AGENTS.md#build--test)
+  in every affected repository, including real runtime and qualified integration,
+  before another slice starts. Fix every red gate at its owner. Keep authorized
+  WIP published on its lane and PR while executing; publication does not establish
+  readiness or completion (ADR-029; root `AGENTS.md` contract item 9).
 - A removed or renamed public signature that still has consumers follows the
   deprecated-signature window (ADR-028 Decision 7; tracker memory
   `operator-ruling-2026-10-24-deprecated-signature-window`). It stays a marked
@@ -159,9 +158,9 @@ missing projections authorize a concrete-model typing exception or protocol shim
   declarations govern generation; they do not attest completed runtime convergence.
 - A deferred facade part is a plain stand-in class with no metaclass and no fallback
   ([ADR-018 stand-in composition law](../../../docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)):
-  it composes with any metaclass, an unlisted member fails, an ancestor-package base
-  is shared by its import route, and a part a stand-in cannot represent is rejected
-  at generation and corrected at its source.
+  it composes with any metaclass, its members and bases are resolved from the code
+  at run time, a member the code does not bind fails, and a part a stand-in cannot
+  represent is rejected at generation and corrected at its source.
 - Before proposing an architectural change, or stating what a rule, a lint result or
   a lint configuration is, apply root `AGENTS.md` "Architectural Change Admission".
 - Service exposure follows the canonical short alias: `base.py` imports `s` from
@@ -219,31 +218,34 @@ authorize any additional frozen rule, severity or scope change.
 
 **One pipeline is the only correction route**
 ([ADR-028 Decision 18 item 2](../../../docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18),
-operator orders 2026-11-02; epic `flext-lqfqo`). `check`, `gen` and `mod` share one
-pipeline and one rule set; `check` reports, `gen` scaffolds or conforms, `mod` refactors,
-and neither `gen` nor `mod` requires the other. The import law (Decision 10) is its bind
-stage and always runs. The work cycle, with exact forms:
+operator orders 2026-11-02; epic `flext-lqfqo`). Declaration generation, check and
+semantic refactoring share one pipeline and one rule set. Public command selection
+follows [ADR-037](../../../docs/architecture/adr/037-single-check-gate.md): local
+`make check` converges generation, repair and formatting, then runs gates; CI check
+is verify-only. `make mod` owns semantic refactoring. The import law (Decision 10)
+is the bind stage and always runs. The work cycle is:
 
 1. Perfect the law at its single owner (stage, rule YAML, Rope rule or generator), with
    fixtures and the native test. Never edit a violating source by hand.
-2. Check, every governed repository in one invocation:
-   `flext-infra refactor mod --repository-root <ws> --projects <repo>... --check`, or
-   `--laws <ENFORCE-id>...` to diagnose one law.
-3. Apply: the same command without `--check`, serialized; then `--check` reports 0, and
-   a second run changes nothing.
-4. Verify each touched repository: direct `ruff check`, `ruff format --check` and
-   `pyrefly check` on explicit paths, the fresh import of every module, and building
-   every model. Make is not evidence until it is repaired and validated.
+2. Run setup and check from the active workspace root through the canonical Make
+   dispatcher. Diagnose and repair the owner, then repeat setup after changes.
+3. For an admitted semantic refactoring, use root `make mod` with the required
+   `LAWS` or `RULES` selection declared by `make help`; do not add mod to the
+   ordinary check cycle.
+4. Apply the root [Build & Test cycle](../../../AGENTS.md#build--test): no-change projection,
+   real public runtime and tests for the affected repositories. Keep the fresh
+   import and model-construction behavior required by the active acceptance.
 5. Commit by explicit paths and record the bead evidence.
 
 The 2026-11-01 operator correction in
 [ADR-018](../../../docs/architecture/adr/018-generator-declarations.md#nested-facade-projection)
-supersedes earlier Rope-only generation requirements. `make gen` performs pure
-declaration projection through the existing typed AST inventory, with no Rope
-project, source movement, consumer rewrite or semantic convergence loop. Its
-complete invocation must finish below twenty seconds; stage budgets and counters
-belong to typed configuration. `make mod` retains native Rope semantic refactoring
-and the existing projection contracts and publisher. Preserve class/member shapes,
+supersedes earlier Rope-only generation requirements. The declaration-projection
+phase within local `make check` uses the existing typed AST inventory, with no Rope
+project, source movement, consumer rewrite or semantic convergence loop. That phase
+must finish below twenty seconds; stage budgets and counters belong to typed
+configuration. The whole check also owns convergence and gates under ADR-037; its
+total duration is not the projection-phase budget. `make mod` retains native Rope
+semantic refactoring and the existing projection contracts and publisher. Preserve class/member shapes,
 bodies and public functionality; reduce coupling, complexity and the execution
 chain by composing existing CA/DI owners, not by adding wrappers or another engine.
 
@@ -258,8 +260,10 @@ sequence. Implementation approval is separate from this documentation slice,
 which executes no runtime, gates or distribution and proves no runtime readiness.
 Universal rules and skills remain authored in `~/agents/`, not installed projections.
 
-The approved native-bootstrap target uses one root uv workspace, with declared
-submodules checked out in root CI and noneditable installation there. Locks follow
+The approved native-bootstrap target and local/CI installation modes follow
+[ADR-038](../../../docs/architecture/adr/038-reproducible-setup-runtime.md) and the
+root [Build & Test contract](../../../AGENTS.md#build--test); implementation and
+rollout still require their own acceptance. Locks follow
 ADR-030 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`,
 superseding the earlier root-only lock decision): member `uv.lock` and `mise.lock`
 are kept and formed by each member, the workspace lock is their composition, only
@@ -303,18 +307,25 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   contract. Never add a replacement toggle or a guard for retired inputs. Agents never
   add `WHAT=` or `PROJECT=` to setup, generation, repair, formatting, checking, or
   testing.
-- The common Make surface is `setup`, `upg`, `gen`, `mod`, `fix`, `fmt`, `check`,
-  `tests`, `tests-full`, `help`, `build` and `clean`. Repository-owned product commands remain
+- The common Make surface is `setup`, `upg`, `mod`, `check`, `tests`, `tests-full`,
+  `help`, `build` and `clean` (ADR-037, flext-infra #2791). There is no public `gen`,
+  `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
+  to a fixed point locally and verify-only in CI; locks change only through
+  `make upg`; the host load queue applies only to the full forms. Follow the
+  operator-approved validation and delivery cycle in the root
+  [Build & Test contract](../../../AGENTS.md#build--test); adopt other lanes' work with
+  `git cherry-pick -x`. Repository-owned product commands remain
   explicit extensions. Former subverbs are absorbed into their operation owner,
   never retained as aliases or a second pipeline.
 - `tests` executes native incremental Testmon selection over the complete
   applicable population with the persistent database. It never forces a repeated
   full run or adds a second execution pass. The explicit `tests-full` operation
-  executes the complete applicable population once without Testmon or a preliminary
-  incremental run; it preserves the database untouched and uses no cache lease or
-  publication. This 2026-10-28 operator clarification supersedes the no-full-verb
-  prescription; [ADR-029](../../../docs/architecture/adr/029-always-working-one-complete-cycle.md)
-  owns the distinction. No file/full compatibility aliases are added.
+  executes the complete applicable population once, without a preliminary incremental
+  run, and records it in Testmon under the incremental environment. The 2026-11-19
+  amendment supersedes the earlier no-Testmon instruction;
+  [ADR-029](../../../docs/architecture/adr/029-always-working-one-complete-cycle.md)
+  owns the current selection, recording and configured deadline contracts. No
+  file/full compatibility aliases are added.
   The 2026-10-26 operator order requires global Ruff, Pyrefly and pytest evidence
   before advancement. Global source admission precedes native incremental pytest;
   the full applicable checks still precede completion and integration. Existing
@@ -334,10 +345,11 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   full gates and the general 60-second Make budget remain mandatory; generation
   has the stricter below-20-second budget above. No surface re-reads
   an earlier stage's on-disk output instead of planned sources. Their published
-  projections are gate-clean by construction (ADR-028 Decision 8): `make gen`
-  followed directly by `make check` is green and `make fmt`/`make fix` are no-ops;
-  the engine never runs a fixer or formatter over its own output. Engine
-  configuration travels as typed lists and dicts in the config SSOT: a new VALUE
+  projections are gate-clean by construction (ADR-028 Decision 8): the
+  convergence inside `make check` reaches its fixed point after one pass on
+  unchanged inputs and a second `make check` changes no byte; the engine
+  never runs a fixer or formatter over its own output. Engine configuration
+  travels as typed lists and dicts in the config SSOT: a new VALUE
   is a data change; orchestrators never branch on literal tables.
 - Reconcile canonical documentation and governance before each implementation
   slice, prove the real public consumer next, and change tests only afterward.
@@ -389,12 +401,21 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   hide the first traceback are forbidden evidence paths.
 - `flext-tests` owns reusable fixtures and behavior helpers. Packages consume them
   through public facades rather than creating local copies.
-- FLEXT tests exercise only public facades and observable runtime behavior. They use
+- FLEXT tests exercise only the generated `tests` namespace and observable runtime
+  behavior (`from tests import ...`; never `flext_*` or `tests.<submodule>`). They use
   `tm`, canonical `c/t/p/m/u` contracts, the unified `conftest.py`, and typed shared
   fixtures instead of mocks, internal assertions, copied setup, or hardcoded
   project-owned values. `tests` uses the persistent Testmon database; `tests-full`
-  leaves it untouched and runs without Testmon or an incremental pre-run, as defined
-  by ADR-029 above.
+  records the complete applicable population in the same incremental environment
+  without a preliminary incremental run, as defined by the current ADR-029 above.
+- The in-process CLI runner is `u.Tests.cli_in_process`: it owns stream capture, the
+  environment scope and termination-handler restoration; the caller keeps only its
+  domain configuration, and a local environment/stream/signal runner is a defect.
+- Test budgets are config-owned (2 s ordinary, 20 s slow/heavy) and the 240 s suite
+  clock applies to each selected project; collection, session setup, fixture teardown and
+  plugin bookkeeping belong to the suite deadline. A child-process test carries the
+  `slow` marker. The 60-second Make target covers non-test routes; a test suite keeps
+  the config-owned runner deadline above and arms no route budget.
 - Connectivity-test prerequisites and availability skips follow root `AGENTS.md`,
   section "Production Readiness And Connectivity Tests"; they never waive failures
   from an available service or disable pure unit/integration behavior checks.
@@ -468,6 +489,20 @@ adds these boundaries:
   AI Hub owns generation and automatic convergence; it never stages, commits or pushes.
   Do not hand-edit or ignore `TODO.md`, or substitute manual output for unavailable
   automation. Approval and this law are not evidence of implemented or active delivery.
+
+## Runtime and lane ownership
+
+- A lane worktree lives under the owning rig's ignored `worktrees/<bead-id>` and is
+  removed after its work merges (the Gas City rule,
+  `~/agents/rules/coordination/gascity.md`).
+- Runtime belongs to the checkout. A linked worktree owns its `<RUNTIME_ROOT>/.venv`.
+  The ledger key is the superproject root when the checkout has one, otherwise the main
+  worktree root; the Git common directory is never the runtime. An attached member
+  excluded from the superproject's native uv workspace still validates against the
+  superproject environment: move a newer FLEXT owner revision into the workspace lock
+  through `make upg` at the superproject before the member gate can observe it.
+- Authority: ADR-003 Decision 5, ADR-030 and the runtime environment section of
+  `flext-infra/docs/guides/execution-context.md`.
 
 ## Resume entry points
 

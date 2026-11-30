@@ -1,5 +1,7 @@
 # FLEXT Governance Router
 
+<!-- Revision 2026-11-28.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Purpose](#purpose)
@@ -25,7 +27,8 @@ Apply the newest applicable source in this order, with technical decisions and e
 state kept in their separate owners:
 
 1. Newest operator request.
-2. `~/.agents` universal authority (`AGENTS.md` and universal skills).
+2. `~/agents/` canonical universal authority (`AGENTS.md` and universal skills),
+   consumed through the installed `~/.agents/` projection.
 3. The topic-owning **accepted ADR** in the [architecture ADR index](architecture/adr/README.md)
    is the precise source for its technical decision. For this boundary, follow the exact
    [ADR-028 Decision 15](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15),
@@ -42,15 +45,18 @@ state kept in their separate owners:
    behavior.
 5. Beads own the active work's scope, owner, dependencies, status, and evidence; they do
    not redefine accepted architecture.
-6. Supporting documentation and generated projections consume the owners above. `TODO.md`
-   is generated from Beads and is never edited by hand.
+6. Supporting documentation and generated projections consume the owners above. Beads is
+   the execution truth; a generated `TODO.md` projection, where present, is updated
+   through its owner, never by hand.
 
 When a higher source changes reality, update the affected lower sources in the same
 change. Ask before acting only when the conflict cannot be resolved from this order.
 
-Universal authority is installed at `~/.agents/AGENTS.md`; it is not copied into
-this portal. The context router names the exact global Make and verification skills.
-Resolve global engineering skills at their installed canonical locations:
+The canonical universal authority is authored at `~/agents/AGENTS.md` and installed
+as `~/.agents/AGENTS.md`; it is not copied into this portal.
+The context router names the exact global Make and verification skills.
+Resolve global engineering skills at their installed runtime locations (authored
+under `~/agents/skills/`):
 `project-wide/configuration/ssot`, `project-wide/refactoring/yagni`,
 `project-wide/architecture/dry`, `project-wide/architecture/solid`,
 `project-wide/refactoring/search-first`, `domain/dep-injection`,
@@ -70,7 +76,7 @@ as the member, as required by its `AGENTS.md`.
 
 | Concern                                               | Canonical owner                                                                                                                                                                                                                                                                                                                                          | Decisive validation                                                                                       |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Provider activation and exported paths                | `~/.agents` provider authority                                                                                                                                                                                                                                                                                                                           | typed manifest and exact-path inventory validation                                                        |
+| Provider activation and exported paths                | AI Hub activation from the canonical `~/agents` source, installed at `~/.agents`                                                                                                                                                                                                                                                                         | typed manifest and exact-path inventory validation                                                        |
 | Session routing                                       | `.agents/skills/flext-context-routing/SKILL.md`                                                                                                                                                                                                                                                                                                          | marker and selected-skill evidence                                                                        |
 | Architecture and public contracts                     | [ADR registry](architecture/adr/README.md) and owning source declaration                                                                                                                                                                                                                                                                                 | consumer audit plus affected project gates                                                                |
 | Ecosystem coordination (internal + external projects) | [ADR-009](architecture/adr/009-ecosystem-coordination-and-library-evaluation.md) and [ecosystem-coordination.md](architecture/ecosystem-coordination.md)                                                                                                                                                                                                 | reverse-dependency gate plus owner-local ADR consistency; future 0.13 work remains gated by `flext-ik359` |
@@ -95,7 +101,7 @@ Forward obligations on every code, docs, and example slice — applied while
 writing, before any review. The law owns the rules; this table only routes each
 invariant to its canonical authority and never restates it. Record how each
 invariant was satisfied in the active Bead before completion; place declarations
-through `make mod` and regenerate projections through `make gen`.
+through `make mod` and regenerate projections through `make check`.
 
 | Invariant          | Always                                                                                                                                                                       | Canonical authority                                                                                                                                                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -113,7 +119,7 @@ through `make mod` and regenerate projections through `make gen`.
 | ADR declaration                                                                                                  | Nearest workspace declaration                         |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | [Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)           | [Owner Routing, enforcement catalog](#owner-routing)  |
-| [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants) |
+| [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants-apply-to-every-slice) |
 | [Decisions 17 and 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Owner Routing, structural codemods](#owner-routing)  |
 
 ## Engineering Conformance Review
@@ -128,7 +134,7 @@ not this checklist. Record decisions and evidence in the active Bead.
 | Pydantic and behavior     | Keep declaration layers data-only with permitted Pydantic validation/computed fields; use the existing `m.*` presets and typed `t.*`/`p.*` contracts. Parse owned payloads with `model_validate`/`model_validate_json`, serialize with `model_dump`; algorithms belong in `u`, reusable foundations in `base`, use cases in services, composition in `api`, and transport in `cli`. Follow the canonical `pydantic-development` skill, not a local model/helper clone.                                                                         |
 | DI and Clean Architecture | Inject `p` ports explicitly at the `api` composition root. Keep dependencies inward toward `flext-core`; services do not construct adapters, resolve hidden globals, or import build tooling at runtime. Config/settings remain layer zero. See [ADR-024](architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md); [ADR-019](architecture/adr/019-service-contract-ports-operations.md) records proposed service rationale, not independent acceptance evidence.                                                        |
 | Complete cutover          | Rewire inherited consumers, public imports, tests, scripts, examples, and executable docs through the existing semantic automation; remove the superseded owner in the same slice. No suppression, fallback, shim, compatibility alias, duplicate route, or weakened gate substitutes for root-cause repair. See [ADR-023](architecture/adr/023-repair-phases-mod-loop-callbacks.md).                                                                                                                                                          |
-| Runtime and fixed point   | Prove the staged artifact with real public consumers before publication, then public behavior tests and all applicable lint/type/rule/build/docs gates. Expected config values come from typed SSOT, not frozen literals. Regenerate only from owners and prove repeated gen/fix/fmt and affected migrations are no-op on the unchanged candidate. Follow root completion law (`AGENTS.md`), [Make commands](guides/make-commands.md), and [stabilization](ways-of-working/stabilization-checkpoint-0.12.md).                                  |
+| Runtime and fixed point   | Qualify integration and release through the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), with real public consumers, behavioral tests and every applicable lint/type/rule/build/docs gate. Expected config values come from typed SSOT, not frozen literals. That cycle owns operation order, source-owned convergence and renewed evidence after integration. Affected migrations must leave the unchanged candidate at a fixed point.                                                                                                  |
 
 ## Execution Contract
 
@@ -161,18 +167,9 @@ not define a second test policy.
 
 ## Baseline Commands
 
-Use the standard workspace commands; mutation is the verb's declared default operation
-(selector-free):
-
-```bash
-make help
-make setup
-make check
-make tests
-```
-
-`make help` owns the current inventory; the complete lifecycle is documented in
-[Make Commands](guides/make-commands.md) without freezing a target count here. All FLEXT
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active worktree
+root. `make help` owns the current inventory; [Make Commands](guides/make-commands.md)
+documents each operation's contract without freezing a target count here. All FLEXT
 validation uses the root Make dispatcher and every Python test run retains the canonical
 testmon cache; never run bare `ruff`, `pyrefly`, or `pytest` commands. Ruff is the one
 formatter and linter and Pyrefly the one type checker (operator order 2026-11-13 `ag-6w7a`).

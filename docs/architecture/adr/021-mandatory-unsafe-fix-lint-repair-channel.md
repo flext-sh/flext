@@ -1,5 +1,10 @@
 # ADR-021 — Mandatory Unsafe-Fix Lint Repair Channel
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -21,14 +26,15 @@
   external-consumer propagation lanes (ADR-022), and every member and consumer that
   regenerates the verb.
 - **Complements:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
-  `flext-infra/config/codegen.yaml`, never hand-edited into a Makefile), ADR-005
+  `flext-infra/src/flext_infra/config/codegen.yaml`, never hand-edited into a
+  Makefile), ADR-005
   (config SSOT — `unfixable` stays a `tooling.yaml` rule selection), ADR-015
   (consumption law — consumers receive the same verb through regeneration, not patches).
 - **Supersedes:** the 2026-09-08 safe-only lint repair posture and its T201 incident
   rationale, both formerly encoded in `MakeRuffSpec._reject_unsafe_fixes`
   (`flext-infra/src/flext_infra/_models/_config/make.py`) and in the
   `lint_fix: [--preview, --fix]` declaration
-  (`flext-infra/config/codegen.yaml`).
+  (`flext-infra/src/flext_infra/config/codegen.yaml`).
 
 ## Context
 
@@ -119,7 +125,7 @@ flag absence — is the information-preservation guard.
 - One live `make fix` run per member proves the ruff invocation carries the flag, and
   the `unfixable` census shows no T201-class deletion (no removed `print`/`p-print`
   diagnostic anywhere in the diff).
-- `make fmt`, `make fix`, `make check`, `make mod`, `make test` green on the changed
+- `make fmt`, `make fix`, `make check`, `make mod`, `make tests` green on the changed
   fleet; propagation re-runs the consumer lanes through their own regenerated verbs
   (ADR-022).
 
