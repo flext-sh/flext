@@ -128,10 +128,6 @@ public runtime, tests, WIP publication, integration-tip merges and revalidation.
 Bare `make check` runs the primary phase. Complete acceptance remains a separate
 requirement: when required, run its declared phase explicitly.
 
-```bash
-make check CHECK_PHASE=complete
-```
-
 If that phase or an integration merge changes inputs, return to the owning cycle
 and renew its affected receipts. A primary check does not prove complete acceptance.
 The typed Make policy retains ownership of the declared phases and gates.
@@ -319,7 +315,7 @@ configuration values or fallback execution.
 ### Conformance, Environment, and Runtime Bindings
 
 The generated dispatcher invokes conformance checking through
-`make check CHECK_PHASE=complete` outside the commit-hook context, and conformance
+`make check` outside the commit-hook context, and conformance
 repair through local check convergence. Installing, generating, upgrading, rewriting
 or formatting does not implicitly run a global conformance
 check. Each operation still proves the prerequisites and effects it actually
@@ -656,7 +652,8 @@ environment. A standalone checkout owns its runtime environment and runs
 runtime supplier: its `setup` and `upg` refuse before any effect with
 exit 2 and point to a workspace-shaped lane that attaches the member.
 Manifest exclusions remain authoritative. Generated Make surfaces and documentation
-are changed at their template or configuration owner, then regenerated with `make check`.
+are changed at their template or configuration owner, then regenerated with `make
+check`.
 
 ### Scaffolding, Codemod Census, and Template Ownership
 
@@ -718,8 +715,7 @@ observations do not cover every generated artifact. Repeated `mod` and the inter
 repair and formatting phases of local `check` also require zero relevant effects.
 Generated projections are gate-clean by construction (ADR-028
 [Decision 8](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-one `make check CHECK_PHASE=complete` is green and a second
-`make check CHECK_PHASE=complete` changes no byte, with zero post-adjustment, manual
+one `make check` is green, with zero post-adjustment, manual
 or automated — the engine never runs a fixer or formatter over its own output.
 A later effective change invalidates the
 affected runtime and gate receipts and requires their renewed validation, never a hidden
