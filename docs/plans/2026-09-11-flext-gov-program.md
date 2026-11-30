@@ -213,7 +213,7 @@ escreve seção própria referenciando R6 com link, sem duplicar texto.
    donos (lei SSOT). Ping flext-cli lane.
 3. Budgets como constants vs config SSOT (ADR-005): thresholds tail (`JSCPD_*`,
    `_DEFAULT_*` budget) migram para `config/codegen.yaml` scaffold/budget seção (dados,
-   não código) — make gen projeta.
+   não código) — make check projeta.
 4. Telemetria: `_run_gate` mede tempo/memória e grava no GateExecution (report/sarif) —
    budget vira enforcement real, não só validação de presença; warn-1-ciclo-then-hard
    (lei de estabilização 2026-09-08).
