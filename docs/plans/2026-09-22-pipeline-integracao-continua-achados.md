@@ -97,7 +97,7 @@ Preservar com commits de caminhos explícitos; nunca descartar.
 
 Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 `flext-infra/src/flext_infra/templates/project/base/Makefile.j2` (regenerar via
-`make gen`).
+`make check`).
 
 ### B.1 A falha membro-como-standalone
 
@@ -127,7 +127,7 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 - Contrário ao contrato novo: rejeitar `.venv` e `.venv/bin` simbólicos (inclusive
   quebrados) **antes de qualquer efeito**; o symlink normal do executável python para o
   interpretador gerenciado permanece. Precedente de rejeição `-L` a replicar: raiz
-  `Makefile:253-285` (storage Mise — checa antes, cria, checa depois). `make gen`
+  `Makefile:253-285` (storage Mise — checa antes, cria, checa depois). `make check`
   propaga o texto para os 32 Makefiles.
 
 ### B.3 Sanitização de ambiente herdado — já existe, lacuna confirmada
@@ -151,7 +151,7 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 
 ### B.5 Consumidores e documentação
 
-- Regeneração: os 32 Makefiles (raiz + 31 membros) via `make gen`; o mesmo gerador
+- Regeneração: os 32 Makefiles (raiz + 31 membros) via `make check`; o mesmo gerador
   projeta consumidores externos (ai-hub) — beads `flext-zxwqa` (68 commits atrás),
   `flext-2nwjy`, `flext-ts0t9`, `flext-t9fay`.
 - Documentação que ainda autoriza ambiente emprestado: os comentários dos próprios

@@ -19,7 +19,7 @@ via epic bead and
 [epic plan](../../plans/2026-09-15-flext-settings-config-ssot-epic.md). This ADR becomes
 `Accepted` only when that session lands the full contract with runtime evidence.
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -95,7 +95,7 @@ this documentation reconciliation does not promote this proposed ADR to accepted
 5. **SSOT alignment of clients.** Fleet members and external consumers (`ai-hub`
    and every other declared consumer) consume the typed facade only (ADR-015
    R1); local re-implementations of env/config resolution are exterminated in the same
-   cutover, with migration through `make gen` projections — never hand-edited
+   cutover, with migration through `make check` projections — never hand-edited
    duplicates.
 
 ## Consequences

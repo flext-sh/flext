@@ -1,6 +1,6 @@
 # ADR-025 — The fleet toolchain has no npm backend
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -74,7 +74,7 @@ the operator's global Mise registry.
    request, tracked by `flext-5nmph`; runtime acceptance is recorded separately.
    rumdl is
    locked in `uv.lock`. The generated `.prettierrc` and `.prettierignore` are
-   retired projections that `make gen` deletes. MD077, disabled only because
+   retired projections that `make check` deletes. MD077, disabled only because
    prettier contradicted it, is enabled again. The two exclusions that hid the
    runner disagreement are removed.
 4. **`make setup` installs only declared tools.** Every generated

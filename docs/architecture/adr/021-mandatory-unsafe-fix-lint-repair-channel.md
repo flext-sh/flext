@@ -1,6 +1,6 @@
 # ADR-021 — Mandatory Unsafe-Fix Lint Repair Channel
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> **Nota (27/11/2026):** os verbos `make check`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
@@ -98,7 +98,7 @@ flag absence — is the information-preservation guard.
   `unfixable` census is the audit surface, and a dangerous fix reaching the tree is
   answered by declaring its rule unfixable — never by reverting to a safe-only channel.
 - Generated surfaces change together through the canonical flow: `codegen.yaml` gains
-  the flag in `lint_fix`, `make gen` regenerates every Makefile and help text, and the
+  the flag in `lint_fix`, `make check` regenerates every Makefile and help text, and the
   propagation lanes (ADR-022) deliver the regenerated verb to external consumers as
   guests.
 - `make fix` remains "never repeat another gate's mutation" (single-pass verb law):
@@ -119,8 +119,8 @@ flag absence — is the information-preservation guard.
 
 - `MakeRuffSpec` round-trip: a `make.ruff` declaration without `--unsafe-fixes` fails
   validation with the requiring message; the declared one with
-  `[--preview, --fix, --unsafe-fixes]` passes and is what `make gen` projects.
-- `make gen` twice reaches a fixed point with the new declaration; every generated
+  `[--preview, --fix, --unsafe-fixes]` passes and is what `make check` projects.
+- `make check` twice reaches a fixed point with the new declaration; every generated
   Makefile's `fix` target shows `--unsafe-fixes --preview`.
 - One live `make fix` run per member proves the ruff invocation carries the flag, and
   the `unfixable` census shows no T201-class deletion (no removed `print`/`p-print`

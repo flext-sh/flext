@@ -93,7 +93,7 @@ modified while collecting these findings.
 
 ## 5. Generator state at handoff (2026-09-22 12:37 UTC)
 
-- Last `make gen` in this worktree: exit 0, 32/32 repositories, 150 Dockerfile
+- Last `make check` in this worktree: exit 0, 32/32 repositories, 150 Dockerfile
   artifacts, 81 initializer effects, fixed-point verify complete (session 57228).
 - NOT proven: fresh-process import validity of the newly generated artifacts. A prior
   green generation was followed by

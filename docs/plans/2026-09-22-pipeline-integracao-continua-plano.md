@@ -79,7 +79,7 @@ agir.
       dbt-oracle, dbt-oracle-wms, ldap, oracle-oic, plugin, quality, tap-ldap, tap-ldif,
       tap-oracle, target-ldap, target-oracle, target-oracle-oic, tests, web): resolver
       no dono preservando ambos os lados; conflitos em projeções resolvidos
-      reconciliando fontes+gerador e produzindo a resolução por `make gen`; WIP sujo
+      reconciliando fontes+gerador e produzindo a resolução por `make check`; WIP sujo
       (tests 78, plugin 17, core 16, quality 12) preservado com commits de caminhos
       explícitos.
 - [ ] 3. Provar por membro que o HEAD contém ambos os lados do gitlink
@@ -103,7 +103,7 @@ agir.
       `BORROW_RUNTIME_VENV_RECIPE` (`:500-503`); introduzir rejeição `-L` de `.venv` e
       `.venv/bin` antes de qualquer efeito (precedente mise `:253-285`); absorver bead
       `flext-bxo4y`.
-- [ ] 3. Regenerar consumidores (`make gen`: 32 Makefiles + ai-hub pelos beads
+- [ ] 3. Regenerar consumidores (`make check`: 32 Makefiles + ai-hub pelos beads
       `flext-zxwqa`/`2nwjy`/`ts0t9`/`t9fay`); remover documentação que autoriza
       ambientes emprestados.
 - [ ] 4. Dar rota canônica executável ao cenário de substituição de ambiente hoje
