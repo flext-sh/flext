@@ -1,0 +1,16 @@
+{
+  "errors": [
+    {
+      "line": 82,
+      "column": 18,
+      "stop_line": 82,
+      "stop_column": 46,
+      "path": "tests/unit/test_cli_repository_root_contract.py",
+      "code": -2,
+      "name": "missing-attribute",
+      "description": "Object of class `FunctionType` has no attribute `model_fields`",
+      "concise_description": "Object of class `FunctionType` has no attribute `model_fields`",
+      "severity": "error"
+    }
+  ]
+}
