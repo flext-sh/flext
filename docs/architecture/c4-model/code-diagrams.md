@@ -23,9 +23,11 @@
 
 <!-- TOC END -->
 
-**Reviewed**: 2026-11-28 | **Revision**: 2026-11-28.1 |
-**Author**: Marlon Costa <marlon.costa@datacosmos.com.br> | **Organization**: Datacosmos |
-**Scope**: Documentation alignment and link consistency
+- **Reviewed** 2026-11-28
+- **Revision** 2026-11-28.1
+- **Author** Marlon Costa <marlon.costa@datacosmos.com.br>
+- **Organization** Datacosmos
+- **Scope** Documentation alignment and link consistency
 
 ## Overview
 
