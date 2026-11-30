@@ -69,7 +69,7 @@ The planned removal of member `uv.lock` files is cancelled.
    introduces a resolution that contradicts a member lock, and a member never reads
    the workspace lock as its own.
 3. **Only `make upg` writes locks**, for uv and for Mise alike. `make setup`,
-   `make gen`, `make fmt` and every other verb install from or read the committed
+   `make check`, `make fmt` and every other verb install from or read the committed
    locks and never write them (global `conformance-sweep` rule; ADR-029).
 4. **The dependency hierarchy is pinned by exact SHA.** Internal requirements keep
    their Git URL and declared integration line in `pyproject.toml`; each lock pins

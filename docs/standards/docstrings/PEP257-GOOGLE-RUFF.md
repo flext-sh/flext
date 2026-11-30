@@ -131,7 +131,7 @@ make fix
 make fmt
 make check
 make tests
-make gen
+make check
 ```
 
 The test verb retains Testmon. Never invoke Ruff, a test runner, or an ad-hoc script
