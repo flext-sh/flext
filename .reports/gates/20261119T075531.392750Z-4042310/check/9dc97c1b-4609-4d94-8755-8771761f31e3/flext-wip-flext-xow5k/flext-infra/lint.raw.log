@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 42,
+      "row": 15
+    },
+    "filename": "/home/marlonsc/flext-wip-flext-xow5k/flext-infra/src/flext_infra/codemod/_gates/runner.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from flext_infra import m, p, r, u",
+          "end_location": {
+            "column": 45,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Remove unused import: `flext_infra.settings`"
+    },
+    "location": {
+      "column": 34,
+      "row": 15
+    },
+    "message": "`flext_infra.settings` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  }
+]
