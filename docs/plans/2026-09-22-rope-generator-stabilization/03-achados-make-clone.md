@@ -33,7 +33,7 @@ section, and the handoff note.
 - `make check` runs the non-test gates (Ruff/Pyrefly via the configured
   policy, namespace/codemod gates); `make test` runs the suite through the persistent
   testmon cache; `make build` builds distribution artifacts; `make deps` recalculates
-  dependency floors; `make gen` runs conform/codegen to the fixed point; `make mod` runs
+  dependency floors; `make check` runs conform/codegen to the fixed point; `make mod` runs
   the ast-grep + semantic (Rope) modernize circuit to a guarded fixed point.
 - Canonical selection rules: never invoke `uv`/`ruff`/`pytest`
   directly.

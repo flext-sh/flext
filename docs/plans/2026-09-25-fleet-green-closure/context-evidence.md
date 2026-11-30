@@ -57,8 +57,8 @@ All commands below ran in the active `flext-infra` lane:
 
 | Command               | Exit | Decisive result                                                         |
 | --------------------- | ---: | ----------------------------------------------------------------------- |
-| `rtk make gen`        |    0 | conform and lazy-init completed                                         |
-| second `rtk make gen` |    0 | repeated generation completed without a new publication                 |
+| `rtk make check`        |    0 | conform and lazy-init completed                                         |
+| second `rtk make check` |    0 | repeated generation completed without a new publication                 |
 | `rtk make mod`        |    0 | joint AST/semantic/text fixed point; 0 actionable findings              |
 | `rtk make fix`        |    0 | 5/5 active stages; 0 failed, 0 skipped                                  |
 | `rtk make fmt`        |    0 | 1062 files unchanged; markdown-format green                             |
