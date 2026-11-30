@@ -1,0 +1,6 @@
+
+Success: No issues found in 262 files (84ms)
+
+/home/marlonsc/worktrees/flext/check-unico-20261125/AGENTS.md:605:89: [MD013] Line length 102 exceeds 88 characters
+
+0 issues fixed, 1 issue remaining
