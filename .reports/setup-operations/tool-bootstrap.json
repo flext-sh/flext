@@ -1,0 +1,1 @@
+{"root":".","operation":"tool-bootstrap","scope":["."],"receipts":[{"native_tool_qualifications":[],"runtime_context":null,"root":".","executed":true,"outcome":null,"native_exit_code":2,"stage":"lifecycle","completed":false,"applicability":"","files":[],"issues":[]}],"candidate_read_exit_code":0,"candidate_sha":"d719fc1c2c23415cf2352a002d476828b27422a2"}
