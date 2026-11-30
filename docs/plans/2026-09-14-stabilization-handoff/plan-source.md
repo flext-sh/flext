@@ -81,7 +81,8 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
    customização externa, preservada verbatim; (c) projetos flext (só na raiz do
    workspace, derivado do SSOT); (d) totalmente custom, preservada, com aviso aos
    agentes de que mudanças ali valem só para este repo.
-6. `make check`/`make check` aplicam e reportam achados sem falhar; `make check` aplica e
+6. `make check`/`make check` aplicam e reportam achados sem falhar;
+   `make check` aplica e
    **falha** com achados remanescentes. setup/gen são bootstraps seguros: erro de
    config/consistência → WARNING, erro essencial → falha. Gerador = flext-infra do venv;
    sem validação de gitlink/tip. Bypass que duplica SSOT → exterminar e religar
