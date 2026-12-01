@@ -823,6 +823,7 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     providers, validators and handler metadata retain their runtime model owners;
     class patterns retain their proven subject contract. An unbound or incompatible
     projection fails before effects. A prefix substitution is not a generalized fix.
+
  2. **One pipeline; each law owned once and perfected by automation** (amended
     2026-11-02, night; epic `flext-lqfqo`). Operator orders, verbatim:
      - "FAZER DE POUCO EM POUCO NÃO É FAZER MANUALENTE, é fazer por automacao em larga

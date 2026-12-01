@@ -6,7 +6,6 @@
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
-
 > **Atualização (29/11/2026):** pela [ADR-037](037-single-check-gate.md), a forma
 > pública completa é `make check-full`, somente sob pedido do operador, pela fase
 > `complete` existente. `make check` continua com `primary` por padrão. As tabelas
@@ -113,25 +112,29 @@ limits how often the full-weight form of a verb runs in one checkout
 - **Ledger:** every full-weight run that completes with exit 0 appends one
   record to `history/<checkout-digest>.jsonl` in the queue directory, under the
   queue lock: verb, selection, checkout root, admission time and finish time.
+
 - **Failures never count.** A run that fails, is refused, times out or is
   killed writes no record, so it never starts or extends a window. Failing
   early is cheap by the fail-early contract below, and the corrected run is
   always admitted.
+
 - **Rule:** a full-weight request for a checkout is refused before it queues
   when the same verb succeeded in that checkout less than its window ago. The
   refusal is a failure (exit 75, never a pass, never a silent downgrade). It
   names the earlier run, the time left in the window and the lighter command.
+
 - **Full-weight forms, windows and lighter forms** (declared in
   `Infra.gate_admission.repeat`):
 
     | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
     | ------------------------------------------------- | ------- | --------------------------------------- |
-    | `make check`                                      | 30 min  | `make check`        |
+    | `make check`                                      | 30 min  | `make check`                            |
     | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
     | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
 
     Lighter forms still queue for a slot like any heavy gate.
+
 - **Not limited:** CI runners (`CI=Y`), and the generated pre-push hook, which
   runs the full matrix once per push by contract. `gen` and `gen-scope` are not
   limited: they are required after every source change of a generator input.

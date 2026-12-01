@@ -228,24 +228,33 @@ once; cross-lane concurrency is owned by the host admission queue.
 2. **Reuse.** The Bead records the search across the project and earlier layers, the
    proof that the capability is absent, and the existing owner to extend. The first
    attempt to add was refused until that proof existed.
+
 3. **Cause.** The RCA record names cause, mechanism, owner, failing entrypoint, and the
    re-exercise result on the Bead.
+
 4. **Generation.** `make check` leaves no diff on a second run. No generated
    projection is edited by hand.
+
 5. **Static gates.** The commit hook and the required integration CI run them on the
    exact head; that output is the evidence. Zero findings, no new suppression.
+
 6. **Tests.** Run by the same hook and CI over the complete applicable population, with
    no unexpected skip, warning, empty selection, or retry; record wall time when timing
    changed.
+
 7. **Runtime.** Prove the changed public behavior through the real consumer or
    entrypoint, with command, working directory, exit status, and decisive output.
+
 8. **Diff hygiene.** Review `git status`, `git diff`, and the staged stat; explicit paths
    only; no generated projection edited by hand, no secret, no unrelated file; every
    added line has a current consumer and a proven absent capability.
+
 9. **Pull request.** One Bead, one subject, RCA and evidence in the body, green head,
    no conflict, independent review requested.
+
 10. **Integration.** The coordinator merges the reviewed green head and reruns the
     boundary on the merged revision.
+
 11. **Closure.** Bead evidence updated, post-merge proof recorded, lane retired only with
     ancestry and content preservation proof.
 

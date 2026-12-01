@@ -61,11 +61,13 @@ section, and the handoff note.
   `git submodule update --init` in a clone therefore fetches from GitHub and MISSES
   member local-only commits (members are ahead of origin by up to +45 commits at plan
   time).
+
 - Correct procedure (authorized by the 2026-09-22 request):
 
   1. `git clone --no-hardlinks "${HOME}/flext-worktrees/rope-recovery-20260921" "${HOME}/flext-worktrees/rope-generator-validation-20260922"`
      (destination verified non-existent at plan time; if it appears, inspect and
      preserve its content before use).
+
   2. Per member:
 
      ```bash
@@ -77,12 +79,14 @@ section, and the handoff note.
      serves what alternates lack. The member object stores are shared through
      `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
      objects), so all checkout SHAs resolve locally.
+
   3. Verify `git submodule status` in the clone equals the checkpoint recorded by the
      worktree (member SHA list + superproject SHA).
 
 - The clone is an INDEPENDENT repository (not a worktree), same filesystem, outside
   `/tmp` — satisfying the request. Its `.venv` is rebuilt by `make setup` with
   `UV_PROJECT_ENVIRONMENT`/`VIRTUAL_ENV` pinned to the clone's own `.venv`.
+
 - Transport discipline: candidates travel as identified commits (fetch + `--no-ff` merge
   inside the clone, sourced from the delivery worktree or the published remote); test
   alterations and evidence are committed BEFORE updating the clone; the clone never
