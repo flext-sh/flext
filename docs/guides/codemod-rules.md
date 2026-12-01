@@ -1,5 +1,7 @@
 # Codemod Rules
 
+<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Catalogs and layers](#catalogs-and-layers)
@@ -89,7 +91,7 @@ its owned snapshot operation in `flext-infra/config/codegen.yaml`
 | Surface      | Effect                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `make mod`   | Apply ast-grep, semantic and text rules to a proven fixed point; committed snapshots are verified, never rewritten. |
-| `make check` | Run the root's declared read-only admission and retain native findings.                                             |
+| `make check` | Converge locally before verification; CI verifies only. Preserve original native findings.                          |
 | `make tests` | Exercise the public transformation and consumer contracts through the persistent incremental test owner.            |
 
 Snapshot refresh has an existing Infra extension declaration, `mod-snapshots`,
@@ -231,7 +233,7 @@ canonical cure, applied at the origin and never by suppression or rule change
   found by source search; never recreate the removed attribute.
 - **`missing-module-attribute` / `missing-import` on generated packages** — a
   stale generated lazy `__init__.py` re-exports modules or letters that moved.
-  Cure: regenerate at the owner (`make gen`); hand-editing a managed
+  Cure: regenerate at the owner (`make check`); hand-editing a managed
   projection is prohibited.
 - **`invalid-annotation` on test fixtures** — a fixture declares
   `self: SomeSettings` while its test class does not subclass that settings
@@ -526,6 +528,6 @@ FLEXT-owned CPython AST and LibCST interpretation are being retired separately.
    diff. Repair that route first if it is unavailable; preserve the same owner.
 4. Qualify the pattern on its admitted pilot and consumer closure before a
    mutating workspace rollout.
-5. Complete the root cycle `gen → fmt → fix → mod → check → tests`, plus applicable
-   runtime and build proof, in the coordinated writer windows.
+5. Complete the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test),
+   including applicable runtime and build proof, in the coordinated writer windows.
 6. Integrate the rule, fixtures, snapshots, rewrites and evidence together.

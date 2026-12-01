@@ -1,5 +1,7 @@
 # FLEXT Python Docstring Standards
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Canonical reference](#canonical-reference)
@@ -28,16 +30,10 @@ documentation never duplicates that registry.
 
 ## Canonical validation
 
-Run documentation and code validation only from the workspace root:
+Run documentation and code validation through the
+[root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active worktree
+root. It owns setup, unchanged-input convergence, public runtime, tests and integration.
 
-```bash
-make fix
-make fmt
-make check
-make tests
-make gen
-```
-
-Do not invoke Ruff or another underlying tool directly. Do not add project, file,
-pattern, action, phase, fix, or changed-only selectors. Test execution retains the
-canonical Testmon cache.
+Do not invoke Ruff or another underlying tool directly. Do not add undeclared
+project, file, pattern, action, phase, fix, or changed-only selectors. Test
+execution retains the canonical Testmon cache.
