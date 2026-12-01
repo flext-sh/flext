@@ -1,7 +1,6 @@
 Infra:
   codegen:
     make:
-      lint_freeze_catalog: flext-infra/config/lint_freeze_catalog.json
       docs:
         contract_guide: docs/guides/make-commands.md
       testmon_cache:

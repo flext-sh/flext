@@ -1,5 +1,10 @@
 # ADR-010 — Unified project standardization via flext-infra codegen and flext-tests
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+>
 > **Amended by ADR-018** (generator declarations): its filename-to-letter tables, closed
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
@@ -320,10 +325,11 @@ propagates without normalization.
 
 Standalone first-party FLEXT projects consume the same generated base through the
 `standalone` profile. Third-party and non-FLEXT repositories instead follow their
-upstream architecture, toolchain, runtime floor, release, and deployment contracts;
-FLEXT may govern only neutral association/provenance metadata around them. This
-preserves ADR-008/009 dependency direction without imposing FLEXT facades on foreign
-code.
+upstream architecture, toolchain, runtime floor, release and deployment contracts.
+For third-party forks maintained by `flext-sh`, project the single public verb
+`make check` to invoke the checks declared by that fork's upstream project.
+Preserve their scope, prerequisites and exit status. Each fork keeps its own
+validation tools. FLEXT also records association and provenance metadata.
 
 ## Consequences
 
@@ -337,20 +343,15 @@ code.
 
 ## Verification contract
 
-1. Two consecutive root `make gen` runs are green and byte-idempotent on the
-   standardized set; every managed file matches the rendered SSOT.
+1. One local `make check` proves projection convergence on the standardized
+   set. Every managed file matches its source.
 2. The standardization audit reports zero drift for verbs, layout, facades,
    `**init**.py`, toolchain/pyproject, and naming on enforced projects.
-3. `make mod` reports zero actionable and detection-only findings after AST/semantic
-   rewire and zero Ruff, Pyrefly, or local LSP diagnostics. When an ai-hub CRG/LSP route
-   is available and selected, its distinct runtime evidence is recorded without making
-   host availability a FLEXT prerequisite.
+3. The standard check records the applicable Ruff, Pyrefly and code-rule
+   diagnostics. Record any separate runtime evidence under its own scope.
 4. `make tests` executes native incremental Testmon selection over the complete
-   applicable population, retains the canonical database and consumes `flext-tests`
-   public behavior fixtures. An explicitly requested `make tests-full` executes the
-   complete population once without Testmon or an incremental pre-run, leaving the
-   database untouched. Both operations record collection and execution separately;
-   incremental selection also accounts for deselection and typed cache hits.
+   applicable population, retains the canonical database and records collection,
+   selection, execution and deselection through the native test receipt.
 5. Independent FLEXT projects pass the same gates; non-FLEXT projects preserve upstream
    conventions with no reverse `flext-*` dependency (ADR-008).
 

@@ -1,5 +1,10 @@
 # ADR-024 — DI Config Contract: Self-Only Deltas over Derived Defaults
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -66,6 +71,11 @@ another component. The operator ordered the whole class rewritten on 2026-10-08.
 ## Decision
 
 ### D1. A repository declares only facts about itself
+
+A third-party fork maintained by `flext-sh` opts in to a projected `make check`
+in its own declaration. That target runs the upstream gate with its prerequisites
+and exit status. The Python runtime for the governed check is 3.13. ADR-010
+decision 5 defines the scope of this projection.
 
 No library, workspace, or consumer declares names, paths, branches, toggles, or
 per-project keyed sections of another repository. The only composition fact a parent
