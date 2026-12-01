@@ -1,5 +1,7 @@
 # PEP 257, Google Style, and Ruff
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Purpose](#purpose)
@@ -124,17 +126,10 @@ fakes, stubs, patching, monkeypatch mutation, and copied setup are prohibited.
 
 ## Canonical validation
 
-Run validation from the workspace root:
-
-```bash
-make fix
-make fmt
-make check
-make tests
-make gen
-```
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+worktree root for setup, unchanged-input convergence, public runtime, tests and integration.
 
 The test verb retains Testmon. Never invoke Ruff, a test runner, or an ad-hoc script
-directly, and never add project, file, pattern, action, phase, fix, or changed-only
-selectors. If the declared Make surface cannot express a required check, repair its
-owner before continuing.
+directly, and never add undeclared project, file, pattern, action, phase, fix, or
+changed-only selectors. If the declared Make surface cannot express a required
+check, repair its owner before continuing.

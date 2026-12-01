@@ -1,9 +1,23 @@
 # ADR-037: `make check` Is the Single Gate
 
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
+<!-- TOC START -->
+
+- [Status](#status)
+- [Context](#context)
+- [Decision](#decision)
+- [Consequences](#consequences)
+
+<!-- TOC END -->
+
 ## Status
 
 Accepted (operator, 2026-11-25). Implemented by flext-infra #2791 (`4bf12d062d`)
 and the fixed-point convergence of `feat/check-converges`.
+
+Amended 2026-11-29 (operator): expose the existing complete check phase through
+`check-full`, preserving the original check operation and phase selector.
 
 ## Context
 
@@ -14,8 +28,9 @@ and CI could not tell a forgotten local step from a real defect.
 
 ## Decision
 
-1. The common verbs are `setup`, `upg`, `mod`, `check`, `tests`, `tests-full`,
-   `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not public.
+1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
+   `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not
+   public.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
@@ -29,6 +44,10 @@ and CI could not tell a forgotten local step from a real defect.
    → runtime validation → `make tests` → commit → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
 7. FLEXT consumes nothing from AI Hub for this cycle.
+
+`make check-full` selects the existing `check` owner's `complete` phase only at
+the operator's request. It retains the ordinary `pre-check` and `post-check`
+hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
 
 ## Consequences
 

@@ -1,5 +1,21 @@
 # Runtime Side-Channels Extermination Plan
 
+<!-- TOC START -->
+
+- [Mandate](#mandate)
+- [Root causes](#root-causes)
+- [Phases](#phases)
+  - [Fase 0 — Census (done 2026-11-20)](#fase-0-census-done-2026-11-20)
+  - [Fase 1 — Canonicalize (in progress)](#fase-1-canonicalize-in-progress)
+  - [Fase 2 — Proof (GATE)](#fase-2-proof-gate)
+  - [Fase 3 — Exterminate (gated on Fase 2 pass)](#fase-3-exterminate-gated-on-fase-2-pass)
+  - [Fase 4 — Pytest runtimes + scattered .venv](#fase-4-pytest-runtimes-scattered-venv)
+  - [Fase 5 — Validation (the only proof)](#fase-5-validation-the-only-proof)
+- [Blockers](#blockers)
+- [ADR compliance](#adr-compliance)
+
+<!-- TOC END -->
+
 **Bead:** flext-9qlie  
 **Status:** Approved, in execution (Fase 0/1)  
 **Integration branch:** 0.12.0-dev
@@ -60,8 +76,9 @@ ADR-028 D18 are inviolable.
 
 ### Fase 5 — Validation (the only proof)
 
-1. Fresh checkout → `make setup` → `make upg` → `make gen` (×2, 2nd=0) → `make fix` →
-   `make fmt` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
+1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) →
+   `make check` →
+   `make check` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
 2. `ls .flext/executor` → "No such file or directory".
 3. `grep -rn executor Makefile *.mk` → ZERO hits.
 4. `$(VENV_DIR)/bin/python -c "import flext_core._constants.infrastructure"` → editable
@@ -73,7 +90,7 @@ ADR-028 D18 are inviolable.
 ## Blockers
 
 - Fase 3 blocked until Fase 2 proves repair alternative.
-- All Makefile/template changes via `make gen`, never hand-edit.
+- All Makefile/template changes via `make check`, never hand-edit.
 - Lint-rule freeze: no rule change without explicit authorization.
 
 ## ADR compliance
