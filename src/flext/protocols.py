@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Unified protocols facade for the FLEXT workspace.
 
 Aggregates and exposes structural typing protocols and interface contracts across
