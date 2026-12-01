@@ -1,0 +1,432 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "flext-infra-check",
+          "informationUri": "https://github.com/flext-sh/flext-infra",
+          "rules": [
+            {
+              "id": "MD013",
+              "shortDescription": {
+                "text": "rumdl (markdown) issue"
+              },
+              "helpUri": "https://rumdl.dev/"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "MD013",
+          "level": "error",
+          "message": {
+            "text": "Line length 161 exceeds 88 characters"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AGENTS.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1490,
+                  "startColumn": 89
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "phase": "complete",
+    "requested_gates": [
+      "markdown",
+      "markdown-format"
+    ],
+    "pending_gates": [],
+    "targets": [
+      {
+        "name": "ezljc-plan-final",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": {
+          "repo_root": "/home/marlonsc/flext/worktrees/ezljc-plan-final",
+          "primary_root": "/home/marlonsc/flext",
+          "head_oid": "370e1d5c50524ec60e20c9e1d6ab7b4dba35d43c",
+          "porcelain": "MM AGENTS.md",
+          "dirty": true,
+          "git_dir": "/home/marlonsc/flext/.git/worktrees/ezljc-plan-final",
+          "common_dir": "/home/marlonsc/flext/.git",
+          "branch": "docs/agents-md-hooks-ci-gates-20261121",
+          "origin_remote": "git@github.com:flext-sh/flext.git",
+          "upstream_remote": null,
+          "superproject_root": null,
+          "requested_path": "/home/marlonsc/flext/worktrees/ezljc-plan-final",
+          "is_worktree": true,
+          "is_submodule": false,
+          "is_attached_submodule": false,
+          "has_submodules": true,
+          "is_inside_work_tree": true
+        }
+      }
+    ],
+    "results": [
+      {
+        "project": "ezljc-plan-final",
+        "gates": {
+          "markdown": {
+            "result": {
+              "project": "ezljc-plan-final",
+              "gate": "markdown",
+              "passed": false,
+              "errors": [
+                "AGENTS.md:1490:89 [MD013] Line length 161 exceeds 88 characters"
+              ],
+              "duration": 8.123
+            },
+            "issues": [
+              {
+                "file": "AGENTS.md",
+                "line": 1490,
+                "column": 89,
+                "code": "MD013",
+                "message": "Line length 161 exceeds 88 characters",
+                "severity": "error",
+                "locations": [],
+                "related_locations": []
+              }
+            ],
+            "raw_receipt": "/home/marlonsc/flext/worktrees/ezljc-plan-final/.reports/check/8c5c6cd3-8f64-4025-93af-df0839a621e7/ezljc-plan-final/markdown.raw.log",
+            "outcome": "findings",
+            "process": {
+              "raw_return_code": 1,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          },
+          "markdown-format": {
+            "result": {
+              "project": "ezljc-plan-final",
+              "gate": "markdown-format",
+              "passed": true,
+              "errors": [],
+              "duration": 8.733
+            },
+            "issues": [],
+            "raw_receipt": "/home/marlonsc/flext/worktrees/ezljc-plan-final/.reports/check/8c5c6cd3-8f64-4025-93af-df0839a621e7/ezljc-plan-final/markdown-format.raw.log",
+            "outcome": "clean",
+            "process": {
+              "raw_return_code": 0,
+              "timed_out": false,
+              "forwarded_signal": null
+            },
+            "components": {},
+            "requested_components": []
+          }
+        }
+      }
+    ],
+    "selected_files": [],
+    "global_targets": [
+      {
+        "name": "ezljc-plan-final",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-api",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-api",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-auth",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-auth",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-cli",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-cli",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-core",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-core",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-db-oracle",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-db-oracle",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-ldap",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-dbt-ldap",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-ldif",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-dbt-ldif",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-oracle",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-dbt-oracle",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-dbt-oracle-wms",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-dbt-oracle-wms",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-grpc",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-grpc",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-infra",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-infra",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-ldap",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-ldap",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-ldif",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-ldif",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-meltano",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-meltano",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-observability",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-observability",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-oracle-oic",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-oracle-oic",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-oracle-wms",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-oracle-wms",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-plugin",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-plugin",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-quality",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-quality",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-ldap",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tap-ldap",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-ldif",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tap-ldif",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tap-oracle",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle-oic",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tap-oracle-oic",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tap-oracle-wms",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tap-oracle-wms",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-ldap",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-target-ldap",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-ldif",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-target-ldif",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-target-oracle",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle-oic",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-target-oracle-oic",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-target-oracle-wms",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-target-oracle-wms",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-tests",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-tests",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      },
+      {
+        "name": "flext-web",
+        "path": "/home/marlonsc/flext/worktrees/ezljc-plan-final/flext-web",
+        "applicable_gates": [
+          "markdown",
+          "markdown-format"
+        ],
+        "source_identity": null
+      }
+    ]
+  }
+}
