@@ -149,7 +149,7 @@ Make/direnv integration is coordinated with `flext-itpd1.4.13`; bounded repeated
 native QA and causal revalidation precede test changes. This contract does not
 claim implementation, distribution or acceptance.
 
-`make gen` delegates to the same generation owner in workspace and standalone profiles.
+`make check` delegates to the same generation owner in workspace and standalone profiles.
 Local workspace generation covers the root and eligible managed members; `CI=Y`
 selects only the target project. Generation publishes managed facades and lazy exports
 from source declarations. Its required staged-consumer and publication checks remain
@@ -333,7 +333,7 @@ code.
 
 ## Verification contract
 
-1. Two consecutive root `make gen` runs are green and byte-idempotent on the
+1. Two consecutive root `make check` runs are green and byte-idempotent on the
    standardized set; every managed file matches the rendered SSOT.
 2. The standardization audit reports zero drift for verbs, layout, facades,
    `**init**.py`, toolchain/pyproject, and naming on enforced projects.

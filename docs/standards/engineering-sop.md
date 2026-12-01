@@ -223,7 +223,7 @@ once; cross-lane concurrency is owned by the host admission queue.
    attempt to add was refused until that proof existed.
 3. **Cause.** The RCA record names cause, mechanism, owner, failing entrypoint, and the
    re-exercise result on the Bead.
-4. **Generation and repair.** `make gen` twice with no diff on the second run, then
+4. **Generation and repair.** `make check` twice with no diff on the second run, then
    `make fmt`, `make fix`, and `make mod`, each clean. No generated projection is edited
    by hand.
 5. **Static gates.** `make check CHECK_PHASE=primary` while iterating, then `make check`

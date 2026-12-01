@@ -100,7 +100,7 @@ practical path: what to use, in which order, with which tool.
 
 - Make cycle: `setup → gen → mod → gen → gen → fix → fmt → check → test → build`.
 - Generated files (`__init__.py` lazy exports, facets, `pyproject`): only through
-  `make gen`.
+  `make check`.
 - `make check` gates: lint, types, `silent-failure`, `tier-whitelist`, namespace and
   more; suspensions live in `config/codegen.yaml` (`make.check_gate_suspensions`).
 - Mass refactoring: rules in `flext-infra/src/flext_infra/codemod/rules/<id>.yml` with a
@@ -114,7 +114,7 @@ practical path: what to use, in which order, with which tool.
 
 ```text
 src/<package>/
-├── __init__.py                 # GENERATED (make gen): lazy exports; never edit
+├── __init__.py                 # GENERATED (make check): lazy exports; never edit
 ├── constants.py typings.py protocols.py models.py utilities.py   # generated facets
 ├── _constants/ _typings/ _protocols/ _models/ _utilities/        # declarations (data only)
 ├── _settings.py _config.py     # namespace settings and config
@@ -177,7 +177,7 @@ src/<package>/
   rules.
 - **Contract contraction:** consumers first (R17): each consumer declares what it uses,
   merges, and only then the base shrinks.
-- **Diverging generated file:** fix the generator or template and run `make gen` twice;
+- **Diverging generated file:** fix the generator or template and run `make check` twice;
   never edit the projection.
 - **Locks:** a consumer sees a new base only after refreshing its lock with the lock
   verb from its `make help`, in its own PR.
@@ -210,7 +210,7 @@ src/<package>/
 - [ ] Services with ports and parameters only; no global reads; no cross `fetch_global`.
 - [ ] `api.py` is the only root; `cli.py` derived and real, or absent.
 - [ ] Tests through facades with real adapters and failure paths.
-- [ ] `make gen` ×2 fixed point, `fix`, `fmt`, `check`, `test`, `build` green in the
+- [ ] `make check` ×2 fixed point, `fix`, `fmt`, `check`, `test`, `build` green in the
       lane.
 - [ ] The project's consumers revalidated; lock refreshed when the base changed.
 - [ ] Docs and docstrings in the same PR; residue (section 6) removed.

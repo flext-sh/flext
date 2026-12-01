@@ -33,7 +33,7 @@ verbs must activate it automatically.
 
 The current first red remains FLEXT environment activation. In this worktree, bare
 `make setup` exited 2 because UV rejected Infra's nested workspace table. The subsequent
-`direnv exec . make gen` exited 2 with `atomic source changed` after source edits
+`direnv exec . make check` exited 2 with `atomic source changed` after source edits
 overlapped generation; that run is not accepted. Finish all edits before the next
 exclusive generation, then repeat the real setup.
 
@@ -86,7 +86,7 @@ navigation entrypoints. No substitute tracker is created here.
 | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | FLEXT separate worktree `~/flext-worktrees/plan-reconciliation` | `direnv exec . make status`, exit 0                                                          | Environment/status only; not functional acceptance                                                                                                    |
 | Same FLEXT worktree                                             | Two `make test` runs interrupted with exit 130 after repeated import failures                | First `types.TypeAliasType` imports corrected in authored Tests modules; next failure importing `m` remains to revalidate after generator composition |
-| Same FLEXT worktree                                             | `direnv exec . make gen`, session 88479, still running at this cut                           | Conform/publication progressed; Rope indexed 4,179 modules. Wait for final exit before any claim or concurrent write                                  |
+| Same FLEXT worktree                                             | `direnv exec . make check`, session 88479, still running at this cut                           | Conform/publication progressed; Rope indexed 4,179 modules. Wait for final exit before any claim or concurrent write                                  |
 | `~/agents`                                                      | `make check`, session 3023, worker reports exit 0                                            | Ruff, 132 semantic suites, fixed point and 242 packaged resources passed for that snapshot; later test changes invalidate freshness                   |
 | `~/agents`                                                      | `make test-full` then native test rerun, worker reports exit 2; 14 passed before MCP timeout | Real stdio consumer times out after 10 seconds. Cold-cache hypothesis disproved; locate lifecycle failure without suppressing it                      |
 | `~/ai-hub`                                                      | External native test report: 188 passed, 2 failed; session exit not owned here               | Installed older producer lacks `SkillRecord.resources`; refreshed lock alone is not an installed-runtime proof                                        |
@@ -388,7 +388,7 @@ identities and mutable override exposure.
    repair through `direnv exec . make mod`; generated findings are blockers at their
    generator, never permission for direct facet edits. Prove every necessary Rope
    callback consumer is propagated. Reconcile Make callers with the new fixed-effect
-   CLI, then regenerate through `make gen`.
+   CLI, then regenerate through `make check`.
 5. Supply topology-derived collection configuration and finish authenticated adapters
    for every source family. Validate CLI/YAML types, annex traversal, revision/version
    identity and retirement anti-reimport. Do not replace absent adapter support with
