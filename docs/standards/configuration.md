@@ -1,5 +1,7 @@
 # Configuration Standards
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Ownership](#ownership)
@@ -69,24 +71,10 @@ weakening a required gate.
 
 ## Validation
 
-Use the selector-free root lifecycle:
-
-```bash
-make setup
-make gen
-make mod
-make gen
-make gen
-make fix
-make fmt
-make check
-make tests
-make build
-```
-
-Follow with the applicable public runtime and native documentation/link validation.
-Require repeated `make gen`, `make fix` and `make fmt` to produce zero further effects
-and exit zero on the unchanged candidate. Later mutations invalidate affected receipts.
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), including applicable
+public runtime and native documentation/link validation. It owns setup, operation
+order and unchanged-input convergence; configuration changes do not independently
+require semantic refactoring. Later mutations invalidate affected receipts.
 A missing command or tool, warning, stale projection or second-run mutation is a defect
 at its canonical owner.
 

@@ -1,5 +1,7 @@
 # Development Standards
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Ownership and architecture](#ownership-and-architecture)
@@ -127,25 +129,11 @@ Every test run stays inside the retained Testmon cache owned by the root test ve
 
 ## Canonical workflow
 
-Start at the workspace root:
-
-```bash
-make setup
-make help
-make gen
-make fmt
-make fix
-make mod
-make check
-make tests
-make build
-```
-
-Run `setup` when the declared environment needs provisioning, and `build` when a built
-artifact is in scope. `tests` runs only after the same scope's `check` is green. A
-generation pass alone does not prove a fixed point: prove convergence of the same final
-candidate as required by the stabilization runbook's
-[canonical cycle](../ways-of-working/stabilization-checkpoint-0.12.md#a-canonical-cycle).
+Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+worktree root. That owner defines setup, convergence proof, public runtime, tests,
+integration and renewed validation, including when semantic refactoring, upgrades,
+built artifacts and full gates apply. `tests` requires the same scope's green check.
+Use `make help` to resolve the current command grammar.
 Use declared canonical verbs and their documented inputs. Do not attach effect
 selectors or retired execution toggles to standard lifecycle verbs, or invoke
 underlying tools directly. A scoped verb does not replace required full-lifecycle

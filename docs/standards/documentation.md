@@ -1,5 +1,7 @@
 # Documentation Standards
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Writable owners](#writable-owners)
@@ -32,7 +34,7 @@ outside maintained engineering guidance; generated pages are projections, not ow
 - `docs/standards/` owns cross-workspace authoring standards.
 
 Every generated document carries a header naming its source, adjustment point, and exact
-`make gen` regeneration rule. Generated output is never edited by hand.
+`make check` regeneration rule. Generated output is never edited by hand.
 
 ## Command and test examples
 
@@ -40,8 +42,9 @@ All executable examples use declared root Make verbs. Direct generators, linters
 formatters, type checkers, test runners, and ad-hoc scripts are prohibited. `make help`
 owns the common command grammar; use only declared repository-specific extensions. Do
 not attach undeclared project, file, pattern, action, phase, fix, or changed-only
-selectors. The common `tests` verb runs the complete applicable suite once with the
-persistent Testmon database; it has no file selector or incremental prepass.
+selectors. The common `tests` verb discovers the complete applicable inventory and
+executes native incremental selection once with the persistent Testmon database;
+it has no file selector or additional full-suite pass.
 
 Documentation hooks reuse the public Infra CLI and the interpreter provisioned by
 Make. They never resolve dependencies or create a second environment during collection.
@@ -83,48 +86,28 @@ See [Python docstring standards](docstrings/PEP257-GOOGLE-RUFF.md).
 
 ## Generation and validation
 
-There is no common `docs` verb. For authored documentation, use the canonical root
-lifecycle and its documentation checks:
+There is no common `docs` verb. Authored documentation and generator changes follow
+the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), starting with setup.
+Local `make check` owns generation, repair and formatting; documentation validation
+and audit use its declared
+[complete phase](../guides/make-commands.md#prerequisite-and-full-check-execution).
+Primary admission does not prove that phase. Use `make build` when a built
+documentation artifact is in scope.
+`make tests` requires the same scope's green check. Run from the active worktree
+root and record each operation's selected inventory and executed population in its
+native receipts; a root invocation alone does not prove member coverage.
 
-```bash
-make fix
-make fmt
-make check
-make tests
-```
-
-Run `make gen` before these gates only when an owned generator source or generated
-projection changed. Use `make build` when a built documentation artifact is in scope.
-`make tests` runs only after the same scope's `make check` is green. To check a member
-while remaining at the workspace root, select that member's Makefile:
-
-```bash
-make -f flext-core/Makefile check
-```
-
-The documentation audit does not substitute for executable-example behavior. The full
-`tests` verb exercises applicable documentation examples with the same public contract
+The documentation audit does not substitute for executable-example behavior. The native
+`tests` verb selects applicable documentation examples with the same public contract
 as project source. A member receipt proves only that member, not whole-workspace
 acceptance.
 
-When source, generation policy or shared projections also change, run the
-applicable full engineering lifecycle through the same dispatcher:
-
-```bash
-make gen
-make fmt
-make fix
-make mod
-make check
-make tests
-make build
-```
-
-Each operation runs explicitly through its declared owner. Prove the applicable
-generation fixed point using the existing owner; do not add repeated generation passes
-or a replacement docs verb. A missing or broken canonical operation is repaired at its
-owner before the same command is rerun. Test validation retains the canonical Testmon
-cache.
+Source, generation policy and shared projection changes renew the affected cycle
+receipts before completion. Each operation runs through its declared owner; prove
+unchanged-input convergence before public runtime and final tests. Semantic
+refactoring is conditional on the admitted change, and no replacement docs verb is
+introduced. Repair a missing or broken canonical operation at its owner before
+rerunning it. Test validation retains the canonical Testmon cache.
 
 ## Publication
 
