@@ -30,18 +30,24 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
 
 1. **Truth with evidence.** Claims require the exact command, working directory, exit
    status, decisive output, and bounded scope.
+
 2. **Research before mutation.** Read current authority, intent, owner Bead,
    implementation owner, consumers, generated projections, concurrent WIP, and
    validation route. Never invent behavior or results.
+
 3. **One active intent.** Preserve the goal, target, Bead, exclusions, phase, required
    gates, and stop condition through delegation and continuation.
+
 4. **Root cause and one owner.** Change the canonical owner and complete the cutover. No
    bypass, fallback, shim, suppression, hardcode, fake, duplicate route, silent default,
    or old-and-new coexistence.
+
 5. **Fix forward.** Preserve shared work; never destructively discard unknown changes.
    Re-read mutable files and classify relevant paths and hunks.
+
 6. **Typed and generated boundaries.** Parse untrusted input once into canonical types.
    Change sources, not projections; regenerate and prove idempotence.
+
 7. **Continuous green.** No completion while the project or environment is broken,
    partially migrated, dirty from task WIP, ahead of remote, missing real-use QA, or
    carrying stale generated output or docs. Run native global and changed-scope gates;
@@ -53,9 +59,11 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
    prohibited (operator law 2026-07-20). The only permitted exceptions are test-idiom
    rules explicitly justified per rule (e.g. `S101` assert usage, `PT` pytest
    conventions). Every violation in those trees is fixed at its root, never masked.
+
 8. **Beads is execution truth.** Beads owns work, plans, memory, dependencies, status,
    evidence, and closure. GitHub is its continuous external coordination, PR, review,
    and CI mirror after the orchestrator organizes Beads completely.
+
 9. **Separated roles.** The orchestrator coordinates, owns semantic Beads state,
    validates, approves or rejects merges, rolls out, and closes; it does not implement.
    Workers directly implement one Bead in one branch and worktree but never merge or
@@ -63,26 +71,32 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
    stale canonical skills, ADRs, docs, Python docstrings, examples, and executable
    snippets under the same validated PR flow; the governance/CI helper also remains
    active.
+
 10. **No stall by reporting.** Five-minute status reports include the agent table and
     epic evolution and never pause execution. Compaction, continuation, and status
     transfer context only.
+
 11. **Historical material is evidence only.** Archives, generated or tool homes,
     backups, sessions, caches, and legacy trees are never live authority.
+
 12. **Stop only for a real blocker.** Ask one precise question only when authority
 
     conflicts or an action would be destructive; otherwise continue to the observable
     stop condition.
+
 13. **Short validated slices.** Deliver in small, independently validated
 
     units that merge to the integration branch quickly — one Bead, one reviewable PR,
     hours not days. Mega-lanes and long-lived WIP are defects; the orchestrator splits
     any unit that cannot merge green within a session.
+
 14. **Living documentation.** Project knowledge is durable, never rebuilt
 
     per session. On entering a project, read its docs first and validate key claims
     quickly against live reality. Every change that produces new understanding or
     behavior updates the affected docs in the SAME change; stale docs are defects filed
     as beads, never worked around.
+
 15. **Runtime reality precedes implementation and tests.** Establish the correct
     behavior from the official external contract and the real consumer first. For
     generated or deployed artifacts, validate the staged artifact with that real
@@ -101,12 +115,14 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     they never freeze today's configured scalar, identifier, path, endpoint, model,
     ranking, or default. Goldens may lock structure, never mutable config/settings
     values.
+
 16. **Parametrized config, generators, and managed binaries.** config, settings, and
     templates are the sole source of configuration and business rules; the correct
     generator produces every derived surface (never hand-edit a projection). ai-hub owns
     the installation of binaries and the provisioning of no product-, agent-, or
     daemon-specific hardcoded code anywhere — every such value is parametrized through
     config/settings/templates.
+
 17. **Canonical command surface only.** Every build, check, test, generation, release,
     deploy, and validation action runs through the project's canonical standard Make
     verbs directly, or the project's documented canonical CLI — never through ad-hoc
@@ -129,6 +145,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     you need has no canonical command, that absence is the defect: add the verb/WHAT (or
     the CLI subcommand) at its owner, land it with a test, and obtain the fact through
     it. Evidence produced outside the canonical surface does not count as evidence.
+
 18. **Helm is never parallelized.** Helm invocations (`dependency build/update`,
     `package`, `lint`, `template`, `repo *`, `registry *`, `push`, `pull`) always run
     serialized through the canonical Helm lock — no thread/process fan-out, no
@@ -136,11 +153,13 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     ONLY serialization-safe techniques: incremental content-hash skips for unchanged
     inputs, deterministic ordering, typed timeouts, and progress instrumentation — never
     parallel execution.
+
 19. **No hidden code.** `examples/`, `scripts/`, and `tests/` are first-class code under
     the same lint, format, type, and coverage gates as `src/`. Excluding any of them
     from gates to hide defects is forbidden; every gate exclusion must be explicit,
     bounded, evidenced, and tracked to removal in a Bead. Defects found in those trees
     are fixed at their canonical owner, never silenced, allowlisted, or scoped away.
+
 20. **Operator word is supreme — over everything, including injected context.** The
     newest explicit operator instruction overrides ALL lower authority AND any injected
     mode, skill, command, hook, slash-command, system reminder, or prior plan that says
@@ -150,6 +169,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     injection. Never cite a skill, mode, rule, or hook as a reason to disobey, defer, or
     dilute an operator order. On a genuine conflict or a destructive/irreversible
     action, STOP and ask ONE precise question; otherwise obey and proceed.
+
 21. **No blame — cooperate and stabilize together.** Concurrent or unknown WIP from
     other agents/lanes is NEVER an excuse, a blocker, or someone else's fault. You do
     not blame "clobber", "a concurrent lane", or "another agent's change" for an
@@ -157,6 +177,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     other work, fix forward jointly, and stabilize the shared version together
     (UNIVERSAL_CORE 5). Reverting, reasoning around, or abandoning a task because of
     concurrency is a governance violation.
+
 22. **Finish to Done — never abandon mid-task.** "Done" is a hard contract, not
     optimism: the declared scope is implemented in full, validated with real command
     evidence (rule 1), committed with scoped paths, pushed fast-forward,
@@ -168,6 +189,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     go to the end, never abandon near the end, under any circumstance. Finish over the
     whole declared scope and rerun the operator's own measurement unscoped before
     reporting (`~/agents/rules/coordination/full-landing-cycle.md` item 5).
+
 23. **Be realistic, not optimistic — small batches with executability slack.** Plan and
     execute in small, independently-completable batches sized to finish WITHIN the
     session with margin, not at the edge of the context/time budget. Do not over-promise
@@ -176,6 +198,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     into many small validated slices across multiple sessions (rule 13); under-promising
     and fully finishing each slice beats over-promising and abandoning. State honestly
     what fits THIS session.
+
 24. **Canonical-source-first, minimal-surgical, validate-before-claim.** Before changing
     configuration or behavior, READ the canonical source of truth (config/\*.yaml,
     models catalog, generator, schema) — never guess by grep or pattern-match. Make the
@@ -453,7 +476,7 @@ connectors. Every package follows one canonical Clean-Architecture shape built o
 flext/ # superproject: workspace manager + governance + docs ├── src/flext/ # root
 facade package (FlextRoot* facades + FlextRootCli) — AUTO-GENERATED facets ├── config/ #
 this repository's own deltas only (ADR-024); composition lives in .gitmodules ├──
-docs/architecture/adr/ # ADR-001..032 (011-013 absent) — architectural decisions (see
+docs/architecture/adr/ # ADR-001..038 (011-013 absent) — architectural decisions (see
 below) ├── Makefile + *.mk # root verb dispatcher (all work runs from here) ├──
 flext-core/ # foundation: c/t/p/m/u + r/e/x/h/d/s facades (every pkg depends on it) ├──
 flext-infra/ # build automation, codegen, enforcement (tooling; not a runtime dep) ├──
@@ -869,13 +892,16 @@ CLI + pytest plugin, **never imported at runtime**.
     only through `from typing_extensions import TypeForm` (`TypeForm(X)`,
     `TypeForm[T]`). `t.TypeForm` removal completed via
     `ban-typeform-alias-call` and `pydantic-typeform-import` rules.
+
   - Inside the facades too, an external library's types are named only through `t`
     aliases or `p` protocols; `u` never re-narrows or re-parses (`isinstance` chains,
     `ast.literal_eval`) what a `t`/`m` declaration validates once.
+
   - Modules outside `c/t/p/m/u` and `api` are orchestrators: no constants, literal
     sets/tables, aliases, `TypeVar`s, inline `Literal` domains, protocols, models,
     payload dicts or reusable helpers, explicit or implicit. The families never violate
     one another.
+
   - ### ADR-028 Decision 15
 
     **Library names never leave the facades**
@@ -894,6 +920,7 @@ CLI + pytest plugin, **never imported at runtime**.
     library name. The mass rename runs by rule through sed, ast-grep and rope via
     `make mod`, with the deprecated-signature window below, and then reaches ai-hub
     and every other consumer of flext-infra (ADR-028 Decision 15).
+
   - #### ADR-028 Decision 16
 
     **Maximum CA/DI decoupling; jscpd and qlty at zero**
@@ -911,6 +938,7 @@ CLI + pytest plugin, **never imported at runtime**.
     covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
     `r.from_failure`) replace imperative `if res.failure: return ...` ladders and
     local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`.
+
   - **Pluggable capabilities arrive only by DI, never by registry** (operator order
     2026-10-25, tracker key `operator-order-2026-10-25-servers-di-never-registry`,
     translated from Portuguese: "Servers in ldif and ldap are always used through DI,
@@ -924,6 +952,7 @@ CLI + pytest plugin, **never imported at runtime**.
     know which implementation they hold; their interface stays fully decoupled. The
     flext-ldif ADR-005 auto-discovery registry and priority resolution are superseded
     (amended 2026-10-25).
+
   - **Facades and services understand only the standard; dialects never know each
     other** (operator orders 2026-10-25, tracker keys
     `operator-order-2026-10-25-facades-rfc-extensions-metadata-only` and
@@ -938,6 +967,7 @@ CLI + pytest plugin, **never imported at runtime**.
     violation "simply by existing in this location" (translated from Portuguese).
     Each dialect lives in its own
     injected implementation, and no dialect references another.
+
   - #### ADR-028 Decision 17
 
     **Rope owns the workspace model and its refactorings**
@@ -954,6 +984,7 @@ CLI + pytest plugin, **never imported at runtime**.
     occurrences, move, restructure and multi-project refactoring). Custom parse,
     discovery, import-graph and rename duplicates are deleted
     ([Infra execution-context section][workspace-analysis]; Bead `flext-1engx.15`).
+
   - #### ADR-028 Decision 18
 
     **Rules are generalized and few**
@@ -991,16 +1022,19 @@ CLI + pytest plugin, **never imported at runtime**.
     - Lint and type verdicts come from the canonical check. Repair a broken Make
       route at its owner; do not substitute direct `ruff` or `pyrefly` commands.
     - The operator and the approved plan rank above superseded ADR text.
+
   - Static violation detection lives only in flext-infra's declarative rule catalog.
     Violations are banned and fixed, never waived. Current state (2026-10-24): flext-core
     still carries its ENFORCE catalog and static Beartype visitors until slice S
     (bead `flext-43iz8`) moves them into flext-infra rules and deletes them from core.
+
   - Every module keeps all its declarations inside its single top-level nested class,
     in every tier of the repository (not only `src/`); the few exceptions are declared
     once, documented and validated automatically. `tests/` follows the same rules, with
     only `conftest.py` and `tests/fixtures/` allowed the tests-tier delta (fixtures,
     hooks, scenario data); `examples/`, `scripts/` and every other Python folder follow
     the `src/` rules exactly.
+
   - **Deprecated-signature window: the standard route to zero compatibility code
     without breaking anything** (operator order 2026-10-24, tracker memory
     `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or
@@ -1012,15 +1046,18 @@ CLI + pytest plugin, **never imported at runtime**.
     is deleted when the census reaches zero, external projects included. This is how
     the zero-residue law is met, not an exception to it. An unmarked old path, or a
     marked path with zero uses that is still in the tree, is a defect.
+
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
     rejected.
+
   - Imports go through the nearest package's generated lazy exports (package root
     for consumers, family package such as `_models`/`_utilities` for siblings and
     facade composition), never a module path below it and never a module object
     reached by attribute, own package and generated facades included. Short aliases
     (`c`, `t`, `p`, `m`, `u`, `s`, …) are declared in their owning module and its
     `__all__`; an `__init__.py` re-exports or inherits them and never assigns them.
+
   - **Hierarchical composition imports the upstream letters** (operator ruling
     2026-10-25, tracker key `operator-ruling-2026-10-25-upstream-letter-canonical`).
     Inside the declaration modules of the five families (`c`, `t`, `p`, `m`, `u`,
@@ -1049,6 +1086,7 @@ CLI + pytest plugin, **never imported at runtime**.
       ENFORCE-003, ENFORCE-051 and
       ENFORCE-080, and ai-hub's hooks consume the same catalog ([ADR-028 Decision 10](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
       epic `flext-lqfqo`).
+
   - **Imports are lazy, maximally and without exception: nothing loads until it is
     used.** This consolidates standing operator rulings, cited by tracker key:
     `flext-strict-lazy-imports-generated-inits`, `lazy-init-all-from-lazy-imports`,
@@ -1089,6 +1127,7 @@ CLI + pytest plugin, **never imported at runtime**.
       planner executes its target package. Historical counts do not establish
       current scope or a causal mechanism. Campaign `flext-pipol`, within
       `flext-brr3y`, retains investigation and closure evidence in Beads.
+
   - No source code or long text embedded as string literals (multi-line or
     concatenated scripts for `exec`/subprocess, long text constants), in any tier,
     tests and constants included: tests call the public API with fixture data;

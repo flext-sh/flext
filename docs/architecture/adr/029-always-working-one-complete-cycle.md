@@ -122,12 +122,15 @@ Source, generated consumers, runtime proof and integration remain separate state
 
 1. **The project and its runtime work 100% of the time.** No integration tip and no
    published branch is left with a red gate, a failing test or a broken runtime.
+
 2. **Exactly one active slice.** A slice is the smallest unit of work that leaves the
    project working. It is finished completely before any other slice or phase starts.
+
 3. **Nothing is skipped, deferred or parked.** A red found anywhere in the slice's
    blast radius — including pre-existing reds — is fixed immediately at its owner,
    inside the active slice. "Later", "next wave" and "pre-existing" are not
    dispositions.
+
 4. **No incomplete or red code reaches a published or integration line.** Red or
    incomplete work is committed only on a lane branch and pushed only to a
    `preserve/*` ref outside the working and integration branches (root `AGENTS.md`
@@ -136,10 +139,12 @@ Source, generated consumers, runtime proof and integration remain separate state
    admission requires fresh global source admission, not a claim that the full
    composite check is already green. Every applicable check and behavioral gate
    still passes before publication, integration or advancement beyond the slice.
+
 5. **No excuse replaces completion.** An explanation of why something could not be
    finished is not a result; the slice continues until it is finished. A genuine
    blocker that only the operator can resolve is raised as one precise question and
    the slice stays open, never silently dropped.
+
 6. **Global evidence and native impact selection.** Ruff, Pyrefly and Pytest cover
    the complete declared scope before dependent work advances. Pytest always
    retains each checkout's persistent Testmon database at Testmon's native
@@ -156,6 +161,7 @@ Source, generated consumers, runtime proof and integration remain separate state
    Setup qualifications bind the current issuer revision and native tool
    roles. The suite receives authenticated read-only Git and runtime inputs.
    Every admitted worker contributes to complete incremental accounting.
+
 7. **One original evidence owner.** Both admission phases use the existing native
    checker, capture, diagnostic and publisher primitives. Declare their gate sets
    and dependencies once in typed workflow policy. Source admission covers every
@@ -164,6 +170,7 @@ Source, generated consumers, runtime proof and integration remain separate state
    digests, newest same-phase evidence and first-failure semantics. A source-only
    receipt never proves full `check`, integration or release acceptance. An invalid
    or incomplete receipt never falls back to an older successful one.
+
 8. **Small transactions preserve cooperative runtime visibility.** Amendment
    2026-10-28, accepted contract pending implementation: use
    [ADR-018's common barrier and owned-effect recovery](018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
