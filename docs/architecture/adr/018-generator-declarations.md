@@ -1,5 +1,10 @@
 # ADR-018 — Generator Declarations Law
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 ## Offline dependency and architecture references (amended 2026-10-28)
 
 **Accepted target; acquisition, publication and runtime acceptance are pending.**
@@ -397,9 +402,10 @@ open. Where it differs from a bullet above, this subsection prevails.
   loading cases; a member added to a part after generation resolves and loads
   only its part; a name absent from the code raises `AttributeError` and loads
   nothing; each stand-in has the same MRO, members and type parameters as its
-  real class; and the flag of rule 6 fails once a stand-in is published.
+  real class; and no eager mode exists, so a generator process loads only what
+  it accesses (rule 6).
   flext-infra carries the rejections of rule 5. The consumer proof is
-  `make gen` followed by the fresh import of each regenerated member and of one
+  `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
 - **Status (2026-11-14): decided, implementation pending.** The runtime still
   carries the metaclass until flext-core lands rules 1 to 3 and 6; the generator

@@ -1,5 +1,10 @@
 # ADR-030 — Member Locks, Workspace Lock Composition, and the Upgrade Guard
 
+> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
+> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
+> correção e formatação são fases do `make check`; o texto abaixo registra a
+> decisão como foi tomada.
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -95,10 +100,10 @@ Remote CI installs the committed locks frozen and never relocks (tracker memory
 installs from the member's own committed lock, and workspace CI from the composed
 workspace lock.
 
-Local `make setup FLEXT=<workspace>` retains the consumer's mandatory frozen
-installation before source binding. Executor self-hosting must use the native
-declaration owners without forming or writing another lock, followed by the
-existing typed selection owner in the physical consumer environment. That owner
+Local `make setup` retains the consumer's mandatory frozen installation
+before any external editable source binding (ADR-038, decision 5). Executor
+self-hosting uses the native declarations without writing another lock. The
+typed selection owner runs in the physical consumer environment. That owner
 validates the complete selection and publishes its existing receipt. Local
 override paths are runtime inputs, never captured in generated Makefiles. The
 [execution-context contract](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#generation-staging-transaction-journals-and-modernization)

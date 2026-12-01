@@ -1,5 +1,7 @@
 # FLEXT Meltano
 
+<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -34,8 +36,9 @@ one typed surface.
 
 - Lint, type-check, security, and tests run through the canonical `make` verbs; current
   status is produced by the gates, not restated here.
-- From the workspace root, run `make -f flext-meltano/Makefile check`,
-  `make -f flext-meltano/Makefile test`, and `make -f flext-meltano/Makefile build`.
+- Follow the workspace [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the
+  active workspace/worktree root. Determine covered projects and gates from the
+  current receipts.
 
 ## Quick start
 
@@ -86,20 +89,16 @@ the same facade.
 
 ## Testing & quality
 
-Keep the workspace root as CWD and select Meltano's Makefile through the
-[supported member route](../guides/make-commands.md#scope-and-generation):
+Follow the [Build & Test cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
+workspace/worktree root. It owns setup, convergent checking, real public runtime,
+tests, integration and revalidation. Attached Meltano uses that root dispatcher
+and the workspace's runtime environment. A standalone checkout or member worktree
+without a containing superproject follows the same cycle from its own root and
+owns its runtime environment.
 
-- `make -f flext-meltano/Makefile check` — Meltano lint, typing, security, and
-  structural checks.
-- `make -f flext-meltano/Makefile test` — Meltano suites through the shared Testmon
-  cache.
-- `make -f flext-meltano/Makefile build` — package candidate; runtime proof remains
-  separate.
-
-Root `make check` alone checks only the root project, not Meltano. Attached Meltano
-uses the workspace's runtime environment; a standalone checkout or member worktree
-without a containing superproject owns its runtime environment and runs
-`make <verb>` from its own root.
+Run `make build` when the acceptance requires a package candidate, and prove its
+installed public behavior separately. Derive actual gate and test coverage from
+the current receipts; publication alone does not establish readiness.
 
 - Typing is strict (no `Any`/`object`); all owned payloads are `m.Meltano.*` Pydantic
   models and all fallible paths return `r[T]`.
