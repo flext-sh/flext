@@ -76,9 +76,8 @@ ADR-028 D18 are inviolable.
 
 ### Fase 5 — Validation (the only proof)
 
-1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) →
-   `make check` →
-   `make check` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
+1. From a fresh checkout, run `make setup`, `make upg`, `make check` and
+   `make tests` in order. Each command must pass.
 2. `ls .flext/executor` → "No such file or directory".
 3. `grep -rn executor Makefile *.mk` → ZERO hits.
 4. `$(VENV_DIR)/bin/python -c "import flext_core._constants.infrastructure"` → editable
