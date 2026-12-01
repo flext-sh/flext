@@ -721,9 +721,9 @@ observations do not cover every generated artifact. Repeated `mod` and the inter
 repair and formatting phases of local `check` also require zero relevant effects.
 Generated projections are gate-clean by construction (ADR-028
 [Decision 8](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-when complete verification is required, one `make check-full` is green and a
-second `make check-full` changes no byte, with zero post-adjustment, manual
-or automated — the engine never runs a fixer or formatter over its own output.
+run the requested check once and verify convergence in its receipt. Use
+`make check-full` when complete verification is requested. The engine never
+runs a fixer or formatter over its own output.
 A later effective change invalidates the
 affected runtime and gate receipts and requires their renewed validation, never a hidden
 retry or a whole-workspace quiet window.

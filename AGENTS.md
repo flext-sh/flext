@@ -716,9 +716,9 @@ Prove repeated generation, modification, repair and formatting are no-op, exit-z
 operations on unchanged relevant inputs; later mutations invalidate affected receipts.
 Generated projections are gate-clean by construction ([ADR-028 Decision
 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
-the convergence inside `make check` reaches its fixed point after one gen → fix → fmt
-pass on unchanged inputs, and a second `make check` changes no byte — the engine
-never runs a fixer or formatter over its own output.
+run `make check` once, then `make tests`. The convergence receipt from that check
+proves generation, repair and formatting reached a fixed point on unchanged inputs.
+The engine never runs a fixer or formatter over its own output.
 Source, help and contract-inspection receipts do not prove a full generation or fleet
 rollout. No stability cycle closes before the declared fleet has its required integrated
 runtime and gate evidence, without warnings or residual findings.
