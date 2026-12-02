@@ -591,9 +591,10 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`tests`, `tests-full`, `help`, `build`, and `clean`
+`lint`, `tests`, `tests-full`, `help`, `build`, and `clean`
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
-operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
+operator 2026-11-25, amended 2026-11-29 and 2026-12-01). `make lint` is the fast
+Ruff/rumdl/Pyrefly repair-format-verify loop; it never replaces `make check`. There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. Locks change only through `make upg`. Work from another lane is

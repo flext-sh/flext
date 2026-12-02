@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-01.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -19,6 +19,11 @@ and the fixed-point convergence of `feat/check-converges`.
 Amended 2026-11-29 (operator): expose the existing complete check phase through
 `check-full`, preserving the original check operation and phase selector.
 
+Amended 2026-12-01 (operator, verbatim: "crie, padronize e faça um make lint para
+checagem rápida da workspace, use os fix, fmt, e check dos comandos mais rápidos
+que temos como ruff, pyrefly, rumdl e já fazendo autofix e fmt"): add the public
+`lint` verb as a fast local loop. `make check` stays the only gate.
+
 ## Context
 
 The common Make surface exposed `gen`, `fix`, `fmt` and `lock` beside `check`.
@@ -28,9 +33,14 @@ and CI could not tell a forgotten local step from a real defect.
 
 ## Decision
 
-1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
-   `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not
-   public.
+1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lint`,
+   `tests`, `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock`
+   are not public.
+   `lint` repairs the fast lint gates (Ruff, rumdl, Markdown code), formats them,
+   then verifies those gates plus Pyrefly read-only. It does no generation, runs no
+   convergence loop and waits in no admission queue. The gates come from the
+   registry stages (`lint` and `lint-fix` gate sets), not from a hand-kept list.
+   CI, the commit hook and completion still require `make check`.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
