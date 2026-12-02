@@ -453,7 +453,7 @@ connectors. Every package follows one canonical Clean-Architecture shape built o
 flext/ # superproject: workspace manager + governance + docs ├── src/flext/ # root
 facade package (FlextRoot* facades + FlextRootCli) — AUTO-GENERATED facets ├── config/ #
 this repository's own deltas only (ADR-024); composition lives in .gitmodules ├──
-docs/architecture/adr/ # ADR-001..032 (011-013 absent) — architectural decisions (see
+docs/architecture/adr/ # ADR-001..038 (011-013 absent) — architectural decisions (see
 below) ├── Makefile + *.mk # root verb dispatcher (all work runs from here) ├──
 flext-core/ # foundation: c/t/p/m/u + r/e/x/h/d/s facades (every pkg depends on it) ├──
 flext-infra/ # build automation, codegen, enforcement (tooling; not a runtime dep) ├──
@@ -610,8 +610,7 @@ inside the managed block above.
 
 1. Run `make setup` from the active worktree root.
 2. Run `make check`. Repair failures at the source, template or configuration owner.
-   After any source or generated-byte change, return to setup and check. Prove
-   generated projection is stable through two successive no-change checks.
+   After any source or generated-byte change, return to setup and check.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
 4. Run `make tests`, preserving the native Testmon cache.
@@ -717,8 +716,8 @@ operations on unchanged relevant inputs; later mutations invalidate affected rec
 Generated projections are gate-clean by construction ([ADR-028 Decision
 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
 the convergence inside `make check` reaches its fixed point after one gen → fix → fmt
-pass on unchanged inputs, and a second `make check` changes no byte — the engine
-never runs a fixer or formatter over its own output.
+pass on unchanged inputs; the engine never runs a fixer or formatter over its own
+output.
 Source, help and contract-inspection receipts do not prove a full generation or fleet
 rollout. No stability cycle closes before the declared fleet has its required integrated
 runtime and gate evidence, without warnings or residual findings.

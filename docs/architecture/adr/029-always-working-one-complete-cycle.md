@@ -196,8 +196,9 @@ Budgets are configuration-owned by `flext-infra`
 `src/flext_infra/config/tooling.yaml`: `ordinary-timeout-seconds` (2) measures the
 test call, `slow-timeout-seconds` (20) the slow and heavy markers, and
 `run-timeout-seconds` (240) is the suite clock for each selected project. A
-workspace-root verb acts on the workspace project; `ALL=Y` includes its members,
-each with its own project clock (operator decision 2026-11-22, `flext-bga5y`).
+workspace-root verb acts on the workspace project only; there is no member
+selector (operator order 2026-11-30, superseding the 2026-11-22 `flext-bga5y` member
+selector).
 The same configured clock applies to `make tests-full`. Collection,
 fixture teardown and plugin bookkeeping belong to the suite deadline, which reserves
 its own shutdown time; charging them to an item budget fails healthy runs.
