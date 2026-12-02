@@ -176,6 +176,11 @@ candidate; acceptance never proves fleet stability.
   — **ACCEPTED** (2026-11-24; AI Hub owns projecting its MCP and hooks into agent
   homes, including kilo; this workspace carries no AI Hub configuration, wrapper or
   runtime paths; supersedes ADR-033, ADR-034 and ADR-035)
+- [ADR-037: `make check` Is the Single Gate](037-single-check-gate.md)
+  — **ACCEPTED** (operator 2026-11-25; implemented by flext-infra #2791; no public
+  `gen`, `fix`, `fmt` or `lock`; local check converges then verifies, CI verifies only)
+- [ADR-038: Reproducible Setup, Runtime Activation and One Gate for Hook and CI](038-reproducible-setup-runtime.md)
+  — **ACCEPTED** (operator 2026-11-26; implementation pending, `flext-itpd1.4.17`)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance
