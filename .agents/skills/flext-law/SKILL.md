@@ -462,6 +462,9 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
 - The [Rig and Lane Contract](../../../AGENTS.md#rig-and-lane-contract) owns
   tracker operations. Its Beads provider inherits the checkout environment and
   resolves the endpoint from the city's published state.
+- Every `bd` invocation runs inside the rig checkout environment
+  (`direnv exec <repo> bd ...`). Never call `bd` with a manually exported port,
+  host, or database.
 - The activation contract is generated, not hand-written: `.envrc` / `.envrc.local`
   carry `AGENTS_GAS_CITY_ROOT` (city identity), the port from the city's runtime
   publication (`.gc/runtime/packs/dolt/dolt-state.json`), and the rig's database from
@@ -471,7 +474,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
 - A rig keeps its own database identity on the city's single managed Dolt server.
   Identity mismatch is repaired only with the native
   `gc rig set-endpoint <rig> --inherit` run in the city; a metadata read is not
-  connectivity proof. Confirm the checkout's Bead and tracker facts in the WIP report.
+  connectivity proof. Prove it with a real `direnv exec <repo> bd show <id> --json`
+  and record that result with `ai-hub wip status --beads <id> --json`.
 
 ## Approved plan reconciliation and TODO projection
 
