@@ -609,8 +609,9 @@ inside the managed block above.
 
 1. Run `make setup` from the active worktree root.
 2. Run `make check`. Repair failures at the source, template or configuration owner.
-   After any source or generated-byte change, return to setup and check. Prove
-   generated projection is stable through two successive no-change checks.
+   Run it once per slice; it converges gen → fix → fmt itself. After a failure,
+   fix the cause and run it again (a new run after a change, never a proof run).
+   Use `make lints` for fast checks between edits.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
 4. Run `make tests`, preserving the native Testmon cache.
