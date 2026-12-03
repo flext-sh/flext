@@ -1,5 +1,7 @@
 # Project Instructions for AI Agents
 
+<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
 
@@ -587,10 +589,10 @@ Beads continue. Run one heavy verb at a time and `make tests` rather than
 submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
-The approved common Make interface is `setup`, `upg`, `mod`, `check`, `tests`,
-`tests-full`, `help`, `build`, and `clean`
+The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
+`tests`, `tests-full`, `help`, `build`, and `clean`
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
-operator 2026-11-25). There is no public `gen`, `fix`, `fmt` or
+operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. Locks change only through `make upg`. Work from another lane is
@@ -624,8 +626,8 @@ Keep authorized WIP committed and published while executing, with the branch and
 current against integration; publication does not establish readiness or completion.
 Run `make mod` only for admitted semantic refactoring, `make upg` only when locks or
 dependency resolution must change, and `make build` when a built artifact is in scope.
-Use full checks or `make tests-full` only when explicitly required by the active
-acceptance. Do not add separate generation, repair or formatting commands.
+Use `make check-full` or `make tests-full` only when explicitly required by the
+active acceptance. Do not add separate generation, repair or formatting commands.
 
 Use the active root's selector-free public verbs for the declared workspace
 population; derive actual coverage from their current native receipts, not an

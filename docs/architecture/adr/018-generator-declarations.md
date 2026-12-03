@@ -399,9 +399,9 @@ open. Where it differs from a bullet above, this subsection prevails.
   loading cases; a member added to a part after generation resolves and loads
   only its part; a name absent from the code raises `AttributeError` and loads
   nothing; each stand-in has the same MRO, members and type parameters as its
-  real class. The generator repairs a stale initializer in a package it imports
-  and loads only the parts it accesses, using the same mechanism as a consumer
-  (rule 6).
+  real class; no eager mode exists, so a generator process repairs a stale
+  initializer in a package it imports and loads only the parts it accesses,
+  using the same mechanism as a consumer (rule 6).
   flext-infra carries the rejections of rule 5. The consumer proof is
   `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
