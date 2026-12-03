@@ -315,3 +315,18 @@ As of this ADR (2026-10-25):
 - Outside the generated pre-commit hook, `make upg` refuses to run over uncommitted
   work; agents commit first, then upgrade.
 - Remote CI stays reproducible: every pinned SHA exists on the remote.
+
+## Amendment 2026-12-01: the release relocks its own version bump
+
+Operator decision of 2026-12-01 (tracker `aihub-wi6iu`). The release `version`
+phase stamps the project version in `pyproject.toml`, and uv records the root
+project's version in `uv.lock`; leaving the lock untouched left it stale, so
+`uv lock --check` and `uv export --locked` failed on the released tree.
+
+- Decision 3 gains one writer: after stamping and settling the manifest, the
+  release phase runs native `uv lock` (never `--upgrade`) through the managed uv
+  executable and commits the lock with the stamp. The only lock change is the
+  project's own `version` line; resolution stays owned by `make upg`.
+- Lock freshness (`uv lock --check`, the `runtime-integrity` gate's
+  `lock-freshness` component) is a primary-check prerequisite, so local
+  `make check` and CI are red on a stale lock.
