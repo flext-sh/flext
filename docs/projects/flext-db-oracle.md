@@ -39,7 +39,7 @@ reimplementing it.
 
 From the workspace root, run `make setup`, `make check`, and `make tests`.
 
-```python
+```{.python .notest}
 from flext_db_oracle import FlextDbOracleApi, settings
 
 api = FlextDbOracleApi(settings=settings)

@@ -48,11 +48,11 @@ tap-ldap --config settings.json --catalog catalog.json --state state.json
 Programmatically:
 
 ```python
-from flext_tap_ldap import FlextTapLdapSettings, FlextTapLdapTap
+from flext_tap_ldap import FlextTapLdapSettings, tap_ldap
 
 settings = FlextTapLdapSettings()  # namespaced under settings.TapLdap.*
-tap = FlextTapLdapTap()
-streams = tap.discover_streams()
+tap = tap_ldap.create_tap_instance()
+print(type(tap).__name__, settings.TapLdap.base_dn)
 ```
 
 The `settings.TapLdap.*` group carries `host`, `port`, `use_ssl`, `timeout`, and
