@@ -334,10 +334,11 @@ This amendment supersedes the unqualified "Only `make upg` writes locks" wording
 of Decision 3, the "one uv lock writer" sentence of the 2026-10-31 closure and the
 "every writer is `make upg`" consequence; each now reads as amended above.
 
-- Decision 3 gains a second, non-upgrading writer: after stamping and settling the manifest, the
-  release phase runs native `uv lock` (never `--upgrade`) through the managed uv
-  executable and commits the lock with the stamp. The only lock change is the
-  project's own `version` line; upgrading dependencies stays owned by `make upg`.
+- Decision 3 gains a second, non-upgrading writer: after stamping and settling the
+  manifest, the release phase runs native `uv lock` (never `--upgrade`) through
+  the managed uv executable and commits the lock with the stamp. The only lock
+  change is the project's own `version` line; upgrading dependencies stays owned
+  by `make upg`.
 - Lock freshness (`uv lock --check`, the `lock-freshness` component of the
   flext-infra `runtime-integrity` gate: `flext-infra/src/flext_infra/_constants/check.py`
   `LOCK_FRESHNESS`, consumed by `flext-infra/src/flext_infra/gates/runtime_integrity.py`)
