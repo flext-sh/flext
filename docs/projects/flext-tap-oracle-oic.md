@@ -54,8 +54,8 @@ Programmatic use via the public facade:
 ```python
 from flext_tap_oracle_oic import tap_oracle_oic
 
-# tap_oracle_oic is the operational alias for FlextTapOracleOicService
-service = tap_oracle_oic()
+# tap_oracle_oic is the operational singleton for FlextTapOracleOicService.
+service = tap_oracle_oic
 ```
 
 ## Architecture & modules

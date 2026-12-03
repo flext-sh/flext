@@ -1,83 +1,72 @@
-# FLEXT Documentation Index
-
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+# flext Documentation
 
 <!-- TOC START -->
 
-- [Quick Start](#quick-start)
-- [Current Versioning Context](#current-versioning-context)
-- [Canonical Sections](#canonical-sections)
-- [Workspace tooling](#workspace-tooling)
-- [Scope Boundary](#scope-boundary)
+- [Start Here](#start-here)
+- [Public Surface Summary](#public-surface-summary)
+- [Collection Rules](#collection-rules)
+- [Quality Gates](#quality-gates)
+- [Governance Pointer](#governance-pointer)
 
 <!-- TOC END -->
 
-<!-- mro-wkii.17.7 (agent: codex) — route Make and workspace guidance to the conform SSOT. -->
+<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-The root portal is intentionally small. It documents the FLEXT workspace itself, not
-every historical note or every non-FLEXT directory in the repository.
+- Version: `0.12.0`
+- Project class: `domain`
+- Package: `flext`
+- Description: FLEXT - Enterprise Data Integration Platform - Workspace Manager
 
-## Quick Start
+This project portal is generated from `pyproject.toml`, package exports, and real
+docstrings.
 
-- [Governance router](GOVERNANCE.md) — active rule routing, ADRs, validation surfaces,
-  and ratified refactor gates.
-- [Onboarding (Collection Rules)](guides/onboarding.md) — required pre-work for ANY
-  FLEXT project.
-- [Architecture baseline for v0.13.0](architecture/baseline-v0.13.0.md)
-- [ADR index](architecture/adr/README.md)
-- [Ecosystem coordination (internal + external projects, `0.13.0`)](architecture/ecosystem-coordination.md)
-- [Migration guide](guides/migration-to-v0.13.0.md)
-- [Workspace project catalog](projects/generated/catalog.md)
-- [Documentation Knowledge Index](knowledge-index.md) — navigate by topic or
-  responsibility
-- [Workspace API overview](api-reference/generated/overview.md)
+## Start Here
 
-## Current Versioning Context
-
-- Current workspace code: `0.12.0-dev`
-- Forward baseline: `0.13.0`
-- Latest tagged release documented here: `v0.11.0`
-
-## Canonical Sections
-
-- [Knowledge Index](knowledge-index.md) — bridge between manual docs, CRG code wiki, and
-  auto-generated API reference
-- [Architecture](architecture/README.md)
-- [Code Communities](architecture/communities/index.md) — CRG knowledge graph
-  communities
 - [Guides](guides/README.md)
-- [Projects](projects/README.md)
 - [API Reference](api-reference/README.md)
-- [Standards](standards/README.md)
+- [Generated API Overview](api-reference/generated/overview.md)
+- [Generated Module Index](api-reference/generated/modules/index.md)
 
-## Workspace tooling
+## Public Surface Summary
 
-`flext-infra codegen conform` is the sole owner of repository conformance and generated
-Makefiles. It consumes the universal `flext-cli` config, schema, and template engine and
-emits self-contained `workspace` or `standalone` profiles (`.gitmodules` present vs
-absent). Workspace topology comes only from the validated manifest under `config/`;
-package metadata remains Git-and-branch sourced while root `setup` installs declared
-local members as editable distributions.
+::: flext
 
-The generated public Make surface is selector-free and discoverable through `make help`;
-ADR-004 records its ownership contract without freezing a copied target count.
-Project-specific behavior is available only through validated private `custom.mk`
-handlers. See [ADR-003](architecture/adr/003-workspace-tooling-hub-distribution.md) for
-topology and environments and
-[ADR-004](architecture/adr/004-generated-make-codegen-ssot-flext-infra.md) for
-Make/codegen ownership.
+    options:
+      members: false
+      show_root_heading: false
+      show_root_toc_entry: false
+      show_source: false
 
-Follow the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test) from the active
-worktree root, including applicable public runtime and native documentation/link
-validation. It owns the operation order and unchanged-input convergence proof.
-These are requirements, not green receipts; see the
-[stabilization runbook](ways-of-working/stabilization-checkpoint-0.12.md).
+## Collection Rules
 
-Beads records execution state, not runtime truth. Local/private plans remain session
-context and are not automatic authority or publication sources.
+Read [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+and this project's `AGENTS.md` for the current authority chain, execution boundaries and
+required validation.
 
-## Scope Boundary
+## Quality Gates
 
-The root portal governs only FLEXT packages and shared FLEXT infrastructure. If another
-internal directory lives in the same repository but is not a FLEXT package, it must be
-documented in its own local tree and is not part of this portal.
+Consult `make help` for the current command surface. Each verb performs its declared
+operation. `make setup` installs the committed frozen locks; only `make upg` resolves
+updates and writes locks. Ordinary validation uses `make check` (primary by default) and
+incremental `make tests`. Request `make check-full` and `make tests-full` on demand or
+when the active acceptance requires complete evidence. Both check forms converge
+generation, repairs and formatting locally before verifying their selected phase. In CI
+and commit hooks, checking runs without repairs or publication. Outside commit hooks,
+complete checking adds projection and documentation validation. Environment setup
+delegates tool provisioning to Mise and project/workspace installation to native uv
+declarations and locks. Python runs the installed project; no custom Python bootstrap or
+lock parser precedes installation.
+
+See [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+for the build, test, and Python quality gates.
+
+## Governance Pointer
+
+- Engineering law:
+  [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+- Governance + ADRs:
+  [`/flext/docs/GOVERNANCE.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/GOVERNANCE.md)
+- Skills index:
+  [`/flext/.agents/skills/`](https://github.com/flext-sh/flext/tree/0.12.0-dev/.agents/skills/)
+- Onboarding:
+  [`/flext/docs/guides/onboarding.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/onboarding.md)

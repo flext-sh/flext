@@ -52,7 +52,7 @@ m = TestsFlextInfraModels
 
 The same shape applies to every letter:
 
-```text
+```python
 class TestsFlextInfraConstants(flext_infra_c):
     class Tests(flext_tests_c.Tests, TestsFlextInfraConstantsScan): ...
 

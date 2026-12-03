@@ -60,10 +60,10 @@ Programmatic use via the public facade:
 ```python
 from flext_target_oracle import target_oracle
 
-# target_oracle is the operational alias for FlextTargetOracleService.
+# target_oracle is the operational singleton for FlextTargetOracleService.
 # The service exposes run_about, run_load, and run_validate;
 # each command verb takes its typed command model and returns p.Result[str].
-service = target_oracle()
+service = target_oracle
 ```
 
 ## Architecture & modules

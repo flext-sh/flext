@@ -40,18 +40,30 @@ workflows, and assesses data quality.
 From the workspace root, run `make setup`, `make check`, and `make tests`.
 
 ```python
-from flext_dbt_ldif import FlextDbtLdif, settings
+from pathlib import Path
 
-api = FlextDbtLdif(settings=settings)
+from flext_dbt_ldif import FlextDbtLdif
 
-source = settings.DbtLdif.ldif_file_path
-workflow = api.process_ldif_file(
-    source,
-    generate_models=True,
-    run_transformations=False,
-).unwrap()
-quality = api.validate_ldif_quality(source).unwrap()
-print(workflow.model_dump(mode="json"), quality.model_dump(mode="json"))
+sample = (
+    "dn: cn=example,dc=example,dc=com\n"
+    "objectClass: person\n"
+    "cn: example\n"
+    "sn: example\n"
+)
+source = Path("example.ldif")
+source.write_text(sample, encoding="utf-8")
+
+api = FlextDbtLdif()
+try:
+    workflow = api.process_ldif_file(
+        source,
+        generate_models=False,
+        run_transformations=False,
+    ).unwrap()
+    quality = api.validate_ldif_quality(source).unwrap()
+    print(workflow.model_dump(mode="json"), quality.model_dump(mode="json"))
+finally:
+    source.unlink(missing_ok=True)
 ```
 
 Provide an existing LDIF export through typed settings and a writable configured
