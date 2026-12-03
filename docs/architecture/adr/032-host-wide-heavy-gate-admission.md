@@ -113,14 +113,17 @@ limits how often the full-weight form of a verb runs in one checkout
 - **Ledger:** every full-weight run that completes with exit 0 appends one
   record to `history/<checkout-digest>.jsonl` in the queue directory, under the
   queue lock: verb, selection, checkout root, admission time and finish time.
+
 - **Failures never count.** A run that fails, is refused, times out or is
   killed writes no record, so it never starts or extends a window. Failing
   early is cheap by the fail-early contract below, and the corrected run is
   always admitted.
+
 - **Rule:** a full-weight request for a checkout is refused before it queues
   when the same verb succeeded in that checkout less than its window ago. The
   refusal is a failure (exit 75, never a pass, never a silent downgrade). It
   names the earlier run, the time left in the window and the lighter command.
+
 - **Full-weight forms, windows and lighter forms** (declared in
   `Infra.gate_admission.repeat`):
 
@@ -132,6 +135,7 @@ limits how often the full-weight form of a verb runs in one checkout
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
 
     Lighter forms still queue for a slot like any heavy gate.
+
 - **Not limited:** CI runners (`CI=Y`), and the generated pre-push hook, which
   runs the full matrix once per push by contract. `gen` and `gen-scope` are not
   limited: they are required after every source change of a generator input.
