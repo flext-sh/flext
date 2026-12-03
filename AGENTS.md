@@ -595,7 +595,7 @@ The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-ful
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
-would change. Locks change only through `make upg`. Work from another lane is
+would change. Dependency upgrades in locks happen only through `make upg` (ADR-030; the release stamp re-records only the root version). Work from another lane is
 adopted with `git cherry-pick -x`. The operator's 2026-10-28
 clarification keeps the explicit full-suite operation (ADR-029). The typed
 catalog owns its grammar; `make help` projects it. Product-specific commands
@@ -1550,7 +1550,7 @@ Overall average: **60-90% token reduction** on common development operations.
   branches, and pull requests. Adopt compatible work through the declared Git route,
   keep the rig on its integration tip, and develop in lanes under the Rig and Lane
   Contract. Integrate divergence with `git merge --no-ff`, without rebase or force-push.
-- Dependency locks change only through `make upg`, under ADR-030. `make setup`
+- Dependency locks are upgraded only through `make upg`, under ADR-030 (the release stamp re-records only the root version). `make setup`
   installs the declared locked environment; it does not resolve or rewrite a drifted
   lock. The uv upgrade guard is the sole committed-state prerequisite of any verb.
 - New code is accepted only after the declared formatting, repair, structural and
