@@ -73,7 +73,7 @@ The planned removal of member `uv.lock` files is cancelled.
    [proposed design](#proposed-design-implementation-pending)). The workspace never
    introduces a resolution that contradicts a member lock, and a member never reads
    the workspace lock as its own.
-3. **Only `make upg` resolves locks**, for uv and for Mise alike. `make setup`,
+3. **Only `make upg` upgrades locks**, for uv and for Mise alike. `make setup`,
    `make gen`, `make fmt` and every other verb install from or read the committed
    locks and never write them (global `conformance-sweep` rule; ADR-029). The one
    exception is the release version stamp, which rewrites only the root project's
@@ -191,9 +191,9 @@ inside the environment it had to repair, against the repair-never-deadlocks
 ruling. `make upg` now has one uv lock writer, the native `uv lock --upgrade`
 in the generated template, followed by the frozen sync and `workspace
 verify-lock`. The two paragraphs above are historical evidence only. The
-2026-12-01 amendment below adds no resolver: the release stamp re-records the
-project's own version without `--upgrade`, so `make upg` remains the only writer
-that resolves dependencies.
+2026-12-01 amendment below adds a second lock writer: the release stamp runs
+`uv lock` without `--upgrade`, which re-resolves against the pins already in the
+lock, so `make upg` remains the only writer that upgrades dependencies.
 
 ## Proposed design (implementation pending)
 
@@ -316,7 +316,7 @@ As of this ADR (2026-10-25):
 
 - A member, a standalone checkout and a pip-installed consumer each reproduce the
   same exact dependency hierarchy, because every lock pins by SHA and every
-  resolution is `make upg`; the release stamp changes only the project's own
+  upgrade is `make upg`; the release stamp changes only the project's own
   version line.
 - Outside the generated pre-commit hook, `make upg` refuses to run over uncommitted
   work; agents commit first, then upgrade.
@@ -333,10 +333,10 @@ This amendment supersedes the unqualified "Only `make upg` writes locks" wording
 of Decision 3, the "one uv lock writer" sentence of the 2026-10-31 closure and the
 "every writer is `make upg`" consequence; each now reads as amended above.
 
-- Decision 3 gains one non-resolving writer: after stamping and settling the manifest, the
+- Decision 3 gains a second, non-upgrading writer: after stamping and settling the manifest, the
   release phase runs native `uv lock` (never `--upgrade`) through the managed uv
   executable and commits the lock with the stamp. The only lock change is the
-  project's own `version` line; resolution stays owned by `make upg`.
+  project's own `version` line; upgrading dependencies stays owned by `make upg`.
 - Lock freshness (`uv lock --check`, the `lock-freshness` component of the
   flext-infra `runtime-integrity` gate: `flext-infra/src/flext_infra/_constants/check.py`
   `LOCK_FRESHNESS`, consumed by `flext-infra/src/flext_infra/gates/runtime_integrity.py`)

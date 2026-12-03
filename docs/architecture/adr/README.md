@@ -151,7 +151,8 @@ candidate; acceptance never proves fleet stability.
   — **ACCEPTED** (operator ruling 2026-10-25, tracker memory
   `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`; member `uv.lock` and
   `mise.lock` kept and formed by each member; the workspace lock is their
-  composition; only `make upg` writes locks; exact SHA pinning; the upgrade guard is
+  composition; only `make upg` upgrades locks (the release stamp re-records only the
+  root version, amendment 2026-12-01); exact SHA pinning; the upgrade guard is
   the target contract, implementation pending; supersedes the same-day root-only lock
   statements)
 - [ADR-031: Class-Body Type Re-Exports Use Plain Assignment, Never PEP 695](031-class-body-reexport-plain-assignment.md)
