@@ -15,6 +15,7 @@
 - [Superseded statements](#superseded-statements)
 - [Current state](#current-state)
 - [Consequences](#consequences)
+- [Amendment 2026-12-01: the release relocks its own version bump](#amendment-2026-12-01-the-release-relocks-its-own-version-bump)
 
 <!-- TOC END -->
 
