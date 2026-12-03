@@ -6,7 +6,7 @@
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
-
+>
 > **Atualização (29/11/2026):** pela [ADR-037](037-single-check-gate.md), a forma
 > pública completa é `make check-full`, somente sob pedido do operador, pela fase
 > `complete` existente. `make check` continua com `primary` por padrão. As tabelas
@@ -126,7 +126,7 @@ limits how often the full-weight form of a verb runs in one checkout
 
     | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
     | ------------------------------------------------- | ------- | --------------------------------------- |
-    | `make check`                                      | 30 min  | `make check`        |
+    | `make check`                                      | 30 min  | `make check`                            |
     | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
     | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
     | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |

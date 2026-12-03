@@ -74,7 +74,9 @@ jobs:
     name: Validate exact release candidate
     needs: identity
     permissions:
+
       contents: read
+
 
     uses: ./.github/workflows/ci.yml
     with:
@@ -157,7 +159,9 @@ jobs:
     name: Validate release pull request commit
     needs: version
     permissions:
+
       contents: read
+
 
     uses: ./.github/workflows/ci.yml
     with:

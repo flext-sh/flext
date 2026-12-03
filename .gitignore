@@ -34,7 +34,6 @@ scripts/*.py
 !scripts/__init__.py
 scripts/*.sh
 scripts/*.md
-scripts/maintenance/
 
 # TRACK: Beads team config; keep Dolt data, runtime state, and JSONL exports local.
 !.beads/
@@ -153,6 +152,10 @@ scripts/maintenance/
 .codex/skills/core.gc-*
 .codex/skills/gascity.*
 .codex/skills/gc.*
+.opencode/skills/.gc-skill-ownership.json
+.opencode/skills/core.gc-*
+.opencode/skills/gascity.*
+.opencode/skills/gc.*
 
 # Gas City rig runtime and lane worktrees (runtime state, never source)
 .gc/
@@ -302,8 +305,6 @@ fix-report.json
 # Backup files inside allowed directories
 **/*.bak
 **/*.bak.*
-**/*.bkp
-**/*.bkp?
 **/*.backup
 **/*.orig
 **/*.md.backup
@@ -396,11 +397,16 @@ __pycache__/
 base.mk
 !.pre-commit-config.yaml
 
+# Workspace root documentation
+!/CLAUDE.md
+!/mkdocs.yml
+/scripts/maintenance/*
+!/scripts/maintenance/README.md
+
 # Derived build and tool artifacts
 __pyrefly_virtual__/
 .benchmarks/
 .archive/
-.bkp/
 .cache/
 .dolt_dropped_databases/
 .doltcfg/
