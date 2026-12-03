@@ -201,9 +201,8 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   tip.
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
-  pin updates. A merge that needs `--admin` (only review missing, required checks
-  green) runs only with the operator's authorization; ADR-0038 makes that administrative
-  landing the integration-branch approval and keeps green required checks as the gate.
+  pin updates. Under AI Hub ADR-0038, the coordinator uses an ordinary merge
+  commit. Only the operator performs an administrative merge.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
 - The orchestrating session merges, never forge auto-merge: on the exact green head,
@@ -233,11 +232,11 @@ long-running WIP in the rig checkout.
   every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
   committed. It applies hotfixes through the validated gitflow route and is the base
   local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
-- Development follows the 2026-11-25 worktree-first order above; the earlier
-  rig-first instruction is superseded. Until ai-hub's worktree manager owns the
-  lifecycle, a lane is a native Git worktree and branch at the documented
-  `<rig>/worktrees/<bead-id>` path, per the global Gas City rule
-  (`~/agents/rules/coordination/gascity.md`).
+- Operate Git, GitHub and Beads through `ai-hub wip` in the target checkout's
+  shell. The coordinator resumes and closes one existing lane at a time. The
+  [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
+  reporting missing operations to AI Hub. Use the documented worktree placement
+  in the global Gas City rule (`~/agents/rules/coordination/gascity.md`).
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
@@ -1248,7 +1247,8 @@ CLI + pytest plugin, **never imported at runtime**.
   never discard work to pass hygiene checks. Checkpoints are not green integration.
 - **Safe retirement:** worktree/ref cleanup requires byte, index, and untracked-content
   preservation, published integration-ancestor proof, and no active session or locked
-  WIP. HEAD ancestry alone is insufficient; never retire before integration proof.
+  WIP. Reconcile obsolete contributions under
+  [fleet integration continuity](.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
 - **Executable guard contract:** fail fast on unsafe creation/removal while leaving
   preservation checkpoints and merge-forward recovery available. Implementation belongs
   to the existing infra Git service candidate (`flext-itpd1.3.26`); this is a contract,
