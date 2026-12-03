@@ -45,16 +45,17 @@ make check
 
 Programmatic use via the public facade:
 
-```python
-from flext_api import api, u
+```{.python .notest}
+from flext_api import FlextApi
 
-# api is the global FlextApi instance (FlextApi.fetch_global()).
+# FlextApi.fetch_global() is the process-wide facade singleton.
 # Settings resolve from FlextApiSettings (env prefix FLEXT_API_).
+api = FlextApi.fetch_global()
 result = api.get("https://api.example.com/users")
 if result.success:
     response = result.unwrap()
 else:
-    u.Cli.print(result.error_message)
+    print(result.error)
 ```
 
 `FlextApi` exposes `get`, `post`, `put`, `patch`, `delete`, `request`, and `execute`;

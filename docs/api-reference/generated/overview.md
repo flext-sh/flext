@@ -8,14 +8,27 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
+- Package: `flext`
 - Version: `0.12.0`
 - Description: FLEXT - Enterprise Data Integration Platform - Workspace Manager
-- Governed projects: `31`
-- Project classes: `domain`=15, `infra`=1, `integration`=14, `test`=1
-
-Generated from workspace discovery, `pyproject.toml`, public exports, and docstrings.
+- Doc summary: Flext package.
+- Classifiers: Development Status :: 4 - Beta, Intended Audience :: Developers,
+  Operating System :: OS Independent, Programming Language :: Python :: 3 :: Only,
+  Programming Language :: Python :: 3.13, Topic :: Software Development :: Libraries ::
+  Python Modules, Typing :: Typed
+- Project class: `domain`
+- Keywords: `coordination`, `enterprise`, `flext`, `typed`, `workspace`
+- Main facades: `FlextRootCli`, `FlextRootConfig`, `FlextRootConstants`,
+  `FlextRootModels`, `FlextRootProtocols`, `FlextRootSettings`, `FlextRootTypes`,
+  `FlextRootUtilities`
+- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
+- Public symbol exports: `FlextRootCli`, `FlextRootConfig`, `FlextRootConstants`,
+  `FlextRootModels`, `FlextRootProtocols`, `FlextRootSettings`, `FlextRootTypes`,
+  `FlextRootUtilities`, `main`
+- Exported module shortcuts: `config`, `settings`
+- Generated module pages: `8`
 
 ## Next Pages
 
-- [Workspace Module Pages](projects/index.md)
-- [Project Catalog](../../projects/generated/catalog.md)
+- [Public API](public-api.md)
+- [Module Index](modules/index.md)

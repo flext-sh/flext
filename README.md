@@ -1,74 +1,91 @@
-# FLEXT
+# flext
 
-FLEXT is a multi-package Python workspace for data integration, platform tooling, and
-operational connectors.
+<!-- TOC START -->
 
-**Mission:** The FLEXT goal, success metrics, and inviolable governance chain are
-codified in
-[`AGENTS.md` § Universal Agent Engineering Core](AGENTS.md#universal-agent-engineering-core)
-— the always-loaded engineering law that governs every agent action in every session.
+- [Purpose](#purpose)
+- [Module Map](#module-map)
+- [Collection Rules](#collection-rules)
+- [Operation Flow](#operation-flow)
+- [Integration Points](#integration-points)
+- [Quality Gates](#quality-gates)
+- [Governance Pointer](#governance-pointer)
 
-The root documentation in this repository governs only the FLEXT platform and the
-`flext-*` packages. If this repository also contains non-FLEXT directories, they are
-documented locally in their own trees and are out of scope for the root portal.
+<!-- TOC END -->
 
-## Workspace Status
+<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-- Integration branch: `0.12.0-dev`; package version: `0.12.0`
-- Forward architecture baseline: `0.13.0`
-- Latest tagged release documented at root: `v0.11.0`
+**Version**: `0.12.0` | **Python**: see `pyproject.toml` `requires-python` | **Project
+class**: `domain`
 
-## Governed Scope
+> **Alpha (0.12.0).** This package is alpha quality. Every package in the workspace must
+> be re-checked and re-validated at 0.12.0 before any promotion beyond alpha; treat
+> interfaces as unstable.
 
-- Platform core: `flext-core`, `flext-infra`, `flext-tests`, `flext-quality`
-- Platform capabilities: `flext-cli`, `flext-api`, `flext-auth`, `flext-web`,
-  `flext-grpc`, `flext-observability`, `flext-plugin`, `flext-meltano`
-- Domain packages: `flext-ldap`, `flext-ldif`, `flext-db-oracle`, `flext-oracle-wms`,
-  `flext-oracle-oic`
-- Integration packages: all `flext-tap-*`, `flext-target-*`, and `flext-dbt-*`
+## Purpose
 
-## Documentation
+FLEXT - Enterprise Data Integration Platform - Workspace Manager
 
-- Root portal: `docs/index.md`
-- Architecture baseline: `docs/architecture/baseline-v0.13.0.md`
-- Migration guide: `docs/guides/migration-to-v0.13.0.md`
-- Root governance: `AGENTS.md`
+## Module Map
 
-## Development operations
+::: flext
 
-Run `make help` before provisioning to inspect the typed command catalog. The
-[Make guide](docs/guides/make-commands.md) owns the common operation contract and
-workspace, member and independent-checkout examples. Product commands remain with
-their declaring projects.
+    options:
+      members: false
+      show_root_heading: false
+      show_root_toc_entry: false
+      show_source: false
 
-Invoke each required operation explicitly: setup installs locked inputs, upgrades
-resolve new locks, and generation and structural modification each publish the
-projections required by their own change. Checks are read-only. `make tests` executes
-the complete applicable suite once with the persistent Testmon database, after the real
-public consumer has proved the implemented behavior. A help result or source edit does
-not establish generation, runtime or fleet acceptance.
+## Collection Rules
 
-## Docs Automation
+Read [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+and this project's `AGENTS.md` for the current authority chain, execution boundaries and
+required validation.
 
-Documentation automation is implemented in `flext-infra` and is pyproject-first:
+## Operation Flow
 
-- package metadata comes from `pyproject.toml`
-- project-specific docs metadata can live under `[tool.flext.docs]`
-- generated documentation configuration derives from the same typed policy and project
-  metadata
-- generated API docs use public exports and real docstrings as the SSOT
+- Public surface: see [`docs/index.md`](docs/index.md) and
+  [`docs/api-reference/README.md`](docs/api-reference/README.md).
+- Generated module overview:
+  [`docs/api-reference/generated/overview.md`](docs/api-reference/generated/overview.md).
+- Settings env prefix: see project `pyproject.toml` `[tool.flext]` and `FlextSettings`
+  ConfigDict.
 
-The existing documentation engine is used by generation, repair, formatting, checking
-and local builds in their respective Make operations. Publication, deployment and tags
-remain explicitly triggered product operations.
+## Integration Points
 
-## Repository Direction
+- Parent FLEXT chain: read this project's `pyproject.toml` `dependencies` array filtered
+  by `flext-*`. The FLEXT cascade is encoded in the inheritance lists of the facade
+  classes listed under Module Map above.
+- Public extensions exposed by this project: `FlextRootCli`, `FlextRootConfig`,
+  `FlextRootConstants`, `FlextRootModels`, `FlextRootProtocols`, `FlextRootSettings` (+2
+  more).
+- Library abstraction boundaries: see the project `AGENTS.md` and the referenced parent
+  architecture rules.
 
-The root portal is being aligned to:
+## Quality Gates
 
-- publish only factual FLEXT workspace guidance
-- generate API reference from code and docstrings
-- keep architecture and migration prose curated
-- stop documenting non-FLEXT projects at the root level
+Consult `make help` for the current command surface. Each verb performs its declared
+operation. `make setup` installs the committed frozen locks; only `make upg` resolves
+updates and writes locks. Ordinary validation uses `make check` (primary by default) and
+incremental `make tests`. Request `make check-full` and `make tests-full` on demand or
+when the active acceptance requires complete evidence. Both check forms converge
+generation, repairs and formatting locally before verifying their selected phase. In CI
+and commit hooks, checking runs without repairs or publication. Outside commit hooks,
+complete checking adds projection and documentation validation. Environment setup
+delegates tool provisioning to Mise and project/workspace installation to native uv
+declarations and locks. Python runs the installed project; no custom Python bootstrap or
+lock parser precedes installation.
 
-Repository source and governance: <https://github.com/flext-sh/flext>
+See [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+for the build, test, and Python quality gates.
+
+## Governance Pointer
+
+- Engineering law:
+  [`/flext/AGENTS.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md)
+- Governance + ADRs:
+  [`/flext/docs/GOVERNANCE.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/GOVERNANCE.md)
+- Skills index:
+  [`/flext/.agents/skills/`](https://github.com/flext-sh/flext/tree/0.12.0-dev/.agents/skills/)
+- Onboarding:
+  [`/flext/docs/guides/onboarding.md`](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/onboarding.md)
+- Full project portal: [`docs/index.md`](docs/index.md).

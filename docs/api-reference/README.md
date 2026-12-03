@@ -1,38 +1,34 @@
-# API Reference
+# flext API Reference
 
 <!-- TOC START -->
 
-- [SSOT Rule](#ssot-rule)
-- [Root Outputs](#root-outputs)
-- [Project Outputs](#project-outputs)
+- [Source of Truth](#source-of-truth)
+- [Generated Pages](#generated-pages)
+- [Surface Summary](#surface-summary)
 
 <!-- TOC END -->
 
-FLEXT API documentation is code-driven.
+<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-## SSOT Rule
+This section is generated from public exports and real docstrings.
 
-Generated API reference comes from:
+## Source of Truth
 
-1. `pyproject.toml`
-2. `src/<package>/__init__.py`
-3. exported public symbols
-4. module, class, and function docstrings
+1. `pyproject.toml` metadata
+2. `src/flext/__init__.py` exports
+3. Module docstrings
+4. Class and function docstrings
 
-If the generated API output is wrong, fix the code, the exports, or the docstrings. Do
-not write duplicate API prose at the root.
+## Generated Pages
 
-## Root Outputs
+- [Overview](generated/overview.md)
+- [Public API](generated/public-api.md)
+- [Module Index](generated/modules/index.md)
 
-- [Workspace API overview](generated/overview.md)
+## Surface Summary
 
-## Project Outputs
+- Primary facades: `FlextRootCli`, `FlextRootConfig`, `FlextRootConstants`,
+  `FlextRootModels`, `FlextRootProtocols`, `FlextRootSettings` (+2 more)
+- Generated module pages: `8`
 
-Each FLEXT project owns its detailed generated API reference in its local tree:
-
-- `docs/api-reference/generated/overview.md`
-- `docs/api-reference/generated/public-api.md`
-- `docs/api-reference/generated/modules/*.md`
-
-The root portal keeps the workspace summary; the detailed API surface lives with each
-project.
+Back to [project docs](../index.md).

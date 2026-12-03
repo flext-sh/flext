@@ -41,23 +41,18 @@ pip install flext-ldif
 ```
 
 ```python
-from pathlib import Path
+from flext_ldif import ldif
 
-from flext_ldif import FlextLdifParser, ldif, u
-
-parser = FlextLdifParser()
-result = parser.parse_ldif_file(Path("directory.ldif"))
-if result.success:
-    u.Cli.print(f"Parsed {len(result.value.entries)} entries")
-else:
-    u.Cli.print(f"Parse failed: {result.error}")
-
-migration = ldif.migrate(
-    input_dir=Path("input"),
-    output_dir=Path("output"),
-    source_server="rfc",
-    target_server="oid",
+result = ldif.parse_string(
+    "dn: cn=example,dc=example,dc=com\n"
+    "objectClass: person\n"
+    "cn: example\n"
+    "sn: example\n"
 )
+if result.success:
+    print(f"Parsed {len(result.value.entries)} entries")
+else:
+    print(f"Parse failed: {result.error}")
 ```
 
 `FlextLdifParser.parse_ldif(...)` accepts either a string or a `Path` and returns

@@ -42,20 +42,16 @@ pip install flext-observability
 ```
 
 ```python
-from flext_observability import FlextObservabilityMonitor, observability
+from flext_observability import observability
 
 metric = observability.flext_metric("cpu_usage", 42.0, "percent").unwrap()
 print(metric.name, metric.value)
 
-monitor = FlextObservabilityMonitor()
-monitor.flext_initialize_observability().unwrap()
-monitor.flext_start_monitoring().unwrap()
+observability.flext_initialize_observability().unwrap()
+observability.flext_start_monitoring().unwrap()
 
 
-@FlextObservabilityMonitor.flext_monitor_function(
-    monitor=monitor,
-    metric_name="data.work",
-)
+@observability.flext_monitor_function(metric_name="data.work")
 def work(data: str) -> str:
     """Normalize a caller's label while recording execution metrics.
 
@@ -69,7 +65,7 @@ def work(data: str) -> str:
 try:
     print(work("payload"))
 finally:
-    monitor.flext_stop_monitoring().unwrap()
+    observability.flext_stop_monitoring().unwrap()
 ```
 
 The `flext_metric`, `flext_trace`, `flext_alert`, `flext_health_check`, and
