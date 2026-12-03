@@ -47,10 +47,11 @@ tap-ldif --config settings.json --catalog catalog.json --state state.json
 Programmatically:
 
 ```python
-from flext_tap_ldif import FlextTapLdifService, FlextTapLdifSettings
+from flext_tap_ldif import FlextTapLdifSettings, tap_ldif
 
 settings = FlextTapLdifSettings()  # namespaced under settings.TapLdif.*
-exit_code = FlextTapLdifService().cli_main()
+tap = tap_ldif.create_tap_instance()
+print(type(tap).__name__, settings.TapLdif.file_pattern)
 ```
 
 The `settings.TapLdif.*` group carries `file_path` / `directory_path`, `file_pattern`,

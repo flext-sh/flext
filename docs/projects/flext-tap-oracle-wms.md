@@ -54,8 +54,8 @@ Programmatic use via the public facade:
 ```python
 from flext_tap_oracle_wms import tap_oracle_wms
 
-# tap_oracle_wms is the operational alias for FlextTapOracleWmsService
-service = tap_oracle_wms()
+# tap_oracle_wms is the operational singleton for FlextTapOracleWmsService.
+service = tap_oracle_wms
 ```
 
 ## Architecture & modules

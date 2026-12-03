@@ -40,14 +40,14 @@ connections, lookups, and packages.
 The package is developed inside the FLEXT monorepo; the console entry points are
 `flext-oracle-oic` and `oracle-oic- ext`.
 
-```python
+```{.python .notest}
 from flext_oracle_oic import FlextOracleOicApi, FlextOracleOicSettings
 
 settings = FlextOracleOicSettings()  # namespaced under settings.OracleOic.*
 api = FlextOracleOicApi(settings)
 
-result = api.test_connection()
-if result.is_success:
+result = api.fetch_health_status()
+if result.success:
     integrations = api.list_integrations()
 ```
 

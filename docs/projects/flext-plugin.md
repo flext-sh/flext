@@ -41,14 +41,13 @@ pip install flext-plugin
 ```
 
 ```python
-from flext_plugin import plugin, u
+from flext_plugin import plugin
 
-api = plugin()
-result = api.discover_plugins(["./plugins"])
+result = plugin.discover_plugins(["./plugins"])
 if result.success:
-    u.Cli.print(f"{len(result.value)} plugins discovered")
+    print(f"{len(result.value)} plugins discovered")
 
-loaded = api.load_plugin("./plugins/my_plugin.py")
+loaded = plugin.load_plugin("./plugins/my_plugin.py")
 ```
 
 `FlextPluginApi` follows the FLEXT service facade pattern: no constructor arguments,

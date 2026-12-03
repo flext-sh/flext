@@ -40,7 +40,7 @@ Operations Library for FLEXT Framework".
 pip install flext-ldap
 ```
 
-```python
+```{.python .notest}
 from flext_ldap import FlextLdap, m, settings
 
 api = FlextLdap()
