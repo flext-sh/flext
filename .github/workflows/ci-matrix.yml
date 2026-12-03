@@ -74,7 +74,7 @@ jobs:
           -e CI=Y
           -e GITHUB_TOKEN
           ci-matrix-${{ matrix.distro }}
-          bash -ec 'make setup && make check'
+          bash -ec 'make setup && make check CHECK_PHASE=primary'
   # End SECTION: distro-matrix
 
   # === SECTION: macos (managed) ===
@@ -97,8 +97,8 @@ jobs:
       # context): the matrix never keeps its own verb list.
       - name: Lifecycle acceptance
         run: |
-          make setup
-          make check
+          CI=Y make setup
+          CI=Y make check CHECK_PHASE=primary
   # End SECTION: macos
 
   # === SECTION: windows (managed) ===
@@ -122,6 +122,6 @@ jobs:
       - name: Lifecycle acceptance
         shell: bash
         run: |
-          make setup
-          make check
+          CI=Y make setup
+          CI=Y make check CHECK_PHASE=primary
 # End SECTION: windows
