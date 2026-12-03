@@ -10,12 +10,10 @@
    green `make check`, real public runtime proof and green `make tests`. An explicitly
    required `make tests-full` covers the complete applicable population and preserves
    Testmon; report any harness gate that did not run as NOT EXECUTED.
-4. **Merge**: one subject per PR, merge commit; the ADR-0038 administrative landing is the
-   integration-branch approval, with green required checks as the gate.
-   Apply the integration-tip merge and revalidation required by that same cycle;
-   re-prove the integrated revision at its real entry point. Keep authorized WIP
-   published while executing; publication alone does not establish readiness or
-   completion.
+4. Follow the [Rig and Lane Contract](../../../../AGENTS.md#rig-and-lane-contract)
+   for landing authority and method. Revalidate after incorporating the latest
+   integration tip and prove the merged revision at its real entry point. Keep
+   authorized WIP published during execution.
 5. **Boundary**: AI Hub owns workspace sync, worktree cleanup, PR lifecycle and RCA
    evidence capture; `make check` and `make tests` remain their native quality gates.
 6. **Contracts**: `docs/guides/wip-session-workflow.md` and `docs/worktrees.md` in

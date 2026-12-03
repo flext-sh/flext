@@ -183,14 +183,11 @@ verified integration ref through `git merge --no-ff`, resolving each conflict wi
 review of both sides' features. A base change invalidates the affected receipts. Do not
 accumulate features on a branch far from integration.
 
-The coordinator mandatorily performs the integration of every increment: complete
-implementation, real runtime, applicable native lint, type, test, documentation and
-build gates, green required CI on the exact PR head, a GitHub PR merged administratively
-into the verified integration branch, and post-merge proof. A local merge, pushed branch,
-draft PR, or source-only report is not delivery. The next increment only starts after that
-composition is green. Administrative authorization replaces only the independent
-approval; it keeps every gate. While the tracker runtime is suspended, do not create
-another tracker and do not declare phase closure.
+For each increment the coordinator verifies implementation, real runtime, the
+applicable lint, type, test, documentation and build gates, and required CI on
+the exact PR head. Land under the [Rig and Lane Contract](../../AGENTS.md#rig-and-lane-contract).
+Start the next increment after post-merge proof. Phase closure requires the
+canonical tracker.
 
 For cross-repository changes, order the commits by the producer/consumer contract and
 validate every intermediate composition before landing it. Do not rely on simultaneous
@@ -200,9 +197,8 @@ the published integrated SHA as well.
 1. Workers deliver bounded repairs and evidence; they do not merge or close Beads. The
    coordinator maintains dependencies, integration decisions, and the serialized window
    of generation, environment, and gates.
-2. Preserve WIP and review scoped commits (explicit paths, never `git add -A`);
-   deliver through a GitHub PR merged with an administrative merge commit into the
-   repository-specific integration branch, with the applicable review and green CI.
+2. Preserve WIP and review commits staged by explicit path. Reconcile superseded
+   tips under [fleet integration continuity](../../.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
 3. Publish members before updating the root gitlinks. Push fast-forward; divergence
    requires absorption through merge and revalidation, never rebase or force-push.
 4. Revalidate gates, generation convergence, and runtime on the published integrated

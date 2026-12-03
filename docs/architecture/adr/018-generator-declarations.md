@@ -366,20 +366,17 @@ open. Where it differs from a bullet above, this subsection prevails.
    with no members of its own and those bases shared, so deriving stand-ins keep
    the real MRO; only a stand-in with neither members nor bases is invalid, and
    the runtime rejects it when it builds the stand-in. A class the package's
-   own import-time code reads (the modules of its eager dunder bindings, such
-   as `__version__`, and what they import from the package) is not deferred:
-   it loads at import anyway, the one binding that is eager by construction.
+   own import-time code reads loads during import. This includes the modules
+   that supply dunder bindings such as `__version__` and the classes those
+   modules import from the package.
 6. **A generator process uses the same dynamic stand-ins as any consumer.**
    The generator imports its own FLEXT packages
    (`flext_infra/codegen/lazy_init.py` imports the flext-infra facades, which
    compose flext-cli and flext-core), so a stale initializer must not block the
    repair. It does not, because a stand-in resolves its members and bases from
    the part's own code at run time (rules 2 and 4): the initializer carries no
-   member or base list, so the code is always the authority. There is no
-   process flag and no environment variable that switches the process to eager
-   classes, and no total load at startup: only what an access needs loads, and
-   a name the code does not bind fails. A part missing from an export map still
-   fails, as before.
+   member or base list. Each access loads only the part it needs. A name
+   missing from the code or a part missing from the export map fails.
 7. **A published letter names its class, and a module-less ancestor is a
    package.** A base read through another package's letter
    (`from flext_ldif import p`) resolves through that package's export under
@@ -402,8 +399,9 @@ open. Where it differs from a bullet above, this subsection prevails.
   loading cases; a member added to a part after generation resolves and loads
   only its part; a name absent from the code raises `AttributeError` and loads
   nothing; each stand-in has the same MRO, members and type parameters as its
-  real class; and no eager mode exists, so a generator process loads only what
-  it accesses (rule 6).
+  real class; no eager mode exists, so a generator process repairs a stale
+  initializer in a package it imports and loads only the parts it accesses,
+  using the same mechanism as a consumer (rule 6).
   flext-infra carries the rejections of rule 5. The consumer proof is
   `make check` followed by the fresh import of each regenerated member and of one
   external consumer.

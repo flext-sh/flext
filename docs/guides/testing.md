@@ -41,6 +41,10 @@ environment. Do not assume another city's activation or connection settings.
   do not introduce a competing `d`/`de` helper facade or compatibility shim.
 - Put shared setup in the unified `conftest.py` and typed fixtures under
   `tests/fixtures/`.
+- For tests of generated Make recipes, the test fabric declares
+  `make.admission.host_load_gate: false` in the fixture's untracked
+  `config/codegen.local.yaml`. For tests of host load refusal, keep admission enabled and exercise
+  the refusal. Both cases retain the [CPU and memory limits](../architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb).
 - Generated project bootstrap calls the shared `install_local_packages` owner
   directly at collection time. A per-project class that only forwards that call
   adds no behavior and duplicates the same implementation across the fleet.

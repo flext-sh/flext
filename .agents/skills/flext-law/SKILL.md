@@ -445,17 +445,26 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   duplicating work. Dirty or divergent input is preserved, attributed, and fixed forward.
 - Land independently validated member slices first. Update superproject gitlinks only
   after proving the member commits are on their respective remote integration branches.
-- Retire a branch or worktree only after fresh ancestor proof, complete WIP accounting,
-  and retirement authorization. A preservation branch is not evidence of integration.
+- Before retiring a lane, account for its commits, index, working files and
+  untracked contributions. Adopt the useful changes first. If the obsolete tip
+  still lacks ancestry, record it as the second parent of a merge on the delivery
+  lane. Verify the merge and its first parent have the same Git tree ID and
+  record it, both parents and the disposition in the Bead. Before authorized
+  retirement, the coordinator verifies regenerated projections, the staged content
+  and resulting tree, the PR merge, and ancestry on the freshly fetched, qualified
+  integration revision.
 - A current lane, a published lane, and a stable integration tip are separate receipts.
   Report behind/ahead counts, unpublished WIP, and remaining red gates explicitly;
   neither a fetch nor a synchronization merge proves the integration is stable.
 
 ## Tracker: central Beads via direnv
 
-- Every `bd` invocation runs inside the rig checkout environment:
-  `direnv exec <repo> bd ...`. Never call `bd` with a manually exported port, host, or
-  database.
+- The [Rig and Lane Contract](../../../AGENTS.md#rig-and-lane-contract) owns
+  tracker operations. Its Beads provider inherits the checkout environment and
+  resolves the endpoint from the city's published state.
+- Every `bd` invocation runs inside the rig checkout environment
+  (`direnv exec <repo> bd ...`). Never call `bd` with a manually exported port,
+  host, or database.
 - The activation contract is generated, not hand-written: `.envrc` / `.envrc.local`
   carry `AGENTS_GAS_CITY_ROOT` (city identity), the port from the city's runtime
   publication (`.gc/runtime/packs/dolt/dolt-state.json`), and the rig's database from
@@ -465,7 +474,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
 - A rig keeps its own database identity on the city's single managed Dolt server.
   Identity mismatch is repaired only with the native
   `gc rig set-endpoint <rig> --inherit` run in the city; a metadata read is not
-  connectivity proof — confirm with a real `direnv exec <repo> bd show <id> --json`.
+  connectivity proof. Prove it with a real `direnv exec <repo> bd show <id> --json`
+  and record that result with `ai-hub wip status --beads <id> --json`.
 
 ## Approved plan reconciliation and TODO projection
 

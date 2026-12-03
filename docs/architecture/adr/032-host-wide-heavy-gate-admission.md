@@ -214,8 +214,9 @@ this rule bounds when any verb may start and what each verb may use.
 - **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
   entries, never local edits or environment bypasses. Fixtures created by the
   test fabric may declare `make.admission.host_load_gate: false` in their
-  untracked `config/codegen.local.yaml`; run limits remain in force. The
-  tracked project layer rejects `host_load_gate`.
+  untracked `config/codegen.local.yaml`; refusal tests keep the gate enabled,
+  and CPU and memory run limits remain in force in both cases. The tracked
+  project layer rejects `host_load_gate`.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
   When the host-budget owner publishes its snapshot, the admission reads it
