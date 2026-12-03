@@ -123,7 +123,7 @@ the general workflow below remains unchanged outside that task.
 ### Standard Lifecycle Sequence
 
 Follow the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
-from the active worktree root. It owns setup, two successive no-change checks,
+from the active worktree root. It owns setup, one `make check` per slice,
 public runtime, tests, WIP publication, integration-tip merges and revalidation.
 Bare `make check` runs the primary phase. Complete acceptance remains a separate
 requirement: when explicitly required, invoke `make check-full`.
@@ -725,11 +725,11 @@ Generated projections are gate-clean by construction (ADR-028
 [Decision 8](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)):
 when complete verification is required, one green `make check-full` whose
 convergence receipt reports `written_files=0` proves the no-change state (its
-verification phase runs after convergence and is read-only), with zero post-adjustment, manual
-or automated — the engine never runs a fixer or formatter over its own output.
-A later effective change invalidates the
-affected runtime and gate receipts and requires their renewed validation, never a hidden
-retry or a whole-workspace quiet window.
+verification phase runs after convergence and is read-only), with zero
+post-adjustment, manual or automated — the engine never runs a fixer or
+formatter over its own output. A later effective change invalidates the
+affected runtime and gate receipts and requires their renewed validation, never
+a hidden retry or a whole-workspace quiet window.
 
 Staged, unstaged and untracked work are normal rig and lane inputs (root
 `AGENTS.md` "Rig and Lane Contract"), not admission failures. Check's existing

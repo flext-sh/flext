@@ -309,8 +309,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   contract. Never add a replacement toggle or a guard for retired inputs. Agents never
   add `WHAT=` or `PROJECT=` to setup, generation, repair, formatting, checking, or
   testing.
-- The common Make surface is `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
-  `tests-full`, `help`, `build` and `clean` (ADR-037, flext-infra #2791).
+- The common Make surface is `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
+  `tests`, `tests-full`, `help`, `build` and `clean` (ADR-037, flext-infra #2791).
   There is no public `gen`,
   `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
   to a fixed point locally and verify-only in CI; locks change only through
