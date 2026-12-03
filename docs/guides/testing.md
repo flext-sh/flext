@@ -142,7 +142,11 @@ fixtures declares that provisioning in its `custom.mk` `_custom-tests-harness`
 hook, which ends in `_builtin-tests-harness`.
 
 CI approval runs setup, the primary check, and `make tests` in the fast
-`GLOBAL_INCREMENTAL` mode defined by the [CI approval contract](https://github.com/flext-sh/flext-infra/pull/2786).
+`GLOBAL_INCREMENTAL` mode. The `fast_ci` rule of the
+[pytest runner command](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/validate/_pytest_runner/command.py)
+owns that mode, and the
+[CI workflow](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/.github/workflows/ci.yml)
+runs its approval steps.
 That mode deselects `slow` and the configured external-gate markers, including
 Docker and remote services. Local `make tests` and `make tests-full` retain
 applicable `slow` items; harness gates keep their separate execution scope.
