@@ -73,9 +73,11 @@ The planned removal of member `uv.lock` files is cancelled.
    [proposed design](#proposed-design-implementation-pending)). The workspace never
    introduces a resolution that contradicts a member lock, and a member never reads
    the workspace lock as its own.
-3. **Only `make upg` writes locks**, for uv and for Mise alike. `make setup`,
+3. **Only `make upg` resolves locks**, for uv and for Mise alike. `make setup`,
    `make gen`, `make fmt` and every other verb install from or read the committed
-   locks and never write them (global `conformance-sweep` rule; ADR-029).
+   locks and never write them (global `conformance-sweep` rule; ADR-029). The one
+   exception is the release version stamp, which rewrites only the root project's
+   own `version` line ([amendment 2026-12-01](#amendment-2026-12-01-the-release-relocks-its-own-version-bump)).
 4. **The dependency hierarchy is pinned by exact SHA.** Internal requirements keep
    their Git URL and declared integration line in `pyproject.toml`; each lock pins
    the exact commit (tracker memory
@@ -188,7 +190,10 @@ selected-override projection) is removed: it was a second uv lock writer running
 inside the environment it had to repair, against the repair-never-deadlocks
 ruling. `make upg` now has one uv lock writer, the native `uv lock --upgrade`
 in the generated template, followed by the frozen sync and `workspace
-verify-lock`. The two paragraphs above are historical evidence only.
+verify-lock`. The two paragraphs above are historical evidence only. The
+2026-12-01 amendment below adds no resolver: the release stamp re-records the
+project's own version without `--upgrade`, so `make upg` remains the only writer
+that resolves dependencies.
 
 ## Proposed design (implementation pending)
 
@@ -310,8 +315,9 @@ As of this ADR (2026-10-25):
 ## Consequences
 
 - A member, a standalone checkout and a pip-installed consumer each reproduce the
-  same exact dependency hierarchy, because every lock pins by SHA and every writer
-  is `make upg`.
+  same exact dependency hierarchy, because every lock pins by SHA and every
+  resolution is `make upg`; the release stamp changes only the project's own
+  version line.
 - Outside the generated pre-commit hook, `make upg` refuses to run over uncommitted
   work; agents commit first, then upgrade.
 - Remote CI stays reproducible: every pinned SHA exists on the remote.
@@ -323,10 +329,16 @@ phase stamps the project version in `pyproject.toml`, and uv records the root
 project's version in `uv.lock`; leaving the lock untouched left it stale, so
 `uv lock --check` and `uv export --locked` failed on the released tree.
 
-- Decision 3 gains one writer: after stamping and settling the manifest, the
+This amendment supersedes the unqualified "Only `make upg` writes locks" wording
+of Decision 3, the "one uv lock writer" sentence of the 2026-10-31 closure and the
+"every writer is `make upg`" consequence; each now reads as amended above.
+
+- Decision 3 gains one non-resolving writer: after stamping and settling the manifest, the
   release phase runs native `uv lock` (never `--upgrade`) through the managed uv
   executable and commits the lock with the stamp. The only lock change is the
   project's own `version` line; resolution stays owned by `make upg`.
-- Lock freshness (`uv lock --check`, the `runtime-integrity` gate's
-  `lock-freshness` component) is a primary-check prerequisite, so local
+- Lock freshness (`uv lock --check`, the `lock-freshness` component of the
+  flext-infra `runtime-integrity` gate: `flext-infra/src/flext_infra/_constants/check.py`
+  `LOCK_FRESHNESS`, consumed by `flext-infra/src/flext_infra/gates/runtime_integrity.py`)
+  is a primary-check prerequisite, so local
   `make check` and CI are red on a stale lock.
