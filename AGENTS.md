@@ -590,7 +590,7 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`tests`, `tests-full`, `help`, `build`, and `clean`
+`lints`, `tests`, `tests-full`, `help`, `build`, and `clean`
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
@@ -610,7 +610,9 @@ inside the managed block above.
 1. Run `make setup` from the active worktree root.
 2. Run `make check`. Repair failures at the source, template or configuration owner.
    Run it once per slice; it converges gen → fix → fmt itself. After a failure,
-   fix the cause and run it again (a new run after a change, never a proof run).
+   fix the cause and run it again (a new run after a change, never a proof run);
+   when the repair changed setup inputs (locks, dependencies, toolchain), run
+   `make setup` first.
    Use `make lints` for fast checks between edits.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
