@@ -51,7 +51,9 @@ hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
 
 ## Consequences
 
-- One local command leaves the tree in its canonical state; CI proves it was run.
+- One local command leaves the tree in its canonical state; the commit hook
+  records its receipt, ai-hub signs it, and CI verifies the signed proof without
+  running it.
 - Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of

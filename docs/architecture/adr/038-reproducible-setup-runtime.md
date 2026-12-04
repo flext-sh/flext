@@ -156,8 +156,12 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
 
 ### 7. One gate for the hook and CI (amends ADR-037)
 
-- The pre-commit hook and the GitHub CI run the same rows from one workflow
-  declaration: `make setup`, `make check`, `make tests`.
+- The pre-commit hook runs `make setup`, `make check` and `make tests` on the
+  index tree and records one receipt per gate with that tree. CI on a pull
+  request does not run these rows: it runs `make verify-attestation`, which
+  proves from signed tags (`attest/gates/v4/<tree>/…`) that both gates passed
+  clean on the pull request's merge tree. A tree without that proof fails; CI
+  never executes the gates as a fallback.
 - Both block on generation, format, fix, `ruff`, `pyrefly` and the incremental
   tests.
 - Locally `make check` converges generation → fix → format to a fixed point that
