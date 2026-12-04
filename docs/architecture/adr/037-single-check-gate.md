@@ -28,6 +28,9 @@ and CI could not tell a forgotten local step from a real defect.
 
 ## Decision
 
+> Attestation amendment 2026-12-04: target contract; implementation tracked in
+> flext-7a8hs. Until it lands, CI keeps executing the gates.
+
 1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
    `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not
    public.
@@ -35,15 +38,17 @@ and CI could not tell a forgotten local step from a real defect.
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run.
-3. In CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` converges nothing; its
-   gates are verify-only and fail when any byte would change.
+3. In CI (`GITHUB_ACTIONS` sets `CI := Y`) `make check` does not run; CI runs
+   `make verify-attestation` against the signed receipts the commit hook
+   recorded (ADR-038 §7).
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
    `tests-full`).
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → `make check`
    → runtime validation → `make tests` → commit → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
-7. FLEXT consumes nothing from AI Hub for this cycle.
+7. FLEXT consumes ai-hub only as the attestation signer and verifier
+   executable; FLEXT code never imports it.
 
 `make check-full` selects the existing `check` owner's `complete` phase only at
 the operator's request. It retains the ordinary `pre-check` and `post-check`
@@ -51,7 +56,9 @@ hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
 
 ## Consequences
 
-- One local command leaves the tree in its canonical state; CI proves it was run.
+- One local command leaves the tree in its canonical state; the commit hook
+  records its receipt, ai-hub signs it, and CI verifies the signed proof without
+  running it.
 - Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of

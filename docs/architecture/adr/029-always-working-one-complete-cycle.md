@@ -191,6 +191,9 @@ Source, generated consumers, runtime proof and integration remain separate state
 
 ## The cycle
 
+> Attestation amendment 2026-12-04: target contract; implementation tracked in
+> flext-7a8hs. Until it lands, CI keeps executing the gates.
+
 A slice is complete only when every step below has passed, in this order, with the
 command, working directory, exit code and decisive output recorded on its bead:
 
@@ -227,7 +230,9 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 6. Real runtime proof through the public consumer (CLI from a neutral directory,
    installed artifact, real service), not only tests.
 7. Commit by explicit paths, fast-forward push, pull request to the integration
-   branch, CI green, merge, and the same gates re-run on the merged SHA.
+   branch, CI green, merge; no gate runs again on the integration branch: with
+   strict up-to-date merges the merged tree is the attested tree, and the
+   post-merge runtime proof at the real entry point (item 6) still applies.
 8. Bead closed with four-source evidence.
 
 ## Prohibited
@@ -258,7 +263,8 @@ its own shutdown time; charging them to an item budget fails healthy runs.
   that order, stages what those verbs changed, and never accepts a red tree. CI
   runs the same rows without `upg` and fails on any difference they produce
   (tracker key `operator-order-2026-11-15-commit-ci-sequence`).
-- Pull requests merge only on green CI; gates re-run on the merged SHA.
+- Pull requests merge only on green CI that verified the attestation of their
+  merge tree; no gate runs on the integration branch after the merge.
 
 ## Current state and recovery order
 
