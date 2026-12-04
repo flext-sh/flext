@@ -96,6 +96,9 @@ exercise their public behavior in a fresh process.
 
 ### Strict composition standard
 
+Status: these rules are decided, implementation pending (ADR-018 amendment
+2026-12-04, ADR-028 Decision 20).
+
 Each kind of class has one form. The lazy runtime is owned by
 [ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
 the service-operation catalogue by
@@ -105,9 +108,9 @@ the service-operation catalogue by
 | ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- |
 | Namespace part (`c`, `t`, `p`, `u`)   | Plain class, with no state and no metaclass                        | Inheriting a model, protocol or ABC; declaring a field        |
 | Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
-| Model and service                     | Derive from `m.BaseModel`; may inherit lower layers                | An own metaclass                                              |
+| Model and service                     | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers | An own metaclass                       |
 | Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
-| Service operation                     | Public method with `h.handler(command=<model>)`                    | Static spec, name convention, `getattr` by name               |
+| Service operation                     | Public method with `h.handler(command=<model>)`, `h.handler(command=None, default=True)` when input-less, or `@h.query` when read-only | Static spec, name convention, `getattr` by name               |
 | Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
 
 ## Result flow

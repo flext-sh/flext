@@ -350,6 +350,7 @@ open. Where it differs from a bullet above, this subsection prevails.
 3. **Every base of a stand-in has metaclass `type`.** The runtime verifies it
    when it resolves the shared bases; a base with another metaclass fails there,
    by name.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 4. The bases of a stand-in are resolved at run time from its part's class
    statement and its module's import bindings, kept in memory: a base imported
    from a package resolves through that package's export; a base defined in
@@ -387,8 +388,8 @@ open. Where it differs from a bullet above, this subsection prevails.
    *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 7. **A published letter names its class, and a module-less ancestor is a
    package.** A base read through another package's letter
-   (`from flext_ldif import p`) resolves through that package's export under
-   rule 4, to the class the letter is bound to; a base read through
+   (`from flext_ldif import p`) resolves through that package's export to the
+   class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
    sub-packages receives its generated initializer, so `import scripts.hooks`
@@ -413,7 +414,10 @@ open. Where it differs from a bullet above, this subsection prevails.
   flext-infra carries the rejections of rule 5. The consumer proof is
   `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
-- **Status (2026-11-14): decided, implementation pending.** The runtime still
+  *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
+- **Status (2026-11-14): decided, implementation pending.**
+  *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
+  The runtime still
   carries the metaclass until flext-core lands rules 1 to 3 and 6; the generator
   lands rules 4 and 7 first, then 5. Until both are merged, a consumer that must
   stay green keeps the flext-infra revision it last generated with. An
@@ -443,7 +447,11 @@ this subsection prevails.
   decoding.
 - **Decision.**
   1. The facade root, already generated, is a lazy namespace at run time that
-     lists only its direct parts. Under `TYPE_CHECKING` it is the real class
+     lists only its direct parts, built with the metaclass
+     `FlextLazyNamespaceMeta(type)`. This supersedes the 2026-11-14 "Rejected"
+     bullet that ruled out a metaclass on the namespace and the model root;
+     the conflict that bullet describes is removed by item 4, which keeps a
+     single metaclass. Under `TYPE_CHECKING` it is the real class
      with the parts as bases; that is what Pyrefly reads.
   2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
      no `defer_lazy_bases`.
@@ -479,14 +487,22 @@ this subsection prevails.
 - **Rejected.** Scanning raw `.pyc` bytes, measured at 809 ms for 179 names.
   Importing part by part, also measured, imports parts the caller never uses.
 - **Acceptance.** Counters that do not vary with host load, not wall time:
-  stand-ins built = 0; parts imported = parts used; parts decoded under the
-  ceiling measured when the flext-core runtime lands. The baseline is
+  stand-ins built = 0; parts imported = parts used; parts decoded never
+  exceed the parts in the C3 chain up to and including the owner (measured
+  reference: 226 of 725 for `flext-infra --help`, 511 of 1,128 for
+  `ai-hub --help`); parts imported equal the owners of the names actually used.
+  A test asserts that bound. The baseline is
   flext-core `lazy.discovery_stats`, recorded by
   `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
-  one utility access imports 1 part module and builds 18 more. Public tests
-  cover composition with no load, a first use that loads only the owner, an
-  absent name, instance access, nested and generic models, a PEP 695 part, a
-  member added after generation, and parity with the real inheritance order.
+  one utility access imports 1 part module and builds 18 more. Planned
+  acceptance coverage, to be delivered with the runtime (flext-core PR #845):
+  public tests for composition with no load, a first use that loads only the
+  owner, an absent name, instance access, nested and generic models, a PEP 695
+  part, a member added after generation, and parity with the real inheritance
+  order; a class mixing a facade with a Pydantic model composes through the
+  single metaclass. Namespace parts are plain classes (no Protocol, ABC or own
+  metaclass); a part or root mixing Protocol, ABC or its own metaclass is
+  unsupported and rejected by the gate.
 - **Status (2026-12-04): decided, implementation pending.** Order: flext-infra
   rope rules in detection mode; authored code corrected through `make mod`;
   the flext-core runtime added beside the current path; one generator template
