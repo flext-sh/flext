@@ -5,6 +5,7 @@
 - [Aliases](#aliases)
 - [Public capabilities](#public-capabilities)
 - [Imports and family composition](#imports-and-family-composition)
+  - [Strict composition standard](#strict-composition-standard)
 - [Result flow](#result-flow)
 - [Settings](#settings)
 - [Configuration sources](#configuration-sources)
@@ -92,6 +93,22 @@ Lazy export means resolving an attribute when requested, through PEP 562. It doe
 make Python imports asynchronous. A bare successful package import is insufficient to
 prove the deferred exports work: acceptance must resolve the consumed symbols and
 exercise their public behavior in a fresh process.
+
+### Strict composition standard
+
+Each kind of class has one form. The lazy runtime is owned by
+[ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
+the service-operation catalogue by
+[ADR-028 Decision 20](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
+
+| Kind                                  | Form                                                               | Prohibited                                                    |
+| ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Namespace part (`c`, `t`, `p`, `u`)   | Plain class, with no state and no metaclass                        | Inheriting a model, protocol or ABC; declaring a field        |
+| Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
+| Model and service                     | Derive from `m.BaseModel`; may inherit lower layers                | An own metaclass                                              |
+| Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
+| Service operation                     | Public method with `h.handler(command=<model>)`                    | Static spec, name convention, `getattr` by name               |
+| Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
 
 ## Result flow
 

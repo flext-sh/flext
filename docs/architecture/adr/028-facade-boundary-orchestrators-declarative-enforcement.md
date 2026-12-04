@@ -28,6 +28,7 @@
   - [Decision 17](#decision-17)
   - [Decision 18](#decision-18)
   - [Decision 19](#decision-19)
+  - [Decision 20](#decision-20)
 - [Bidirectional Traceability](#bidirectional-traceability)
 - [Definitions](#definitions)
 - [Enforcement](#enforcement)
@@ -41,7 +42,8 @@
   equality, Decisions 15–19), the 2026-10-26 artifact-only fixture contract
   (Decision 6), and the 2026-10-28 engine-law amendments under campaign
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
-  interpreter law, Decision 18 fix-form mandate)
+  interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
+  service-operation catalogue (Decision 20)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -900,6 +902,45 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        relocation stage to the family that owns its runtime kind, and every consumer is
        rewired in every repository.
 
+### Decision 20
+
+**Amendment 2026-12-04 — two-level service-operation catalogue** (operator decision
+of 2026-12-04; epic `flext-v4rtx`, bead `flext-6fekf`). Verbatim: "A cli tem que usar os
+handlers de services que exportam modelos pydantic direto das classes de serviços que
+montam os comandos e parâmetros, e isso tem que ser usado para outras formas de acesso
+no futuro como tudo e web e resto, por isso tem que ser totalmente ca/di desacoplado."
+Translated: the CLI uses the service handlers, which export Pydantic models straight from
+the service classes that build the commands and parameters; the same must serve other
+access forms later, such as TUI (typed "tudo") and web, so it is fully decoupled by
+CA/DI.
+
+1. **One transport-neutral port.** `u.service_operations` returns
+   `p.ServiceOperation` entries whose request model comes from
+   `h.handler(command=...)`. [ADR-019 Decision](019-service-contract-ports-operations.md#decision)
+   items 4 and 5 own the operation contract; this decision makes that catalogue the
+   only source of every surface.
+2. **Surfaces are adapters.** CLI, TUI and web read the catalogue and keep no
+   command, route or option list of their own. The adapters are the ones
+   [ADR-019 Decision](019-service-contract-ports-operations.md#decision) item 5 owns:
+   `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
+   and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
+   only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
+   which stays the deprecated pass-through that item 5 describes until they land.
+3. **Listing level.** Operation names and summaries are read by decoding the service
+   class, without importing the service. Measured in ai-hub: 96 service classes and
+   386 public functions in 23 ms, with 0 modules imported. Importing the same classes
+   costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.
+4. **Execution level.** The invoked verb imports only its own service class and
+   resolves its request model through the handler.
+5. **Every service operation declares `h.handler(command=<model>)`.** Static route
+   specs, model lookup by name convention and `getattr`-by-name dispatch are
+   prohibited.
+
+The listing level decodes classes as the lazy runtime does:
+[ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).
+Status (2026-12-04): decided, implementation pending; the rope rule
+`service-operation-declares-handler` applies item 5 through `make mod`.
+
 ## Bidirectional Traceability
 
 Each accepted decision links to its nearest workspace declaration and subproject
@@ -919,6 +960,7 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
+| [20 — two-level service-operation catalogue](#decision-20)         | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment bead `flext-6fekf`                                                                                                                                                                                                                                                                                                        |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
 ## Definitions
