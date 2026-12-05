@@ -142,9 +142,9 @@ Application and orchestration code should target:
 
 ### FlextRuntime retirement target
 
-- Status: **Migration target**. Preserve consumed signatures until the governed
-  consumer census reaches zero under
-  [ADR-028 Decision 7](adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+- Status: **Migration target**. Consumed signatures follow
+  [ADR-028 Decision 7 item 1](adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
+  a deprecated pass-through for at most one week, every use fixed immediately.
   The public `u` utility facade remains an owner; it is not the retired runtime class.
 - Ownership migration:
   - value and container normalization → `u` (`FlextUtilities`) and native Pydantic v2 serialization

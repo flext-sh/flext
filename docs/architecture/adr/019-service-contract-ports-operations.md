@@ -55,8 +55,9 @@
 - **Amendment, 2026-10-24 (operator orders):** Decision 5 becomes the single transport
   contract (CLI, HTTP, Singer) derived from core operations. Decision 6 follows the
   ruling "core = composition root without a locator". Decision 13 is new. Old public
-  signatures follow the deprecated-signature window (root `AGENTS.md`, tracker memory
-  `operator-ruling-2026-10-24-deprecated-signature-window`).
+  signatures follow the deprecated-signature window owned by
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  (at most one week, every use fixed immediately).
 - **Amendment, 2026-11-19 (operator decision): a transport route binds to its owning
   service.** Decision 6's "a transport receives the composed facade, never resolves
   services by name" is replaced for command transports. Measured in ai-hub: every

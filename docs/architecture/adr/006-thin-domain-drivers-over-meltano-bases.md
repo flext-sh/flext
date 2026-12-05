@@ -305,7 +305,8 @@ data, never machinery. New inviolable rules (bind every `flext-(tap|target|dbt)-
     2026-10-24): `<pkg>.api:main`, declared as `main = cli.entry(<facade>)`; the
     meltano base drives `singer_sdk` through `Tap.invoke`/`Target.invoke`, discovery
     and sync, never through Click `main()`. `<pkg>.cli:main` and `Service().cli_main`
-    stay as deprecated pass-throughs until their census reaches zero.
+    stay as deprecated pass-throughs for at most one week, every use fixed
+    immediately (ADR-028 Decision 7 item 1).
 
 **Pilot result (flext-tap-ldap):** src 3276 → 914 LOC (−72%); deleted
 
