@@ -43,7 +43,8 @@
   (Decision 6), and the 2026-10-28 engine-law amendments under campaign
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
   interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
-  service-operation catalogue (Decision 20)
+  service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
+  no-exception amendment (Decision 20)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -205,7 +206,7 @@ only while the pytester plugin is active.
   consumer/rule/template closure migration resumes in the same campaign, and
   `VariadicTuple`/`Pair`/`Triple`/`Quad`/`Quint` carry no restoration — they
   continue through the deprecated-signature window to zero. Each wrapper's
-  removal closes only when its census reaches zero, external consumers
+  removal follows the one-week bound of Decision 7 item 1, external consumers
   included.
 
   Modernizing `typing.List` or `typing.Dict` preserves the concrete native
@@ -238,9 +239,12 @@ only while the pytester plugin is active.
 ```text
 The marked declaration does not fail CI. Every remaining use of it does: type
 checkers report deprecated use as an error, and that report is the census. The
-rewire is applied by rule in each consumer's wave. The pass-through is deleted when
-the census reaches zero, external projects included (bead `flext-1engx.11`). An
-unmarked old path, or a zero-use marked path still present, is a defect. Current
+rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for external
+projects). Operator order 2026-12-05, which makes this item the owner of the general
+rule: a marked pass-through or deprecated path lives at most one week after it lands
+and is deleted when the week ends. Every reported use is fixed immediately. An
+exception exists only when the operator documents and authorizes it. An unmarked
+old path, or a marked path past its week, is a defect. Current
 state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
 corrected under bead `flext-xws5d`.
 ```
@@ -761,8 +765,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
        finding in its consumer, rewire in waves through `make mod`, and deletion
-       when the census reaches zero. No dual fallback; an unmarked old path is
-       a defect.
+       at most one week after the route lands (Decision 7 item 1). No dual
+       fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
        equivalent is reported as blocked on a named rope capability and stays
        untouched until the operator rules — it never silently keeps an
@@ -925,7 +929,8 @@ CA/DI.
    `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
    and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
    only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
-   which stays the deprecated pass-through that item 5 describes until they land.
+   which stays the deprecated pass-through that item 5 describes, bounded by the
+   one-week rule of [Decision 7](#decision-7) item 1.
 3. **Listing level.** Operation names and summaries are read by decoding the service
    class, without importing the service. Measured in ai-hub: 96 service classes and
    386 public functions in 23 ms, with 0 modules imported. Importing the same classes
@@ -976,18 +981,13 @@ every Python feature:
    signature validity, request-model resolution) are checked only by the execution
    level.
 10. **No exceptions, one-week transition at most.** Every FLEXT-based project
-    adapts to items 5-9 and to the ADR-018 refusal rule (operator order of
-    2026-12-05). A replaced interface or a newly enforced standard may emit a
-    `DeprecationWarning` for at most one week after it lands; every warning found
-    is corrected at its source immediately, and the deprecated path is removed when
-    the week ends. This applies to every interface use and every standard
-    enforcement. An exception exists only when the operator authorizes it
-    explicitly and it is documented here.
+    adapts to items 5-9 and to the ADR-018 refusal rule under the general rule of
+    [Decision 7](#decision-7) item 1 (operator order of 2026-12-05).
 
-Status (2026-12-05): items 1, 3, 5 (catalogue port), 6-9 in implementation on
-flext-core PR #846 (`flext-8ljsv`); items 2 and 4 belong to E8 (`aihub-xjxdi`);
-the rope rule `service-operation-declares-handler` (E2b, `flext-8r791`) applies
-item 5 through `make mod`.
+Status (2026-12-05): item 1 exists in code; items 6-9 in implementation on
+flext-core PR #846 (`flext-8ljsv`); runtime defects in `flext-qhekj`; items 2 and 4
+belong to E8 (`aihub-xjxdi`); the rope rule `service-operation-declares-handler`
+(`flext-8r791`) applies item 5 through `make mod`; item 10 applies from 2026-12-05.
 
 ## Bidirectional Traceability
 

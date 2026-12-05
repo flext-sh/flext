@@ -494,8 +494,9 @@ this subsection prevails.
   A test asserts that bound. The baseline is
   flext-core `lazy.discovery_stats`, recorded by
   `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
-  one utility access imports 1 part module and builds 18 more. Planned
-  acceptance coverage, to be delivered with the runtime (flext-core PR #845):
+  one utility access imports 1 part module and builds 18 more. The runtime
+  merged in flext-core PR #845; the acceptance tests listed here that are not
+  yet in place are owed under `flext-qhekj`:
   public tests for composition with no load, a first use that loads only the
   owner, an absent name, instance access, nested and generic models, a PEP 695
   part, a member added after generation, and parity with the real inheritance
@@ -511,6 +512,8 @@ this subsection prevails.
   failure as a fallback signal. The cache stores the answer per class and name,
   including for classes whose descendants declare parts, and declaring parts
   invalidates the cached answers and misses of the class and its descendants.
+  Every FLEXT-based project adapts; see
+  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
 - **Status (2026-12-05).** The runtime is merged on flext-core `0.12.0-dev`
   (PR #845) and is not yet used by generated code. An independent review of it
   found 16 defects, among them the fallback that imports every part, failures
@@ -522,8 +525,10 @@ this subsection prevails.
   detection mode (`flext-l7lyh`, `flext-8r791`); authored code corrected through
   `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
   propagation flext-core, flext-cli, flext-infra, other members, ai-hub,
-  external consumers (`flext-r01ic`); the stand-in bridge removed at zero uses
-  (`flext-lkj3c`); strict counter gate (`flext-jedsn`).
+  external consumers (`flext-r01ic`); the stand-in bridge removed (`flext-lkj3c`)
+  under the one-week rule of
+  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  after the generator stops emitting stand-ins; strict counter gate (`flext-jedsn`).
   The service-operation catalogue is [ADR-028 Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
 ##### Structure of every facade letter (amended 2026-11-12)
