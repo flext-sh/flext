@@ -357,7 +357,9 @@ path; migration to rope-only is in progress and tracked by beads `mro-wkii.4`,
   (`get_scope`/`get_defined_names`/`get_attributes`/`get_superclasses`/`PyName`).
   `import ast`, `ast.parse`, `ast.walk`, `ast.Module`, and
   `PyModule.get_ast()`/`walk_ast_nodes` are deprecated in the static enforcement path
-  and will be exterminated as detectors migrate to rope primitives. One shared
+  and follow the one-week bound of
+  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
+  every use is fixed immediately and the old path is deleted. One shared
   `rope_project` per run serves both detection and fix.
 
 ## Consequences

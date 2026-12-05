@@ -64,8 +64,9 @@ profile's value across the fleet. Release notes per cycle live under `docs/relea
   the workspace's release readiness.
 - **Private modules** (`_*/*`) and generated surfaces are not covered by any
   compatibility guarantee and may change at any commit.
-- **No parallel old+new surfaces**: a replaced API is removed in the same cycle, not
-  deprecated-and-kept; consumers are migrated in the same change.
+- **No parallel old+new surfaces**: a replaced interface may survive as a marked
+  pass-through for at most one week, every use is fixed immediately, then it is deleted
+  ([ADR-028 Decision 7](./architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)).
 
 ## Development status
 

@@ -513,7 +513,7 @@ this subsection prevails.
   including for classes whose descendants declare parts, and declaring parts
   invalidates the cached answers and misses of the class and its descendants.
   Every FLEXT-based project adapts; see
-  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   and
   [Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 - **Status (2026-12-05).** The runtime is merged on flext-core `0.12.0-dev`

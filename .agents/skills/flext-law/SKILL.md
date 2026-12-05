@@ -138,8 +138,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
   `operator-ruling-2026-10-24-deprecated-signature-window`). It stays a marked
   pass-through to its new owner for at most one week after landing, every use is
   fixed immediately, and it is then deleted unless the operator documents and
-  authorizes an exception (ADR-028 Decision 7 item 1). This window is the route to zero compatibility code, not an alias
-  exception.
+  authorizes an exception (ADR-028 Decision 7 item 1). This window is the route to
+  zero compatibility code, not an alias exception.
   The operator's 2026-10-28 generic-typing-wrapper cutover in that same ADR requires
   complete consumer, rule and documentation migration for retired generic wrappers;
   preserve domain aliases and native collection semantics rather than restoring
