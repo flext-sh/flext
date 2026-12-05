@@ -167,7 +167,8 @@ Superseded engine routes follow the workspace's deprecated-signature window:
 a typed warning marks the route (`compat: <route> -> <new owner>; fix:
 <rewire>`), every use is reported as a finding in the consumer (the census),
 rewires land in waves through `make mod`, and the route is deleted at most one
-week after it lands, with every reported use fixed immediately
+week after it lands, with every reported use fixed immediately; an exception exists
+only when the operator documents and authorizes it
 ([ADR-028 Decision 7](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)).
 Detection without a fix form is a rule defect.
 

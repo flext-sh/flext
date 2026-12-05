@@ -66,7 +66,9 @@ profile's value across the fleet. Release notes per cycle live under `docs/relea
   compatibility guarantee and may change at any commit.
 - **No parallel old+new surfaces**: a replaced interface may survive as a marked
   pass-through for at most one week, every use is fixed immediately, then it is deleted
-  ([ADR-028 Decision 7](./architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)).
+  ([ADR-028 Decision 7 item 1](./architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7));
+  an exception exists only when the operator documents and authorizes it. This rule
+  prevails over any longer window in this policy (operator decision 2026-12-05).
 
 ## Development status
 
