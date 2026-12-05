@@ -141,7 +141,8 @@ src/<package>/
    creation; `model_rebuild` is forbidden); dependencies as
    `name: t.Port[p.<Ns>.<Port>] = m.Field(exclude=True, description=…)` with a plain
    Protocol class (before S1, annotate with `p.<Ns>.<Port>` and the same `m.Field`);
-   each public method is an operation
+   each operation is a public method declared with `h.handler` or `h.query`
+   (ADR-028 Decision 20 item 7),
    `def verb(self, request: p.<Ns>.<Req>) -> p.Result[p.<Ns>.<Res>]` with a one-line
    docstring; no global `settings`/`config` reads, no other service's `fetch_global()`.
 5. **Adapters** in `adapters/`: implement the ports with the project's owned libraries

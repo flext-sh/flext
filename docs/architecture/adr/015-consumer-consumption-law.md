@@ -150,8 +150,9 @@ measured reality and integrated code.
 
 Zero residue follows
 [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
-deprecated signatures disappear after their complete consumer census reaches zero,
-without breaking active consumers.
+a deprecated signature lives at most one week after its replacement lands; every
+consumer use, external ones included, is fixed immediately, and the signature is
+deleted when the week ends.
 
 ## Anti-Hardcode Law (Binding)
 

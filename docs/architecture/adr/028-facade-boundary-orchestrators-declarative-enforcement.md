@@ -43,7 +43,8 @@
   (Decision 6), and the 2026-10-28 engine-law amendments under campaign
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
   interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
-  service-operation catalogue (Decision 20)
+  service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
+  one-week amendment (Decisions 7 and 20; exceptions only when the operator documents and authorizes them)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -199,13 +200,13 @@ only while the pytester plugin is active.
   `MappingKV`, `SequenceOf`, `StrMapping` and siblings while their complete
   consumer closure had not migrated, breaking non-migrated siblings fleet-wide;
   the tree was repaired fix-forward by restoring those domain aliases in
-  `flext-core/src/flext_core/_typings/base.py` until the consumer migration
-  completes. The restoration is a managed transition, not a cancellation of
+  `flext-core/src/flext_core/_typings/base.py`, bounded by Decision 7 item 1 (at
+  most one week, every use fixed immediately, then deleted). The restoration is a managed transition, not a cancellation of
   this decision: native collection annotations remain the target contract, the
   consumer/rule/template closure migration resumes in the same campaign, and
   `VariadicTuple`/`Pair`/`Triple`/`Quad`/`Quint` carry no restoration — they
   continue through the deprecated-signature window to zero. Each wrapper's
-  removal closes only when its census reaches zero, external consumers
+  removal follows the one-week bound of Decision 7 item 1, external consumers
   included.
 
   Modernizing `typing.List` or `typing.Dict` preserves the concrete native
@@ -235,15 +236,21 @@ only while the pytester plugin is active.
     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
 
-```text
-The marked declaration does not fail CI. Every remaining use of it does: type
-checkers report deprecated use as an error, and that report is the census. The
-rewire is applied by rule in each consumer's wave. The pass-through is deleted when
-the census reaches zero, external projects included (bead `flext-1engx.11`). An
-unmarked old path, or a zero-use marked path still present, is a defect. Current
-state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
-corrected under bead `flext-xws5d`.
-```
+     The marked declaration does not fail CI. Every remaining use of it does: type
+     checkers report deprecated use as an error, and that report is the census. The
+     rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for
+     external projects), and every use is fixed immediately within the one-week
+     window (Decision 7 item 1).
+
+     Operator order 2026-12-05 makes this item the owner of the general rule. It
+     applies to every interface use and every standard enforcement: a replaced
+     interface, a marked pass-through or a newly enforced standard may emit a
+     `DeprecationWarning` for at most one week after it lands, and the old path is
+     deleted when the week ends. Every warning or reported use is fixed immediately.
+     An exception exists only when the operator documents and authorizes it. An
+     unmarked old path, or a marked path past its week, is a defect. Current state:
+     rule `report-compat-deprecated-marker.yml` still flags declarations; it is
+     corrected under bead `flext-xws5d`.
 
 ### Decision 8
 
@@ -760,9 +767,10 @@ owner places imports; parallel placement routes are deleted in the same cutover.
      - **Superseded routes use the deprecated-signature window** (Decision 7):
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
-       finding in its consumer, rewire in waves through `make mod`, and deletion
-       when the census reaches zero. No dual fallback; an unmarked old path is
-       a defect.
+       finding in its consumer, rewire in waves through `make mod` with every use
+       fixed immediately within the one-week window, and deletion
+       at most one week after the route lands (Decision 7 item 1). No dual
+       fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
        equivalent is reported as blocked on a named rope capability and stays
        untouched until the operator rules — it never silently keeps an
@@ -788,8 +796,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        rope-over-rope wrapper census. Beads `flext-u9h2i` (rope-only cutover)
        under campaign `flext-pipol` record execution truth in waves —
        deprecation marks and census, rewire, green infra, members one at a time
-       under `make mod` as the sole correction authority, deletion at census
-       zero. The Beads track that work; they do not establish acceptance.
+       under `make mod` as the sole correction authority, deletion at most one
+       week after the mark lands (Decision 7 item 1). The Beads track that work;
+       they do not establish acceptance.
      - Numbered inheritance fragments implementing the same capability do not gain
        artificial responsibilities to evade a destination collision. Their methods
        consolidate at one implementation owner while the public facade retains its
@@ -925,7 +934,8 @@ CA/DI.
    `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
    and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
    only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
-   which stays the deprecated pass-through that item 5 describes until they land.
+   which stays the deprecated pass-through that item 5 describes, bounded by the
+   one-week rule of [Decision 7](#decision-7) item 1.
 3. **Listing level.** Operation names and summaries are read by decoding the service
    class, without importing the service. Measured in ai-hub: 96 service classes and
    386 public functions in 23 ms, with 0 modules imported. Importing the same classes
@@ -940,8 +950,53 @@ CA/DI.
 
 The listing level decodes classes as the lazy runtime does:
 [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).
-Status (2026-12-04): decided, implementation pending; the rope rule
-`service-operation-declares-handler` applies item 5 through `make mod`.
+
+**Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
+order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
+reviews found Python forms in which a decoded listing silently differs from
+`u.service_operations`. The listing therefore proves the shape instead of following
+every Python feature:
+
+6. **Public entry.** `u.service_operation_listing(module, qualname)` returns
+   `m.ServiceOperationListing` entries (name, public name, summary), sorted by name,
+   for the class at `module`/`qualname`. It imports no module of the service class
+   or of its bases below the service root; package `__init__` modules and the
+   service root module may load.
+7. **Only handler-declared methods are operations.** A method is exposed by any
+   surface (CLI, TUI, web, listing and execution level alike) only when it is a
+   public `def` decorated with `h.handler(...)` or `h.query`, identified by its
+   defining module and name. Without that declaration a method is not an
+   operation and is never exposed; `u.service_operations` follows the same rule.
+   Accepted class shape: plain class statements whose bases resolve through a
+   `from` import, a single module alias or a package lazy export map, with every
+   class-body binding unconditional.
+8. **Everything else is refused.** A shape the decoder cannot prove raises
+   `TypeError` from `c.ERR_SERVICE_LISTING_UNDECODABLE`, chained to its cause and
+   naming the class, member and reason; operations that the execution level rejects
+   (missing docstring, `async`, generic) raise `c.ERR_SERVICE_OPERATION`, and a class
+   without operations raises `c.ERR_SERVICE_NO_OPERATIONS`. Refused forms include:
+   conditional or deleted class-body bindings, dynamic namespace writes, calls in the
+   class body other than decorator applications, undeclared or locally defined
+   decorators, class decorators, module-level mutation of a class in the chain,
+   `__init_subclass__` or `__set_name__` below the root, star imports, and a
+   module-level name bound more than once.
+9. **Parity is a test gate.** A test over every service class of the project asserts
+   that the listing equals `u.service_operations` or raises the typed error; a silent
+   difference fails the gate. Rules that need the live signature (sibling collision,
+   signature validity, request-model resolution) are checked only by the execution
+   level.
+10. **One-week transition at most; exceptions only by the operator.** Every
+    FLEXT-based project adapts to items 5-9 and to
+    [the ADR-018 refusal rule](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04)
+    under the general rule of [Decision 7](#decision-7) item 1 (operator order of
+    2026-12-05); an exception exists only when the operator documents and
+    authorizes it, per Decision 7 item 1.
+
+Status (2026-12-05): item 1 exists in code; items 6-9 in implementation on
+flext-core PR #846 (`flext-8ljsv`); runtime defects in `flext-qhekj`; items 2 and 4
+belong to E8 (`aihub-xjxdi`); the rope rule `service-operation-declares-handler`
+(`flext-8r791`) will detect item 5 violations, first in detection mode, and
+`make mod` applies the correction (`flext-mrzzz`); item 10 applies from 2026-12-05.
 
 ## Bidirectional Traceability
 
@@ -962,7 +1017,8 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — two-level service-operation catalogue](#decision-20)         | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment bead `flext-6fekf`                                                                                                                                                                                                                                                                                                        |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
 ## Definitions
@@ -1027,7 +1083,7 @@ All in flext-infra's declarative catalog, propagated to every consumer:
   biblioteca"): `ban-library-named-facade-member` flags a facade member whose name
   starts with an installed third-party distribution (`rope_*`, `Pytest*`), not a
   capability prefix (`git_`, `refactor_`, `workspace_`). The renames are mass-applied
-  through a deprecated-signature window.
+  through a deprecated-signature window (at most one week, Decision 7 item 1).
 
 The catalog follows one rule per law (operator order 2026-10-25). Facts that vary per
 package, letter or library become the values of one document (`constraints` regex,
