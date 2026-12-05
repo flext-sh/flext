@@ -528,9 +528,9 @@ this subsection prevails.
   `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
   propagation flext-core, flext-cli, flext-infra, other members, ai-hub,
   external consumers (`flext-r01ic`); the stand-in bridge removed (`flext-lkj3c`)
-  under the one-week rule of
-  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
-  after the generator stops emitting stand-ins; strict counter gate (`flext-jedsn`).
+  at most one week after the single generator template (`flext-j56gi`) lands,
+  under [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7);
+  strict counter gate (`flext-jedsn`).
   The service-operation catalogue is [ADR-028 Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
 ##### Structure of every facade letter (amended 2026-11-12)
