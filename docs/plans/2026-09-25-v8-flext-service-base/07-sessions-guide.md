@@ -144,7 +144,8 @@ src/<package>/
    each public method is an operation
    `def verb(self, request: p.<Ns>.<Req>) -> p.Result[p.<Ns>.<Res>]` with a one-line
    docstring; no global `settings`/`config` reads, no other service's `fetch_global()`.
-   Superseded by ADR-028 Decision 20 item 7: only methods declared with `h.handler` or `h.query` are operations.
+   Superseded by ADR-028 Decision 20 item 7: only methods declared with
+   `h.handler` or `h.query` are operations.
 5. **Adapters** in `adapters/`: implement the ports with the project's owned libraries
    (tier-whitelist); receive settings through the constructor; no I/O at construction.
 6. **Root (`api.py`):** `class Flext<X>(<services>)` as the MRO facade and

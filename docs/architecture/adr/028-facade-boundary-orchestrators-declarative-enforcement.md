@@ -44,7 +44,7 @@
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
   interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
   service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
-  no-exception amendment (Decision 20)
+  no-exception amendment (Decisions 7 and 20)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -236,18 +236,20 @@ only while the pytester plugin is active.
     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
 
-```text
-The marked declaration does not fail CI. Every remaining use of it does: type
-checkers report deprecated use as an error, and that report is the census. The
-rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for external
-projects). Operator order 2026-12-05, which makes this item the owner of the general
-rule: a marked pass-through or deprecated path lives at most one week after it lands
-and is deleted when the week ends. Every reported use is fixed immediately. An
-exception exists only when the operator documents and authorizes it. An unmarked
-old path, or a marked path past its week, is a defect. Current
-state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
-corrected under bead `flext-xws5d`.
-```
+    The marked declaration does not fail CI. Every remaining use of it does: type
+    checkers report deprecated use as an error, and that report is the census. The
+    rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for
+    external projects).
+
+    Operator order 2026-12-05 makes this item the owner of the general rule. It
+    applies to every interface use and every standard enforcement: a replaced
+    interface, a marked pass-through or a newly enforced standard may emit a
+    `DeprecationWarning` for at most one week after it lands, and the old path is
+    deleted when the week ends. Every warning or reported use is fixed immediately.
+    An exception exists only when the operator documents and authorizes it. An
+    unmarked old path, or a marked path past its week, is a defect. Current state:
+    rule `report-compat-deprecated-marker.yml` still flags declarations; it is
+    corrected under bead `flext-xws5d`.
 
 ### Decision 8
 
@@ -792,8 +794,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        rope-over-rope wrapper census. Beads `flext-u9h2i` (rope-only cutover)
        under campaign `flext-pipol` record execution truth in waves —
        deprecation marks and census, rewire, green infra, members one at a time
-       under `make mod` as the sole correction authority, deletion at census
-       zero. The Beads track that work; they do not establish acceptance.
+       under `make mod` as the sole correction authority, deletion at most one
+       week after the mark lands (Decision 7 item 1). The Beads track that work; they do not establish acceptance.
      - Numbered inheritance fragments implementing the same capability do not gain
        artificial responsibilities to evade a destination collision. Their methods
        consolidate at one implementation owner while the public facade retains its
@@ -987,7 +989,8 @@ every Python feature:
 Status (2026-12-05): item 1 exists in code; items 6-9 in implementation on
 flext-core PR #846 (`flext-8ljsv`); runtime defects in `flext-qhekj`; items 2 and 4
 belong to E8 (`aihub-xjxdi`); the rope rule `service-operation-declares-handler`
-(`flext-8r791`) applies item 5 through `make mod`; item 10 applies from 2026-12-05.
+(`flext-8r791`) will detect item 5 violations, first in detection mode, and
+`make mod` applies the correction (`flext-mrzzz`); item 10 applies from 2026-12-05.
 
 ## Bidirectional Traceability
 

@@ -371,9 +371,10 @@ second lazy loader to accommodate a move. The Core bootstrap target consolidates
 the numbered implementation in the existing `FlextLazy` owner while preserving
 consumed public signatures.
 
-Public signatures follow the ADR-028 Decision 7 migration window until the governed
-consumer census, including declared external consumers, reaches zero. Deleting a
-module before measuring its consumers does not retire its public contract.
+Public signatures follow ADR-028 Decision 7 item 1: a replaced signature may stay as
+a marked pass-through for at most one week after it lands, every reported use,
+including declared external consumers, is fixed immediately, and the pass-through is
+deleted when the week ends.
 
 ## Related
 
