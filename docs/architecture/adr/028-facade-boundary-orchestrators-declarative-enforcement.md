@@ -239,7 +239,8 @@ only while the pytester plugin is active.
      The marked declaration does not fail CI. Every remaining use of it does: type
      checkers report deprecated use as an error, and that report is the census. The
      rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for
-     external projects).
+     external projects), and every use is fixed immediately within the one-week
+     window (Decision 7 item 1).
 
      Operator order 2026-12-05 makes this item the owner of the general rule. It
      applies to every interface use and every standard enforcement: a replaced
@@ -766,7 +767,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
      - **Superseded routes use the deprecated-signature window** (Decision 7):
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
-       finding in its consumer, rewire in waves through `make mod`, and deletion
+       finding in its consumer, rewire in waves through `make mod` with every use
+       fixed immediately within the one-week window, and deletion
        at most one week after the route lands (Decision 7 item 1). No dual
        fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
@@ -983,9 +985,12 @@ every Python feature:
    difference fails the gate. Rules that need the live signature (sibling collision,
    signature validity, request-model resolution) are checked only by the execution
    level.
-10. **No exceptions, one-week transition at most.** Every FLEXT-based project
-    adapts to items 5-9 and to the ADR-018 refusal rule under the general rule of
-    [Decision 7](#decision-7) item 1 (operator order of 2026-12-05).
+10. **One-week transition at most; exceptions only by the operator.** Every
+    FLEXT-based project adapts to items 5-9 and to
+    [the ADR-018 refusal rule](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04)
+    under the general rule of [Decision 7](#decision-7) item 1 (operator order of
+    2026-12-05); an exception exists only when the operator documents and
+    authorizes it, per Decision 7 item 1.
 
 Status (2026-12-05): item 1 exists in code; items 6-9 in implementation on
 flext-core PR #846 (`flext-8ljsv`); runtime defects in `flext-qhekj`; items 2 and 4
@@ -1012,7 +1017,7 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — two-level service-operation catalogue](#decision-20)         | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment bead `flext-6fekf`                                                                                                                                                                                                                                                                                                        |
+| [20 — two-level service-operation catalogue](#decision-20)         | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                                        |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
 ## Definitions
