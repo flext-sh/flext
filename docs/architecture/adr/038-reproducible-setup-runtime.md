@@ -165,6 +165,12 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   proves from signed tags (`attest/gates/v4/<tree>/…`) that both gates passed
   clean on the pull request's merge tree. A tree without that proof fails; CI
   never executes the gates as a fallback.
+- Amended 2026-12-05 (operator order, host load fix, bead `flext-wjzzi`): the
+  hook runs the `make setup` row only when the commit changes a lock or a
+  dependency input (`uv.lock`, `mise.lock`, `pyproject.toml`, `.mise.toml`,
+  `.gitmodules`). Every other commit runs `make check` and `make tests` against
+  the environment already installed. A bare gitlink bump does not trigger setup:
+  locally the members are editable, so their source is already live.
 - The hook blocks on generation, format, fix, `ruff`, `pyrefly` and the
   incremental tests; CI only verifies their signed receipts.
 - Locally `make check` converges generation → fix → format to a fixed point that
