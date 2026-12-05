@@ -29,6 +29,7 @@ that the code, projections or runtime already follow it. Amends ADR-003, ADR-024
 ADR-030 and ADR-037 where stated below; those records carry a pointer here.
 
 Amended 2026-11-26 (decision 9): projections are independent of the checkout.
+Amended 2026-12-05 (decision 7): the hook's setup row is conditional (order 13).
 
 ## Operator orders (2026-11-26, translated from Portuguese)
 
@@ -57,10 +58,16 @@ Amended 2026-11-26 (decision 9): projections are independent of the checkout.
 11. "`check-full` and `tests-full` run only at my request; `make ci` does not exist
     in flext projects; the pre-commit hook must do the same thing as the GitHub
     CI, including running `make setup` of the workspace."
+    (Hook setup row superseded by order 13.)
 12. "`make mod` is for global adjustments and standardizations and must be used
     only at the request of the operator and of the plan; projects may declare
     other verbs and pre/post actions of the verbs through `custom.mk`, supported
     by config overrides."
+13. `operator-order-2026-12-05-hook-setup-only-on-dependency-change` (host load
+    fix, bead `flext-wjzzi`): supersedes order 11 for the hook's `make setup` row
+    only. The hook runs setup when a lock or setup input changes or when the
+    installed environment's fingerprint differs from the locks' (decision 7); CI
+    is unchanged.
 
 ## Context (measured 2026-11-26)
 
@@ -159,12 +166,30 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
 > Attestation amendment 2026-12-04: target contract; implementation tracked in
 > flext-7a8hs. Until it lands, CI keeps executing the gates.
 
-- The pre-commit hook runs `make setup`, `make check` and `make tests` on the
-  index tree and records one receipt per gate with that tree. CI on a pull
+- The pre-commit hook runs `make setup` (when decision-7 triggers below apply),
+  `make check` and `make tests` on the index tree and records one receipt per gate with that tree. CI on a pull
   request does not run these rows: it runs `make verify-attestation`, which
   proves from signed tags (`attest/gates/v4/<tree>/…`) that both gates passed
   clean on the pull request's merge tree. A tree without that proof fails; CI
   never executes the gates as a fallback.
+- Amended 2026-12-05 (operator order
+  `operator-order-2026-12-05-hook-setup-only-on-dependency-change`, host load fix,
+  bead `flext-wjzzi`; supersedes order 11 for the hook's setup row only): the hook
+  runs the `make setup` row only when the commit changes an input setup consumes:
+  `uv.lock`, `mise.lock`, `pyproject.toml`, `.mise.toml`, `.gitmodules`,
+  `flext-infra` `codegen.yaml` (`toolchain`, `mise_version`), the generated
+  `Makefile` and its source `Makefile.j2` and `tool_bootstrap_recipe.j2` (the
+  `setup` recipes), which acquire the official mise installer (decision 3), and
+  the project's `custom.mk` (included by the Makefile; its setup pre/post hooks
+  run inside setup). Other
+  files are omitted because setup never reads them. Every other commit runs
+  `make check` and `make tests` against the environment already installed.
+  `make upg` writes gitlinks and locks together, and a gitlink bump without its
+  lock change is refused by the sibling identity gate (decision 6).
+- Stale environment (target contract; implementation tracked in flext-43pl9): a
+  checkout, pull or rebase involves no commit, so the setup row also runs when the
+  fingerprint of the installed environment differs from the fingerprint of the
+  locks and setup inputs listed above.
 - The hook blocks on generation, format, fix, `ruff`, `pyrefly` and the
   incremental tests; CI only verifies their signed receipts.
 - Locally `make check` converges generation → fix → format to a fixed point that
