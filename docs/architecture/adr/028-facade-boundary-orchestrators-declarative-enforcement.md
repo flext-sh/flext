@@ -940,8 +940,54 @@ CA/DI.
 
 The listing level decodes classes as the lazy runtime does:
 [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).
-Status (2026-12-04): decided, implementation pending; the rope rule
-`service-operation-declares-handler` applies item 5 through `make mod`.
+
+**Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
+order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
+reviews found Python forms in which a decoded listing silently differs from
+`u.service_operations`. The listing therefore proves the shape instead of following
+every Python feature:
+
+6. **Public entry.** `u.service_operation_listing(module, qualname)` returns
+   `m.ServiceOperationListing` entries (name, public name, summary), sorted by name,
+   for the class at `module`/`qualname`. It imports no module of the service class
+   or of its bases below the service root; package `__init__` modules and the
+   service root module may load.
+7. **Only handler-declared methods are operations.** A method is exposed by any
+   surface (CLI, TUI, web, listing and execution level alike) only when it is a
+   public `def` decorated with `h.handler(...)` or `h.query`, identified by its
+   defining module and name. Without that declaration a method is not an
+   operation and is never exposed; `u.service_operations` follows the same rule.
+   Accepted class shape: plain class statements whose bases resolve through a
+   `from` import, a single module alias or a package lazy export map, with every
+   class-body binding unconditional.
+8. **Everything else is refused.** A shape the decoder cannot prove raises
+   `TypeError` from `c.ERR_SERVICE_LISTING_UNDECODABLE`, chained to its cause and
+   naming the class, member and reason; operations that the execution level rejects
+   (missing docstring, `async`, generic) raise `c.ERR_SERVICE_OPERATION`, and a class
+   without operations raises `c.ERR_SERVICE_NO_OPERATIONS`. Refused forms include:
+   conditional or deleted class-body bindings, dynamic namespace writes, calls in the
+   class body other than decorator applications, undeclared or locally defined
+   decorators, class decorators, module-level mutation of a class in the chain,
+   `__init_subclass__` or `__set_name__` below the root, star imports, and a
+   module-level name bound more than once.
+9. **Parity is a test gate.** A test over every service class of the project asserts
+   that the listing equals `u.service_operations` or raises the typed error; a silent
+   difference fails the gate. Rules that need the live signature (sibling collision,
+   signature validity, request-model resolution) are checked only by the execution
+   level.
+10. **No exceptions, one-week transition at most.** Every FLEXT-based project
+    adapts to items 5-9 and to the ADR-018 refusal rule (operator order of
+    2026-12-05). A replaced interface or a newly enforced standard may emit a
+    `DeprecationWarning` for at most one week after it lands; every warning found
+    is corrected at its source immediately, and the deprecated path is removed when
+    the week ends. This applies to every interface use and every standard
+    enforcement. An exception exists only when the operator authorizes it
+    explicitly and it is documented here.
+
+Status (2026-12-05): items 1, 3, 5 (catalogue port), 6-9 in implementation on
+flext-core PR #846 (`flext-8ljsv`); items 2 and 4 belong to E8 (`aihub-xjxdi`);
+the rope rule `service-operation-declares-handler` (E2b, `flext-8r791`) applies
+item 5 through `make mod`.
 
 ## Bidirectional Traceability
 

@@ -96,8 +96,11 @@ exercise their public behavior in a fresh process.
 
 ### Strict composition standard
 
-Status: these rules are decided, implementation pending (ADR-018 amendment
-2026-12-04, ADR-028 Decision 20).
+Status (2026-12-05): the lazy runtime is merged (flext-core #845) with open
+corrections (`flext-qhekj`); the operation listing is in implementation (flext-core
+#846, ADR-028 Decision 20 items 6-9: strict shape, typed refusal, parity gate); the
+generator, fleet propagation and the strict gate follow as `flext-j56gi`,
+`flext-r01ic` and `flext-jedsn`.
 
 Each kind of class has one form. The lazy runtime is owned by
 [ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
