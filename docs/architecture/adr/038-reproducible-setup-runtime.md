@@ -179,7 +179,7 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   `uv.lock`, `mise.lock`, `pyproject.toml`, `.mise.toml`, `.gitmodules`,
   `flext-infra` `codegen.yaml` (`toolchain`, `mise_version`), the generated
   `Makefile` and its source `Makefile.j2` and `tool_bootstrap_recipe.j2` (the
-  `setup` recipes), and the committed mise install script (decision 3). Other
+  `setup` recipes), which acquire the official mise installer (decision 3). Other
   files are omitted because setup never reads them. Every other commit runs
   `make check` and `make tests` against the environment already installed.
   `make upg` writes gitlinks and locks together, and a gitlink bump without its
