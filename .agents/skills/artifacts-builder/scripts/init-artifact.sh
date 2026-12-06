@@ -41,7 +41,7 @@ fi
 
 # Check if project name is provided
 if [[ -z "$1" ]]; then
-  echo "❌ Usage: ./create-react-shadcn-complete.sh <project-name>" >&2
+  echo "❌ Usage: ${0} <project-name>" >&2
   exit 1
 fi
 
