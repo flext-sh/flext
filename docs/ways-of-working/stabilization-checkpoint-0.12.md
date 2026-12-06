@@ -185,7 +185,7 @@ accumulate features on a branch far from integration.
 
 For each increment the coordinator verifies implementation, real runtime, the
 applicable lint, type, test, documentation and build gates, and required CI on
-the exact PR head. Land under the [Rig and Lane Contract](../../AGENTS.md#rig-and-lane-contract).
+the exact PR head. Land under the [Rig and Lane Contract](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#rig-and-lane-contract).
 Start the next increment after post-merge proof. Phase closure requires the
 canonical tracker.
 
@@ -198,7 +198,7 @@ the published integrated SHA as well.
    coordinator maintains dependencies, integration decisions, and the serialized window
    of generation, environment, and gates.
 2. Preserve WIP and review commits staged by explicit path. Reconcile superseded
-   tips under [fleet integration continuity](../../.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
+   tips under [fleet integration continuity](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
 3. Publish members before updating the root gitlinks. Push fast-forward; divergence
    requires absorption through merge and revalidation, never rebase or force-push.
 4. Revalidate gates, generation convergence, and runtime on the published integrated
