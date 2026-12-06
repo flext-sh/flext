@@ -134,14 +134,15 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    An operation declared below `FlextService`
    takes nothing or one structural request Protocol, returns `p.Result[...]` and
    has a docstring. Request-taking operations declare their concrete Pydantic input
-   model once with `@h.handler(command=m.Namespace.Request)`. The signature uses
-   `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
+   model once with `@h.handler(command=m.Namespace.Request)` for commands or
+   `@h.query(command=m.Namespace.Request)` for read-only queries. The signature
+   uses `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
    `u.service_operations(Service)` discovers the original callable and its model
    metadata lazily, without `eval` or class-creation checks. Missing, ambiguous or
    incompatible metadata fails; there is no fallback to concrete annotations.
-   Amendment 2026-10-24: an input-less operation declares its metadata
+   Amendment 2026-10-24: an input-less command declares its metadata
    (`@h.handler(command=None, options=m.DecoratorConfig(default=True))`);
-   `@h.query()` marks a read-only operation; `m.ServiceOperation` records
+   `@h.query()` declares an input-less read-only query; `m.ServiceOperation` records
    `public_name`, `kind`, `default` and the `output` type derived from
    `p.Result[X]`. The request Protocols are generated from
    the models by flext-infra, never hand-mirrored. The accepted 2026-10-28
