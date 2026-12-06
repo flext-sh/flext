@@ -1046,10 +1046,13 @@ CLI + pytest plugin, **never imported at runtime**.
     with stdlib `warnings.deprecated` (`compat: <old> -> <new owner>; fix: <rewire>`).
     Constants carry the equivalent PEP 593 marker (bead `flext-1engx.12`). The marked
     declaration never fails CI. Every use of it is reported and fails, and that report
-    is the census. Consumers are rewired by rule in their waves, and the pass-through
-    is deleted when the census reaches zero, external projects included. This is how
-    the zero-residue law is met, not an exception to it. An unmarked old path, or a
-    marked path with zero uses that is still in the tree, is a defect.
+    is the census. Owner: [ADR-028 Decision 7 item 1](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+    (operator order 2026-12-05): the pass-through, or any replaced interface or newly
+    enforced standard, may emit a `DeprecationWarning` for at most one week after it
+    lands; every warning or reported use, external projects included, is fixed
+    immediately, and the old path is deleted when the week ends. Exceptions exist only
+    when the operator documents and authorizes them. An unmarked old path, or a marked
+    path past its week, is a defect.
 
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
@@ -1180,7 +1183,8 @@ CLI + pytest plugin, **never imported at runtime**.
   transition under [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   (amended 2026-10-29): restored fix-forward because premature removal broke
   non-migrated consumers; native collection annotations remain the target, each
-  alias retires when its consumer census reaches zero. `VariadicTuple` and
+  alias follows ADR-028 Decision 7 item 1 (at most one week, every use fixed
+  immediately, then deleted). `VariadicTuple` and
   tuple-arity wrappers carry no restoration and continue through the
   deprecated-signature window.
 - **No owned typing stubs:** handwritten and generated first-party `.pyi`, custom

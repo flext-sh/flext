@@ -494,8 +494,9 @@ this subsection prevails.
   A test asserts that bound. The baseline is
   flext-core `lazy.discovery_stats`, recorded by
   `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
-  one utility access imports 1 part module and builds 18 more. Planned
-  acceptance coverage, to be delivered with the runtime (flext-core PR #845):
+  one utility access imports 1 part module and builds 18 more. The runtime
+  merged in flext-core PR #845; the acceptance tests listed here that are not
+  yet in place are owed under `flext-qhekj`:
   public tests for composition with no load, a first use that loads only the
   owner, an absent name, instance access, nested and generic models, a PEP 695
   part, a member added after generation, and parity with the real inheritance
@@ -503,11 +504,52 @@ this subsection prevails.
   single metaclass. Namespace parts are plain classes (no Protocol, ABC or own
   metaclass); a part or root mixing Protocol, ABC or its own metaclass is
   unsupported and rejected by the gate.
-- **Status (2026-12-04): decided, implementation pending.** Order: flext-infra
-  rope rules in detection mode; authored code corrected through `make mod`;
-  the flext-core runtime added beside the current path; one generator template
-  in flext-infra; propagation flext-core, flext-cli, flext-infra, other
-  members, ai-hub, external consumers; the stand-in bridge removed at zero uses.
+  Acceptance under `flext-qhekj` must also exercise an undecodable base and
+  class statement through namespace lookup, including `hasattr` and
+  `getattr(..., default)`. It must prove the named refusal, preserved original
+  cause and absence of unrelated part imports. A missing member may raise
+  `AttributeError`; a failed part must preserve the refusal below. Cache
+  acceptance must establish both a hit and a miss on a class and its
+  descendants, declare the parts, then prove fresh resolution from those
+  declarations. It must also cover a facade whose descendant already declares
+  parts. These criteria remain owed; this documentation update does not report
+  their execution.
+- **Refusal, never fallback (amendment 2026-12-05).** A part whose base or
+  statement cannot be decoded is refused with a named `TypeError`/`ImportError`
+  carrying the cause; the runtime never imports every part to resolve one name,
+  never turns a part failure into `AttributeError` (which `hasattr` and
+  `getattr(..., default)` would hide) and never returns `None` from a decode
+  failure as a fallback signal. The cache stores the answer per class and name,
+  including for classes whose descendants declare parts, and declaring parts
+  invalidates the cached answers and misses of the class and its descendants.
+  Every FLEXT-based project adapts; see
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  and
+  [Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
+- **Status (2026-12-06).** The lazy runtime merged into flext-core
+  `0.12.0-dev` in [PR #845](https://github.com/flext-sh/flext-core/pull/845).
+  The independent review recorded on 2026-12-05 found that generated code did
+  not yet use it and identified 16 defects, including the fallback that imports
+  every part, failures surfaced as `AttributeError`, caching skipped for
+  facades whose descendants declare parts, stale negative caches, decoding
+  past the owner and a missing lock. That review remains correction scope for
+  `flext-qhekj` before any generator or fleet step; this documentation update
+  neither re-counts nor closes its findings.
+  The service-operation listing (`flext-8ljsv`) merged in
+  [PR #846](https://github.com/flext-sh/flext-core/pull/846), commit
+  [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+  Its merge does not establish acceptance of the separate lazy-runtime
+  corrections, generator or fleet propagation.
+  Remaining order (epic `flext-v4rtx`): strict service-operation listing
+  completion and acceptance (`flext-8ljsv`, ADR-028 Decision 20 items 7-9);
+  runtime corrections (`flext-qhekj`); rope rules in
+  detection mode (`flext-l7lyh`, `flext-8r791`); authored code corrected through
+  `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
+  propagation flext-core, flext-cli, flext-infra, other members, ai-hub,
+  external consumers (`flext-r01ic`); the stand-in bridge removed (`flext-lkj3c`)
+  at most one week after the single generator template (`flext-j56gi`) lands,
+  under [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7);
+  strict counter gate (`flext-jedsn`).
   The service-operation catalogue is [ADR-028 Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
 ##### Structure of every facade letter (amended 2026-11-12)

@@ -96,8 +96,17 @@ exercise their public behavior in a fresh process.
 
 ### Strict composition standard
 
-Status: these rules are decided, implementation pending (ADR-018 amendment
-2026-12-04, ADR-028 Decision 20).
+Status (2026-12-06): the lazy runtime is merged
+([flext-core #845](https://github.com/flext-sh/flext-core/pull/845)), with
+corrections and acceptance still owed under `flext-qhekj`. The operation
+listing merged in
+[flext-core #846](https://github.com/flext-sh/flext-core/pull/846) at
+[`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+Its strict-shape, typed-refusal and parity acceptance remain owed under
+ADR-028 Decision 20 items 7-9. That merge also does not establish the lazy
+runtime's refusal, cause-preservation or descendant-cache acceptance. The
+generator, fleet propagation and strict gate remain the following stages
+under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
 
 Each kind of class has one form. The lazy runtime is owned by
 [ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
@@ -110,7 +119,7 @@ the service-operation catalogue by
 | Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
 | Model and service                     | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers | An own metaclass                       |
 | Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
-| Service operation                     | Public method with `h.handler(command=<model>)`, `h.handler(command=None, default=True)` when input-less, or `@h.query` when read-only | Static spec, name convention, `getattr` by name               |
+| Service operation                     | Public method with `h.handler(command=<model>)`, `h.handler(command=None, options=m.DecoratorConfig(default=True))` when input-less, or `@h.query()` when read-only | Static spec, name convention, `getattr` by name               |
 | Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
 
 ## Result flow
@@ -368,9 +377,13 @@ second lazy loader to accommodate a move. The Core bootstrap target consolidates
 the numbered implementation in the existing `FlextLazy` owner while preserving
 consumed public signatures.
 
-Public signatures follow the ADR-028 Decision 7 migration window until the governed
-consumer census, including declared external consumers, reaches zero. Deleting a
-module before measuring its consumers does not retire its public contract.
+Public signatures follow
+[ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
+a replaced signature may stay as a marked pass-through for at most one week
+after its marked transition lands. Every reported use, including declared
+external consumers, is fixed immediately, and the pass-through is deleted when
+the week ends. An exception exists only when the operator documents and
+authorizes it.
 
 ## Related
 
