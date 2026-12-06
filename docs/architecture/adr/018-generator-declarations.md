@@ -504,6 +504,16 @@ this subsection prevails.
   single metaclass. Namespace parts are plain classes (no Protocol, ABC or own
   metaclass); a part or root mixing Protocol, ABC or its own metaclass is
   unsupported and rejected by the gate.
+  Acceptance under `flext-qhekj` must also exercise an undecodable base and
+  class statement through namespace lookup, including `hasattr` and
+  `getattr(..., default)`. It must prove the named refusal, preserved original
+  cause and absence of unrelated part imports. A missing member may raise
+  `AttributeError`; a failed part must preserve the refusal below. Cache
+  acceptance must establish both a hit and a miss on a class and its
+  descendants, declare the parts, then prove fresh resolution from those
+  declarations. It must also cover a facade whose descendant already declares
+  parts. These criteria remain owed; this documentation update does not report
+  their execution.
 - **Refusal, never fallback (amendment 2026-12-05).** A part whose base or
   statement cannot be decoded is refused with a named `TypeError`/`ImportError`
   carrying the cause; the runtime never imports every part to resolve one name,
@@ -516,14 +526,22 @@ this subsection prevails.
   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   and
   [Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
-- **Status (2026-12-05).** The runtime is merged on flext-core `0.12.0-dev`
-  (PR #845) and is not yet used by generated code. An independent review of it
-  found 16 defects, among them the fallback that imports every part, failures
-  surfaced as `AttributeError`, caching skipped for facades whose descendants
-  declare parts, stale negative caches, decoding past the owner and a missing
-  lock; they are corrected forward in `flext-qhekj` before any generator or
-  fleet step. Remaining order (epic `flext-v4rtx`): service-operation listing
-  (`flext-8ljsv`, PR #846); runtime corrections (`flext-qhekj`); rope rules in
+- **Status (2026-12-06).** The lazy runtime merged into flext-core
+  `0.12.0-dev` in [PR #845](https://github.com/flext-sh/flext-core/pull/845).
+  The independent review recorded on 2026-12-05 found that generated code did
+  not yet use it and identified 16 defects, including the fallback that imports
+  every part, failures surfaced as `AttributeError`, caching skipped for
+  facades whose descendants declare parts, stale negative caches, decoding
+  past the owner and a missing lock. That review remains correction scope for
+  `flext-qhekj` before any generator or fleet step; this documentation update
+  neither re-counts nor closes its findings.
+  The service-operation listing (`flext-8ljsv`) merged in
+  [PR #846](https://github.com/flext-sh/flext-core/pull/846), commit
+  [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+  Its merge does not establish acceptance of the separate lazy-runtime
+  corrections, generator or fleet propagation.
+  Remaining order (epic `flext-v4rtx`): runtime corrections
+  (`flext-qhekj`); rope rules in
   detection mode (`flext-l7lyh`, `flext-8r791`); authored code corrected through
   `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
   propagation flext-core, flext-cli, flext-infra, other members, ai-hub,

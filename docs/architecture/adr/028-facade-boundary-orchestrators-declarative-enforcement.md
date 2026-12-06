@@ -44,7 +44,8 @@
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
   interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
   service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
-  one-week amendment (Decisions 7 and 20; exceptions only when the operator documents and authorizes them)
+  one-week amendment (Decisions 7 and 20; exceptions only when the operator
+  documents and authorizes them)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -200,9 +201,12 @@ only while the pytester plugin is active.
   `MappingKV`, `SequenceOf`, `StrMapping` and siblings while their complete
   consumer closure had not migrated, breaking non-migrated siblings fleet-wide;
   the tree was repaired fix-forward by restoring those domain aliases in
-  `flext-core/src/flext_core/_typings/base.py`, bounded by Decision 7 item 1 (at
-  most one week, every use fixed immediately, then deleted). The restoration is a managed transition, not a cancellation of
-  this decision: native collection annotations remain the target contract, the
+  `flext-core/src/flext_core/_typings/base.py`; their retirement follows
+  Decision 7 item 1. The 2026-10-29 date records the restoration; it does not
+  establish a per-alias replacement landing or deadline and grants no extension
+  to the one-week limit. The restoration is a managed transition, not a
+  cancellation of this decision: native collection annotations remain the target
+  contract, the
   consumer/rule/template closure migration resumes in the same campaign, and
   `VariadicTuple`/`Pair`/`Triple`/`Quad`/`Quint` carry no restoration — they
   continue through the deprecated-signature window to zero. Each wrapper's
@@ -245,12 +249,16 @@ only while the pytester plugin is active.
      Operator order 2026-12-05 makes this item the owner of the general rule. It
      applies to every interface use and every standard enforcement: a replaced
      interface, a marked pass-through or a newly enforced standard may emit a
-     `DeprecationWarning` for at most one week after it lands, and the old path is
-     deleted when the week ends. Every warning or reported use is fixed immediately.
-     An exception exists only when the operator documents and authorizes it. An
-     unmarked old path, or a marked path past its week, is a defect. Current state:
-     rule `report-compat-deprecated-marker.yml` still flags declarations; it is
-     corrected under bead `flext-xws5d`.
+     `DeprecationWarning` for at most one week after its marked transition lands.
+     That event is the landing of the replacement or enforcement change that
+     introduces the deprecation, not the original introduction of the old interface.
+     A documentation update or a new consumer census does not restart the window.
+     The old path is deleted when the week ends. Every warning or reported use is
+     fixed immediately; consumer waves do not postpone a reported use. An exception
+     exists only when the operator documents and authorizes it. An unmarked old
+     path, or a marked path past its week, is a defect. Current state: rule
+     `report-compat-deprecated-marker.yml` still flags declarations; it is corrected
+     under bead `flext-xws5d`.
 
 ### Decision 8
 
@@ -767,9 +775,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
      - **Superseded routes use the deprecated-signature window** (Decision 7):
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
-       finding in its consumer, rewire in waves through `make mod` with every use
-       fixed immediately within the one-week window, and deletion
-       at most one week after the route lands (Decision 7 item 1). No dual
+       finding in its consumer, and correction in consumer waves through `make mod`.
+       Every reported use is fixed immediately, and the route is deleted within
+       one week of its marked transition landing (Decision 7 item 1). No dual
        fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
        equivalent is reported as blocked on a named rope capability and stays
@@ -796,8 +804,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        rope-over-rope wrapper census. Beads `flext-u9h2i` (rope-only cutover)
        under campaign `flext-pipol` record execution truth in waves —
        deprecation marks and census, rewire, green infra, members one at a time
-       under `make mod` as the sole correction authority, deletion at most one
-       week after the mark lands (Decision 7 item 1). The Beads track that work;
+       under `make mod` as the sole correction authority, deletion within the
+       one-week window defined by Decision 7 item 1. The Beads track that work;
        they do not establish acceptance.
      - Numbered inheritance fragments implementing the same capability do not gain
        artificial responsibilities to evade a destination collision. Their methods
@@ -934,8 +942,8 @@ CA/DI.
    `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
    and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
    only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
-   which stays the deprecated pass-through that item 5 describes, bounded by the
-   one-week rule of [Decision 7](#decision-7) item 1.
+   whose replacement and marked transition follow ADR-019 item 5 and the one-week
+   rule of [Decision 7](#decision-7) item 1.
 3. **Listing level.** Operation names and summaries are read by decoding the service
    class, without importing the service. Measured in ai-hub: 96 service classes and
    386 public functions in 23 ms, with 0 modules imported. Importing the same classes
@@ -954,8 +962,8 @@ The listing level decodes classes as the lazy runtime does:
 **Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
 order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
 reviews found Python forms in which a decoded listing silently differs from
-`u.service_operations`. The listing therefore proves the shape instead of following
-every Python feature:
+`u.service_operations`. The accepted contract below requires the listing to prove
+the shape instead of following every Python feature:
 
 6. **Public entry.** `u.service_operation_listing(module, qualname)` returns
    `m.ServiceOperationListing` entries (name, public name, summary), sorted by name,
@@ -969,22 +977,29 @@ every Python feature:
    operation and is never exposed; `u.service_operations` follows the same rule.
    Accepted class shape: plain class statements whose bases resolve through a
    `from` import, a single module alias or a package lazy export map, with every
-   class-body binding unconditional.
+   class-body binding unconditional. Declarative `m.Field(...)` calls for service
+   ports remain part of this shape, as required by ADR-019 Decision 1. Passing an
+   adapter factory to `m.Field(default_factory=...)` is declarative; invoking that
+   factory in the class body is not.
 8. **Everything else is refused.** A shape the decoder cannot prove raises
-   `TypeError` from `c.ERR_SERVICE_LISTING_UNDECODABLE`, chained to its cause and
-   naming the class, member and reason; operations that the execution level rejects
-   (missing docstring, `async`, generic) raise `c.ERR_SERVICE_OPERATION`, and a class
-   without operations raises `c.ERR_SERVICE_NO_OPERATIONS`. Refused forms include:
-   conditional or deleted class-body bindings, dynamic namespace writes, calls in the
-   class body other than decorator applications, undeclared or locally defined
-   decorators, class decorators, module-level mutation of a class in the chain,
-   `__init_subclass__` or `__set_name__` below the root, star imports, and a
-   module-level name bound more than once.
+   `TypeError` with a message formatted from `c.ERR_SERVICE_LISTING_UNDECODABLE`,
+   naming the class, member and reason and chained to the original cause when one
+   exists. Operations that the execution level rejects (missing docstring, `async`
+   or generic methods) raise `TypeError` with a message formatted from
+   `c.ERR_SERVICE_OPERATION`; a class without operations raises `TypeError` with a
+   message formatted from `c.ERR_SERVICE_NO_OPERATIONS`. These constants are message
+   templates, not exception types. Refused forms include: conditional or deleted
+   class-body bindings, dynamic namespace writes, calls in the class body other than
+   decorator applications and the declarative `m.Field(...)` calls in item 7,
+   undeclared or locally defined decorators, class decorators, module-level mutation
+   of a class in the chain, `__init_subclass__` or `__set_name__` below the root,
+   star imports, and a module-level name bound more than once.
 9. **Parity is a test gate.** A test over every service class of the project asserts
-   that the listing equals `u.service_operations` or raises the typed error; a silent
-   difference fails the gate. Rules that need the live signature (sibling collision,
-   signature validity, request-model resolution) are checked only by the execution
-   level.
+   that the listing equals the `(name, public_name, summary)` projection of
+   `u.service_operations`, sorted by name, or raises the `TypeError` required by
+   item 8; a silent difference fails the gate. Rules that need the live signature
+   (sibling collision, signature validity, request-model resolution) are checked
+   only by the execution level.
 10. **One-week transition at most; exceptions only by the operator.** Every
     FLEXT-based project adapts to items 5-9 and to
     [the ADR-018 refusal rule](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04)
@@ -992,8 +1007,17 @@ every Python feature:
     2026-12-05); an exception exists only when the operator documents and
     authorizes it, per Decision 7 item 1.
 
-Status (2026-12-05): item 1 exists in code; items 6-9 in implementation on
-flext-core PR #846 (`flext-8ljsv`); runtime defects in `flext-qhekj`; items 2 and 4
+Status (2026-12-06): item 1's catalogue entry exists. Flext-core
+[PR #846](https://github.com/flext-sh/flext-core/pull/846) integrated item 6's
+listing entry at
+[`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+That merge does not complete the strict contract in items 7-9 (`flext-8ljsv`):
+the runtime still admits undecorated input-less methods and deleted class-body
+bindings; listing does not validate docstrings or async/generic method shape;
+and undecodable errors do not provide the required member/reason details.
+The fixture parity tests do not establish the gate over every service class of
+a project. These remain implementation obligations of the accepted contract.
+Runtime defects remain in `flext-qhekj`; items 2 and 4
 belong to E8 (`aihub-xjxdi`); the rope rule `service-operation-declares-handler`
 (`flext-8r791`) will detect item 5 violations, first in detection mode, and
 `make mod` applies the correction (`flext-mrzzz`); item 10 applies from 2026-12-05.

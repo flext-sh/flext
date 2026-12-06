@@ -165,9 +165,11 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     - Input is parsed once (`u.invoke_operation`), `--help` and schema rendering build no
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
-   `cli.service_routes` and the route models stay as deprecated pass-throughs for at
-   most one week after their replacement lands; every reported use is fixed
-   immediately ([ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)).
+   `cli.service_routes` and the route models follow
+   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+   Their one-week window starts when the replacement adapters land and introduce
+   their marked transition. Every reported use is fixed immediately. An exception
+   exists only when the operator documents and authorizes it.
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`

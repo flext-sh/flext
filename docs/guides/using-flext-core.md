@@ -96,11 +96,17 @@ exercise their public behavior in a fresh process.
 
 ### Strict composition standard
 
-Status (2026-12-05): the lazy runtime is merged (flext-core #845) with open
-corrections (`flext-qhekj`); the operation listing is in implementation (flext-core
-#846, ADR-028 Decision 20 items 6-9: strict shape, typed refusal, parity gate); the
-generator, fleet propagation and the strict gate follow as `flext-j56gi`,
-`flext-r01ic` and `flext-jedsn`.
+Status (2026-12-06): the lazy runtime is merged
+([flext-core #845](https://github.com/flext-sh/flext-core/pull/845)), with
+corrections and acceptance still owed under `flext-qhekj`. The operation
+listing merged in
+[flext-core #846](https://github.com/flext-sh/flext-core/pull/846) at
+[`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+Its strict-shape, typed-refusal and parity acceptance remain owed under
+ADR-028 Decision 20 items 7-9. That merge also does not establish the lazy
+runtime's refusal, cause-preservation or descendant-cache acceptance. The
+generator, fleet propagation and strict gate remain the following stages
+under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
 
 Each kind of class has one form. The lazy runtime is owned by
 [ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
@@ -371,10 +377,13 @@ second lazy loader to accommodate a move. The Core bootstrap target consolidates
 the numbered implementation in the existing `FlextLazy` owner while preserving
 consumed public signatures.
 
-Public signatures follow ADR-028 Decision 7 item 1: a replaced signature may stay as
-a marked pass-through for at most one week after it lands, every reported use,
-including declared external consumers, is fixed immediately, and the pass-through is
-deleted when the week ends.
+Public signatures follow
+[ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
+a replaced signature may stay as a marked pass-through for at most one week
+after its marked transition lands. Every reported use, including declared
+external consumers, is fixed immediately, and the pass-through is deleted when
+the week ends. An exception exists only when the operator documents and
+authorizes it.
 
 ## Related
 
