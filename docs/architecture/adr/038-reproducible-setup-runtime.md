@@ -189,8 +189,8 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   bump without its lock change.
 - Stale environment (target contract; implementation tracked in flext-43pl9): a
   checkout, pull or rebase involves no commit, so the setup row also runs when the
-  fingerprint of the installed environment (implementation pending) differs from the fingerprint of the locks and setup inputs listed
-  above.
+  fingerprint of the installed environment (implementation pending) differs from the
+  fingerprint of the locks and setup inputs listed above.
 - The hook blocks on generation, format, fix, `ruff`, `pyrefly` and the
   incremental tests; CI only verifies their signed receipts.
 - Locally `make check` converges generation → fix → format to a fixed point that
