@@ -173,7 +173,7 @@ run_cycle() {
     fi
     git commit -m "fix: apply validated flext-law sweep"
   fi
-  [ "${changed}" -eq 1 ] || return 0
+  [[ "${changed}" -eq 1 ]] || return 0
   return 0
 }
 
@@ -184,7 +184,7 @@ while true; do
   else
     log "cycle failed (workspace untouched); will retry next interval"
   fi
-  [ "${ONCE}" -eq 1 ] && break
+  [[ "${ONCE}" -eq 1 ]] && break
   log "sleeping ${INTERVAL}s until next cycle"
   sleep "${INTERVAL}"
 done
