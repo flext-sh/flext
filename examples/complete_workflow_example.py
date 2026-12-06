@@ -217,7 +217,7 @@ class FlextRootCompleteWorkflowExample:
 
             """
             if not stage_results:
-                return dict[str, t.Numeric]()
+                return {}
             total_items_processed = sum(r.items_processed for r in stage_results)
             total_items_succeeded = sum(r.items_succeeded for r in stage_results)
             total_processing_time = sum(r.processing_time for r in stage_results)
