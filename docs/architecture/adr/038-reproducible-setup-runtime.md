@@ -66,8 +66,8 @@ Amended 2026-12-05 (decision 7): the hook's setup row is conditional (order 13).
 13. `operator-order-2026-12-05-hook-setup-only-on-dependency-change` (host load
     fix, bead `flext-wjzzi`): supersedes order 11 for the hook's `make setup` row
     only. The hook runs setup when a lock or setup input changes or when the
-    installed environment's fingerprint differs from the locks' (decision 7); CI
-    is unchanged.
+    installed environment's fingerprint differs from the locks' (decision 7;
+    fingerprint implementation pending); CI is unchanged.
 
 ## Context (measured 2026-11-26)
 
@@ -184,12 +184,13 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   run inside setup). Other
   files are omitted because setup never reads them. Every other commit runs
   `make check` and `make tests` against the environment already installed.
-  `make upg` writes gitlinks and locks together, and a gitlink bump without its
-  lock change is refused by the sibling identity gate (decision 6).
+  `make upg` writes gitlinks and locks together; the target contract is that the
+  sibling identity gate (decision 6, implementation pending) refuses a gitlink
+  bump without its lock change.
 - Stale environment (target contract; implementation tracked in flext-43pl9): a
   checkout, pull or rebase involves no commit, so the setup row also runs when the
-  fingerprint of the installed environment differs from the fingerprint of the
-  locks and setup inputs listed above.
+  fingerprint of the installed environment (implementation pending) differs from the
+  fingerprint of the locks and setup inputs listed above.
 - The hook blocks on generation, format, fix, `ruff`, `pyrefly` and the
   incremental tests; CI only verifies their signed receipts.
 - Locally `make check` converges generation → fix → format to a fixed point that
