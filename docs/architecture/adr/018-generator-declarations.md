@@ -540,8 +540,9 @@ this subsection prevails.
   [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
   Its merge does not establish acceptance of the separate lazy-runtime
   corrections, generator or fleet propagation.
-  Remaining order (epic `flext-v4rtx`): runtime corrections
-  (`flext-qhekj`); rope rules in
+  Remaining order (epic `flext-v4rtx`): strict service-operation listing
+  completion and acceptance (`flext-8ljsv`, ADR-028 Decision 20 items 7-9);
+  runtime corrections (`flext-qhekj`); rope rules in
   detection mode (`flext-l7lyh`, `flext-8r791`); authored code corrected through
   `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
   propagation flext-core, flext-cli, flext-infra, other members, ai-hub,
