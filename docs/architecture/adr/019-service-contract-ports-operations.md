@@ -129,7 +129,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `unwrap()` chains the carried exception; the container rejects duplicate, empty and
    reserved registrations.
 4. **Operations are the API.** An operation is a public `def` decorated with
-   `h.handler(...)` or `h.query`; a method without that declaration is not an
+   `h.handler(...)` or `h.query(...)`; a method without that declaration is not an
    operation and is never exposed, in every project (operator decision 2026-12-05).
    An operation declared below `FlextService`
    takes nothing or one structural request Protocol, returns `p.Result[...]` and
@@ -140,9 +140,10 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    metadata lazily, without `eval` or class-creation checks. Missing, ambiguous or
    incompatible metadata fails; there is no fallback to concrete annotations.
    Amendment 2026-10-24: an input-less operation declares its metadata
-   (`@h.handler(command=None, default=True)`); `@h.query` marks a read-only
-   operation; `m.ServiceOperation` records `public_name`, `kind`, `default` and the
-   `output` type derived from `p.Result[X]`. The request Protocols are generated from
+   (`@h.handler(command=None, options=m.DecoratorConfig(default=True))`);
+   `@h.query()` marks a read-only operation; `m.ServiceOperation` records
+   `public_name`, `kind`, `default` and the `output` type derived from
+   `p.Result[X]`. The request Protocols are generated from
    the models by flext-infra, never hand-mirrored. The accepted 2026-10-28
    [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
    contract owns generation of the service's own structural callable surface and

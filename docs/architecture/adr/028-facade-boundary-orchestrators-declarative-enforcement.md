@@ -952,7 +952,8 @@ CA/DI.
    resolves its request model through the handler.
 5. **Every service operation declares its handler per ADR-019.** Request-taking
    operations declare `h.handler(command=<model>)`; input-less operations use
-   `h.handler(command=None, default=True)`; read-only operations use `@h.query`.
+   `h.handler(command=None, options=m.DecoratorConfig(default=True))`;
+   read-only operations use `@h.query()`.
    Static route specs, model lookup by name convention and `getattr`-by-name dispatch are
    prohibited.
 
@@ -972,7 +973,7 @@ the shape instead of following every Python feature:
    service root module may load.
 7. **Only handler-declared methods are operations.** A method is exposed by any
    surface (CLI, TUI, web, listing and execution level alike) only when it is a
-   public `def` decorated with `h.handler(...)` or `h.query`, identified by its
+   public `def` decorated with `h.handler(...)` or `h.query(...)`, identified by its
    defining module and name. Without that declaration a method is not an
    operation and is never exposed; `u.service_operations` follows the same rule.
    Accepted class shape: plain class statements whose bases resolve through a
@@ -1017,10 +1018,13 @@ bindings; listing does not validate docstrings or async/generic method shape;
 and undecodable errors do not provide the required member/reason details.
 The fixture parity tests do not establish the gate over every service class of
 a project. These remain implementation obligations of the accepted contract.
-Runtime defects remain in `flext-qhekj`; items 2 and 4
-belong to E8 (`aihub-xjxdi`); the rope rule `service-operation-declares-handler`
+Lazy-runtime correction and qualification remain tracked under `flext-qhekj`;
+items 2 and 4 belong to E8 (`aihub-xjxdi`); the rope rule
+`service-operation-declares-handler`
 (`flext-8r791`) will detect item 5 violations, first in detection mode, and
-`make mod` applies the correction (`flext-mrzzz`); item 10 applies from 2026-12-05.
+`make mod` applies the correction (`flext-mrzzz`). Item 10 records the policy
+adopted on 2026-12-05; each window follows the marked transition defined by
+Decision 7 item 1.
 
 ## Bidirectional Traceability
 
