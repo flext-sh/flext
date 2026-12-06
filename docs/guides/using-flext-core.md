@@ -119,7 +119,7 @@ the service-operation catalogue by
 | Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
 | Model and service                     | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers | An own metaclass                       |
 | Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
-| Service operation                     | Public method with `h.handler(command=<model>)`, `h.handler(command=None, options=m.DecoratorConfig(default=True))` when input-less, or `@h.query()` when read-only | Static spec, name convention, `getattr` by name               |
+| Service operation                     | Public method with `h.handler(command=<model>)` for commands with input, `h.handler(command=None, options=m.DecoratorConfig(default=True))` for input-less commands, `@h.query(command=<model>)` for queries with input, or `@h.query()` for input-less queries | Static spec, name convention, `getattr` by name               |
 | Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
 
 ## Result flow

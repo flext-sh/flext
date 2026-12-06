@@ -933,9 +933,10 @@ CA/DI.
 
 1. **One transport-neutral port.** `u.service_operations` returns
    `m.ServiceOperation` entries whose request model comes from
-   `h.handler(command=...)`. [ADR-019 Decision](019-service-contract-ports-operations.md#decision)
-   items 4 and 5 own the operation contract; this decision makes that catalogue the
-   only source of every surface.
+   `h.handler(command=...)` or `h.query(command=...)`.
+   [ADR-019 Decision](019-service-contract-ports-operations.md#decision) items 4
+   and 5 own the operation contract; this decision makes that catalogue the only
+   source of every surface.
 2. **Surfaces are adapters.** CLI, TUI and web read the catalogue and keep no
    command, route or option list of their own. The adapters are the ones
    [ADR-019 Decision](019-service-contract-ports-operations.md#decision) item 5 owns:
@@ -951,9 +952,10 @@ CA/DI.
 4. **Execution level.** The invoked verb imports only its own service class and
    resolves its request model through the handler.
 5. **Every service operation declares its handler per ADR-019.** Request-taking
-   operations declare `h.handler(command=<model>)`; input-less operations use
+   operations declare `h.handler(command=<model>)` for commands or
+   `h.query(command=<model>)` for read-only queries. Input-less commands use
    `h.handler(command=None, options=m.DecoratorConfig(default=True))`;
-   read-only operations use `@h.query()`.
+   input-less read-only queries use `@h.query()`.
    Static route specs, model lookup by name convention and `getattr`-by-name dispatch are
    prohibited.
 
