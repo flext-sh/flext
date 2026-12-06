@@ -1,18 +1,21 @@
 #!/bin/bash
+# Modifications copyright 2026 Datacosmos.
+# Modified 2026-12-06 by Marlon Costa <marlon.costa@datacosmos.com.br>.
+# SPDX-License-Identifier: Apache-2.0
 set -e
 
 echo "📦 Bundling React app to single HTML artifact..."
 
 # Check if we're in a project directory
-if [ ! -f "package.json" ]; then
-  echo "❌ Error: No package.json found. Run this script from your project root."
+if [[ ! -f "package.json" ]]; then
+  echo "❌ Error: No package.json found. Run this script from your project root." >&2
   exit 1
 fi
 
 # Check if index.html exists
-if [ ! -f "index.html" ]; then
-  echo "❌ Error: No index.html found in project root."
-  echo "   This script requires an index.html entry point."
+if [[ ! -f "index.html" ]]; then
+  echo "❌ Error: No index.html found in project root." >&2
+  echo "   This script requires an index.html entry point." >&2
   exit 1
 fi
 
@@ -21,7 +24,7 @@ echo "📦 Installing bundling dependencies..."
 pnpm add -D parcel @parcel/config-default parcel-resolver-tspaths html-inline
 
 # Create Parcel config with tspaths resolver
-if [ ! -f ".parcelrc" ]; then
+if [[ ! -f ".parcelrc" ]]; then
   echo "🔧 Creating Parcel configuration with path alias support..."
   cat > .parcelrc << 'EOF'
 {
