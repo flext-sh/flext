@@ -1,10 +1,10 @@
 """Demonstrate sequential workflow stages with parallel item processing.
 
-Validation, processing, analysis and aggregation pass their output to the next
-stage. The public result retains processed items in input order and summarizes
-stage timings and counts.
+Validation, processing and analysis pass their output to the next stage.
+The public result retains the aggregated items in input order and summarizes
+aggregate timing metrics and counts.
 
-Configuration is explicit. Validation records truthiness flags for id and name;
+Configuration is explicit. Validation records whether both id and name are truthy;
 scores and per-stage delays are illustrative. Worker and result-unwrapping exceptions
 remain visible to callers.
 

@@ -99,7 +99,7 @@ Runs validation, processing, analysis, and aggregation in sequence:
 
 - Explicit workflow construction and execution through `execute()`
 - Worker count, workflow identifier, and correlation metadata
-- Stage timings, counts, and an aggregated performance summary
+- Aggregate timing metrics, counts, and an aggregated performance summary
 - Processed items exposed alongside the existing summary fields
 
 Automatic source detection and dynamic builders are not implemented. The
