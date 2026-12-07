@@ -1,8 +1,8 @@
 """AdvancedProcessingExample - Advanced FLEXT Processing Example.
 
-This module provides an advanced example demonstrating FLEXT's parallel processing
-and pipeline capabilities for enterprise data integration. It showcases batch
-processing, parallel validation, and comprehensive analysis with performance metrics.
+This module demonstrates sequential batch validation, parallel item processing,
+and sequential result analysis through public FLEXT APIs. It retains validation
+and processing results alongside illustrative performance metrics.
 
 Scope: Demonstration of advanced processing patterns including ThreadPoolExecutor
 usage, pipeline execution, and result aggregation with modern FLEXT APIs.

@@ -139,6 +139,52 @@ class TestsFlextRootExamplesRuntime:
             tm.that(performance["total_items_succeeded"], eq=processed)
 
         @staticmethod
+        def test_complete_workflow_preserves_stage_payloads_and_order() -> None:
+            """Every stage consumes its predecessor's output in input order.
+
+            Raises:
+                TypeError: If processed items or their scores have invalid shapes.
+
+            """
+            items = (
+                {"id": "first", "name": "First"},
+                {"id": "second", "name": "Second"},
+            )
+            workflow = FlextRootCompleteWorkflowExample.WorkflowOrchestrator(
+                data=items,
+                workflow_settings={"max_workers": 2},
+            )
+
+            summary = workflow.execute().unwrap().content
+
+            tm.that(summary["workflow_status"], eq=c.Status.COMPLETED)
+            processed = summary["processed_items"]
+            if not isinstance(processed, list):
+                message = "processed items must be a list"
+                raise TypeError(message)
+            tm.that(len(processed), eq=len(items))
+            for original, processed_item in zip(items, processed, strict=True):
+                if not isinstance(processed_item, Mapping):
+                    message = "processed item must be a mapping"
+                    raise TypeError(message)
+                tm.that(processed_item["id"], eq=original["id"])
+                for flag in (
+                    "validated",
+                    "processed",
+                    "analyzed",
+                    "aggregated",
+                    "valid",
+                ):
+                    tm.ok(processed_item[flag] is True)
+                tm.ok(isinstance(processed_item["processed_at"], float))
+                complexity_score = processed_item["complexity_score"]
+                if not isinstance(complexity_score, float):
+                    message = "complexity score must be a float"
+                    raise TypeError(message)
+                tm.ok(complexity_score > 0)
+                tm.that(processed_item["final_score"], eq=complexity_score + 1.0)
+
+        @staticmethod
         def test_advanced_pipeline_executes_declared_stages() -> None:
             """Validation, processing and analysis consume the provided item.
 
