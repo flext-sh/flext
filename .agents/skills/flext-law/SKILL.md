@@ -7,7 +7,7 @@ description:
 
 # FLEXT Law
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -35,6 +35,11 @@ completion gates remain owned by:
 - `~/.agents/skills/agent-wide/verification/verification-loop/SKILL.md`
 
 Read those skills and root `AGENTS.md`; this file adds only FLEXT domain law.
+[ADR-001](../../../docs/architecture/adr/001-railway-oriented-programming.md#decision)
+owns the FLEXT application of the global error-handling law: API propagation,
+service/CLI handling and the required `u.Cli.logging` boundary. Apply its severity,
+recovery and provider-qualification contract; neither a warning label nor a failed
+Result selects process termination by itself.
 Before code changes, consult, align and adjust memory (tracker memories), `AGENTS.md`,
 docs, README, ADRs, rules, applicable local and global skills, Beads, approved
 plans and command contracts at their
@@ -386,7 +391,9 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   (`.map`, `.flat_map`, `.map_or`, `.unwrap_or`, `r.traverse`, `r.from_validation`,
   `r.create_from_callable`) and covariant `p.Result[Never]` failure constructors
   (`r.fail`, `r.fail_op`, `r.from_failure`) replace imperative `if res.failure: return ...`
-  ladders and local `outcome = r[T]` aliases through `railroad-result.yml`.
+  ladders and local `outcome = r[T]` aliases through `railroad-result.yml` only when
+  callback exceptions, failure metadata and effects remain equivalent under
+  ADR-001. Neither unconditional `unwrap()` nor a default may erase that contract.
 - Symbol placement and nesting are discovered from the live typed module path, native
   Rope bindings, scopes, declarations and MRO, and LSP references. Hand-maintained symbol/class mapping catalogs, copied
   path registries, inert entries, and review-only confidence lists are forbidden;
@@ -396,15 +403,18 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   belong to ai-hub. When ai-hub publishes commands, hooks, MCP routes, or `ai-hub-*`
   daemons, FLEXT may consume those public runtime protocols as optional enrichment; it
   never imports ai-hub or CRG as a library. An absent optional host runtime is not a
-  FLEXT error. Once an available integration is selected, its first failure remains
-  visible and is never normalized.
+  FLEXT error. Once an available integration is selected, its failure retains its
+  cause and native verdict. Only its responsible service/CLI boundary may apply
+  declared recovery under ADR-001.
 - A detection-only AST finding keeps the final gate red but never blocks safe actionable
   rewrites in the same `make mod` invocation. Apply the mechanical cut, perform the
   semantic rewire, delete the superseded owner, and repeat until both classes are zero.
   Never stop before apply merely because a later semantic finding still requires repair.
 - Long native phases emit causal progress at intervals below 60 seconds. Piping through
   `tail`, truncating/capping output, quiet flags, warning filters, and wrappers that
-  hide the first traceback are forbidden evidence paths.
+  discard the original cause, traceback or native diagnostics are forbidden
+  evidence paths. A concise CLI message retains those details in its diagnostic
+  log or receipt under ADR-001.
 - `flext-tests` owns reusable fixtures and behavior helpers. Packages consume them
   through public facades rather than creating local copies.
 - FLEXT tests exercise only the generated `tests` namespace and observable runtime
