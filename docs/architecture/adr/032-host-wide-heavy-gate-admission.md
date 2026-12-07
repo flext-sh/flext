@@ -209,17 +209,23 @@ this rule bounds when any verb may start and what each verb may use.
   `CHECK_PHASE=primary`, at most 2 workers) and exits 2 with the load, the
   limit and the override key. No wait and no retry: the queue above is the
   waiting owner.
-- **Run limits:** the kernel's cgroup v2 owns them. Every recipe and `$(shell)`
-  runs in a `systemd-run --user --scope` with `MemoryMax=<memory_limit_gb>` and
-  `CPUQuota=<max_processes>00%`, which bound the real memory and CPU of the whole
-  process tree. Nested Make and every child stay in the scope. The verb exports
+- **Run limits:** the kernel's cgroup v2 owns them. While the user's systemd
+  manager is reachable (`XDG_RUNTIME_DIR` and its bus), every recipe and
+  `$(shell)` runs in a `systemd-run --user --scope` with
+  `MemoryMax=<memory_limit_gb>` and `CPUQuota=<max_processes>00%`, which bound
+  the real memory and CPU of the whole process tree. Nested Make and every child
+  stay in the scope. Without the manager (container, VM sandbox or a session
+  outside `systemd-logind`) the recipes run unscoped under the caller's cgroup
+  (operator order 2026-12-07); a scope that was launched without its cap in
+  effect still stops the verb. The verb exports
   `PYTHON_CPU_COUNT=<max_processes>`, so Python worker pools size to the same
   CPUs.
 - **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
   entries, never local edits or environment bypasses. Fixtures created by the
   test fabric may declare `make.admission.host_load_gate: false` in their
   untracked `config/codegen.local.yaml`; refusal tests keep the gate enabled,
-  and CPU and memory run limits remain in force in both cases. The tracked
+  and CPU and memory run limits remain in force in both cases where the user's
+  systemd manager is available. The tracked
   project layer rejects `host_load_gate`.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
