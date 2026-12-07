@@ -1,6 +1,6 @@
 # Development Standards
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -17,11 +17,9 @@
 This standard summarizes the root `AGENTS.md` and branch-matched `flext-law`. Those
 authorities, the nearest package scope, and the active Bead own execution.
 
-Provider-neutral engineering law is owned by `~/agents/`, including its
-`engineering-core`, `production-readiness`, `living-documentation`, and
-`fix-forward-collaboration` rules. Installed and generated instructions consume
-that authority; they are not competing sources. External forks retain their
-upstream-specific architecture and delivery workflow.
+Provider-neutral engineering law is owned by `~/agents/rules/law.md`. Installed
+and generated instructions consume that authority; they are not competing sources.
+External forks retain their upstream-specific architecture and delivery workflow.
 
 ## Ownership and architecture
 
@@ -113,10 +111,13 @@ not establish a semantic move. Regeneration must not recreate the retired shape.
 
 ## Failure semantics
 
-The first exception, traceback, and causal non-zero exit propagate. Do not catch to
-normalize, retry, fall back, suppress, skip, or partially complete a failed operation.
-Warnings, missing tools, empty output, and stale generated files are red until their
-owner is corrected.
+[ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision) owns
+FLEXT API propagation, service/CLI handling, verified recovery, severity and the
+required `u.Cli.logging` boundary. Preserve the original cause, failure metadata,
+native diagnostics and gate verdicts. Missing tools, empty output and stale
+generated files are evaluated against the affected capability's contract; a
+warning label alone neither blocks the process nor proves safe continuation.
+Implement missing provider capabilities at their owner before claiming adoption.
 
 ## Tests
 
