@@ -1,5 +1,7 @@
 # ADR-024 — DI Config Contract: Self-Only Deltas over Derived Defaults
 
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -159,9 +161,25 @@ only version owners.
 | kind                                                        | native dependency and workspace-composition facts                                  | never                                      |
 | integration branch                                          | the repository itself; a composed member reads its parent's `.gitmodules` `branch` | only where it is the repository's own fact |
 
-Deleted as dead (no reader): `checkout`, `state`, `beads_server`, `docs_audit`,
-`integration.provider/organization/base_url`, `namespace_attribute`, `constant_name`,
-`repository_root_rel`, the exclusion `reason` field (the reason becomes a YAML comment).
+The accepted target lists these fields for retirement: `checkout`, `state`,
+`beads_server`, `docs_audit`, `integration.provider/organization/base_url`,
+`namespace_attribute`, `constant_name`, `repository_root_rel`, and the exclusion
+`reason` field (the reason becomes a YAML comment).
+
+**Implementation status (2026-12-07):** this list is a retirement target, not
+evidence that every field has no live consumer. The workspace currently pins
+`flext-infra` at `86d1dd78abb041843b793e708fef768b58de05a8`. At that revision,
+`Infra.codegen.repository.docs_audit` remains consumed: the
+[workspace detector](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/workspace/detector.py)
+passes it to the render context, the
+[documentation policy template](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
+renders `docs/docs_config.json`, and the
+[auditor checks](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/docs/_auditor/checks.py)
+read that policy through `docs_audit_policy`. The
+[troubleshooting guide](../../guides/troubleshooting.md#documentation-failures)
+documents this current path. Its retirement still requires consumer migration and
+verification; this status correction changes neither the accepted target nor its
+pending acceptance.
 
 ### Commented-defaults generator
 
