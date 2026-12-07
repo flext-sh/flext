@@ -56,15 +56,18 @@ command in the header; never patch those projections.
 For a docs audit failure, remove the invalid command or test-double example at the
 canonical root source. Do not add an allowlist or weaken the audit.
 
-The generator template defines default lexical rules. Repository-specific audit data
-belongs to `Infra.codegen.repository.docs_audit` in the composed `config/codegen.yaml`
-policy. Both render into each repository's `docs/docs_config.json`. Placeholder
-patterns recognize unfinished markers such as TODO followed by a colon while
-ordinary prose remains valid. A dated document that records a real machine path may
-be listed by its exact Markdown path under that policy's `historical_evidence_files`;
-a directory prefix does not exempt later documents. Add only files whose observed
-path is necessary to preserve the historical record, then run `make check` to
-regenerate the projection.
+The current pinned Infra configuration still consumes
+`Infra.codegen.repository.docs_audit`, as recorded in
+[ADR-024's implementation status](../architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md#fact-owners).
+The packaged `codegen.yaml` catalog supplies defaults; repository
+`config/codegen.yaml` files declare only their own deltas. The generator template
+adds lexical defaults and renders the composed policy into `docs/docs_config.json`.
+Placeholder patterns recognize unfinished markers such as TODO followed by a colon
+while ordinary prose remains valid. A dated document that records a real machine
+path may be listed by its exact Markdown path under that policy's
+`historical_evidence_files`; a directory prefix does not exempt later documents.
+Add only files whose observed path is necessary to preserve the historical record,
+then run `make check` to regenerate the projection.
 
 ## Test failures
 
