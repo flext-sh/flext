@@ -1,6 +1,6 @@
 # ADR-001: Railway-Oriented Programming with `r[T]`
 
-<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -14,7 +14,11 @@
 
 <!-- TOC END -->
 
-**Status**: Accepted **Reviewed**: 2026-12-07
+**Status**: Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
+
+**Amendment status**: ACCEPTED TARGET for error boundaries and logging
+
+**Reviewed**: 2026-12-07
 
 The `r[T]` contract is implemented. The error-boundary and logging amendment below
 requires provider and consumer runtime qualification before implementation is
@@ -38,10 +42,12 @@ This means:
 - success and failure paths stay visible at the call site
 
 **FLEXT error boundaries and logging.** Provider-neutral policy remains owned by
-`~/agents/`: [law 8](https://github.com/datacosmos-br/agents/blob/dev/rules/law.md)
-and [expected errors](https://github.com/datacosmos-br/agents/blob/dev/rules/runtime/expected-errors.md).
-This ADR owns their FLEXT Result, service/CLI and logging contract. AI Hub retains
-ownership of installed governance projections.
+`~/agents/`, and its current law retains precedence. The reviewed sources for
+this amendment are [law 8](https://github.com/datacosmos-br/agents/blob/664c2c3cba535805955b2f353ff98d0a22048cc9/rules/law.md)
+and [expected errors](https://github.com/datacosmos-br/agents/blob/664c2c3cba535805955b2f353ff98d0a22048cc9/rules/runtime/expected-errors.md).
+These snapshots record review evidence, not a second policy owner. This ADR owns
+the FLEXT Result, service/CLI and logging contract. AI Hub retains ownership of
+installed governance projections.
 
 The service or CLI boundary that owns the affected operation interprets known and
 expected conditions, selects only recovery declared by its domain policy, and

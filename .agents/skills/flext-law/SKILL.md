@@ -7,7 +7,7 @@ description:
 
 # FLEXT Law
 
-<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -413,8 +413,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
 - Long native phases emit causal progress at intervals below 60 seconds. Piping through
   `tail`, truncating/capping output, quiet flags, warning filters, and wrappers that
   discard the original cause, traceback or native diagnostics are forbidden
-  evidence paths. A concise CLI message retains those details in its diagnostic
-  log or receipt under ADR-001.
+  evidence paths. The diagnostic log or receipt retains those details alongside
+  a concise CLI message under ADR-001.
 - `flext-tests` owns reusable fixtures and behavior helpers. Packages consume them
   through public facades rather than creating local copies.
 - FLEXT tests exercise only the generated `tests` namespace and observable runtime
