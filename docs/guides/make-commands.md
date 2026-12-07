@@ -1,6 +1,6 @@
 # FLEXT Make Commands
 
-<!-- Revision 2026-11-29.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -93,11 +93,12 @@ After each bounded repair, prove complete consumer rewiring, removal of the old
 route and net-negative simplification of redundant implementation without reduced
 functionality. No duplicate engine, fallback, shim, suppression or weakened
 configuration is acceptance. Apply global `make-check` and `verification-loop`:
-record command, CWD, exit, scope and original receipt; exercise the public runtime,
-run applicable lint/type/test/docs gates and prove that repeated local `make check`
-leaves generation, repair and formatting at a fixed point on the unchanged candidate.
-Later edits invalidate overlapping evidence. Root-only checks are not fleet proof;
-failures and unexecuted gates remain explicit.
+record command, CWD, exit, scope and original receipt; exercise the public runtime
+and run applicable lint/type/test/docs gates. Run local `make check` once per slice;
+its internal convergence establishes the fixed point for generation, repair and
+formatting. Rerun after a causal repair or changed inputs, not as a separate
+unchanged-input proof run. Later edits invalidate overlapping evidence.
+Root-only checks are not fleet proof; failures and unexecuted gates remain explicit.
 
 ## Canonical workflow
 

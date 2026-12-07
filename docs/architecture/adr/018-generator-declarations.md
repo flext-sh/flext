@@ -215,6 +215,9 @@ the xlsx and docx libraries, and every other part, load only on use
 (`operator-ruling-2026-10-02-lazy-heavy-capabilities`). There is one rule and no
 declaration.
 
+*Superseded on 2026-12-04: the stand-in bullets below give way to
+[lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
+
 - Evidence (2026-11-13): only 9 flext-infra initializers carried deferred members
   and no other package had any, so the first read of `m` loaded the whole composed
   tree: about 2,400 modules and 8 s of process CPU for `ai-hub --help`.
@@ -336,21 +339,25 @@ open. Where it differs from a bullet above, this subsection prevails.
    `ABCMeta` resolving an abstract method a part implements, or Pydantic reading
    `model_config` or a field that shadows a part member. The load is correct,
    not free, and the acceptance tests name each of these cases.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 2. Stand-in members are resolved dynamically at run time. The member list
    lives only in memory: it is reused on later accesses and grows with each
    discovery, never starting over from zero. A member that does not exist in
    the code raises `AttributeError`, and resolving a member loads only what
    owns it. No member list is generated, persisted or kept between processes
    (`operator-decision-2026-11-15-standin-members-fully-dynamic`).
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 3. **Every base of a stand-in has metaclass `type`.** The runtime verifies it
    when it resolves the shared bases; a base with another metaclass fails there,
    by name.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 4. The bases of a stand-in are resolved at run time from its part's class
    statement and its module's import bindings, kept in memory: a base imported
    from a package resolves through that package's export; a base defined in
    the same module or imported by module path becomes its own in-memory
    stand-in. C3 reproduces the real MRO; nothing is flattened, and no base list
    is generated.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 5. **A part a stand-in cannot represent is rejected at generation** and
    corrected at its source. A stand-in carries no dunder of its class and is not
    the real class in the facade's MRO, so each of these would be lost or break
@@ -369,6 +376,7 @@ open. Where it differs from a bullet above, this subsection prevails.
    own import-time code reads loads during import. This includes the modules
    that supply dunder bindings such as `__version__` and the classes those
    modules import from the package.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 6. **A generator process uses the same dynamic stand-ins as any consumer.**
    The generator imports its own FLEXT packages
    (`flext_infra/codegen/lazy_init.py` imports the flext-infra facades, which
@@ -377,10 +385,11 @@ open. Where it differs from a bullet above, this subsection prevails.
    the part's own code at run time (rules 2 and 4): the initializer carries no
    member or base list. Each access loads only the part it needs. A name
    missing from the code or a part missing from the export map fails.
+   *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
 7. **A published letter names its class, and a module-less ancestor is a
    package.** A base read through another package's letter
-   (`from flext_ldif import p`) resolves through that package's export under
-   rule 4, to the class the letter is bound to; a base read through
+   (`from flext_ldif import p`) resolves through that package's export to the
+   class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
    sub-packages receives its generated initializer, so `import scripts.hooks`
@@ -405,7 +414,10 @@ open. Where it differs from a bullet above, this subsection prevails.
   flext-infra carries the rejections of rule 5. The consumer proof is
   `make check` followed by the fresh import of each regenerated member and of one
   external consumer.
-- **Status (2026-11-14): decided, implementation pending.** The runtime still
+  *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
+- **Status (2026-11-14): decided, implementation pending.**
+  *Superseded by [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04).*
+  The runtime still
   carries the metaclass until flext-core lands rules 1 to 3 and 6; the generator
   lands rules 4 and 7 first, then 5. Until both are merged, a consumer that must
   stay green keeps the flext-infra revision it last generated with. An
@@ -413,6 +425,132 @@ open. Where it differs from a bullet above, this subsection prevails.
   part methods with a zero-argument `super()`; none is deferred today, because
   their classes have third-party bases, and rule 5 rejects them once they would
   be. Beads: `flext-hj6q0` and its children.
+
+##### Lazy discovery on use (amended 2026-12-04)
+
+The operator approved this amendment on 2026-12-04 (epic `flext-v4rtx`, bead
+`flext-6fekf`). It retires the stand-in. Where it differs
+from the [deferred heavy capabilities](#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)
+text or the [stand-in composition law](#stand-in-composition-law-amended-2026-11-14),
+this subsection prevails.
+
+- **Evidence.** The facade builds a stand-in for every part and decodes the
+  members and bases of all of them (flext-core `flextlazy_exports.py` and
+  `flextlazy_bootstrap.py`). `flext-infra --help` builds 725 stand-ins and uses
+  59, in 0.48 s; `ai-hub --help` builds 1,128 and uses 124, in 0.79 s. Process
+  CPU on a host at load 20 to 48: `flext-infra --help` 0.72 s and 681 modules,
+  `ai-hub --help` 1.47 s and 1,054 modules, `ai-hub status --help` 1.76 s and
+  1,114 modules. The cost follows the installed code, not the verb called.
+  Lookup on miss with a cache on use existed in flext-core on 2026-11-13
+  (`91092cbc85`, `37ebd9f69c`). `2e12e6abe5` removed it on 2026-11-14 for the
+  metaclass conflict, and `bc793fa494` replaced it on 2026-11-15 with eager
+  decoding.
+- **Decision.**
+  1. The facade root, already generated, is a lazy namespace at run time that
+     lists only its direct parts, built with the metaclass
+     `FlextLazyNamespaceMeta(type)`. This supersedes the 2026-11-14 "Rejected"
+     bullet that ruled out a metaclass on the namespace and the model root;
+     the conflict that bullet describes is removed by item 4, which keeps a
+     single metaclass. Under `TYPE_CHECKING` it is the real class
+     with the parts as bases; that is what Pyrefly reads.
+  2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
+     no `defer_lazy_bases`.
+  3. A name is resolved on miss. The runtime decodes the class bodies of the
+     parts in inheritance order, stops at the owner, caches the answer in
+     memory and imports only the owner. Measured: 226 of 725 parts decoded for
+     `flext-infra --help` and 511 of 1,128 for `ai-hub --help`, at 0.3 to
+     0.5 ms per part. The operator accepted that cost on 2026-12-04.
+  4. One metaclass, `FlextModelMeta(ModelMetaclass, FlextLazyNamespaceMeta)`,
+     on `FlextModelsPydantic.BaseModel`, the single root of models and
+     services, lets a model or service inherit a facade. Higher layers inherit
+     `u`: that inheritance is law and does not change. While Pydantic builds a
+     class, no part is resolved. Probed against the real `FlextService`: a
+     service inheriting a 43-part namespace composes with 0 part modules
+     loaded, the first access loads 1, an absent name raises `AttributeError`,
+     and `model_fields` stays intact. The 3 fleet classes that join a facade
+     and a model (`FlextContext`, `FlextCliServiceBase`,
+     `FlextDbOracleServiceBase`) do not change; 11 external consumers
+     (2,061 files) have none.
+  5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
+     retired.
+- **Binding rules.**
+  - A class is consumed only through its package's generated lazy
+    `__init__`. Authored code never imports from a module file and never calls
+    `importlib` or `__import__`. The sole exception is the generated
+    initializers and the flext-core lazy modules. A data-driven load by name,
+    such as a plugin or the generator, goes through the flext-core lazy public
+    loader.
+  - `__init__.py`, the `TYPE_CHECKING` view and every flext-core lazy wiring
+    are generator output, with one template and no exception.
+- **Diamond.** Depth-first discovery differs from C3 only when two branches of
+  a diamond bind the same member. Generation rejects that case by name.
+- **Rejected.** Scanning raw `.pyc` bytes, measured at 809 ms for 179 names.
+  Importing part by part, also measured, imports parts the caller never uses.
+- **Acceptance.** Counters that do not vary with host load, not wall time:
+  stand-ins built = 0; parts imported = parts used; parts decoded never
+  exceed the parts in the C3 chain up to and including the owner (measured
+  reference: 226 of 725 for `flext-infra --help`, 511 of 1,128 for
+  `ai-hub --help`); parts imported equal the owners of the names actually used.
+  A test asserts that bound. The baseline is
+  flext-core `lazy.discovery_stats`, recorded by
+  `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
+  one utility access imports 1 part module and builds 18 more. The runtime
+  merged in flext-core PR #845; the acceptance tests listed here that are not
+  yet in place are owed under `flext-qhekj`:
+  public tests for composition with no load, a first use that loads only the
+  owner, an absent name, instance access, nested and generic models, a PEP 695
+  part, a member added after generation, and parity with the real inheritance
+  order; a class mixing a facade with a Pydantic model composes through the
+  single metaclass. Namespace parts are plain classes (no Protocol, ABC or own
+  metaclass); a part or root mixing Protocol, ABC or its own metaclass is
+  unsupported and rejected by the gate.
+  Acceptance under `flext-qhekj` must also exercise an undecodable base and
+  class statement through namespace lookup, including `hasattr` and
+  `getattr(..., default)`. It must prove the named refusal, preserved original
+  cause and absence of unrelated part imports. A missing member may raise
+  `AttributeError`; a failed part must preserve the refusal below. Cache
+  acceptance must establish both a hit and a miss on a class and its
+  descendants, declare the parts, then prove fresh resolution from those
+  declarations. It must also cover a facade whose descendant already declares
+  parts. These criteria remain owed; this documentation update does not report
+  their execution.
+- **Refusal, never fallback (amendment 2026-12-05).** A part whose base or
+  statement cannot be decoded is refused with a named `TypeError`/`ImportError`
+  carrying the cause; the runtime never imports every part to resolve one name,
+  never turns a part failure into `AttributeError` (which `hasattr` and
+  `getattr(..., default)` would hide) and never returns `None` from a decode
+  failure as a fallback signal. The cache stores the answer per class and name,
+  including for classes whose descendants declare parts, and declaring parts
+  invalidates the cached answers and misses of the class and its descendants.
+  Every FLEXT-based project adapts; see
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  and
+  [Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
+- **Status (2026-12-06).** The lazy runtime merged into flext-core
+  `0.12.0-dev` in [PR #845](https://github.com/flext-sh/flext-core/pull/845).
+  The independent review recorded on 2026-12-05 found that generated code did
+  not yet use it and identified 16 defects, including the fallback that imports
+  every part, failures surfaced as `AttributeError`, caching skipped for
+  facades whose descendants declare parts, stale negative caches, decoding
+  past the owner and a missing lock. That review remains correction scope for
+  `flext-qhekj` before any generator or fleet step; this documentation update
+  neither re-counts nor closes its findings.
+  The service-operation listing (`flext-8ljsv`) merged in
+  [PR #846](https://github.com/flext-sh/flext-core/pull/846), commit
+  [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+  Its merge does not establish acceptance of the separate lazy-runtime
+  corrections, generator or fleet propagation.
+  Remaining order (epic `flext-v4rtx`): strict service-operation listing
+  completion and acceptance (`flext-8ljsv`, ADR-028 Decision 20 items 7-9);
+  runtime corrections (`flext-qhekj`); rope rules in
+  detection mode (`flext-l7lyh`, `flext-8r791`); authored code corrected through
+  `make mod` (`flext-mrzzz`); one generator template (`flext-j56gi`);
+  propagation flext-core, flext-cli, flext-infra, other members, ai-hub,
+  external consumers (`flext-r01ic`); the stand-in bridge removed (`flext-lkj3c`)
+  at most one week after the single generator template (`flext-j56gi`) lands,
+  under [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7);
+  strict counter gate (`flext-jedsn`).
+  The service-operation catalogue is [ADR-028 Decision 20](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
 ##### Structure of every facade letter (amended 2026-11-12)
 

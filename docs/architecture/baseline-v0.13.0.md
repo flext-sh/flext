@@ -100,7 +100,7 @@ and acceptance evidence; this baseline does not supersede either.
 | `FlextSettings`   | `FlextSettings`   | `settings.py`                    | Typed configuration root                                  | `shared`, `build`, `add`, `load`                                                                                             | Keep and narrow                      |
 | `r`               | `r`               | `result.py`                      | Success and failure contract                              | existing result surface                                                                                                      | Keep                                 |
 | `e`               | none              | `exceptions.py`                  | Boundary exception classes (`ADR-028`)                    | error codes in `c`, structured payloads in `m`, expected errors in `r[T]`                                                    | Retire `e` single-letter alias       |
-| `FlextRuntime`    | none              | historical runtime owner         | Migrate to existing utility, model and composition owners | Governed by ADR-028 Decision 7                                                                                               | Retire after consumer migration      |
+| `FlextRuntime`    | none              | historical runtime owner         | Migrate to existing utility, model and composition owners | Governed by ADR-028 Decision 7                                                                                               | Retire: one-week rule (ADR-028 D7)   |
 | none              | `FlextDi`         | `di.py`                          | Bridge to `dependency_injector`                           | `build`, `add_service`, `add_factory`, `add_resource`, `bind_config`, `wire`, `unwire`                                       | Add                                  |
 | `FlextLogger`     | `FlextLogger`     | `logger.py`                      | Structured logging and context binding                    | `get`, `bind`, `unbind`, `scope`, `clear_scope`, `from_context`                                                              | Keep, move from `loggings.py`        |
 | `FlextContext`    | `FlextContext`    | `context.py`                     | Execution context only                                    | `get`, `set`, `has`, `remove`, `clear`, `clone`, `merge`, `export`, `get_meta`, `set_meta`                                   | Keep and narrow                      |
@@ -142,9 +142,9 @@ Application and orchestration code should target:
 
 ### FlextRuntime retirement target
 
-- Status: **Migration target**. Preserve consumed signatures until the governed
-  consumer census reaches zero under
-  [ADR-028 Decision 7](adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+- Status: **Migration target**. Consumed signatures follow
+  [ADR-028 Decision 7 item 1](adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
+  a deprecated pass-through for at most one week, every use fixed immediately.
   The public `u` utility facade remains an owner; it is not the retired runtime class.
 - Ownership migration:
   - value and container normalization → `u` (`FlextUtilities`) and native Pydantic v2 serialization

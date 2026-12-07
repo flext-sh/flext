@@ -55,8 +55,9 @@
 - **Amendment, 2026-10-24 (operator orders):** Decision 5 becomes the single transport
   contract (CLI, HTTP, Singer) derived from core operations. Decision 6 follows the
   ruling "core = composition root without a locator". Decision 13 is new. Old public
-  signatures follow the deprecated-signature window (root `AGENTS.md`, tracker memory
-  `operator-ruling-2026-10-24-deprecated-signature-window`).
+  signatures follow the deprecated-signature window owned by
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  (at most one week, every use fixed immediately).
 - **Amendment, 2026-11-19 (operator decision): a transport route binds to its owning
   service.** Decision 6's "a transport receives the composed facade, never resolves
   services by name" is replaced for command transports. Measured in ai-hub: every
@@ -127,18 +128,23 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `t.Port[p.X | None]`; validated construction replaces `model_copy(update=)`;
    `unwrap()` chains the carried exception; the container rejects duplicate, empty and
    reserved registrations.
-4. **Operations are the API.** A public instance method declared below `FlextService`
+4. **Operations are the API.** An operation is a public `def` decorated with
+   `h.handler(...)` or `h.query(...)`; a method without that declaration is not an
+   operation and is never exposed, in every project (operator decision 2026-12-05).
+   An operation declared below `FlextService`
    takes nothing or one structural request Protocol, returns `p.Result[...]` and
    has a docstring. Request-taking operations declare their concrete Pydantic input
-   model once with `@h.handler(command=m.Namespace.Request)`. The signature uses
-   `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
+   model once with `@h.handler(command=m.Namespace.Request)` for commands or
+   `@h.query(command=m.Namespace.Request)` for read-only queries. The signature
+   uses `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
    `u.service_operations(Service)` discovers the original callable and its model
    metadata lazily, without `eval` or class-creation checks. Missing, ambiguous or
    incompatible metadata fails; there is no fallback to concrete annotations.
-   Amendment 2026-10-24: an input-less operation may carry metadata
-   (`@h.handler(command=None, default=True)`); `@h.query` marks a read-only
-   operation; `m.ServiceOperation` records `public_name`, `kind`, `default` and the
-   `output` type derived from `p.Result[X]`. The request Protocols are generated from
+   Amendment 2026-10-24: an input-less command declares its metadata
+   (`@h.handler(command=None, options=m.DecoratorConfig(default=True))`);
+   `@h.query()` declares an input-less read-only query; `m.ServiceOperation` records
+   `public_name`, `kind`, `default` and the `output` type derived from
+   `p.Result[X]`. The request Protocols are generated from
    the models by flext-infra, never hand-mirrored. The accepted 2026-10-28
    [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
    contract owns generation of the service's own structural callable surface and
@@ -161,8 +167,11 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     - Input is parsed once (`u.invoke_operation`), `--help` and schema rendering build no
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
-   `cli.service_routes` and the route models stay as deprecated pass-throughs until
-   their census reaches zero.
+   `cli.service_routes` and the route models follow
+   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+   Their one-week window starts when the replacement adapters land and introduce
+   their marked transition. Every reported use is fixed immediately. An exception
+   exists only when the operator documents and authorizes it.
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`

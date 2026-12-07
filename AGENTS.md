@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -328,12 +328,18 @@ memory `operator-order-2026-11-14-architecture-change-admission`). Its FLEXT fac
 These operator standards govern every current and future internal project phase
 in this workspace and all member repositories. External project forks retain their
 upstream architecture and contribution contracts instead of internal FLEXT shape.
-These standards override conflicting completion shortcuts.
+These standards override conflicting completion shortcuts. Fallible operations apply
+[ADR-001](docs/architecture/adr/001-railway-oriented-programming.md#decision),
+the topic owner for FLEXT API propagation, service/CLI handling, severity, recovery
+and the required `u.Cli.logging` boundary. Its implementation gaps remain explicit;
+documentation alone establishes no runtime adoption.
 
-1. **Zero tolerance for defects.** Correct every known error, failure, warning,
-   violation, and pending issue in scope at its canonical owner. Existing defects
-   are adopted, not exempted by age or provenance. Do not close a phase or advance
-   dependent work while carrying unresolved defects as accepted technical debt.
+1. **Zero tolerance for defects.** Correct every known defect, failed required
+   capability, violation, and pending issue in scope at its canonical owner.
+   Existing defects are adopted, not exempted by age or provenance. Do not close a
+   phase or advance dependent work while carrying unresolved defects as accepted
+   technical debt. A diagnostic label alone establishes neither a defect nor
+   readiness; apply ADR-001 to its evidenced functional impact.
 2. **Strict change control.** Preserve functionality and business rules unless the
    approved plan explicitly changes them or the operator authorizes the change.
    A failing test or difficult implementation never grants that authorization.
@@ -347,9 +353,10 @@ These standards override conflicting completion shortcuts.
    capability works end to end in the actual environment and its production path.
    Passing unit tests, collected assertions, or partial static checks cannot replace
    functional runtime, full applicable gates, and integration evidence.
-6. **No workarounds.** No quick-fix route, fallback, bypass, suppression, fake
-   success, masked exception, or superficial correction may replace a root-cause
-   repair. Preserve the first original failure and validate the repaired owner.
+6. **No workarounds.** Do not invent retries, fallbacks, bypasses or suppression,
+   mask exceptions, or substitute fake success for a root-cause repair. Recovery
+   requires an explicit owner policy and verified postconditions under ADR-001.
+   Preserve the original failure and its cause alongside the recovery evidence.
 7. **Architectural integrity.** Enforce DDD bounded contexts and domain invariants,
    Clean Architecture with inward dependencies, and explicit typed DI at composition
    roots. Reuse canonical owners and pass validated models and protocols directly;
@@ -748,14 +755,16 @@ pass on unchanged inputs, and a second `make check` changes no byte — the engi
 never runs a fixer or formatter over its own output.
 Source, help and contract-inspection receipts do not prove a full generation or fleet
 rollout. No stability cycle closes before the declared fleet has its required integrated
-runtime and gate evidence, without warnings or residual findings.
+runtime and gate evidence, without unresolved defects or failed declared gates.
 
 ### Production Readiness And Connectivity Tests
 
 Complete the declared scope end to end. Adopt existing defects and shared work as
 owned inputs and repair them by fix-forward; their age or provenance never exempts
 them from correction. Production readiness requires actual runtime evidence with
-no errors, warnings, failed behavior, or incomplete paths, not just passing tests.
+no unresolved defects, failed required behavior or incomplete required paths.
+Retained diagnostics and recovery evidence follow ADR-001; passing tests alone
+do not establish readiness.
 
 Across every FLEXT project, tests that require an external service may execute only
 when a test environment is configured in a local, untracked `.env` and is reachable.
@@ -941,7 +950,9 @@ CLI + pytest plugin, **never imported at runtime**.
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
     covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
     `r.from_failure`) replace imperative `if res.failure: return ...` ladders and
-    local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`.
+    local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`
+    only when callback exceptions, failure metadata and effects remain equivalent
+    under ADR-001. A failed Result never implies unconditional `unwrap()`.
 
   - **Pluggable capabilities arrive only by DI, never by registry** (operator order
     2026-10-25, tracker key `operator-order-2026-10-25-servers-di-never-registry`,
@@ -1046,10 +1057,13 @@ CLI + pytest plugin, **never imported at runtime**.
     with stdlib `warnings.deprecated` (`compat: <old> -> <new owner>; fix: <rewire>`).
     Constants carry the equivalent PEP 593 marker (bead `flext-1engx.12`). The marked
     declaration never fails CI. Every use of it is reported and fails, and that report
-    is the census. Consumers are rewired by rule in their waves, and the pass-through
-    is deleted when the census reaches zero, external projects included. This is how
-    the zero-residue law is met, not an exception to it. An unmarked old path, or a
-    marked path with zero uses that is still in the tree, is a defect.
+    is the census. Owner: [ADR-028 Decision 7 item 1](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+    (operator order 2026-12-05): the pass-through, or any replaced interface or newly
+    enforced standard, may emit a `DeprecationWarning` for at most one week after it
+    lands; every warning or reported use, external projects included, is fixed
+    immediately, and the old path is deleted when the week ends. Exceptions exist only
+    when the operator documents and authorizes them. An unmarked old path, or a marked
+    path past its week, is a defect.
 
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
@@ -1180,7 +1194,8 @@ CLI + pytest plugin, **never imported at runtime**.
   transition under [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   (amended 2026-10-29): restored fix-forward because premature removal broke
   non-migrated consumers; native collection annotations remain the target, each
-  alias retires when its consumer census reaches zero. `VariadicTuple` and
+  alias follows ADR-028 Decision 7 item 1 (at most one week, every use fixed
+  immediately, then deleted). `VariadicTuple` and
   tuple-arity wrappers carry no restoration and continue through the
   deprecated-signature window.
 - **No owned typing stubs:** handwritten and generated first-party `.pyi`, custom
@@ -1577,9 +1592,10 @@ Overall average: **60-90% token reduction** on common development operations.
   [local validation cycle](#build--test); the commit
   hook and integration CI still validate their own candidate bytes. Review and
   follow the real laws, rules, skills, research and best practices
-  before acting. The operator's zero-tolerance for warnings, strange logs, gambiarras,
-  fallbacks, unauthorized hooks, non-standard code, bad UX and latency above a few
-  seconds blocks Done.
+  before acting. Unhandled failures, suppressed diagnostics, unexplained output,
+  gambiarras, undeclared fallbacks, unauthorized hooks, non-standard code, bad UX
+  and latency above a few seconds block Done. Classify diagnostic impact and prove
+  recovery under ADR-001; a WARNING label alone does not block completion.
 - **The declaration-projection phase within local `make check` uses typed AST,
   never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
   (no second parse/scan); Rope semantic refactoring belongs to `make mod`; stage
