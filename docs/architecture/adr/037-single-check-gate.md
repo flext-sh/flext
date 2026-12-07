@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -31,16 +31,19 @@ and CI could not tell a forgotten local step from a real defect.
 > Attestation amendment 2026-12-04: target contract; implementation tracked in
 > flext-7a8hs. Until it lands, CI keeps executing the gates.
 
-1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
-   `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not
-   public.
+1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
+   `tests`, `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock`
+   are not public.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run.
-3. In CI (`GITHUB_ACTIONS` sets `CI := Y`) `make check` does not run; CI runs
-   `make verify-attestation` against the signed receipts the commit hook
-   recorded (ADR-038 §7).
+3. In current CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` skips convergence
+   and runs its read-only verification phase. CI still executes `make setup`,
+   `make check` and `make tests`. The accepted attestation target replaces gate
+   execution with `make verify-attestation` against the signed receipts recorded
+   by the commit hook (ADR-038 §7); implementation remains tracked in
+   `flext-7a8hs`.
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
    `tests-full`).
@@ -56,9 +59,10 @@ hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
 
 ## Consequences
 
-- One local command leaves the tree in its canonical state; the commit hook
-  records its receipt, ai-hub signs it, and CI verifies the signed proof without
-  running it.
+- One local command leaves the tree in its canonical state. Current CI verifies
+  the candidate by executing the declared gates. Under the pending attestation
+  target, the commit hook records the receipt, ai-hub signs it, and CI verifies
+  that signed proof without rerunning the gates.
 - Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of
