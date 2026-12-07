@@ -5,8 +5,8 @@
 - [Key Features](#key-features)
   - [Examples Overview](#examples-overview)
   - 1. ACL Processing Example (`acl_processing_example.py`)
-  - 1. Advanced Processing Example (`advanced_processing_example.py`)
-  - 1. Complete Workflow Example (`complete_workflow_example.py`)
+  - 2. Advanced Processing Example (`advanced_processing_example.py`)
+  - 3. Complete Workflow Example (`complete_workflow_example.py`)
 - [Architecture Patterns Demonstrated](#architecture-patterns-demonstrated)
   - [Railway Pattern](#railway-pattern)
   - [Parallel Processing](#parallel-processing)
@@ -30,12 +30,13 @@
 
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Code style: Ruff](https://img.shields.io/badge/code%20style-Ruff-D7FF64.svg)](https://github.com/astral-sh/ruff)
 
-Comprehensive examples demonstrating advanced FLEXT capabilities for enterprise data
-integration.
+Executable examples of ACL evaluation, staged data processing, and workflow metrics
+in the FLEXT alpha workspace.
 
-**Reviewed**: 2026-02-17 | **Version**: 0.10.0-dev
+**Reviewed**: 2026-12-07 | **Version**: 0.12.0  
+**Author**: Marlon Costa <marlon.costa@datacosmos.com.br> — Datacosmos
 
 Part of the [FLEXT](https://github.com/flext-sh/flext) ecosystem.
 
@@ -61,91 +62,111 @@ server and result contracts.
 
 ### Advanced Processing with Current APIs
 
-Demonstrates modern processing capabilities with updated APIs:
+Demonstrates the declared validation, processing, and analysis stages:
 
-- **Parallel Processing**: Using `ThreadPoolExecutor` for concurrent operations.
-- **Batch Processing**: Sequential processing for heavy operations.
-- **Integrated Pipeline**: Combined processing, validation, and analysis stages.
-- **Railway Pattern**: Error handling with early termination on failures.
-- **Performance Analytics**: Comprehensive metrics across all processing stages.
+- **Parallel Processing**: The `process` stage uses `ThreadPoolExecutor`.
+- **Batch Processing**: Inputs, validation results, and processed items stay in memory.
+- **Integrated Pipeline**: Stages run in the declared order. Validation and analysis
+  visit items sequentially.
+- **Railway Pattern**: Explicit failed results stop the pipeline. Worker exceptions
+  propagate to the caller.
+- **Performance Analytics**: Reports elapsed time, counts, and illustrative scores.
 
 **Key Features:**
 
-- Advanced processor with settingsurable parallel execution
-- Validation processor with parallel item checking
-- Analysis processor for data insights and aggregation
-- Batch heavy operations processor for memory-intensive tasks
-- End-to-end pipeline integration
+- Explicit worker count for the processing stage
+- Per-item validation of `id` and `name`, with violations and warnings
+- Analysis of field counts and validation results
+- Processing output collected in completion order
+- Validation results retained alongside the processed data
+
+Invalid-item flags are reported. They do not filter or reject those items by themselves.
 
 ### 3. Complete Workflow Example (`complete_workflow_example.py`)
 
 ### Complete Workflow Integration
 
-Demonstrates the complete FLEXT enterprise workflow with all capabilities integrated:
+Runs validation, processing, analysis, and aggregation in sequence:
 
-- **Comprehensive Railway Pattern**: Robust error handling across all stages.
-- **Parallel Processing**: Parallel execution in all workflow stages.
-- **Intelligent Auto-detection**: Automatic data source and pipeline configuration.
-- **Smart Builders**: Dynamic workflow construction based on requirements.
-- **End-to-End Validation**: Complete workflow validation with multiple aspects.
+- **Stage Composition**: Each stage consumes the items produced by its predecessor.
+- **Parallel Processing**: Each stage processes items concurrently and completes
+  before the next stage starts.
+- **Ordered Results**: The final `processed_items` retain input order.
+- **Configuration**: Construct `WorkflowOrchestrator` with explicit data and settings.
+- **Validation**: Records whether both `id` and `name` are truthy.
 
 **Key Features:**
 
-- Intelligent builder for workflow components
-- Parallel stage executor with correlation tracking
-- Comprehensive railway pattern for workflow orchestration
-- End-to-end validation orchestrator
-- Complete workflow builder with auto-configuration
-- Performance analytics for entire workflows
+- Explicit workflow construction and execution through `execute()`
+- Worker count, workflow identifier, and correlation metadata
+- Aggregate timing metrics, counts, and an aggregated performance summary
+- Processed items exposed alongside the existing summary fields
+
+Automatic source detection and dynamic builders are not implemented. The
+`auto_execute` flag does not invoke execution. The parallel-mode flag and
+`strict_mode` are recorded as metadata; they do not select execution or rejection
+policies.
+Scores and fixed per-stage delays are demonstration logic.
 
 ## Architecture Patterns Demonstrated
 
 ### Railway Pattern
 
-All examples implement the railway pattern for robust error handling:
+Public execution methods use FLEXT result contracts:
 
-- Operations return `r[T]` for type-safe error handling
-- Pipeline stops on first failure (no exception propagation)
-- Comprehensive error reporting and context tracking
+- Explicit failed results stop the composed pipeline
+- ACL extraction and evaluation compose through `flat_map`
+- `unwrap()` and worker exceptions remain visible to callers
+- No global exception recovery or retry policy is implemented
 
 ### Parallel Processing
 
-Extensive use of parallel processing throughout:
+Concurrency follows each example's implementation:
 
-- `ThreadPoolExecutor` for concurrent operations
-- Settingsurable worker thread pools
-- Batch processing for memory efficiency
-- Parallel validation and analysis stages
+- The advanced pipeline parallelizes processing; validation and analysis are serial
+- The complete workflow parallelizes items within each of its sequential stages
+- Worker counts are explicit
+- Inputs and intermediate outputs stay in memory; there is no streaming mode
 
 ### Type Safety
 
-Full type safety with modern Python features:
+The examples use the workspace's typed contracts:
 
-- `from **future** import annotations
-
-from collections.abc import Mapping, Sequence` for forward references
-
-- Comprehensive type hints throughout
-- Generic types with proper variance
-- Protocol-based design where appropriate
+- `from __future__ import annotations` for postponed annotations
+- Typed mappings and sequences from `collections.abc`
+- Pydantic models for input and result shapes
+- Public protocols for the injected LDIF client
 
 ### Enterprise Features
 
-Production-ready enterprise capabilities:
+These examples illustrate integration concerns in an alpha workspace:
 
-- Comprehensive logging and metrics
-- Settingsurable processing parameters
-- Performance analytics and monitoring
-- Correlation ID tracking for distributed operations
-- Context management across pipeline stages
+- Explicit processing settings
+- Elapsed-time and item-count metrics
+- Workflow and correlation identifiers
+- Context cleanup through `finally`
+
+Production readiness, distributed tracing, and external monitoring integration are
+not established by these examples.
 
 ## Installation
 
-Ensure you have the required dependencies for the example scripts:
+From the repository root, provision the declared workspace and locked environment:
 
 ```bash
-pip install flext-core flext-ldif flext-api
+make setup
 ```
+
+Use that environment for the imports below. Validate the checkout through the
+standard repository commands:
+
+```bash
+make check
+make tests
+```
+
+Public API regression coverage is in
+[`tests/unit/examples_runtime_tests.py`](../tests/unit/examples_runtime_tests.py).
 
 ## Usage
 
@@ -154,7 +175,7 @@ pip install flext-core flext-ldif flext-api
 ### Basic ACL Processing
 
 ```python
-from examples.acl_processing_example import FlextRootAclProcessingExample
+from examples import FlextRootAclProcessingExample
 from flext_ldif import c, ldif, m
 
 client = ldif()
@@ -179,7 +200,7 @@ print(result.unwrap().granted)
 ### Advanced Processing Pipeline
 
 ```python
-from examples.advanced_processing_example import FlextRootAdvancedProcessingExample
+from examples import FlextRootAdvancedProcessingExample
 
 # Build the real validation, processing, and analysis stages
 pipeline = FlextRootAdvancedProcessingExample.FlextLdifProcessingPipeline(
@@ -193,52 +214,46 @@ result = pipeline.execute()
 ### Complete Workflow
 
 ```python
-from examples import FlextRootCompleteWorkflow
+from examples import FlextRootCompleteWorkflowExample
 
-# Build workflow configuration
-settings = FlextRootCompleteWorkflow.build_comprehensive_workflow(
-    workflow_type="ldap_processing",
-    requirements={"max_workers": 8, c.ProcessingMode.PARALLEL: True},
+workflow = FlextRootCompleteWorkflowExample.WorkflowOrchestrator(
+    data=({"id": "item_1", "name": "Sample", "value": "Data"},),
+    workflow_settings={
+        "workflow_id": "enterprise_workflow",
+        "max_workers": 4,
+    },
 )
-
-# Execute complete workflow
-railway = FlextRootCompleteWorkflow(max_workers=8)
-input_data = {"entries": [{"dn": "cn=test,dc=example,dc=com"}]}
-result = railway.execute_workflow_railway(
-    workflow_id="enterprise_workflow",
-    input_data=input_data,
-    stage_definitions=settings["stage_definitions"],
-    workflow_requirements=settings,
-)
+summary = workflow.execute().unwrap().content
+processed_items = summary["processed_items"]
 ```
 
 ## Performance Characteristics
 
 ### Parallel Processing
 
-- **Scalability**: Linear scaling with worker threads
-- **Memory efficiency**: Batch processing prevents memory exhaustion
-- **CPU utilization**: Optimal thread pool sizing based on workload
+- **Scalability**: Worker threads provide concurrency; no scaling benchmark is included
+- **Memory use**: Inputs and outputs are materialized; memory grows with the batch
+- **Worker sizing**: `max_workers` is explicit, with no automatic workload tuning
 
 ### Railway Pattern
 
-- **Error resilience**: Fail-fast behavior prevents cascading failures
-- **Debugging**: Comprehensive error context and correlation tracking
-- **Monitoring**: Detailed performance metrics at each stage
+- **Failure handling**: Explicit failed results stop execution; exceptions propagate
+- **Debugging**: Validation results and workflow metadata remain available
+- **Metrics**: Counts and elapsed times describe this demonstration workload
 
 ### Type Safety
 
-- **IDE support**: Full autocomplete and type checking
-- **Runtime safety**: Pydantic validation where applicable
-- **Maintainability**: Self-documenting code with type hints
+- **IDE support**: Public annotations expose model and result contracts
+- **Runtime checks**: Pydantic validates model shapes; business rules remain explicit
+- **Maintainability**: Public API tests cover observable pipeline behavior
 
 ## Integration with FLEXT Ecosystem
 
-These examples demonstrate integration with the complete FLEXT ecosystem:
+These examples use the following FLEXT contracts:
 
-- **FLEXT-LDIF**: LDAP-specific processing capabilities
-- **FLEXT-Core**: Foundation patterns and utilities
-- **FLEXT-Result**: Railway pattern implementation
+- **FLEXT-LDIF**: LDAP entry parsing and ACL extraction/evaluation
+- **FLEXT-Core**: Model, type, and utility contracts
+- **FLEXT result contract**: Typed success/failure composition through Core
 
 ## Contributing
 
