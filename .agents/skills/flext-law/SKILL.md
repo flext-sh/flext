@@ -7,7 +7,7 @@ description:
 
 # FLEXT Law
 
-<!-- Revision 2026-12-07.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -37,9 +37,9 @@ completion gates remain owned by:
 Read those skills and root `AGENTS.md`; this file adds only FLEXT domain law.
 [ADR-001](../../../docs/architecture/adr/001-railway-oriented-programming.md#decision)
 owns the FLEXT application of the global error-handling law: API propagation,
-service/CLI handling and the required `u.Cli.logging` boundary. Apply its severity,
-recovery and provider-qualification contract; neither a warning label nor a failed
-Result selects process termination by itself.
+service/CLI handling and Core's public logging methods. Apply its CLI/daemon
+severity, recovery and provider-qualification contract; neither a warning label
+nor propagation of a failed Result chooses process termination.
 Before code changes, consult, align and adjust memory (tracker memories), `AGENTS.md`,
 docs, README, ADRs, rules, applicable local and global skills, Beads, approved
 plans and command contracts at their
