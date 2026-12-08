@@ -1,6 +1,6 @@
 # Development Standards
 
-<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -112,8 +112,8 @@ not establish a semantic move. Regeneration must not recreate the retired shape.
 ## Failure semantics
 
 [ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision) owns
-FLEXT API propagation, service/CLI handling, verified recovery, severity and the
-required `u.Cli.logging` boundary. Preserve the original cause, failure metadata,
+FLEXT API propagation, service/CLI handling, verified recovery, CLI/daemon severity
+and Core's `u` logging methods. Preserve the original cause, failure metadata,
 native diagnostics and gate verdicts. Missing tools, empty output and stale
 generated files are evaluated against the affected capability's contract; a
 warning label alone neither blocks the process nor proves safe continuation.

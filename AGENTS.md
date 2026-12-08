@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -331,8 +331,8 @@ upstream architecture and contribution contracts instead of internal FLEXT shape
 These standards override conflicting completion shortcuts. Fallible operations apply
 [ADR-001](docs/architecture/adr/001-railway-oriented-programming.md#decision),
 the topic owner for FLEXT API propagation, service/CLI handling, severity, recovery
-and the required `u.Cli.logging` boundary. Its implementation gaps remain explicit;
-documentation alone establishes no runtime adoption.
+and Core's public logging methods (`u.trace/debug/info/warning/error/fatal`).
+Consumer adoption requires runtime qualification at the installed revision.
 
 1. **Zero tolerance for defects.** Correct every known defect, failed required
    capability, violation, and pending issue in scope at its canonical owner.
