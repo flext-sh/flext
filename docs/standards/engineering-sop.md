@@ -1,5 +1,7 @@
 # Engineering SOP — Pre-PR Readiness, Test Performance, and Test Quality
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Scope and authority](#scope-and-authority)
@@ -232,8 +234,9 @@ once; cross-lane concurrency is owned by the host admission queue.
 3. **Cause.** The RCA record names cause, mechanism, owner, failing entrypoint, and the
    re-exercise result on the Bead.
 
-4. **Generation.** `make check` leaves no diff on a second run. No generated
-   projection is edited by hand.
+4. **Generation.** Run local `make check` once per slice. Its native convergence
+   receipt must prove a fixed point with no further changes. Rerun after a causal
+   repair or changed inputs. No generated projection is edited by hand.
 
 5. **Static gates.** The commit hook and the required integration CI run them on the
    exact head; that output is the evidence. Zero findings, no new suppression.
