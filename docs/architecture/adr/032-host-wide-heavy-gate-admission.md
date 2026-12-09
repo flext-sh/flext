@@ -1,6 +1,6 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-09.1; supersedes 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
@@ -11,6 +11,23 @@
 > pública completa é `make check-full`, somente sob pedido do operador, pela fase
 > `complete` existente. `make check` continua com `primary` por padrão. As tabelas
 > e medições históricas abaixo preservam os nomes usados na decisão original.
+
+> **Registro de implementação (09/12/2026):** o
+> [PR Infra #3054](https://github.com/flext-sh/flext-infra/pull/3054), integrado em
+> `db1a24e1a7cd756108bb7eab30418d5217e8e1ef`, retirou o wrapper
+> `systemd-run --user` e seus parâmetros `MemoryMax`/`CPUQuota` do dono
+> do Make. O
+> [contrato de execução](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/docs/guides/execution-context.md#L3262-L3274)
+> registra a orientação do operador de 08/12/2026 e preserva a admissão
+> pela fila. O
+> [template atual](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
+> mantém a recusa por carga das formas pesadas selecionadas e
+> `PYTHON_CPU_COUNT`. Este último dimensiona pools Python; não equivale a
+> um limite de CPU ou memória aplicado pelo kernel. As descrições de scopes
+> abaixo permanecem como histórico e não descrevem esse dono atual.
+> Este registro preserva as exigências de admissão e seus donos. Não declara
+> equivalência de contenção nem concede exceção de CPU ou memória. A qualificação
+> de cada consumidor continua vinculada à sua projeção e ao runtime adotado.
 
 <!-- TOC START -->
 
