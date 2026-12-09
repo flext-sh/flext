@@ -1,5 +1,7 @@
 # FLEXT Auth
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -41,17 +43,19 @@ make setup
 make check
 ```
 
+For a manually entered credential, replace `import secrets` with
+`from getpass import getpass`, and replace `password = secrets.token_urlsafe()`
+with `password = getpass("Password: ")` in the example below, before registration
+and authentication.
+
 ```python
 import secrets
-from getpass import getpass
 from uuid import uuid4
 
 from flext_auth import FlextAuth
 
 password = secrets.token_urlsafe()
 username = uuid4().hex
-
-password = getpass("Password: ")
 
 auth = FlextAuth.quick_start(create_admin_user=False)
 
