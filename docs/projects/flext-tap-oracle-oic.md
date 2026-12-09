@@ -1,5 +1,7 @@
 # FLEXT Tap Oracle OIC
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -54,8 +56,8 @@ Programmatic use via the public facade:
 ```python
 from flext_tap_oracle_oic import tap_oracle_oic
 
-# tap_oracle_oic is the operational alias for FlextTapOracleOicService
-service = tap_oracle_oic()
+# tap_oracle_oic is the operational singleton for FlextTapOracleOicService.
+service = tap_oracle_oic
 ```
 
 ## Architecture & modules
