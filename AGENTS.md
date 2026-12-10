@@ -719,7 +719,10 @@ The validation phase of `check` is read-only, including documentation and integr
 checks; local convergence precedes it, while CI check remains verify-only.
 `tests` uses native incremental Testmon selection over the complete applicable
 population with the same persistent database. It does not force a repeated full
-run, add a second execution pass, or accept a manual file selector.
+run or add a second execution pass. `make tests TESTS="<path-or-node-id> ..."`
+runs exactly that declared selection, including its `slow`-marked tests, so a
+slice proves its own tests through Make (operator order 2026-12-10); the
+full-population forms keep their host admission and budgets.
 `tests-full` executes the complete applicable population once, records it in
 Testmon under the incremental environment so one run warms a cold checkout. The
 2026-11-22 decision in `flext-bga5y` applies the same configured suite deadline;
@@ -1245,8 +1248,8 @@ CLI + pytest plugin, **never imported at runtime**.
   population and repair every failure before any later phase. The public
   `flext-infra workspace tests --repository-root <root> --scope all` owner performs
   global source admission before reaching the native per-repository test engines;
-  it is not permission for raw pytest, manual file selectors, stale receipts or
-  forced full reruns. This priority order supersedes the earlier requirement to
+  it is not permission for raw pytest, selectors outside `make tests TESTS=...`,
+  stale receipts or forced full reruns. This priority order supersedes the earlier requirement to
   complete every composite check gate before this initial behavioral admission.
   All other applicable checks remain mandatory for completion and integration;
   existing receipt-based operations keep their declared admission contracts.
@@ -1586,6 +1589,11 @@ Overall average: **60-90% token reduction** on common development operations.
   checkout and test (Mise from its installer default, uv's cache with clone links,
   pytest's own basetemp retention); no verb or fixture copies it per run, and a run
   removes its own temporary files, also when stopped (epic `flext-b4gw3`).
+- No project, tool, test or generator creates, reads or ignores a `.flext`
+  directory, in a checkout or under the home directory (operator order
+  2026-12-10, exterminated forever): runtimes live in `<RUNTIME_ROOT>/.venv`,
+  user configuration and state in the XDG directories, and test scratch in the
+  declared storage owner or pytest's basetemp.
 - **Never wait for load and never stop on a heavy operation.** Keep executing the
   plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
   background or a subagent, never as a reason to block or stall. Apply the approved
