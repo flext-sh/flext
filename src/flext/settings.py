@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from flext_core import FlextSettings, m, SettingsConfigDict, t, SettingsConfigDict
+from flext_core import FlextSettings, SettingsConfigDict, t
 
 
 class FlextRootSettings(FlextSettings):
