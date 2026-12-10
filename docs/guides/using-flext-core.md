@@ -103,24 +103,33 @@ listing merged in
 [flext-core #846](https://github.com/flext-sh/flext-core/pull/846) at
 [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
 Its strict-shape, typed-refusal and parity acceptance remain owed under
-ADR-028 Decision 20 items 7-9. That merge also does not establish the lazy
-runtime's refusal, cause-preservation or descendant-cache acceptance. The
-generator, fleet propagation and strict gate remain the following stages
-under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
+ADR-028 Decision 20 items 7-9. ~~That merge also does not establish the lazy
+runtime's refusal, cause-preservation or descendant-cache acceptance.~~
+(Superseded 2026-12-10: typed-refusal and descendant-cache acceptance are no
+longer owed; the lazy runtime has no stand-ins or caches of predicted members,
+see below.) The generator, fleet propagation and strict gate remain the
+following stages under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
 
-Each kind of class has one form. The lazy runtime is owned by
-[ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
-the service-operation catalogue by
+Each kind of class has one form. ~~The lazy runtime is owned by
+[ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);~~
+Superseded 2026-12-10. The lazy runtime follows
+[ADR-018, no pre-discovery](../architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
+and
+[Import the real parts](../architecture/adr/018-generator-declarations.md#import-the-real-parts-operator-decision-2026-12-10):
+`import pkg` loads nothing; the package map holds export name to module; the
+first access imports that module and its real parts through the native MRO; a
+missing name raises `AttributeError`; there are no stand-ins. The
+service-operation catalogue is owned by
 [ADR-028 Decision 20](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
-| Kind                                  | Form                                                               | Prohibited                                                    |
-| ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- |
-| Namespace part (`c`, `t`, `p`, `u`)   | Plain class, with no state and no metaclass                        | Inheriting a model, protocol or ABC; declaring a field        |
-| Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
-| Model and service                     | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers | An own metaclass                       |
-| Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
-| Service operation                     | Public method with `h.handler(command=<model>)` for commands with input, `h.handler(command=None, options=m.DecoratorConfig(default=True))` for input-less commands, `@h.query(command=<model>)` for queries with input, or `@h.query()` for input-less queries | Static spec, name convention, `getattr` by name               |
-| Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
+| Kind                                | Form                                                                                                                                                                                                                                                            | Prohibited                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Namespace part (`c`, `t`, `p`, `u`) | Plain class, with no state and no metaclass                                                                                                                                                                                                                     | Inheriting a model, protocol or ABC; declaring a field |
+| Facade root                         | Generated                                                                                                                                                                                                                                                       | Hand-written lazy wiring                               |
+| Model and service                   | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers                                                                                                                                                     | An own metaclass                                       |
+| Protocol                            | A `Protocol` inheriting only protocols, in `_protocols/`                                                                                                                                                                                                        | Inheriting a concrete class                            |
+| Service operation                   | Public method with `h.handler(command=<model>)` for commands with input, `h.handler(command=None, options=m.DecoratorConfig(default=True))` for input-less commands, `@h.query(command=<model>)` for queries with input, or `@h.query()` for input-less queries | Static spec, name convention, `getattr` by name        |
+| Import                              | `from <package> import X`, through the lazy initializer                                                                                                                                                                                                         | Importing a module file; authored `import_module`      |
 
 ## Result flow
 

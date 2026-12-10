@@ -606,14 +606,21 @@ tests change only after real subsystem and cold-bootstrap proof.
 
 **Host admission** ([ADR-032](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb);
 tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
-host every `make` verb refuses to start above `make.admission.max_load5` and
-runs inside a cgroup v2 scope bounded by its declared memory and CPUs; heavy
-gates queue per host. The load queue applies only to the full forms
-(`check-full`, `mod-full`, `tests-full`); the default `make check`
-(`CHECK_PHASE=primary`) and `make tests` never wait on it. A refusal is a failing
-gate, never routed around; meanwhile reading, design, edits, reviews, docs and
-Beads continue. Run one heavy verb at a time and `make tests` rather than
-`tests-full` while iterating.
+host every `make` verb runs inside a cgroup v2 scope bounded by its declared
+memory and CPUs. Per the 2026-12-10 operator decision "Wait in a queue"
+([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
+global rule `limite-de-carga`), a heavy verb never refuses: it waits in the
+per-host admission queue, measures the load against `make.admission.max_load5`,
+polls with a visible message and starts when the load drops. Light work (reading,
+design, edits, reviews, docs and Beads) continues meanwhile. Execution stays
+within 2 vCPU and 8 GB with parallelism at most 4, and the wall-time budget is
+armed only after admission, so queue time never counts against it. The load queue
+applies only to the full forms (`check-full`, `mod-full`, `tests-full`); the
+default `make check` (`CHECK_PHASE=primary`) and `make tests` never wait on it.
+Run one heavy verb at a time and `make tests` rather than `tests-full` while
+iterating. Superseded (kept as history): ~~every `make` verb refuses to start
+above `make.admission.max_load5`; a refusal is a failing gate, never routed
+around~~.
 
 **All commands run from the active workspace/worktree root**, never from inside a
 submodule. Use `make`, never bare
@@ -954,6 +961,24 @@ CLI + pytest plugin, **never imported at runtime**.
     only when callback exceptions, failure metadata and effects remain equivalent
     under ADR-001. A failed Result never implies unconditional `unwrap()`.
 
+  - **Single singleton axiom** (operator decision 2026-12-09; ADR-016 item 6,
+    ADR-028 Decision 16): `FlextSettings`/`FlextConfig.fetch_global` is the one
+    axiom. Nothing is instantiated at import; `settings` and `config` are lazy-map
+    entries whose owner calls `fetch_global()` on first access. Every other
+    singleton, `_instance`, locator, global registry, `ContextVar` registry,
+    state-holding cache and concrete `ClassVar` default is banned; an instance
+    registry (`FlextRegistry`) built at the composition root and injected as a `p`
+    protocol is allowed (operator ruling 2026-12-10, ADR-016 item 6). Dependencies are
+    `p` protocols
+    injected at the composition root; services never call `fetch_global`.
+    Per-package subclasses inherit the axiom (interpretation pending operator
+    confirmation, ADR-016).
+
+  - **Layer law** (ADR-005, ADR-028 Decision 16): `c/t/p` import third-party code
+    only under `TYPE_CHECKING`; `m` presets carry `defer_build=True` as a literal;
+    `TypeAdapter` is built on demand, never as a `ClassVar`; no class body
+    instantiates a model.
+
   - **Pluggable capabilities arrive only by DI, never by registry** (operator order
     2026-10-25, tracker key `operator-order-2026-10-25-servers-di-never-registry`,
     translated from Portuguese: "Servers in ldif and ldap are always used through DI,
@@ -1116,26 +1141,25 @@ CLI + pytest plugin, **never imported at runtime**.
       `__init__.py` (`_LAZY_IMPORTS`, `__all__ = tuple(_LAZY_IMPORTS)`,
       `install_lazy_exports` last). That init re-exports exactly what its folder's
       modules declare and is never empty while its members have consumers.
-    - Heavy capabilities (spreadsheet and document libraries and their models, for
-      example) load only on first use, never as a side effect of importing a facade.
-      The generated init defers every class a facade composes by MRO, so importing
-      a facade loads no part module; there is no per-project declaration
-      ([ADR-018 deferred heavy capabilities](docs/architecture/adr/018-generator-declarations.md#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)).
-      A stand-in is a plain class of member descriptors with no metaclass and no
-      fallback: it composes with a Pydantic model, a protocol subclass or any
-      metaclass, its members and bases are resolved from the code at run time,
-      a member the code does not bind is an `AttributeError`, and a part a
-      stand-in cannot represent is rejected at generation
-      ([stand-in composition law](docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)).
-    - The `m.*` presets build Pydantic models lazily (`defer_build`), and a check
-      gate builds every model so annotation errors still fail `make check`.
+    - **No pre-discovery** (operator orders D2 2026-12-09 and D3 2026-12-10;
+      [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
+      `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
+      through the native MRO; a heavy capability is its own lazy entry outside any
+      eager MRO. The generated init carries only `_LAZY_IMPORTS`,
+      `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
+      `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
+      only on an actual attribute access; a name the code does not bind is an
+      `AttributeError`, with no fallback. Stand-ins, member/base tables, bytecode or
+      AST reading at runtime and any other pre-discovery are forbidden statically
+      and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
+      import-weight gate block their return.
+    - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
+      builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
       `__all__`) and imports its own dependencies directly. It never imports a
-      package it regenerates other than its own FLEXT packages, and for those it
-      uses the same dynamic stand-ins as any consumer (ADR-018 stand-in
-      composition law, rule 6): members and bases come from the code at run
-      time, so a stale init can never block its own repair and no process runs
-      eager.
+      package it regenerates other than its own FLEXT packages, which it reaches
+      through the same runtime resolution as any consumer, so a stale init can
+      never block its own repair and no process runs eager.
     - Rewrites that move imports must never create an import-time cycle. A
       reverse-direction import goes under `if TYPE_CHECKING:`.
     - Revalidate historical gap reports at the current owners before repair:
