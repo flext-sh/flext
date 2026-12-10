@@ -194,7 +194,7 @@ from flext_core import FlextSettings, m
 class GreetingSettings(FlextSettings):
     """Greeting settings read from ``GREETING_*`` environment variables."""
 
-    model_config = m.SettingsConfigDict(env_prefix="GREETING_")
+    model_config = SettingsConfigDict(env_prefix="GREETING_")
 ```
 
 Family internals may consume settings/config through the acyclic layer-zero contract.
