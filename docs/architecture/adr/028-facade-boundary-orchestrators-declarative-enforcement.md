@@ -671,6 +671,30 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        gravíssima".
      - Library access happens only in the owning `c/t/p/m/u` modules (Decisions 1 and
        15).
+     - **Absolute ban list (operator order 2026-12-09/10; epic `flext-v4rtx`).** No
+       exception and no path exemption; each item has one generalized rule with a
+       `fix:` or a rope contract. `FlextSettings.fetch_global` and
+       `FlextConfig.fetch_global` are the single declared axiom
+       ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)); nothing
+       is instantiated at import.
+     - Any other singleton, `_instance`, `_global_instance`, `fetch_global` or
+       service locator, and any module-level `x = Cls(...)` or
+       `x = Cls.fetch_global()`.
+     - Global registries and locators, including global model or capability
+       registries (module-level instance, singleton, `ClassVar`-held,
+       `ContextVar`-held, auto-discovery or name-keyed lookup). Operator ruling
+       2026-12-10: an instance registry (for example `FlextRegistry`, a future
+       `FlextCatalog`) built at the composition root and injected as a `p` protocol
+       is allowed ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
+     - `ContextVar` registries; request context goes through the native structlog
+       contextvars behind a `p` protocol.
+     - `lru_cache`, `cache` and `cached_property` holding state.
+     - `ClassVar` defaults wired to concrete types, and `TypeAdapter` or model
+       instances held as `ClassVar`s or built in a class body.
+     - Stand-ins and every other pre-discovery form
+       ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
+     - A blanket `except`, `except BaseException`, `except ImportError: continue`
+       or any suppression (`# ruff:`, `# type: ignore`) used to hide a failure.
      - Every change leaves jscpd duplication and qlty smells at zero under the strict
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd
@@ -945,10 +969,15 @@ CA/DI.
    only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
    whose replacement and marked transition follow ADR-019 item 5 and the one-week
    rule of [Decision 7](#decision-7) item 1.
-3. **Listing level.** Operation names and summaries are read by decoding the service
+3. ~~**Listing level.** Operation names and summaries are read by decoding the service
    class, without importing the service. Measured in ai-hub: 96 service classes and
    386 public functions in 23 ms, with 0 modules imported. Importing the same classes
-   costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.
+   costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.~~
+   *(Superseded 2026-12-10: [ADR-018 no
+   pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
+   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   produced by flext-infra at generation/check time over sources and shipped as
+   generated data, never decoded at runtime import.)*
 4. **Execution level.** The invoked verb imports only its own service class and
    resolves its request model through the handler.
 5. **Every service operation declares its handler per ADR-019.** Request-taking
@@ -959,8 +988,13 @@ CA/DI.
    Static route specs, model lookup by name convention and `getattr`-by-name dispatch are
    prohibited.
 
-The listing level decodes classes as the lazy runtime does:
-[ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).
+~~The listing level decodes classes as the lazy runtime does:
+[ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).~~
+*(Superseded 2026-12-10: [ADR-018 no
+pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) — the
+runtime never decodes source, bytecode or AST. A listing, if one is kept, is produced by
+flext-infra at generation/check time over sources and shipped as generated data, never
+decoded at runtime import.)*
 
 **Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
 order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
@@ -968,30 +1002,49 @@ reviews found Python forms in which a decoded listing silently differs from
 `u.service_operations`. The accepted contract below requires the listing to prove
 the shape instead of following every Python feature:
 
-6. **Public entry.** `u.service_operation_listing(module, qualname)` returns
+*(Superseded 2026-12-10: the runtime decoder this amendment constrains is removed by
+[ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10).
+Items 6-9 below are struck or restated where they depend on it; the handler-declaration
+rule of item 7 and the execution-level refusals of item 8 stay.)*
+
+6. ~~**Public entry.** `u.service_operation_listing(module, qualname)` returns
    `m.ServiceOperationListing` entries (name, public name, summary), sorted by name,
    for the class at `module`/`qualname`. It imports no module of the service class
    or of its bases below the service root; package `__init__` modules and the
-   service root module may load.
+   service root module may load.~~ *(Superseded 2026-12-10: [ADR-018 no
+   pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
+   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   produced by flext-infra at generation/check time over sources and shipped as
+   generated data, never decoded at runtime import.)*
 7. **Only handler-declared methods are operations.** A method is exposed by any
    surface (CLI, TUI, web, listing and execution level alike) only when it is a
    public `def` decorated with `h.handler(...)` or `h.query(...)`, identified by its
    defining module and name. Without that declaration a method is not an
    operation and is never exposed; `u.service_operations` follows the same rule.
-   Accepted class shape: plain class statements whose bases resolve through a
+   ~~Accepted class shape: plain class statements whose bases resolve through a
    `from` import, a single module alias or a package lazy export map, with every
    class-body binding unconditional. Declarative `m.Field(...)` calls for service
    ports remain part of this shape, as required by ADR-019 Decision 1. Passing an
    adapter factory to `m.Field(default_factory=...)` is declarative; invoking that
-   factory in the class body is not.
-8. **Everything else is refused.** A shape the decoder cannot prove raises
+   factory in the class body is not.~~ (Superseded 2026-12-10: the accepted shape
+   existed for the runtime decoder retired in item 3. Declarative
+   `m.Field(...)` ports stay governed by ADR-019 Decision 1; a source-shape check,
+   if kept, is a flext-infra generation/check-time rule over sources, never a
+   runtime decode.)
+8. **Everything else is refused.** ~~A shape the decoder cannot prove raises
    `TypeError` with a message formatted from `c.ERR_SERVICE_LISTING_UNDECODABLE`,
    naming the class, member and reason and chained to the original cause when one
-   exists. Operations that the execution level rejects (missing docstring, `async`
+   exists.~~ (Superseded 2026-12-10: there is no runtime decoder, so no runtime
+   `ERR_SERVICE_LISTING_UNDECODABLE` path. A shape check over class sources is a
+   flext-infra rule that runs at generation/check time, never at runtime import;
+   the [no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
+   law bans runtime source, bytecode and AST reading.) Operations that the execution
+   level rejects (missing docstring, `async`
    or generic methods) raise `TypeError` with a message formatted from
    `c.ERR_SERVICE_OPERATION`; a class without operations raises `TypeError` with a
    message formatted from `c.ERR_SERVICE_NO_OPERATIONS`. These constants are message
-   templates, not exception types. Refused forms include: conditional or deleted
+   templates, not exception types. ~~Refused forms include~~ (now generation/check-time
+   rules): conditional or deleted
    class-body bindings, dynamic namespace writes, calls in the class body other than
    decorator applications and the declarative `m.Field(...)` calls in item 7,
    undeclared or locally defined decorators, class decorators, module-level mutation
@@ -999,13 +1052,16 @@ the shape instead of following every Python feature:
    star imports, and a module-level name bound more than once.
 9. **Parity is a test gate.** A test over every service class of the project asserts
    that the listing equals the `(name, public_name, summary)` projection of
-   `u.service_operations`, sorted by name, or raises the `TypeError` required by
-   item 8; a silent difference fails the gate. Rules that need the live signature
+   `u.service_operations`, sorted by name, ~~or raises the `TypeError` required by
+   item 8~~ (superseded 2026-12-10, see item 8); a silent difference fails the gate.
+   Rules that need the live signature
    (sibling collision, signature validity, request-model resolution) are checked
    only by the execution level.
 10. **One-week transition at most; exceptions only by the operator.** Every
     FLEXT-based project adapts to items 5-9 and to
-    [the ADR-018 refusal rule](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04)
+    ~~the ADR-018 refusal rule~~ (superseded 2026-12-10, replaced by
+    [ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10):
+    a part that fails to import raises its own error with its cause)
     under the general rule of [Decision 7](#decision-7) item 1 (operator order of
     2026-12-05); an exception exists only when the operator documents and
     authorizes it, per Decision 7 item 1.
@@ -1041,13 +1097,13 @@ architecture link.
 | [8 — one standard, automated; gate-clean projections](#decision-8) | Root `AGENTS.md`, Conventions and Patterns — automated correction; [make commands guide, Convergence](../../guides/make-commands.md#convergence-dirty-inputs-and-clean-rules); [ADR-018 verification contract](018-generator-declarations.md#verification-contract)                                                                                                          | Campaign `flext-pipol` (gate-clean slice `flext-wznvp`); lazy-init wrapping cure `flext-tlqrw`; engine post-cleanup removal tracked on `flext-pipol`                                                                                                                                                                                                    |
 | [5 — static enforcement](#decision-5)                              | [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                                                          | [Infra, ADR-028 Decision 5: Declarative enforcement](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-5-declarative-enforcement); Bead `flext-43iz8`                                                                                                                                                                  |
 | [15 — capability names](#decision-15)                              | Root `AGENTS.md`, Decision 15; [public core guide, What flext-core must not absorb](../../guides/using-flext-core.md#what-flext-core-must-not-absorb); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                   | [Infra `AGENTS.md`, Decision 15](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-15); external consumer census: `flext-1engx.11`                                                                                                                                                                                     |
-| [16 — CA/DI and zero findings](#decision-16)                       | Root `AGENTS.md`, Decision 16; [consumer law, R2](../../standards/consumption-law.md#r2-no-duplication-structural-scan); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                | [Infra `AGENTS.md`, Decision 16](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16); [Target LDAP CA/DI declaration](https://github.com/flext-sh/flext-target-ldap/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16-ca-di-and-quality); implementation and quality gates: `flext-1engx.15`, `flext-pawp5`              |
+| [16 — CA/DI and zero findings](#decision-16)                       | Root `AGENTS.md`, Decision 16; [consumer law, R2](../../standards/consumption-law.md#r2-no-duplication-structural-scan); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                 | [Infra `AGENTS.md`, Decision 16](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16); [Target LDAP CA/DI declaration](https://github.com/flext-sh/flext-target-ldap/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16-ca-di-and-quality); implementation and quality gates: `flext-1engx.15`, `flext-pawp5`              |
 | [17 — workspace model and native refactorings](#decision-17)       | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links); [Core failure-factory declaration](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/AGENTS.md#failure-factory-responsibility)                | [Infra `AGENTS.md`, Decision 17](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-17); [execution context, Workspace snapshot and analysis engine](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#workspace-snapshot-and-analysis-engine); implementation: `flext-1engx.15` |
 | [18 — generalized rules](#decision-18)                             | Root `AGENTS.md`, Decision 18; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links)                                                                  | [Infra `AGENTS.md`, Decision 18](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-18); projection cleanup: `flext-13s6n`                                                                                                                                                                                              |
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                                                     | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (supersedes lazy discovery on use, 2026-12-10); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
 | [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 

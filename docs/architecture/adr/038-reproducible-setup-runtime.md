@@ -187,6 +187,7 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   signer and verifier executable) that both gates passed clean on the pull
   request's merge tree. A tree without that proof fails; CI never executes the
   gates as a fallback.
+
 - Amended 2026-12-05 (operator order
   `operator-order-2026-12-05-hook-setup-only-on-dependency-change`, host load fix,
   bead `flext-wjzzi`; supersedes order 11 for the hook's setup row only): the hook
