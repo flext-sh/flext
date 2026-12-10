@@ -45,7 +45,8 @@
   rules, NS-LAYOUT), and every member and consumer that adopts the contract.
 - **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
-  `api.py` composition-root singleton), ADR-015 (consumption law), ADR-018 (generator
+  `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
+  at import, see [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)), ADR-015 (consumption law), ADR-018 (generator
   declarations).
 - **Plan:**
   [`docs/plans/2026-09-25-v8-flext-service-base/`](../../plans/2026-09-25-v8-flext-service-base/00-index.md)
@@ -87,7 +88,10 @@ contract was not true:
 
 - runtime dependencies were typed `Annotated[p.X | None, SkipValidation]`, so nothing
   validated them, and `model_json_schema()` raised for every service;
-- `fetch_global()` builds `cls()` with no arguments, so a service with a required
+- *(Operator singleton decision of 2026-12-09, epic `flext-v4rtx` (not this ADR's D1 = A): `fetch_global` on services is removed; only
+  `FlextSettings`/`FlextConfig` keep it, per
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision).)*
+  `fetch_global()` builds `cls()` with no arguments, so a service with a required
   dependency could not exist, and consumers reached collaborators through hidden
   singletons, contradicting flext-law ("dependencies … are provided explicitly by
   `api`");
@@ -119,7 +123,10 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    This runtime support does not replace Protocol-based dependency declarations.
 2. **Composition root — pure DI, definitive.** `api.py` is the only place that
    constructs adapters and port-bearing services, by constructor injection.
-   `fetch_global()` remains only for port-free services. There is no Protocol-keyed
+   Services never call `fetch_global()`, port-free ones included (amended
+   2026-12-10, operator singleton decision of 2026-12-09; the former "remains only for port-free
+   services" is superseded): the composition root injects every dependency as a `p`
+   protocol. There is no Protocol-keyed
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
@@ -198,7 +205,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    outputs, state and port fields belong to `m`, capabilities to `p`, aliases to
    `t`, and pure helpers to `u`. Services do not duplicate constructors, singleton
    logic, settings cloning or validation. Port-bearing services are constructed at
-   the API root with every dependency supplied, not through `fetch_global()` or
+   the API root with every dependency supplied (never `fetch_global()` on a service,
+   per the 2026-12-09 singleton decision), not through `fetch_global()` or
    `with_settings()` that reconstructs a class without its required ports.
 10. **One registry and dispatch owner.** `FlextRegistry` consumes an explicitly
     supplied runtime. `FlextDispatcher` owns atomic handler registration and

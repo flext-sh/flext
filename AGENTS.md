@@ -1116,26 +1116,25 @@ CLI + pytest plugin, **never imported at runtime**.
       `__init__.py` (`_LAZY_IMPORTS`, `__all__ = tuple(_LAZY_IMPORTS)`,
       `install_lazy_exports` last). That init re-exports exactly what its folder's
       modules declare and is never empty while its members have consumers.
-    - Heavy capabilities (spreadsheet and document libraries and their models, for
-      example) load only on first use, never as a side effect of importing a facade.
-      The generated init defers every class a facade composes by MRO, so importing
-      a facade loads no part module; there is no per-project declaration
-      ([ADR-018 deferred heavy capabilities](docs/architecture/adr/018-generator-declarations.md#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)).
-      A stand-in is a plain class of member descriptors with no metaclass and no
-      fallback: it composes with a Pydantic model, a protocol subclass or any
-      metaclass, its members and bases are resolved from the code at run time,
-      a member the code does not bind is an `AttributeError`, and a part a
-      stand-in cannot represent is rejected at generation
-      ([stand-in composition law](docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)).
-    - The `m.*` presets build Pydantic models lazily (`defer_build`), and a check
-      gate builds every model so annotation errors still fail `make check`.
+    - **No pre-discovery** (operator orders D2 2026-12-09 and D3 2026-12-10;
+      [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
+      `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
+      through the native MRO; a heavy capability is its own lazy entry outside any
+      eager MRO. The generated init carries only `_LAZY_IMPORTS`,
+      `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
+      `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
+      only on an actual attribute access; a name the code does not bind is an
+      `AttributeError`, with no fallback. Stand-ins, member/base tables, bytecode or
+      AST reading at runtime and any other pre-discovery are forbidden statically
+      and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
+      import-weight gate block their return.
+    - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
+      builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
       `__all__`) and imports its own dependencies directly. It never imports a
-      package it regenerates other than its own FLEXT packages, and for those it
-      uses the same dynamic stand-ins as any consumer (ADR-018 stand-in
-      composition law, rule 6): members and bases come from the code at run
-      time, so a stale init can never block its own repair and no process runs
-      eager.
+      package it regenerates other than its own FLEXT packages, which it reaches
+      through the same runtime resolution as any consumer, so a stale init can
+      never block its own repair and no process runs eager.
     - Rewrites that move imports must never create an import-time cycle. A
       reverse-direction import goes under `if TYPE_CHECKING:`.
     - Revalidate historical gap reports at the current owners before repair:

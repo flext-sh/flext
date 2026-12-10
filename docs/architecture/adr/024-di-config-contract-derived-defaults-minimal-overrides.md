@@ -52,7 +52,10 @@ owner already derives — distribution, provider, URL, path, role, package, edit
 the whole project identity block, homepage, year, upstream — plus keys nothing reads
 (`state`, `checkout: root`). Because `config/` is the package data directory, that
 repository manifest shipped inside the `flext-infra` wheel and was merged, untyped, into
-every consumer's config singleton.
+every consumer's config singleton. *(2026-12-10: the config singleton is the
+inherited `FlextConfig.fetch_global` instance, built on first access and never at
+import; see [ADR-016 item 6](016-settings-config-singleton-contract.md#decision),
+per-subclass reading pending operator confirmation.)*
 
 The pattern repeated fleet-wide. The root manifest carried 31 member entries in which
 only the name was data, and an `external_consumers` section naming private repositories
@@ -109,7 +112,9 @@ for each owned file `F` is, in this explicit order:
 3. the target repository's gitignored `config/F.local.yaml` (per-clone deltas).
 
 Scalars of a later layer win, mapping keys add, lists concatenate. No current-directory
-lookup and no ordering by file name. A config singleton reads only its own namespace
+lookup and no ordering by file name. A config singleton (the inherited
+`fetch_global` instance, [ADR-016 item 6](016-settings-config-singleton-contract.md#decision))
+reads only its own namespace
 section (the flext-core `YAML_CONFIG_SECTION` hook, derived per subclass), so files of
 other owners in the same directory never enter it.
 
@@ -120,7 +125,7 @@ The three layers above apply identically to typed lists and maps. An entry is
 configuration data, not a new model field or protocol property. Reuse the
 same domain record contract across consumers without adding an accessor,
 helper, orchestrator branch or second catalog per entry. Preserve the
-existing singleton identity and validation boundary. This changes neither
+existing singleton identity (ADR-016 item 6 axiom) and validation boundary. This changes neither
 merge precedence nor the requirement to implement a genuinely new semantic
 capability at its canonical owner.
 
