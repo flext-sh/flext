@@ -61,11 +61,11 @@ Only the process owner or supervisor decides termination; logging records that
 decision. Propagation does not log the same failure again. Native diagnostics
 remain in the receipt or log alongside the concise CLI message.
 
-| Level | FLEXT handling contract |
-| --- | --- |
-| `WARNING` | Evidence establishes no functional impact. Report the condition; its label alone does not block execution or completion. A failed capability cannot be reclassified as a warning. |
-| `ERROR` | An explicit owner policy has recovered the failure with verified postconditions, or permits a daemon loop to continue after failure. Preserve the failed operation and distinguish verified recovery from permitted continuation. |
-| `FATAL` | At a CLI boundary, emit once for the final failed exit, including a controlled nonzero exit. A daemon emits FATAL only on grave unrecoverable termination. Only the process owner or supervisor terminates, preserving the original cause, diagnostic and nonzero status. |
+| Level     | FLEXT handling contract                                                                                                                                                                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WARNING` | Evidence establishes no functional impact. Report the condition; its label alone does not block execution or completion. A failed capability cannot be reclassified as a warning.                                                                                         |
+| `ERROR`   | An explicit owner policy has recovered the failure with verified postconditions, or permits a daemon loop to continue after failure. Preserve the failed operation and distinguish verified recovery from permitted continuation.                                         |
+| `FATAL`   | At a CLI boundary, emit once for the final failed exit, including a controlled nonzero exit. A daemon emits FATAL only on grave unrecoverable termination. Only the process owner or supervisor terminates, preserving the original cause, diagnostic and nonzero status. |
 
 No retry, fallback or alternate path is invented to meet those classifications.
 A failed recovery is evaluated by its remaining impact and retained as failure.

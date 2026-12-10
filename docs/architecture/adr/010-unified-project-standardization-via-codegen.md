@@ -247,7 +247,11 @@ running app's namespace.
 **Resolution rule (owned by `flext-core` `FlextSettings`).** Two things stay separate:
 
 - Normal settings fields keep the per-subclass namespaced pattern (each project reads
-  its own `settings` singleton and its own namespaced sections).
+  its own `settings` singleton and its own namespaced sections). *(2026-12-10: read
+  "singleton" as the inherited `fetch_global` mechanism, one instance per settings
+  class and no import-time instance, per
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision); the
+  per-subclass reading is pending operator confirmation there.)*
 - The directory properties (`cache_dir`, `work_dir`, `data_dir`, `config_dir`,
   `state_dir`, `runtime_dir`) are NOT per-subclass. They ALWAYS resolve from the
   **root project namespace held by the settings root singleton** — a single shared
