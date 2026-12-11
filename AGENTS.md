@@ -634,11 +634,10 @@ fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
 implementation tracked in flext-7a8hs; until it lands CI keeps executing the gates)
 makes pull-request CI run only `make verify-attestation` against the signed tag
-`attest/gates/v4/<tree>/<gate>/<sha256>`. Dependency upgrades in locks happen only through `make upg`
-(ADR-030; the release stamp re-records only the root version). Work from another
-lane is
-adopted with `git cherry-pick -x`. The operator's 2026-10-28
-clarification keeps the explicit full-suite operation (ADR-029). The typed
+`attest/gates/v4/<tree>/<gate>/<sha256>`. Dependency upgrades in locks happen only
+through `make upg` (ADR-030; the release stamp re-records only the root version).
+Work from another lane is adopted with `git cherry-pick -x`. The operator's
+2026-10-28 clarification keeps the explicit full-suite operation (ADR-029). The typed
 catalog owns its grammar; `make help` projects it. Product-specific commands
 remain in their declaring repositories. Generic aliases, subverbs and composite
 wrappers do not survive the cutover. The October 23 operator contract supersedes
