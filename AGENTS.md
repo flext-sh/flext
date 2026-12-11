@@ -579,8 +579,9 @@ activation and the hook/CI gate follow
 2026-11-26; implementation pending, `flext-itpd1.4.17`): `make setup` installs only
 the committed locks and never updates; locally the checkout and its subprojects
 are editable; in GitHub CI the project is editable and the subprojects come
-non-editable from the lock, with no submodule checkout; the pre-commit hook runs
-the same rows as CI. Lock ownership
+non-editable from the lock, with no submodule checkout; the pre-commit hook reuses
+the receipt that `ai-hub wip save` recorded for the same tree and otherwise runs
+the gates, and pull-request CI verifies the signed receipt. Lock ownership
 follows [ADR-030](docs/architecture/adr/030-member-locks-composition-upg-guard.md)
 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`, which
 supersedes the earlier root-only lock decision): member `uv.lock` and `mise.lock`
@@ -630,7 +631,10 @@ The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-ful
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
-would change. Dependency upgrades in locks happen only through `make upg`
+would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
+implementation tracked in flext-7a8hs; until it lands CI keeps executing the gates)
+makes pull-request CI run only `make verify-attestation` against the signed tag
+`attest/gates/v4/<tree>/<gate>/<sha256>`. Dependency upgrades in locks happen only through `make upg`
 (ADR-030; the release stamp re-records only the root version). Work from another
 lane is
 adopted with `git cherry-pick -x`. The operator's 2026-10-28
@@ -645,11 +649,15 @@ inside the managed block above.
 **Operator-approved validation cycle (2026-11-28):**
 
 1. Run `make setup` from the active worktree root.
-2. Run `make check`. Repair failures at the source, template or configuration owner.
-   Run it once per slice; it converges gen → fix → fmt itself. After a failure,
-   fix the cause and run it again (a new run after a change, never a proof run);
-   when the repair changed setup inputs (locks, dependencies, toolchain), run
-   `make setup` first.
+2. `ai-hub wip save` runs `make check` once and records a receipt bound to the
+   exact tree it commits (operator order 2026-12-10,
+   `operator-order-2026-12-10-receipt-per-tree`; ADR-037, ADR-038 §7). The
+   pre-commit hook reuses a valid receipt for the same tree and reruns the gates for
+   a different tree; never run `make check` by hand before save. Repair failures at
+   the source, template or configuration owner; `make check` converges
+   gen → fix → fmt itself. After a failure, fix the cause and save again (a new run
+   after a change, never a proof run); when the repair changed setup inputs (locks,
+   dependencies, toolchain), run `make setup` first.
    Use `make lints` for fast checks between edits.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
@@ -721,7 +729,8 @@ publication](docs/architecture/adr/018-generator-declarations.md#single-read-sin
 campaign `flext-pipol`). Run `upg` explicitly to change resolution metadata and locks,
 then `setup` explicitly to install them. Generation does not install dependencies.
 The validation phase of `check` is read-only, including documentation and integrity
-checks; local convergence precedes it, while CI check remains verify-only.
+checks; local convergence precedes it, while CI check remains verify-only until the
+attestation target lands (CI then runs only `make verify-attestation`).
 `tests` uses native incremental Testmon selection over the complete applicable
 population with the same persistent database. It does not force a repeated full
 run, add a second execution pass, or accept a manual file selector.
