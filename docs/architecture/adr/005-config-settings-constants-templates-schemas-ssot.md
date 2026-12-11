@@ -200,6 +200,16 @@ Preserve generated lazy exports through `__init__.py`. Model annotations resolve
 their declaring owner through runtime-safe imports. Eager-export rewrites, compatibility
 aliases, and `model_rebuild` are not import-cycle repairs.
 
+**Nothing is instantiated at import (operator order 2026-12-09/10; epic
+`flext-v4rtx`).** `settings` and `config` are lazy entries that call `fetch_global()`
+on first access, the one declared singleton axiom
+([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)). Import
+direction between the letters is owned by the
+[ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)
+letter binding; caches, `ClassVar` contents, request context and import weight
+follow the operator decisions of 2026-12-10 recorded in
+[ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+
 Constant-family initialization may reuse a value from its pure declaring leaf,
 but cannot read the composite `c` facade while that facade is being assembled.
 Such bootstrap dependencies use the explicit leaf producer; importing the facade

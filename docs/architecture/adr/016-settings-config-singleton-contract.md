@@ -33,12 +33,17 @@ establish a filename exception. The proposed lifecycle contract is critical beca
 it is:
 
 - **Namespaced**: nested models per domain (`settings.OracleWms.*`,
-  `config.oracle_wms.*`) with registry-driven namespace composition.
+  `config.oracle_wms.*`) ~~with registry-driven namespace composition.~~ *(Superseded
+  2026-12-10: registries are banned; see [Decision item 6](#decision), the single
+  `fetch_global()` axiom.)*
 - **Inherited and incrementally composed**: each library extends the settings tree
   (`TestsFlextOracleWmsSettings(FlextOracleWmsSettings, FlextTestsSettings)`), and every
   consumer layer adds namespaces on top.
 - **Singleton-based everywhere**: facades `c,t,p,m,u` and every member package export
   module-level `settings`/`config` singletons built at import time.
+  *(Superseded by Decision item 6, operator decision D1, 2026-12-09: nothing is
+  built at import; `settings`/`config` are lazy entries that call `fetch_global()`
+  on first access.)*
 
 ### Defect evidence (2026-09-15 session)
 
@@ -81,22 +86,55 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    Allocation (`__new__`) must NOT intercept pydantic construction paths; registration
    happens explicitly where the singleton is created. Construction aliases (module-level
    `settings = FlextXSettings(...)`) must resolve to the same identity the classmethods
-   serve, or be converted to `fetch_global()` at the owner.
+   serve, or be converted to `fetch_global()` at the owner. *(The alias clause is
+   superseded by item 6: module-level instances are removed, not aliased.)*
+
 2. **Pollution-free derived copies.** `clone`/`fetch_global(overrides=...)` validate
    inside `singleton_disabled()` for the entire derivation, never re-entering factory
    semantics, never mutating the source instance.
+
 3. **Declared identity contract.** The observable laws are: repeated `fetch_global()`
    returns one initialized instance; `model_validate` never touches singleton state;
    `clone` never aliases its source; `update_global` atomically replaces. Tests encode
    exactly these invariants (before/after capture), never prior-state assumptions.
+
 4. **Performance floor.** Nested override merge and namespace resolution are cached per
    composed class with identity-verified invalidation; no filesystem/env re-resolution
    on hot reads; benchmarks (cProfile evidence) accompany the change.
+
 5. **SSOT alignment of clients.** Fleet members and external consumers (`ai-hub`
    and every other declared consumer) consume the typed facade only (ADR-015
    R1); local re-implementations of env/config resolution are exterminated in the same
    cutover, with migration through `make gen` projections — never hand-edited
    duplicates.
+
+6. **Single declared axiom (operator decision D1, 2026-12-09; epic `flext-v4rtx`).**
+   `FlextSettings.fetch_global` and `FlextConfig.fetch_global` are the one declared
+   singleton axiom of the workspace. Nothing is instantiated at import: the
+   module-level `settings`/`config` instances are removed, and their lazy entries
+   call `fetch_global()` on first access. Every other singleton, `_instance`,
+   `_global_instance`, service locator or `fetch_global` outside these two classes
+   is a violation, with no exception (ADR-028 Decision 16). Items 1 and 3 above
+   apply to the axiom only. The axiom is declared once in the tooling SSOT and
+   enforced by rule, never by a path exemption. Clarification (operator ruling
+   2026-12-10): an instance registry (for example `FlextRegistry`, a future
+   `FlextCatalog`) built at the composition root and injected as a `p` protocol is
+   allowed; what is banned is a global registry or locator (module-level instance,
+   singleton, `ClassVar`-held, `ContextVar`-held, auto-discovery or name-keyed
+   lookup).
+
+    **Per-package subclasses (interpretation pending operator confirmation).**
+    Member packages declare their own settings and config classes by inheriting
+    `FlextSettings`/`FlextConfig` (for example
+    `FlextOracleWmsSettings(FlextSettings)`; see
+    [ADR-010](010-unified-project-standardization-via-codegen.md) and
+    [ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)).
+    This ADR reads the axiom as the inherited `fetch_global` mechanism: one
+    instance per settings or config class, held by the base-class classmethod,
+    with no hand-rolled singleton,
+    `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
+    the operator; until it is, no rule or code may depend on it beyond what the
+    inherited mechanism already does today.
 
 ## Consequences
 

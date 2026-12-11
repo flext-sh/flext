@@ -45,8 +45,10 @@
   rules, NS-LAYOUT), and every member and consumer that adopts the contract.
 - **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
-  `api.py` composition-root singleton), ADR-015 (consumption law), ADR-018 (generator
-  declarations).
+  `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
+  at import, see
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)),
+  ADR-015 (consumption law), ADR-018 (generator declarations).
 - **Plan:**
   [`docs/plans/2026-09-25-v8-flext-service-base/`](../../plans/2026-09-25-v8-flext-service-base/00-index.md)
 - **Tracking:** epic `flext-itpd1.11`, which absorbed epic `flext-4jtcb` (slices
@@ -87,17 +89,28 @@ contract was not true:
 
 - runtime dependencies were typed `Annotated[p.X | None, SkipValidation]`, so nothing
   validated them, and `model_json_schema()` raised for every service;
+
 - `fetch_global()` builds `cls()` with no arguments, so a service with a required
   dependency could not exist, and consumers reached collaborators through hidden
   singletons, contradicting flext-law ("dependencies … are provided explicitly by
   `api`");
+
+    *(Operator singleton decision of 2026-12-09, epic `flext-v4rtx` (the operator
+    singleton decision of 2026-12-09, distinct from this ADR's own D1 = A):
+    `fetch_global` on services is removed; only `FlextSettings`/`FlextConfig` keep it,
+    per [ADR-016 item 6](016-settings-config-singleton-contract.md#decision).)*
+
 - the per-project settings hook `runtime_bootstrap_options` is implemented by about 40
   bases but declared nowhere and read through `getattr` probes;
+
 - `isinstance(service, p.Service)` was `False`, because `p.Service` declared members no
   service implements;
+
 - `r.unwrap()` dropped the carried exception, and 42 fail-soft sites turned failures
   into defaults;
+
 - `FlextContainer.bind/factory/resource` silently ignored duplicates and empty names;
+
 - the kernel carried hand-written `api.py`/`cli.py`/`base.py` skeletons and a no-op
   console script only to satisfy the NS-LAYOUT gate. Measured 2026-10-24: 10 members
   carry a placeholder `main()` that returns 0 (api, auth, core, db-oracle, grpc, ldap,
@@ -119,7 +132,10 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    This runtime support does not replace Protocol-based dependency declarations.
 2. **Composition root — pure DI, definitive.** `api.py` is the only place that
    constructs adapters and port-bearing services, by constructor injection.
-   `fetch_global()` remains only for port-free services. There is no Protocol-keyed
+   Services never call `fetch_global()`, port-free ones included (amended
+   2026-12-10, operator singleton decision of 2026-12-09; the former "remains
+   only for port-free services" is superseded): the composition root injects
+   every dependency as a `p` protocol. There is no Protocol-keyed
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
@@ -198,8 +214,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    outputs, state and port fields belong to `m`, capabilities to `p`, aliases to
    `t`, and pure helpers to `u`. Services do not duplicate constructors, singleton
    logic, settings cloning or validation. Port-bearing services are constructed at
-   the API root with every dependency supplied, not through `fetch_global()` or
-   `with_settings()` that reconstructs a class without its required ports.
+   the API root with every dependency supplied (services never call `fetch_global()`,
+   ADR-016 item 6), not through `with_settings()` that reconstructs a class without
+   its required ports.
 10. **One registry and dispatch owner.** `FlextRegistry` consumes an explicitly
     supplied runtime. `FlextDispatcher` owns atomic handler registration and
     immutable execution snapshots. Discovery receives an explicit module and
