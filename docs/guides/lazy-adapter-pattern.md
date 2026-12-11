@@ -1,5 +1,16 @@
 # Lazy Adapter Pattern for Heavy Third-Party Libraries
 
+<!-- TOC START -->
+
+- [Problem](#problem)
+- [Solution: lazy adapter via PEP 562 \_\_getattr\_\_](#solution-lazy-adapter-via-pep-562-__getattr__)
+- [Verification](#verification)
+- [Measured (flext-core, 2026-12-10)](#measured-flext-core-2026-12-10)
+- [Consumers](#consumers)
+- [Related](#related)
+
+<!-- TOC END -->
+
 ## Problem
 
 Facade letters (`c`, `t`, `p`, `m`, `u`) must not load heavy third-party
@@ -26,8 +37,8 @@ violates the rule because `m` is composed by the facade MRO.
     # _utilities/pydantic.py
     import pydantic_settings
 
+
     class FlextUtilitiesPydantic:
-        ...
         # Pydantic-settings adapter (lazy: loads only on access to u)
         BaseSettings = pydantic_settings.BaseSettings
         EnvSettingsSource = pydantic_settings.EnvSettingsSource
@@ -41,6 +52,7 @@ violates the rule because `m` is composed by the facade MRO.
     ```python
     # _settings.py (layer-0, may also import pydantic_settings directly)
     from flext_core import u
+
     model_config: ClassVar[t.SettingsConfigDict] = u.SettingsConfigDict(...)
     ```
 

@@ -61,115 +61,51 @@ dev = [
   "actionlint-py>=1.7.12.24",
   "deptry",
   "bandit>=1.9.4",
-  "properdocs>=1.6.7",                                                                                # flext: derived member environment
-  "mkdocs-autorefs",                                                                                  # flext: derived member environment
-  "mkdocs-exclude>=1.0.2",                                                                            # flext: derived member environment
-  "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                 # flext: derived member environment
-  "mkdocs-material>=9.7.7",                                                                           # flext: derived member environment
-  "mkdocs-mermaid2-plugin>=1.2.3",                                                                    # flext: derived member environment
-  "mkdocs-minify-plugin>=0.8.0",                                                                      # flext: derived member environment
-  "mkdocs-redirects>=1.2.3",                                                                          # flext: derived member environment
-  "mkdocs-section-index>=0.3.12",                                                                     # flext: derived member environment
-  "mkdocstrings>=1.0.6",                                                                              # flext: derived member environment
-  "mkdocstrings-python>=2.0.9",                                                                       # flext: derived member environment
-  "editables>=0.6",                                                                                   # flext: derived member environment
-  "pymdown-extensions",                                                                               # flext: derived member environment
-  "pyrefly>=1.5.0,<1.6",                                                                              # flext: derived member environment
-  "pytest>=9.1.1",                                                                                    # flext: derived member environment
-  "hypothesis",                                                                                       # flext: derived member environment
-  "pytest-asyncio",                                                                                   # flext: derived member environment
-  "pytest-benchmark",                                                                                 # flext: derived member environment
-  "pytest-cov",                                                                                       # flext: derived member environment
-  "pytest-markdown-docs",                                                                             # flext: derived member environment
-  "pytest-randomly>=4.1.0",
-  "pytest-reportlog",                                                                                 # flext: derived member environment
-  "pytest-testmon>=2.2.0",
-  "pytest-timeout",                                                                                   # flext: derived member environment
-  "pytest-xdist",
-  "platformdirs>=4.12.0",                                                                             # flext: derived member environment
-  "types-defusedxml>=0.7.0.20260504",
-  "types-docker>=7.2.0.20260827",                                                                     # flext: derived member environment
-  "types-grpcio",
-  "types-jsonschema>=4.26.0.20260518",                                                                # flext: derived member environment
-  "types-ldap3>=2.9.13.20260827",
-  "types-networkx",                                                                                   # flext: derived member environment
-  "msgpack-types",
-  "types-protobuf>=7.35.1.20260827",                                                                  # flext: derived member environment
-  "types-psutil>=7.2.2.20260827",
-  "types-psycopg2>=2.9.21.20260724",                                                                  # flext: derived member environment
-  "types-pyyaml>=6.0.12.20260815",
-  "types-requests>=2.33.0.20260712",                                                                  # flext: derived member environment
-  "types-openpyxl>=3.1.5.20260827",
-  "ruff>=0.16.5",                                                                                     # flext: derived member environment
-  "rumdl>=0.2.62",
-  "vulture>=2.16",                                                                                    # flext: derived member environment
-  "yamlfix>=1.19.1",
-  "flext-infra",                                                                                      # flext: derived member environment
-  "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
-  "aiohttp>=3.14.5",
-  "annotated-types>=0.8.0",
-  "bcrypt>=5.0.0",
-  "beartype>=0.22.9",
-  "beartype>=0.23.1",
-  "click>=8.5.0",
-  "defusedxml>=0.7.1",
-  "dependency-injector>=4.49.1",
-  "docker>=7.2.0",
-  "fastapi>=0.143.0",
-  "fastmcp>=4.1.0",
-  "flask>=3.1.3",
-  "flext-api @ git+https://github.com/flext-sh/flext-api.git@0.12.0-dev",
-  "flext-auth @ git+https://github.com/flext-sh/flext-auth.git@0.12.0-dev",
-  "flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev",
-  "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
-  "flext-db-oracle @ git+https://github.com/flext-sh/flext-db-oracle.git@0.12.0-dev",
-  "flext-dbt-ldap @ git+https://github.com/flext-sh/flext-dbt-ldap.git@0.12.0-dev",
-  "flext-dbt-ldif @ git+https://github.com/flext-sh/flext-dbt-ldif.git@0.12.0-dev",
-  "flext-dbt-oracle @ git+https://github.com/flext-sh/flext-dbt-oracle.git@0.12.0-dev",
-  "flext-dbt-oracle-wms @ git+https://github.com/flext-sh/flext-dbt-oracle-wms.git@0.12.0-dev",
-  "flext-grpc @ git+https://github.com/flext-sh/flext-grpc.git@0.12.0-dev",
-  "flext-ldap @ git+https://github.com/flext-sh/flext-ldap.git@0.12.0-dev",
-  "flext-ldif @ git+https://github.com/flext-sh/flext-ldif.git@0.12.0-dev",
-  "flext-meltano @ git+https://github.com/flext-sh/flext-meltano.git@0.12.0-dev",
-  "flext-observability @ git+https://github.com/flext-sh/flext-observability.git@0.12.0-dev",
-  "flext-oracle-oic @ git+https://github.com/flext-sh/flext-oracle-oic.git@0.12.0-dev",
-  "flext-oracle-wms @ git+https://github.com/flext-sh/flext-oracle-wms.git@0.12.0-dev",
-  "flext-plugin @ git+https://github.com/flext-sh/flext-plugin.git@0.12.0-dev",
-  "flext-quality @ git+https://github.com/flext-sh/flext-quality.git@0.12.0-dev",
-  "flext-tap-ldap @ git+https://github.com/flext-sh/flext-tap-ldap.git@0.12.0-dev",
-  "flext-tap-ldif @ git+https://github.com/flext-sh/flext-tap-ldif.git@0.12.0-dev",
-  "flext-tap-oracle @ git+https://github.com/flext-sh/flext-tap-oracle.git@0.12.0-dev",
-  "flext-tap-oracle-oic @ git+https://github.com/flext-sh/flext-tap-oracle-oic.git@0.12.0-dev",
-  "flext-tap-oracle-wms @ git+https://github.com/flext-sh/flext-tap-oracle-wms.git@0.12.0-dev",
-  "flext-target-ldap @ git+https://github.com/flext-sh/flext-target-ldap.git@0.12.0-dev",
-  "flext-target-ldif @ git+https://github.com/flext-sh/flext-target-ldif.git@0.12.0-dev",
-  "flext-target-oracle @ git+https://github.com/flext-sh/flext-target-oracle.git@0.12.0-dev",
-  "flext-target-oracle-oic @ git+https://github.com/flext-sh/flext-target-oracle-oic.git@0.12.0-dev",
-  "flext-target-oracle-wms @ git+https://github.com/flext-sh/flext-target-oracle-wms.git@0.12.0-dev",
-  "flext-web @ git+https://github.com/flext-sh/flext-web.git@0.12.0-dev",
-  "gitdb>=4.0.12",
-  "GitPython>=3.2.1",
-  "grpcio>=1.84.0",
-  "httpx>=0.28.1",
-  "jinja2>=3.1.6",
-  "jsonschema>=4.26.0",
-  "ldap3>=2.10.2rc4",
-  "libcst>=1.9.0",
-  "Markdown>=3.11.1",
-  "meltano>=4.4.1",
-  "msgpack>=1.2.3",
-  "openpyxl>=3.1.5",
-  "oracledb>=26.0.1",
-  "packaging>=26.3",
-  "protobuf>=7.36.2",
-  "psutil>=7.2.2",
-  "psycopg2-binary>=2.9.13",
-  "pydantic-settings>=2.15.0",
-  "pydantic>=2.14.1,<3",
-  "PyJWT>=2.15.1",
-  "python-docx>=1.2.0",
-  "python-on-whales>=0.81.0",
-  "python-pptx>=1.0.2",
+  "properdocs>=1.6.7",                                                                               # flext: derived member environment
+  "mkdocs-autorefs",                                                                                 # flext: derived member environment
+  "mkdocs-exclude>=1.0.2",                                                                           # flext: derived member environment
+  "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                # flext: derived member environment
+  "mkdocs-material>=9.7.7",                                                                          # flext: derived member environment
+  "mkdocs-mermaid2-plugin>=1.2.3",                                                                   # flext: derived member environment
+  "mkdocs-minify-plugin>=0.8.0",                                                                     # flext: derived member environment
+  "mkdocs-redirects>=1.2.3",                                                                         # flext: derived member environment
+  "mkdocs-section-index>=0.3.12",                                                                    # flext: derived member environment
+  "mkdocstrings>=1.0.6",                                                                             # flext: derived member environment
+  "mkdocstrings-python>=2.0.9",                                                                      # flext: derived member environment
+  "editables>=0.6",                                                                                  # flext: derived member environment
+  "pymdown-extensions",                                                                              # flext: derived member environment
+  "pyrefly>=1.5.0,<1.6",                                                                             # flext: derived member environment
+  "pytest>=9.1.1",                                                                                   # flext: derived member environment
+  "hypothesis",                                                                                      # flext: derived member environment
+  "pytest-asyncio",                                                                                  # flext: derived member environment
+  "pytest-benchmark",                                                                                # flext: derived member environment
+  "pytest-cov",                                                                                      # flext: derived member environment
+  "pytest-markdown-docs",                                                                            # flext: derived member environment
+  "pytest-randomly>=4.1.0",                                                                          # flext: derived member environment
+  "pytest-reportlog",                                                                                # flext: derived member environment
+  "pytest-testmon>=2.2.0",                                                                           # flext: derived member environment
+  "pytest-timeout",                                                                                  # flext: derived member environment
+  "pytest-xdist",                                                                                    # flext: derived member environment
+  "platformdirs>=4.12.0",                                                                            # flext: derived member environment
+  "types-defusedxml>=0.7.0.20260504",                                                                # flext: derived member environment
+  "types-docker>=7.2.0.20260827",                                                                    # flext: derived member environment
+  "types-grpcio",                                                                                    # flext: derived member environment
+  "types-jsonschema>=4.26.0.20260518",                                                               # flext: derived member environment
+  "types-ldap3>=2.9.13.20260827",                                                                    # flext: derived member environment
+  "types-networkx",                                                                                  # flext: derived member environment
+  "msgpack-types",                                                                                   # flext: derived member environment
+  "types-protobuf>=7.35.1.20260827",                                                                 # flext: derived member environment
+  "types-psutil>=7.2.2.20260827",                                                                    # flext: derived member environment
+  "types-psycopg2>=2.9.21.20260724",                                                                 # flext: derived member environment
+  "types-pyyaml>=6.0.12.20260815",                                                                   # flext: derived member environment
+  "types-requests>=2.33.0.20260712",                                                                 # flext: derived member environment
+  "types-openpyxl>=3.1.5.20260827",                                                                  # flext: derived member environment
+  "ruff>=0.16.5",                                                                                    # flext: derived member environment
+  "rumdl>=0.2.62",                                                                                   # flext: derived member environment
+  "vulture>=2.16",                                                                                   # flext: derived member environment
+  "yamlfix>=1.19.1",                                                                                 # flext: derived member environment
+  "flext-infra",                                                                                     # flext: derived member environment
+  "flext-tests",                                                                                     # flext: derived member environment
   "pyyaml>=6.0.3",
   "redis>=8.1.0",
   "requests>=2.34.2",
@@ -704,23 +640,11 @@ override-dependencies = [
   "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
   "flext-api",
   "flext-auth",
-  "flext-cli",
-  "flext-core",
-  "flext-db-oracle",
   "flext-dbt-ldap",
   "flext-dbt-ldif",
   "flext-dbt-oracle",
   "flext-dbt-oracle-wms",
-  "flext-grpc",
-  "flext-infra",
-  "flext-ldap",
   "flext-ldif",
-  "flext-meltano",
-  "flext-observability",
-  "flext-oracle-oic",
-  "flext-oracle-wms",
-  "flext-plugin",
-  "flext-quality",
   "flext-tap-ldap",
   "flext-tap-ldif",
   "flext-tap-oracle",
@@ -731,8 +655,20 @@ override-dependencies = [
   "flext-target-oracle",
   "flext-target-oracle-oic",
   "flext-target-oracle-wms",
-  "flext-tests",
   "flext-web",
+  "flext-cli",
+  "flext-core",
+  "flext-db-oracle",
+  "flext-grpc",
+  "flext-infra",
+  "flext-ldap",
+  "flext-meltano",
+  "flext-observability",
+  "flext-oracle-oic",
+  "flext-oracle-wms",
+  "flext-plugin",
+  "flext-quality",
+  "flext-tests",
 ]
 constraint-dependencies = [
   "pillow>=13.0.0",
