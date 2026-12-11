@@ -537,8 +537,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     `operator-decision-2026-11-13-defer-build-restored`). Every model, settings,
     config and service class declares annotations that resolve from its own module,
     with no `model_rebuild`.
-     - The `m.*` presets set `defer_build=True`: the core schema is built on first
-       use, not when the declaring module loads. The public fresh-import gate of
+     - The `m.*` presets carry `defer_build=True` as a literal (operator decision
+       2026-12-10): the core schema is built on first use, not when the declaring
+       module loads. The public fresh-import gate of
        `make check` builds every model of every package, so an unresolved annotation
        still fails `check`; that gate is the completeness proof.
      - This supersedes the earlier import-time completeness target, which named the
@@ -657,8 +658,7 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     duplicatas por jscpd e smells de qlty com as regras strict de flext".
      - Dependencies are `p` protocols injected at the composition root; dependencies
        point inward.
-     - `ContextVar`, `lru_cache` and `ClassVar` holders used as service locators are
-       forbidden; a dependency arrives through its port.
+     - Caches, `ClassVar` and `ContextVar` follow R1–R3 below; none is a locator.
      - Pluggable implementations (LDIF and LDAP servers and their equivalents) are
        injected only by DI. Registries, priority lists and ready-made lists are
        forbidden, and their users — services and the `c/t/p/m/u` families — never
@@ -671,30 +671,64 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        gravíssima".
      - Library access happens only in the owning `c/t/p/m/u` modules (Decisions 1 and
        15).
-     - **Absolute ban list (operator order 2026-12-09/10; epic `flext-v4rtx`).** No
-       exception and no path exemption; each item has one generalized rule with a
-       `fix:` or a rope contract. `FlextSettings.fetch_global` and
-       `FlextConfig.fetch_global` are the single declared axiom
-       ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)); nothing
-       is instantiated at import.
+     - **Ban list (operator order 2026-12-09/10 and operator decision 2026-12-10;
+       epic `flext-v4rtx`).** Each rule is enforced by one generalized flext-infra
+       rule with an automatic fix in `make check` or `make mod`; the fix deletes
+       code by reusing the existing owner or letter, never manual guidance or a
+       wrapper (operator decision 2026-12-10, [Decision 18](#decision-18)).
+       `FlextSettings.fetch_global` and `FlextConfig.fetch_global` are the single
+       declared axiom
+       ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
      - Any other singleton, `_instance`, `_global_instance`, `fetch_global` or
-       service locator, and any module-level `x = Cls(...)` or
-       `x = Cls.fetch_global()`.
+       service locator, and the module-level `settings`/`config` instances
+       (D1, 2026-12-09: nothing is instantiated at import).
      - Global registries and locators, including global model or capability
        registries (module-level instance, singleton, `ClassVar`-held,
        `ContextVar`-held, auto-discovery or name-keyed lookup). Operator ruling
        2026-12-10: an instance registry (for example `FlextRegistry`, a future
        `FlextCatalog`) built at the composition root and injected as a `p` protocol
        is allowed ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
-     - `ContextVar` registries; request context goes through the native structlog
-       contextvars behind a `p` protocol.
-     - `lru_cache`, `cache` and `cached_property` holding state.
-     - `ClassVar` defaults wired to concrete types, and `TypeAdapter` or model
-       instances held as `ClassVar`s or built in a class body.
-     - Stand-ins and every other pre-discovery form
+     - **Cache (R1, operator decision 2026-12-10).** A permanent cache lives only
+       in runtime memory and is filled only on the first access that needs it
+       (`functools.cache`, `lru_cache` or `cached_property` on the access path). It
+       is never pre-generated: not at import, at startup, in a class body, or by
+       stand-ins or generated listings. It holds only a value that is a pure
+       function of keys immutable for the process lifetime (type, class, literal)
+       and never changes once computed. Anything that can change at runtime (file,
+       environment, settings, connection, service) is never cached: it is read at
+       the boundary or injected as `p`.
+     - **`ClassVar` (R2, operator decision 2026-12-10).** A `ClassVar` holds only
+       process-immutable declarative data, from this closed list: (1) a literal, an
+       enum member, or a `frozenset`/`tuple`/`MappingProxyType` of them;
+       (2) `model_config` as `ClassVar[t.ConfigDict]` or
+       `ClassVar[t.SettingsConfigDict]`; (3) only in `c`, a tuple of classes used as
+       an `isinstance`/`except` discriminator; (4) the singleton lock of the axiom
+       above, declared once in the tooling SSOT; (5) `re.compile`, `Path` or
+       `pytest.StashKey` called with a literal argument. It never holds an
+       implementation used as a dependency (inject `p` at the root), mutable state
+       (`PrivateAttr` or injected), or a value computed by any other call
+       (`TypeAdapter`, logger, clock), which becomes a cached access under R1. Type
+       aliases live in `t`, never as `ClassVar = X`. Model presets follow
+       [Decision 14](#decision-14).
+     - **Request context (R3, operator decision 2026-12-10).** Request-scoped
+       context (log and trace correlation: request id, operation, actor) uses only
+       native `structlog.contextvars` (bind and merge), owned by `u` and consumed by
+       services through a `p` port; no service creates its own `ContextVar` for it.
+       Any other `ContextVar` is execution state under this Decision and R2:
+       injected or held by its explicit owner, never a global locator.
+     - **Import weight (R6, operator decision 2026-12-10).** `import pkg` loads
+       nothing; each letter's first access loads only its real parts. The existing
+       fresh-import gate enforces this against a typed module budget declared in
+       configuration, overridable per project through the configuration layer, and
+       rule `ban-lazy-prediscovery` deletes pre-discovery
        ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
-     - A blanket `except`, `except BaseException`, `except ImportError: continue`
-       or any suppression (`# ruff:`, `# type: ignore`) used to hide a failure.
+       No new verb.
+     - **Catches (R4, operator decision 2026-12-10).** Catches follow ADR-001: a
+       catch that does not re-raise is an explicit recovery by the owner with a
+       verified postcondition;
+       a broad `BaseException`/`Exception` catch, or turning a failure into a
+       success or default, is banned
+       ([ADR-001](001-railway-oriented-programming.md#decision)).
      - Every change leaves jscpd duplication and qlty smells at zero under the strict
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd

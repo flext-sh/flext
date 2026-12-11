@@ -649,13 +649,13 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 - **Enforcement (no return): four blockers.** Each fails the build on its own.
   1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
      and tier (src, tests, examples, scripts and generated output), and its
-     `fix:` removes the generated keyword arguments.
+     `fix:` deletes the pre-discovery code (operator decision 2026-12-10).
   2. A generator test fails if the template or renderer can emit any of those
      names.
-  3. The import-weight gate of `make check` imports each facade in a clean
-     subprocess and fails when `import pkg` loads a part module or a
-     third-party library, or when the first access to a letter loads
-     `pydantic_settings`, `asyncio` or `ssl`.
+  3. The existing fresh-import gate of `make check` imports each facade in a
+     clean subprocess and fails when `import pkg` loads anything, or when the
+     first access to a letter exceeds its module budget (R6 of
+     [ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
   4. The runtime counter test, run in every project through the flext-tests
      pytest plugin, fails unless stand-ins built = 0 and parts imported = the
      owners actually used.

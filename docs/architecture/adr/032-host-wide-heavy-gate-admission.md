@@ -21,7 +21,9 @@
 > registra a orientação do operador de 08/12/2026 e preserva a admissão
 > pela fila. O
 > [template atual](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
-> mantém a recusa por carga das formas pesadas selecionadas e
+> mantém a recusa por carga das formas pesadas selecionadas (superseded on
+> 2026-12-10 by the "wait in a queue" decision; implementation pending in
+> `flext-bz6n1`) e
 > `PYTHON_CPU_COUNT`. Este último dimensiona pools Python; não equivale a
 > um limite de CPU ou memória aplicado pelo kernel. As descrições de scopes
 > abaixo permanecem como histórico e não descrevem esse dono atual.
@@ -222,21 +224,28 @@ this rule bounds when any verb may start and what each verb may use.
 - **Owner:** the generated Makefile prelude (`templates/project/base/Makefile.j2`,
   section `host admission`), configured once in `make.admission` of
   `flext-infra` `src/flext_infra/config/codegen.yaml`:
-  `host_load_gate`, `max_load5` (20), `memory_limit_gb` (5),
-  `max_processes` (2), `overrides` per declared public verb, and
-  `refusal_guidance`.
+  `host_load_gate`, `max_processes` (2) and `overrides` per declared public
+  verb. Key replacement (operator decision 2026-12-10, implementation pending in
+  `flext-bz6n1`): `load_per_cpu_ceiling` (2.0 per host CPU) replaces
+  `max_load5` (20); `refusal_guidance` is retired; memory is bounded by
+  `execution_budget.memory_gib` under the 2 vCPU / 8 GB rule, replacing
+  `memory_limit_gb` (5); a waiter fails after
+  `execution_budget.admission_wait_seconds`.
 - **Admission:** on the top-level invocation (`MAKELEVEL=0`, outside CI) the verb reads
-  field 2 of `/proc/loadavg`. Above `max_load5` it prints the guidance (one
+  field 2 of `/proc/loadavg`. ~~Above `max_load5` it prints the guidance (one
   heavy verb at a time, `make tests` over `tests-full`, a narrow `mod`,
-  `CHECK_PHASE=primary`, at most 2 workers) ~~and exits 2 with the load, the
+  `CHECK_PHASE=primary`, at most 2 workers) and exits 2 with the load, the
   limit and the override key. No wait and no retry: the queue above is the
   waiting owner.~~ (Superseded 2026-12-10: the verb waits in the queue and never
   refuses, see
   [wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse).)
-- **Run limits:** the kernel's cgroup v2 owns them. Every recipe and `$(shell)`
+- **Run limits:** ~~the kernel's cgroup v2 owns them. Every recipe and `$(shell)`
   runs in a `systemd-run --user --scope` with `MemoryMax=<memory_limit_gb>` and
   `CPUQuota=<max_processes>00%`, which bound the real memory and CPU of the whole
-  process tree. Nested Make and every child stay in the scope. The verb exports
+  process tree. Nested Make and every child stay in the scope.~~ (Superseded
+  2026-12-08: the `systemd-run --user` scope was retired, see the implementation
+  record above; per-run CPU and parallelism are bounded by the typed execution
+  budget, implementation pending in `flext-bz6n1`.) The verb exports
   `PYTHON_CPU_COUNT=<max_processes>`, so Python worker pools size to the same
   CPUs.
 - **Exceptions:** real projects use only declared `make.admission.overrides.<verb>`
@@ -245,7 +254,7 @@ this rule bounds when any verb may start and what each verb may use.
   untracked `config/codegen.local.yaml`; ~~refusal tests keep the gate enabled,~~
   (Superseded 2026-12-10: there is no refusal to test, see
   [wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse))
-  and CPU and memory run limits remain in force in both cases. The tracked
+  and the execution budget applies in both cases. The tracked
   project layer rejects `host_load_gate`.
 - **Measurement:** this rule reads the kernel load directly, by operator
   decision (tracker key `operator-order-2026-11-13-make-admission-limits`).
@@ -275,8 +284,15 @@ per-host admission queue, measures the load, polls with a visible message naming
 the load, the limit and the holders, and proceeds when the load drops. The run
 stays within 2 vCPU and 8 GB with parallelism at most 4, and the verb's wall-time
 budget is armed only after admission, so queue time never counts against it.
-Light work continues while a heavy verb waits. The cgroup run limits and the
-full-form scope above are unchanged.
+A waiter that is not admitted within `execution_budget.admission_wait_seconds`
+(typed configuration, overridable through the configuration layer) fails with a
+typed `TimeoutError` naming the load, the limit and the holders (operator
+decision 2026-12-10). The load ceiling is `load_per_cpu_ceiling` 2.0 per host
+CPU, and the queue lives in `gate-admission/v<schema>/` under the location above.
+Light work continues while a heavy verb waits. The full-form scope above is
+unchanged; the cgroup run limits were already retired on 2026-12-08 (see the
+implementation record above). Status: decided, implementation pending in
+`flext-bz6n1`; until it lands the generated Makefile still refuses.
 
 *Superseded (kept as history): the opening sentence of
 [Host admission and run limits of every verb](#host-admission-and-run-limits-of-every-verb)
@@ -291,8 +307,10 @@ polls and proceeds once the load drops.*
 - With the declared capacity, two lanes' `make check` runs queue instead of
   overlapping, and two heavy type-check runs from different lanes never start
   together.
-- A verb may wait a long time behind other gates. The wait is visible and
-  names the holders, and it never turns into a timeout failure.
+- A verb may wait behind other gates. The wait is visible and names the
+  holders; past `execution_budget.admission_wait_seconds` it fails with a typed
+  `TimeoutError` (operator decision 2026-12-10, see
+  [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
   suites. The stale `~/.gc/gate-slots` files belong to Gas City and are not
   part of this contract.
