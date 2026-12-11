@@ -63,36 +63,37 @@ class TestsFlextRootExamplesRuntime:
             gate = "unregistered_" + "_".join(
                 sorted(c.Infra.ALLOWED_GATES),
             )
-            native = tm.ok(
-                u.Cli.run_raw(
-                    [
-                        sys.executable,
-                        "-m",
-                        "flext_infra",
-                        "check",
-                        "run",
-                        "--repository-root",
-                        str(root),
-                        "--gates",
-                        gate,
-                        *(
-                            item
-                            for project in projects
-                            for item in ("--projects", project.as_posix())
-                        ),
-                    ],
-                    cwd=root,
-                ),
+            native = u.Cli.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "flext_infra",
+                    "check",
+                    "run",
+                    "--repository-root",
+                    str(root),
+                    "--gates",
+                    gate,
+                    *(
+                        item
+                        for project in projects
+                        for item in ("--projects", project.as_posix())
+                    ),
+                ],
+                cwd=root,
             )
-            tm.that(native.outcome.raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
-            tm.that(native.stdout + native.stderr, has="unknown gate")
+            tm.fail(native)
+            error_data = tm.not_none(native.error_data)
+            raw_return_code = error_data[c.Cli.PROCESS_EXIT_CODE_KEY]
+            tm.that(raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
+            tm.that(str(native.error), has="unknown gate")
             files = [
                 (project / c.PYPROJECT_FILENAME).as_posix() for project in projects
             ]
 
             status = FlextRootCheckChangedProjects.main(gate, files)
 
-            tm.that(status, eq=native.outcome.raw_return_code)
+            tm.that(status, eq=raw_return_code)
             captured = capfd.readouterr()
             tm.that(captured.out + captured.err, has=gate)
 
@@ -103,7 +104,7 @@ class TestsFlextRootExamplesRuntime:
         ) -> None:
             """The shared CLI boundary exposes a real missing executable failure."""
             missing = tmp_path / "missing-hook-runtime"
-            result = u.Cli.run_raw([str(missing)])
+            result = u.Cli.run([str(missing)])
             tm.fail(result)
 
             status = cli.finalize_result(result)

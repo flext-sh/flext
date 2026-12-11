@@ -45,7 +45,7 @@ class FlextRootCheckChangedProjects:
         if not projects:
             return 0
 
-        outcome = u.Cli.run_raw(
+        outcome = u.Cli.run(
             [
                 sys.executable,
                 "-m",
