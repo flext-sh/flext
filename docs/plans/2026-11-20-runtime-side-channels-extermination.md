@@ -62,6 +62,10 @@ ADR-028 D18 are inviolable.
 
 ### Fase 3 — Exterminate (gated on Fase 2 pass)
 
+- Authorization (operator order 2026-12-10): execute Fase 3 without recorded Fase 2
+  evidence; the `.venv` route fails loudly when the runtime cannot import `flext_infra`.
+  Bead `flext-vt314`; follow-up for ai-hub `.flext` references is `aihub-dt059`.
+
 - Remove executor vars/recipe/model/config from template + model + artifact + codegen.
 - Reroute `_upg_lifecycle` to `PROJECT_INFRA_RUN` with `-I` + sanitized env.
 - `rm -rf .flext/executor` everywhere.
@@ -76,9 +80,8 @@ ADR-028 D18 are inviolable.
 
 ### Fase 5 — Validation (the only proof)
 
-1. Fresh checkout → `make setup` → `make upg` → `make check` (×2, 2nd=0) →
-   `make check` →
-   `make check` (2nd=no-op) → `make check` (primary) → `make tests` = ALL GREEN.
+1. Fresh checkout → `make setup` → `make upg` → `make check` (once, via the commit
+   hook) → `make tests` = ALL GREEN.
 2. `ls .flext/executor` → "No such file or directory".
 3. `grep -rn executor Makefile *.mk` → ZERO hits.
 4. `$(VENV_DIR)/bin/python -c "import flext_core._constants.infrastructure"` → editable
@@ -89,7 +92,7 @@ ADR-028 D18 are inviolable.
 
 ## Blockers
 
-- Fase 3 blocked until Fase 2 proves repair alternative.
+- Fase 3 authorized by the operator on 2026-12-10 without Fase 2 evidence.
 - All Makefile/template changes via `make check`, never hand-edit.
 - Lint-rule freeze: no rule change without explicit authorization.
 
