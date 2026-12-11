@@ -41,6 +41,7 @@
 - [Capacity and host pressure](#capacity-and-host-pressure)
 - [Host admission and run limits of every verb](#host-admission-and-run-limits-of-every-verb)
 - [Consumers](#consumers)
+- [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
