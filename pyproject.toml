@@ -31,7 +31,7 @@ dependencies = [
   "flext-plugin @ git+https://github.com/flext-sh/flext-plugin.git@0.12.0-dev",
   "flext-quality @ git+https://github.com/flext-sh/flext-quality.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
-    "pydantic-settings>=2.15.0",
+  "pydantic-settings>=2.15.0",
 ]
 description = "FLEXT - Enterprise Data Integration Platform - Workspace Manager"
 keywords = ["coordination", "enterprise", "flext", "typed", "workspace"]
@@ -69,17 +69,17 @@ dev = [
   "mkdocs-mermaid2-plugin>=1.2.3",                                                                    # flext: derived member environment
   "mkdocs-minify-plugin>=0.8.0",                                                                      # flext: derived member environment
   "mkdocs-redirects>=1.2.3",                                                                          # flext: derived member environment
-  "mkdocs-section-index>=0.3.12",
-  "mkdocstrings>=1.0.6",
-  "mkdocstrings-python>=2.0.9",
-  "editables>=0.6",
-  "pymdown-extensions",
+  "mkdocs-section-index>=0.3.12",                                                                     # flext: derived member environment
+  "mkdocstrings>=1.0.6",                                                                              # flext: derived member environment
+  "mkdocstrings-python>=2.0.9",                                                                       # flext: derived member environment
+  "editables>=0.6",                                                                                   # flext: derived member environment
+  "pymdown-extensions",                                                                               # flext: derived member environment
   "pyrefly>=1.5.0,<1.6",                                                                              # flext: derived member environment
-  "pytest>=9.1.1",
+  "pytest>=9.1.1",                                                                                    # flext: derived member environment
   "hypothesis",                                                                                       # flext: derived member environment
-  "pytest-asyncio",
+  "pytest-asyncio",                                                                                   # flext: derived member environment
   "pytest-benchmark",                                                                                 # flext: derived member environment
-  "pytest-cov",
+  "pytest-cov",                                                                                       # flext: derived member environment
   "pytest-markdown-docs",                                                                             # flext: derived member environment
   "pytest-randomly>=4.1.0",
   "pytest-reportlog",                                                                                 # flext: derived member environment
@@ -90,21 +90,21 @@ dev = [
   "types-defusedxml>=0.7.0.20260504",
   "types-docker>=7.2.0.20260827",                                                                     # flext: derived member environment
   "types-grpcio",
-  "types-jsonschema>=4.26.0.20260518",
+  "types-jsonschema>=4.26.0.20260518",                                                                # flext: derived member environment
   "types-ldap3>=2.9.13.20260827",
-  "types-networkx",
+  "types-networkx",                                                                                   # flext: derived member environment
   "msgpack-types",
-  "types-protobuf>=7.35.1.20260827",
+  "types-protobuf>=7.35.1.20260827",                                                                  # flext: derived member environment
   "types-psutil>=7.2.2.20260827",
-  "types-psycopg2>=2.9.21.20260724",
+  "types-psycopg2>=2.9.21.20260724",                                                                  # flext: derived member environment
   "types-pyyaml>=6.0.12.20260815",
-  "types-requests>=2.33.0.20260712",
+  "types-requests>=2.33.0.20260712",                                                                  # flext: derived member environment
   "types-openpyxl>=3.1.5.20260827",
-  "ruff>=0.16.5",
+  "ruff>=0.16.5",                                                                                     # flext: derived member environment
   "rumdl>=0.2.62",
-  "vulture>=2.16",
+  "vulture>=2.16",                                                                                    # flext: derived member environment
   "yamlfix>=1.19.1",
-  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
+  "flext-infra",                                                                                      # flext: derived member environment
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
   "aiohttp>=3.14.5",
   "annotated-types>=0.8.0",
