@@ -700,6 +700,23 @@ marked superseded).
   with member-level laziness.
 - **Accepted cost.** Touching a facade loads all of its parts.
 
+##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
+
+When a facade letter would otherwise import a heavy third-party library at
+import time (e.g. ``pydantic_settings``), the library is moved to a dedicated
+module under ``_utilities/`` that imports the library at top level. That module
+is registered as a lazy export in the package ``__init__.py`` (PEP 562
+``__getattr__``), so the library loads only on first access. The facade letter
+(``m``) no longer references the library; consumers use the package-level lazy
+export (``flext_core.SettingsConfigDict``) instead of ``m.SettingsConfigDict``.
+
+This follows ADR-018's "u — light boundary, private adapters" rule: a class that
+subclasses a library class is an adapter, a plain lazy export of its own, and no
+facade composes it.
+
+Measured: ``import flext_core`` no longer loads ``pydantic_settings``
+(``pydantic_settings in sys.modules == False``); import time 163 ms → 152 ms.
+
 ##### Structure of every facade letter (amended 2026-11-12)
 
 *Reworded on 2026-12-10 to the lazy-entry semantics of
