@@ -579,8 +579,9 @@ activation and the hook/CI gate follow
 2026-11-26; implementation pending, `flext-itpd1.4.17`): `make setup` installs only
 the committed locks and never updates; locally the checkout and its subprojects
 are editable; in GitHub CI the project is editable and the subprojects come
-non-editable from the lock, with no submodule checkout; the pre-commit hook runs
-the same rows as CI. Lock ownership
+non-editable from the lock, with no submodule checkout; the pre-commit hook reuses
+the receipt that `ai-hub wip save` recorded for the same tree and otherwise runs
+the gates, and pull-request CI verifies the signed receipt. Lock ownership
 follows [ADR-030](docs/architecture/adr/030-member-locks-composition-upg-guard.md)
 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`, which
 supersedes the earlier root-only lock decision): member `uv.lock` and `mise.lock`
@@ -606,14 +607,19 @@ tests change only after real subsystem and cold-bootstrap proof.
 
 **Host admission** ([ADR-032](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb);
 tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
-host every `make` verb refuses to start above `make.admission.max_load5` and
-runs inside a cgroup v2 scope bounded by its declared memory and CPUs; heavy
-gates queue per host. The load queue applies only to the full forms
+host every `make` verb runs directly through its canonical recipe (the
+`systemd-run --user` scope was retired by operator order 2026-12-08). Per the
+2026-12-10 operator decision "Wait in a queue"
+([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
+which owns the keys; implementation pending in `flext-bz6n1`, until then the
+generated Makefile still refuses), a heavy verb never refuses: it waits in the
+per-host queue and fails with a typed `TimeoutError` after
+`execution_budget.admission_wait_seconds`. Light work continues meanwhile.
+Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
+budget is armed only after admission. The queue applies only to the full forms
 (`check-full`, `mod-full`, `tests-full`); the default `make check`
-(`CHECK_PHASE=primary`) and `make tests` never wait on it. A refusal is a failing
-gate, never routed around; meanwhile reading, design, edits, reviews, docs and
-Beads continue. Run one heavy verb at a time and `make tests` rather than
-`tests-full` while iterating.
+(`CHECK_PHASE=primary`) and `make tests` never wait on it. Run one heavy verb at a
+time and `make tests` rather than `tests-full` while iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
 submodule. Use `make`, never bare
@@ -625,11 +631,13 @@ The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-ful
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
-would change. Dependency upgrades in locks happen only through `make upg`
-(ADR-030; the release stamp re-records only the root version). Work from another
-lane is
-adopted with `git cherry-pick -x`. The operator's 2026-10-28
-clarification keeps the explicit full-suite operation (ADR-029). The typed
+would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
+implementation tracked in flext-7a8hs; until it lands CI keeps executing the gates)
+makes pull-request CI run only `make verify-attestation` against the signed tag
+`attest/gates/v4/<tree>/<gate>/<sha256>`. Dependency upgrades in locks happen only
+through `make upg` (ADR-030; the release stamp re-records only the root version).
+Work from another lane is adopted with `git cherry-pick -x`. The operator's
+2026-10-28 clarification keeps the explicit full-suite operation (ADR-029). The typed
 catalog owns its grammar; `make help` projects it. Product-specific commands
 remain in their declaring repositories. Generic aliases, subverbs and composite
 wrappers do not survive the cutover. The October 23 operator contract supersedes
@@ -640,11 +648,15 @@ inside the managed block above.
 **Operator-approved validation cycle (2026-11-28):**
 
 1. Run `make setup` from the active worktree root.
-2. Run `make check`. Repair failures at the source, template or configuration owner.
-   Run it once per slice; it converges gen → fix → fmt itself. After a failure,
-   fix the cause and run it again (a new run after a change, never a proof run);
-   when the repair changed setup inputs (locks, dependencies, toolchain), run
-   `make setup` first.
+2. `ai-hub wip save` runs `make check` once and records a receipt bound to the
+   exact tree it commits (operator order 2026-12-10,
+   `operator-order-2026-12-10-receipt-per-tree`; ADR-037, ADR-038 §7). The
+   pre-commit hook reuses a valid receipt for the same tree and reruns the gates for
+   a different tree; never run `make check` by hand before save. Repair failures at
+   the source, template or configuration owner; `make check` converges
+   gen → fix → fmt itself. After a failure, fix the cause and save again (a new run
+   after a change, never a proof run); when the repair changed setup inputs (locks,
+   dependencies, toolchain), run `make setup` first.
    Use `make lints` for fast checks between edits.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
@@ -716,7 +728,8 @@ publication](docs/architecture/adr/018-generator-declarations.md#single-read-sin
 campaign `flext-pipol`). Run `upg` explicitly to change resolution metadata and locks,
 then `setup` explicitly to install them. Generation does not install dependencies.
 The validation phase of `check` is read-only, including documentation and integrity
-checks; local convergence precedes it, while CI check remains verify-only.
+checks; local convergence precedes it, while CI check remains verify-only until the
+attestation target lands (CI then runs only `make verify-attestation`).
 `tests` uses native incremental Testmon selection over the complete applicable
 population with the same persistent database. It does not force a repeated full
 run, add a second execution pass, or accept a manual file selector.
@@ -942,9 +955,10 @@ CLI + pytest plugin, **never imported at runtime**.
     "Remember that everything must be maximally decoupled under flext-core's CA/DI
     rules, and always fix jscpd duplicates and qlty smells under FLEXT's strict
     rules"). Dependencies are `p` protocols injected at composition
-    roots; no `ContextVar`, `lru_cache` or `ClassVar` service locators; dependencies
-    point inward. Every change leaves jscpd duplication and qlty smells at zero, fixed
-    by extraction to the canonical owner, never by ignores or thresholds (the only
+    roots; caches, `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16;
+    dependencies point inward. Every change leaves jscpd duplication and qlty
+    smells at zero, fixed by extraction to the canonical owner, never by ignores or
+    thresholds (the only
     authorized jscpd exception is the license header) (ADR-028 Decision 16).
     `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
@@ -953,6 +967,22 @@ CLI + pytest plugin, **never imported at runtime**.
     local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`
     only when callback exceptions, failure metadata and effects remain equivalent
     under ADR-001. A failed Result never implies unconditional `unwrap()`.
+
+  - **Single singleton axiom** (operator decision 2026-12-09; ADR-016 item 6,
+    ADR-028 Decision 16): `FlextSettings`/`FlextConfig.fetch_global` is the one
+    axiom. Nothing is instantiated at import; `settings` and `config` are lazy-map
+    entries whose owner calls `fetch_global()` on first access. Every other
+    singleton, `_instance`, locator and global registry is banned; an instance
+    registry (`FlextRegistry`) built at the composition root and injected as a `p`
+    protocol is allowed (operator ruling 2026-12-10, ADR-016 item 6). Dependencies
+    are `p` protocols injected at the composition root; services never call
+    `fetch_global`. Per-package subclasses inherit the axiom (interpretation
+    pending operator confirmation, ADR-016).
+
+  - **Cache, `ClassVar`, request context, catches and import weight** (operator
+    decision 2026-12-10): owned by
+    [ADR-028 Decision 16](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+    Import direction between letters is the Decision 10 letter binding below.
 
   - **Pluggable capabilities arrive only by DI, never by registry** (operator order
     2026-10-25, tracker key `operator-order-2026-10-25-servers-di-never-registry`,
@@ -1116,26 +1146,27 @@ CLI + pytest plugin, **never imported at runtime**.
       `__init__.py` (`_LAZY_IMPORTS`, `__all__ = tuple(_LAZY_IMPORTS)`,
       `install_lazy_exports` last). That init re-exports exactly what its folder's
       modules declare and is never empty while its members have consumers.
-    - Heavy capabilities (spreadsheet and document libraries and their models, for
-      example) load only on first use, never as a side effect of importing a facade.
-      The generated init defers every class a facade composes by MRO, so importing
-      a facade loads no part module; there is no per-project declaration
-      ([ADR-018 deferred heavy capabilities](docs/architecture/adr/018-generator-declarations.md#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)).
-      A stand-in is a plain class of member descriptors with no metaclass and no
-      fallback: it composes with a Pydantic model, a protocol subclass or any
-      metaclass, its members and bases are resolved from the code at run time,
-      a member the code does not bind is an `AttributeError`, and a part a
-      stand-in cannot represent is rejected at generation
-      ([stand-in composition law](docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)).
-    - The `m.*` presets build Pydantic models lazily (`defer_build`), and a check
-      gate builds every model so annotation errors still fail `make check`.
+    - **No pre-discovery** (operator orders D2 2026-12-09 and D3 2026-12-10;
+      [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
+      `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
+      through the native MRO; a heavy capability is its own lazy entry outside any
+      eager MRO. The generated init carries only `_LAZY_IMPORTS`,
+      `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
+      `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
+      only on an actual attribute access; a name the code does not bind is an
+      `AttributeError`, with no fallback (decided, implementation pending in
+      `flext-qhekj.1`; the pinned flext-core still ships the stand-in modules).
+      Stand-ins, member/base tables, bytecode or
+      AST reading at runtime and any other pre-discovery are forbidden statically
+      and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
+      import-weight gate block their return.
+    - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
+      builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
       `__all__`) and imports its own dependencies directly. It never imports a
-      package it regenerates other than its own FLEXT packages, and for those it
-      uses the same dynamic stand-ins as any consumer (ADR-018 stand-in
-      composition law, rule 6): members and bases come from the code at run
-      time, so a stale init can never block its own repair and no process runs
-      eager.
+      package it regenerates other than its own FLEXT packages, which it reaches
+      through the same runtime resolution as any consumer, so a stale init can
+      never block its own repair and no process runs eager.
     - Rewrites that move imports must never create an import-time cycle. A
       reverse-direction import goes under `if TYPE_CHECKING:`.
     - Revalidate historical gap reports at the current owners before repair:

@@ -117,7 +117,7 @@
   "githubPullRequests.ignoreSubmodules": false,
   "markdownlint.appliesTo": "noFiles",
   "markdownlint.configFile": ".markdownlint.json",
-  "pyrefly.lspPath": "${workspaceFolder}/.venv/bin/pyrefly",
+  "pyrefly.lspPath": ".venv/bin/pyrefly",
   "python-envs.workspaceSearchPaths": [
     "./.venv"
   ],
