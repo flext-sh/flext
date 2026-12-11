@@ -62,8 +62,8 @@ dev = [
   "bandit>=1.9.4",
   "properdocs>=1.6.7",                                                                                # flext: derived member environment
   "mkdocs-autorefs",                                                                                  # flext: derived member environment
-  "mkdocs-exclude>=1.0.2",
-  "mkdocs-git-revision-date-localized-plugin>=1.5.4",
+  "mkdocs-exclude>=1.0.2",                                                                            # flext: derived member environment
+  "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                 # flext: derived member environment
   "mkdocs-material>=9.7.7",
   "mkdocs-mermaid2-plugin>=1.2.3",
   "mkdocs-minify-plugin>=0.8.0",
@@ -77,9 +77,9 @@ dev = [
   "pytest>=9.1.1",
   "hypothesis",                                                                                       # flext: derived member environment
   "pytest-asyncio",
-  "pytest-benchmark",
+  "pytest-benchmark",                                                                                 # flext: derived member environment
   "pytest-cov",
-  "pytest-markdown-docs",
+  "pytest-markdown-docs",                                                                             # flext: derived member environment
   "pytest-randomly>=4.1.0",
   "pytest-reportlog",
   "pytest-testmon>=2.2.0",
