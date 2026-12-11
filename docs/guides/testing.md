@@ -1,6 +1,6 @@
 # Testing
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-08.1; supersedes 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -55,7 +55,10 @@ environment. Do not assume another city's activation or connection settings.
   in tests, examples, or golden files.
 - Use real, bounded dependencies. Mocks, fakes, stubs, patching, monkeypatch mutation,
   and assertions about private construction are prohibited.
-- Treat warnings, unexpected skips, empty collection, and suppressed failures as red.
+- Preserve warning diagnostics and the runner's native gate verdict under
+  [ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision).
+  A warning label alone does not establish failure. Unexpected skips, empty
+  collection, and suppressed failures remain red.
   Connectivity prerequisite skips follow root `AGENTS.md`, section "Production
   Readiness And Connectivity Tests"; they never prove the omitted service works.
 
@@ -148,14 +151,16 @@ fixtures declares that provisioning in its `custom.mk` `_custom-tests-harness`
 hook, which ends in `_builtin-tests-harness`.
 
 CI approval runs setup, the primary check, and `make tests` in the fast
-`GLOBAL_INCREMENTAL` mode. The `fast_ci` rule of the
+`GLOBAL_INCREMENTAL` mode. Marker selection in the
 [pytest runner command](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/validate/_pytest_runner/command.py)
-owns that mode, and the
+owns that scope, and the
 [CI workflow](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/.github/workflows/ci.yml)
 runs its approval steps.
-That mode deselects `slow` and the configured external-gate markers, including
-Docker and remote services. Local `make tests` and `make tests-full` retain
-applicable `slow` items; harness gates keep their separate execution scope.
+In CI, that mode deselects `slow` and the configured external-gate markers,
+including Docker and remote services. Local `make tests` also deselects `slow`;
+its external-gate applicability remains with the same runner owner.
+`make tests-full` retains applicable `slow` items; harness gates keep their
+separate execution scope.
 The generated pre-commit hook runs the rows declared for its own context.
 No compatibility aliases or file selectors belong to these operations.
 
@@ -272,9 +277,10 @@ without receipts every test depends on every config file and each run reselects
 the whole suite. A fresh checkout starts with an empty database, so its first
 runs select every applicable item in the elected marker scope; each run stores the
 results its workers flushed, and the
-selection shrinks until a run fits the suite budget. Slow tests delay that warm-up
-directly, which is why a test over the ordinary budget is fixed or marked `slow`,
-never left to consume the suite clock.
+selection shrinks until a run fits the suite budget. Expensive selected tests
+delay that warm-up. A test over the ordinary budget is repaired or receives its
+declared `slow` classification; its acceptance must come from a mode that actually
+selects it.
 
 CLI coverage runs in-process through `u.Tests.cli_in_process`, which owns stream
 capture, the environment scope and termination-handler restoration; the caller keeps

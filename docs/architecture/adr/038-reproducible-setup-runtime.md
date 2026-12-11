@@ -30,8 +30,6 @@ ADR-030 and ADR-037 where stated below; those records carry a pointer here.
 
 Amended 2026-11-26 (decision 9): projections are independent of the checkout.
 Amended 2026-12-05 (decision 7): the hook's setup row is conditional (order 13).
-Amended 2026-12-10 (decision 7): one receipt per tree, recorded by `ai-hub wip save`
-(order 14).
 
 ## Operator orders (2026-11-26, translated from Portuguese)
 
@@ -70,28 +68,22 @@ Amended 2026-12-10 (decision 7): one receipt per tree, recorded by `ai-hub wip s
     only. The hook runs setup when a lock or setup input changes or when the
     installed environment's fingerprint differs from the locks' (decision 7;
     fingerprint implementation pending); CI is unchanged.
-14. `operator-order-2026-12-10-receipt-per-tree` (answer "Sim, recibo por árvore",
-    translated from Portuguese: "Yes, receipt per tree"): `ai-hub wip save` runs the
-    local `make check` once and records a receipt bound to the exact tree it
-    commits; the hook reuses a valid receipt for the same tree and reruns the gates
-    for a different tree; pull-request CI runs only `make verify-attestation`
-    (decision 7).
 
 ## Context (measured 2026-11-26)
 
 The current state fails the orders in these places.
 
-| Area              | Measured state                                                                                                                                                                                                                                                                                   | Evidence                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| CI install        | `--no-editable` covers the project too; checkout uses `submodules: recursive`                                                                                                                                                                                                                    | `Makefile.j2:680-682`, `codegen.yaml:541`                             |
-| Root lock         | members recorded only as editable paths, no SHA                                                                                                                                                                                                                                                  | root `uv.lock:1577`                                                   |
-| Member CI         | checks out the superproject at the moving branch and installs the root lock; the member's SHA-pinned lock is never consumed                                                                                                                                                                      | `_fragments/superproject_checkout.j2`, `artifact_render.py:1011-1064` |
-| Standalone member | `make setup` aborts; no `setup`/`upg` target is emitted                                                                                                                                                                                                                                          | `Makefile.j2:322-331, 794-822`                                        |
-| Setup installers  | two installers run outside the lock after the sync                                                                                                                                                                                                                                               | `Makefile.j2:494-500`, `workspace/flext_editable.py:165-214`          |
-| mise bootstrap    | mise is managed as a mise tool; the host binary is a symlink into that tool; acquisition and trust run twice                                                                                                                                                                                     | `tool_bootstrap_recipe.j2:9-28, 120-163`, `Makefile.j2:798-805`       |
-| Activation        | every verb is wrapped in `direnv exec`; mise documents mise + direnv together as unsupported                                                                                                                                                                                                     | `Makefile.j2:758, 850`, mise.jdx.dev/direnv.html                      |
-| Gate              | `CHECK_PHASE ?= primary` is assigned after admission reads it; primary is `lint` + `pyrefly` only; convergence never runs by default and the complete-phase rule ends in a bare `&&`; hook and CI never verify projections and the hook runs no tests (target: one receipt per tree, decision 7) | `Makefile.j2:66, 176, 1028`, `codegen.yaml:701`                       |
-| Sibling identity  | no gate proves local sibling HEAD = gitlink = locked SHA outside a CI-only PUSH-stage gate                                                                                                                                                                                                       | `environment_provenance.py:699-845`                                   |
+| Area              | Measured state                                                                                                                                                                                                                                        | Evidence                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| CI install        | `--no-editable` covers the project too; checkout uses `submodules: recursive`                                                                                                                                                                         | `Makefile.j2:680-682`, `codegen.yaml:541`                             |
+| Root lock         | members recorded only as editable paths, no SHA                                                                                                                                                                                                       | root `uv.lock:1577`                                                   |
+| Member CI         | checks out the superproject at the moving branch and installs the root lock; the member's SHA-pinned lock is never consumed                                                                                                                           | `_fragments/superproject_checkout.j2`, `artifact_render.py:1011-1064` |
+| Standalone member | `make setup` aborts; no `setup`/`upg` target is emitted                                                                                                                                                                                               | `Makefile.j2:322-331, 794-822`                                        |
+| Setup installers  | two installers run outside the lock after the sync                                                                                                                                                                                                    | `Makefile.j2:494-500`, `workspace/flext_editable.py:165-214`          |
+| mise bootstrap    | mise is managed as a mise tool; the host binary is a symlink into that tool; acquisition and trust run twice                                                                                                                                          | `tool_bootstrap_recipe.j2:9-28, 120-163`, `Makefile.j2:798-805`       |
+| Activation        | every verb is wrapped in `direnv exec`; mise documents mise + direnv together as unsupported                                                                                                                                                          | `Makefile.j2:758, 850`, mise.jdx.dev/direnv.html                      |
+| Gate              | `CHECK_PHASE ?= primary` is assigned after admission reads it; primary is `lint` + `pyrefly` only; convergence never runs by default and the complete-phase rule ends in a bare `&&`; hook and CI never verify projections and the hook runs no tests | `Makefile.j2:66, 176, 1028`, `codegen.yaml:701`                       |
+| Sibling identity  | no gate proves local sibling HEAD = gitlink = locked SHA outside a CI-only PUSH-stage gate                                                                                                                                                            | `environment_provenance.py:699-845`                                   |
 
 Tool facts measured in a scratch tree (uv 0.12.19, mise 2026.11.14):
 
@@ -171,22 +163,16 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
 
 ### 7. One gate for the hook and CI (amends ADR-037)
 
-> Attestation amendment 2026-12-04, receipt per tree 2026-12-10: target contract;
-> implementation tracked in flext-7a8hs. Until it lands, CI keeps executing the
-> gates.
+> Attestation amendment 2026-12-04: target contract; implementation tracked in
+> flext-7a8hs. Until it lands, CI keeps executing the gates.
 
-- `ai-hub wip save` runs the local `make check` once (converge generation → fix →
-  format, then verify) and records a receipt bound to the exact tree it commits.
-  Agents never run `make check` by hand before save.
-- The pre-commit hook finds a valid receipt for the same tree and does not rerun
-  the gates; a different tree reruns them: `make setup` (when decision-7 triggers
-  below apply), `make check` and `make tests` on the index tree, one receipt per
-  gate with that tree.
-- CI on a pull request does not run these rows: it runs `make verify-attestation`,
-  which proves from the signed tag `attest/gates/v4/<tree>/<gate>/<sha256>` (ai-hub
-  signer and verifier executable) that both gates passed clean on the pull
-  request's merge tree. A tree without that proof fails; CI never executes the
-  gates as a fallback.
+- The pre-commit hook runs `make setup` (when decision-7 triggers below apply),
+  `make check` and `make tests` on the index tree and records one receipt per
+  gate with that tree. CI on a pull request does not run these rows: it runs
+  `make verify-attestation`, which
+  proves from signed tags (`attest/gates/v4/<tree>/…`) that both gates passed
+  clean on the pull request's merge tree. A tree without that proof fails; CI
+  never executes the gates as a fallback.
 - Amended 2026-12-05 (operator order
   `operator-order-2026-12-05-hook-setup-only-on-dependency-change`, host load fix,
   bead `flext-wjzzi`; supersedes order 11 for the hook's setup row only): the hook
@@ -206,9 +192,8 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   checkout, pull or rebase involves no commit, so the setup row also runs when the
   fingerprint of the installed environment (implementation pending) differs from the
   fingerprint of the locks and setup inputs listed above.
-- A tree without a valid receipt is blocked at the hook on generation, format,
-  fix, `ruff`, `pyrefly` and the incremental tests; CI only verifies the signed
-  receipts.
+- The hook blocks on generation, format, fix, `ruff`, `pyrefly` and the
+  incremental tests; CI only verifies their signed receipts.
 - Locally `make check` converges generation → fix → format to a fixed point that
   includes member checkouts, then verifies. CI does not run `make check`.
 - The default phase is assigned before admission reads it.
