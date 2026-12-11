@@ -61,7 +61,7 @@ dev = [
   "deptry",
   "bandit>=1.9.4",
   "properdocs>=1.6.7",                                                                                # flext: derived member environment
-  "mkdocs-autorefs",
+  "mkdocs-autorefs",                                                                                  # flext: derived member environment
   "mkdocs-exclude>=1.0.2",
   "mkdocs-git-revision-date-localized-plugin>=1.5.4",
   "mkdocs-material>=9.7.7",
@@ -73,9 +73,9 @@ dev = [
   "mkdocstrings-python>=2.0.9",
   "editables>=0.6",
   "pymdown-extensions",
-  "pyrefly>=1.2.0,<1.5",                                                                              # flext: derived member environment
+  "pyrefly>=1.2.0,<1.6",                                                                              # flext: derived member environment
   "pytest>=9.1.1",
-  "hypothesis",
+  "hypothesis",                                                                                       # flext: derived member environment
   "pytest-asyncio",
   "pytest-benchmark",
   "pytest-cov",
@@ -172,7 +172,7 @@ dev = [
   "pyyaml>=6.0.3",
   "redis>=8.1.0",
   "requests>=2.34.2",
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@1745c16c46142a7580c848d24fe4978c3022bbd9",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
   "ruamel.yaml>=0.19.1",
   "schedule>=1.2.2",
   "singer-sdk>=0.54.8",
@@ -312,6 +312,8 @@ optional_dependencies_dev_groups = []
 disable-project-excludes-heuristics = true
 project-excludes = [
   "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
   "**/*.egg-info/**",
   "**/*.orig",
   "**/*.rej",
@@ -504,6 +506,8 @@ timeout_method = "signal"
 [tool.ruff]
 extend-exclude = [
   "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
   "**/*.egg-info/**",
   "**/*.orig",
   "**/*.rej",
@@ -694,20 +698,9 @@ section_whitelines = 1
 whitelines = 1
 
 [tool.uv]
-constraint-dependencies = [
-  "pillow>=13.0.0",
-  "soupsieve>=4.0.0",
-  "certifi>=2026.10.19",
-  "setuptools>=84.1.0",
-  "virtualenv>=21.14.13",
-  "filelock>=4.2.1",
-  "uv>=0.13.4",
-]
-environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
-exclude-newer = "P10D"
-link-mode = "clone"
+link-mode = "copy"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@1745c16c46142a7580c848d24fe4978c3022bbd9",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
   "flext-api",
   "flext-auth",
   "flext-cli",
@@ -740,6 +733,17 @@ override-dependencies = [
   "flext-tests",
   "flext-web",
 ]
+constraint-dependencies = [
+  "pillow>=13.0.0",
+  "soupsieve>=4.0.0",
+  "certifi>=2026.10.19",
+  "setuptools>=84.1.0",
+  "virtualenv>=21.14.13",
+  "filelock>=4.2.1",
+  "uv>=0.13.4",
+]
+exclude-newer = "P10D"
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
 [[tool.uv.cache-keys]]
 file = "pyproject.toml"
 
@@ -751,6 +755,167 @@ file = "setup.cfg"
 
 [[tool.uv.cache-keys]]
 file = "src/**"
+
+[tool.uv.sources.flext-api]
+path = "flext-api"
+editable = true
+
+[tool.uv.sources.flext-auth]
+path = "flext-auth"
+editable = true
+
+[tool.uv.sources.flext-cli]
+path = "flext-cli"
+editable = true
+
+[tool.uv.sources.flext-core]
+path = "flext-core"
+editable = true
+
+[tool.uv.sources.flext-db-oracle]
+path = "flext-db-oracle"
+editable = true
+
+[tool.uv.sources.flext-dbt-ldap]
+path = "flext-dbt-ldap"
+editable = true
+
+[tool.uv.sources.flext-dbt-ldif]
+path = "flext-dbt-ldif"
+editable = true
+
+[tool.uv.sources.flext-dbt-oracle]
+path = "flext-dbt-oracle"
+editable = true
+
+[tool.uv.sources.flext-dbt-oracle-wms]
+path = "flext-dbt-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-grpc]
+path = "flext-grpc"
+editable = true
+
+[tool.uv.sources.flext-infra]
+path = "flext-infra"
+editable = true
+
+[tool.uv.sources.flext-ldap]
+path = "flext-ldap"
+editable = true
+
+[tool.uv.sources.flext-ldif]
+path = "flext-ldif"
+editable = true
+
+[tool.uv.sources.flext-meltano]
+path = "flext-meltano"
+editable = true
+
+[tool.uv.sources.flext-observability]
+path = "flext-observability"
+editable = true
+
+[tool.uv.sources.flext-oracle-oic]
+path = "flext-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-oracle-wms]
+path = "flext-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-plugin]
+path = "flext-plugin"
+editable = true
+
+[tool.uv.sources.flext-quality]
+path = "flext-quality"
+editable = true
+
+[tool.uv.sources.flext-tap-ldap]
+path = "flext-tap-ldap"
+editable = true
+
+[tool.uv.sources.flext-tap-ldif]
+path = "flext-tap-ldif"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle]
+path = "flext-tap-oracle"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle-oic]
+path = "flext-tap-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle-wms]
+path = "flext-tap-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-target-ldap]
+path = "flext-target-ldap"
+editable = true
+
+[tool.uv.sources.flext-target-ldif]
+path = "flext-target-ldif"
+editable = true
+
+[tool.uv.sources.flext-target-oracle]
+path = "flext-target-oracle"
+editable = true
+
+[tool.uv.sources.flext-target-oracle-oic]
+path = "flext-target-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-target-oracle-wms]
+path = "flext-target-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-tests]
+path = "flext-tests"
+editable = true
+
+[tool.uv.sources.flext-web]
+path = "flext-web"
+editable = true
+
+
+[tool.uv.workspace]
+members = []
+exclude = [
+  "flext-api",
+  "flext-auth",
+  "flext-cli",
+  "flext-core",
+  "flext-db-oracle",
+  "flext-dbt-ldap",
+  "flext-dbt-ldif",
+  "flext-dbt-oracle",
+  "flext-dbt-oracle-wms",
+  "flext-grpc",
+  "flext-infra",
+  "flext-ldap",
+  "flext-ldif",
+  "flext-meltano",
+  "flext-observability",
+  "flext-oracle-oic",
+  "flext-oracle-wms",
+  "flext-plugin",
+  "flext-quality",
+  "flext-tap-ldap",
+  "flext-tap-ldif",
+  "flext-tap-oracle",
+  "flext-tap-oracle-oic",
+  "flext-tap-oracle-wms",
+  "flext-target-ldap",
+  "flext-target-ldif",
+  "flext-target-oracle",
+  "flext-target-oracle-oic",
+  "flext-target-oracle-wms",
+  "flext-tests",
+  "flext-web",
+]
 
 [[tool.uv.exclude-dependencies]]
 dependencies = ["flext"]
@@ -940,163 +1105,3 @@ name = "flext-web"
 
 [tool.uv.exclude-newer-package]
 soupsieve = false
-
-[tool.uv.sources.flext-api]
-path = "flext-api"
-editable = true
-
-[tool.uv.sources.flext-auth]
-path = "flext-auth"
-editable = true
-
-[tool.uv.sources.flext-cli]
-path = "flext-cli"
-editable = true
-
-[tool.uv.sources.flext-core]
-path = "flext-core"
-editable = true
-
-[tool.uv.sources.flext-db-oracle]
-path = "flext-db-oracle"
-editable = true
-
-[tool.uv.sources.flext-dbt-ldap]
-path = "flext-dbt-ldap"
-editable = true
-
-[tool.uv.sources.flext-dbt-ldif]
-path = "flext-dbt-ldif"
-editable = true
-
-[tool.uv.sources.flext-dbt-oracle]
-path = "flext-dbt-oracle"
-editable = true
-
-[tool.uv.sources.flext-dbt-oracle-wms]
-path = "flext-dbt-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-grpc]
-path = "flext-grpc"
-editable = true
-
-[tool.uv.sources.flext-infra]
-path = "flext-infra"
-editable = true
-
-[tool.uv.sources.flext-ldap]
-path = "flext-ldap"
-editable = true
-
-[tool.uv.sources.flext-ldif]
-path = "flext-ldif"
-editable = true
-
-[tool.uv.sources.flext-meltano]
-path = "flext-meltano"
-editable = true
-
-[tool.uv.sources.flext-observability]
-path = "flext-observability"
-editable = true
-
-[tool.uv.sources.flext-oracle-oic]
-path = "flext-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-oracle-wms]
-path = "flext-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-plugin]
-path = "flext-plugin"
-editable = true
-
-[tool.uv.sources.flext-quality]
-path = "flext-quality"
-editable = true
-
-[tool.uv.sources.flext-tap-ldap]
-path = "flext-tap-ldap"
-editable = true
-
-[tool.uv.sources.flext-tap-ldif]
-path = "flext-tap-ldif"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle]
-path = "flext-tap-oracle"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle-oic]
-path = "flext-tap-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle-wms]
-path = "flext-tap-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-target-ldap]
-path = "flext-target-ldap"
-editable = true
-
-[tool.uv.sources.flext-target-ldif]
-path = "flext-target-ldif"
-editable = true
-
-[tool.uv.sources.flext-target-oracle]
-path = "flext-target-oracle"
-editable = true
-
-[tool.uv.sources.flext-target-oracle-oic]
-path = "flext-target-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-target-oracle-wms]
-path = "flext-target-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-tests]
-path = "flext-tests"
-editable = true
-
-[tool.uv.sources.flext-web]
-path = "flext-web"
-editable = true
-
-[tool.uv.workspace]
-members = []
-exclude = [
-  "flext-api",
-  "flext-auth",
-  "flext-cli",
-  "flext-core",
-  "flext-db-oracle",
-  "flext-dbt-ldap",
-  "flext-dbt-ldif",
-  "flext-dbt-oracle",
-  "flext-dbt-oracle-wms",
-  "flext-grpc",
-  "flext-infra",
-  "flext-ldap",
-  "flext-ldif",
-  "flext-meltano",
-  "flext-observability",
-  "flext-oracle-oic",
-  "flext-oracle-wms",
-  "flext-plugin",
-  "flext-quality",
-  "flext-tap-ldap",
-  "flext-tap-ldif",
-  "flext-tap-oracle",
-  "flext-tap-oracle-oic",
-  "flext-tap-oracle-wms",
-  "flext-target-ldap",
-  "flext-target-ldif",
-  "flext-target-oracle",
-  "flext-target-oracle-oic",
-  "flext-target-oracle-wms",
-  "flext-tests",
-  "flext-web",
-]
