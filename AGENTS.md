@@ -606,21 +606,19 @@ tests change only after real subsystem and cold-bootstrap proof.
 
 **Host admission** ([ADR-032](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb);
 tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
-host every `make` verb runs inside a cgroup v2 scope bounded by its declared
-memory and CPUs. Per the 2026-12-10 operator decision "Wait in a queue"
+host every `make` verb runs directly through its canonical recipe (the
+`systemd-run --user` scope was retired by operator order 2026-12-08). Per the
+2026-12-10 operator decision "Wait in a queue"
 ([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
-global rule `limite-de-carga`), a heavy verb never refuses: it waits in the
-per-host admission queue, measures the load against `make.admission.max_load5`,
-polls with a visible message and starts when the load drops. Light work (reading,
-design, edits, reviews, docs and Beads) continues meanwhile. Execution stays
-within 2 vCPU and 8 GB with parallelism at most 4, and the wall-time budget is
-armed only after admission, so queue time never counts against it. The load queue
-applies only to the full forms (`check-full`, `mod-full`, `tests-full`); the
-default `make check` (`CHECK_PHASE=primary`) and `make tests` never wait on it.
-Run one heavy verb at a time and `make tests` rather than `tests-full` while
-iterating. Superseded (kept as history): ~~every `make` verb refuses to start
-above `make.admission.max_load5`; a refusal is a failing gate, never routed
-around~~.
+which owns the keys; implementation pending in `flext-bz6n1`, until then the
+generated Makefile still refuses), a heavy verb never refuses: it waits in the
+per-host queue and fails with a typed `TimeoutError` after
+`execution_budget.admission_wait_seconds`. Light work continues meanwhile.
+Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
+budget is armed only after admission. The queue applies only to the full forms
+(`check-full`, `mod-full`, `tests-full`); the default `make check`
+(`CHECK_PHASE=primary`) and `make tests` never wait on it. Run one heavy verb at a
+time and `make tests` rather than `tests-full` while iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
 submodule. Use `make`, never bare
@@ -949,9 +947,10 @@ CLI + pytest plugin, **never imported at runtime**.
     "Remember that everything must be maximally decoupled under flext-core's CA/DI
     rules, and always fix jscpd duplicates and qlty smells under FLEXT's strict
     rules"). Dependencies are `p` protocols injected at composition
-    roots; no `ContextVar`, `lru_cache` or `ClassVar` service locators; dependencies
-    point inward. Every change leaves jscpd duplication and qlty smells at zero, fixed
-    by extraction to the canonical owner, never by ignores or thresholds (the only
+    roots; caches, `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16;
+    dependencies point inward. Every change leaves jscpd duplication and qlty
+    smells at zero, fixed by extraction to the canonical owner, never by ignores or
+    thresholds (the only
     authorized jscpd exception is the license header) (ADR-028 Decision 16).
     `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
@@ -965,19 +964,17 @@ CLI + pytest plugin, **never imported at runtime**.
     ADR-028 Decision 16): `FlextSettings`/`FlextConfig.fetch_global` is the one
     axiom. Nothing is instantiated at import; `settings` and `config` are lazy-map
     entries whose owner calls `fetch_global()` on first access. Every other
-    singleton, `_instance`, locator, global registry, `ContextVar` registry,
-    state-holding cache and concrete `ClassVar` default is banned; an instance
+    singleton, `_instance`, locator and global registry is banned; an instance
     registry (`FlextRegistry`) built at the composition root and injected as a `p`
-    protocol is allowed (operator ruling 2026-12-10, ADR-016 item 6). Dependencies are
-    `p` protocols
-    injected at the composition root; services never call `fetch_global`.
-    Per-package subclasses inherit the axiom (interpretation pending operator
-    confirmation, ADR-016).
+    protocol is allowed (operator ruling 2026-12-10, ADR-016 item 6). Dependencies
+    are `p` protocols injected at the composition root; services never call
+    `fetch_global`. Per-package subclasses inherit the axiom (interpretation
+    pending operator confirmation, ADR-016).
 
-  - **Layer law** (ADR-005, ADR-028 Decision 16): `c/t/p` import third-party code
-    only under `TYPE_CHECKING`; `m` presets carry `defer_build=True` as a literal;
-    `TypeAdapter` is built on demand, never as a `ClassVar`; no class body
-    instantiates a model.
+  - **Cache, `ClassVar`, request context, catches and import weight** (operator
+    decision 2026-12-10): owned by
+    [ADR-028 Decision 16](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+    Import direction between letters is the Decision 10 letter binding below.
 
   - **Pluggable capabilities arrive only by DI, never by registry** (operator order
     2026-10-25, tracker key `operator-order-2026-10-25-servers-di-never-registry`,
@@ -1149,7 +1146,9 @@ CLI + pytest plugin, **never imported at runtime**.
       `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
       `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
       only on an actual attribute access; a name the code does not bind is an
-      `AttributeError`, with no fallback. Stand-ins, member/base tables, bytecode or
+      `AttributeError`, with no fallback (decided, implementation pending in
+      `flext-qhekj.1`; the pinned flext-core still ships the stand-in modules).
+      Stand-ins, member/base tables, bytecode or
       AST reading at runtime and any other pre-discovery are forbidden statically
       and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
       import-weight gate block their return.

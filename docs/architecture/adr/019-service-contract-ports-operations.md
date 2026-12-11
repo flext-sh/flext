@@ -46,8 +46,9 @@
 - **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
   `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
-  at import, see [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)), ADR-015 (consumption law), ADR-018 (generator
-  declarations).
+  at import, see
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)),
+  ADR-015 (consumption law), ADR-018 (generator declarations).
 - **Plan:**
   [`docs/plans/2026-09-25-v8-flext-service-base/`](../../plans/2026-09-25-v8-flext-service-base/00-index.md)
 - **Tracking:** epic `flext-itpd1.11`, which absorbed epic `flext-4jtcb` (slices
@@ -132,9 +133,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 2. **Composition root — pure DI, definitive.** `api.py` is the only place that
    constructs adapters and port-bearing services, by constructor injection.
    Services never call `fetch_global()`, port-free ones included (amended
-   2026-12-10, operator singleton decision of 2026-12-09; the former "remains only for port-free
-   services" is superseded): the composition root injects every dependency as a `p`
-   protocol. There is no Protocol-keyed
+   2026-12-10, operator singleton decision of 2026-12-09; the former "remains
+   only for port-free services" is superseded): the composition root injects
+   every dependency as a `p` protocol. There is no Protocol-keyed
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.

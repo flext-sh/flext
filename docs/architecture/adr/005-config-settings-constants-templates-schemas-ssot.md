@@ -200,25 +200,15 @@ Preserve generated lazy exports through `__init__.py`. Model annotations resolve
 their declaring owner through runtime-safe imports. Eager-export rewrites, compatibility
 aliases, and `model_rebuild` are not import-cycle repairs.
 
-**Layer law (operator order 2026-12-09/10; epic `flext-v4rtx`; ADR-028 Decision 16).**
-With no exception and no path exemption:
-
-- `c`, `t` and `p` import third-party code only under `TYPE_CHECKING`; a `c` module
-  never imports `_settings` or `_config` at runtime.
-- `m` presets carry `defer_build=True` as a literal, so importing a facade builds no
-  schema; `TypeAdapter` instances are built on demand, never as `ClassVar`s or in a
-  class body, and no class body instantiates a model.
-- `r` does not import `m` at runtime, and `e` builds no model in a class body.
-- Nothing is instantiated at import: `settings` and `config` are lazy entries that
-  call `fetch_global()` on first access, the one declared singleton axiom
-  ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
-- Other singletons, global registries and locators, `ContextVar` registries,
-  state-holding `lru_cache`/`cache` and `ClassVar` defaults wired to concrete types
-  are banned
-  ([ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16));
-  an instance registry built at the composition root and injected as a `p`
-  protocol is allowed (operator ruling 2026-12-10,
-  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
+**Nothing is instantiated at import (operator order 2026-12-09/10; epic
+`flext-v4rtx`).** `settings` and `config` are lazy entries that call `fetch_global()`
+on first access, the one declared singleton axiom
+([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)). Import
+direction between the letters is owned by the
+[ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)
+letter binding; caches, `ClassVar` contents, request context and import weight
+follow the operator decisions of 2026-12-10 recorded in
+[ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
 
 Constant-family initialization may reuse a value from its pure declaring leaf,
 but cannot read the composite `c` facade while that facade is being assembled.
