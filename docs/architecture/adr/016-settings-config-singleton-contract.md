@@ -128,9 +128,10 @@ this documentation reconciliation does not promote this proposed ADR to accepted
     `FlextSettings`/`FlextConfig` (for example
     `FlextOracleWmsSettings(FlextSettings)`; see
     [ADR-010](010-unified-project-standardization-via-codegen.md) and
-    [ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)). This ADR reads the axiom as
-    the inherited `fetch_global` mechanism: one instance per settings or config
-    class, held by the base-class classmethod, with no hand-rolled singleton,
+    [ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)).
+    This ADR reads the axiom as the inherited `fetch_global` mechanism: one
+    instance per settings or config class, held by the base-class classmethod,
+    with no hand-rolled singleton,
     `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
     the operator; until it is, no rule or code may depend on it beyond what the
     inherited mechanism already does today.
