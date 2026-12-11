@@ -11,7 +11,7 @@
 > pública completa é `make check-full`, somente sob pedido do operador, pela fase
 > `complete` existente. `make check` continua com `primary` por padrão. As tabelas
 > e medições históricas abaixo preservam os nomes usados na decisão original.
-
+>
 > **Registro de implementação (09/12/2026):** o
 > [PR Infra #3054](https://github.com/flext-sh/flext-infra/pull/3054), integrado em
 > `db1a24e1a7cd756108bb7eab30418d5217e8e1ef`, retirou o wrapper

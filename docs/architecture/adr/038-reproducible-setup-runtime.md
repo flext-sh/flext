@@ -167,8 +167,9 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
 > flext-7a8hs. Until it lands, CI keeps executing the gates.
 
 - The pre-commit hook runs `make setup` (when decision-7 triggers below apply),
-  `make check` and `make tests` on the index tree and records one receipt per gate with that tree. CI on a pull
-  request does not run these rows: it runs `make verify-attestation`, which
+  `make check` and `make tests` on the index tree and records one receipt per
+  gate with that tree. CI on a pull request does not run these rows: it runs
+  `make verify-attestation`, which
   proves from signed tags (`attest/gates/v4/<tree>/…`) that both gates passed
   clean on the pull request's merge tree. A tree without that proof fails; CI
   never executes the gates as a fallback.
