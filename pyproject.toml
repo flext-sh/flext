@@ -31,6 +31,7 @@ dependencies = [
   "flext-plugin @ git+https://github.com/flext-sh/flext-plugin.git@0.12.0-dev",
   "flext-quality @ git+https://github.com/flext-sh/flext-quality.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
+    "pydantic-settings>=2.15.0",
 ]
 description = "FLEXT - Enterprise Data Integration Platform - Workspace Manager"
 keywords = ["coordination", "enterprise", "flext", "typed", "workspace"]
@@ -64,10 +65,10 @@ dev = [
   "mkdocs-autorefs",                                                                                  # flext: derived member environment
   "mkdocs-exclude>=1.0.2",                                                                            # flext: derived member environment
   "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                 # flext: derived member environment
-  "mkdocs-material>=9.7.7",
-  "mkdocs-mermaid2-plugin>=1.2.3",
-  "mkdocs-minify-plugin>=0.8.0",
-  "mkdocs-redirects>=1.2.3",
+  "mkdocs-material>=9.7.7",                                                                           # flext: derived member environment
+  "mkdocs-mermaid2-plugin>=1.2.3",                                                                    # flext: derived member environment
+  "mkdocs-minify-plugin>=0.8.0",                                                                      # flext: derived member environment
+  "mkdocs-redirects>=1.2.3",                                                                          # flext: derived member environment
   "mkdocs-section-index>=0.3.12",
   "mkdocstrings>=1.0.6",
   "mkdocstrings-python>=2.0.9",
@@ -81,13 +82,13 @@ dev = [
   "pytest-cov",
   "pytest-markdown-docs",                                                                             # flext: derived member environment
   "pytest-randomly>=4.1.0",
-  "pytest-reportlog",
+  "pytest-reportlog",                                                                                 # flext: derived member environment
   "pytest-testmon>=2.2.0",
-  "pytest-timeout",
+  "pytest-timeout",                                                                                   # flext: derived member environment
   "pytest-xdist",
-  "platformdirs>=4.12.0",
+  "platformdirs>=4.12.0",                                                                             # flext: derived member environment
   "types-defusedxml>=0.7.0.20260504",
-  "types-docker>=7.2.0.20260827",
+  "types-docker>=7.2.0.20260827",                                                                     # flext: derived member environment
   "types-grpcio",
   "types-jsonschema>=4.26.0.20260518",
   "types-ldap3>=2.9.13.20260827",
