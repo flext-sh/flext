@@ -135,13 +135,13 @@ For the long-term CI contract, start with [removing member checkouts](#remove-th
 The following sequence prioritizes correctness and then measured work.
 The numbers describe this sample. They are unsuitable as fixed test limits.
 
-| Priority | Decision | First intervention | Proof before adoption |
-| --- | --- | --- | --- |
-| Block unsafe changes | Stop simulated writes and misleading success | [Trace descendants](#what-simulation-actually-wrote) and [control installation inputs](#what-each-installation-check-proves) | No managed effects in simulation, correct packages, origins and imports after repair |
-| Align readers | Reconcile conflicting manifest interpretations | [Compare readers](#when-the-two-readers-disagree) | Same reviewed membership and deterministic errors before mutation |
-| Reduce repeated work | Remove redundant Git starts and repeat planning | [Batch discovery](#attached-member-discovery) and [reuse planning facts](#reuse-inside-one-operation) | Identical roots, order, output, selected scope and effective inputs |
-| Reduce runner use | Test checkout before tuning the release decision | [Separate transfer from latency](#checkout-options-and-their-costs) | Same history where consumed, member identities and release outcome, lower measured resource use |
-| Trim secondary costs | Isolate cache and upload experiments | [Classify cached data](#what-belongs-in-the-cache) and [compare receipt files](#failure-artifact-overlap) | Miss, hit, corruption, interruption and failure paths retain their evidence |
+| Priority             | Decision                                         | First intervention                                                                                                           | Proof before adoption                                                                           |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Block unsafe changes | Stop simulated writes and misleading success     | [Trace descendants](#what-simulation-actually-wrote) and [control installation inputs](#what-each-installation-check-proves) | No managed effects in simulation, correct packages, origins and imports after repair            |
+| Align readers        | Reconcile conflicting manifest interpretations   | [Compare readers](#when-the-two-readers-disagree)                                                                            | Same reviewed membership and deterministic errors before mutation                               |
+| Reduce repeated work | Remove redundant Git starts and repeat planning  | [Batch discovery](#attached-member-discovery) and [reuse planning facts](#reuse-inside-one-operation)                        | Identical roots, order, output, selected scope and effective inputs                             |
+| Reduce runner use    | Test checkout before tuning the release decision | [Separate transfer from latency](#checkout-options-and-their-costs)                                                          | Same history where consumed, member identities and release outcome, lower measured resource use |
+| Trim secondary costs | Isolate cache and upload experiments             | [Classify cached data](#what-belongs-in-the-cache) and [compare receipt files](#failure-artifact-overlap)                    | Miss, hit, corruption, interruption and failure paths retain their evidence                     |
 
 Keep the [six rollout stages](#promotion-and-reversal). Benchmark independent
 candidates in isolation while earlier correctness work proceeds. A fast
@@ -360,11 +360,11 @@ repositories with isolated home and tool directories. The executable search
 path supplied Make, Git and shell utilities and omitted the downloader.
 Each operation started in a fresh root on Linux with GNU Make 4.4.1.
 
-| Mode | Operations exercised separately | Exit from Make | Observed boundary |
-| --- | --- | --- | --- |
-| Print commands | `make -n setup` and `make -n upg` | 2 each | Both created the tool version directory and tried to invoke curl |
-| Touch | `make -t setup` and `make -t upg` | 2 each | Same directory write and failed acquisition attempt |
-| Question | `make -q setup` and `make -q upg` | 1 each | Neither created the tool directory on these paths |
+| Mode           | Operations exercised separately   | Exit from Make | Observed boundary                                                |
+| -------------- | --------------------------------- | -------------- | ---------------------------------------------------------------- |
+| Print commands | `make -n setup` and `make -n upg` | 2 each         | Both created the tool version directory and tried to invoke curl |
+| Touch          | `make -t setup` and `make -t upg` | 2 each         | Same directory write and failed acquisition attempt              |
+| Question       | `make -q setup` and `make -q upg` | 1 each         | Neither created the tool directory on these paths                |
 
 The shell returned 127 when lookup failed. No download completed. The question
 result signals pending work. It cannot establish safety for all descendants.
@@ -470,13 +470,13 @@ also repeated on Python 3.13.5. The [project lock][mise-lock] and
 Python 3.13.18. Repeat on the elected versions before treating the local
 observations as release evidence.
 
-| Perturbation | Result in isolation | Required response |
-| --- | --- | --- |
-| Remove a requirement from the fixture manifest without relocking | Frozen environment check returned 0. Lock freshness returned 1 | Keep freshness under check and preserve frozen setup for recovery |
-| Leave an extra or group package installed after narrowing selection | Exact check returned 1. Inexact check returned 0 | Preserve the diagnostic's limited purpose. Verify the actual setup selection separately |
-| Delete only the installed module file while leaving distribution metadata | Frozen check, regular frozen sync and dependency consistency all returned 0. Importing the required symbol failed | Exercise an installed public operation. Reinstall the identified distribution from the lock and verify again |
-| Change a non-editable package's source value from 43 to 44 | With the source glob, check returned 1 and sync delivered 44. Without it, both returned 0 and import still yielded 43 | Preserve [source-sensitive build inputs][source-key] at the package owner |
-| Inherit a group exclusion or disable editable installs in a local profile | Synchronization and a check inheriting the same settings returned 0. The clean check returned 1 | Compare effective selection against the declared profile in an independent environment |
+| Perturbation                                                              | Result in isolation                                                                                                   | Required response                                                                                            |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Remove a requirement from the fixture manifest without relocking          | Frozen environment check returned 0. Lock freshness returned 1                                                        | Keep freshness under check and preserve frozen setup for recovery                                            |
+| Leave an extra or group package installed after narrowing selection       | Exact check returned 1. Inexact check returned 0                                                                      | Preserve the diagnostic's limited purpose. Verify the actual setup selection separately                      |
+| Delete only the installed module file while leaving distribution metadata | Frozen check, regular frozen sync and dependency consistency all returned 0. Importing the required symbol failed     | Exercise an installed public operation. Reinstall the identified distribution from the lock and verify again |
+| Change a non-editable package's source value from 43 to 44                | With the source glob, check returned 1 and sync delivered 44. Without it, both returned 0 and import still yielded 43 | Preserve [source-sensitive build inputs][source-key] at the package owner                                    |
+| Inherit a group exclusion or disable editable installs in a local profile | Synchronization and a check inheriting the same settings returned 0. The clean check returned 1                       | Compare effective selection against the declared profile in an independent environment                       |
 
 These observations agree with the distinction between
 [uv lock freshness and synchronization][uv-sync] and the documented
@@ -531,11 +531,11 @@ In the offline member fixture above, fix the installer concurrency at one,
 warm each arm twice and interleave 30 timed subprocesses per arm. Record
 the median and the 29th sorted observation for the nearest-rank p95.
 
-| Warm operation | Median | p95 |
-| --- | ---: | ---: |
-| Frozen sync with compilation | 21.66 ms | 30.41 ms |
-| Same sync without compilation | 5.70 ms | 7.04 ms |
-| Check-only variant of compiled sync | 5.70 ms | 7.74 ms |
+| Warm operation                      |   Median |      p95 |
+| ----------------------------------- | -------: | -------: |
+| Frozen sync with compilation        | 21.66 ms | 30.41 ms |
+| Same sync without compilation       |  5.70 ms |  7.04 ms |
+| Check-only variant of compiled sync |  5.70 ms |  7.74 ms |
 
 Keep the current cold-start contract. Compare a warm native sync with a
 check-first candidate only when both verify the same required effects.
@@ -595,15 +595,15 @@ one manifest per case. Print the final list before any clone, lock or
 package operation. Include the root once in each result. The following
 outcomes are from GNU Make 4.4.1 and Git 2.56.1.
 
-| Input for the first path | Upgrade enumeration | Setup enumeration |
-| --- | --- | --- |
-| Flag absent or Git boolean `on` | Included once | Included once |
-| Single false flag | Excluded | Excluded |
-| False followed by true for the same key | Included | Excluded |
-| True followed by false | Excluded | Excluded |
-| Two names declare the same path | Returned twice | Rejected |
-| Invalid boolean for a section without a path, valid first path | Included first path | Rejected |
-| Invalid boolean on the declared path | Rejected | Rejected |
+| Input for the first path                                       | Upgrade enumeration | Setup enumeration |
+| -------------------------------------------------------------- | ------------------- | ----------------- |
+| Flag absent or Git boolean `on`                                | Included once       | Included once     |
+| Single false flag                                              | Excluded            | Excluded          |
+| False followed by true for the same key                        | Included            | Excluded          |
+| True followed by false                                         | Excluded            | Excluded          |
+| Two names declare the same path                                | Returned twice      | Rejected          |
+| Invalid boolean for a section without a path, valid first path | Included first path | Rejected          |
+| Invalid boolean on the declared path                           | Rejected            | Rejected          |
 
 **Proposed resolution.** Preserve Git's boolean conversion in the second
 query. A single query returning mixed paths and raw flags would move boolean
@@ -635,11 +635,11 @@ in each directory with the original and a temporary variant reading all
 matching path values at once. After warming, interleave 25 calls per
 variant per position. Measure the complete query separately from Git Trace2.
 
-| Position in manifest | Configuration calls | All Git starts | Median elapsed |
-| --- | --- | --- | --- |
-| First | 2 → 1 | 8 → 7 | 17.91 → 17.21 ms |
-| Fourth | 5 → 1 | 11 → 7 | 19.84 → 16.42 ms |
-| Last | 32 → 1 | 38 → 7 | 41.96 → 17.05 ms |
+| Position in manifest | Configuration calls | All Git starts | Median elapsed   |
+| -------------------- | ------------------- | -------------- | ---------------- |
+| First                | 2 → 1               | 8 → 7          | 17.91 → 17.21 ms |
+| Fourth               | 5 → 1               | 11 → 7         | 19.84 → 16.42 ms |
+| Last                 | 32 → 1              | 38 → 7         | 41.96 → 17.05 ms |
 
 The elected bootstrap root, stdout, empty stderr and successful exit matched.
 This measures a reader under load from a query. It does not time the actual
@@ -885,14 +885,14 @@ in each PR checked out the same ordered set of 31 paths and commit IDs.
 This establishes repeated materialization on isolated runners. It does not
 establish that their entire workspaces can be shared.
 
-| PR | CI submodules | Release checkout | Of which submodules | Release cache | Release setup |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [822][root-pr-822] | 54.36 | 49.28 | 44.93 | 7.73 | 17.96 |
-| [823][root-pr-823] | 55.22 | 56.33 | 51.43 | 8.59 | 22.67 |
-| [825][root-pr-825] | 45.76 | 64.23 | 56.86 | 11.42 | 20.55 |
-| [827][root-pr-827] | 54.48 | 49.35 | 44.73 | 7.23 | 21.30 |
-| [828][root-pr-828] | 46.28 | 43.50 | 36.24 | 4.96 | 16.07 |
-| Five-job totals in seconds | 256.11 | 262.69 | 234.20 | 39.92 | 98.55 |
+| PR                         | CI submodules | Release checkout | Of which submodules | Release cache | Release setup |
+| -------------------------- | ------------: | ---------------: | ------------------: | ------------: | ------------: |
+| [822][root-pr-822]         |         54.36 |            49.28 |               44.93 |          7.73 |         17.96 |
+| [823][root-pr-823]         |         55.22 |            56.33 |               51.43 |          8.59 |         22.67 |
+| [825][root-pr-825]         |         45.76 |            64.23 |               56.86 |         11.42 |         20.55 |
+| [827][root-pr-827]         |         54.48 |            49.35 |               44.73 |          7.23 |         21.30 |
+| [828][root-pr-828]         |         46.28 |            43.50 |               36.24 |          4.96 |         16.07 |
+| Five-job totals in seconds |        256.11 |           262.69 |              234.20 |         39.92 |         98.55 |
 
 For release, measure from checkout start to cache restore, restore to setup
 and setup to decision. For CI, group the mode normalization and temporary
@@ -946,10 +946,10 @@ variant. Sum user and system child CPU time. Count on-disk pack files by
 their byte size.
 
 | Member history and clone slots | Median elapsed | Median child CPU | Pack bytes |
-| --- | ---: | ---: | ---: |
-| Full, one | 701.35 ms | 793.67 ms | 8,177,335 |
-| Full, two | 466.54 ms | 830.99 ms | 8,177,335 |
-| Depth one, two | 543.43 ms | 724.58 ms | 1,023,155 |
+| ------------------------------ | -------------: | ---------------: | ---------: |
+| Full, one                      |      701.35 ms |        793.67 ms |  8,177,335 |
+| Full, two                      |      466.54 ms |        830.99 ms |  8,177,335 |
+| Depth one, two                 |      543.43 ms |        724.58 ms |  1,023,155 |
 
 All 31 commits matched in every trial. Two slots reduced elapsed time by
 33.5 percent at full depth while increasing median CPU by 4.7 percent.
@@ -1055,13 +1055,13 @@ same reviewed cache declaration. Keep deletion policy independent. The
 current release job restores the same bundle even though it runs no lint
 or test step.
 
-| Data | Trial | Reason to stop |
-| --- | --- | --- |
-| Mise installations | Compare existing installs without shims against the verified download store on a committed lock | Missing checksum support, extra cold builds or an unacceptable setup penalty |
-| uv package cache | Compare the current store with CI pruning before eligible saves on a disposable runner | More downloads, repeated builds, slower aggregate runs or lost offline operation |
-| Analysis directories | Measure bytes and actual readers per job. Start by separating release planning from analysis state | A consumer used the data or extra archives consume more storage than they save |
-| Testmon selection | Keep the database and configuration receipts together at the same trusted scope | Missing receipts, incompatible runtime, changed inventory or unreliable selection |
-| Runtime and evidence | Keep checkout-local environments, trust state, interpreter shims and signed results outside transferable dependency caches | A cache hit could grant approval or substitute for an installed artifact |
+| Data                 | Trial                                                                                                                      | Reason to stop                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Mise installations   | Compare existing installs without shims against the verified download store on a committed lock                            | Missing checksum support, extra cold builds or an unacceptable setup penalty      |
+| uv package cache     | Compare the current store with CI pruning before eligible saves on a disposable runner                                     | More downloads, repeated builds, slower aggregate runs or lost offline operation  |
+| Analysis directories | Measure bytes and actual readers per job. Start by separating release planning from analysis state                         | A consumer used the data or extra archives consume more storage than they save    |
+| Testmon selection    | Keep the database and configuration receipts together at the same trusted scope                                            | Missing receipts, incompatible runtime, changed inventory or unreliable selection |
+| Runtime and evidence | Keep checkout-local environments, trust state, interpreter shims and signed results outside transferable dependency caches | A cache hit could grant approval or substitute for an installed artifact          |
 
 Follow [Mise's CI guidance][mise-ci] when testing its download store.
 A restored installed tree is trusted as stored. A compatible locked install
@@ -1129,10 +1129,10 @@ three matched by relative path, uncompressed length and SHA-256. Together
 they accounted for 1,459,062 repeated uncompressed bytes. The bootstrap
 report appeared only in the general archive.
 
-| Artifact ID | Archive bytes | Verified archive SHA-256 |
-| --- | ---: | --- |
-| 16546355147 | 48,232 | `e6b6cb1611f9e251b244c711c22ab82113ea056e233e7b99714f0e1dcf52d2c3` |
-| 16544399459 | 47,844 | `c0a5cf56be65cc7b9b74a398bfb33c4fbe7d3045474870143d7cd781be68c604` |
+| Artifact ID | Archive bytes | Verified archive SHA-256                                           |
+| ----------- | ------------: | ------------------------------------------------------------------ |
+| 16546355147 |        48,232 | `e6b6cb1611f9e251b244c711c22ab82113ea056e233e7b99714f0e1dcf52d2c3` |
+| 16544399459 |        47,844 | `c0a5cf56be65cc7b9b74a398bfb33c4fbe7d3045474870143d7cd781be68c604` |
 
 Retention metadata listed 2026-12-18 as expiry. Preserve this comparison
 without publishing the raw reports. Verify each ZIP against the service
@@ -1275,13 +1275,13 @@ existing Bead for execution state and the PR for review evidence. New
 measurements belong to a dated cohort. Preserve earlier observations and
 record the first revision that invalidates a recommendation.
 
-| Change detected | Reconcile in the same review | Recheck with |
-| --- | --- | --- |
-| Renderer, catalog, profile or custom hook | Public command guide, generated interface and setup input patterns | Both profiles, informational queries, command and hook counts |
-| Runtime reader, manifest, Python, uv or Mise pin | Versioned fixture results, cache identity and effective environment | Cold install, warm repair, inherited selectors, physical roots |
-| Scope, budget or admission | Selected, executed and recorded populations and deadlines | Local, pre-commit, CI, explicitly complete operation and negative receipts |
-| Checkout, cache fragment or release planner | Required status, event matrix, Git history, cache writer and reader | Matched PRs plus failure, edit, cancellation and missing-cache cases |
-| Producer adoption or gitlink change | Consumer pin, installation origin, generated files and downstream links | Root, attached member, standalone consumer and second regeneration |
+| Change detected                                  | Reconcile in the same review                                            | Recheck with                                                               |
+| ------------------------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Renderer, catalog, profile or custom hook        | Public command guide, generated interface and setup input patterns      | Both profiles, informational queries, command and hook counts              |
+| Runtime reader, manifest, Python, uv or Mise pin | Versioned fixture results, cache identity and effective environment     | Cold install, warm repair, inherited selectors, physical roots             |
+| Scope, budget or admission                       | Selected, executed and recorded populations and deadlines               | Local, pre-commit, CI, explicitly complete operation and negative receipts |
+| Checkout, cache fragment or release planner      | Required status, event matrix, Git history, cache writer and reader     | Matched PRs plus failure, edit, cancellation and missing-cache cases       |
+| Producer adoption or gitlink change              | Consumer pin, installation origin, generated files and downstream links | Root, attached member, standalone consumer and second regeneration         |
 
 For each comparison retain the owner, date, source and consumer revisions,
 actual merge candidate, command and directory, dependency and cache state,

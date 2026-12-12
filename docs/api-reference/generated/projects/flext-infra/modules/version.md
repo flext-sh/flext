@@ -1,4 +1,4 @@
-# flext_core.flextlazy_member
+# flext_infra.version
 
 <!-- TOC START -->
 
@@ -6,7 +6,7 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-::: flext_core.flextlazy_member
+::: flext_infra.version
 
     options:
       show_root_heading: true

@@ -54,6 +54,7 @@ order; it has to work in every environment, with and without support."
    boundary, has exited. A member that has exited but is not yet reaped by its parent
    holds no execution and counts as gone, as Darwin `killpg` and cgroup v2 `populated`
    already treat it. A live member at the deadline fails loud, as today.
+
 2. **Mechanism by capability, highest first, chosen once in preflight.** Before the
    first owned child starts, `flext-cli` probes the host and selects exactly one
    mechanism, then records which one it selected:
@@ -66,11 +67,13 @@ order; it has to work in every environment, with and without support."
       outside state `Z`; on Darwin the existing `killpg`/`proc_pidinfo` path; on
       Windows the existing kill-on-close Job Object.
 
-   Every supported environment has at least the third rung, so the boundary works with
-   and without kernel support.
+    Every supported environment has at least the third rung, so the boundary works with
+    and without kernel support.
+
 3. **No fallback.** The capability probe is read-only and runs before any effect. Once a
    mechanism is selected, its failure (spawn, signal, probe) terminates the invocation
    with the native error; it never retries on a lower rung.
+
 4. **Typed selection.** The ladder order and capability probes are owned by typed
    `flext-cli` configuration; the selected mechanism is reported in the run's
    diagnostics, so the same result is explainable on a host, a CI runner and a
