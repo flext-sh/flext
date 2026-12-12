@@ -624,7 +624,9 @@ check and tests admit in the short interactive
 class
 ([ADR-032 amendment 2026-12-11](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation),
 item 3; flext-infra #3151), with their own capacity and FIFO, so they never wait
-behind batch convergence or full forms, and they keep their strict budgets. A
+behind batch convergence or full forms, and they keep their strict budgets; the
+projected pre-commit hook gates also skip the host-load wait
+([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). A
 `make tests TESTS=<selection>` is light: it takes no slot ticket and no load
 wait
 ([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load)).
@@ -741,8 +743,9 @@ The validation phase of `check` is read-only, including documentation and integr
 checks; local convergence precedes it, while CI check remains verify-only until the
 attestation target lands (CI then runs only `make verify-attestation`).
 `tests` uses native incremental Testmon selection over the complete applicable
-population with the same persistent database. It does not force a repeated full
-run, add a second execution pass, or accept a manual file selector.
+population with the same persistent database. Plain `make tests` does not force a
+repeated full run or add a second execution pass; the declared `TESTS=` selection
+runs exactly the given paths or node ids.
 `tests-full` executes the complete applicable population once, records it in
 Testmon under the incremental environment so one run warms a cold checkout. The
 2026-11-22 decision in `flext-bga5y` applies the same configured suite deadline;
@@ -1286,8 +1289,8 @@ CLI + pytest plugin, **never imported at runtime**.
   population and repair every failure before any later phase. The public
   `flext-infra workspace tests --repository-root <root> --scope all` owner performs
   global source admission before reaching the native per-repository test engines;
-  it is not permission for raw pytest, manual file selectors, stale receipts or
-  forced full reruns. This priority order supersedes the earlier requirement to
+  it is not permission for raw pytest, stale receipts or forced full reruns; the
+  declared `make tests TESTS=` selection is the only file selector. This priority order supersedes the earlier requirement to
   complete every composite check gate before this initial behavioral admission.
   All other applicable checks remain mandatory for completion and integration;
   existing receipt-based operations keep their declared admission contracts.
