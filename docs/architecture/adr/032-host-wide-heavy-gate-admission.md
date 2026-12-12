@@ -49,7 +49,6 @@
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
-- [Amendment 2026-12-12: light verbs never wait on host load](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
@@ -311,7 +310,7 @@ this rule bounds when any verb may start and what each verb may use.
 
 The operator decided on 2026-12-10 ("Wait in a queue"; global rule
 `limite-de-carga`): a verb above the load limit does not refuse (an explicit-selection
-`make tests` is exempt since the [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
+`make tests` is exempt from the wait since the [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
 as are the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). It waits in the
 per-host admission queue, measures the load, polls with a visible message naming
 the load, the limit and the holders, and proceeds when the load drops. The run
@@ -455,7 +454,8 @@ Decision:
 
 Implementation: the slot queue is `Infra.gate_admission` in
 `flext-infra/src/flext_infra/config/infra.yaml`; the Make-prelude load wait is
-`make.admission` (with `overrides.<verb>`) in `config/codegen.yaml`. Neither
+`make.admission` (with `overrides.<verb>`) in
+`flext-infra/src/flext_infra/config/codegen.yaml`. Neither
 declares a light-verb classification today: the implementation adds one
 declaration under `make.admission` (key to be declared), which
 `Infra.gate_admission` consumes, so both read the same typed declaration.
@@ -465,9 +465,10 @@ declaration under `make.admission` (key to be declared), which
 - With the declared capacity, two lanes' `make check` runs queue instead of
   overlapping, and two heavy type-check runs from different lanes never start
   together.
-- A heavy verb may wait behind other gates (an explicit-selection `make tests`
-  does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
-  nor do the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). The wait is visible and names the holders; past `execution_budget.admission_wait_seconds` it fails with a typed
+- A verb may wait behind other gates (only an explicit-selection `make tests`
+  does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
+  the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+  keep their interactive FIFO slot and only skip the host-load wait). The wait is visible and names the holders; past `execution_budget.admission_wait_seconds` it fails with a typed
   `TimeoutError` (operator decision 2026-12-10, see
   [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go

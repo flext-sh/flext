@@ -626,10 +626,12 @@ class
 item 3; flext-infra #3151), with their own capacity and FIFO, so they never wait
 behind batch convergence or full forms, and they keep their strict budgets; the
 projected pre-commit hook gates also skip the host-load wait
-([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). A
+([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load))
+(decided; implementation pending, `flext-zsa6b`). A
 `make tests TESTS=<selection>` is light: it takes no slot ticket and no load
 wait
-([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load)).
+([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load))
+(decided; implementation pending, `flext-zsa6b`).
 Run one heavy verb at a time and `make tests` rather than `tests-full` while
 iterating.
 
