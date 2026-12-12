@@ -15,7 +15,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from flext_cli import cli
+from flext_cli import cli, m
 from scripts import u
 
 
@@ -45,8 +45,7 @@ class FlextRootCheckChangedProjects:
         if not projects:
             return 0
 
-        outcome = u.Cli.run_raw(
-            [
+        outcome = u.Cli.run([
                 sys.executable,
                 "-m",
                 "flext_infra",
@@ -61,10 +60,7 @@ class FlextRootCheckChangedProjects:
                     for project in sorted(projects)
                     for item in ("--projects", project)
                 ),
-            ],
-            cwd=cls.REPOSITORY_ROOT,
-            capture=False,
-        )
+            ], m.Cli.RunRequest(cwd=cls.REPOSITORY_ROOT, capture=False, check=False))
         if outcome.failure:
             return cli.finalize_result(outcome)
         return outcome.value.outcome.raw_return_code

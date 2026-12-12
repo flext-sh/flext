@@ -38,37 +38,37 @@ Every command runs in the lane worktree:
 `make -C`. Git runs with `git -C <lane>`. Long logs go to `~/tmp/v8/*.log`.
 
 1. **Close #274.**
-   1. Run `gh pr checks 274 --repo flext-sh/flext --required`: `ci`, `release-plan` and
+    1. Run `gh pr checks 274 --repo flext-sh/flext --required`: `ci`, `release-plan` and
       `merge-guard` must be green.
-   2. Merge with `gh pr merge 274 --merge` (merge commit). On 2026-09-26 the classifier
+    2. Merge with `gh pr merge 274 --merge` (merge commit). On 2026-09-26 the classifier
       blocked agent-made merges, with and without `--admin` ("Merge Without Review").
       Merges go to the operator, or the operator adds an explicit permission rule.
       #274's required checks were 3/3 green at head `f5da32acf0`.
-   3. Post-merge proof: `git fetch origin 0.12.0-dev`, then clean `make gen` ×2, then
+    3. Post-merge proof: `git fetch origin 0.12.0-dev`, then clean `make gen` ×2, then
       `make check` at the merged SHA.
 2. **Fast-forward the primary `~/flext`.** It carries local commit `73cb90ea7a` and
    staged docs (#271 formatting).
-   1. Confirm `git merge-base --is-ancestor 73cb90ea7a origin/0.12.0-dev` exits 0.
-   2. Confirm the staged docs match the integration's.
-   3. Run `git merge --ff-only origin/0.12.0-dev`, then `git submodule update` (no
+    1. Confirm `git merge-base --is-ancestor 73cb90ea7a origin/0.12.0-dev` exits 0.
+    2. Confirm the staged docs match the integration's.
+    3. Run `git merge --ff-only origin/0.12.0-dev`, then `git submodule update` (no
       reset, no stash).
-   4. flext-target-oracle-wms primary: `git merge --ff-only origin/0.12.0-dev`
+    4. flext-target-oracle-wms primary: `git merge --ff-only origin/0.12.0-dev`
       (`f3bff92` now descends from the local commits).
 3. **Propagation round** (owner: the superproject's `make propagate`, #883; the scripts
    `~/flext-work/v8-wave/wave*.sh` are residue and must be safe-deleted after it).
-   1. Consumers of #504 (`on_error` was removed from `u.process`):
-       - flext-ldif, lane `~/flext-work/v8-process-consumers/flext-ldif`, branch
-         `fix/process-fail-loud-consumer`. Changes `services/processing.py` (no
-         `on_error`, no `default_batch_error` fallback) and
-         `examples/04_server_migration.py` (`unwrap` and plain loops). Runtime proven:
-         success, and failure with the original `ValueError` cause. State: see section 4.
-       - flext-cli: subagent on lane `~/flext-work/v8-process-consumers/flext-cli`.
-         State: see section 4.
-   2. Bump the superproject pins: core ≥ `8de52fa6`, infra ≥ `a4898b561`, cli, ldif,
+  1. Consumers of #504 (`on_error` was removed from `u.process`):
+      - flext-ldif, lane `~/flext-work/v8-process-consumers/flext-ldif`, branch
+        `fix/process-fail-loud-consumer`. Changes `services/processing.py` (no
+        `on_error`, no `default_batch_error` fallback) and
+        `examples/04_server_migration.py` (`unwrap` and plain loops). Runtime proven:
+        success, and failure with the original `ValueError` cause. State: see section 4.
+      - flext-cli: subagent on lane `~/flext-work/v8-process-consumers/flext-cli`.
+        State: see section 4.
+    2. Bump the superproject pins: core ≥ `8de52fa6`, infra ≥ `a4898b561`, cli, ldif,
       then `make gen` ×2, `make check` and PR.
-   3. `make upg` at the root: clears the `mise WARN ... not in the lockfile` notice and
+    3. `make upg` at the root: clears the `mise WARN ... not in the lockfile` notice and
       unlocks `bd`.
-   4. flext-web #105: logical rebase (merge `--no-ff` from the integration), revalidate
+    4. flext-web #105: logical rebase (merge `--no-ff` from the integration), revalidate
       and merge, or close as superseded (with proof).
 4. **Beads.** Once `bd` works (after item 3.3), record the section 3 and 5 item beads
    with evidence. The tracker stayed blocked the whole session, and no substitute was

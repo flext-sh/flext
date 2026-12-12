@@ -16,11 +16,10 @@ if TYPE_CHECKING:
     from flext._constants.config import FlextRootConstantsConfig
 
 
-__all__: tuple[str, ...] = ("FlextRootConstantsBase", "FlextRootConstantsConfig")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextRootConstantsBase": ".base",
+    "FlextRootConstantsConfig": ".config",
+}
+__all__ = ("FlextRootConstantsBase", "FlextRootConstantsConfig")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextRootConstantsBase": ".base", "FlextRootConstantsConfig": ".config"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
