@@ -23,6 +23,8 @@
   `operator-ruling-2026-10-09-bun-project-everywhere` (AI Hub primary
   `aihub/project5e6a1521`, checkout `~/ai-hub`). The October 8 evidence below
   predates these amendments and does not prove their implementation.
+  [Amendment 2026-12-12](#amendment-2026-12-12-one-toolchain-source-and-secret-bound-tools)
+  adds secret-bound tools, `rtk` and one source for every consumer.
 - **Supersedes:** ADR-020 (bun installs the npm-backed mise tools)
 - **Scope:** `flext-infra` `toolchain.tools`, every generated `.mise.toml`,
   `mise.lock`, `Makefile`, and the `markdown-format` gate.
@@ -136,6 +138,38 @@ These are dated October 8 observations, not receipts for the amended contract.
 - ADR-020 (superseded)
 - ai-hub ADR-0037 (user registry ownership)
 - [mise npm backend](https://mise.jdx.dev/dev-tools/backends/npm.html)
+
+## Amendment 2026-12-12: one toolchain source and secret-bound tools
+
+Operator orders of 2026-12-12 (quoted from Portuguese): "Bd ai-hub e rtk tem que ser
+instalados por make setup"; "bd não precisa ser usado em ambientes que não tem gascity e
+beads ativado"; "Essas coisas desalinhadas como waza tem que ser alinhadas e tudo vir de
+uma mesma fonte e config ssot"; "Snyk e outras [ferramentas] tem que ser instaladas como
+opcionais [e] usadas se seus segredos estiverem disponíveis via env vars"; "todos os
+comandos tem que funcionar pela forma canônica direta sem ajustes manuais".
+
+1. **One source for every consumer.** FLEXT members, AI Hub and the `agents`
+   governance repository take their toolchain from the base `toolchain.tools` plus only
+   their own additions in `config/codegen.yaml`. A second source for a base tool is a
+   defect removed at the consumer: measured 2026-12-12, `agents` compiles `waza` from Go
+   source (83 s of a 118 s setup) instead of the base prebuilt `github:microsoft/waza`
+   (3 s), and installs `jscpd` from npm beside the base binary. Its cutover is
+   `agents` ADR-0044.
+2. **Secret-bound tools are optional.** A tool that cannot run without a secret declares
+   the one credential variable it needs. Setup installs it, and its gates run, only when
+   that variable is non-empty in the process environment; otherwise the gate is reported
+   `NOT EXECUTED`, never green, and blocks nothing. Selecting the gate makes the variable
+   required and any failure escapes. Examples: `snyk` (its API token) and `ai-hub`,
+   whose release packages come from the private `ai-hub-distribution` repository. The
+   toolchain entry has no such field today; the schema change belongs to the
+   `MiseToolEntry` owner in `flext-infra`.
+3. **`bd` and `rtk` are base tools.** `bd` is already declared (`beads`,
+   `github:marlon-costa-dc/beads`); being installed never selects Beads (`agents`
+   `rules/workflow/beads-traceability.md`). `rtk` (`github:rtk-ai/rtk`, `v`-prefixed
+   releases) joins the base list.
+4. **Canonical verbs work on a fresh checkout.** Setup acquires Mise itself (ADR-038 §3)
+   and CI runs the same verbs with no pre-provisioning step. A consumer whose verbs need
+   a host Mise or a CI-only setup action is outside this contract.
 
 ## 0.13 unified planning reconciliation (documentation only)
 
