@@ -463,7 +463,7 @@ anything.*
   metaclass conflict, and `bc793fa494` replaced it on 2026-11-15 with eager
   decoding.
 - **Decision.**
-  1. ~~The facade root, already generated, is a lazy namespace at run time that
+    1. ~~The facade root, already generated, is a lazy namespace at run time that
      lists only its direct parts, built with the metaclass
      `FlextLazyNamespaceMeta(type)`. This supersedes the 2026-11-14 "Rejected"
      bullet that ruled out a metaclass on the namespace and the model root;
@@ -474,9 +474,9 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      there is no lazy namespace metaclass; the facade is the real class with its
      real parts as bases, composed by the native MRO. Kept as history.
-  2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
+    2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
      no `defer_lazy_bases`.
-  3. ~~A name is resolved on miss. The runtime decodes the class bodies of the
+    3. ~~A name is resolved on miss. The runtime decodes the class bodies of the
      parts in inheritance order, stops at the owner, caches the answer in
      memory and imports only the owner. Measured: 226 of 725 parts decoded for
      `flext-infra --help` and 511 of 1,128 for `ai-hub --help`, at 0.3 to
@@ -485,7 +485,7 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      decoding is pre-discovery and there is no member-level resolution. Kept as
      history.
-  4. ~~One metaclass, `FlextModelMeta(ModelMetaclass, FlextLazyNamespaceMeta)`,
+    4. ~~One metaclass, `FlextModelMeta(ModelMetaclass, FlextLazyNamespaceMeta)`,
      on `FlextModelsPydantic.BaseModel`, the single root of models and
      services, lets a model or service inherit a facade. Higher layers inherit
      `u`: that inheritance is law and does not change. While Pydantic builds a
@@ -500,7 +500,7 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      there is no hybrid metaclass; a model or service inherits the real facade
      through the native MRO (higher layers still inherit `u`). Kept as history.
-  5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
+    5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
      retired.
 - **Binding rules.**
   - A class is consumed only through its package's generated lazy
@@ -647,16 +647,16 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 - **Facades.** A facade is composed by the native MRO when it is accessed; a heavy
   capability is a separate lazy export that never sits in an eager MRO.
 - **Enforcement (no return): four blockers.** Each fails the build on its own.
-  1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
+    1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
      and tier (src, tests, examples, scripts and generated output), and its
      `fix:` deletes the pre-discovery code (operator decision 2026-12-10).
-  2. A generator test fails if the template or renderer can emit any of those
+    2. A generator test fails if the template or renderer can emit any of those
      names.
-  3. The existing fresh-import gate of `make check` imports each facade in a
+    3. The existing fresh-import gate of `make check` imports each facade in a
      clean subprocess and fails when `import pkg` loads anything, or when the
      first access to a letter exceeds its module budget (R6 of
      [ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
-  4. The runtime counter test, run in every project through the flext-tests
+    4. The runtime counter test, run in every project through the flext-tests
      pytest plugin, fails unless stand-ins built = 0 and parts imported = the
      owners actually used.
 - **Counters.** Of the three acceptance counters of the 2026-12-04 amendment,
