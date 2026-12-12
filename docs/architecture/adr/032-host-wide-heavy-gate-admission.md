@@ -332,6 +332,36 @@ Decision:
 Implementation: deadline-based expiry with a young heartbeat is covered by
 `flext-bz6n1`; the lock-free handler is `flext-uux05` (flext-cli PR #550).
 
+## Amendment 2026-12-12: documentation-only changes skip the tests route
+
+Measured on 2026-12-12: a commit in flext-cli that changed only Markdown
+waited in the admission queue for its `tests` route and failed with the typed
+`TimeoutError` after `execution_budget.admission_wait_seconds` (900 s).
+
+The operator decided on 2026-12-12 ("Docs-only pula a fila de testes";
+tracker key `operator-decision-2026-12-12-docs-only-skips-tests`), refined the
+same day: the docs-only rule comes from `flext-infra` generation, runs only
+`make docs`, and holds in CI too.
+
+Decision:
+
+1. A documentation-only change is one whose changed paths all carry a
+   documentation suffix. The suffix list is one constant owned by
+   `flext-infra` (`c.Infra`); no consumer declares its own.
+2. A documentation-only change runs only `make docs`. The tests route and the
+   rest of `make check` do not run, so the change never enters the heavy
+   admission queue. Any other changed path keeps every route and the
+   load-wait rule above unchanged.
+3. The rule is rendered by `flext-infra` generation (`make gen`) into the
+   generated commit hook and the generated CI workflow, from the same
+   constant. It is never written by hand in a consumer. The commit hook uses
+   the hook runner's native changed-file filter; CI uses the pull request's
+   changed paths.
+4. The skip is visible: the run states that the change is documentation-only
+   and that only `make docs` ran. It is never reported as a test pass.
+
+Status: decided; implementation in `flext-infra` under `flext-v4rtx`.
+
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of
