@@ -346,3 +346,14 @@ evidence, not published authority.
   `flext-1wjg1` plus separate authorization) and approval of the documented contracts
   and consumer migration matrix. Current 0.12 validation, bug fixes and documentation
   continue under their owners; the ADR's proposal/status is unchanged.
+
+## Amendment 2026-12-11: family shape is one callback phase of the single cycle
+
+The family part shape (this ADR's §3b rope-in-gen contract) is produced by one callback
+phase of the single cycle skeleton owned by ADR-028 Decision 18 (amended 2026-12-11),
+not by a separate reshape driver. The `mod` side already runs that skeleton
+(`codemod/batch_apply._advance_phases` with the `codemod/loop/` callback phases and
+`ModPhaseAdvance` receipts); the family-shape phase consumes the same memoized facts
+ledger over the same Rope workspace. Execution truth and the correction series (M1-M7)
+live in bead `flext-4psys`; the measurements are recorded once in the ADR-028 amendment
+and are not repeated here.

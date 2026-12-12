@@ -48,6 +48,7 @@
 - [Host admission and run limits of every verb](#host-admission-and-run-limits-of-every-verb)
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
+- [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
@@ -314,6 +315,34 @@ implementation record above). Status: decided, implementation pending in
 wait and no retry: the queue above is the waiting owner"). Tests of refusal
 become tests of the wait: admission enabled, load above the limit, the verb
 polls and proceeds once the load drops.*
+
+## Amendment 2026-12-11: the holder budget is enforced independently of cooperation
+
+Measured on 2026-12-11: one holder (`workspace check` primary in a lane) kept
+its slot for 47 minutes at 0.2 % CPU with no live child and every thread in
+`futex_wait`, while its heartbeat stayed young and 25 waiters - including a
+fast pre-commit `make check` - queued behind it. `py-spy` showed the main
+thread deadlocked inside a signal handler that called `Event.set()` (taking a
+lock) over an interrupted `Event.wait`; the SIGALRM budget handler invoked the
+same forwarding handler, so the declared budget could not end the holder.
+
+Decision:
+
+1. A holder's declared route budget is enforced by the admission owner
+   independently of the holder's cooperation. Past budget plus grace the
+   ticket is expired and the holder's process group is terminated, even while
+   its heartbeat is young. The heartbeat stays diagnostic: it never grants an
+   extra hold.
+2. Python signal handlers in the process runtime take no locks: a handler only
+   records the signal, waiters are always bounded, and callbacks run outside
+   the handler. The process runtime is owned by `flext-cli`.
+3. Interactive hook traffic (the commit-stage check and its tests) is a
+   distinct, short admission class that long batch convergence cannot occupy.
+   The total remains within the operator-declared host budget; capacity is
+   never raised to buy latency.
+
+Implementation: deadline-based expiry with a young heartbeat is covered by
+`flext-bz6n1`; the lock-free handler is `flext-uux05` (flext-cli PR #550).
 
 ## Consequences
 

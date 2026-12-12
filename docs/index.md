@@ -1,6 +1,6 @@
 # FLEXT Documentation Index
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -51,6 +51,9 @@ every historical note or every non-FLEXT directory in the repository.
 - [Standards](standards/README.md)
 
 ## Workspace tooling
+
+[Make execution and integration](ways-of-working/make-execution-and-integration.md)
+covers measurements, producer adoption, coverage checks and rollback.
 
 `flext-infra codegen conform` is the sole owner of repository conformance and generated
 Makefiles. It consumes the universal `flext-cli` config, schema, and template engine and
