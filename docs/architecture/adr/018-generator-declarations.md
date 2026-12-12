@@ -735,10 +735,13 @@ rule of the facade letter structure is completed as follows.
   may name the library.
 - **Runtime operands.** The runtime classes of a heavy library (the
   `isinstance`/`issubclass` operands and the type-set tuples built from them)
-  are one class in its own package-root module. That module is the only one that
-  imports the library for the facades, and the generated root `__init__.py`
-  publishes the class as a plain lazy export, as in the lazy adapter pattern
-  above. No facade composes it. Only `c/t/p/m/u` implementation modules import
+  are one class in its own package-root module. The class exposes the library's
+  node module once, as a single snake_case attribute (`nodes`), and keeps only
+  the derived type-set tuples as constants; it never mirrors each library class
+  as its own attribute (amended 2026-12-12, flext-infra#3202). That module is the
+  only one that imports the library for the facades, and the generated root
+  `__init__.py` publishes the class as a plain lazy export, as in the lazy
+  adapter pattern above. No facade composes it. Only `c/t/p/m/u` implementation modules import
   it; orchestrators, services and other packages reach the capability through
   `t`/`p`/`u`, never through the lazy entry. The `c.<Ns>.<Lib>.<Name>` spelling
   of the holder rule no longer applies to a heavy library.
@@ -757,7 +760,8 @@ rule of the facade letter structure is completed as follows.
   renamed with `make mod`, under the deprecated-signature window of
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   for every external reader:
-  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree`, and its
+  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
+    classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
     `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
     `DEFINITION_TYPES`.
   - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
