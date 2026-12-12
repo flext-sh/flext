@@ -704,11 +704,17 @@ marked superseded).
 
 When a facade letter would otherwise import a heavy third-party library at
 import time (e.g. ``pydantic_settings``), the library is moved to a dedicated
-module under ``_utilities/`` that imports the library at top level. That module
-is registered as a lazy export in the package ``__init__.py`` (PEP 562
+public module that imports the library at top level (flext-core:
+``settings_config.py`` declaring ``FlextSettingsConfig``). That module is
+registered as a lazy export in the generated package ``__init__.py`` (PEP 562
 ``__getattr__``), so the library loads only on first access. The facade letter
-(``m``) no longer references the library; consumers use the package-level lazy
-export (``flext_core.SettingsConfigDict``) instead of ``m.SettingsConfigDict``.
+(``m``) no longer owns the library types; consumers import the public root
+export (``from flext_core import FlextSettingsConfig``) and use
+``FlextSettingsConfig.SettingsConfigDict`` instead of ``m.SettingsConfigDict``.
+Removed ``m`` names with real consumers keep a marked one-week pass-through
+(ADR-028 Decision 7 item 1). Until ``c`` stops importing ``FlextConfig`` (which
+imports ``pydantic_settings`` at module level), touching ``m`` still loads the
+library through ``c``; that chain is a tracked follow-up.
 
 This follows ADR-018's "u — light boundary, private adapters" rule: a class that
 subclasses a library class is an adapter, a plain lazy export of its own, and no

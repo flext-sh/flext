@@ -5,7 +5,6 @@
 - [Problem](#problem)
 - [Solution: lazy adapter via PEP 562 \_\_getattr\_\_](#solution-lazy-adapter-via-pep-562-__getattr__)
 - [Verification](#verification)
-- [Measured (flext-core, 2026-12-10)](#measured-flext-core-2026-12-10)
 - [Consumers](#consumers)
 - [Related](#related)
 
@@ -29,66 +28,60 @@ violates the rule because `m` is composed by the facade MRO.
 
 ## Solution: lazy adapter via PEP 562 `__getattr__`
 
-1. **Move the library import to `_utilities/`** — create or extend a module
-   in `_utilities/` that imports the heavy library at top level and exposes its
-   names as class attributes:
+1. **Give the library its own public lazy entry** — a dedicated public module
+   imports the heavy library at top level and exposes its names on one class.
+   In flext-core this is `settings_config.py`:
 
     ```python
-    # _utilities/pydantic.py
     import pydantic_settings
 
 
-    class FlextUtilitiesPydantic:
-        # Pydantic-settings adapter (lazy: loads only on access to u)
+    class FlextSettingsConfig:
         BaseSettings = pydantic_settings.BaseSettings
-        EnvSettingsSource = pydantic_settings.EnvSettingsSource
         SettingsConfigDict = pydantic_settings.SettingsConfigDict
-        ForceDecode = pydantic_settings.ForceDecode
+        # ...the other pydantic-settings constructors
     ```
 
-2. **Use the lazy export from `u`** — consumers access the type through the
-   utilities facade, which is a lazy export of the package:
+    The generated package `__init__.py` maps `FlextSettingsConfig` to that
+    module, so `pydantic_settings` loads only on the first access to
+    `FlextSettingsConfig`. No facade composes it.
+
+2. **Consumers import the public root export** — never the module path:
 
     ```python
-    # _settings.py (layer-0, may also import pydantic_settings directly)
-    from flext_core import u
+    from flext_core import FlextSettings, FlextSettingsConfig
 
-    model_config: ClassVar[t.SettingsConfigDict] = u.SettingsConfigDict(...)
+
+    class DemoSettings(FlextSettings):
+        model_config = FlextSettingsConfig.SettingsConfigDict(env_prefix="DEMO_")
     ```
 
-    For layer-0 modules that already import `pydantic_settings` directly (permitted
-    by ADR-028 Decision 1), keep the direct import and use
-    `pydantic_settings.SettingsConfigDict(...)`.
+    The annotation stays `ClassVar[t.SettingsConfigDict]` (a `TYPE_CHECKING`-only
+    alias in `t`).
 
-3. **`m` no longer references the library** — remove all `pydantic_settings`
-   imports and class definitions from `_models/pydantic.py`.
+3. **`m` no longer owns the library types** — a removed `m` name with real
+   consumers keeps a marked one-week pass-through to its new owner (ADR-028
+   Decision 7 item 1); a name used only by tests is deleted.
 
-4. **`t` uses `TYPE_CHECKING`** — move `import pydantic_settings` under
+4. **`t` uses `TYPE_CHECKING`** — `import pydantic_settings` sits under
    `if TYPE_CHECKING:` in `_typings/pydantic.py`.
 
 ## Verification
 
-```bash
-# Gate 3: import must not load the heavy library
-python -c "import flext_core; import sys; print('pydantic_settings' in sys.modules)"  # False
+flext-core's settings facade test runs a fresh-interpreter probe through the
+public CLI runner: `import flext_core` loads neither `pydantic_settings` nor the
+`FlextSettingsConfig` owner, and the first access to `FlextSettingsConfig`
+loads both.
 
-# Benchmark
-python -X importtime -c "import flext_core" 2>&1 | tail -1
-```
-
-## Measured (flext-core, 2026-12-10)
-
-| Metric                              | Before | After  |
-| ----------------------------------- | ------ | ------ |
-| `import flext_core`                 | 163 ms | 152 ms |
-| `pydantic_settings in sys.modules`  | True   | False  |
-| `m` references to pydantic_settings | 4      | 0      |
+Known gap: touching `m` still loads `pydantic_settings`, because `c`
+(`_constants/config.py`) reads `FlextConfig`, whose module imports
+`pydantic_settings` at top level. Breaking that chain is a tracked follow-up;
+until then no test asserts laziness of `m`.
 
 ## Consumers
 
-All `_settings.py` files in the fleet use `SettingsConfigDict` from
-`pydantic_settings` directly (layer-0, permitted). The type annotation comes
-from `t.SettingsConfigDict` (TYPE_CHECKING-only alias).
+Fleet `_settings.py` modules and the flext-infra `_settings.py.j2` template
+construct settings configuration with `FlextSettingsConfig.SettingsConfigDict`.
 
 ## Related
 
