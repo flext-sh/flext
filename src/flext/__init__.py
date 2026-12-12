@@ -25,7 +25,36 @@ if TYPE_CHECKING:
     from flext_tests import api, td, tf, tk, tm
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextRootCli": ".cli",
+    "FlextRootConfig": ".config",
+    "FlextRootConstants": ".constants",
+    "FlextRootModels": ".models",
+    "FlextRootProtocols": ".protocols",
+    "FlextRootSettings": ".settings",
+    "FlextRootTypes": ".typings",
+    "FlextRootUtilities": ".utilities",
+    "api": "flext_tests",
+    "c": ".constants",
+    "config": ".config",
+    "d": "flext_oracle_oic",
+    "e": "flext_oracle_wms",
+    "h": "flext_oracle_oic",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_oracle_oic",
+    "s": "flext_oracle_oic",
+    "settings": ".settings",
+    "t": ".typings",
+    "td": "flext_tests",
+    "tf": "flext_tests",
+    "tk": "flext_tests",
+    "tm": "flext_tests",
+    "u": ".utilities",
+    "x": "flext_oracle_oic",
+}
+__all__ = (
     "FlextRootCli",
     "FlextRootConfig",
     "FlextRootConstants",
@@ -55,37 +84,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextRootCli": ".cli",
-        "FlextRootConfig": ".config",
-        "FlextRootConstants": ".constants",
-        "FlextRootModels": ".models",
-        "FlextRootProtocols": ".protocols",
-        "FlextRootSettings": ".settings",
-        "FlextRootTypes": ".typings",
-        "FlextRootUtilities": ".utilities",
-        "api": "flext_tests",
-        "c": ".constants",
-        "config": ".config",
-        "d": "flext_oracle_oic",
-        "e": "flext_oracle_wms",
-        "h": "flext_oracle_oic",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_oracle_oic",
-        "s": "flext_oracle_oic",
-        "settings": ".settings",
-        "t": ".typings",
-        "td": "flext_tests",
-        "tf": "flext_tests",
-        "tk": "flext_tests",
-        "tm": "flext_tests",
-        "u": ".utilities",
-        "x": "flext_oracle_oic",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

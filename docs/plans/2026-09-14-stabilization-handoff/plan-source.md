@@ -101,10 +101,10 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
   religados ao que é git puro; o que o ai-hub precisa assumir entra no pacote ai-hub
   (S7).
 - Ordem (inventário 14/09):
-  1. Mortos: `_models/settings.py:51-72` campos `GITHUB_*` +
+    1. Mortos: `_models/settings.py:51-72` campos `GITHUB_*` +
      `_constants/base.py:394-399`; protocolo `GithubService` (`_protocols/base.py:675`);
      template órfão `.github/scripts/flext-law-loop.sh.j2` + cópia raiz.
-  2. `.github/**` necessario aos projetos flext e gerado pelo SSOT do flext-infra FICA
+    2. `.github/**` necessario aos projetos flext e gerado pelo SSOT do flext-infra FICA
      (operador 14/09): workflows CI/ci-matrix/docs/release, dependabot, `ci-template`,
      scripts de hooks/policy, prompts, pins de actions e seus modelos/validadores/testes
      continuam no flext-infra. Arquivos custom em `.github/` tambem ficam. Sai apenas o
@@ -117,19 +117,19 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
      em `.github/` nunca e apagado; os caminhos de runtime geraveis externamente entram
      como padroes genericos de ignore (sem nomear o gerador), e o que ja esta rastreado
      sai do indice com `git rm --cached` (arquivo local preservado).
-  3. Release sem GitHub: `_orchestrator_dispatch._publish_release_branch` (`gh pr`),
+    3. Release sem GitHub: `_orchestrator_dispatch._publish_release_branch` (`gh pr`),
      `_orchestrator_publish._github_release` (`gh release`), `GH`,
      `PULL_REQUEST_MERGE_SUBJECT_RE`/`pr_title`/`PR_TITLE`, `INDEX=N` "GitHub assets";
      release termina em tag + recibo + publicação de índice; testes de release
      religados.
-  4. Docs: `_utilities/_docs_github_links.py`, `DocsGithubRepoSpec`,
+    4. Docs: `_utilities/_docs_github_links.py`, `DocsGithubRepoSpec`,
      `GITHUB_REPO_URL/NAME`, `stale_github_organizations`/`github_repos`, ramos de
      `docs_render.py`/`docs_contract.py`; excludes `GITHUB_AGENT_PROJECTION_DIRS` no
      gate markdown.
-  5. `GITHUB_PATH` em `tool_bootstrap_recipe.j2:173-176`; tokens
+    5. `GITHUB_PATH` em `tool_bootstrap_recipe.j2:173-176`; tokens
      `GITHUB_TOKEN/GH_TOKEN/MISE_GITHUB_*` passam a vir só do ambiente (sem nomear
      GitHub no código).
-  6. Superprojeto: `scripts/workspace/dependabot_merge.py` e
+    6. Superprojeto: `scripts/workspace/dependabot_merge.py` e
      `.github/workflows/conflict-marker-check.yml` saem (dono ai-hub); docs vivas sem
      GitHub.
 - Mantidos (git puro, não gh): URLs de providers/`.gitmodules`/remotes; backends
