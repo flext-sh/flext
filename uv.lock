@@ -1080,6 +1080,7 @@ dependencies = [
     { name = "flext-web" },
     { name = "httpx" },
     { name = "msgpack" },
+    { name = "pydantic-settings" },
 ]
 
 [package.metadata]
@@ -1089,6 +1090,7 @@ requires-dist = [
     { name = "flext-web", git = "https://github.com/flext-sh/flext-web.git?rev=0.12.0-dev" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "msgpack", specifier = ">=1.2.3" },
+    { name = "pydantic-settings" },
 ]
 
 [package.metadata.requires-dev]
@@ -1449,6 +1451,7 @@ dependencies = [
     { name = "flext-core" },
     { name = "oracledb" },
     { name = "pydantic" },
+    { name = "pydantic-settings" },
     { name = "sqlalchemy" },
 ]
 
@@ -1458,6 +1461,7 @@ requires-dist = [
     { name = "flext-core", git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev" },
     { name = "oracledb", specifier = ">=26.0.1" },
     { name = "pydantic", specifier = ">=2.14.1,<3" },
+    { name = "pydantic-settings" },
     { name = "sqlalchemy", specifier = ">=2.0.54" },
 ]
 
@@ -1846,7 +1850,7 @@ dev = [
     { name = "platformdirs", specifier = ">=4.12.0" },
     { name = "properdocs", specifier = ">=1.6.7" },
     { name = "pymdown-extensions" },
-    { name = "pyrefly", specifier = ">=1.5.0,<1.6" },
+    { name = "pyrefly", specifier = ">=1.2.0,<1.5" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio" },
     { name = "pytest-benchmark" },
@@ -2018,7 +2022,7 @@ dev = [
     { name = "platformdirs", specifier = ">=4.12.0" },
     { name = "properdocs", specifier = ">=1.6.7" },
     { name = "pymdown-extensions" },
-    { name = "pyrefly", specifier = ">=1.5.0,<1.6" },
+    { name = "pyrefly", specifier = ">=1.2.0,<1.5" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio" },
     { name = "pytest-benchmark" },
@@ -2186,7 +2190,7 @@ dev = [
     { name = "platformdirs", specifier = ">=4.12.0" },
     { name = "properdocs", specifier = ">=1.6.7" },
     { name = "pymdown-extensions" },
-    { name = "pyrefly", specifier = ">=1.5.0,<1.6" },
+    { name = "pyrefly", specifier = ">=1.2.0,<1.5" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio" },
     { name = "pytest-benchmark" },
@@ -2267,7 +2271,7 @@ dev = [
     { name = "platformdirs", specifier = ">=4.12.0" },
     { name = "properdocs", specifier = ">=1.6.7" },
     { name = "pymdown-extensions" },
-    { name = "pyrefly", specifier = ">=1.5.0,<1.6" },
+    { name = "pyrefly", specifier = ">=1.2.0,<1.5" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-asyncio" },
     { name = "pytest-benchmark" },
@@ -2429,7 +2433,6 @@ dependencies = [
     { name = "pytest-xdist" },
     { name = "python-dotenv" },
     { name = "python-on-whales" },
-    { name = "starlette" },
 ]
 
 [package.metadata]
@@ -2452,7 +2455,6 @@ requires-dist = [
     { name = "pytest-xdist" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "python-on-whales", specifier = ">=0.81.0" },
-    { name = "starlette" },
 ]
 
 [package.metadata.requires-dev]
@@ -2491,6 +2493,7 @@ dev = [
     { name = "pytest-xdist" },
     { name = "ruff", specifier = ">=0.16.5" },
     { name = "rumdl", specifier = ">=0.2.62" },
+    { name = "starlette" },
     { name = "types-cachetools", specifier = ">=7.0.0.20260713" },
     { name = "types-cffi", specifier = ">=2.1.0.20260827" },
     { name = "types-click", specifier = ">=7.1.8" },
@@ -4511,11 +4514,11 @@ wheels = [
 
 [[package]]
 name = "soupsieve"
-version = "4.1.4"
+version = "4.1.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz", hash = "sha256:9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f", size = 189763, upload-time = "2026-12-01T16:02:51.365Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz", hash = "sha256:ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646", size = 193121, upload-time = "2026-12-12T18:35:43.733Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl", hash = "sha256:03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef", size = 62119, upload-time = "2026-12-01T16:02:49.801Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl", hash = "sha256:dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e", size = 62697, upload-time = "2026-12-12T18:35:42.488Z" },
 ]
 
 [[package]]
