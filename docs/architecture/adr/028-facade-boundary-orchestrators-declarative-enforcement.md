@@ -697,6 +697,30 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        and never changes once computed. Anything that can change at runtime (file,
        environment, settings, connection, service) is never cached: it is read at
        the boundary or injected as `p`.
+     - **Amendment 2026-12-12 to R1 — content-addressed derivation caches.**
+       Operator authorization, 2026-12-12, verbatim: "Authorize disk cache"
+       (relayed by session `session_012CHvbnS7GKME3JAjxvJSXq`). Motivation:
+       `protocol_model_projection_from_source` costs 128.5 s per planning pass
+       on the ai-hub consumer, and a local `make check` plans twice over
+       unchanged source. The exception is narrow. A derivation result may
+       persist under `settings.work_dir` only when it is content-addressed and
+       every lookup authenticates all of its inputs again before serving: the
+       key digests the deriving release (installed distribution identity,
+       editable sources included), the resolved configuration and every
+       external tool identity and resolved setting that feeds it, and the
+       entry records each source input the derivation read (contents,
+       membership probes and listings), which the lookup answers again from
+       the live boundary. Any difference, or an unreadable or invalid entry,
+       is a miss that recomputes and atomically replaces the entry, so nothing
+       that changed at runtime is served stale. A hit reports itself and
+       replays the diagnostics the derivation recorded. The declared owner set
+       has one SSOT, the `ignores` list of the flext-infra rule
+       `ban-work-dir-outside-cache-owner`, which fails any other
+       `settings.work_dir` writer in the engine. Such a cache is not the
+       publisher's operational record nor a global cache in the sense of
+       [ADR-018 single-read, single-batch publication](018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol):
+       it never authorizes publication, holds no transaction state and is
+       never a locator.
      - **`ClassVar` (R2, operator decision 2026-12-10).** A `ClassVar` holds only
        process-immutable declarative data, from this closed list: (1) a literal, an
        enum member, or a `frozenset`/`tuple`/`MappingProxyType` of them;
@@ -733,6 +757,14 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd
        exception is the license header.
+     - **Markdown in the duplication gate (operator decision 2026-12-12).** Lint-rule
+       change authorized by the operator under the Lint-Rule Change Freeze: key
+       `JSCPD_FORMAT_EXTENSIONS` (flext-infra `_constants/check.py`), old value
+       `python, yaml, django (j2)`, new value `python, yaml, django (j2), markdown`.
+       Reason: make the duplication gate catch duplicated documentation. The scan
+       scope keys (`JSCPD_SCOPE_DIRNAMES`, `source_scan.roots`,
+       `repository.duplication_trees`) are unchanged by this authorization; Markdown
+       is scanned where those keys already reach.
      - Rules are generalized and few (Decision 18).
      - `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
        `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
