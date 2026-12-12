@@ -160,9 +160,13 @@ comandos tem que funcionar pela forma canônica direta sem ajustes manuais".
    that variable is non-empty in the process environment; otherwise the gate is reported
    `NOT EXECUTED`, never green, and blocks nothing. Selecting the gate makes the variable
    required and any failure escapes. Examples: `snyk` (its API token) and `ai-hub`,
-   whose release packages come from the private `ai-hub-distribution` repository. The
-   toolchain entry has no such field today; the schema change belongs to the
-   `MiseToolEntry` owner in `flext-infra`.
+   whose only source is the private `datacosmos-br/ai-hub` repository (operator,
+   2026-12-12: "Ele vem só ai-hub"; the dormant `ai-hub-distribution` is not a source).
+   The credential is the only condition: installing `ai-hub` never depends on, detects
+   or installs Gas City, which stays an operator opt-in and never a prerequisite of
+   setup, check, tests, CI or pull requests (operator, 2026-12-12). The toolchain entry
+   has no credential field today; the schema change belongs to the `MiseToolEntry`
+   owner in `flext-infra`.
 3. **`bd` and `rtk` are base tools.** `bd` is already declared (`beads`,
    `github:marlon-costa-dc/beads`); being installed never selects Beads (`agents`
    `rules/workflow/beads-traceability.md`). `rtk` (`github:rtk-ai/rtk`, `v`-prefixed

@@ -66,18 +66,18 @@
   CLI command built the MRO composition root of ~45 port-bearing services and every
   config domain, so `--help` took ~4 s of imports and one command ~7.6 s, and a
   one-service edit selected most of the test suite.
-  1. Each route declares its owning service once, in the route table that already
+    1. Each route declares its owning service once, in the route table that already
      owns its name and help (SSOT). The transport resolves that service through the
      package's generated lazy export and constructs only it; no other service, model
      family or config domain is loaded for that route.
-  2. A service declares the ports it consumes as its own fields with their adapter
+    2. A service declares the ports it consumes as its own fields with their adapter
      factories (Decision 2's constructor injection, moved from the aggregate to the
      owner). `api.py` composes services only for consumers that need the aggregate;
      it is not the route resolver, and a route never reaches it.
-  3. There is still no locator: resolution is the declared owner name in the route
+    3. There is still no locator: resolution is the declared owner name in the route
      table through the generated lazy export, never a Protocol-keyed container or a
      string search across services.
-  4. Acceptance measures the real entry point: help resolves no service, config
+    4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
 

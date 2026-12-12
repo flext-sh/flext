@@ -64,6 +64,7 @@ class FlextRootCheckChangedProjects:
             ],
             m.Cli.RunRequest(
                 cwd=cls.REPOSITORY_ROOT,
+                check=False,
                 output=c.Cli.ProcessOutputMode.INHERIT,
             ),
         )
