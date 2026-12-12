@@ -198,19 +198,30 @@ unless `fail_fast` is set, and its default is false.
 
 ## Capacity and host pressure
 
-- `capacity.normal` (2) and `capacity.high` (1) are declared in
-  `Infra.gate_admission`. Capacity is checked again at every admission
-  decision. Running holders are never preempted. When capacity drops, new
-  admissions wait until the running holders fall below it.
+- ~~`capacity.normal` (2) and `capacity.high` (1) are declared in
+  `Infra.gate_admission`.~~ (Superseded 2026-12-10/11: the execution budget of
+  the [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
+  decision, implemented in `flext-bz6n1` (flext-infra #3100), declares one
+  `capacity` per host, and the
+  [2026-12-11 amendment](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+  item 3 adds the separate `interactive.capacity` of the commit hook.)
+  Capacity is checked again at every admission decision, per admission class.
+  Running holders are never preempted. When capacity drops, new admissions
+  wait until the running holders of their class fall below it.
 - The pressure level is produced by the host-budget owner (ai-hub
   `aihub-pxu63.5`), not measured again by flext-infra. The owner publishes an
   atomic JSON snapshot `{"level", "observed_at", "valid_seconds"}`, and its path
-  reaches flext-infra in `FLEXT_GATE_ADMISSION_PRESSURE_FILE`. The variable's
+  reaches flext-infra in `FLEXT_GATE_ADMISSION_PRESSURE_FILE`. ~~The variable's
   explicit absence (CI runners, hosts without a host-budget owner) selects
   `capacity.normal`. A declared snapshot that is missing, malformed, unknown or
-  older than `valid_seconds` stops the admission with its cause.
-- `high` and `critical` both select `capacity.high`. The host-budget owner's
-  critical-pressure spawn block applies before this queue is reached.
+  older than `valid_seconds` stops the admission with its cause.~~ (Superseded
+  2026-12-10: a missing or expired snapshot never blocks and logs one warning
+  per snapshot; a malformed snapshot still fails loud naming its path.)
+- ~~`high` and `critical` both select `capacity.high`.~~ (Superseded
+  2026-12-10: `high` and `critical`, like a load per host CPU above
+  `load_per_cpu_ceiling`, make the host hot, and a hot host admits no waiter of
+  either class until the load falls or the wait expires.) The host-budget
+  owner's critical-pressure spawn block applies before this queue is reached.
 
 ## Host admission and run limits of every verb
 
@@ -331,6 +342,62 @@ Decision:
 
 Implementation: deadline-based expiry with a young heartbeat is covered by
 `flext-bz6n1`; the lock-free handler is `flext-uux05` (flext-cli PR #550).
+Item 3 is implemented in flext-infra #3151 (`Infra.gate_admission.interactive`,
+2026-12-12): the generated commit hook passes the declared
+`make.admission.hook_admission` Make variable
+(`FLEXT_GATE_ADMISSION_CLASS=interactive`) on its commit rows; under it the
+commit-stage check and the incremental tests admit as `check-commit` and
+`tests-commit`, counted against `interactive.capacity` (1) and their own FIFO
+with the bounded `interactive.admission_wait_seconds`. Batch routes count only
+batch holders against `capacity` (1), and a batch route run under the marker
+fails loud instead of taking an interactive slot. The configuration load
+refuses any declaration where `(capacity + interactive.capacity)` times the
+CPUs one admitted Make run receives (`make.admission.max_processes`, 2) exceeds
+`execution_budget.max_parallel` (4): `(1 + 1) x 2 = 4`.
+
+## Amendment 2026-12-12: documentation-only changes skip the tests route
+
+Measured on 2026-12-12: a commit in flext-cli that changed only Markdown
+waited in the admission queue for its `tests` route and failed with the typed
+`TimeoutError` after `execution_budget.admission_wait_seconds` (900 s).
+
+The operator decided on 2026-12-12 ("Docs-only pula a fila de testes";
+tracker key `operator-decision-2026-12-12-docs-only-skips-tests`), refined the
+same day: the docs-only rule comes from `flext-infra` generation, runs only
+`make docs`, and holds in CI too.
+
+Decision:
+
+1. A documentation-only change is one whose changed paths all carry a
+   documentation suffix. The suffix list is one constant owned by
+   `flext-infra` (`c.Infra`); no consumer declares its own.
+2. A documentation-only change runs only `make docs`. The tests route and the
+   rest of `make check` do not run, so the change never enters the heavy
+   admission queue. Any other changed path keeps every route and the
+   load-wait rule above unchanged.
+3. The rule is rendered by `flext-infra` generation (`make gen`) into the
+   generated commit hook and the generated CI workflow, from the same
+   constant. It is never written by hand in a consumer. The commit hook uses
+   the hook runner's native changed-file filter; CI uses the pull request's
+   changed paths.
+4. The skip is visible: the run states that the change is documentation-only
+   and that only `make docs` ran. It is never reported as a test pass.
+
+Status: decided; implementation in `flext-infra` under `flext-v4rtx`.
+
+## Amendment 2026-12-12: the projected pre-commit hook does not wait for host load
+
+The operator decided on 2026-12-12 ("pode liberar do pre-commit projetado por
+flext-infra"): gates run by the pre-commit hook that flext-infra projects are
+exempt from the host-load wait (`load_per_cpu_ceiling` and the host-pressure
+snapshot). Queue capacity and holders still apply to them. Batch and full-form
+verbs keep the wait of the 2026-12-10 amendment. Measured cause: on 2026-12-12
+the algar-oud-mig hook failed a docs-only commit with an empty queue
+(`holders:` empty) after the 900 s wait, at host load 2.53, 4.99 and 6.22 per
+CPU, so no commit could land while the fleet loaded the host. This realises
+item 3 of the 2026-12-11 amendment for the load check. Operator rule of the
+same day: overload is never the environment's fault; tests and checks must
+run fast under any load. Status: decided, implementation pending.
 
 ## Consequences
 

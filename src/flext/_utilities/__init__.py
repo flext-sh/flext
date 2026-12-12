@@ -16,11 +16,10 @@ if TYPE_CHECKING:
     from flext._utilities.config import FlextRootUtilitiesConfig
 
 
-__all__: tuple[str, ...] = ("FlextRootUtilitiesBase", "FlextRootUtilitiesConfig")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextRootUtilitiesBase": ".base",
+    "FlextRootUtilitiesConfig": ".config",
+}
+__all__ = ("FlextRootUtilitiesBase", "FlextRootUtilitiesConfig")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextRootUtilitiesBase": ".base", "FlextRootUtilitiesConfig": ".config"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
