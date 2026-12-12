@@ -1,6 +1,6 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
-<!-- Revision 2026-12-09.1; supersedes 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-10.1; supersedes 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
@@ -30,6 +30,12 @@
 > Este registro preserva as exigências de admissão e seus donos. Não declara
 > equivalência de contenção nem concede exceção de CPU ou memória. A qualificação
 > de cada consumidor continua vinculada à sua projeção e ao runtime adotado.
+>
+> **Emenda (10/12/2026):** medição de 10/12 mostrou a fila inteira parada com
+> uma vaga livre porque a cabeça estava em conflito de workspace com o holder.
+> O item 3 da decisão passa a pular a cabeça bloqueada, mantendo a ordem dentro
+> de cada workspace, e a recusar na hora o enqueue duplicado do mesmo gate e
+> repositório (bead `flext-qvwdc`).
 
 <!-- TOC START -->
 
@@ -86,12 +92,18 @@ not read them.
    its owned children through the flext-cli process supervisor and exits 124,
    the status `timeout(1)` gave before. `setup` is not admitted: it installs
    flext-infra, the admission owner.
-3. **FIFO, no retries, no skips.** A waiter is admitted only when a slot is free
-   and no live ticket is ahead of it. A Make verb waits until it is admitted and
-   prints its position and the current holders when it starts waiting and each
-   time either changes. A ~~refused or~~ failed admission terminates the verb with
-   its cause (Superseded 2026-12-10: a load refusal no longer exists, see
-   [wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
+3. **FIFO per workspace, no retries.** A waiter is admitted when a slot is free,
+   it has no workspace conflict with a holder, and every waiter ahead of it is
+   blocked by a workspace conflict with a holder or with an earlier waiter and
+   does not conflict with it. A head blocked by its own workspace never stalls
+   other workspaces, waiters of one workspace keep their order, and the blocked
+   head enters first once its holder leaves (amended 2026-12-10). A second
+   enqueue of the same gate for the same repository while a live ticket exists
+   is refused at once, naming that ticket. A Make verb waits until it is
+   admitted and prints its position and the current holders when it starts
+   waiting and each time either changes. A failed admission terminates the verb
+   with its cause; a load refusal no longer exists, see
+   [wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse).
    Nothing is retried and nothing passes as green without running.
 4. **Liveness and TTL reclaim slots.** A dead holder's slot is freed when the
    next waiter looks at the queue. A holder that stops heartbeating for longer
