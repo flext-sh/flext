@@ -64,7 +64,7 @@ class TestsFlextRootExamplesRuntime:
                 sorted(c.Infra.ALLOWED_GATES),
             )
             native = tm.ok(
-                u.Cli.run_raw(
+                u.Cli.run(
                     [
                         sys.executable,
                         "-m",
@@ -81,7 +81,7 @@ class TestsFlextRootExamplesRuntime:
                             for item in ("--projects", project.as_posix())
                         ),
                     ],
-                    cwd=root,
+                    m.Cli.RunRequest(cwd=root, check=False),
                 ),
             )
             tm.that(native.outcome.raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
@@ -103,7 +103,7 @@ class TestsFlextRootExamplesRuntime:
         ) -> None:
             """The shared CLI boundary exposes a real missing executable failure."""
             missing = tmp_path / "missing-hook-runtime"
-            result = u.Cli.run_raw([str(missing)])
+            result = u.Cli.run([str(missing)], m.Cli.RunRequest(check=False))
             tm.fail(result)
 
             status = cli.finalize_result(result)

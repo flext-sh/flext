@@ -611,16 +611,25 @@ host every `make` verb runs directly through its canonical recipe (the
 `systemd-run --user` scope was retired by operator order 2026-12-08). Per the
 2026-12-10 operator decision "Wait in a queue"
 ([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
-which owns the keys; implementation pending in `flext-bz6n1`, until then the
-generated Makefile still refuses), a heavy verb never refuses: it waits in the
-per-host queue and fails with a typed `TimeoutError` after
-`execution_budget.admission_wait_seconds`. Light work continues meanwhile.
+which owns the keys; implemented in `flext-bz6n1`, flext-infra #3100), a heavy
+verb never refuses: it waits in the per-host queue and fails with a typed
+`TimeoutError` after its class's admission wait. Light work continues meanwhile.
 Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
-budget is armed only after admission. Light verbs never wait on host load
-([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load)):
-`make tests TESTS=<selection>` and the pre-commit `make check` start at once;
-`check-full`, `tests-full`, `mod`, `upg` and an unselected `make tests` queue. Run one heavy verb at a
-time and `make tests` rather than `tests-full` while iterating.
+budget is armed only after admission. Every heavy verb queues, including the
+default `make check` (`CHECK_PHASE=primary`) and a `make tests` without an
+explicit `TESTS=` selection (operator order 2026-12-12, translated: "heavy
+commands must always be queued by flext-infra / make / pre-commit; the strict
+FLEXT maximum execution times must always be respected"). The commit hook's
+check and tests admit in the short interactive
+class
+([ADR-032 amendment 2026-12-11](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation),
+item 3; flext-infra #3151), with their own capacity and FIFO, so they never wait
+behind batch convergence or full forms, and they keep their strict budgets. A
+`make tests TESTS=<selection>` is light: it takes no slot ticket and no load
+wait
+([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load)).
+Run one heavy verb at a time and `make tests` rather than `tests-full` while
+iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
 submodule. Use `make`, never bare
