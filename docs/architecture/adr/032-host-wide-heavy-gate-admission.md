@@ -43,6 +43,7 @@
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+- [Amendment 2026-12-12: light verbs never wait on host load](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
@@ -214,7 +215,8 @@ unless `fail_fast` is set, and its default is false.
 
 ## Host admission and run limits of every verb
 
-On the shared host every public Make verb, not only the heavy routes, ~~refuses
+On the shared host every public Make verb (except the light verbs of the
+[2026-12-12 amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)), not only the heavy routes, ~~refuses
 to start while the 5-minute load average exceeds its limit~~ (Superseded
 2026-12-10: see
 [wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)),
@@ -281,7 +283,8 @@ this rule bounds when any verb may start and what each verb may use.
 ## Amendment 2026-12-10: wait in a queue, never refuse
 
 The operator decided on 2026-12-10 ("Wait in a queue"; global rule
-`limite-de-carga`): a verb above the load limit does not refuse. It waits in the
+`limite-de-carga`): a verb above the load limit does not refuse (light verbs
+are exempt since the 2026-12-12 amendment). It waits in the
 per-host admission queue, measures the load, polls with a visible message naming
 the load, the limit and the holders, and proceeds when the load drops. The run
 stays within 2 vCPU and 8 GB with parallelism at most 4, and the verb's wall-time
@@ -324,20 +327,54 @@ Decision:
 2. Python signal handlers in the process runtime take no locks: a handler only
    records the signal, waiters are always bounded, and callbacks run outside
    the handler. The process runtime is owned by `flext-cli`.
-3. Interactive hook traffic (the commit-stage check and its tests) is a
-   distinct, short admission class that long batch convergence cannot occupy.
+3. ~~Interactive hook traffic (the commit-stage check and its tests) is a
+   distinct, short admission class that long batch convergence cannot occupy.~~
+   (Superseded 2026-12-12: hook traffic is a light verb and is not admitted.)
    The total remains within the operator-declared host budget; capacity is
    never raised to buy latency.
 
 Implementation: deadline-based expiry with a young heartbeat is covered by
 `flext-bz6n1`; the lock-free handler is `flext-uux05` (flext-cli PR #550).
 
+## Amendment 2026-12-12: light verbs never wait on host load
+
+- **Status:** decided by the operator on 2026-12-12; implementation pending in
+  `flext-zsa6b`. Until it lands the generated Makefile still queues light verbs.
+
+Measured on 2026-12-12: with host load about 58 (2.9 per CPU, ceiling 2.0) a
+`make tests TESTS=<one file>` in a lane waited in the admission queue with no
+holder until its typed `TimeoutError`. The operator decided the same day that
+the application, its tests and its checks run fast even under extreme load;
+load is never an excuse, and only heavy verbs are queued by flext-infra, Make
+and the pre-commit hook.
+
+Decision:
+
+1. Light verbs start immediately: `make tests` with an explicit `TESTS=`
+   selection, and the commit-stage `make check` of the pre-commit hook with the
+   tests it runs. A light verb takes no slot ticket from the FIFO queue
+   (Decision 1), performs no Make-prelude load wait, and does not inherit a
+   parent's admission.
+2. Heavy verbs keep the queue of the 2026-12-10 amendment: `check-full`,
+   `tests-full`, `mod`, `upg` and `make tests` without an explicit selection
+   (global incremental Testmon). Every other verb keeps its classification
+   unchanged; `setup` stays unadmitted under Decision 2.
+3. Light verbs stay inside the declared execution budget: 2 vCPU, 8 GB,
+   parallelism at most 4, and the strict test deadlines (2 s ordinary, 20 s
+   slow, 240 s per member suite). A light run that exceeds them is a defect of
+   the test or verb, never a reason to queue it.
+
+Implementation: the slot queue is `Infra.gate_admission` in
+`flext-infra/src/flext_infra/config/infra.yaml`; the Make-prelude load wait is
+`make.admission` (with `overrides.<verb>`) in `config/codegen.yaml`. Both
+classify light verbs from the same typed declaration.
+
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of
   overlapping, and two heavy type-check runs from different lanes never start
   together.
-- A verb may wait behind other gates. The wait is visible and names the
+- A heavy verb may wait behind other gates (light verbs do not, 2026-12-12). The wait is visible and names the
   holders; past `execution_budget.admission_wait_seconds` it fails with a typed
   `TimeoutError` (operator decision 2026-12-10, see
   [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).

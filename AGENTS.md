@@ -616,9 +616,10 @@ generated Makefile still refuses), a heavy verb never refuses: it waits in the
 per-host queue and fails with a typed `TimeoutError` after
 `execution_budget.admission_wait_seconds`. Light work continues meanwhile.
 Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
-budget is armed only after admission. The queue applies only to the full forms
-(`check-full`, `mod-full`, `tests-full`); the default `make check`
-(`CHECK_PHASE=primary`) and `make tests` never wait on it. Run one heavy verb at a
+budget is armed only after admission. Light verbs never wait on host load
+([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load)):
+`make tests TESTS=<selection>` and the pre-commit `make check` start at once;
+`check-full`, `tests-full`, `mod`, `upg` and an unselected `make tests` queue. Run one heavy verb at a
 time and `make tests` rather than `tests-full` while iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
