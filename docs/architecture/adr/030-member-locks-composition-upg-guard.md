@@ -357,5 +357,7 @@ check (Ruff and Pyrefly) never ran lock freshness.
   and installs again, in the same pass. Generation, repair and formatting in
   `make check` never change a requirement.
 - Every `make check` phase and context (local, commit hook, CI) runs the read-only
-  `workspace verify-lock` (`uv lock --check --offline`) after convergence and
-  before the gates; a stale lock fails naming `make upg`.
+  `workspace verify-lock` (`uv lock --check`) after convergence and before the
+  gates; a stale lock fails naming `make upg`. It keeps network access: uv
+  validates a current lock without resolving, but a lock it must re-resolve
+  needs metadata a cold cache lacks, and offline that is a false red.
