@@ -70,18 +70,18 @@ section, and the handoff note.
 
     2. Per member:
 
-        ```bash
-        git submodule update --init \
+     ```bash
+     git submodule update --init \
        --reference "${HOME}/flext/.git/modules/<member>" <member-path>
-        ```
+     ```
 
-        Alternates supply the objects for every locally-recovered SHA; the GitHub URL only
-        serves what alternates lack. The member object stores are shared through
-        `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
-        objects), so all checkout SHAs resolve locally.
+     Alternates supply the objects for every locally-recovered SHA; the GitHub URL only
+     serves what alternates lack. The member object stores are shared through
+     `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
+     objects), so all checkout SHAs resolve locally.
 
     3. Verify `git submodule status` in the clone equals the checkpoint recorded by the
-        worktree (member SHA list + superproject SHA).
+     worktree (member SHA list + superproject SHA).
 
 - The clone is an INDEPENDENT repository (not a worktree), same filesystem, outside
   `/tmp` — satisfying the request. Its `.venv` is rebuilt by `make setup` with

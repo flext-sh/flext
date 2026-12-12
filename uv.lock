@@ -59,7 +59,7 @@ overrides = [
     { name = "flext-target-oracle-wms", editable = "flext-target-oracle-wms" },
     { name = "flext-tests", editable = "flext-tests" },
     { name = "flext-web", editable = "flext-web" },
-    { name = "rope", git = "https://github.com/marlon-costa-dc/rope.git?rev=29730e558b185e4db44216ba43f0270547906e8b" },
+    { name = "rope", git = "https://github.com/marlon-costa-dc/rope.git?rev=7c20328d2f065688c4a85aa1e318ffd45416b54d" },
 ]
 excludes = [
     { package = { name = "flext-api" }, dependencies = ["flext"] },
@@ -1256,6 +1256,7 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "networkx" },
     { name = "openpyxl" },
+    { name = "pydantic-settings" },
     { name = "python-docx" },
     { name = "python-pptx" },
     { name = "ruamel-yaml" },
@@ -1275,6 +1276,7 @@ requires-dist = [
     { name = "markdown-it-py", specifier = ">=3.0.0" },
     { name = "networkx", specifier = ">=3.5" },
     { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "pydantic-settings" },
     { name = "python-docx", specifier = ">=1.2.0" },
     { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "ruamel-yaml", specifier = ">=0.19.1" },
@@ -2427,6 +2429,7 @@ dependencies = [
     { name = "pytest-xdist" },
     { name = "python-dotenv" },
     { name = "python-on-whales" },
+    { name = "starlette" },
 ]
 
 [package.metadata]
@@ -2449,6 +2452,7 @@ requires-dist = [
     { name = "pytest-xdist" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "python-on-whales", specifier = ">=0.81.0" },
+    { name = "starlette" },
 ]
 
 [package.metadata.requires-dev]
@@ -2487,7 +2491,6 @@ dev = [
     { name = "pytest-xdist" },
     { name = "ruff", specifier = ">=0.16.5" },
     { name = "rumdl", specifier = ">=0.2.62" },
-    { name = "starlette" },
     { name = "types-cachetools", specifier = ">=7.0.0.20260713" },
     { name = "types-cffi", specifier = ">=2.1.0.20260827" },
     { name = "types-click", specifier = ">=7.1.8" },
@@ -4294,8 +4297,8 @@ wheels = [
 
 [[package]]
 name = "rope"
-version = "1.15.2+dc.11"
-source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=29730e558b185e4db44216ba43f0270547906e8b#29730e558b185e4db44216ba43f0270547906e8b" }
+version = "1.15.2+dc.13"
+source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=7c20328d2f065688c4a85aa1e318ffd45416b54d#7c20328d2f065688c4a85aa1e318ffd45416b54d" }
 dependencies = [
     { name = "pytoolconfig", extra = ["global"] },
 ]

@@ -56,14 +56,14 @@ Every command runs in the lane worktree:
       (`f3bff92` now descends from the local commits).
 3. **Propagation round** (owner: the superproject's `make propagate`, #883; the scripts
    `~/flext-work/v8-wave/wave*.sh` are residue and must be safe-deleted after it).
-  1. Consumers of #504 (`on_error` was removed from `u.process`):
-      - flext-ldif, lane `~/flext-work/v8-process-consumers/flext-ldif`, branch
-        `fix/process-fail-loud-consumer`. Changes `services/processing.py` (no
-        `on_error`, no `default_batch_error` fallback) and
-        `examples/04_server_migration.py` (`unwrap` and plain loops). Runtime proven:
-        success, and failure with the original `ValueError` cause. State: see section 4.
-      - flext-cli: subagent on lane `~/flext-work/v8-process-consumers/flext-cli`.
-        State: see section 4.
+    1. Consumers of #504 (`on_error` was removed from `u.process`):
+       - flext-ldif, lane `~/flext-work/v8-process-consumers/flext-ldif`, branch
+         `fix/process-fail-loud-consumer`. Changes `services/processing.py` (no
+         `on_error`, no `default_batch_error` fallback) and
+         `examples/04_server_migration.py` (`unwrap` and plain loops). Runtime proven:
+         success, and failure with the original `ValueError` cause. State: see section 4.
+       - flext-cli: subagent on lane `~/flext-work/v8-process-consumers/flext-cli`.
+         State: see section 4.
     2. Bump the superproject pins: core ≥ `8de52fa6`, infra ≥ `a4898b561`, cli, ldif,
       then `make gen` ×2, `make check` and PR.
     3. `make upg` at the root: clears the `mise WARN ... not in the lockfile` notice and

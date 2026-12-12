@@ -64,7 +64,8 @@ class TestsFlextRootExamplesRuntime:
                 sorted(c.Infra.ALLOWED_GATES),
             )
             native = tm.ok(
-                u.Cli.run([
+                u.Cli.run(
+                    [
                         sys.executable,
                         "-m",
                         "flext_infra",
@@ -79,7 +80,9 @@ class TestsFlextRootExamplesRuntime:
                             for project in projects
                             for item in ("--projects", project.as_posix())
                         ),
-                    ], m.Cli.RunRequest(cwd=root, check=False)),
+                    ],
+                    m.Cli.RunRequest(cwd=root, check=False),
+                ),
             )
             tm.that(native.outcome.raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
             tm.that(native.stdout + native.stderr, has="unknown gate")

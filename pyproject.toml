@@ -606,7 +606,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "copy"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@29730e558b185e4db44216ba43f0270547906e8b",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@7c20328d2f065688c4a85aa1e318ffd45416b54d",
   "flext-api",
   "flext-auth",
   "flext-dbt-ldap",
