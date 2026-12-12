@@ -39,7 +39,37 @@ if TYPE_CHECKING:
     from tests.base import TestsFlextRootServiceBase, s
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextRootCli": "flext",
+    "FlextRootConfig": "flext",
+    "FlextRootConstants": "flext",
+    "FlextRootModels": "flext",
+    "FlextRootProtocols": "flext",
+    "FlextRootSettings": "flext",
+    "FlextRootTypes": "flext",
+    "FlextRootUtilities": "flext",
+    "TestsFlextRootServiceBase": ".base",
+    "api": "flext_tests",
+    "c": "flext",
+    "config": "flext",
+    "d": "flext",
+    "e": "flext_oracle_wms",
+    "h": "flext",
+    "m": "flext",
+    "main": "flext",
+    "p": "flext",
+    "r": "flext",
+    "s": ".base",
+    "settings": "flext",
+    "t": "flext",
+    "td": "flext_tests",
+    "tf": "flext_tests",
+    "tk": "flext_tests",
+    "tm": "flext_tests",
+    "u": "flext",
+    "x": "flext",
+}
+__all__ = (
     "FlextRootCli",
     "FlextRootConfig",
     "FlextRootConstants",
@@ -70,38 +100,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextRootCli": "flext",
-        "FlextRootConfig": "flext",
-        "FlextRootConstants": "flext",
-        "FlextRootModels": "flext",
-        "FlextRootProtocols": "flext",
-        "FlextRootSettings": "flext",
-        "FlextRootTypes": "flext",
-        "FlextRootUtilities": "flext",
-        "TestsFlextRootServiceBase": ".base",
-        "api": "flext_tests",
-        "c": "flext",
-        "config": "flext",
-        "d": "flext",
-        "e": "flext_oracle_wms",
-        "h": "flext",
-        "m": "flext",
-        "main": "flext",
-        "p": "flext",
-        "r": "flext",
-        "s": ".base",
-        "settings": "flext",
-        "t": "flext",
-        "td": "flext_tests",
-        "tf": "flext_tests",
-        "tk": "flext_tests",
-        "tm": "flext_tests",
-        "u": "flext",
-        "x": "flext",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

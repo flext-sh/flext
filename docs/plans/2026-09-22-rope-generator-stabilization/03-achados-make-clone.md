@@ -64,11 +64,11 @@ section, and the handoff note.
 
 - Correct procedure (authorized by the 2026-09-22 request):
 
-  1. `git clone --no-hardlinks "${HOME}/flext-worktrees/rope-recovery-20260921" "${HOME}/flext-worktrees/rope-generator-validation-20260922"`
+    1. `git clone --no-hardlinks "${HOME}/flext-worktrees/rope-recovery-20260921" "${HOME}/flext-worktrees/rope-generator-validation-20260922"`
      (destination verified non-existent at plan time; if it appears, inspect and
      preserve its content before use).
 
-  2. Per member:
+    2. Per member:
 
      ```bash
      git submodule update --init \
@@ -80,7 +80,7 @@ section, and the handoff note.
      `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
      objects), so all checkout SHAs resolve locally.
 
-  3. Verify `git submodule status` in the clone equals the checkpoint recorded by the
+    3. Verify `git submodule status` in the clone equals the checkpoint recorded by the
      worktree (member SHA list + superproject SHA).
 
 - The clone is an INDEPENDENT repository (not a worktree), same filesystem, outside
