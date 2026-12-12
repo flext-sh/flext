@@ -184,8 +184,9 @@ candidate; acceptance never proves fleet stability.
   — **ACCEPTED** (2026-11-25; implemented by flext-infra #2791)
 - [ADR-038: Reproducible Setup, Runtime Activation and One Gate for Hook and CI](038-reproducible-setup-runtime.md)
   — **ACCEPTED** (2026-11-26; implementation pending)
-- [ADR-039: The Process Owner Reaps Its Own Tree](039-owner-reaps-its-process-tree.md)
-  — **PROPOSED** (2026-12-12; owner as child subreaper; awaits operator acceptance)
+- [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
+  — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
+  implementation pending in `flext-cli`)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance
