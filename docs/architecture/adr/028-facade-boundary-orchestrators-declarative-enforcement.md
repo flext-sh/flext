@@ -733,6 +733,14 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd
        exception is the license header.
+     - **Markdown in the duplication gate (operator decision 2026-12-12).** Lint-rule
+       change authorized by the operator under the Lint-Rule Change Freeze: key
+       `JSCPD_FORMAT_EXTENSIONS` (flext-infra `_constants/check.py`), old value
+       `python, yaml, django (j2)`, new value `python, yaml, django (j2), markdown`.
+       Reason: make the duplication gate catch duplicated documentation. The scan
+       scope keys (`JSCPD_SCOPE_DIRNAMES`, `source_scan.roots`,
+       `repository.duplication_trees`) are unchanged by this authorization; Markdown
+       is scanned where those keys already reach.
      - Rules are generalized and few (Decision 18).
      - `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
        `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
