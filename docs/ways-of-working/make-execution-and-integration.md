@@ -1,6 +1,6 @@
 # Make execution and integration runbook
 
-<!-- Revision 2026-12-12.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-12.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 **Status** — Engineering review and proposed rollout for `0.12.0-dev`.
 See the [producer implementation](#producer-implementation-and-consumer-handoff)
@@ -151,8 +151,10 @@ prototype conveys no authorization to relax the acceptance sequence.
 
 The findings below describe the baseline unless a later result is explicit.
 [Infra PR 3129](https://github.com/flext-sh/flext-infra/pull/3129) implements
-a first set of corrections on top of `3c2b376f`. The
-[producer change record](https://github.com/flext-sh/flext-infra/blob/ec94dfdfeeeecbabd03877a9662f095b12bafe15/docs/guides/make-provisioning.md)
+the provisioning changes. The branch now includes the producer base
+`9ee49fd6`. The [comparison with the workspace pin](https://github.com/flext-sh/flext-infra/compare/c63557174cc6956342fff9677af2c74db62f3a38...9ee49fd65f17b9041aaebfcd2aa5725df59179e7)
+spans 158 commits before the PR delta. The
+[producer change record](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/docs/guides/make-provisioning.md)
 lists the owners, regression tests, controls and reversal steps. A PR in
 Infra does not change the workspace gitlink. Check the latest head and the
 consumer's installed revision before applying these conclusions.
@@ -178,8 +180,10 @@ consumer's installed revision before applying these conclusions.
    skipping work incorrectly. Measure before assigning a savings target.
 4. Help reuses the catalog when no extension is declared. Existing hooks
    retain the original dispatcher. Action-only helpers resist file name
-   collisions. The release guard retains cache restore and loses a save
-   step that could never run on its PR event. Its setup and planner remain.
+   collisions. [Infra PR 3130](https://github.com/flext-sh/flext-infra/pull/3130)
+   owns the integrated restore-only release policy and hosted bytecode
+   deferral. The provisioning PR inherits both. It changes the Infra CI
+   extension and its projection, leaving the release workflow unchanged.
 
 **Local proof at the producer.** The two rendered contexts passed 144
 nonexecuting cases and 52 controls that reached acquisition with the
@@ -198,6 +202,49 @@ dependency removal exposed a false success in the original sync fragment.
 The candidate restored the missing distribution and kept the lock identical.
 These are bounded observations. No CI time, cost or full upgrade saving is
 inferred from them.
+
+**Reconciling concurrent work.** [Infra PR 3124](https://github.com/flext-sh/flext-infra/pull/3124)
+started 114 commits behind the integration branch. Project-only convergence
+and admission were already upstream. Compare the three-way result with the
+base. Only the descriptions for `setup`, `tests` and `tests-harness` should
+change in the catalog, Makefile and published matrix. The
+[catalog CI run](https://github.com/flext-sh/flext-infra/actions/runs/48968161730/job/150612606363)
+at `076f75a9` passed 2,419 primary cases.
+
+For a combined rehearsal, take the base and the two reviewed revisions,
+then use [three-way merging](https://git-scm.com/docs/git-merge-file) on
+`src/flext_infra/config/codegen.yaml` and the generated Makefile. Never
+resolve an output conflict by choosing one side and ignoring its source.
+Render from the combined templates and policy. A local reconstruction
+with the two proposals reproduced Makefile, direnv and release-plan bytes
+twice. All 38 command outputs matched the revised catalog. Both contexts
+passed the 144 simulation cases and 52 acquisition controls again. This
+exercise used reconstructed Jinja inputs. Repeat with the installed
+producer before promotion.
+
+**Which failures the fast suite missed.** A managed path containing
+brackets selected an excluded sibling in a real two-member Git fixture.
+Use literal pathspecs for status and initialization. Shell quoting alone
+leaves Git pattern matching active. Confirm that only the intended gitlink
+gains a checkout. Repeat with an initialized member retaining local edits.
+
+The [first focused run](https://github.com/flext-sh/flext-infra/actions/runs/48967898382/job/150611783151)
+failed during initial facade generation after 2,419 primary passes. The
+[next run](https://github.com/flext-sh/flext-infra/actions/runs/48968719888/job/150614385382)
+caught a lock publication fixture with no initial root lock. Keep both
+failures as diagnostic evidence. Ownership of absent generated facades
+belongs to scaffold planning. Existing files keep their collision checks.
+An empty tool inventory may leave a new lock absent. Test migration with a
+prior lock and require exact root and member bytes after publication.
+
+The [Infra extension](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/.github/ci-custom-post-steps.yml)
+reuses the checkout, interpreter and installation for selected slow tests
+on affected PRs. Compare the actual pytest node sets and retain separate
+JUnit receipts. A name in a selector is insufficient. The CI collection
+policy excludes the fixture that resolves external tools. Run its
+repeat, removal and repair sequence in a disposable checkout outside CI.
+See the [producer verification steps](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/docs/guides/make-provisioning.md#selecting-the-provisioning-regressions)
+and record the real exit status, distribution and lock evidence.
 
 **How to adopt.** Compare the
 [producer PR checks](https://github.com/flext-sh/flext-infra/pull/3129/checks)
@@ -1250,6 +1297,9 @@ proof? If any answer is missing, keep the optimization experimental.
 
 ## Revision history
 
+- **2026-12-12.4** — Marlon Costa, Datacosmos. Reconciled the catalog,
+  provisioning and release branches. Added the combined rehearsal, literal
+  membership case, fixture failures and targeted CI coverage boundaries.
 - **2026-12-12.3** — Marlon Costa, Datacosmos. Linked the producer changes,
   simulation and repair evidence, runtime reader measurements, adoption
   requirements and remaining cross-process and CI work.
