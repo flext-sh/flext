@@ -728,35 +728,55 @@ in the eager MRO: on flext-infra `0.12.0-dev` (`526abe6c46`) a fresh
 capability is a separate lazy export that never sits in an eager MRO. The holder
 rule of the facade letter structure is completed as follows.
 
+- **Capability name.** [ADR-028 Decision 15](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15)
+  governs every name below: the lazy entry and the `t` namespace carry the
+  capability (`SyntaxTree`, `TestRunner`), never the library (`Cst`, `Pytest`).
+  Only the private module and class names of `c/t/p/m/u` implementation modules
+  may name the library.
 - **Runtime operands.** The runtime classes of a heavy library (the
   `isinstance`/`issubclass` operands and the type-set tuples built from them)
-  are one class in its own package-root module, the only module that imports the
-  library for the facades, published by the generated root `__init__.py` as a
-  plain lazy export, as in the lazy adapter pattern above. No facade composes it;
-  consumers import it from the package (`from flext_infra import FlextInfraCst`,
-  then `FlextInfraCst.Name`). The `c.<Ns>.<Lib>.<Name>` spelling of the holder
-  rule no longer applies to a heavy library.
+  are one class in its own package-root module. That module is the only one that
+  imports the library for the facades, and the generated root `__init__.py`
+  publishes the class as a plain lazy export, as in the lazy adapter pattern
+  above. No facade composes it. Only `c/t/p/m/u` implementation modules import
+  it; orchestrators, services and other packages reach the capability through
+  `t`/`p`/`u`, never through the lazy entry. The `c.<Ns>.<Lib>.<Name>` spelling
+  of the holder rule no longer applies to a heavy library.
 - **Annotation aliases.** [ADR-028 Decision 2](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-2)
-  still holds: annotations read `t.<Ns>.<Lib>.<Name>`. The typings holder imports
-  no library; each PEP 695 alias value reads the runtime class through the package
-  object (`type Name = flext_infra.FlextInfraCst.Name`). Python evaluates an alias
-  value only when `__value__` is read, so composing `t` loads nothing and a read
-  resolves through the lazy export to the library's own class.
+  still holds: annotations read `t.<Ns>.<Capability>.<Name>`. The typings holder
+  imports no library. Each PEP 695 alias value reads the runtime class through
+  the package object. Python evaluates an alias value only when `__value__` is
+  read, so composing `t` loads nothing, and a read resolves through the lazy
+  export to the library's own class.
 - **Operation-scoped libraries.** A library that only one operation reads (the
   pytest runner's Testmon data in its config recorder) is resolved inside that
-  operation with `importlib.import_module`; its annotations import under
-  `TYPE_CHECKING`. The module that declares the operation imports no such library.
-- **Cross-package holders.** A holder another package inherits by its facade path
-  (flext-tests composes `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest`)
-  moves in one coordinated cutover in which the consumer rewires to the lazy
-  export in the same cycle. Until that cutover the pytest holders stay composed and
-  `c`, `t` and `u` still load pytest.
-- **Status.** flext-infra applies this to libcst (`FlextInfraCst`) and to Testmon:
-  a fresh `c`, `t`, `p` or `m` import loads no libcst and `u` loads no Testmon.
-  `u` still loads libcst through the engine modules that import it directly, the
-  deprecated route that engine-map D2 (`ban-engine-libcst`) retires, and loads
-  rope and GitPython through its adapters. Those, and the pytest cutover above,
-  remain open.
+  operation with `importlib.import_module`. Its annotations import under
+  `TYPE_CHECKING`, and the module that declares the operation imports no such
+  library.
+- **Renames.** The existing library-named members violate Decision 15 and are
+  renamed with `make mod`, under the deprecated-signature window of
+  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  for every external reader:
+  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree`, and its
+    `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
+    `DEFINITION_TYPES`.
+  - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
+  - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
+    test-runner capability (`TestRunner`).
+- **Cross-package holders.** flext-tests composes `c.Infra.Pytest`,
+  `t.Infra.Pytest` and `u.Infra.Pytest` by facade path. Those holders move in
+  one coordinated cutover with that rename: flext-tests rewires to the
+  test-runner capability in the same cycle, through the Decision 7 window. Until
+  that cutover the pytest holders stay composed, and `c`, `t` and `u` still load
+  pytest.
+- **Status.** flext-infra applies this to the syntax tree and to Testmon. A fresh
+  `c`, `t`, `p` or `m` import loads no libcst, and `u` loads no Testmon. The
+  census of the `Cst` readers (the flext workspace members and ai-hub) found
+  none outside flext-infra, so its window has no external reader to carry.
+  `u` still loads libcst through the engine modules that import it directly,
+  which is the deprecated route that engine-map D2 (`ban-engine-libcst`) retires.
+  `u` also loads rope and GitPython through its adapters. Those loads, and the
+  pytest cutover, remain open.
 
 ##### Structure of every facade letter (amended 2026-11-12)
 
