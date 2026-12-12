@@ -614,6 +614,10 @@ host every `make` verb runs directly through its canonical recipe (the
 which owns the keys; implemented in `flext-bz6n1`, flext-infra #3100), a heavy
 verb never refuses: it waits in the per-host queue and fails with a typed
 `TimeoutError` after its class's admission wait. Light work continues meanwhile.
+The pre-commit hook projected by flext-infra never waits for host load (operator
+2026-12-12, [ADR-032
+amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load));
+capacity and holders still apply.
 Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
 budget is armed only after admission. Every heavy verb queues, including the
 default `make check` (`CHECK_PHASE=primary`) and a `make tests` without an

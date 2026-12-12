@@ -1,6 +1,6 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
-<!-- Revision 2026-12-10.1; supersedes 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-12.1; supersedes 2026-12-10.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
@@ -49,6 +49,7 @@
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+- [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
@@ -230,7 +231,10 @@ unless `fail_fast` is set, and its default is false.
   `capacity.normal`. A declared snapshot that is missing, malformed, unknown or
   older than `valid_seconds` stops the admission with its cause.~~ (Superseded
   2026-12-10: a missing or expired snapshot never blocks and logs one warning
-  per snapshot; a malformed snapshot still fails loud naming its path.)
+  per snapshot; a malformed snapshot still fails loud naming its path.
+  Refined 2026-12-12: a CI runner has no host-budget owner, so the snapshot is
+  not consulted there and its absence is no warning, see
+  [a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot).)
 - ~~`high` and `critical` both select `capacity.high`.~~ (Superseded
   2026-12-10: `high` and `critical`, like a load per host CPU above
   `load_per_cpu_ceiling`, make the host hot, and a hot host admits no waiter of
@@ -459,6 +463,29 @@ Implementation: the slot queue is `Infra.gate_admission` in
 declares a light-verb classification today: the implementation adds one
 declaration under `make.admission` (key to be declared), which
 `Infra.gate_admission` consumes, so both read the same typed declaration.
+
+## Amendment 2026-12-12: a CI runner reads no pressure snapshot
+
+Measured on 2026-12-12: every `make check` on a GitHub runner logged
+`host pressure snapshot /home/runner/.local/state/ai-hub/host-pressure.json is
+missing; admitting without it` as a WARNING with a `FileNotFoundError`
+traceback. No host-budget owner runs on a CI runner, so that snapshot is absent
+by design; a warning there is a defect, not a diagnostic.
+
+Decision:
+
+1. A CI runner (the declared CI token `CI=Y`, or a remote runner,
+   `GITHUB_ACTIONS=true`) has no host-budget owner. Without an explicit
+   `FLEXT_GATE_ADMISSION_PRESSURE_FILE`, the admission does not consult the
+   pressure snapshot there: its absence is the expected state and logs nothing.
+   The load ceiling still applies. An explicitly declared snapshot is read on
+   any host.
+2. On any other host the snapshot belongs to the host-budget owner, so its
+   absence is unexpected: it never blocks and logs one diagnostic WARNING per
+   snapshot, without an exception traceback. An expired snapshot keeps the same
+   warning; a malformed one still fails loud naming its path.
+
+Status: decided; implementation in `flext-infra`.
 
 ## Consequences
 
