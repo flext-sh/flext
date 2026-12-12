@@ -1,10 +1,11 @@
 # Make execution and integration runbook
 
-<!-- Revision 2026-12-12.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-12.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 **Status** — Engineering review and proposed rollout for `0.12.0-dev`.
-The evidence describes the revisions below. The recommendations require review
-and implementation. This document changes no command, lock, hook or CI policy.
+See the [producer implementation](#producer-implementation-and-consumer-handoff)
+for the changes under review in Infra. This workspace change is documentation
+only. Its Makefile, lockfiles and approval policy remain unchanged.
 
 <!-- TOC START -->
 
@@ -12,6 +13,7 @@ and implementation. This document changes no command, lock, hook or CI policy.
   - [Authority and boundaries](#authority-and-boundaries)
   - [Revisions and points of integration](#revisions-and-points-of-integration)
   - [Follow-up review and priorities](#follow-up-review-and-priorities)
+  - [Producer implementation and consumer handoff](#producer-implementation-and-consumer-handoff)
 - [Command and context contract](#command-and-context-contract)
 - [Simulation and concurrent writers](#simulation-and-concurrent-writers)
   - [What simulation actually wrote](#what-simulation-actually-wrote)
@@ -144,6 +146,77 @@ The numbers describe this sample. They are unsuitable as fixed test limits.
 Keep the [six rollout stages](#promotion-and-reversal). Benchmark independent
 candidates in isolation while earlier correctness work proceeds. A fast
 prototype conveys no authorization to relax the acceptance sequence.
+
+### Producer implementation and consumer handoff
+
+The findings below describe the baseline unless a later result is explicit.
+[Infra PR 3129](https://github.com/flext-sh/flext-infra/pull/3129) implements
+a first set of corrections on top of `3c2b376f`. The
+[producer change record](https://github.com/flext-sh/flext-infra/blob/ec94dfdfeeeecbabd03877a9662f095b12bafe15/docs/guides/make-provisioning.md)
+lists the owners, regression tests, controls and reversal steps. A PR in
+Infra does not change the workspace gitlink. Check the latest head and the
+consumer's installed revision before applying these conclusions.
+
+**What the change does.**
+
+1. Make selects the setup and upgrade prerequisites after normalizing flags.
+   A public simulation must leave the tool directories, checkout and hooks
+   untouched. Two explicit flag overrides that hide both native channels are
+   refused. Mixed provisioning goals are serialized inside one invocation.
+   Unrelated commands keep their normal scheduling. Independent Make
+   processes still require coordination around shared resources.
+2. Both provisioning steps ask Git for paths and typed flags in bulk.
+   Repeated declarations and ambiguous paths are errors in this candidate.
+   Setup keeps its missing-checkout policy. Upgrade includes the root even
+   when no member participates. The runtime reader uses a separate physical
+   attachment check for Make and direnv. It always verifies the actual
+   superproject, including for a member excluded from dependency upgrades.
+3. Each installation delegates reconciliation to native frozen sync.
+   An unchanged input digest no longer suppresses repair. Eight inherited
+   selectors are removed through the native environment policy. Keep lock
+   freshness validation separate. A complete warm run can cost more than
+   skipping work incorrectly. Measure before assigning a savings target.
+4. Help reuses the catalog when no extension is declared. Existing hooks
+   retain the original dispatcher. Action-only helpers resist file name
+   collisions. The release guard retains cache restore and loses a save
+   step that could never run on its PR event. Its setup and planner remain.
+
+**Local proof at the producer.** The two rendered contexts passed 144
+nonexecuting cases and 52 controls that reached acquisition with the
+downloader deliberately unavailable. In both goal orders a failed first
+writer stopped its sibling under `-j2`. Explicit `-k` still continued.
+The default command, help and both contract selectors for 18 standalone
+verbs matched in 38 comparisons. Across 31 pairs, median help time moved
+from 29.73 to 15.18 ms, with Git process starts falling from 12 to 6.
+
+An isolated 31-path inventory used 2 config calls instead of 32 per read.
+With real local submodules, selecting the first, fourth and last member
+used one configuration query each, previously 2, 5 and 32. Pre, replacement
+and post help hooks ran in order. A detached linked worktree kept its own
+root. A duplicate physical attachment stopped the reader. An offline
+dependency removal exposed a false success in the original sync fragment.
+The candidate restored the missing distribution and kept the lock identical.
+These are bounded observations. No CI time, cost or full upgrade saving is
+inferred from them.
+
+**How to adopt.** Compare the
+[producer PR checks](https://github.com/flext-sh/flext-infra/pull/3129/checks)
+with the current head. Confirm that the slow provisioning tests actually
+ran. Inspect every change between the pinned producer and the integrated
+one. Use a disposable standalone checkout, an attached member and the
+workspace. Reconcile the dependency source, generate with the selected
+producer, inspect every projected difference, then regenerate a second time.
+Require no further change and run the normal and full gates described in
+[promotion and reversal](#promotion-and-reversal). Pin only the accepted
+revision. Retain the original pin and its matching outputs for reversal.
+
+The [producer execution context](https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/docs/guides/execution-context.md)
+still describes checkout-dependent operation. The workspace
+[ADR-038 target][adr-sources] requires evidence for the transition.
+No change here removes member checkout, combines validation jobs, shortens
+convergence or relaxes receipt validation. Track these independently.
+A fast primary suite alone cannot certify slow installation cases, all
+platforms, lock provenance or cross-process isolation.
 
 ## Command and context contract
 
@@ -1177,6 +1250,9 @@ proof? If any answer is missing, keep the optimization experimental.
 
 ## Revision history
 
+- **2026-12-12.3** — Marlon Costa, Datacosmos. Linked the producer changes,
+  simulation and repair evidence, runtime reader measurements, adoption
+  requirements and remaining cross-process and CI work.
 - **2026-12-12.2** — Marlon Costa, Datacosmos. Corrected the proposed order of
   CI experiments and qualified inventory reuse. Added mode, environment,
   cache, checkout and artifact evidence, integration tests and maintenance
