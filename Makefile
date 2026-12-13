@@ -61,8 +61,6 @@ ifneq ($(wildcard $(ADMISSION_PRESSURE_FILE)),)
 export FLEXT_GATE_ADMISSION_PRESSURE_FILE := $(ADMISSION_PRESSURE_FILE)
 endif
 export PYTHON_CPU_COUNT := $(ADMISSION_MAX_PROCESSES)
-# uv uses its install concurrency for package installation and bytecode workers.
-override export UV_CONCURRENT_INSTALLS := $(ADMISSION_MAX_PROCESSES)
 endif
 # End SECTION: host admission
 ifneq ($(strip $(MAKEFILES)),)
@@ -859,8 +857,8 @@ VERB_ARGUMENTS_help :=
 VERB_DESCRIPTION_build := Build local distribution and documentation artifacts without publishing them.
 VERB_ARGUMENTS_build :=
 
-VERB_DESCRIPTION_clean := Remove only declared disposable resources owned by the selected target.
-VERB_ARGUMENTS_clean :=
+VERB_DESCRIPTION_clean := Remove only declared disposable resources owned by the selected target; CHECK=1 reports the selection without removing.
+VERB_ARGUMENTS_clean := CHECK
 
 VERB_DESCRIPTION_release-plan := Execute the declared release plan phase.
 VERB_ARGUMENTS_release-plan := PR_TITLE
@@ -1417,7 +1415,7 @@ _builtin_fix_all: _builtin_require_environment
 	@$(PROJECT_FLEXT_INFRA) docs fix --repository-root "$(PROJECT_ROOT)" --output-dir ".reports/docs" --projects . --apply
 
 _builtin_clean_generated: _builtin_require_interpreter
-	@$(PROJECT_FLEXT_INFRA) maintenance clean --repository-root "$(PROJECT_ROOT)" --apply
+	@$(PROJECT_FLEXT_INFRA) maintenance clean --repository-root "$(PROJECT_ROOT)" $(if $(filter 1,$(strip $(CHECK))),--check,--apply)
 
 # Heavy verbs (check, check-full, tests, tests-full, tests-harness, mod)
 # admit themselves into the per-host FIFO queue and arm their wall-time budget only once
