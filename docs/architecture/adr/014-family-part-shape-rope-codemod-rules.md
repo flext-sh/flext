@@ -24,6 +24,7 @@
 - [Verification contract](#verification-contract)
 - [References](#references)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
+- [Amendment 2026-12-11: family shape is one callback phase of the single cycle](#amendment-2026-12-11-family-shape-is-one-callback-phase-of-the-single-cycle)
 
 <!-- TOC END -->
 

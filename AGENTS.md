@@ -1296,8 +1296,9 @@ CLI + pytest plugin, **never imported at runtime**.
   `flext-infra workspace tests --repository-root <root> --scope all` owner performs
   global source admission before reaching the native per-repository test engines;
   it is not permission for raw pytest, stale receipts or forced full reruns; the
-  declared `make tests TESTS=` selection is the only file selector. This priority order supersedes the earlier requirement to
-  complete every composite check gate before this initial behavioral admission.
+  declared `make tests TESTS=` selection is the only file selector. This priority
+  order supersedes the earlier requirement to complete every composite check gate
+  before this initial behavioral admission.
   All other applicable checks remain mandatory for completion and integration;
   existing receipt-based operations keep their declared admission contracts.
 - **No hardcoded lists** (operator order 2026-10-24): hand-kept block, allow,

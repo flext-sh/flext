@@ -49,6 +49,9 @@
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+- [Amendment 2026-12-12: documentation-only changes skip the tests route](#amendment-2026-12-12-documentation-only-changes-skip-the-tests-route)
+- [Amendment 2026-12-12: the projected pre-commit hook does not wait for host load](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+- [Amendment 2026-12-12: light verbs never wait on host load](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 - [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
 
@@ -87,7 +90,8 @@ not read them.
    `refactor mod`) admits itself in its own process, at the CLI dispatcher,
    before any work (`workspace tests` with an explicit selection takes no
    admission; see the
-   [2026-12-12 light-verb amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)). No wrapper process and no consumer re-implements the queue.
+   [2026-12-12 light-verb amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)).
+   No wrapper process and no consumer re-implements the queue.
 2. **The budget starts at admission.** Each heavy route's wall-time budget is
    declared in `Infra.gate_admission` and armed by the route after it is
    admitted, so time spent queued never counts against it. The generated Make
@@ -251,7 +255,8 @@ the explicit-selection `make tests` of the
 [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 and the
 [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
-skip the load wait), and every verb runs bounded in memory and CPUs. CI runners are dedicated hosts and are not admitted. This rule
+skip the load wait), and every verb runs bounded in memory and CPUs. CI runners are
+dedicated hosts and are not admitted. This rule
 is separate from the queue: the queue bounds how many heavy gates run at once,
 this rule bounds when any verb may start and what each verb may use.
 
@@ -495,7 +500,9 @@ Status: decided; implementation in `flext-infra`.
 - A verb may wait behind other gates (only an explicit-selection `make tests`
   does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
   the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
-  keep their interactive FIFO slot and only skip the host-load wait). The wait is visible and names the holders; past `execution_budget.admission_wait_seconds` it fails with a typed
+  keep their interactive FIFO slot and only skip the host-load wait). The wait is
+  visible and names the holders; past `execution_budget.admission_wait_seconds` it
+  fails with a typed
   `TimeoutError` (operator decision 2026-12-10, see
   [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
