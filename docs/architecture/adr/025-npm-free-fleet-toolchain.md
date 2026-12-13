@@ -12,6 +12,7 @@
 - [Consequences](#consequences)
 - [Evidence](#evidence)
 - [References](#references)
+- [Amendment 2026-12-12: one toolchain source and secret-bound tools](#amendment-2026-12-12-one-toolchain-source-and-secret-bound-tools)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
 <!-- TOC END -->
