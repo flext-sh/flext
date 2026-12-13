@@ -620,15 +620,23 @@ amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment
 capacity and holders still apply.
 Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
 budget is armed only after admission. Every heavy verb queues, including the
-default `make check` (`CHECK_PHASE=primary`) and `make tests` (operator order
-2026-12-12, translated: "heavy commands must always be queued by flext-infra /
-make / pre-commit; the strict FLEXT maximum execution times must always be
-respected"). The commit hook's check and tests admit in the short interactive
+default `make check` (`CHECK_PHASE=primary`) and a `make tests` without an
+explicit `TESTS=` selection (operator order 2026-12-12, translated: "heavy
+commands must always be queued by flext-infra / make / pre-commit; the strict
+FLEXT maximum execution times must always be respected"). The commit hook's
+check and tests admit in the short interactive
 class
 ([ADR-032 amendment 2026-12-11](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation),
 item 3; flext-infra #3151), with their own capacity and FIFO, so they never wait
-behind batch convergence or full forms, and they keep their strict budgets. Run
-one heavy verb at a time and `make tests` rather than `tests-full` while
+behind batch convergence or full forms, and they keep their strict budgets; the
+projected pre-commit hook gates also skip the host-load wait
+([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load))
+(decided; implementation pending, `flext-zsa6b`). A
+`make tests TESTS=<selection>` is light: it takes no slot ticket and no load
+wait
+([ADR-032 amendment 2026-12-12](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load))
+(decided; implementation pending, `flext-zsa6b`).
+Run one heavy verb at a time and `make tests` rather than `tests-full` while
 iterating.
 
 **All commands run from the active workspace/worktree root**, never from inside a
@@ -741,8 +749,9 @@ The validation phase of `check` is read-only, including documentation and integr
 checks; local convergence precedes it, while CI check remains verify-only until the
 attestation target lands (CI then runs only `make verify-attestation`).
 `tests` uses native incremental Testmon selection over the complete applicable
-population with the same persistent database. It does not force a repeated full
-run, add a second execution pass, or accept a manual file selector.
+population with the same persistent database. Plain `make tests` does not force a
+repeated full run or add a second execution pass; the declared `TESTS=` selection
+runs exactly the given paths or node ids.
 `tests-full` executes the complete applicable population once, records it in
 Testmon under the incremental environment so one run warms a cold checkout. The
 2026-11-22 decision in `flext-bga5y` applies the same configured suite deadline;
@@ -1286,9 +1295,10 @@ CLI + pytest plugin, **never imported at runtime**.
   population and repair every failure before any later phase. The public
   `flext-infra workspace tests --repository-root <root> --scope all` owner performs
   global source admission before reaching the native per-repository test engines;
-  it is not permission for raw pytest, manual file selectors, stale receipts or
-  forced full reruns. This priority order supersedes the earlier requirement to
-  complete every composite check gate before this initial behavioral admission.
+  it is not permission for raw pytest, stale receipts or forced full reruns; the
+  declared `make tests TESTS=` selection is the only file selector. This priority
+  order supersedes the earlier requirement to complete every composite check gate
+  before this initial behavioral admission.
   All other applicable checks remain mandatory for completion and integration;
   existing receipt-based operations keep their declared admission contracts.
 - **No hardcoded lists** (operator order 2026-10-24): hand-kept block, allow,
