@@ -91,6 +91,34 @@ jobs:
               raise ValueError("No installed source files verified")
           print(json.dumps({"infra_commit": actual, "version": version, "installed_source_files_verified": checked}, sort_keys=True))
           IDENTITY
+          cat > "${RUNNER_TEMP}/flext-adoption-generate.py" <<'GENERATION'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          from flext_infra import c, infra, m, u
+          
+          root = Path.cwd().resolve()
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if head != os.environ["SOURCE_HEAD"]:
+              raise ValueError("Generation checkout differs from the requested head")
+          u.ensure_structlog_configured()
+          receipt = infra.codegen_generate(m.Infra.CodegenGenerateRequest(root=root, what=c.Infra.CodegenConformSurface.ALL, scope=c.Infra.CodegenConformScope.SELF)).unwrap()
+          if receipt.errors:
+              raise ValueError("Native generation returned errors: " + "; ".join(receipt.errors))
+          if receipt.plan.request.root.resolve() != root or receipt.plan.request.scope is not c.Infra.CodegenConformScope.SELF:
+              raise ValueError("Native generation receipt differs from the requested scope")
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != head:
+              raise ValueError("Generation changed the checkout head")
+          document = {
+              "root": str(root),
+              "source_head": head,
+              "files": [{"path": str(item.path), "project": str(item.project), "owner": item.owner, "policy": item.policy} for item in receipt.plan.files],
+              "written_files": [str(path) for path in receipt.written_files],
+          }
+          (Path(os.environ["RUNNER_TEMP"]) / "flext-adoption-generation.json").write_text(json.dumps(document, sort_keys=True) + "\n", encoding="utf-8")
+          print(json.dumps({"native_generation_files": len(document["files"]), "written_files": len(document["written_files"]), "source_head": head}, sort_keys=True))
+          GENERATION
           cat > "${RUNNER_TEMP}/flext-adoption.mk" <<'MAKE'
           .PHONY: adoption-native
           adoption-native:
@@ -98,7 +126,7 @@ jobs:
           	@$(UV) lock --upgrade-package flext-infra --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads
           	@$(UV) sync --frozen --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads $(SETUP_SYNC_ARGS)
           	@"$(RUNTIME_PYTHON)" "$(RUNNER_TEMP)/flext-adoption-identity.py"
-          	@$(MISE) exec -- $(PROJECT_FLEXT_INFRA) codegen generate --root "$(PROJECT_ROOT)" --scope self
+          	@$(MISE) exec -- $(PROJECT_INFRA_RUN) "$(RUNNER_TEMP)/flext-adoption-generate.py"
           	@$(UV) lock --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads
           	@$(UV) sync --frozen --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads $(SETUP_SYNC_ARGS)
           	@$(MISE) exec -- $(PROJECT_FLEXT_INFRA) codegen conform --root "$(PROJECT_ROOT)" --scope self --mode check
@@ -141,22 +169,17 @@ jobs:
           untracked = git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
           paths = sorted((set(tracked) | set(untracked)) - {"", TEMPORARY})
           root = Path.cwd().resolve()
-          git_dir = Path(git("rev-parse", "--absolute-git-dir").decode().strip())
-          manifest = json.loads((git_dir / ".reports" / "codegen-plan.json").read_text())
-          if Path(manifest["root"]).resolve() != root:
-              raise ValueError("Generation manifest belongs to another root")
+          manifest = json.loads((Path(os.environ["RUNNER_TEMP"]) / "flext-adoption-generation.json").read_text())
+          if Path(manifest["root"]).resolve() != root or manifest["source_head"] != head:
+              raise ValueError("Native generation receipt belongs to another candidate")
           permitted = {"uv.lock", "flext-infra"}
-          for outcome in manifest["outcomes"]:
-              if Path(outcome["root"]).resolve() != root:
-                  raise ValueError("Generation escaped scope self")
-              if outcome["candidate_kind"] != "git" or outcome["candidate_sha"] != head:
-                  raise ValueError("Generation manifest belongs to another candidate")
-              for artifact in outcome["files"]:
-                  planned = Path(artifact["path"])
-                  relative = planned.relative_to(root)
-                  if ".." in relative.parts or ".git" in relative.parts:
-                      raise ValueError("Unsafe native artifact path")
-                  permitted.add(relative.as_posix())
+          for artifact in manifest["files"]:
+              if Path(artifact["project"]).resolve() != root:
+                  raise ValueError("Native generation escaped scope self")
+              relative = Path(artifact["path"]).relative_to(root)
+              if ".." in relative.parts or ".git" in relative.parts:
+                  raise ValueError("Unsafe native artifact path")
+              permitted.add(relative.as_posix())
           unexpected = set(paths) - permitted
           if unexpected:
               raise ValueError("Changes outside native generation plan: " + ", ".join(sorted(unexpected)))
