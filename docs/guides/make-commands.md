@@ -249,7 +249,7 @@ to repair authored declarations.
 | `tests-harness` | Run only harness gate tests with the harness that provides their inputs. Keep the persistent Testmon selection. Set MARKER to restrict the run to one harness gate.                                                                                                                                    | MARKER          |
 | `help`          | Discover the declared public interface without effects.                                                                                                                                                                                                                                                | —               |
 | `build`         | Build local distribution and documentation artifacts without publishing them.                                                                                                                                                                                                                          | —               |
-| `clean`         | Remove only declared disposable resources owned by the selected target; CHECK=1 reports the selection without removing.                                                                                                                                                                                | CHECK           |
+| `clean`         | Remove only declared disposable resources owned by the selected target.                                                                                                                                                                                                                                | —               |
 
 ### Profiling and Semantic Publication Boundaries
 
