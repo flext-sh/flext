@@ -1328,7 +1328,6 @@ proof? If any answer is missing, keep the optimization experimental.
 
 - **2026-12-13.1** — Marlon Costa, Datacosmos. Recorded the root adoption,
   inventory check, native probe failure and CI evidence.
-
 - **2026-12-12.4** — Marlon Costa, Datacosmos. Reconciled the catalog,
   provisioning and release branches. Added the combined rehearsal, literal
   membership case, fixture failures and targeted CI coverage boundaries.
