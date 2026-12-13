@@ -90,7 +90,7 @@ jobs:
           if checked == 0:
               raise ValueError("No installed source files verified")
           print(json.dumps({"infra_commit": actual, "version": version, "installed_source_files_verified": checked}, sort_keys=True))
-                    IDENTITY
+          IDENTITY
           cat > "${RUNNER_TEMP}/flext-adoption.mk" <<'MAKE'
           .PHONY: adoption-native
           adoption-native:
