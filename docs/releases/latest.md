@@ -1,8 +1,8 @@
-# Release v0.12.1
+# Release v0.12.2
 
 ## Scope
 
-- Release version: 0.12.1
+- Release version: 0.12.2
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- fix(ci): remover renovação agendada do cache do workspace (#863)
+- chore(release): v0.12.1 (#861)
 - fix(workspace): consume the release lock correction from flext-infra (#862)
 - fix(workspace): adopt qualified LDIF and synchronize the generated cache workflows
   (#860)
@@ -136,6 +138,7 @@
 - chore(workspace): lints verb projection + member tips + locks (#782)
 - docs(adr-030): release relocks its own version bump (#779)
 - chore: pin every member gitlink to its 0.12.0-dev integration tip (#778)
+- fix(workspace): reconcile the FLEXT rig with integration (#769)
 - docs: distinguish the historical checkpoint acceptance record (#771)
 - docs(guides): align make mod with the workspace command contract (#761)
 - fix(docs): reconcile authority links with the published site (#770)
@@ -159,6 +162,8 @@
 - docs(make-commands): drop the retired verify-lanes gate section (#754)
 - docs(adr): ADR-038 reproducible setup, runtime activation and one gate for hook and CI
   (proposed) (#753)
+- chore: bump flext-cli and flext-infra gitlinks (after #2791); regenerate root
+  projections (#752)
 - docs: make check is the single gate (ADR-037); worktree-first rig contract (#750)
 - chore: pin flext-cli at b453a035 (ProcessFixtureCheckout #460) (#751)
 - chore: pin flext-core at 647db3aa (LoggingProfile #817) (#748)
@@ -180,7 +185,9 @@
 - chore: update flext-infra gitlink to 9e4703b4ac (#730)
 - docs(plan): persist FLEXT continuation state and execution form (2026-11-20) (#729)
 - docs: record Kilo/OpenMoat config alignment plan (#728)
+- docs: finalize kilo-code LSP and MCP wrapper configuration (#727)
 - feat: AI Hub MCP wrapper script and ADR-033 (#725)
+- feat: add AI Hub MCP wrapper script for correct project environment activation (#724)
 - docs(governance): improve AI Hub feature routing and waza-compliant skills (#723)
 - docs(adr-018): declared service facades defer their parts (operator ruling 2026-11-19)
   (#721)
