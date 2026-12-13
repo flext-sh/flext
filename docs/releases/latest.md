@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(architecture): qualify minimal code and lint correctness (#870)
 - docs(testing): define strict declarative public-contract standards (#869)
 - test(workspace): adopt strict pytest policy and verified member fixes (#868)
 - docs(make): record the root adoption and synchronize generated navigation (#867)
