@@ -1,6 +1,6 @@
 # Testing
 
-<!-- Revision 2026-12-13.1; supersedes 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -103,6 +103,8 @@ as the consumer pattern.
    Missing expected behavior remains an explicit gap, never a generated green stub.
 7. Correct the producer when a scaffold, facade, pytest policy or documentation
    projection is wrong. Regenerate, exercise the consumer and prove a fixed point.
+   For new projects, include auxiliary facades already declared in the plan even
+   before their directories exist; exercise bootstrap from the empty tree.
 8. Compare preserved scenarios, code size, coverage scope and complete invocation
    cost using the same toolchain. Report pending runs as pending.
 
@@ -110,6 +112,13 @@ Use the shared matchers and resource owners already available. New abstractions
 need a concrete reuse case; shorter test bodies alone do not justify another
 framework. Public-only testing does not imply starting a service or subprocess
 for every pure utility case.
+
+Use the [practical design matrix](../standards/testing.md#behavior-contract-and-case-design)
+to apply DRY, MRO, SOLID, dependency direction and injection without a new framework.
+Validate the lint or rewrite itself through
+[positive, negative and regression cases](../standards/testing.md#enforcement-ownership-and-acceptance).
+Keep expected outcomes independent of the implementation. Snapshot agreement and
+fewer lines do not establish preserved behavior or sound architecture.
 
 ## Pydantic and type checking
 
@@ -220,7 +229,18 @@ CI approval runs setup, the primary check, and `make tests` in the fast
 owns that scope, and the
 [CI workflow](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/.github/workflows/ci.yml)
 runs its approval steps.
-In CI, that mode deselects `slow` and the configured external-gate markers,
+
+When a change affects generated tests, bootstrap, enforcement or the runner,
+extend the owning source of the existing CI contract step to select the affected
+`slow` cases explicitly through the declared `TESTS` input of `make tests`.
+Preserve the canonical
+selection and its typed receipts; do not add another runner or a duplicated CI
+job. Require the intended case IDs in the executed receipt, including the public
+generated consumer where the producer changed. A fast approval receipt with
+those cases deselected is not acceptance. Full-suite qualification remains
+separate when required by the declared scope.
+
+The fast `GLOBAL_INCREMENTAL` CI mode deselects `slow` and the configured external-gate markers,
 including Docker and remote services. Default local `make tests`, without an
 explicit `TESTS` selection, also deselects `slow`;
 its external-gate applicability remains with the same runner owner.
@@ -335,7 +355,8 @@ session setup, fixture teardown and plugin bookkeeping belong to the suite deadl
 item budget never pays for them. A test that starts a child process is a
 process-boundary test and carries the `slow` marker instead of straining the ordinary
 budget. This classification also excludes the case from fast CI; its passing receipt
-must come from a mode that actually selects it (`make tests-full`). A process-boundary
+must come from a mode that actually selects it (`make tests-full` or the declared
+explicit `TESTS` iteration). A process-boundary
 change is not proven by default `make tests` without an explicit `TESTS` selection
 or by fast CI. On 2026-12-12 a command
 materialization regression from flext-cli `c59e972` stayed red in that tier until
@@ -376,6 +397,11 @@ for the comparison requirements and upstream references.
 Revision 2026-12-13.1 documents source-level reconciliation and the required
 consumer proof. It does not attest completed generation, new coverage figures,
 reduced CI cost or successful execution across all members.
+
+Revision 2026-12-13.2 adds lint-validity, planned-bootstrap and CI selection
+requirements. Native failures and pre-existing findings retain their recorded
+outcomes; this documentation does not attest their correction. Operational
+receipts and unresolved findings remain in the existing execution and PR records.
 
 ## Related guides
 

@@ -1,6 +1,6 @@
 # Codemod Rules
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; supersedes 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -537,6 +537,9 @@ syntactic rules retain their ast-grep owner until their own complete migration;
 FLEXT-owned CPython AST and LibCST interpretation are being retired separately.
 
 ## Tests and snapshots
+
+Apply the [lint and rewrite acceptance matrix](../standards/testing.md#enforcement-ownership-and-acceptance)
+owned by [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18).
 
 - Every ast-grep rule has `tests/<id>-test.yml` with `valid` and `invalid` cases, plus a
   snapshot under `tests/__snapshots__/<id>-snapshot.yml` for each invalid case.

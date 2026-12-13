@@ -1,5 +1,7 @@
 # ADR-028 — Facade Boundary: External Libraries, Orchestrators, Declarative Enforcement
 
+<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Amendment preserves the recorded decisions and their implementation limits. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -1000,6 +1002,35 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        the offender; repeated work over it is). Execution truth and the correction
        series (M1-M7) live in bead `flext-4psys`.
 
+ 3. **Amendment 2026-12-13 — behavioral acceptance of enforcement.** A lint or
+    rewrite is accepted only with the native owner's positive cases, lawful
+    near-neighbor negatives and a regression for each repaired false positive or
+    false negative. Expected diagnostics and behavioral outcomes come from the
+    governing contract, independently of the detector and rewrite. Use the
+    [testing standard's acceptance matrix](../../standards/testing.md#enforcement-ownership-and-acceptance)
+    through the existing native fixtures and public consumer, without another
+    detector, test language or callable registry.
+
+    Preserve the public signatures, evaluation order, exception semantics,
+    effects and valid diagnostic metadata required by that contract. A safe
+    native fix produces valid, gate-clean code and is a no-op on a second run
+    with unchanged inputs. An ambiguous correction fails with an actionable
+    diagnostic before effects. Snapshots prove the recorded transformation;
+    they do not establish preserved runtime behavior.
+
+    Qualify the actual public consumer under the installed, frozen configuration.
+    Missing tools, unaudited input, malformed output and swallowed native failures
+    never become a successful gate. Correct an analyzer defect at its native
+    owner; do not conceal it by changing valid consumer behavior, suppressing
+    findings, raising thresholds or inventing a competing detector.
+
+    Record owner, selected scope, exact source/version, executed receipt and
+    remaining limits. Changed generated-test, bootstrap and enforcement contracts
+    require their affected `slow` cases in the existing CI contract step through
+    the declared Make selection; fast approval that deselects them is insufficient.
+    Selected acceptance does not establish fleet completion. This amendment is
+    an acceptance requirement, not a claim of completed migration or clean gates.
+
 ### Decision 19
 
  1. **Each family owns its Pydantic surface; a model never imports `u`** (operator
@@ -1258,6 +1289,8 @@ count per project is a gate metric whose budget is a typed configuration key
 ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
+Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and
+the [test ownership matrix](../../standards/testing.md#enforcement-ownership-and-acceptance).
 
 ## Consequences
 

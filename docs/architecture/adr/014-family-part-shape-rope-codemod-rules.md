@@ -1,5 +1,7 @@
 # ADR-014 — Family Part Shape Law and Rope-Driven Codemod Rules
 
+<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Verification amendment preserves historical lifecycle wording. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -325,6 +327,25 @@ evidence, not published authority.
   active; `make tests` stays green through the canonical testmon cache.
 - `make gen` proves the generation fixed point after any export-affecting move; zero
   residue (no `.bak`, no orphan files) remains in the tree.
+
+**Amendment 2026-12-13.** Semantic rewiring also satisfies
+[ADR-028 Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)'s
+behavioral acceptance contract through the current
+[Make lifecycle](../../guides/make-commands.md#operation-ownership); the earlier
+verb names above retain their historical meaning.
+Exercise the resulting public facade with its declared call signatures and
+parameters, including lawful neighboring cases that must remain unchanged.
+Prove preserved consumer behavior, intended MRO resolution and dependency direction;
+a clean generated tree or snapshot alone does not establish these properties.
+
+New-project bootstrap composes the auxiliary facades already declared in the
+generation plan before their directories exist. Planned roots use the same
+templates, classes and composition owner as existing roots; disk existence must
+not silently omit their MRO. Missing or ambiguous declarations still fail before
+publication. The public generated consumer must collect and execute from an empty
+project, then converge without changes on repeated generation. Select these
+affected `slow` contracts explicitly in the existing CI step, as required by the
+[testing guide](../../guides/testing.md#canonical-execution).
 
 ## References
 
