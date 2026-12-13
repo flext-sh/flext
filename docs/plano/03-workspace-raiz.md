@@ -1,5 +1,12 @@
 # 03 workspace root
 
+<!-- TOC START -->
+
+- [Items](#items)
+- [Without an owning bead yet](#without-an-owning-bead-yet)
+
+<!-- TOC END -->
+
 Scope: the root repository, gitlinks, root gates, docs and release. Laws:
 [ADR-024](../architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md),
 [ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md),

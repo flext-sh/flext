@@ -1,11 +1,11 @@
 # Make execution and integration runbook
 
-<!-- Revision 2026-12-12.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-**Status** — Engineering review and proposed rollout for `0.12.0-dev`.
-See the [producer implementation](#producer-implementation-and-consumer-handoff)
-for the changes under review in Infra. This workspace change is documentation
-only. Its Makefile, lockfiles and approval policy remain unchanged.
+**Status** — The root adopted the lock probe correction on 2026-12-13.
+The earlier experiments below retain their original baselines. See the
+[consumer handoff](#producer-implementation-and-consumer-handoff) for
+the exact revisions and remaining checks.
 
 <!-- TOC START -->
 
@@ -149,7 +149,31 @@ prototype conveys no authorization to relax the acceptance sequence.
 
 ### Producer implementation and consumer handoff
 
-The findings below describe the baseline unless a later result is explicit.
+**Verified on 2026-12-13.** [Infra #3243](https://github.com/flext-sh/flext-infra/pull/3243)
+landed at `4d50bb0`. [Root #866](https://github.com/flext-sh/flext/pull/866)
+adopted it at `410e60b`. The [root CI log](https://github.com/flext-sh/flext/actions/runs/49171119763/job/151261971850)
+records one project, lint and Pyrefly, then 17 passing tests and one
+deselection. Validate each member against its own revision separately.
+
+1. Record the intended gitlink **in the index** before running `make setup`.
+   Setup can restore a different checkout from the index. Verify the
+   resulting member SHA against the expected producer before generation.
+2. Compare the generated inventory with governed checkouts. An incomplete
+   checkout produced an empty list on two consecutive passes. A fixed
+   point alone cannot prove completeness. All 31 members remained in the
+   reviewed root projection.
+3. Check the first Mise bump probe before acting on its output. Running
+   the substitution inside a shell comparison masked a native failure.
+   The generated assignment now stops on failure under `set -eu`. In a
+   disposable project, rejecting an option on the first probe changed
+   the final exit status from 0 to 2 and prevented a mutating bump.
+   After a real bump, keep the second probe to prove convergence.
+4. Check dependency automation separately. The producer also projects
+   Renovate in place of Dependabot. Verify app coverage through an actual
+   update event before claiming operational parity.
+
+**Earlier producer review.** The findings below describe the baseline
+unless a later result is explicit.
 [Infra PR 3129](https://github.com/flext-sh/flext-infra/pull/3129) implements
 the provisioning changes. The branch now includes the producer base
 `9ee49fd6`. The [comparison with the workspace pin](https://github.com/flext-sh/flext-infra/compare/c63557174cc6956342fff9677af2c74db62f3a38...9ee49fd65f17b9041aaebfcd2aa5725df59179e7)
@@ -1301,6 +1325,9 @@ What work disappeared? Which proof still covers it? What invalidates that
 proof? If any answer is missing, keep the optimization experimental.
 
 ## Revision history
+
+- **2026-12-13.1** — Marlon Costa, Datacosmos. Recorded the root adoption,
+  inventory check, native probe failure and CI evidence.
 
 - **2026-12-12.4** — Marlon Costa, Datacosmos. Reconciled the catalog,
   provisioning and release branches. Added the combined rehearsal, literal

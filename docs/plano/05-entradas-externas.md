@@ -1,5 +1,16 @@
 # 05 External entries
 
+<!-- TOC START -->
+
+- [cosmos-docgen](#cosmos-docgen)
+- [algar](#algar)
+- [DcBackup](#dcbackup)
+- [dc-finan](#dc-finan)
+- [Without an owning bead yet](#without-an-owning-bead-yet)
+- [Handed to other owners](#handed-to-other-owners)
+
+<!-- TOC END -->
+
 Scope: beads and requests received from or handed to other projects and sources. A bead
 moved here keeps its declared priority and becomes FLEXT work; an owner session closes
 its own beads.

@@ -1,5 +1,12 @@
 # 01 flext-infra
 
+<!-- TOC START -->
+
+- [Items](#items)
+- [Without an owning bead yet](#without-an-owning-bead-yet)
+
+<!-- TOC END -->
+
 Scope: the engine, Make verbs, gates, codegen and codemod, and the WIP tooling gaps
 owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md),
 [ADR-032](../architecture/adr/032-host-wide-heavy-gate-admission.md),
