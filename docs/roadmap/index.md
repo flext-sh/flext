@@ -1,5 +1,9 @@
 # Roadmap
 
+<!-- TOC START -->
+
+<!-- TOC END -->
+
 <!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 The roadmap is now the single versioned plan at [docs/plano.md](../plano.md), with one

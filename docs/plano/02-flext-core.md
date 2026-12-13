@@ -1,5 +1,12 @@
 # 02 flext-core
 
+<!-- TOC START -->
+
+- [Items](#items)
+- [Without an owning bead yet](#without-an-owning-bead-yet)
+
+<!-- TOC END -->
+
 Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 [ADR-005](../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md),
 [ADR-016](../architecture/adr/016-settings-config-singleton-contract.md),
