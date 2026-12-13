@@ -1,6 +1,6 @@
 # Testing
 
-<!-- Revision 2026-12-12.1; supersedes 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.1; supersedes 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -93,6 +93,23 @@ its behavior in tests. Do not replace a validator or computed field with a shim,
 unchecked mapping, cast, or alternate model to satisfy the checker.
 
 ## Canonical execution
+
+**Strict collection and execution.** The
+[shared policy](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/tooling.yaml)
+requires pytest 9.1.1 or newer. Regenerate the managed pytest table with
+`make check` after adopting the producer. Confirm the resolved Infra revision,
+`--strict`, and the warning policy in the consumer before claiming adoption.
+
+- Reject unknown options, unknown markers and duplicate parameter IDs.
+  Identify cases by the behavior or input type under test. Keep both cases
+  when a byte string and text, or an enum and its wire value, render alike.
+- Treat an unexpected pass as a failure. Investigate the tracked defect and
+  remove the expected-failure marker only after verifying the fix.
+- Keep warnings fatal during execution, including assertion rewrite warnings.
+  The collection barrier records warning events and blocks dispatch on findings.
+- Record collected, selected, passed, skipped and deselected counts separately.
+  Verify the intended regression appears in the receipt. An incremental pass
+  covers only the selected tests. Use `make tests-full` for full qualification.
 
 Run tests only through the selected repository's Make dispatcher:
 
