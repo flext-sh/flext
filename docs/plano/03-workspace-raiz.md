@@ -9,9 +9,8 @@ Scope: the root repository, gitlinks, root gates, docs and release. Laws:
 ## Items
 
 - `flext-xc2n6.1` (P0, task) - This plan: `docs/plano.md`, the five component files and
-  the roadmap pointer. Remains: the docs are written in this lane and the independent
-  review approved them; the save, PR and merge are pending. Next: `ai-hub wip save`,
-  PR and merge.
+  the roadmap pointer. Done: PR #853 and #855 merged; the bead is closed. Next: keep the
+  component files current as their items move.
 - `flext-izg0x` (P1, bug) - Root gitlinks pinned behind each member's integration tip;
   the super-tips branch was never pushed. Remains: every gitlink at its member tip.
   Next: redo the branch from the tip, open the PR and merge it.

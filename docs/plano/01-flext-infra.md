@@ -9,17 +9,15 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 ## Items
 
 - `flext-rgvon` (P0, bug) - Sweep refuses a clean, published, undeclared nested
-  repository. Remains: the reviewed fix is uncommitted in its lane and its save is
-  blocked by `flext-0eqr6`. Next: repair `flext-0eqr6`, save, PR, CI, merge, notify
-  cosmos-docgen, relock flext-infra and install the binary.
+  repository. Done: PR #3205 merged as `8b59eb0793`; the bead is closed. Next: relock
+  flext-infra and install the binary in the consuming sessions.
 - `flext-zb2bm` (P0, bug) - `make upg` fails in the toolchain bootstrap because the
   pinned mise reader cannot read the trust file written by the host mise. Remains: the
   mise trust mismatch. Next: fix the bootstrap reader at its owner, then relock.
 - `flext-0eqr6` (P1, bug) - The commit hook's `make tests` exceeds the 2 s budget in
-  unrelated real-work tests. Remains: the slow markers with their measurements are
-  applied to the ten load-bound modules in the lane; the save and PR are pending. Next:
-  land it, then retry the `flext-rgvon` save. The same class recurs on other near-limit
-  modules (`flext-btkf2`).
+  unrelated real-work tests. Done: 35 load-bound modules slow-marked with measurements;
+  PR #3204 merged as `a66a666c9e`; the bead is closed. Keep the same treatment for new
+  measured cases and never slow-mark a module with a real red (`flext-btkf2`).
 - `flext-kq8x3` (P1, bug) - The pytest plugin imports heavy modules. Remains: import
   weight in the plugin path. Next: measure it and make the heavy imports lazy.
 - `flext-7a8hs` (P1, epic) - Per-tree attestation receipt for check and tests. Remains:
