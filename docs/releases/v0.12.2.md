@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(testing): define strict declarative public-contract standards (#869)
 - test(workspace): adopt strict pytest policy and verified member fixes (#868)
 - docs(make): record the root adoption and synchronize generated navigation (#867)
 - fix(workspace): propagate mise lock failures through the root Makefile (#866)
