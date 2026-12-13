@@ -1,0 +1,32 @@
+# 04 members
+
+Scope: the 31 subprojects, their beads and lanes. Each member validates against its
+containing workspace runtime; a linked worktree owns its own `.venv`
+([ADR-003](../architecture/adr/003-workspace-tooling-hub-distribution.md) Decision 5).
+
+## Items
+
+- `flext-5dbxq` (P1, task) - The serial fleet queue. Remains: its queued PRs. Next: keep
+  one PR at a time through it.
+- `flext-cttuv` (P1, bug) - Member startup overhead: `make test-file` took 97-101 s in a
+  datacosmos-backup lane while pytest itself took 3.9 s (direnv + mise + the pytest
+  entry). Remains: the measured startup timeline. Next: cut the startup cost at its
+  owner.
+- `flext-itpd1.13.11` (P3, bug) - Analyzer `venvPath` topology: a linked worktree must
+  never resolve the primary checkout's venv; legacy mypy editor settings are also
+  listed. Remains: the approved correction. Next: reassess at the tip and implement.
+
+## Without an owning bead yet
+
+- Lane `cli-lazy-singletons` has no PR: open one or retire it (P1).
+- Stranded single commits: flext-api `5b2c049b` and flext-tests `d8c78b9c` ("absorb tip;
+  converge projections"); check the content and open a PR if the net diff is real (P1).
+- Open PR triage: close #240 and #320; review auth#199 and core#873; merge infra#3201;
+  merge the tip into core#879, infra#3160/3178/3179, ldif#324 and plugin#195; close the
+  locks-only alignment PRs (locks go through `make upg`); target-ldap#185 is a draft (P1).
+- Redo the lost `converge-projections` branches from the tip if the projections still
+  drift (P1).
+- Reseal: 7 stale Makefiles, 8 members not installed in the workspace venv, and the
+  member hook on an untrusted `.mise.toml` (P1).
+- Sweep and retire idle lanes after preservation: the previous sweep measured about
+  224 worktrees and died with its session (P1).
