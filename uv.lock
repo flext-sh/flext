@@ -1976,7 +1976,7 @@ dev = [
 
 [[package]]
 name = "flext-infra"
-version = "0.12.3"
+version = "0.12.5"
 source = { editable = "flext-infra" }
 dependencies = [
     { name = "defusedxml" },
