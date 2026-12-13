@@ -738,11 +738,13 @@ rule of the facade letter structure is completed as follows.
   are one class in its own package-root module. The class exposes the library's
   node module once, as a single snake_case attribute (`nodes`), and keeps only
   the derived type-set tuples as constants; it never mirrors each library class
-  as its own attribute (amended 2026-12-12, flext-infra#3202). That module is the
-  only one that imports the library for the facades, and the generated root
-  `__init__.py` publishes the class as a plain lazy export, as in the lazy
-  adapter pattern above. No facade composes it. Only `c/t/p/m/u` implementation modules import
-  it; orchestrators, services and other packages reach the capability through
+  as its own attribute. The lazy entry landed in flext-infra#3202 on
+  2026-12-12. The single `nodes` attribute is the follow-up in flext-infra#3207
+  on 2026-12-13. Only that module imports the library for the facades. The
+  generated root `__init__.py` publishes the class as a plain lazy export, as in
+  the lazy adapter pattern above. No facade composes it. Only `c/t/p/m/u`
+  implementation modules import it. Orchestrators, services and other packages
+  reach the capability through
   `t`/`p`/`u`, never through the lazy entry. The `c.<Ns>.<Lib>.<Name>` spelling
   of the holder rule no longer applies to a heavy library.
 - **Annotation aliases.** [ADR-028 Decision 2](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-2)
