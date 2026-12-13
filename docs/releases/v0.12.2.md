@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- fix(workspace): propagate mise lock failures through the root Makefile (#866)
 - chore(root): pin every member gitlink to its 0.12.0-dev tip (#865)
 - fix(ci): remover renovação agendada do cache do workspace (#863)
 - chore(release): v0.12.1 (#861)
