@@ -1,5 +1,5 @@
 # Copyright 2026 Datacosmos. SPDX-License-Identifier: Apache-2.0
-# Marlon Costa <marlon.costa@datacosmos.com.br> · 2026-12-13 · v1.0
+# Marlon Costa <marlon.costa@datacosmos.com.br> · 2026-12-13 · v1.1
 name: Generate cache adoption artifacts
 "on":
   pull_request:
@@ -21,7 +21,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
-      INFRA_COMMIT: 696129c8a0db36119df30715d28bb063a0fadc42
+      INFRA_COMMIT: c0be52f25d8449ea57644c6af8e2c0e9bb6d2c98
     steps:
       - name: Checkout exact draft head
         uses: actions/checkout@v7
@@ -43,6 +43,7 @@ jobs:
           test -z "$(git status --porcelain)"
           git -C flext-infra fetch --depth 1 origin "${INFRA_COMMIT}"
           git -C flext-infra checkout --detach "${INFRA_COMMIT}"
+          chmod -R go-w .
           cat > "${RUNNER_TEMP}/flext-adoption-identity.py" <<'IDENTITY'
           import importlib.metadata
           import importlib.util
@@ -96,7 +97,6 @@ jobs:
           import os
           from pathlib import Path
           import subprocess
-          import sys
           from flext_infra import c, infra, m, u
           
           root = Path.cwd().resolve()
@@ -104,27 +104,7 @@ jobs:
           if head != os.environ["SOURCE_HEAD"]:
               raise ValueError("Generation checkout differs from the requested head")
           u.ensure_structlog_configured()
-          development_trace = []
-          def observe_development_preservation(frame, event, argument):
-              if event != "return" or frame.f_code.co_name != "custom_dev_additions" or not frame.f_code.co_filename.endswith("/_utilities/_pyproject/requirements.py"):
-                  return
-              entries = frame.f_locals.get("entries", ())
-              prefixes = ("flext-dbt-", "flext-tap-", "flext-target-")
-              selected = [str(item) for item in entries if isinstance(item, str) and item.startswith(prefixes)]
-              retained = [str(item) for item in argument.value if isinstance(item, str) and item.startswith(prefixes)] if argument is not None and argument.success else []
-              if not selected and not retained:
-                  return
-              comments_result = frame.f_locals.get("comments")
-              comments = comments_result.value if comments_result is not None and comments_result.success else ()
-              annotated = [{"requirement": str(item), "comment": str(comment)} for item, comment in zip(entries, comments) if isinstance(item, str) and item.startswith(prefixes)]
-              record = {"caller": frame.f_back.f_code.co_name if frame.f_back is not None else "", "group": str(frame.f_locals.get("group")), "input": selected, "retained": retained, "annotations": annotated}
-              development_trace.append(record)
-              print("FLEXT_DEV_PRESERVATION " + json.dumps(record, sort_keys=True), flush=True)
-          sys.setprofile(observe_development_preservation)
-          try:
-              receipt = infra.codegen_generate(m.Infra.CodegenGenerateRequest(root=root, what=c.Infra.CodegenConformSurface.ALL, scope=c.Infra.CodegenConformScope.SELF)).unwrap()
-          finally:
-              sys.setprofile(None)
+          receipt = infra.codegen_generate(m.Infra.CodegenGenerateRequest(root=root, what=c.Infra.CodegenConformSurface.ALL, scope=c.Infra.CodegenConformScope.SELF)).unwrap()
           if receipt.errors:
               raise ValueError("Native generation returned errors: " + "; ".join(receipt.errors))
           if receipt.plan.request.root.resolve() != root or receipt.plan.request.scope is not c.Infra.CodegenConformScope.SELF:
@@ -155,6 +135,26 @@ jobs:
           MAKE
           make --no-print-directory -f Makefile -f "${RUNNER_TEMP}/flext-adoption.mk" adoption-native
           git diff --check
+          python3 - <<'PRESERVATION'
+          import json
+          from pathlib import Path
+          import subprocess
+          import tomllib
+          
+          baseline = tomllib.loads(subprocess.check_output(["git", "show", "HEAD:uv.lock"], text=True))
+          generated = tomllib.loads(Path("uv.lock").read_text())
+          before = {item["name"] for item in baseline["package"]}
+          after = {item["name"] for item in generated["package"]}
+          removed = sorted(before - after)
+          if removed:
+              raise ValueError("Native adoption removed required packages: " + ", ".join(removed))
+          print(json.dumps({
+              "baseline_packages": len(baseline["package"]),
+              "generated_packages": len(generated["package"]),
+              "removed_packages": removed,
+              "added_packages": sorted(after - before),
+          }, sort_keys=True))
+          PRESERVATION
       - name: Export generated changes with Git blob identities
         shell: bash
         run: |
@@ -248,261 +248,3 @@ jobs:
           PY
       - name: Validate generated workflows
         run: .venv/bin/actionlint -oneline .github/workflows/*.yml
-  docs:
-    if: >-
-      ${{ github.event.pull_request.draft &&
-          github.event.pull_request.head.ref == 'fix/adopt-ldif-335-20261213' &&
-          github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-      SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
-      INFRA_COMMIT: 696129c8a0db36119df30715d28bb063a0fadc42
-      DOCS_MEMBERS_JSON: '[{"repository":"flext-sh/flext-target-ldap","source_head":"1070b8f5ae6435f5aa3eed21434f2c2d05a281ba"},{"repository":"flext-sh/flext-target-oracle","source_head":"09cca7f8518566fd087321366b6d4f16d2dc1c0f"},{"repository":"flext-sh/flext-target-oracle-oic","source_head":"ccdb252f9cb7ccbb1cb129f5a91512e507fd4611"},{"repository":"flext-sh/flext-tap-oracle-oic","source_head":"2baaf2085ac0ed7b43f412a94d93d21e249c3674"},{"repository":"flext-sh/flext-dbt-oracle-wms","source_head":"ede165be42076f4bd0c660c7042dc40fe0735d33"}]'
-    steps:
-      - name: Checkout exact draft head
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-          submodules: false
-          persist-credentials: false
-      - name: Initialize declared submodules
-        run: git submodule update --init --recursive --depth 1 --single-branch --jobs 1
-      - name: Normalize checkout modes
-        run: chmod -R go-w .
-      - name: Install frozen project environment
-        run: make setup
-      - name: Generate member documentation through its workspace owner
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -z "$(git status --porcelain)"
-          python3 - <<'SELECTION'
-          import json
-          import os
-          from pathlib import Path
-          import re
-          import subprocess
-          
-          root = Path.cwd().resolve()
-          for member in json.loads(os.environ["DOCS_MEMBERS_JSON"]):
-              repository = member["repository"]
-              head = member["source_head"]
-              if not re.fullmatch(r"flext-sh/[a-z0-9][a-z0-9-]*", repository) or not re.fullmatch(r"[0-9a-f]{40}", head):
-                  raise ValueError("Invalid member selection")
-              path = root / repository.split("/")[1]
-              subprocess.run(["git", "-C", str(path), "fetch", "--depth", "1", "origin", head], check=True)
-              subprocess.run(["git", "-C", str(path), "checkout", "--detach", head], check=True)
-          SELECTION
-          git -C flext-infra fetch --depth 1 origin "${INFRA_COMMIT}"
-          git -C flext-infra checkout --detach "${INFRA_COMMIT}"
-          chmod -R go-w .
-          cat > "${RUNNER_TEMP}/flext-adoption-identity.py" <<'IDENTITY'
-          import importlib.metadata
-          import importlib.util
-          import json
-          import os
-          from pathlib import Path
-          import subprocess
-          import tomllib
-          from urllib.parse import unquote, urlparse
-          
-          root = Path.cwd()
-          source = root / "flext-infra"
-          expected = os.environ["INFRA_COMMIT"]
-          actual = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-          if actual != expected:
-              raise ValueError("Infra Git identity differs")
-          subprocess.run(["git", "-C", str(source), "diff", "--exit-code"], check=True)
-          lock = tomllib.loads((root / "uv.lock").read_text())
-          packages = [package for package in lock["package"] if package["name"] == "flext-infra"]
-          if len(packages) != 1 or packages[0]["source"] != {"editable": "flext-infra"}:
-              raise ValueError("Root lock must consume the declared Infra gitlink")
-          version = tomllib.loads((source / "pyproject.toml").read_text())["project"]["version"]
-          distribution = importlib.metadata.distribution("flext-infra")
-          if packages[0]["version"] != version or distribution.version != version:
-              raise ValueError("Infra source, lock and installed version differ")
-          direct = json.loads(distribution.read_text("direct_url.json"))
-          url = urlparse(direct["url"])
-          if url.scheme != "file" or Path(unquote(url.path)).resolve() != source.resolve():
-              raise ValueError("Installed Infra is not built from the selected submodule")
-          spec = importlib.util.find_spec("flext_infra")
-          if spec is None or spec.origin is None:
-              raise ValueError("Installed Infra module not found")
-          installed = Path(spec.origin).parent
-          names = subprocess.check_output(["git", "-C", str(source), "ls-files", "-z", "src/flext_infra"]).decode().split("\0")
-          checked = 0
-          for name in names:
-              if not name:
-                  continue
-              relative = Path(name).relative_to("src/flext_infra")
-              if relative.suffix not in {".py", ".j2", ".yaml", ".yml", ".toml", ".json"}:
-                  continue
-              if (source / name).read_bytes() != (installed / relative).read_bytes():
-                  raise ValueError("Installed Infra differs from selected source: " + str(relative))
-              checked += 1
-          if checked == 0:
-              raise ValueError("No installed source files verified")
-          print(json.dumps({"infra_commit": actual, "version": version, "installed_source_files_verified": checked}, sort_keys=True))
-          IDENTITY
-          cat > "${RUNNER_TEMP}/flext-adoption-docs.py" <<'DOCS'
-          # Copyright 2026 Datacosmos. SPDX-License-Identifier: Apache-2.0
-          # Marlon Costa <marlon.costa@datacosmos.com.br> · 2026-12-13 · v1.0
-          """Regenerate selected member docs through the official workspace owner."""
-          import base64
-          import json
-          import os
-          from pathlib import Path
-          import re
-          import subprocess
-          
-          from flext_infra import m, u
-          from flext_infra.docs import FlextInfraDocGenerator
-          
-          PREFIX = "FLEXT_ADOPTION_V1"
-          
-          def git(root, *arguments, data=None):
-              return subprocess.run(
-                  ["git", "-C", str(root), *arguments], input=data, check=True,
-                  stdout=subprocess.PIPE
-              ).stdout
-          
-          def emit(kind, record):
-              line = PREFIX + " " + kind + " " + json.dumps(record, ensure_ascii=True, separators=(",", ":"))
-              if len(line.encode("ascii")) > 4096:
-                  raise ValueError("Export record exceeds 4096 bytes")
-              print(line, flush=True)
-          
-          root = Path.cwd().resolve()
-          root_head = git(root, "rev-parse", "HEAD").decode().strip()
-          if root_head != os.environ["SOURCE_HEAD"]:
-              raise ValueError("Workspace checkout differs from the requested head")
-          if git(root, "remote", "get-url", "origin").decode().strip().removesuffix(".git") != "https://github.com/flext-sh/flext":
-              raise ValueError("Workspace source is not the canonical FLEXT repository")
-          infra = root / "flext-infra"
-          infra_commit = os.environ["INFRA_COMMIT"]
-          if git(infra, "rev-parse", "HEAD").decode().strip() != infra_commit:
-              raise ValueError("Infra checkout differs from the verified installed owner")
-          subprocess.run(["git", "-C", str(infra), "diff", "--exit-code"], check=True)
-          subprocess.run(["git", "-C", str(infra), "diff", "--cached", "--exit-code"], check=True)
-          
-          members = json.loads(os.environ["DOCS_MEMBERS_JSON"])
-          if not isinstance(members, list) or not members:
-              raise ValueError("Explicit member selection is required")
-          selected = {}
-          for member in members:
-              repository = member["repository"]
-              head = member["source_head"]
-              if not re.fullmatch(r"flext-sh/[a-z0-9][a-z0-9-]*", repository) or not re.fullmatch(r"[0-9a-f]{40}", head):
-                  raise ValueError("Invalid member identity")
-              name = repository.split("/")[1]
-              if name in selected:
-                  raise ValueError("Repeated member selection")
-              path = root / name
-              declaration = git(root, "ls-tree", "HEAD", "--", name).decode().split()
-              if len(declaration) != 4 or declaration[0:2] != ["160000", "commit"] or declaration[3] != name:
-                  raise ValueError("Member has no canonical workspace gitlink")
-              if path.is_symlink() or path.resolve() != path:
-                  raise ValueError("Member path is aliased")
-              if git(path, "remote", "get-url", "origin").decode().strip().removesuffix(".git") != "https://github.com/" + repository:
-                  raise ValueError("Member remote differs from its selected repository")
-              if git(path, "rev-parse", "HEAD").decode().strip() != head or git(path, "status", "--porcelain"):
-                  raise ValueError("Member is not a clean exact-head checkout: " + name)
-              selected[name] = {**member, "root": path}
-          
-          source_diff = git(root, "diff", "--binary", "--ignore-submodules=all", "HEAD")
-          source_untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z")
-          u.ensure_structlog_configured()
-          receipt = FlextInfraDocGenerator.execute_request(m.Infra.DocsGenerateRequest(
-              repository_root=root, projects=tuple(selected), include_root=False
-          )).unwrap()
-          reports = receipt.root
-          if len(reports) != len(selected) or {report.scope for report in reports} != set(selected):
-              raise ValueError("Native docs receipt differs from the selected members")
-          if git(root, "rev-parse", "HEAD").decode().strip() != root_head or git(root, "diff", "--binary", "--ignore-submodules=all", "HEAD") != source_diff:
-              raise ValueError("Native docs generation changed the workspace source")
-          if git(root, "ls-files", "--others", "--exclude-standard", "-z") != source_untracked:
-              raise ValueError("Native docs generation created an unreported workspace file")
-          if git(infra, "rev-parse", "HEAD").decode().strip() != infra_commit:
-              raise ValueError("Native docs generation changed Infra identity")
-          subprocess.run(["git", "-C", str(infra), "diff", "--exit-code"], check=True)
-          subprocess.run(["git", "-C", str(infra), "diff", "--cached", "--exit-code"], check=True)
-          
-          for report in reports:
-              member = selected[report.scope]
-              member_root = member["root"]
-              head = member["source_head"]
-              if report.phase != "generate" or not report.passed or not report.applied:
-                  raise ValueError("Native docs generation did not pass: " + report.scope)
-              if git(member_root, "rev-parse", "HEAD").decode().strip() != head:
-                  raise ValueError("Native docs generation changed a member head")
-              u.Infra.docs_verify_owned_guide_projections(member_root / "docs" / "guides").unwrap()
-              permitted = set()
-              for item in report.items:
-                  path = Path(item.path)
-                  relative = path.relative_to(member_root)
-                  if not path.is_absolute() or ".." in relative.parts or ".git" in relative.parts:
-                      raise ValueError("Native docs receipt escaped its member")
-                  permitted.add(relative.as_posix())
-              tracked = git(member_root, "diff", "--name-only", "-z", "HEAD").decode().split("\0")
-              untracked = git(member_root, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
-              paths = sorted((set(tracked) | set(untracked)) - {""})
-              unexpected = set(paths) - permitted
-              if unexpected:
-                  raise ValueError("Changes outside native docs receipt: " + ", ".join(sorted(unexpected)))
-              files = []
-              for name in paths:
-                  relative = Path(name)
-                  path = member_root / relative
-                  if relative.is_absolute() or ".." in relative.parts or ".git" in relative.parts or not path.parent.resolve().is_relative_to(member_root):
-                      raise ValueError("Unsafe export path")
-                  old = git(member_root, "ls-tree", "HEAD", "--", name).decode().strip()
-                  old_mode = old.split(" ", 1)[0] if old else None
-                  if old_mode == "160000":
-                      raise ValueError("Unexpected submodule change in docs adoption")
-                  record = {"path": name, "status": "modified" if old else "added"}
-                  if not path.exists() and not path.is_symlink():
-                      record.update(status="deleted", mode=old_mode, type="blob", sha=None, bytes=0, chunks=0)
-                      files.append((record, ""))
-                      continue
-                  if path.is_symlink():
-                      content = os.readlink(path).encode()
-                      mode = "120000"
-                  elif path.is_file():
-                      content = path.read_bytes()
-                      mode = "100755" if path.stat().st_mode & 0o100 else "100644"
-                  else:
-                      raise ValueError("Unexpected directory: " + name)
-                  content.decode("utf-8")
-                  sha = git(member_root, "hash-object", "--stdin", data=content).decode().strip()
-                  encoded = base64.b64encode(content).decode("ascii")
-                  record.update(mode=mode, type="blob", sha=sha, bytes=len(content), chunks=(len(encoded)+2999)//3000)
-                  files.append((record, encoded))
-              summary = {
-                  "repository": member["repository"], "source_head": head,
-                  "infra_commit": infra_commit, "infra_reference": infra_commit,
-                  "root_head": root_head, "files": len(files)
-              }
-              emit("BEGIN", summary)
-              for record, encoded in files:
-                  emit("FILE", record)
-                  for index in range(record["chunks"]):
-                      emit("DATA", {"path": record["path"], "index": index, "base64": encoded[index*3000:(index+1)*3000]})
-              emit("END", summary)
-          
-          for member in selected.values():
-              subprocess.run(["git", "-C", str(member["root"]), "diff", "--check"], check=True)
-          DOCS
-          cat > "${RUNNER_TEMP}/flext-adoption-docs.mk" <<'MAKE'
-          .PHONY: adoption-docs
-          adoption-docs:
-          	@$(MISE) exec -- $(PROJECT_FLEXT_INFRA) deps cooldown-admission --repository-root "$(PROJECT_ROOT)"
-          	@$(UV) lock --upgrade-package flext-infra --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads
-          	@$(UV) sync --frozen --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads $(SETUP_SYNC_ARGS)
-          	@"$(RUNTIME_PYTHON)" "$(RUNNER_TEMP)/flext-adoption-identity.py"
-          	@$(MISE) exec -- $(PROJECT_INFRA_RUN) "$(RUNNER_TEMP)/flext-adoption-docs.py"
-          	@$(UV) lock --check --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads
-          MAKE
-          make -f Makefile -f "${RUNNER_TEMP}/flext-adoption-docs.mk" adoption-docs
