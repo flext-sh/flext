@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.3
+# @flext-rendered-by: flext-infra 0.12.5
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -61,50 +61,50 @@ dev = [
   "actionlint-py>=1.7.12.24",
   "deptry",
   "bandit>=1.9.4",
-  "properdocs>=1.6.7",                                # flext: derived member environment
-  "mkdocs-autorefs",                                  # flext: derived member environment
-  "mkdocs-exclude>=1.0.2",                            # flext: derived member environment
-  "mkdocs-git-revision-date-localized-plugin>=1.5.4", # flext: derived member environment
-  "mkdocs-material>=9.7.7",                           # flext: derived member environment
-  "mkdocs-mermaid2-plugin>=1.2.3",                    # flext: derived member environment
-  "mkdocs-minify-plugin>=0.8.0",                      # flext: derived member environment
-  "mkdocs-redirects>=1.2.3",                          # flext: derived member environment
-  "mkdocs-section-index>=0.3.12",                     # flext: derived member environment
-  "mkdocstrings>=1.0.6",                              # flext: derived member environment
-  "mkdocstrings-python>=2.0.9",                       # flext: derived member environment
-  "editables>=0.6",                                   # flext: derived member environment
-  "pymdown-extensions",                               # flext: derived member environment
-  "pyrefly>=1.5.0,<1.6",                              # flext: derived member environment
-  "pytest>=9.1.1",                                    # flext: derived member environment
-  "hypothesis",                                       # flext: derived member environment
-  "pytest-asyncio",                                   # flext: derived member environment
-  "pytest-benchmark",                                 # flext: derived member environment
-  "pytest-cov",                                       # flext: derived member environment
-  "pytest-markdown-docs",                             # flext: derived member environment
-  "pytest-randomly>=4.1.0",                           # flext: derived member environment
-  "pytest-reportlog",                                 # flext: derived member environment
-  "pytest-timeout",                                   # flext: derived member environment
-  "pytest-xdist",                                     # flext: derived member environment
-  "platformdirs>=4.12.0",                             # flext: derived member environment
-  "types-defusedxml>=0.7.0.20260504",                 # flext: derived member environment
-  "types-docker>=7.2.0.20260827",                     # flext: derived member environment
-  "types-grpcio",                                     # flext: derived member environment
-  "types-jsonschema>=4.26.0.20260518",                # flext: derived member environment
-  "types-ldap3>=2.9.13.20260827",                     # flext: derived member environment
-  "types-networkx",                                   # flext: derived member environment
-  "msgpack-types",                                    # flext: derived member environment
-  "types-protobuf>=7.35.1.20260827",                  # flext: derived member environment
-  "types-psutil>=7.2.2.20260827",                     # flext: derived member environment
-  "types-psycopg2>=2.9.21.20260724",                  # flext: derived member environment
-  "types-pyyaml>=6.0.12.20260815",                    # flext: derived member environment
-  "types-requests>=2.33.0.20260712",                  # flext: derived member environment
-  "types-openpyxl>=3.1.5.20260827",                   # flext: derived member environment
-  "ruff>=0.16.5",                                     # flext: derived member environment
-  "rumdl>=0.2.62",                                    # flext: derived member environment
-  "vulture>=2.16",                                    # flext: derived member environment
-  "yamlfix>=1.19.1",                                  # flext: derived member environment
-  "flext-infra",                                      # flext: derived member environment
-  "flext-tests",                                      # flext: derived member environment
+  "properdocs>=1.6.7",                                                                                # flext: derived member environment
+  "mkdocs-autorefs",                                                                                  # flext: derived member environment
+  "mkdocs-exclude>=1.0.2",                                                                            # flext: derived member environment
+  "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                 # flext: derived member environment
+  "mkdocs-material>=9.7.7",                                                                           # flext: derived member environment
+  "mkdocs-mermaid2-plugin>=1.2.3",                                                                    # flext: derived member environment
+  "mkdocs-minify-plugin>=0.8.0",                                                                      # flext: derived member environment
+  "mkdocs-redirects>=1.2.3",                                                                          # flext: derived member environment
+  "mkdocs-section-index>=0.3.12",                                                                     # flext: derived member environment
+  "mkdocstrings>=1.0.6",                                                                              # flext: derived member environment
+  "mkdocstrings-python>=2.0.9",                                                                       # flext: derived member environment
+  "editables>=0.6",                                                                                   # flext: derived member environment
+  "pymdown-extensions",                                                                               # flext: derived member environment
+  "pyrefly>=1.5.0,<1.6",                                                                              # flext: derived member environment
+  "pytest>=9.1.1",                                                                                    # flext: derived member environment
+  "hypothesis",                                                                                       # flext: derived member environment
+  "pytest-asyncio",                                                                                   # flext: derived member environment
+  "pytest-benchmark",                                                                                 # flext: derived member environment
+  "pytest-cov",                                                                                       # flext: derived member environment
+  "pytest-markdown-docs",                                                                             # flext: derived member environment
+  "pytest-randomly>=4.1.0",                                                                           # flext: derived member environment
+  "pytest-reportlog",                                                                                 # flext: derived member environment
+  "pytest-timeout",                                                                                   # flext: derived member environment
+  "pytest-xdist",                                                                                     # flext: derived member environment
+  "platformdirs>=4.12.0",                                                                             # flext: derived member environment
+  "types-defusedxml>=0.7.0.20260504",                                                                 # flext: derived member environment
+  "types-docker>=7.2.0.20260827",                                                                     # flext: derived member environment
+  "types-grpcio",                                                                                     # flext: derived member environment
+  "types-jsonschema>=4.26.0.20260518",                                                                # flext: derived member environment
+  "types-ldap3>=2.9.13.20260827",                                                                     # flext: derived member environment
+  "types-networkx",                                                                                   # flext: derived member environment
+  "msgpack-types",                                                                                    # flext: derived member environment
+  "types-protobuf>=7.35.1.20260827",                                                                  # flext: derived member environment
+  "types-psutil>=7.2.2.20260827",                                                                     # flext: derived member environment
+  "types-psycopg2>=2.9.21.20260724",                                                                  # flext: derived member environment
+  "types-pyyaml>=6.0.12.20260815",                                                                    # flext: derived member environment
+  "types-requests>=2.33.0.20260712",                                                                  # flext: derived member environment
+  "types-openpyxl>=3.1.5.20260827",                                                                   # flext: derived member environment
+  "ruff>=0.16.5",                                                                                     # flext: derived member environment
+  "rumdl>=0.2.62",                                                                                    # flext: derived member environment
+  "vulture>=2.16",                                                                                    # flext: derived member environment
+  "yamlfix>=1.19.1",                                                                                  # flext: derived member environment
+  "flext-infra",                                                                                      # flext: derived member environment
+  "flext-tests",                                                                                      # flext: derived member environment
   "flext-dbt-ldap @ git+https://github.com/flext-sh/flext-dbt-ldap.git@0.12.0-dev",
   "flext-dbt-ldif @ git+https://github.com/flext-sh/flext-dbt-ldif.git@0.12.0-dev",
   "flext-dbt-oracle @ git+https://github.com/flext-sh/flext-dbt-oracle.git@0.12.0-dev",
@@ -618,16 +618,29 @@ section_whitelines = 1
 whitelines = 1
 
 [tool.uv]
-link-mode = "copy"
+link-mode = "clone"
 override-dependencies = [
   "rope @ git+https://github.com/marlon-costa-dc/rope.git@fcfb49b1506c81e28635576017a9733a4b884b8d",
   "flext-api",
   "flext-auth",
+  "flext-ldif",
+  "flext-web",
+  "flext-cli",
+  "flext-core",
+  "flext-db-oracle",
   "flext-dbt-ldap",
   "flext-dbt-ldif",
   "flext-dbt-oracle",
   "flext-dbt-oracle-wms",
-  "flext-ldif",
+  "flext-grpc",
+  "flext-infra",
+  "flext-ldap",
+  "flext-meltano",
+  "flext-observability",
+  "flext-oracle-oic",
+  "flext-oracle-wms",
+  "flext-plugin",
+  "flext-quality",
   "flext-tap-ldap",
   "flext-tap-ldif",
   "flext-tap-oracle",
@@ -638,19 +651,6 @@ override-dependencies = [
   "flext-target-oracle",
   "flext-target-oracle-oic",
   "flext-target-oracle-wms",
-  "flext-web",
-  "flext-cli",
-  "flext-core",
-  "flext-db-oracle",
-  "flext-grpc",
-  "flext-infra",
-  "flext-ldap",
-  "flext-meltano",
-  "flext-observability",
-  "flext-oracle-oic",
-  "flext-oracle-wms",
-  "flext-plugin",
-  "flext-quality",
   "flext-tests",
 ]
 constraint-dependencies = [
@@ -674,8 +674,16 @@ file = "setup.py"
 file = "setup.cfg"
 
 [[tool.uv.cache-keys]]
-file = "src/**"
+file = "src/**/*[!c]"
 
+[[tool.uv.cache-keys]]
+file = "src/**/*[!y]c"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!p]yc"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!.]pyc"
 [tool.uv.sources.flext-api]
 path = "flext-api"
 editable = true
