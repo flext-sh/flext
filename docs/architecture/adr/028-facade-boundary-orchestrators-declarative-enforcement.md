@@ -5,6 +5,8 @@
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -773,6 +775,40 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases,
        enforced and auto-repaired through `railroad-result.yml` in `make mod`.
 
+**Amendment 2026-12-13 — minimum implementation under CA, DI and SOLID.**
+
+Choose the smallest implementation that preserves the current consumer contract and
+the declared ownership boundaries. Apply SOLID to reasons for change and contracts:
+
+- **SRP:** keep one coherent domain responsibility, not an arbitrary method or class
+  quota. [Martin's formulation](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
+  concerns the people and business function requesting changes.
+- **OCP:** place an extension at the existing boundary required by a current variation;
+  do not build a plugin framework for a presumed future consumer.
+- **LSP:** apply [ADR-014's substitutability contract](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+  to composed facades and every implementation admitted through a port.
+- **ISP:** expose the capability the consumer uses. Avoid a broad protocol that
+  couples unrelated callers, and avoid a protocol per field without a domain reason.
+- **DIP/DI:** the inner policy owns its required port; the existing composition root
+  supplies the concrete dependency. Review construction, annotations, callback
+  contracts and boundary payloads as well as imports. A letter alias alone does not
+  prove dependency inversion.
+
+The [dependency rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+requires inward source dependencies; it does not prescribe a class count or the
+`c/t/p/m/u` layout. Those are FLEXT decisions. The [SOLID principles](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf) and
+[separation of configuration from use](https://martinfowler.com/articles/injection.html)
+explain the design rationale, while this ADR owns the local implementation contract.
+
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) excludes speculative capabilities;
+it does not justify omitting current correctness, isolation or refactoring work.
+Each added abstraction names its current caller and the absent capability it supplies.
+Prefer extending the existing owner over adding a factory, wrapper or framework.
+Judge reductions by preserved behavior, fewer independently maintained decisions and
+measured cost. LOC, clone percentage, class counts and green lints alone cannot prove
+better architecture; compression, moved duplication or removed regression coverage
+do not satisfy this amendment. Existing lint policies, budgets and axioms remain in force.
+
 ### Decision 17
 
  1. **Rope owns the workspace model and its refactorings.** Operator order
@@ -999,6 +1035,19 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        0.87 s, and opening the Rope project 0.06 s (so the workspace model is never
        the offender; repeated work over it is). Execution truth and the correction
        series (M1-M7) live in bead `flext-4psys`.
+
+**Amendment 2026-12-13 — correctness is a precondition of automatic repair.**
+
+A generalized fix must establish its admitted semantic domain before publication.
+Record the owning law, resolved identities, applicable locked tool versions and the
+preserved observable contract in the existing rule evidence. A syntactic match is a
+candidate, not proof of equivalence. When a precondition is unproved, retain the
+source and report the reason through the existing receipt; repair the rule at its
+owner rather than forcing the transformation or concealing a false positive.
+The fix mandate applies to correct transformations. It does not authorize changing
+runtime meaning merely to remove a finding. Qualify each rule with the
+[tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
+snapshot agreement and a zero census do not establish behavioral acceptance.
 
 ### Decision 19
 

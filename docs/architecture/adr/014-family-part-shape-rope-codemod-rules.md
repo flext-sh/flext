@@ -9,6 +9,8 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -134,6 +136,34 @@ directory's spelling. Children are planned before their owning facade, and their
 lazy projections, native source moves and dependent imports share one authenticated
 candidate and publisher. Convergence is a source fixed point, not a limit derived
 from the number of facade families.
+
+**Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
+
+[DRY concerns knowledge and intent](https://media.pragprog.com/titles/tpp20/dry.pdf),
+not merely matching text. Consolidate declarations that own the same domain fact;
+similar implementations with different reasons to change do not establish one
+responsibility. The existing duplication gate still applies. Its repair must preserve
+those responsibilities and consumer behavior, without padding, forwarding methods or
+extra bases introduced solely to improve a count.
+
+MRO composition preserves the admitted hierarchy and each public capability's contract.
+For cooperative overrides, preserve compatible calling signatures and the
+[native `super()` chain](https://docs.python.org/3.13/library/functions.html#super);
+do not introduce cooperative calls into declarations that require no such behavior.
+[Callable assignability](https://typing.python.org/en/latest/spec/callables.html#assignability-rules-for-callables)
+defines static compatibility; qualify the relevant cases against the locked checker
+and its current axioms. [Behavioral subtyping](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf) additionally requires
+preserving accepted inputs, promised outcomes, invariants and observable effects.
+Prove those through the composed public facade, including affected diamond paths;
+successful class construction or a type-check result alone is insufficient.
+
+Nominal MRO membership and virtual subclass recognition are distinct contracts.
+`A in B.__mro__` is not generally equivalent to `issubclass(B, A)`:
+[ABC registration and subclass hooks](https://docs.python.org/3.13/library/abc.html)
+can change the latter without adding `A` to `B`'s MRO. A modernization must retain
+the selected meaning and prove its preconditions before effects. The existing
+[codemod proof procedure](../../guides/codemod-rules.md#tests-and-snapshots) owns
+the positive, counterexample and fixed-point evidence.
 
 #### Core lazy bootstrap
 
