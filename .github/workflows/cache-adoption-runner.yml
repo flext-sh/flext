@@ -150,6 +150,8 @@ jobs:
           for outcome in manifest["outcomes"]:
               if Path(outcome["root"]).resolve() != root:
                   raise ValueError("Generation escaped scope self")
+              if outcome["candidate_kind"] != "git" or outcome["candidate_sha"] != head:
+                  raise ValueError("Generation manifest belongs to another candidate")
               for artifact in outcome["files"]:
                   planned = Path(artifact["path"])
                   relative = planned.relative_to(root)
