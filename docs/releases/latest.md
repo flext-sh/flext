@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- test(workspace): adopt strict pytest policy and verified member fixes (#868)
 - docs(make): record the root adoption and synchronize generated navigation (#867)
 - fix(workspace): propagate mise lock failures through the root Makefile (#866)
 - chore(root): pin every member gitlink to its 0.12.0-dev tip (#865)
