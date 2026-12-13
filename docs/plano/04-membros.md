@@ -1,5 +1,12 @@
 # 04 members
 
+<!-- TOC START -->
+
+- [Items](#items)
+- [Without an owning bead yet](#without-an-owning-bead-yet)
+
+<!-- TOC END -->
+
 Scope: the 31 subprojects, their beads and lanes. Each member validates against its
 containing workspace runtime; a linked worktree owns its own `.venv`
 ([ADR-003](../architecture/adr/003-workspace-tooling-hub-distribution.md) Decision 5).
