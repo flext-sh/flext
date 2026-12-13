@@ -1,13 +1,5 @@
 # Release v0.12.2
 
-<!-- TOC START -->
-
-- [Scope](#scope)
-- [Projects impacted](#projects-impacted)
-- [Pull requests since last release](#pull-requests-since-last-release)
-
-<!-- TOC END -->
-
 ## Scope
 
 - Release version: 0.12.2
@@ -51,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(make): record the root adoption and synchronize generated navigation (#867)
 - fix(workspace): propagate mise lock failures through the root Makefile (#866)
 - chore(root): pin every member gitlink to its 0.12.0-dev tip (#865)
 - fix(ci): remover renovação agendada do cache do workspace (#863)
