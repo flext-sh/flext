@@ -30,3 +30,12 @@ containing workspace runtime; a linked worktree owns its own `.venv`
   member hook on an untrusted `.mise.toml` (P1).
 - Sweep and retire idle lanes after preservation: the previous sweep measured about
   224 worktrees and died with its session (P1).
+- Sweep 2026-12-13: 225 worktrees checkpointed (checkpoint refs published on origin),
+  27 removed, 50 local and 38 remote branches deleted, 4 PRs closed. Stuck, with the
+  owner bead annotated: worktrees `flext-itpd1.4.17.5.1`, `flext-vkvk1`, `flext-m6`,
+  `flext-a096y`, `flext-b4kag`, `flext-v4rtx`, `flext-619vk`, `flext-wm8nc`,
+  `flext-jskve.1`, `flext-qryev`, `rope-dc11-mod-proof` and `flext-zsa6b` (ignored
+  runtime files, or a dirty nested `flext-web`); local branches
+  `hotfix/flext-cli-report-20261202` and `wip/rig-merge-repair-20261129` plus five
+  remote branches kept for unique commits. Next: decide per ignored file whether it is
+  regenerable, then retire; unique commits go to a lane or are recorded superseded (P1).
