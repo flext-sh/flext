@@ -49,6 +49,9 @@
 - [Consumers](#consumers)
 - [Amendment 2026-12-10: wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)
 - [Amendment 2026-12-11: the holder budget is enforced independently of cooperation](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+- [Amendment 2026-12-12: documentation-only changes skip the tests route](#amendment-2026-12-12-documentation-only-changes-skip-the-tests-route)
+- [Amendment 2026-12-12: the projected pre-commit hook does not wait for host load](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+- [Amendment 2026-12-12: light verbs never wait on host load](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 - [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
 
@@ -85,7 +88,10 @@ not read them.
    (`Infra.gate_admission` in `config/infra.yaml`). The heavy route (`workspace
    check`, `workspace tests`, `workspace tests-full`, `codegen generate`,
    `refactor mod`) admits itself in its own process, at the CLI dispatcher,
-   before any work. No wrapper process and no consumer re-implements the queue.
+   before any work (`workspace tests` with an explicit selection takes no
+   admission; see the
+   [2026-12-12 light-verb amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)).
+   No wrapper process and no consumer re-implements the queue.
 2. **The budget starts at admission.** Each heavy route's wall-time budget is
    declared in `Infra.gate_admission` and armed by the route after it is
    admitted, so time spent queued never counts against it. The generated Make
@@ -244,9 +250,13 @@ unless `fail_fast` is set, and its default is false.
 On the shared host every public Make verb, not only the heavy routes, ~~refuses
 to start while the 5-minute load average exceeds its limit~~ (Superseded
 2026-12-10: see
-[wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse)),
-and runs bounded in
-memory and CPUs. CI runners are dedicated hosts and are not admitted. This rule
+[wait in a queue, never refuse](#amendment-2026-12-10-wait-in-a-queue-never-refuse);
+the explicit-selection `make tests` of the
+[2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
+and the
+[projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+skip the load wait), and every verb runs bounded in memory and CPUs. CI runners are
+dedicated hosts and are not admitted. This rule
 is separate from the queue: the queue bounds how many heavy gates run at once,
 this rule bounds when any verb may start and what each verb may use.
 
@@ -308,7 +318,9 @@ this rule bounds when any verb may start and what each verb may use.
 ## Amendment 2026-12-10: wait in a queue, never refuse
 
 The operator decided on 2026-12-10 ("Wait in a queue"; global rule
-`limite-de-carga`): a verb above the load limit does not refuse. It waits in the
+`limite-de-carga`): a verb above the load limit does not refuse (an explicit-selection
+`make tests` is exempt from the wait since the [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
+as are the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). It waits in the
 per-host admission queue, measures the load, polls with a visible message naming
 the load, the limit and the holders, and proceeds when the load drops. The run
 stays within 2 vCPU and 8 GB with parallelism at most 4, and the verb's wall-time
@@ -415,6 +427,48 @@ item 3 of the 2026-12-11 amendment for the load check. Operator rule of the
 same day: overload is never the environment's fault; tests and checks must
 run fast under any load. Status: decided, implementation pending.
 
+## Amendment 2026-12-12: light verbs never wait on host load
+
+- **Status:** decided by the operator on 2026-12-12; implementation pending in
+  `flext-zsa6b`. Until it lands the generated Makefile still queues light verbs.
+
+Measured on 2026-12-12: with host load about 58 (2.9 per CPU, ceiling 2.0) a
+`make tests TESTS=<one file>` in a lane waited in the admission queue with no
+holder until its typed `TimeoutError`. The operator decided the same day that
+the application, its tests and its checks run fast even under extreme load;
+load is never an excuse, and only heavy verbs are queued by flext-infra, Make
+and the pre-commit hook.
+
+The commit-stage gates are already settled: the [projected pre-commit hook amendment](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+exempts them from the host-load wait, and they admit in the interactive class
+of the
+[2026-12-11 amendment](#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation)
+item 3. This amendment adds only the narrow test run.
+
+Decision:
+
+1. `make tests` with an explicit `TESTS=` selection is a light verb and starts
+   immediately. It takes no slot ticket from the FIFO queue (Decision 3) of
+   either admission class, performs no Make-prelude load wait, and does not
+   inherit a parent's admission.
+2. Heavy verbs keep the queue of the 2026-12-10 amendment: `check-full`,
+   `tests-full`, `mod`, `upg` and `make tests` without an explicit selection
+   (global incremental Testmon). Every other verb keeps its classification
+   unchanged; `setup` stays unadmitted under Decision 2.
+3. Light verbs stay inside the declared execution budget: 2 vCPU, 8 GB,
+   parallelism at most 4, and the strict test deadlines (2 s ordinary, 20 s
+   slow, 240 s per member suite). A light run arms those native runner
+   deadlines at start and arms no route budget. A light run that exceeds them
+   is a defect of the test or verb, never a reason to queue it.
+
+Implementation: the slot queue is `Infra.gate_admission` in
+`flext-infra/src/flext_infra/config/infra.yaml`; the Make-prelude load wait is
+`make.admission` (with `overrides.<verb>`) in
+`flext-infra/src/flext_infra/config/codegen.yaml`. Neither
+declares a light-verb classification today: the implementation adds one
+declaration under `make.admission` (key to be declared), which
+`Infra.gate_admission` consumes, so both read the same typed declaration.
+
 ## Amendment 2026-12-12: a CI runner reads no pressure snapshot
 
 Measured on 2026-12-12: every `make check` on a GitHub runner logged
@@ -443,8 +497,12 @@ Status: decided; implementation in `flext-infra`.
 - With the declared capacity, two lanes' `make check` runs queue instead of
   overlapping, and two heavy type-check runs from different lanes never start
   together.
-- A verb may wait behind other gates. The wait is visible and names the
-  holders; past `execution_budget.admission_wait_seconds` it fails with a typed
+- A verb may wait behind other gates (only an explicit-selection `make tests`
+  does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
+  the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
+  keep their interactive FIFO slot and only skip the host-load wait). The wait is
+  visible and names the holders; past `execution_budget.admission_wait_seconds` it
+  fails with a typed
   `TimeoutError` (operator decision 2026-12-10, see
   [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
