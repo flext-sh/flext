@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- fix(workspace): consume the release lock correction from flext-infra (#862)
 - fix(workspace): adopt qualified LDIF and synchronize the generated cache workflows
   (#860)
 - fix(workspace): adopt the verified bootstrap check and member revisions (#859)
