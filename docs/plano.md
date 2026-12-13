@@ -36,13 +36,13 @@ Priorities below are the plan's proposal; the tracker applies them.
 
 ## Components
 
-| Component | File | Scope |
-| --------- | ---- | ----- |
-| 01 flext-infra | [01-flext-infra.md](plano/01-flext-infra.md) | Engine, Make verbs, gates, codegen and codemod, WIP tooling gaps owned by FLEXT |
-| 02 flext-core | [02-flext-core.md](plano/02-flext-core.md) | Facades `c/t/p/m/u`, lazy runtime, settings and config |
-| 03 workspace root | [03-workspace-raiz.md](plano/03-workspace-raiz.md) | Root gitlinks, root gates, docs and release |
-| 04 members | [04-membros.md](plano/04-membros.md) | The 31 subprojects, their beads and lanes |
-| 05 external entries | [05-entradas-externas.md](plano/05-entradas-externas.md) | Beads and requests received from or handed to other projects and sources |
+| Component | File | Epic | Scope |
+| --------- | ---- | ---- | ----- |
+| 01 flext-infra | [01-flext-infra.md](plano/01-flext-infra.md) | `flext-jzu7i` | Engine, Make verbs, gates, codegen and codemod, WIP tooling gaps owned by FLEXT |
+| 02 flext-core | [02-flext-core.md](plano/02-flext-core.md) | `flext-32jbo` | Facades `c/t/p/m/u`, lazy runtime, settings and config |
+| 03 workspace root | [03-workspace-raiz.md](plano/03-workspace-raiz.md) | `flext-no8c7` | Root gitlinks, root gates, docs and release |
+| 04 members | [04-membros.md](plano/04-membros.md) | `flext-04p3o` | The 31 subprojects, their beads and lanes |
+| 05 external entries | [05-entradas-externas.md](plano/05-entradas-externas.md) | `flext-s7p27` | Beads and requests received from or handed to other projects and sources |
 
 ## Current execution order
 

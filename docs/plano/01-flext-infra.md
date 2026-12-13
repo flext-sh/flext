@@ -94,7 +94,9 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   perf) and the pushed `fi-tipreds` branch: re-derive them from the backlog if they were
   not pushed, then open a PR or classify it (P1).
 - Pre-existing reds at the tip: enumerate them from the check receipt and fix them at
-  their owners (P2).
+  their owners (P2). Measured 2026-12-13: `docs/generator_guides_tests` fails because a
+  canonical guide collides with a protected custom guide (`operator.md`) in the docs
+  generator.
 - Cold onboarding reproduction (P2).
 - Conform performance (10-22 s), codegen self-time (60 s CPU), the jscpd Markdown gate and
   the member docs link pages (P3).
