@@ -105,7 +105,6 @@ jobs:
           	@$(UV) lock --check --project "$(PROJECT_ROOT)" --python "$(RUNTIME_PYTHON)" --no-python-downloads
           MAKE
           make --no-print-directory -f Makefile -f "${RUNNER_TEMP}/flext-adoption.mk" adoption-native
-          .venv/bin/actionlint -oneline .github/workflows/*.yml
           git diff --check
       - name: Export generated changes with Git blob identities
         shell: bash
@@ -203,3 +202,5 @@ jobs:
                   emit("DATA", {"path": record["path"], "index": index, "base64": encoded[index*3000:(index+1)*3000]})
           emit("END", summary)
           PY
+      - name: Validate generated workflows
+        run: .venv/bin/actionlint -oneline .github/workflows/*.yml
