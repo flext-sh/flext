@@ -5,6 +5,7 @@
 <!-- TOC START -->
 
 - [Test design](#test-design)
+- [Converting repeated tests into declarative contracts](#converting-repeated-tests-into-declarative-contracts)
 - [Pydantic and type checking](#pydantic-and-type-checking)
 - [Canonical execution](#canonical-execution)
 - [Generated documentation](#generated-documentation)
@@ -24,8 +25,10 @@ environment. Do not assume another city's activation or connection settings.
 
 ## Test design
 
-- Exercise only public `api.py` surfaces and canonical `c`, `t`, `p`, `m`, and `u`
-  facades.
+- Exercise public `api.py` surfaces and canonical facades through the generated
+  `tests` namespace. Import the needed `c`, `m`, `p`, `t`, `tm`, `u` and declared
+  public exports from `tests`; behavioral modules do not import `flext_*` or
+  test submodules directly.
 - Test service bootstrap return annotations use the imported `p` facade; construct
   their runtime options through `m`. Missing protocol imports are errors, not
   deferred annotations that can be left unresolved.
@@ -43,8 +46,9 @@ environment. Do not assume another city's activation or connection settings.
   leaves residue outside `tmp_path`.
 - Project-owned helpers, including decorators, belong to the single `u` surface;
   do not introduce a competing `d`/`de` helper facade or compatibility shim.
-- Put shared setup in the unified `conftest.py` and typed fixtures under
-  `tests/fixtures/`.
+- Put pytest wiring in the unified `conftest.py` and shared executable declarations
+  in the test `c/t/p/m/u` families. Keep `tests/fixtures/` artifact-only; use the
+  existing `fixture_tree` fixture to materialize scenario data under `tmp_path`.
 - For tests of generated Make recipes, the test fabric declares
   `make.admission.host_load_gate: false` in the fixture's untracked
   `config/codegen.local.yaml`. For tests of host load refusal, keep admission
@@ -66,10 +70,46 @@ environment. Do not assume another city's activation or connection settings.
   Connectivity prerequisite skips follow root `AGENTS.md`, section "Production
   Readiness And Connectivity Tests"; they never prove the omitted service works.
 
-Private attribute usage is enforced by Ruff's `private-member-access` (`SLF001`) in
-source, tests, examples, and scripts according to the typed path policy. The
-`ban-test-private-access` ast-grep rule retains only dynamic private-module imports; it
-does not duplicate that attribute detection or require deleting test scenarios.
+Private attribute usage is covered by Ruff's `private-member-access` (`SLF001`)
+according to the typed path policy and by the existing `ban-test-private-access`
+ast-grep rule within its declared scope. That ast-grep rule also detects dynamic
+private-module imports through `import_module`. Direct private-module imports
+from the package under test belong to `ban-test-own-private-import`; cross-package
+private imports belong to `ban-private-import`. Preserve those owners and scopes.
+Correct the public consumer path and preserve its behavioral scenarios instead
+of making a private implementation part of the test contract. Catalog changes
+and consumer scans require their own proof.
+
+## Converting repeated tests into declarative contracts
+
+Use the [testing standard](../standards/testing.md#behavior-contract-and-case-design)
+as the contract and the [toolkit examples](using-flext-tests.md#declarative-public-contracts)
+as the consumer pattern.
+
+1. Identify the real public operation, accepted inputs, outputs, errors and effects.
+   List the existing scenarios before collapsing duplicate bodies.
+2. Put same-behavior cases in `c.Tests.MARK.parametrize`, with
+   `u.Tests.param(..., id=...)`. Keep setup, one public call and `tm` observations
+   visible. Do not add a generic dispatcher or duplicate the implementation.
+3. Keep config-owned expectations tied to typed config. Keep independently
+   specified examples for domain behavior. Create mutable state afresh per case.
+4. Add missing boundary, failure and cleanup cases. Test the observable outcome
+   after fixture teardown as well as the successful return value.
+5. For generated inputs, define a supported invariant and its domain. Preserve
+   known regressions. A Hypothesis example does not reset a function-scoped
+   fixture; per-example state belongs inside the property body or owned context.
+6. For a generated interface skeleton, preserve the public signature through
+   the [existing protocol owner](../standards/testing.md#pep-contracts-and-generated-signatures).
+   Missing expected behavior remains an explicit gap, never a generated green stub.
+7. Correct the producer when a scaffold, facade, pytest policy or documentation
+   projection is wrong. Regenerate, exercise the consumer and prove a fixed point.
+8. Compare preserved scenarios, code size, coverage scope and complete invocation
+   cost using the same toolchain. Report pending runs as pending.
+
+Use the shared matchers and resource owners already available. New abstractions
+need a concrete reuse case; shorter test bodies alone do not justify another
+framework. Public-only testing does not imply starting a service or subprocess
+for every pure utility case.
 
 ## Pydantic and type checking
 
@@ -119,9 +159,12 @@ make tests
 
 `make tests` discovers the complete applicable inventory and executes native
 incremental Testmon selection once, retaining the project's persistent database.
-It does not add a full rerun. The generated Make boundary fixes the population
-to the typed project/workspace declarations; caller variables cannot replace it
-with a file or narrower directory. The runner accounts for collection, selection,
+It does not add a full rerun. The default population comes from typed
+project/workspace declarations. The current `tests` catalog additionally declares
+`TESTS` for an explicit iteration over space-separated paths or node IDs under the
+test root, including selected slow cases. The same time limits still apply;
+`tests-full` and `tests-harness` reject that input. A selected iteration does not
+replace complete-scope acceptance. The runner accounts for collection, selection,
 execution and declared exclusions through its existing typed receipts. Never
 clear or replace the database, or invoke the underlying runner directly.
 
@@ -178,12 +221,15 @@ owns that scope, and the
 [CI workflow](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/.github/workflows/ci.yml)
 runs its approval steps.
 In CI, that mode deselects `slow` and the configured external-gate markers,
-including Docker and remote services. Local `make tests` also deselects `slow`;
+including Docker and remote services. Default local `make tests`, without an
+explicit `TESTS` selection, also deselects `slow`;
 its external-gate applicability remains with the same runner owner.
 `make tests-full` retains applicable `slow` items; harness gates keep their
 separate execution scope.
 The generated pre-commit hook runs the rows declared for its own context.
-No compatibility aliases or file selectors belong to these operations.
+No compatibility aliases or arbitrary pytest-argument passthrough belong to these
+operations. `TESTS` belongs only to the declared `tests` route; consult
+`make tests OPTIONS=Y` for the generated contract instead of inventing selectors.
 
 The complete suite retains its declared services, network access and authentication
 requirements. Connectivity prerequisite skips follow root `AGENTS.md`; they never
@@ -196,11 +242,13 @@ diagnostics. The latest receipt names the current attempt even when collection f
 Incremental phases retain their database and cache accounting. Full phases record
 their Testmon database and reconcile execution against their complete applicable
 inventory; a cache hit does not establish full execution.
-Warning totals include selection, inventory, and suite occurrences, with blocking and
-explicitly suspended warnings reported separately. The existing non-strict MRO
-enforcement suspension remains visible in those receipts. Unexpected skips block
-acceptance; connectivity prerequisite skips retain their explicit unavailable reason
-and never establish production readiness.
+Warning totals include selection, inventory, and suite occurrences. Historical
+receipts retain their recorded blocking and suspended warning totals, including
+the former non-strict MRO suspension; those records do not grant a current
+exemption. The current typed pytest policy sets `filterwarnings = ["error"]` and
+`--strict`, and the enforcement catalog runs strict without an active MRO
+suspension. Unexpected skips block acceptance; connectivity prerequisite skips
+retain their explicit unavailable reason and never establish production readiness.
 
 The persistent database remains available for impact analysis and later runs.
 An incremental cache hit requires integrity checks and complete deselection
@@ -240,8 +288,11 @@ boundaries follow the [check-phase contract](make-commands.md#prerequisite-and-f
 
 The lower-level checker resolves `scope=self` with no project selection to the
 current declared repository; a root without project metadata fails even if it
-contains declared members. The public `make check` route explicitly captures
-`scope=all`, including governed members. The
+contains declared members. The Make template passes `scope=self` for CI and
+commit-hook checks; local check scope remains resolved by the workspace checker.
+Do not infer a fixed `scope=all` from an older generated Makefile. The current
+test recipes explicitly dispatch `scope=self`; a root test receipt therefore
+does not attest every attached member. The
 [workspace scope contract](make-commands.md#workspace-vs-member-scope-dispatch)
 separates that inventory from projection and documentation scopes.
 
@@ -272,7 +323,8 @@ Do not edit a member projection by hand.
 Budgets are configuration-owned by `flext-infra/src/flext_infra/config/tooling.yaml`:
 `ordinary-timeout-seconds` (2 s) measures the test call, `slow-timeout-seconds`
 (20 s) applies to `slow` and the heavy capability markers, and
-`run-timeout-seconds` (240 s) is the per-member suite clock — each member owns its
+`run-timeout-seconds` (240 s in the inspected shared defaults) is the per-member
+suite clock — each member owns its
 own budget from the moment it is dispatched, and a shared clock that leaves later
 members only the budget their predecessors did not spend is rejected.
 `harness-run-timeout-seconds` (fleet default 240 s) is the suite clock of
@@ -284,7 +336,8 @@ item budget never pays for them. A test that starts a child process is a
 process-boundary test and carries the `slow` marker instead of straining the ordinary
 budget. This classification also excludes the case from fast CI; its passing receipt
 must come from a mode that actually selects it (`make tests-full`). A process-boundary
-change is not proven by `make tests` or by fast CI. On 2026-12-12 a command
+change is not proven by default `make tests` without an explicit `TESTS` selection
+or by fast CI. On 2026-12-12 a command
 materialization regression from flext-cli `c59e972` stayed red in that tier until
 `make tests-full` ran it. The boundary contract itself (empty = no live member) is
 [ADR-039](../architecture/adr/039-owned-process-boundary-capability-ladder.md).
@@ -294,7 +347,8 @@ fractions of `termination-grace-seconds`. That reserve is what lets each worker
 flush its pending Testmon results and publish its profile before it is killed; a
 reserve too short loses both.
 
-`make tests` selects only the tests affected by a change. Besides the Python lines
+Default `make tests` selects the tests affected by a change. An explicit `TESTS`
+iteration uses its declared selection instead. Besides the Python lines
 a test executes, Testmon records the config leaves the test reads: one receipt per
 leaf in the `config_receipts_directory` that `codegen.yaml` declares beside the
 Testmon database. Editing a YAML value then reselects only that value's consumers;
@@ -310,6 +364,18 @@ selects it.
 CLI coverage runs in-process through `u.Tests.cli_in_process`, which owns stream
 capture, the environment scope and termination-handler restoration; the caller keeps
 only its domain configuration.
+
+Selection evidence and coverage evidence are distinct. A Testmon cache hit is not
+a newly executed complete suite. Likewise, parent-process coverage does not prove
+child-process coverage. pytest-cov 7 delegates subprocess instrumentation to
+coverage.py; qualify the installed policy at the existing runner owner before
+claiming that process-boundary paths were measured. See the
+[coverage and efficiency standard](../standards/testing.md#coverage-and-efficiency-evidence)
+for the comparison requirements and upstream references.
+
+Revision 2026-12-13.1 documents source-level reconciliation and the required
+consumer proof. It does not attest completed generation, new coverage figures,
+reduced CI cost or successful execution across all members.
 
 ## Related guides
 
