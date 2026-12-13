@@ -21,7 +21,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       SOURCE_HEAD: ${{ github.event.pull_request.head.sha }}
-      INFRA_COMMIT: 9aa7f33451cab3589cf06c0042bea3497db78b10
+      INFRA_COMMIT: 696129c8a0db36119df30715d28bb063a0fadc42
     steps:
       - name: Checkout exact draft head
         uses: actions/checkout@v7
@@ -96,6 +96,7 @@ jobs:
           import os
           from pathlib import Path
           import subprocess
+          import sys
           from flext_infra import c, infra, m, u
           
           root = Path.cwd().resolve()
@@ -103,7 +104,27 @@ jobs:
           if head != os.environ["SOURCE_HEAD"]:
               raise ValueError("Generation checkout differs from the requested head")
           u.ensure_structlog_configured()
-          receipt = infra.codegen_generate(m.Infra.CodegenGenerateRequest(root=root, what=c.Infra.CodegenConformSurface.ALL, scope=c.Infra.CodegenConformScope.SELF)).unwrap()
+          development_trace = []
+          def observe_development_preservation(frame, event, argument):
+              if event != "return" or frame.f_code.co_name != "custom_dev_additions" or not frame.f_code.co_filename.endswith("/_utilities/_pyproject/requirements.py"):
+                  return
+              entries = frame.f_locals.get("entries", ())
+              prefixes = ("flext-dbt-", "flext-tap-", "flext-target-")
+              selected = [str(item) for item in entries if isinstance(item, str) and item.startswith(prefixes)]
+              retained = [str(item) for item in argument.value if isinstance(item, str) and item.startswith(prefixes)] if argument is not None and argument.success else []
+              if not selected and not retained:
+                  return
+              comments_result = frame.f_locals.get("comments")
+              comments = comments_result.value if comments_result is not None and comments_result.success else ()
+              annotated = [{"requirement": str(item), "comment": str(comment)} for item, comment in zip(entries, comments) if isinstance(item, str) and item.startswith(prefixes)]
+              record = {"caller": frame.f_back.f_code.co_name if frame.f_back is not None else "", "group": str(frame.f_locals.get("group")), "input": selected, "retained": retained, "annotations": annotated}
+              development_trace.append(record)
+              print("FLEXT_DEV_PRESERVATION " + json.dumps(record, sort_keys=True), flush=True)
+          sys.setprofile(observe_development_preservation)
+          try:
+              receipt = infra.codegen_generate(m.Infra.CodegenGenerateRequest(root=root, what=c.Infra.CodegenConformSurface.ALL, scope=c.Infra.CodegenConformScope.SELF)).unwrap()
+          finally:
+              sys.setprofile(None)
           if receipt.errors:
               raise ValueError("Native generation returned errors: " + "; ".join(receipt.errors))
           if receipt.plan.request.root.resolve() != root or receipt.plan.request.scope is not c.Infra.CodegenConformScope.SELF:
