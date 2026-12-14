@@ -1,7 +1,5 @@
 # ADR-014 — Family Part Shape Law and Rope-Driven Codemod Rules
 
-<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Verification amendment preserves historical lifecycle wording. -->
-
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -10,6 +8,8 @@
 > **Amended by ADR-018** (generator declarations): its filename-to-letter tables, closed
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
+
+<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -136,6 +136,48 @@ directory's spelling. Children are planned before their owning facade, and their
 lazy projections, native source moves and dependent imports share one authenticated
 candidate and publisher. Convergence is a source fixed point, not a limit derived
 from the number of facade families.
+
+**Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
+
+[DRY concerns knowledge and intent](https://media.pragprog.com/titles/tpp20/dry.pdf),
+not merely matching text. Consolidate declarations that own the same domain fact;
+similar implementations with different reasons to change do not establish one
+responsibility. The existing duplication gate still applies. Its repair must preserve
+those responsibilities and consumer behavior, without padding, forwarding methods or
+extra bases introduced solely to improve a count.
+
+MRO composition preserves the admitted hierarchy and each public capability's contract.
+For cooperative overrides, preserve compatible calling signatures and the
+[native `super()` chain](https://docs.python.org/3.13/library/functions.html#super);
+do not introduce cooperative calls into declarations that require no such behavior.
+[Callable assignability](https://typing.python.org/en/latest/spec/callables.html#assignability-rules-for-callables)
+defines static compatibility; qualify the relevant cases against the locked checker
+and its current axioms. [Behavioral subtyping](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf) additionally requires
+preserving accepted inputs, promised outcomes, invariants and observable effects.
+Prove those through the composed public facade, including affected diamond paths;
+successful class construction or a type-check result alone is insufficient.
+
+Nominal MRO membership and virtual subclass recognition are distinct contracts.
+`A in B.__mro__` is not generally equivalent to `issubclass(B, A)`:
+[ABC registration and subclass hooks](https://docs.python.org/3.13/library/abc.html)
+can change the latter without adding `A` to `B`'s MRO. A modernization must retain
+the selected meaning and prove its preconditions before effects. The existing
+[codemod proof procedure](../../guides/codemod-rules.md#tests-and-snapshots) owns
+the positive, counterexample and fixed-point evidence.
+
+**Qualification record, 2026-12-13.** The isolated
+[Infra rule at 7889dc47](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/rules/ast-grep/rules/rewire-mro-membership-to-issubclass.yml)
+with ast-grep 0.51.3 applied four edits to a temporary test module. A second
+scan found zero matches. Direct inheritance stayed true. A registered virtual
+subclass changed from false to true. Two observable operand reads ran in the
+opposite order. A locally bound `issubclass` changed true to false. These
+results disprove general equivalence even at a fixed point. They do not
+establish which cases reach publication through the full pipeline.
+
+At review, require proof of the builtin binding, nominal semantics and
+effect-free operands before admitting this transformation. Retain the
+original expression whenever the owner cannot establish all three. A
+consumer regression must check both the result and the order of effects.
 
 #### Core lazy bootstrap
 

@@ -116,7 +116,7 @@ for every pure utility case.
 Use the [practical design matrix](../standards/testing.md#behavior-contract-and-case-design)
 to apply DRY, MRO, SOLID, dependency direction and injection without a new framework.
 Validate the lint or rewrite itself through
-[positive, negative and regression cases](../standards/testing.md#enforcement-ownership-and-acceptance).
+[positive, negative and regression cases](codemod-rules.md#tests-and-snapshots).
 Keep expected outcomes independent of the implementation. Snapshot agreement and
 fewer lines do not establish preserved behavior or sound architecture.
 

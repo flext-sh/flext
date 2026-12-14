@@ -71,8 +71,10 @@ For mutable values, preserve an independent expected value before the call.
 Identity and content are separate guarantees: a reference to the mutated result
 cannot also serve as proof that its original content was preserved.
 
-Apply architecture principles to the existing contract and owners. They are
-design criteria, not substitutes for behavioral proof:
+Apply [ADR-028 Decision 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)
+and [ADR-014's semantic facade ownership](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+to the existing test contracts and owners. This matrix applies those design
+criteria; it does not replace their ownership or behavioral proof:
 
 | Principle | Concrete application and public proof | Tradeoff to reject |
 | --- | --- | --- |
@@ -440,21 +442,11 @@ pending. A source-level review cannot promote it to passed.
 
 **Validity of a lint or rewrite.**
 [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
-owns this acceptance contract; use the native rule fixtures and existing public
-gate tests rather than a competing analyzer or success-report simulator.
-
-| Case | Required evidence |
-| --- | --- |
-| Genuine violation | Native diagnostic for the intended rule, source location and severity |
-| Lawful near-neighbor | Similar valid input remains accepted without weakening the rule's scope |
-| Repaired false positive or negative | Original triggering input retained as an independent regression |
-| Native automatic fix | Valid output preserves the public contract and relevant effects; the second unchanged-input run is a no-op |
-| Generated/public consumer | Actual collection and execution under the installed configuration, including affected `slow` cases |
-| Native failure | Missing tools, invalid source, malformed reports and process failures retain the owner's blocking outcome |
-
-Native snapshots prove the recorded match or replacement. A refreshed snapshot
-does not prove runtime semantics. A fabricated clean report can exercise a parser
-contract, but cannot establish that a real source tree passed the analyzer.
+owns the contract and the [codemod proof matrix](../guides/codemod-rules.md#tests-and-snapshots)
+owns its procedure. Apply it through native rule fixtures and existing public gate
+tests, without a competing analyzer or success-report simulator. A fabricated
+clean report can exercise a parser contract, but cannot establish that a real
+source tree passed the analyzer.
 
 For example, [Bandit B105](https://bandit.readthedocs.io/en/latest/plugins/b105_hardcoded_password_string.html)
 documents detection of password-like string literals. Its

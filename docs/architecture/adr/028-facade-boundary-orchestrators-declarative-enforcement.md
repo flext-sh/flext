@@ -1,11 +1,11 @@
 # ADR-028 — Facade Boundary: External Libraries, Orchestrators, Declarative Enforcement
 
-<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. Amendment preserves the recorded decisions and their implementation limits. -->
-
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
+
+<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -775,6 +775,40 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases,
        enforced and auto-repaired through `railroad-result.yml` in `make mod`.
 
+**Amendment 2026-12-13 — minimum implementation under CA, DI and SOLID.**
+
+Choose the smallest implementation that preserves the current consumer contract and
+the declared ownership boundaries. Apply SOLID to reasons for change and contracts:
+
+- **SRP:** keep one coherent domain responsibility, not an arbitrary method or class
+  quota. [Martin's formulation](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
+  concerns the people and business function requesting changes.
+- **OCP:** place an extension at the existing boundary required by a current variation;
+  do not build a plugin framework for a presumed future consumer.
+- **LSP:** apply [ADR-014's substitutability contract](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+  to composed facades and every implementation admitted through a port.
+- **ISP:** expose the capability the consumer uses. Avoid a broad protocol that
+  couples unrelated callers, and avoid a protocol per field without a domain reason.
+- **DIP/DI:** the inner policy owns its required port; the existing composition root
+  supplies the concrete dependency. Review construction, annotations, callback
+  contracts and boundary payloads as well as imports. A letter alias alone does not
+  prove dependency inversion.
+
+The [dependency rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+requires inward source dependencies; it does not prescribe a class count or the
+`c/t/p/m/u` layout. Those are FLEXT decisions. The [SOLID principles](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf) and
+[separation of configuration from use](https://martinfowler.com/articles/injection.html)
+explain the design rationale, while this ADR owns the local implementation contract.
+
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) excludes speculative capabilities;
+it does not justify omitting current correctness, isolation or refactoring work.
+Each added abstraction names its current caller and the absent capability it supplies.
+Prefer extending the existing owner over adding a factory, wrapper or framework.
+Judge reductions by preserved behavior, fewer independently maintained decisions and
+measured cost. LOC, clone percentage, class counts and green lints alone cannot prove
+better architecture; compression, moved duplication or removed regression coverage
+do not satisfy this amendment. Existing lint policies, budgets and axioms remain in force.
+
 ### Decision 17
 
  1. **Rope owns the workspace model and its refactorings.** Operator order
@@ -1002,34 +1036,32 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        the offender; repeated work over it is). Execution truth and the correction
        series (M1-M7) live in bead `flext-4psys`.
 
- 3. **Amendment 2026-12-13 — behavioral acceptance of enforcement.** A lint or
-    rewrite is accepted only with the native owner's positive cases, lawful
-    near-neighbor negatives and a regression for each repaired false positive or
-    false negative. Expected diagnostics and behavioral outcomes come from the
-    governing contract, independently of the detector and rewrite. Use the
-    [testing standard's acceptance matrix](../../standards/testing.md#enforcement-ownership-and-acceptance)
-    through the existing native fixtures and public consumer, without another
-    detector, test language or callable registry.
+**Amendment 2026-12-13 — correctness is a precondition of automatic repair.**
 
-    Preserve the public signatures, evaluation order, exception semantics,
-    effects and valid diagnostic metadata required by that contract. A safe
-    native fix produces valid, gate-clean code and is a no-op on a second run
-    with unchanged inputs. An ambiguous correction fails with an actionable
-    diagnostic before effects. Snapshots prove the recorded transformation;
-    they do not establish preserved runtime behavior.
+A generalized fix must establish its admitted semantic domain before publication.
+Record the owning law, resolved identities, applicable locked tool versions and the
+preserved observable contract in the existing rule evidence. A syntactic match is a
+candidate, not proof of equivalence. When a precondition is unproved, retain the
+source and report the reason through the existing receipt; repair the rule at its
+owner rather than forcing the transformation or concealing a false positive.
+The fix mandate applies to correct transformations. It does not authorize changing
+runtime meaning merely to remove a finding. Qualify each rule with the
+[tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
+snapshot agreement and a zero census do not establish behavioral acceptance.
 
-    Qualify the actual public consumer under the installed, frozen configuration.
-    Missing tools, unaudited input, malformed output and swallowed native failures
-    never become a successful gate. Correct an analyzer defect at its native
-    owner; do not conceal it by changing valid consumer behavior, suppressing
-    findings, raising thresholds or inventing a competing detector.
+Qualify the actual public consumer under the installed, frozen configuration.
+Missing tools, unaudited input, malformed output and swallowed native failures
+never become a successful gate. Preserve diagnostic metadata and native failure
+evidence in the existing receipt. Correct an analyzer defect at its native owner;
+do not conceal it by suppressing findings, raising thresholds or inventing a
+competing detector.
 
-    Record owner, selected scope, exact source/version, executed receipt and
-    remaining limits. Changed generated-test, bootstrap and enforcement contracts
-    require their affected `slow` cases in the existing CI contract step through
-    the declared Make selection; fast approval that deselects them is insufficient.
-    Selected acceptance does not establish fleet completion. This amendment is
-    an acceptance requirement, not a claim of completed migration or clean gates.
+Changed generated-test, bootstrap and enforcement contracts require their affected
+`slow` cases in the existing CI contract step through the declared Make selection;
+fast approval that deselects them is insufficient. Record owner, exact candidate,
+selected scope, executed receipt and remaining limits. Selected acceptance does
+not establish fleet completion. These are acceptance requirements, not claims of
+completed migration or clean gates.
 
 ### Decision 19
 
@@ -1290,7 +1322,7 @@ count per project is a gate metric whose budget is a typed configuration key
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
 Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and
-the [test ownership matrix](../../standards/testing.md#enforcement-ownership-and-acceptance).
+the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 
 ## Consequences
 

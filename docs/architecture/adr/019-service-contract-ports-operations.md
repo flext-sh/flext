@@ -1,5 +1,7 @@
 # ADR-019 — Service Contract: Protocol Ports, Explicit Composition Root, Typed Operations
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -273,10 +275,19 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 ## Verification contract
 
-- Every slice: runtime proof through the public API, `make gen` twice with a fixed
-  point, `make fix`, `make fmt`, `make check` and `make tests` (selector-free; the
-  incremental testmon selection is the verb's own), and consumer revalidation before
-  merge.
+- Every slice follows [ADR-037](037-single-check-gate.md). Verify convergence
+  through `make check`, then run `make tests` and confirm that the changed
+  contract ran. Revalidate the consuming project. Keep the original fixed-point
+  requirement even though generation, fixes and formatting are now internal.
+- For each port, name the real caller, the smallest operation it needs and
+  the composition site. Inject the existing implementation there. Never add
+  a second registry or a forwarding class just to satisfy a layer diagram.
+  A domain operation must not resolve its own adapter from shared state.
+- Exercise the same public contract on each real implementation. Compare
+  accepted input, output, error cause and observable side effects. Reject an
+  invalid request before any external write. Check that composing a different
+  adapter requires no change to the use case. A passing type check alone
+  cannot establish those properties. These checks do not promote this ADR.
 - End to end after S5: a service with a port and a real adapter is composed at the root,
   `service_routes` builds a real Typer app, a valid command exits 0 and renders the
   result, an invalid one exits non-zero with the validation cause, `--help` needs no
