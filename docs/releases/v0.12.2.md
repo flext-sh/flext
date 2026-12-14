@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- perf(strict): coordinate lazy exports and native Rope across 31 members (#880)
 - docs: qualify evaluation-sensitive fixes and lint evidence (#873)
 - docs: clarify port admission and Make proof boundaries (#875)
 - docs(testing): clarify strict pytest warning scope (#878)
