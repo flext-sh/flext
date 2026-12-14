@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs: align ADR-032 with the AI Hub foreground runner (#876)
 - docs(testing): qualify minimal contracts and native enforcement (#874)
 - docs: verify MRO rewrite limits and align canonical documentation routes (#872)
 - docs(architecture): qualify facade checks and integrate Core and API contracts (#871)
