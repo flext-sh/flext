@@ -223,6 +223,7 @@ omit = [
   "*/_protocols/*",
 ]
 source = ["src"]
+branch = true
 
 [tool.deptry]
 known_first_party = ["flext"]
@@ -422,6 +423,7 @@ python_files = ["*_test.py", "*_tests.py", "test_*.py"]
 testpaths = ["tests"]
 timeout = 20
 timeout_method = "signal"
+empty_parameter_set_mark = "fail_at_collect"
 
 [tool.ruff]
 extend-exclude = [
@@ -543,6 +545,7 @@ msg = "Use cli.create_app_with_common_params / cli.register_command from flext_c
 combine-as-imports = true
 force-single-line = false
 known-first-party = [
+  "examples",
   "flext",
   "flext_api",
   "flext_auth",
@@ -575,6 +578,9 @@ known-first-party = [
   "flext_target_oracle_wms",
   "flext_tests",
   "flext_web",
+  "scripts",
+  "tests",
+  "worktrees",
 ]
 split-on-trailing-comma = false
 
@@ -620,7 +626,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@89991979edddadf570764e9bcc8b399bfe0fd782",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@a27e405b2be23c850dc86867a378fc76e40f36ab",
   "flext-api",
   "flext-auth",
   "flext-ldif",

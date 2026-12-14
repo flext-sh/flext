@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-10.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -56,7 +56,11 @@ and CI could not tell a forgotten local step from a real defect.
    remains tracked in `flext-7a8hs`.
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
-   `tests-full`).
+   `tests-full`). Here `mod-full` is the internal admission label elected for
+   public `make mod` without `RULES` or `LAWS`, not a public Make target.
+   Preserve that distinction in examples; do not add a compatibility target.
+   The [owning Make template](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/templates/project/base/Makefile.j2)
+   derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
    validation → `make tests` → save (runs `make check` once and records the tree
    receipt) → PR → merge → release deploy.
@@ -67,6 +71,19 @@ and CI could not tell a forgotten local step from a real defect.
 `make check-full` selects the existing `check` owner's `complete` phase only at
 the operator's request. It retains the ordinary `pre-check` and `post-check`
 hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
+
+**Verification scope, 2026-12-13.** `make lints` is the existing read-only
+format, lint and Pyrefly selection for the repository itself; it does not execute
+tests or certify the complete gate set. Record the actual phase, context, scope
+and selected gates with each result. Reuse the existing receipt instead of a
+parallel status document or a new command.
+
+The current same-tree CI proof is distinct from the pending signed-attestation
+target in item 3. Compare the tested tree with the candidate or integrated tree,
+including gitlinks, before asserting equality. A later successful documentation
+build can qualify a documentation-only merge difference; it does not make an
+earlier test run evidence for another tree. Keep each receipt's command, selected
+population, environment and conclusion attached to its own revision.
 
 ## Consequences
 
