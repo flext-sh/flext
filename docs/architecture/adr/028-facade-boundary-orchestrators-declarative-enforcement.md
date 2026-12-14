@@ -5,7 +5,7 @@
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
 
-<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-14.1; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -1045,7 +1045,10 @@ candidate, not proof of equivalence. When a precondition is unproved, retain the
 source and report the reason through the existing receipt; repair the rule at its
 owner rather than forcing the transformation or concealing a false positive.
 The fix mandate applies to correct transformations. It does not authorize changing
-runtime meaning merely to remove a finding. Qualify each rule with the
+runtime meaning merely to remove a finding. This includes the observable order and
+number of evaluations, short-circuiting, failure-message evaluation and exception
+propagation. A single-expression rewrite must preserve those obligations; a shorter
+form cannot justify a different event trace. Qualify each rule with the
 [tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
 snapshot agreement and a zero census do not establish behavioral acceptance.
 
