@@ -1,6 +1,6 @@
 # Testing Standards
 
-<!-- Revision 2026-12-13.1; supersedes 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -67,6 +67,28 @@ A test-supplied payload is allowed to be concrete. A project-owned default is no
 replaced by a test literal. Expected domain behavior comes from the supported
 contract; expected configuration values come from the same typed owner as the
 consumer. Never derive an oracle by calling the operation under test again.
+For mutable values, preserve an independent expected value before the call.
+Identity and content are separate guarantees: a reference to the mutated result
+cannot also serve as proof that its original content was preserved.
+
+Apply [ADR-028 Decision 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)
+and [ADR-014's semantic facade ownership](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+to the existing test contracts and owners. This matrix applies those design
+criteria; it does not replace their ownership or behavioral proof:
+
+| Principle | Concrete application and public proof | Tradeoff to reject |
+| --- | --- | --- |
+| Minimum code | One visible setup, public call and relevant observations; native named parameter rows preserve every distinct scenario | Saving lines by deleting failure, boundary or cleanup coverage |
+| DRY | Share stable setup and domain knowledge through existing `c/t/p/m/u` owners; vary input/output rows when the behavior is shared | Combining unrelated behaviors behind flags, callbacks or a generic dispatcher |
+| MRO | Compose declared facades once and exercise the resolved public operation, including generated bootstrap and supported overrides | Adding bases or forwarding wrappers merely to satisfy shape or line counts |
+| SOLID | Keep each test about one contract; apply that contract to supported implementations through their public interfaces | Asserting private construction or treating structural compatibility as proof of substitutable behavior |
+| Clean Architecture (CA) | Keep dependency direction and domain ownership; verify results through the consumer's public facade | A test-only back-import, copied implementation or infrastructure concern entering the domain |
+| Dependency injection (DI) | Supply the existing declared `p` contract through the public constructor or operation; use bounded real providers | Creating a second container, service locator, mock or adapter merely to make the test pass |
+| YAGNI | Add an abstraction only for demonstrated reuse or a required public boundary; keep a one-use native case table local | A speculative test DSL, callable registry or universal case model |
+
+The same evidence can support several principles. Do not create one fixture,
+engine or checklist per acronym. Preserve explicit differences when cases have
+different lifecycles or failure semantics.
 
 ## Declarative cases and generated inputs
 
@@ -172,6 +194,13 @@ For a member project, replace `flext_infra` with that project's package
 through the production facade; the test-only mixins stay in `_models`,
 `_constants`, `_typings`, `_protocols` and `_utilities`.
 
+New-project generation must compose those auxiliary facades from the declared
+candidate plan even before their directories exist. Reuse the existing scaffold
+templates and classes; do not require a manual directory-creation pass or a second
+bootstrap implementation. Prove the composition by collecting and executing the
+generated public tests from an empty project, followed by an unchanged-input
+generation fixed point. Missing or ambiguous planned owners remain errors.
+
 ## Strong typing
 
 Test code is typed as strictly as production code. `Any`, `object`, `cast`,
@@ -196,6 +225,12 @@ frozen rule keys or claim automatic enforcement of every sentence in a PEP.
 | PEP 604 | Explicit unions where a public contract admits alternatives | Do not widen a failed annotation to conceal invalid cases |
 | PEP 695 | Type parameters and aliases at their existing `t` owner | No test-local alias registry or separate generics framework |
 | PEP 692 | Precise keyword argument typing when the existing boundary requires it | Reuse its declared contract; do not copy a `TypedDict` schema into consumers |
+
+A runtime-checkable protocol checks attribute presence, not call signatures or
+behavior. `TypedDict`/`Unpack` annotations do not enforce runtime rejection of
+unknown keyword arguments. Keep static compatibility checks and public runtime
+validation distinct; invalid input must fail before owned effects when the
+boundary promises that behavior.
 
 `m` constructs and validates values. Annotations consume `p`/`t`; no `m.*`
 annotation, unchecked cast, `Any`, ignore comment or private type is introduced
@@ -303,6 +338,11 @@ Use only the scope supported by the root dispatcher. Keep Testmon state and obta
 the same scope's green check before tests; primary admission does not establish
 complete check acceptance.
 
+Affected generated-test, bootstrap and enforcement contracts marked `slow` need
+explicit selection in the existing CI contract step. Reuse the declared Make
+`TESTS` route and its receipts; fast CI that deselects a regression does not qualify
+it. See the [execution guide](../guides/testing.md#canonical-execution) for scope.
+
 If a canonical verb is missing or broken, repair the dispatcher owner and rerun the same
 canonical command.
 
@@ -312,6 +352,13 @@ Line coverage proves execution of statements. Branch coverage additionally revea
 unvisited outcomes of decisions. Neither proves that an incorrect result would be
 detected. Preserve the same source scope, configuration and toolchain when comparing
 the old and new tests; exclusions and denominator changes must remain visible.
+
+A line-count cap is a quantitative policy, not an architectural diagnosis.
+Record the tool's counted unit, source scope and configured cap. A finding remains
+blocking under that policy, but responsibility, cohesion, duplication and MRO need
+their own evidence before choosing a correction. Moving code into arbitrary
+fragments, adding forwarding layers or raising the cap does not demonstrate a
+better design. Preserve the behavioral scenarios when consolidating real owners.
 
 The existing runner owns coverage execution and reports. Do not add an ad-hoc
 pytest command, second coverage parser, global threshold or omitted path to make a
@@ -393,6 +440,25 @@ Use the existing scope and acceptance records to distinguish authored,
 generated, collected, executed, passed and integrated. Pending runtime proof stays
 pending. A source-level review cannot promote it to passed.
 
+**Validity of a lint or rewrite.**
+[ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
+owns the contract and the [codemod proof matrix](../guides/codemod-rules.md#tests-and-snapshots)
+owns its procedure. Apply it through native rule fixtures and existing public gate
+tests, without a competing analyzer or success-report simulator. A fabricated
+clean report can exercise a parser contract, but cannot establish that a real
+source tree passed the analyzer.
+
+For example, [Bandit B105](https://bandit.readthedocs.io/en/latest/plugins/b105_hardcoded_password_string.html)
+documents detection of password-like string literals. Its
+[1.9.4 source](https://github.com/PyCQA/bandit/blob/92ae8b82fb422a639f0ed8d99e96cea769594e08/bandit/plugins/general_hardcoded_password.py)
+accepts any `ast.Constant` in the dictionary branch, so
+`{"pass_filenames": False}` can be reported as a hardcoded password. The regression
+must preserve this valid boolean and a genuine hardcoded-string positive; correct
+the native predicate instead of rewriting valid input to evade detection.
+Literal synthetic tokens in fixtures are a separate semantic case, not evidence
+that every test credential or every B105 finding is harmless. This example
+documents a validation criterion, not an applied upstream fix or a clean gate.
+
 ## References and revision history
 
 Official references inform these patterns; the locked versions and FLEXT facade
@@ -425,11 +491,18 @@ and PyPI metadata. A newer PyPI release is not authorization to change the lock.
   [PEP 604](https://peps.python.org/pep-0604/),
   [PEP 695](https://peps.python.org/pep-0695/) and
   [PEP 692](https://peps.python.org/pep-0692/).
+- [Python 3.13 runtime-checkable protocols](https://docs.python.org/3.13/library/typing.html#typing.runtime_checkable)
+  — attribute presence does not validate signatures or behavior.
+- [ast-grep rule testing](https://ast-grep.github.io/guide/test-rule.html)
+  — native valid/invalid cases distinguish correct detection, noise and missed violations.
+- [Bandit 1.9.4 release](https://pypi.org/project/bandit/1.9.4/)
+  — version identity for the B105 predicate example; no dependency change is implied.
 
 | Revision | Date | Author | Change |
 | --- | --- | --- | --- |
 | 2026-11-28.2 | 2026-11-28 | Marlon Costa | Previous public-facade, typing and execution standard |
 | 2026-12-13.1 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Declarative behavioral cases, PEP/signature boundaries, strict cleanup, source-to-consumer proof and measurable efficiency; corrected artifact-only fixture ownership |
+| 2026-12-13.2 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Lint validity and independent oracles; practical architecture tradeoffs; planned bootstrap composition and explicit CI execution of affected slow contracts |
 
 ## Related
 

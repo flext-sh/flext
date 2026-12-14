@@ -5,7 +5,7 @@
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -1049,6 +1049,20 @@ runtime meaning merely to remove a finding. Qualify each rule with the
 [tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
 snapshot agreement and a zero census do not establish behavioral acceptance.
 
+Qualify the actual public consumer under the installed, frozen configuration.
+Missing tools, unaudited input, malformed output and swallowed native failures
+never become a successful gate. Preserve diagnostic metadata and native failure
+evidence in the existing receipt. Correct an analyzer defect at its native owner;
+do not conceal it by suppressing findings, raising thresholds or inventing a
+competing detector.
+
+Changed generated-test, bootstrap and enforcement contracts require their affected
+`slow` cases in the existing CI contract step through the declared Make selection;
+fast approval that deselects them is insufficient. Record owner, exact candidate,
+selected scope, executed receipt and remaining limits. Selected acceptance does
+not establish fleet completion. These are acceptance requirements, not claims of
+completed migration or clean gates.
+
 ### Decision 19
 
  1. **Each family owns its Pydantic surface; a model never imports `u`** (operator
@@ -1307,6 +1321,8 @@ count per project is a gate metric whose budget is a typed configuration key
 ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
+Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and
+the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 
 ## Consequences
 
