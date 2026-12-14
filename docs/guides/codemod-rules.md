@@ -2,7 +2,7 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-14.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -584,6 +584,30 @@ shadowed `issubclass` and operand expressions with observable effects:
 [Python evaluates expressions left to right](https://docs.python.org/3.13/reference/expressions.html#evaluation-order),
 whereas rewriting `A in B.__mro__` as `issubclass(B, A)` reverses the operand order.
 Without a proved admissible domain, preserve the original expression.
+
+**Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
+[membership rewrite](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/rules/ast-grep/rules/rewire-test-assert-compare.yml#L1-L40)
+maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
+the call evaluates B before A. A nearby expression with observable effects is a
+required counterexample to the claim that this rewrite always preserves order.
+The pattern alone does not establish that those effects are absent.
+
+The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
+also expects different lazy and eager event sequences for the original assertion
+and the rewritten call. Python evaluates an
+[assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
+only after its condition fails; a call argument is evaluated before the call.
+A test that accepts both traces does not prove unchanged behavior. The runtime
+counterexample must compare each admitted form against the same intended
+observable contract, including the successful path where the message is unused.
+
+The correction belongs to the existing admission and rewrite owner. Preserve the
+required evaluation or establish and test the precise preconditions for an
+equivalent emitted form. Until then, retain the source and report the unproved
+precondition through the existing receipt. This qualification does not disable
+the mandatory unsafe-fix channel or change rule severity, scope or `unfixable`
+policy. The cited source and fixture establish a qualification gap; the complete
+native transformation pipeline was not executed in this documentation review.
 
 Classify a finding against its actual law: language/type requirement, accepted FLEXT
 policy, or tool limitation. A tool diagnostic is evidence, not the specification.
