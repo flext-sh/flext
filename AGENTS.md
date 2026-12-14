@@ -607,8 +607,9 @@ tests change only after real subsystem and cold-bootstrap proof.
 
 **Host admission** ([ADR-032](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb);
 tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
-host every `make` verb runs directly through its canonical recipe (the
-`systemd-run --user` scope was retired by operator order 2026-12-08). Per the
+host agents use `ai-hub run -- COMMAND [ARG...]` for local work, including
+`ai-hub run -- make lints`. FLEXT Infra selects the resource backend. Make
+recipes run directly inside this boundary and keep their admission queue. Per the
 2026-12-10 operator decision "Wait in a queue"
 ([ADR-032 amendment](docs/architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
 which owns the keys; implemented in `flext-bz6n1`, flext-infra #3100), a heavy
