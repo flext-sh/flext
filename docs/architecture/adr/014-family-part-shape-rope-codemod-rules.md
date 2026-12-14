@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -164,6 +164,20 @@ can change the latter without adding `A` to `B`'s MRO. A modernization must reta
 the selected meaning and prove its preconditions before effects. The existing
 [codemod proof procedure](../../guides/codemod-rules.md#tests-and-snapshots) owns
 the positive, counterexample and fixed-point evidence.
+
+**Qualification record, 2026-12-13.** The isolated
+[Infra rule at 7889dc47](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/rules/ast-grep/rules/rewire-mro-membership-to-issubclass.yml)
+with ast-grep 0.51.3 applied four edits to a temporary test module. A second
+scan found zero matches. Direct inheritance stayed true. A registered virtual
+subclass changed from false to true. Two observable operand reads ran in the
+opposite order. A locally bound `issubclass` changed true to false. These
+results disprove general equivalence even at a fixed point. They do not
+establish which cases reach publication through the full pipeline.
+
+At review, require proof of the builtin binding, nominal semantics and
+effect-free operands before admitting this transformation. Retain the
+original expression whenever the owner cannot establish all three. A
+consumer regression must check both the result and the order of effects.
 
 #### Core lazy bootstrap
 

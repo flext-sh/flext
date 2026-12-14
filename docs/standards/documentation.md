@@ -1,6 +1,6 @@
 # Documentation Standards
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -42,9 +42,10 @@ All executable examples use declared root Make verbs. Direct generators, linters
 formatters, type checkers, test runners, and ad-hoc scripts are prohibited. `make help`
 owns the common command grammar; use only declared repository-specific extensions. Do
 not attach undeclared project, file, pattern, action, phase, fix, or changed-only
-selectors. The common `tests` verb discovers the complete applicable inventory and
-executes native incremental selection once with the persistent Testmon database;
-it has no file selector or additional full-suite pass.
+selectors. Inspect `make tests OPTIONS=Y` before publishing an example. The
+[testing guide](../guides/testing.md#canonical-execution) owns the difference
+between default selection, explicit `TESTS` and the separate full suite.
+Record which cases ran. A selected file cannot qualify the whole project.
 
 Documentation hooks reuse the public Infra CLI and the interpreter provisioned by
 Make. They never resolve dependencies or create a second environment during collection.
@@ -114,3 +115,17 @@ rerunning it. Test validation retains the canonical Testmon cache.
 Publication, release, deployment, and activation use only the verbs declared by
 `make help`. A built site or local green run is not deployed evidence; the integrated
 runtime must be validated separately.
+
+For a project index in Notion, link the maintained source and the exact
+revision checked. Keep only the decision, consequence, open question and
+evidence in the index. Reuse a relation or a synchronized block for other
+views. A synchronized block shares content inside Notion. It does not track
+an upstream repository.
+
+When an official copy is necessary, give it one owner and record repository,
+path, source commit, review date and verification result. On a relevant
+merge, compare the source at both revisions, refresh that copy once and
+check its incoming links. A renamed path requires a new target. A missing
+source or failed comparison leaves the copy pending verification. Preserve
+dated evidence against the original revision. Do not export private notes
+or project-specific access details into the public source.
