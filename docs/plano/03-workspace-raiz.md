@@ -30,6 +30,10 @@ Scope: the root repository, gitlinks, root gates, docs and release. Laws:
   flext#842 (P1).
 - Release: v0.12.4 (infra#3203) awaits landing; the release stamp re-records only the
   root version (P1).
+- Locks advanced locally: `make upg` in `~/flext` succeeded on 2026-12-13 (pyrefly 1.5.2,
+  pydantic-settings 2.16.4, fastapi 0.165.1, cyclopts 5.7.0, regex 2026.12.2; every
+  governed `uv.lock` agrees on shared Git SHAs). The new root locks are uncommitted
+  pending a lane and PR (P1).
 - ADR-039 owned process boundary: the capability-ladder implementation remains (P3).
 - Root packaged data: the ADR is still missing (P3).
 - Delete the duplicate branch `docs/derivation-caches-guide-20261212` (#852
