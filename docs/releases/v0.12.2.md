@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs: verify MRO rewrite limits and align canonical documentation routes (#872)
 - docs(architecture): qualify facade checks and integrate Core and API contracts (#871)
 - docs(architecture): qualify minimal code and lint correctness (#870)
 - docs(testing): define strict declarative public-contract standards (#869)
