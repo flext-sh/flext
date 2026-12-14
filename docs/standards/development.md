@@ -1,6 +1,6 @@
 # Development Standards
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -61,6 +61,23 @@ nonzero exit caused by missing dependencies is inconclusive. Ruff
 type. Neither measures coupling, duplication or substitutability. For AST
 rules use the owner's staged positive and negative fixtures. Report skipped
 gates separately and retain runtime tests for claims about behavior.
+
+Distinguish rule configuration, scope election, execution and behavioral acceptance.
+Ruff `select=ALL` combines with ignores, per-file policy and exclusions. The current
+Pyrefly policy includes the declared generic-facade `bad-override` axiom; a green
+check and an `@override` decorator therefore do not certify all substitution
+contracts. Preserve those axioms at their typed owner and qualify changes with the
+locked checker, a real rejection case and the affected public consumers. The
+[tooling owner](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/tooling.yaml#L343-L452)
+records the policy examined in this review.
+
+A runtime-checkable protocol establishes member presence, not signature or return
+compatibility. Reuse the checker and real adapter behavior tests instead of adding
+a second reflective validator. Likewise, Python method lookup, Pydantic effective
+configuration and generated publication require their own observations; follow the
+[Pydantic composition guide](../guides/using-pydantic.md#mro-nesting-and-generic-specialization).
+Catalog ownership and a passing snapshot establish neither complete architecture
+conformance nor the semantic safety of an automatic fix.
 
 ## Configuration and types
 
