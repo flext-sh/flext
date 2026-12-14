@@ -38,7 +38,7 @@ projects that catalog; this guide records the invariants every declared verb kee
 ## Discover commands
 
 ```bash
-make help
+ai-hub run -- make help
 ```
 
 Help is available before provisioning. It lists the operations and named inputs
@@ -138,10 +138,11 @@ declared phase. When structural
 modification is required, invoke `make mod` after setup and before primary admission
 with a `LAWS` or `RULES` selection declared by its registry. It publishes the
 dependent projections required by its own change.
-Run `make upg` only when dependency resolution needs to change, then `make setup`
-to install that resolution and resume the cycle. Mutation and documentation
-generation finish before final runtime and test proof. `make build` packages an
-artifact when the active acceptance requires it; it does not replace runtime proof.
+Run `ai-hub run -- make upg` only when dependency resolution needs to change,
+then `make setup` to install that resolution and resume the cycle. Mutation and
+documentation generation finish before final runtime and test proof. `make build`
+packages an artifact when the active acceptance requires it. Runtime proof is
+still required.
 Each standard verb executes its declared operation directly. `CHECK_PHASE` selects
 the verification phase declared by the typed workflow; convergence follows the
 invocation context. It does not select another operation. Domain commands retain
@@ -494,7 +495,7 @@ The typed report retains the requested inventory and explicitly records pending
 applicability. Later gates elect their applicability after the prerequisites finish;
 that planning cannot delay the initial lint/type diagnostics or imply approval.
 
-Use `make check-full` for explicitly required remaining gates. Outside
+Use `ai-hub run -- make check-full` for explicitly required remaining gates. Outside
 the commit-hook context, that phase then requires the read-only projection verdict
 (`codegen conform --mode check`) and documentation validation and audit. Under
 `CI=Y`, complete checking retains the CI gate partition; it does not run every

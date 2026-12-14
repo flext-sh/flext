@@ -37,7 +37,7 @@ through a normalized RFC representation.
 ## Quick start
 
 ```bash
-pip install flext-ldif
+ai-hub run -- pip install flext-ldif
 ```
 
 ```python
