@@ -769,20 +769,17 @@ rule of the facade letter structure is completed as follows.
   - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
   - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
     test-runner capability (`TestRunner`).
-- **Cross-package holders.** flext-tests composes `c.Infra.Pytest`,
-  `t.Infra.Pytest` and `u.Infra.Pytest` by facade path. Those holders move in
-  one coordinated cutover with that rename: flext-tests rewires to the
-  test-runner capability in the same cycle, through the Decision 7 window. Until
-  that cutover the pytest holders stay composed, and `c`, `t` and `u` still load
-  pytest.
-- **Status.** flext-infra applies this to the syntax tree and to Testmon. A fresh
-  `c`, `t`, `p` or `m` import loads no libcst, and `u` loads no Testmon. The
-  census of the `Cst` readers (the flext workspace members and ai-hub) found
-  none outside flext-infra, so its window has no external reader to carry.
-  `u` still loads libcst through the engine modules that import it directly,
-  which is the deprecated route that engine-map D2 (`ban-engine-libcst`) retires.
-  `u` also loads rope and GitPython through its adapters. Those loads, and the
-  pytest cutover, remain open.
+- **Cross-package holders (2026-12-14).** The generated root export
+  `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
+  decorators and constants there. Its type holder inherits
+  `t.Infra.TestRunner`. A type alias resolves through the package when
+  Python evaluates its value. The pytest plugin remains an installed entry
+  point outside the utilities MRO.
+- **Runtime evidence.** Fresh processes importing each of `c`, `t`, `p`,
+  `m` and `u` in flext-infra and ai-hub loaded no pytest, LibCST, Rope
+  or GitPython. Accessing `t.Infra.TestRunner.Config.__value__` returned
+  pytest's own class. The module-count budget and integrated qualification
+  remain open under `flext-sfy14` and `flext-qhekj`.
 
 ##### Structure of every facade letter (amended 2026-11-12)
 

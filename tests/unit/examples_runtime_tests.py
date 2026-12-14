@@ -18,6 +18,7 @@ from examples import (
 )
 from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
 
+import flext_infra
 from flext_cli import cli
 from flext_ldif import FlextLdif
 from tests import c, m, p, tm, u
@@ -31,7 +32,7 @@ class TestsFlextRootExamplesRuntime:
         """Runtime behavior, including a failure path."""
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "files",
             [
                 (),
