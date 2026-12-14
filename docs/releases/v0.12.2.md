@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs: clarify port admission and Make proof boundaries (#875)
 - docs(testing): clarify strict pytest warning scope (#878)
 - docs(codemod): verify behavior after native publication (#877)
 - docs: align ADR-032 with the AI Hub foreground runner (#876)
