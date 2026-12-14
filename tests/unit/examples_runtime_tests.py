@@ -11,16 +11,16 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import pytest
-
-import flext_infra
 from examples import (
     FlextRootAclProcessingExample,
     FlextRootAdvancedProcessingExample,
     FlextRootCompleteWorkflowExample,
 )
+from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
+
+import flext_infra
 from flext_cli import cli
 from flext_ldif import FlextLdif
-from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
 from tests import c, m, p, tm, u
 from tests.infra import TestsFlextRootTypes
 
