@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.4; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -173,6 +173,16 @@ subclass changed from false to true. Two observable operand reads ran in the
 opposite order. A locally bound `issubclass` changed true to false. These
 results disprove general equivalence even at a fixed point. They do not
 establish which cases reach publication through the full pipeline.
+
+**Publication probe, 2026-12-13.** With the
+[Infra staging change](https://github.com/flext-sh/flext-infra/commit/184a9ab87d1d537562b477b7a3f7b0e91ac7084b),
+`FlextInfraModGateEngine.scan` applied both selected rules to disposable
+test modules. Executing the written files reproduced all three divergences
+above. The export control removed only `m` from `__all__` and retained `A`.
+A read-only rescan reported zero findings across both rules. This establishes
+a risk at the public scan boundary. The separate `make mod` preview on the
+control exited 137 after relocating temporary storage. End-to-end publication
+and adoption by consumers remain unverified.
 
 At review, require proof of the builtin binding, nominal semantics and
 effect-free operands before admitting this transformation. Retain the
