@@ -8,6 +8,7 @@
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
+  - [Production usage and method visibility](#production-usage-and-method-visibility)
   - [Derivation caches](#derivation-caches)
 - [ast-grep rules](#ast-grep-rules)
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
@@ -129,6 +130,27 @@ executable's bytes, every byte of the staged ruleset (configuration, rule bundle
 utilities), the source's path and its content. An unchanged rescan therefore starts
 no scanner, and an edit rescans only the edited sources, in one invocation; the run
 logs `ast-grep-scan: cache hit=<n> miss=<n>` for each ruleset.
+
+### Production usage and method visibility
+
+Run `ai-hub run -- make mod RULES=callback:production-usage` from a project or
+the workspace root. The workspace coordinator visits governed repositories in
+dependency order. Inspect without publishing with
+`ai-hub run -- flext-infra refactor mod --repository-root . --rule callback:production-usage --dry-run`.
+A dry run that proposes edits exits unsuccessfully.
+
+The callback uses Rope occurrences to connect declarations to callers. It
+retains runtime entry points, distinguishes annotations from executable reads
+and follows dependencies through cycles. A test alone cannot establish
+production use. The callback removes an obsolete test only when it can isolate
+the operation under test. It checks local renames against Rope's changes and
+prunes imports that lose their final consumer.
+
+Each planning pass reports removals, privatizations, preserved declarations,
+unresolved locations and elapsed seconds. An unresolved location blocks its
+unsafe edit. Zero changes on the verification pass proves convergence for
+that selection. Review unresolved locations separately and exercise the
+affected public entry points before publishing.
 
 ### Derivation caches
 
