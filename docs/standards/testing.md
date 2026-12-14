@@ -48,14 +48,14 @@ Start with the real consumer and the observed, supported contract. Record the
 following information in the existing test, scenario data or owning documentation;
 do not create a second registry of public methods.
 
-| Contract dimension | Required observation | Typical case families |
-| --- | --- | --- |
-| Input | Values accepted or rejected at the public boundary | Empty, minimum, maximum, malformed, missing, duplicated |
-| Output | Complete relevant value, shape and native type | Normal result, falsey success, ordering, multiplicity |
-| Failure | Public failure category and meaningful diagnostic | Invalid input, unavailable real provider, failed filesystem effect |
-| Effects | Created, changed or removed owned resources | Expected artifact content, unchanged caller input, untouched external paths |
-| Lifecycle | Observable state after normal and exceptional exit | Repeated call, cleanup after failure, reusable resource, idempotent cleanup |
-| Configuration | The consumer uses the elected typed inputs | Alternate valid values, generated output consumed with those values |
+| Contract dimension | Required observation                               | Typical case families                                                       |
+| ------------------ | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| Input              | Values accepted or rejected at the public boundary | Empty, minimum, maximum, malformed, missing, duplicated                     |
+| Output             | Complete relevant value, shape and native type     | Normal result, falsey success, ordering, multiplicity                       |
+| Failure            | Public failure category and meaningful diagnostic  | Invalid input, unavailable real provider, failed filesystem effect          |
+| Effects            | Created, changed or removed owned resources        | Expected artifact content, unchanged caller input, untouched external paths |
+| Lifecycle          | Observable state after normal and exceptional exit | Repeated call, cleanup after failure, reusable resource, idempotent cleanup |
+| Configuration      | The consumer uses the elected typed inputs         | Alternate valid values, generated output consumed with those values         |
 
 One test body owns one behavior. Parametrize inputs whose preparation, public call
 and expected observation are the same. Keep separate tests when a different
@@ -76,15 +76,15 @@ and [ADR-014's semantic facade ownership](../architecture/adr/014-family-part-sh
 to the existing test contracts and owners. This matrix applies those design
 criteria; it does not replace their ownership or behavioral proof:
 
-| Principle | Concrete application and public proof | Tradeoff to reject |
-| --- | --- | --- |
-| Minimum code | One visible setup, public call and relevant observations; native named parameter rows preserve every distinct scenario | Saving lines by deleting failure, boundary or cleanup coverage |
-| DRY | Share stable setup and domain knowledge through existing `c/t/p/m/u` owners; vary input/output rows when the behavior is shared | Combining unrelated behaviors behind flags, callbacks or a generic dispatcher |
-| MRO | Compose declared facades once and exercise the resolved public operation, including generated bootstrap and supported overrides | Adding bases or forwarding wrappers merely to satisfy shape or line counts |
-| SOLID | Keep each test about one contract; apply that contract to supported implementations through their public interfaces | Asserting private construction or treating structural compatibility as proof of substitutable behavior |
-| Clean Architecture (CA) | Keep dependency direction and domain ownership; verify results through the consumer's public facade | A test-only back-import, copied implementation or infrastructure concern entering the domain |
-| Dependency injection (DI) | Supply the existing declared `p` contract through the public constructor or operation; use bounded real providers | Creating a second container, service locator, mock or adapter merely to make the test pass |
-| YAGNI | Add an abstraction only for demonstrated reuse or a required public boundary; keep a one-use native case table local | A speculative test DSL, callable registry or universal case model |
+| Principle                 | Concrete application and public proof                                                                                           | Tradeoff to reject                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Minimum code              | One visible setup, public call and relevant observations; native named parameter rows preserve every distinct scenario          | Saving lines by deleting failure, boundary or cleanup coverage                                         |
+| DRY                       | Share stable setup and domain knowledge through existing `c/t/p/m/u` owners; vary input/output rows when the behavior is shared | Combining unrelated behaviors behind flags, callbacks or a generic dispatcher                          |
+| MRO                       | Compose declared facades once and exercise the resolved public operation, including generated bootstrap and supported overrides | Adding bases or forwarding wrappers merely to satisfy shape or line counts                             |
+| SOLID                     | Keep each test about one contract; apply that contract to supported implementations through their public interfaces             | Asserting private construction or treating structural compatibility as proof of substitutable behavior |
+| Clean Architecture (CA)   | Keep dependency direction and domain ownership; verify results through the consumer's public facade                             | A test-only back-import, copied implementation or infrastructure concern entering the domain           |
+| Dependency injection (DI) | Supply the existing declared `p` contract through the public constructor or operation; use bounded real providers               | Creating a second container, service locator, mock or adapter merely to make the test pass             |
+| YAGNI                     | Add an abstraction only for demonstrated reuse or a required public boundary; keep a one-use native case table local            | A speculative test DSL, callable registry or universal case model                                      |
 
 The same evidence can support several principles. Do not create one fixture,
 engine or checklist per acronym. Preserve explicit differences when cases have
@@ -120,13 +120,13 @@ Use property tests when a supported invariant covers a meaningful input domain.
 Keep explicit regression examples alongside them. The following are candidates,
 not universal properties of every FLEXT API:
 
-| Property | Valid only when the public contract promises | Independent observation |
-| --- | --- | --- |
-| Round trip | Supported serialization preserves the represented value | Known examples plus equality after the round trip |
-| Idempotence | Repeating an operation is safe and preserves the final state | Same public result and no additional owned effects |
-| Non-mutation | An input is borrowed without modification | Compare the original public value before and after |
-| Preservation | Order, multiplicity or identity is guaranteed | Compare the promised property, not an internal representation |
-| State transitions | Operations have supported sequences and invariants | Query public state after each action against an independent model |
+| Property          | Valid only when the public contract promises                 | Independent observation                                           |
+| ----------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Round trip        | Supported serialization preserves the represented value      | Known examples plus equality after the round trip                 |
+| Idempotence       | Repeating an operation is safe and preserves the final state | Same public result and no additional owned effects                |
+| Non-mutation      | An input is borrowed without modification                    | Compare the original public value before and after                |
+| Preservation      | Order, multiplicity or identity is guaranteed                | Compare the promised property, not an internal representation     |
+| State transitions | Operations have supported sequences and invariants           | Query public state after each action against an independent model |
 
 Hypothesis is an upstream option for those domains, not an attested new FLEXT
 capability in this revision. Reuse an existing supported integration when present;
@@ -217,14 +217,14 @@ Tests use the repository's Python 3.13 floor and the existing typing owners.
 Ruff and Pyrefly enforce their declared policies; this document does not change
 frozen rule keys or claim automatic enforcement of every sentence in a PEP.
 
-| Standard | Application in tests and generated contracts | Boundary |
-| --- | --- | --- |
-| PEP 544 | Structural callable/service contracts through `p.Tests` and the public `p` surface | A runtime-checkable protocol is not proof of behavioral correctness |
-| PEP 561 | Preserve the package's declared typing distribution and `py.typed` artifacts | Installed consumer checks must use the actual distributed declarations |
-| PEP 585 | Native parameterized containers with their real mutability and arity | Do not replace domain types with untyped or generic compatibility wrappers |
-| PEP 604 | Explicit unions where a public contract admits alternatives | Do not widen a failed annotation to conceal invalid cases |
-| PEP 695 | Type parameters and aliases at their existing `t` owner | No test-local alias registry or separate generics framework |
-| PEP 692 | Precise keyword argument typing when the existing boundary requires it | Reuse its declared contract; do not copy a `TypedDict` schema into consumers |
+| Standard | Application in tests and generated contracts                                       | Boundary                                                                     |
+| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| PEP 544  | Structural callable/service contracts through `p.Tests` and the public `p` surface | A runtime-checkable protocol is not proof of behavioral correctness          |
+| PEP 561  | Preserve the package's declared typing distribution and `py.typed` artifacts       | Installed consumer checks must use the actual distributed declarations       |
+| PEP 585  | Native parameterized containers with their real mutability and arity               | Do not replace domain types with untyped or generic compatibility wrappers   |
+| PEP 604  | Explicit unions where a public contract admits alternatives                        | Do not widen a failed annotation to conceal invalid cases                    |
+| PEP 695  | Type parameters and aliases at their existing `t` owner                            | No test-local alias registry or separate generics framework                  |
+| PEP 692  | Precise keyword argument typing when the existing boundary requires it             | Reuse its declared contract; do not copy a `TypedDict` schema into consumers |
 
 A runtime-checkable protocol checks attribute presence, not call signatures or
 behavior. `TypedDict`/`Unpack` annotations do not enforce runtime rejection of
@@ -382,15 +382,15 @@ inconclusive mutations, analyze equivalent mutants, and measure its execution co
 Do not add a whole-fleet mutation run or a new schedule without its declared owner
 and the required authorization.
 
-| Measure | Required comparison | Insufficient evidence |
-| --- | --- | --- |
-| Test code | Body duplication and authored lines for the same protected behaviors | A shorter test that drops error or cleanup cases |
-| Behavioral reach | Named contracts, boundaries, errors and effects | More rows that repeat the same observation |
-| Coverage | Statements and branches for the same source inventory | A percentage after excluding difficult code |
-| Assertion strength | Relevant defects detected; mutation pilot if adopted | Lines executed without checking their result |
-| Runtime cost | Collection, setup, call, teardown and full invocation duration | Timing only the test body |
-| Resource cost | Worker/process count, peak memory and CI duration | Assuming `-n auto` is always cheaper |
-| Incremental reuse | Native Testmon selection and its complete accounting | Reporting a cache hit as executed tests |
+| Measure            | Required comparison                                                  | Insufficient evidence                            |
+| ------------------ | -------------------------------------------------------------------- | ------------------------------------------------ |
+| Test code          | Body duplication and authored lines for the same protected behaviors | A shorter test that drops error or cleanup cases |
+| Behavioral reach   | Named contracts, boundaries, errors and effects                      | More rows that repeat the same observation       |
+| Coverage           | Statements and branches for the same source inventory                | A percentage after excluding difficult code      |
+| Assertion strength | Relevant defects detected; mutation pilot if adopted                 | Lines executed without checking their result     |
+| Runtime cost       | Collection, setup, call, teardown and full invocation duration       | Timing only the test body                        |
+| Resource cost      | Worker/process count, peak memory and CI duration                    | Assuming `-n auto` is always cheaper             |
+| Incremental reuse  | Native Testmon selection and its complete accounting                 | Reporting a cache hit as executed tests          |
 
 Profile the existing slow phase before changing concurrency or fixture scope.
 Each xdist worker collects tests and may duplicate session setup. Reuse the typed
@@ -424,20 +424,20 @@ The complete change follows **source → projection → real consumer → fixed 
 This matrix separates current owners from this revision's acceptance requirements.
 It is not a claim that every repository has completed the migration.
 
-| Requirement | Canonical owner | Evidence/status required |
-| --- | --- | --- |
-| Direct public test imports | Infra `ban-test-own-private-import` for the package under test; `ban-private-import` for other packages | Reject direct private-module imports; verify the changed catalog and consumer scan |
-| Dynamic private imports | Infra `ban-test-private-access` for `import_module` in its declared scope | Existing rule owner; verify the dynamic consumer path independently of static imports |
-| Private attribute access | Ruff `SLF001` under the typed path policy and existing Infra `ban-test-private-access` | Preserve the current analyzer scopes; do not add a competing rule or weaken enforcement |
-| Matcher assertions | `flext-tests` `tm`; Infra `rewire-test-assert-*` | Existing public matcher contract and migration owner; no competing matcher or bare-assert policy |
-| Declarative scaffold | Infra project test templates | Seed uses public namespace and native named parameters; generated consumer execution remains required |
-| Empty case tables | Infra pytest configuration projection | `fail_at_collect` must be published and consumed; an edited source file alone is not activation |
-| Strict warnings and collection | Existing pytest policy, enforcement plugin and runner | Preserve native diagnostics, selection accounting and teardown errors; confirm the elected installed policy |
-| File cleanup | `flext-tests` public `tf` lifecycle | Public tests for validation before effects, normal/error cleanup, symlinks, retry after a reported failure and idempotence |
-| Property generation | Existing facade/library ownership | Proposed where a supported invariant needs generated domains; no new integration is attested here |
-| Signature skeletons | Existing declaration/protocol and scaffold owners | Proposed extension where needed; preserve call signatures and leave missing behavioral expectations explicitly unimplemented |
-| Mutation assessment | Existing validation owner, if a pilot is adopted | Proposed; no gate, schedule or score claimed |
-| Fleet propagation | Infra conformance and root documentation sources | Each consumer needs its own generation, runtime and gate evidence; no sampled fleet completion |
+| Requirement                    | Canonical owner                                                                                         | Evidence/status required                                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Direct public test imports     | Infra `ban-test-own-private-import` for the package under test; `ban-private-import` for other packages | Reject direct private-module imports; verify the changed catalog and consumer scan                                           |
+| Dynamic private imports        | Infra `ban-test-private-access` for `import_module` in its declared scope                               | Existing rule owner; verify the dynamic consumer path independently of static imports                                        |
+| Private attribute access       | Ruff `SLF001` under the typed path policy and existing Infra `ban-test-private-access`                  | Preserve the current analyzer scopes; do not add a competing rule or weaken enforcement                                      |
+| Matcher assertions             | `flext-tests` `tm`; Infra `rewire-test-assert-*`                                                        | Existing public matcher contract and migration owner; no competing matcher or bare-assert policy                             |
+| Declarative scaffold           | Infra project test templates                                                                            | Seed uses public namespace and native named parameters; generated consumer execution remains required                        |
+| Empty case tables              | Infra pytest configuration projection                                                                   | `fail_at_collect` must be published and consumed; an edited source file alone is not activation                              |
+| Strict warnings and collection | Existing pytest policy, enforcement plugin and runner                                                   | Preserve native diagnostics, selection accounting and teardown errors; confirm the elected installed policy                  |
+| File cleanup                   | `flext-tests` public `tf` lifecycle                                                                     | Public tests for validation before effects, normal/error cleanup, symlinks, retry after a reported failure and idempotence   |
+| Property generation            | Existing facade/library ownership                                                                       | Proposed where a supported invariant needs generated domains; no new integration is attested here                            |
+| Signature skeletons            | Existing declaration/protocol and scaffold owners                                                       | Proposed extension where needed; preserve call signatures and leave missing behavioral expectations explicitly unimplemented |
+| Mutation assessment            | Existing validation owner, if a pilot is adopted                                                        | Proposed; no gate, schedule or score claimed                                                                                 |
+| Fleet propagation              | Infra conformance and root documentation sources                                                        | Each consumer needs its own generation, runtime and gate evidence; no sampled fleet completion                               |
 
 Use the existing scope and acceptance records to distinguish authored,
 generated, collected, executed, passed and integrated. Pending runtime proof stays
@@ -501,12 +501,12 @@ and PyPI metadata. A newer PyPI release is not authorization to change the lock.
 - [Bandit 1.9.4 release](https://pypi.org/project/bandit/1.9.4/)
   — version identity for the B105 predicate example; no dependency change is implied.
 
-| Revision | Date | Author | Change |
-| --- | --- | --- | --- |
-| 2026-11-28.2 | 2026-11-28 | Marlon Costa | Previous public-facade, typing and execution standard |
-| 2026-12-13.1 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Declarative behavioral cases, PEP/signature boundaries, strict cleanup, source-to-consumer proof and measurable efficiency; corrected artifact-only fixture ownership |
-| 2026-12-13.2 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Lint validity and independent oracles; practical architecture tradeoffs; planned bootstrap composition and explicit CI execution of affected slow contracts |
-| 2026-12-13.3 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Clarify strict pytest warning failures and preserve native diagnostics, severities and verdicts for other gates |
+| Revision     | Date       | Author                                          | Change                                                                                                                                                                |
+| ------------ | ---------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-28.2 | 2026-11-28 | Marlon Costa                                    | Previous public-facade, typing and execution standard                                                                                                                 |
+| 2026-12-13.1 | 2026-12-13 | Marlon Costa · <marlon.costa@datacosmos.com.br> | Declarative behavioral cases, PEP/signature boundaries, strict cleanup, source-to-consumer proof and measurable efficiency; corrected artifact-only fixture ownership |
+| 2026-12-13.2 | 2026-12-13 | Marlon Costa · <marlon.costa@datacosmos.com.br> | Lint validity and independent oracles; practical architecture tradeoffs; planned bootstrap composition and explicit CI execution of affected slow contracts           |
+| 2026-12-13.3 | 2026-12-13 | Marlon Costa · <marlon.costa@datacosmos.com.br> | Clarify strict pytest warning failures and preserve native diagnostics, severities and verdicts for other gates                                                       |
 
 ## Related
 

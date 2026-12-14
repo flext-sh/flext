@@ -158,12 +158,13 @@ requires pytest 9.1.1 or newer. Regenerate the managed pytest table with
   The collection barrier records warning events and blocks dispatch on findings.
 - Record collected, selected, passed, skipped and deselected counts separately.
   Verify the intended regression appears in the receipt. An incremental pass
-  covers only the selected tests. Use `make tests-full` for full qualification.
+  covers only the selected tests.
+  Use `ai-hub run -- make tests-full` for full qualification.
 
 Run tests only through the selected repository's Make dispatcher:
 
 ```bash
-make tests
+ai-hub run -- make tests
 ```
 
 `make tests` discovers the complete applicable inventory and executes native
@@ -193,7 +194,7 @@ explains how those reads affect incremental selection.
 For an explicitly requested complete execution, use:
 
 ```bash
-make tests-full
+ai-hub run -- make tests-full
 ```
 
 `make tests-full` executes the complete applicable population once without a
@@ -210,8 +211,8 @@ exist only under the harness that provides them. That harness runs them through
 the same runner:
 
 ```bash
-make tests-harness
-make tests-harness MARKER=docker
+ai-hub run -- make tests-harness
+ai-hub run -- make tests-harness MARKER=docker
 ```
 
 `make tests-harness` selects only the harness gate markers, through the
@@ -240,8 +241,8 @@ generated consumer where the producer changed. A fast approval receipt with
 those cases deselected is not acceptance. Full-suite qualification remains
 separate when required by the declared scope.
 
-The fast `GLOBAL_INCREMENTAL` CI mode deselects `slow` and the configured external-gate markers,
-including Docker and remote services. Default local `make tests`, without an
+The fast `GLOBAL_INCREMENTAL` CI mode deselects `slow` and the configured external-gate
+markers, including Docker and remote services. Default local `make tests`, without an
 explicit `TESTS` selection, also deselects `slow`;
 its external-gate applicability remains with the same runner owner.
 `make tests-full` retains applicable `slow` items; harness gates keep their
@@ -298,7 +299,7 @@ lint, type, coverage, or post-merge proof.
 Run the complete verification phase through the same dispatcher:
 
 ```bash
-make check CHECK_PHASE=complete
+ai-hub run -- make check CHECK_PHASE=complete
 ```
 
 Bare `make check` selects the primary prerequisites. The complete phase retains
@@ -333,7 +334,7 @@ Member copies of this guide are generated projections. Change this root source a
 regenerate from the workspace root:
 
 ```bash
-make check
+ai-hub run -- make check
 ```
 
 Do not edit a member projection by hand.

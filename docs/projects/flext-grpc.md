@@ -37,7 +37,7 @@ High-Performance gRPC Services".
 ## Quick start
 
 ```bash
-pip install flext-grpc
+ai-hub run -- pip install flext-grpc
 ```
 
 ```python

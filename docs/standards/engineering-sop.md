@@ -222,9 +222,9 @@ once; cross-lane concurrency is owned by the host admission queue.
 1. **Scope and lane.** One Bead claimed, lane declared, integration tip absorbed.
 
     ```bash
-    git fetch origin 0.12.0-dev
-    git merge --no-ff origin/0.12.0-dev
-    git merge-base --is-ancestor origin/0.12.0-dev HEAD
+    ai-hub run -- git fetch origin 0.12.0-dev
+    ai-hub run -- git merge --no-ff origin/0.12.0-dev
+    ai-hub run -- git merge-base --is-ancestor origin/0.12.0-dev HEAD
     ```
 
 2. **Reuse.** The Bead records the search across the project and earlier layers, the
