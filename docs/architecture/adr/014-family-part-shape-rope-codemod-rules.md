@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.4; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -173,6 +173,16 @@ subclass changed from false to true. Two observable operand reads ran in the
 opposite order. A locally bound `issubclass` changed true to false. These
 results disprove general equivalence even at a fixed point. They do not
 establish which cases reach publication through the full pipeline.
+
+**Publication probe, 2026-12-13.** With the
+[Infra staging change](https://github.com/flext-sh/flext-infra/commit/184a9ab87d1d537562b477b7a3f7b0e91ac7084b),
+`FlextInfraModGateEngine.scan` applied both selected rules to disposable
+test modules. Executing the written files reproduced all three divergences
+above. The export control removed only `m` from `__all__` and retained `A`.
+A read-only rescan reported zero findings across both rules. This establishes
+a risk at the public scan boundary. The separate `make mod` preview on the
+control exited 137 after relocating temporary storage. End-to-end publication
+and adoption by consumers remain unverified.
 
 At review, require proof of the builtin binding, nominal semantics and
 effect-free operands before admitting this transformation. Retain the
@@ -369,6 +379,25 @@ evidence, not published authority.
   active; `make tests` stays green through the canonical testmon cache.
 - `make gen` proves the generation fixed point after any export-affecting move; zero
   residue (no `.bak`, no orphan files) remains in the tree.
+
+**Amendment 2026-12-13.** Semantic rewiring also satisfies
+[ADR-028 Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)'s
+behavioral acceptance contract through the current
+[Make lifecycle](../../guides/make-commands.md#operation-ownership); the earlier
+verb names above retain their historical meaning.
+Exercise the resulting public facade with its declared call signatures and
+parameters, including lawful neighboring cases that must remain unchanged.
+Prove preserved consumer behavior, intended MRO resolution and dependency direction;
+a clean generated tree or snapshot alone does not establish these properties.
+
+New-project bootstrap composes the auxiliary facades already declared in the
+generation plan before their directories exist. Planned roots use the same
+templates, classes and composition owner as existing roots; disk existence must
+not silently omit their MRO. Missing or ambiguous declarations still fail before
+publication. The public generated consumer must collect and execute from an empty
+project, then converge without changes on repeated generation. Select these
+affected `slow` contracts explicitly in the existing CI step, as required by the
+[testing guide](../../guides/testing.md#canonical-execution).
 
 ## References
 

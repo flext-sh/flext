@@ -2,6 +2,15 @@
 
 <!-- Revision 2026-12-12.1; supersedes 2026-12-10.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
+> **Local agent execution (flext-mwwvj).** Run local commands through
+> `ai-hub run -- COMMAND [ARG...]`, including `ai-hub run -- make lints`.
+> The installed AI Hub delegates to `flext-infra run` in the same environment
+> ([FLEXT Infra #3248](https://github.com/flext-sh/flext-infra/pull/3248)).
+> The runner applies the configured CPU and memory budget to the command tree
+> on Linux with a usable user scope. Without a resource backend it warns and
+> executes once. This leaves admission, CI and the internal Make recipes
+> unchanged. The retirement below concerns the Make wrapper.
+>
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a

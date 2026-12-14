@@ -2,7 +2,7 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -559,17 +559,21 @@ FLEXT-owned CPython AST and LibCST interpretation are being retired separately.
 Use the existing rule fixtures and evidence record. The authoring and review contract
 is [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18).
 Include each applicable row below; explain an inapplicable row in the same record.
+A native analyzer without an automatic fix still proves diagnostic, non-match
+and failure behavior; explain why edit-only rows do not apply.
 
-| Proof | Required observation |
-| --- | --- |
-| Intended match | A valid Python input violates the named law; the expected edit repairs that law. |
-| Output syntax | Every admitted valid input produces valid Python after repair, including commas, comments, multiline forms and multiple edits. Malformed parser-boundary cases remain explicitly separate. |
-| Native-route parity | The locked fixture/snapshot verifier and the actual scan/apply route agree on edits and replacement ranges. Compare their native outputs before blaming a rule or regenerating its expected result. |
-| Non-match | A nearby valid form remains unchanged, including alias, shadowing and different binding cases relevant to the rule. |
-| Preconditions | Native identities and the supported Python/tool versions justify the transformation; unresolved semantics do not authorize an edit. |
-| Public behavior | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer. |
-| Fixed point | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation. |
-| Regression closure | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. |
+| Proof               | Required observation                                                                                                                                                                                                                                                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intended match      | A valid Python input violates the named law; the expected edit repairs that law. Retain the native rule ID, source location and severity; expected diagnostics come from the law, independently of the detector.                                                                                                                                   |
+| Output syntax       | Every admitted valid input produces valid Python after repair, including commas, comments, multiline forms and multiple edits. Malformed parser-boundary cases remain explicitly separate.                                                                                                                                                         |
+| Native-route parity | The locked fixture/snapshot verifier and the actual scan/apply route agree on edits and replacement ranges. Compare their native outputs before blaming a rule or regenerating its expected result.                                                                                                                                                |
+| Non-match           | A nearby valid form remains unchanged, including alias, shadowing and different binding cases relevant to the rule.                                                                                                                                                                                                                                |
+| Preconditions       | Native identities and the supported Python/tool versions justify the transformation; unresolved semantics do not authorize an edit.                                                                                                                                                                                                                |
+| Publication         | Run the selected rules on disposable tracked inputs. Record the tool revision, native receipts and actual file diff. With temporary storage on a separate device, check that staging and the final report share a filesystem. Execute the written files before rescanning. Report an interrupted Make run separately from the direct scan.         |
+| Public behavior     | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
+| Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
+| Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
+| Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
 
 For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in
 [ADR-014](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership):
