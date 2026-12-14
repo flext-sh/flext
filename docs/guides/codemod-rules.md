@@ -136,7 +136,8 @@ logs `ast-grep-scan: cache hit=<n> miss=<n>` for each ruleset.
 Run `ai-hub run -- make mod RULES=callback:production-usage` from a project or
 the workspace root. The workspace coordinator visits governed repositories in
 dependency order. Inspect without publishing with
-`ai-hub run -- flext-infra refactor mod --repository-root . --rule callback:production-usage --dry-run`.
+`ai-hub run -- flext-infra refactor mod --repository-root . --rule
+callback:production-usage --dry-run`.
 A dry run that proposes edits exits unsuccessfully.
 
 Include every external caller in the analysis before removing or renaming
