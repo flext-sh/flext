@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs: qualify evaluation-sensitive fixes and lint evidence (#873)
 - docs: clarify port admission and Make proof boundaries (#875)
 - docs(testing): clarify strict pytest warning scope (#878)
 - docs(codemod): verify behavior after native publication (#877)
