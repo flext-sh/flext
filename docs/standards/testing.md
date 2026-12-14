@@ -1,6 +1,6 @@
 # Testing Standards
 
-<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -315,8 +315,11 @@ FLEXT configuration, owns them.
 ## Failure semantics
 
 - The first exception and raw traceback escape.
-- Warnings, unexpected skips, empty collection, missing tools, and suppressed failures
-  are red. Connectivity prerequisite skips follow the root `AGENTS.md` section
+- Unexpected pytest warnings fail under the elected strict policy. Preserve native
+  diagnostics, severities and verdicts for other gates; a warning label alone does not
+  establish failure ([ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision)).
+- Unexpected skips, empty collection, missing tools, and suppressed failures are red.
+  Connectivity prerequisite skips follow the root `AGENTS.md` section
   "Production Readiness And Connectivity Tests" and do not prove connectivity or
   production readiness.
 - No retry, fallback, catch-based normalization, compatibility path, or partial
@@ -503,6 +506,7 @@ and PyPI metadata. A newer PyPI release is not authorization to change the lock.
 | 2026-11-28.2 | 2026-11-28 | Marlon Costa | Previous public-facade, typing and execution standard |
 | 2026-12-13.1 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Declarative behavioral cases, PEP/signature boundaries, strict cleanup, source-to-consumer proof and measurable efficiency; corrected artifact-only fixture ownership |
 | 2026-12-13.2 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Lint validity and independent oracles; practical architecture tradeoffs; planned bootstrap composition and explicit CI execution of affected slow contracts |
+| 2026-12-13.3 | 2026-12-13 | Marlon Costa · marlon.costa@datacosmos.com.br | Clarify strict pytest warning failures and preserve native diagnostics, severities and verdicts for other gates |
 
 ## Related
 
