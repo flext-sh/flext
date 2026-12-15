@@ -1,16 +1,8 @@
-# Release v0.12.2
-
-<!-- TOC START -->
-
-- [Scope](#scope)
-- [Projects impacted](#projects-impacted)
-- [Pull requests since last release](#pull-requests-since-last-release)
-
-<!-- TOC END -->
+# Release v0.12.3
 
 ## Scope
 
-- Release version: 0.12.2
+- Release version: 0.12.3
 - Projects packaged: 33
 
 ## Projects impacted
@@ -51,6 +43,11 @@
 
 ## Pull requests since last release
 
+- docs(api-reference): publish the missing service\_runtime module pages (#884)
+- build(workspace): repin every member to its current 0.12.0-dev tip (#882)
+- chore(release): v0.12.2 (#864)
+- docs(run): standardize local execution across FLEXT guides (#879)
+- build(workspace): converge root locks and beads op type (#881)
 - perf(strict): coordinate lazy exports and native Rope across 31 members (#880)
 - docs: qualify evaluation-sensitive fixes and lint evidence (#873)
 - docs: clarify port admission and Make proof boundaries (#875)
