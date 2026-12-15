@@ -1,8 +1,8 @@
-# Release v0.12.3
+# Release v0.12.4
 
 ## Scope
 
-- Release version: 0.12.3
+- Release version: 0.12.4
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,10 @@
 
 ## Pull requests since last release
 
+- chore(workspace): pin the published flext-infra integration tip (#885)
+- build(workspace): repin flext-core to its merged codec tip (#889)
+- chore(wip): flext-5yc8f work-in-progress (#886)
+- chore(release): v0.12.3 (#883)
 - docs(api-reference): publish the missing service\_runtime module pages (#884)
 - build(workspace): repin every member to its current 0.12.0-dev tip (#882)
 - chore(release): v0.12.2 (#864)
