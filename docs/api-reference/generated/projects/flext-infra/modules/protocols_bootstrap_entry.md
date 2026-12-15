@@ -1,4 +1,4 @@
-# flext_core.flextlazy_attribute
+# flext_infra.protocols_bootstrap_entry
 
 <!-- TOC START -->
 
@@ -6,7 +6,7 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-::: flext_core.flextlazy_attribute
+::: flext_infra.protocols_bootstrap_entry
 
     options:
       show_root_heading: true

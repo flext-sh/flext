@@ -1,6 +1,6 @@
 # FLEXT Make Commands
 
-<!-- Revision 2026-11-29.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -38,7 +38,7 @@ projects that catalog; this guide records the invariants every declared verb kee
 ## Discover commands
 
 ```bash
-make help
+ai-hub run -- make help
 ```
 
 Help is available before provisioning. It lists the operations and named inputs
@@ -93,11 +93,12 @@ After each bounded repair, prove complete consumer rewiring, removal of the old
 route and net-negative simplification of redundant implementation without reduced
 functionality. No duplicate engine, fallback, shim, suppression or weakened
 configuration is acceptance. Apply global `make-check` and `verification-loop`:
-record command, CWD, exit, scope and original receipt; exercise the public runtime,
-run applicable lint/type/test/docs gates and prove that repeated local `make check`
-leaves generation, repair and formatting at a fixed point on the unchanged candidate.
-Later edits invalidate overlapping evidence. Root-only checks are not fleet proof;
-failures and unexecuted gates remain explicit.
+record command, CWD, exit, scope and original receipt; exercise the public runtime
+and run applicable lint/type/test/docs gates. Run local `make check` once per slice;
+its internal convergence establishes the fixed point for generation, repair and
+formatting. Rerun after a causal repair or changed inputs, not as a separate
+unchanged-input proof run. Later edits invalidate overlapping evidence.
+Root-only checks are not fleet proof; failures and unexecuted gates remain explicit.
 
 ## Canonical workflow
 
@@ -137,10 +138,11 @@ declared phase. When structural
 modification is required, invoke `make mod` after setup and before primary admission
 with a `LAWS` or `RULES` selection declared by its registry. It publishes the
 dependent projections required by its own change.
-Run `make upg` only when dependency resolution needs to change, then `make setup`
-to install that resolution and resume the cycle. Mutation and documentation
-generation finish before final runtime and test proof. `make build` packages an
-artifact when the active acceptance requires it; it does not replace runtime proof.
+Run `ai-hub run -- make upg` only when dependency resolution needs to change,
+then `make setup` to install that resolution and resume the cycle. Mutation and
+documentation generation finish before final runtime and test proof. `make build`
+packages an artifact when the active acceptance requires it. Runtime proof is
+still required.
 Each standard verb executes its declared operation directly. `CHECK_PHASE` selects
 the verification phase declared by the typed workflow; convergence follows the
 invocation context. It does not select another operation. Domain commands retain
@@ -235,20 +237,20 @@ Each verb enters its existing domain owner. Generation and conformance share the
 same projection planner and transaction publisher; they do not share permission
 to repair authored declarations.
 
-| Verb            | Owned operation                                                                                                                                                                                                                                                                                        | Inputs          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `setup`         | Install the declared frozen locks, synchronize the physical environment and configure local integrations; FLEXT=<path> reinstalls the FLEXT distributions that workspace provides as editable (local only).                                                                                            | FLEXT, RECREATE |
-| `upg`           | Resolve declared dependency and tool updates and publish their resolution metadata and locks.                                                                                                                                                                                                          | —               |
-| `mod`           | Refactor declared source structure through the shared pipeline and publish the complete coherent change; LAWS (ENFORCE ids) or RULES (rule ids) diagnose or repair one law (ADR-028 Decision 18 item 2).                                                                                               | LAWS, RULES     |
-| `check`         | Locally, converge generation, repairs and formatting to a fixed point; then run the selected validation phase (primary by default). Use check-full for complete validation on demand. CI and commit hooks skip convergence (ADR-037).                                                                  | CHECK_PHASE     |
-| `check-full`    | On demand, run the existing check hooks and handler with the complete phase, including the context's full gate partition and, outside commit hooks, projection and documentation validation. Local execution first converges generation, repairs and formatting; CI and commit hooks skip convergence. | —               |
-| `lints`         | Read-only fast format, lint and type check of this repository (Ruff format check, Ruff lint and Pyrefly) without convergence, generation or tests.                                                                                                                                                     | —               |
-| `tests`         | Run native incremental tests through the persistent Testmon selection.                                                                                                                                                                                                                                 | —               |
-| `tests-full`    | Run the complete selected inventory once and record it in Testmon.                                                                                                                                                                                                                                     | —               |
-| `tests-harness` | Run only the harness gate tests, through the persistent Testmon selection, under the harness that provides their inputs; MARKER=<harness gate marker> narrows the run to one.                                                                                                                          | MARKER          |
-| `help`          | Discover the declared public interface without effects.                                                                                                                                                                                                                                                | —               |
-| `build`         | Build local distribution and documentation artifacts without publishing them.                                                                                                                                                                                                                          | —               |
-| `clean`         | Remove only declared disposable resources owned by the selected target.                                                                                                                                                                                                                                | —               |
+| Verb            | Owned operation                                                                                                                                                                                                                                                                                        | Inputs       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `setup`         | Install from the frozen locks, synchronize the physical environment and configure local integrations. For editable FLEXT distributions, set FLEXT to the workspace that provides them. This option is local only.                                                                                      | FLEXT        |
+| `upg`           | Resolve declared dependency and tool updates and publish their resolution metadata and locks. Set UPG_PACKAGES to space-separated distribution names to upgrade only those packages.                                                                                                                   | UPG_PACKAGES |
+| `mod`           | Refactor declared source structure through the shared pipeline and publish the complete coherent change; LAWS (ENFORCE ids) or RULES (rule ids) diagnose or repair one law (ADR-028 Decision 18 item 2).                                                                                               | LAWS, RULES  |
+| `check`         | Locally, converge generation, repairs and formatting to a fixed point; then run the selected validation phase (primary by default). Use check-full for complete validation on demand. CI and commit hooks skip convergence (ADR-037).                                                                  | CHECK_PHASE  |
+| `check-full`    | On demand, run the existing check hooks and handler with the complete phase, including the context's full gate partition and, outside commit hooks, projection and documentation validation. Local execution first converges generation, repairs and formatting; CI and commit hooks skip convergence. | —            |
+| `lints`         | Read-only fast format, lint and type check of this repository (Ruff format check, Ruff lint and Pyrefly) without convergence, generation or tests.                                                                                                                                                     | —            |
+| `tests`         | Run the native incremental Testmon selection. Set TESTS to space-separated paths or pytest node IDs under the test root to run exactly those tests, including slow cases, with the same test and suite time limits.                                                                                    | TESTS        |
+| `tests-full`    | Run the complete selected inventory once and record it in Testmon.                                                                                                                                                                                                                                     | —            |
+| `tests-harness` | Run only harness gate tests with the harness that provides their inputs. Keep the persistent Testmon selection. Set MARKER to restrict the run to one harness gate.                                                                                                                                    | MARKER       |
+| `help`          | Discover the declared public interface without effects.                                                                                                                                                                                                                                                | —            |
+| `build`         | Build local distribution and documentation artifacts without publishing them.                                                                                                                                                                                                                          | —            |
+| `clean`         | Remove only declared disposable resources owned by the selected target; CHECK=1 reports the selection without removing.                                                                                                                                                                                | CHECK        |
 
 ### Profiling and Semantic Publication Boundaries
 
@@ -493,7 +495,7 @@ The typed report retains the requested inventory and explicitly records pending
 applicability. Later gates elect their applicability after the prerequisites finish;
 that planning cannot delay the initial lint/type diagnostics or imply approval.
 
-Use `make check-full` for explicitly required remaining gates. Outside
+Use `ai-hub run -- make check-full` for explicitly required remaining gates. Outside
 the commit-hook context, that phase then requires the read-only projection verdict
 (`codegen conform --mode check`) and documentation validation and audit. Under
 `CI=Y`, complete checking retains the CI gate partition; it does not run every
@@ -566,7 +568,8 @@ The public test operations and their selected modes are declared in the
 Tests run independently of quality-check receipts. Each operation retains the
 complete applicable inventory and its declared selection. A run does not switch
 modes, prepend an
-undeclared execution, clear a cache or accept a file selector. CI and Git hooks
+undeclared execution, clear a cache or accept a selector other than the typed
+`TESTS` list of `make tests`. CI and Git hooks
 consume their declared operation.
 
 The execution receipt preserves the collected inventory, applicability decisions,

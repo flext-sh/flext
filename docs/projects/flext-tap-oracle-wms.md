@@ -1,5 +1,7 @@
 # FLEXT Tap Oracle WMS
 
+<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status & health](#status-health)
@@ -54,8 +56,8 @@ Programmatic use via the public facade:
 ```python
 from flext_tap_oracle_wms import tap_oracle_wms
 
-# tap_oracle_wms is the operational alias for FlextTapOracleWmsService
-service = tap_oracle_wms()
+# tap_oracle_wms is the operational singleton for FlextTapOracleWmsService.
+service = tap_oracle_wms
 ```
 
 ## Architecture & modules

@@ -1,5 +1,7 @@
 # ADR-015: Consumer Consumption Law (R1-R6)
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Status](#status)
@@ -60,12 +62,19 @@ through the following mechanisms:
 
 ### R1 — Facade-Only Import Grammar
 
-- Legal: `from <pkg> import X` where `X ∈ pkg.__all__`
-- Illegal: any `pkg.<submodule>` path (facet modules, reach-throughs, internal
-  machinery)
-- Enforcement: `FlextInfraConsumerImportViolationsDetector` → ENFORCE-099
-- Derivation: `FlextUtilitiesFamilySurface` from published lazy contract (`__all__` +
-  `_LAZY_IMPORTS`)
+Use a declared public export from the nearest owning package. For a family
+base, use the declared upstream class from its package root as specified by
+[ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
+Keep private modules with their owner. Generated lazy initialization has its
+own bootstrap contract under ADR-018.
+
+**Enforcement boundary (2026-12-13).** The old detector name and blanket path
+claim are retired. Infra's `ban-consumer-submodule-import` tests a syntactic
+subset. It exempts generated compose-module matches and the lazy bootstrap
+path. A pass does not authorize arbitrary imports from those modules. Separate
+rules cover private imports and alias use. Check the actual export and the
+consumer's runtime identity before declaring conformance. See the
+[worked cases](../../standards/consumption-law.md#r1-facade-only-import-grammar-consumer-legality).
 
 ### R1a — Lazy-Init Re-Export Derivation
 
@@ -150,8 +159,9 @@ measured reality and integrated code.
 
 Zero residue follows
 [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
-deprecated signatures disappear after their complete consumer census reaches zero,
-without breaking active consumers.
+a deprecated signature lives at most one week after its replacement lands; every
+consumer use, external ones included, is fixed immediately, and the signature is
+deleted when the week ends.
 
 ## Anti-Hardcode Law (Binding)
 
@@ -199,7 +209,7 @@ without breaking active consumers.
 
 - `docs/standards/consumption-law.md` (canonical R1-R6 text)
 - `flext_core._utilities.family_surface` (R1 derivation SSOT)
-- `flext_infra.detectors.consumer_import_violations_detector` (R1 enforcement)
+- `flext-infra/src/flext_infra/config/rules/ast-grep/rules/namespace-law.yml` (R1 path checks)
 - `flext_infra.gates.duplication` (R2 enforcement)
 - `flext-infra/src/flext_infra/config/codegen.yaml` (R4/R5 config SSOT)
 - `docs/GOVERNANCE.md` (R6 router)

@@ -85,7 +85,8 @@ candidate; acceptance never proves fleet stability.
   (operator law 2026-09-20; authority routing reconciled 2026-10-26: branch-matched
   ADR-018 and local FLEXT law, not the retired global copy; phased under
   `flext-0in0k`; amended 2026-10-28 with single-read, single-batch transactional
-  publication under campaign `flext-pipol`)
+  publication under campaign `flext-pipol`; amended 2026-12-05: refusal, never
+  fallback, in lazy discovery)
 - [ADR-019: Service Contract — Protocol Ports, Explicit Composition Root, Typed Operations](019-service-contract-ports-operations.md)
   — **PROPOSED** (operator-approved plan V8, 2026-09-25; phased under `flext-4jtcb`)
 - [ADR-020: Bun installs the npm-backed mise tools fleet-wide](020-npm-installer-bun.md)
@@ -141,8 +142,10 @@ candidate; acceptance never proves fleet stability.
   `flext-u9h2i` under campaign `flext-pipol`). Decision 18 was amended 2026-10-28 with
   the fix-form mandate (every declarative rule carries its generalized fix; a
   detection-only rule is a defect when a fix is expressible). The external deprecation
-  census `flext-1engx.11` applies to the Decision 7 compatibility window. These Beads
-  track work; they do not establish completion.)
+  census `flext-1engx.11` applies to the Decision 7 compatibility window. Decisions 7
+  and 20 were amended 2026-12-05 (one-week warning window, `flext-e5neh`;
+  exceptions only when the operator documents and authorizes them; strict listing,
+  `flext-8ljsv`). These Beads track work; they do not establish completion.)
 - [ADR-029: Always Working — One Complete Cycle Per Slice](029-always-working-one-complete-cycle.md)
   — **ACCEPTED** (operator orders 2026-10-24; the project and its runtime work 100% of
   the time; one active slice completes gen → fmt → fix → mod → check → tests, runtime
@@ -177,6 +180,13 @@ candidate; acceptance never proves fleet stability.
   — **ACCEPTED** (2026-11-24; AI Hub owns projecting its MCP and hooks into agent
   homes, including kilo; this workspace carries no AI Hub configuration, wrapper or
   runtime paths; supersedes ADR-033, ADR-034 and ADR-035)
+- [ADR-037: `make check` Is the Single Gate](037-single-check-gate.md)
+  — **ACCEPTED** (2026-11-25; implemented by flext-infra #2791)
+- [ADR-038: Reproducible Setup, Runtime Activation and One Gate for Hook and CI](038-reproducible-setup-runtime.md)
+  — **ACCEPTED** (2026-11-26; implementation pending)
+- [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
+  — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
+  implementation pending in `flext-cli`)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

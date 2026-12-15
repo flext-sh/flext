@@ -1,5 +1,7 @@
 # Scripts de manutenção do repositório
 
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 ## Private module filenames
 
 From the provisioned workspace root, run
@@ -18,38 +20,49 @@ semantic-reference contract and are not globally replaced.
 
 ## Canonical docs maintenance
 
-O fluxo de documentação do workspace e dos subprojetos FLEXT é o alvo canônico
-`make build WHAT=docs`, implementado pelo orquestrador de `flext-infra`.
+A manutenção documental segue o
+[contrato Make](../../docs/guides/make-commands.md). O `make check` local converge
+geração, correção e formatação antes da verificação. O `make check-full` executa a
+fase completa, com auditoria e validação documental, quando exigida pela aceitação.
+O `make build` produz os artefatos locais de distribuição e documentação.
 
 ### Objetivo
 
-- Rodar o pipeline docs (`generate`, `fix`, `build`, `audit`, `validate`) por escopo
-  usando a superfície `make` já gerada.
-- Manter a lógica em `flext-infra`, sem scripts paralelos de manutenção.
-- Usar `workspace-docs-audit` apenas como alvo customizado estreito para lint Markdown
-  dos documentos do workspace.
+- Manter geração, correção, formatação, auditoria e validação nos respectivos
+  donos do pipeline de `flext-infra`.
+- Atualizar os documentos autorais e regenerar as projeções a partir da fonte.
+- Construir a documentação local sem publicar site, criar tag ou fazer deploy.
+- Evitar scripts paralelos e um segundo fluxo de manutenção documental.
 
 ### Contrato
 
-- Use `PROJECT=<name>` ou `PROJECTS="a b"` para selecionar escopos.
-- Use `DOCS_PHASE=<generate|fix|audit|build|validate|all>` para escolher a fase.
-- Use `FIX=1` somente quando a fase suportar correção automática.
+- Execute os verbos no workspace ativo, com o ambiente provisionado por `make setup`.
+- Consulte `make help` para a gramática vigente. Os verbos padrão usam o escopo
+  declarado; não acrescente seletores antigos de projeto, fase ou efeito.
+- Rode `make check` uma vez por alteração coerente. Sua convergência interna busca
+  o ponto fixo. Após uma falha, corrija a causa e rode novamente.
+- Repita `make setup` antes do check quando a alteração mudar locks, dependências
+  ou toolchain.
+- Use `make check-full` apenas quando a aceitação exigir a fase completa.
 
 ### Uso rápido
 
+Com o ambiente já provisionado:
+
 ```bash
-# Validar documentação de um subprojeto
-make build WHAT=docs DOCS_PHASE=validate PROJECT=flext-core
+# Converge sources and run the standard verification
+make check
 
-# Auditar documentação do workspace
-make build WHAT=docs DOCS_PHASE=audit
+# Build local artifacts when required by the delivery
+make build
 
-# Corrigir docs quando a fase suportar auto-fix
-make build WHAT=docs DOCS_PHASE=fix PROJECT=flext-core FIX=1
+# Run complete audits and validation only when explicitly required
+make check-full
 ```
 
 ### Notas de compliance
 
-- Arquivos gerenciados automaticamente por `flext_infra` são preservados.
+- Edite a fonte autoral, o template ou a configuração responsável. Não altere
+  projeções geradas manualmente.
 - Não recrie scripts shell para fases já cobertas pelo orquestrador.
-- Para validação Markdown isolada do workspace, use `make workspace-docs-audit`.
+- Publicação e deploy continuam nas operações de produto explicitamente declaradas.

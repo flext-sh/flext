@@ -23,6 +23,8 @@ The root standards surface is intentionally narrow.
 - [Documentation standard](documentation.md)
 - [Configuration standard](configuration.md)
 - [Development standard](development.md)
+- [Consumer boundaries and reuse](consumption-law.md)
+- [Rule qualification](../guides/codemod-rules.md#tests-and-snapshots)
 - [Testing standard](testing.md)
 - [Performance profiling standard](performance-profiling.md)
 

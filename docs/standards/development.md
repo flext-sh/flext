@@ -1,6 +1,6 @@
 # Development Standards
 
-<!-- Revision 2026-11-28.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -17,11 +17,9 @@
 This standard summarizes the root `AGENTS.md` and branch-matched `flext-law`. Those
 authorities, the nearest package scope, and the active Bead own execution.
 
-Provider-neutral engineering law is owned by `~/agents/`, including its
-`engineering-core`, `production-readiness`, `living-documentation`, and
-`fix-forward-collaboration` rules. Installed and generated instructions consume
-that authority; they are not competing sources. External forks retain their
-upstream-specific architecture and delivery workflow.
+Provider-neutral engineering law is owned by `~/agents/rules/law.md`. Installed
+and generated instructions consume that authority; they are not competing sources.
+External forks retain their upstream-specific architecture and delivery workflow.
 
 ## Ownership and architecture
 
@@ -37,8 +35,49 @@ upstream-specific architecture and delivery workflow.
 - Wire dependencies once through typed `p` protocols at the public composition root.
 - Remove replaced owners after every consumer is rewired. Compatibility aliases,
   duplicate registries, fallback paths, and temporary bridges are prohibited.
-- Apply DDD, Clean Architecture, DI, DRY, YAGNI, SSOT, KISS and SOLID; avoid god
-  components and abstractions without a real consumer.
+- Apply DDD, Clean Architecture, DI, DRY, YAGNI, SSOT, KISS and SOLID.
+  Start with the smallest change that preserves the public contract. Count
+  decision owners and consumers before comparing lines of code.
+
+| Review question                                | Smallest acceptable change                                                                                          | Evidence that can disprove it                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| DRY and YAGNI                                  | Reuse the existing decision. Extract only when consumers must change together. Keep unrelated policies independent. | Change one owned input. Every intended consumer follows it and unrelated behavior stays stable.                  |
+| Single responsibility and open/closed          | Add a real adapter at the existing seam. Keep transport and rendering outside policy.                               | A second transport requires editing the domain branch or copying a validation rule.                              |
+| Substitution and MRO                           | Inherit the upstream facade once. Add only the local namespace.                                                     | The inherited namespace changes identity, leaks into a sibling or weakens the public error contract.             |
+| Interface segregation and dependency inversion | Use the smallest existing typed port the caller needs. Inject at the composition root.                              | A caller must construct a transport or implement unrelated operations to use one capability.                     |
+| Clean Architecture and DI                      | Parse input once at the boundary. Pass typed data inward and propagate failures to the service or CLI.              | Invalid input reaches a write, a domain import initializes infrastructure or an adapter failure becomes success. |
+
+For example, `flext_api.m.Web` must resolve to `flext_web.m.Web` while
+`flext_api.m.Api` remains independent of the Web namespace. Test identity and
+observable behavior. Avoid freezing the entire MRO tuple or testing private
+helper calls. See [R1b](consumption-law.md#r1b-mro-oo-facade-composition-namespace-matched-access)
+and [ADR-019](../architecture/adr/019-service-contract-ports-operations.md#verification-contract).
+
+**Verify the checker itself.** In an isolated checkout, run `make lints` on a
+clean control, introduce one deliberate violation in a governed file, then
+restore and rerun. Inspect the rule, path and location in the receipt. A
+nonzero exit caused by missing dependencies is inconclusive. Ruff
+`TID251` checks a configured banned API. Pyrefly `bad-return` checks a return
+type. Neither measures coupling, duplication or substitutability. For AST
+rules use the owner's staged positive and negative fixtures. Report skipped
+gates separately and retain runtime tests for claims about behavior.
+
+Distinguish rule configuration, scope election, execution and behavioral acceptance.
+Ruff `select=ALL` combines with ignores, per-file policy and exclusions. The current
+Pyrefly policy includes the declared generic-facade `bad-override` axiom; a green
+check and an `@override` decorator therefore do not certify all substitution
+contracts. Preserve those axioms at their typed owner and qualify changes with the
+locked checker, a real rejection case and the affected public consumers. The
+[tooling owner](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/tooling.yaml#L343-L452)
+records the policy examined in this review.
+
+A runtime-checkable protocol establishes member presence, not signature or return
+compatibility. Reuse the checker and real adapter behavior tests instead of adding
+a second reflective validator. Likewise, Python method lookup, Pydantic effective
+configuration and generated publication require their own observations; follow the
+[Pydantic composition guide](../guides/using-pydantic.md#mro-nesting-and-generic-specialization).
+Catalog ownership and a passing snapshot establish neither complete architecture
+conformance nor the semantic safety of an automatic fix.
 
 ## Configuration and types
 
@@ -54,10 +93,18 @@ upstream-specific architecture and delivery workflow.
 
 Pydantic 2 is mandatory. Ruff is the one formatter and linter and Pyrefly the one
 type checker (operator order 2026-11-13 `ag-6w7a`; global
-`rules/python.md`). The typed policy in `flext-infra/config/tooling.yaml` owns the
+`rules/python.md`). The typed policy in
+`flext-infra/src/flext_infra/config/tooling.yaml` owns the
 Ruff and Pyrefly configuration; generators, profiles, overlays, and CLI consumers
 preserve it. Do not rewrite valid runtime contracts to accommodate a checker
 diagnostic. Source findings are not runtime proof.
+
+For a hashable value, exercise two equal inputs with different mapping
+insertion orders. Verify equal hashes, one set member and lookup through
+the other key. A different value must remain distinguishable by equality.
+Unequal values may share a hash. Never depend on a literal hash across
+processes. Frozen field assignment alone does not protect nested containers.
+Do not mutate equality-relevant state while a key is in a collection.
 
 All generated tooling surfaces derive their scope from the typed
 `codegen.artifacts` and `codegen.exclusions` owners. `.gitignore`, editor settings,
@@ -113,10 +160,13 @@ not establish a semantic move. Regeneration must not recreate the retired shape.
 
 ## Failure semantics
 
-The first exception, traceback, and causal non-zero exit propagate. Do not catch to
-normalize, retry, fall back, suppress, skip, or partially complete a failed operation.
-Warnings, missing tools, empty output, and stale generated files are red until their
-owner is corrected.
+[ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision) owns
+FLEXT API propagation, service/CLI handling, verified recovery, CLI/daemon severity
+and Core's `u` logging methods. Preserve the original cause, failure metadata,
+native diagnostics and gate verdicts. Missing tools, empty output and stale
+generated files are evaluated against the affected capability's contract; a
+warning label alone neither blocks the process nor proves safe continuation.
+Implement missing provider capabilities at their owner before claiming adoption.
 
 ## Tests
 

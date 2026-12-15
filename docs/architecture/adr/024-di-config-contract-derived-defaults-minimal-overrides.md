@@ -1,5 +1,7 @@
 # ADR-024 — DI Config Contract: Self-Only Deltas over Derived Defaults
 
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -50,7 +52,10 @@ owner already derives — distribution, provider, URL, path, role, package, edit
 the whole project identity block, homepage, year, upstream — plus keys nothing reads
 (`state`, `checkout: root`). Because `config/` is the package data directory, that
 repository manifest shipped inside the `flext-infra` wheel and was merged, untyped, into
-every consumer's config singleton.
+every consumer's config singleton. *(2026-12-10: the config singleton is the
+inherited `FlextConfig.fetch_global` instance, built on first access and never at
+import; see [ADR-016 item 6](016-settings-config-singleton-contract.md#decision),
+per-subclass reading pending operator confirmation.)*
 
 The pattern repeated fleet-wide. The root manifest carried 31 member entries in which
 only the name was data, and an `external_consumers` section naming private repositories
@@ -107,7 +112,9 @@ for each owned file `F` is, in this explicit order:
 3. the target repository's gitignored `config/F.local.yaml` (per-clone deltas).
 
 Scalars of a later layer win, mapping keys add, lists concatenate. No current-directory
-lookup and no ordering by file name. A config singleton reads only its own namespace
+lookup and no ordering by file name. A config singleton (the inherited
+`fetch_global` instance, [ADR-016 item 6](016-settings-config-singleton-contract.md#decision))
+reads only its own namespace
 section (the flext-core `YAML_CONFIG_SECTION` hook, derived per subclass), so files of
 other owners in the same directory never enter it.
 
@@ -118,7 +125,8 @@ The three layers above apply identically to typed lists and maps. An entry is
 configuration data, not a new model field or protocol property. Reuse the
 same domain record contract across consumers without adding an accessor,
 helper, orchestrator branch or second catalog per entry. Preserve the
-existing singleton identity and validation boundary. This changes neither
+existing singleton identity (ADR-016 item 6 axiom) and validation boundary. This changes
+neither
 merge precedence nor the requirement to implement a genuinely new semantic
 capability at its canonical owner.
 
@@ -159,9 +167,25 @@ only version owners.
 | kind                                                        | native dependency and workspace-composition facts                                  | never                                      |
 | integration branch                                          | the repository itself; a composed member reads its parent's `.gitmodules` `branch` | only where it is the repository's own fact |
 
-Deleted as dead (no reader): `checkout`, `state`, `beads_server`, `docs_audit`,
-`integration.provider/organization/base_url`, `namespace_attribute`, `constant_name`,
-`repository_root_rel`, the exclusion `reason` field (the reason becomes a YAML comment).
+The accepted target lists these fields for retirement: `checkout`, `state`,
+`beads_server`, `docs_audit`, `integration.provider/organization/base_url`,
+`namespace_attribute`, `constant_name`, `repository_root_rel`, and the exclusion
+`reason` field (the reason becomes a YAML comment).
+
+**Implementation status (2026-12-07):** this list is a retirement target, not
+evidence that every field has no live consumer. The workspace currently pins
+`flext-infra` at `86d1dd78abb041843b793e708fef768b58de05a8`. At that revision,
+`Infra.codegen.repository.docs_audit` remains consumed: the
+[workspace detector](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/workspace/detector.py)
+passes it to the render context, the
+[documentation policy template](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
+renders `docs/docs_config.json`, and the
+[auditor checks](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/docs/_auditor/checks.py)
+read that policy through `docs_audit_policy`. The
+[troubleshooting guide](../../guides/troubleshooting.md#documentation-failures)
+documents this current path. Its retirement still requires consumer migration and
+verification; this status correction changes neither the accepted target nor its
+pending acceptance.
 
 ### Commented-defaults generator
 

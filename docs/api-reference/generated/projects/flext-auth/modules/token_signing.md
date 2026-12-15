@@ -1,4 +1,4 @@
-# flext_core.flextlazy_instance
+# flext_auth.token_signing
 
 <!-- TOC START -->
 
@@ -6,7 +6,7 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-::: flext_core.flextlazy_instance
+::: flext_auth.token_signing
 
     options:
       show_root_heading: true

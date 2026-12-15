@@ -1,5 +1,7 @@
 # ADR-019 — Service Contract: Protocol Ports, Explicit Composition Root, Typed Operations
 
+<!-- Revision 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
@@ -45,8 +47,10 @@
   rules, NS-LAYOUT), and every member and consumer that adopts the contract.
 - **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
-  `api.py` composition-root singleton), ADR-015 (consumption law), ADR-018 (generator
-  declarations).
+  `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
+  at import, see
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)),
+  ADR-015 (consumption law), ADR-018 (generator declarations).
 - **Plan:**
   [`docs/plans/2026-09-25-v8-flext-service-base/`](../../plans/2026-09-25-v8-flext-service-base/00-index.md)
 - **Tracking:** epic `flext-itpd1.11`, which absorbed epic `flext-4jtcb` (slices
@@ -55,26 +59,27 @@
 - **Amendment, 2026-10-24 (operator orders):** Decision 5 becomes the single transport
   contract (CLI, HTTP, Singer) derived from core operations. Decision 6 follows the
   ruling "core = composition root without a locator". Decision 13 is new. Old public
-  signatures follow the deprecated-signature window (root `AGENTS.md`, tracker memory
-  `operator-ruling-2026-10-24-deprecated-signature-window`).
+  signatures follow the deprecated-signature window owned by
+  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  (at most one week, every use fixed immediately).
 - **Amendment, 2026-11-19 (operator decision): a transport route binds to its owning
   service.** Decision 6's "a transport receives the composed facade, never resolves
   services by name" is replaced for command transports. Measured in ai-hub: every
   CLI command built the MRO composition root of ~45 port-bearing services and every
   config domain, so `--help` took ~4 s of imports and one command ~7.6 s, and a
   one-service edit selected most of the test suite.
-  1. Each route declares its owning service once, in the route table that already
+    1. Each route declares its owning service once, in the route table that already
      owns its name and help (SSOT). The transport resolves that service through the
      package's generated lazy export and constructs only it; no other service, model
      family or config domain is loaded for that route.
-  2. A service declares the ports it consumes as its own fields with their adapter
+    2. A service declares the ports it consumes as its own fields with their adapter
      factories (Decision 2's constructor injection, moved from the aggregate to the
      owner). `api.py` composes services only for consumers that need the aggregate;
      it is not the route resolver, and a route never reaches it.
-  3. There is still no locator: resolution is the declared owner name in the route
+    3. There is still no locator: resolution is the declared owner name in the route
      table through the generated lazy export, never a Protocol-keyed container or a
      string search across services.
-  4. Acceptance measures the real entry point: help resolves no service, config
+    4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
 
@@ -86,17 +91,28 @@ contract was not true:
 
 - runtime dependencies were typed `Annotated[p.X | None, SkipValidation]`, so nothing
   validated them, and `model_json_schema()` raised for every service;
+
 - `fetch_global()` builds `cls()` with no arguments, so a service with a required
   dependency could not exist, and consumers reached collaborators through hidden
   singletons, contradicting flext-law ("dependencies … are provided explicitly by
   `api`");
+
+    *(Operator singleton decision of 2026-12-09, epic `flext-v4rtx` (the operator
+    singleton decision of 2026-12-09, distinct from this ADR's own D1 = A):
+    `fetch_global` on services is removed; only `FlextSettings`/`FlextConfig` keep it,
+    per [ADR-016 item 6](016-settings-config-singleton-contract.md#decision).)*
+
 - the per-project settings hook `runtime_bootstrap_options` is implemented by about 40
   bases but declared nowhere and read through `getattr` probes;
+
 - `isinstance(service, p.Service)` was `False`, because `p.Service` declared members no
   service implements;
+
 - `r.unwrap()` dropped the carried exception, and 42 fail-soft sites turned failures
   into defaults;
+
 - `FlextContainer.bind/factory/resource` silently ignored duplicates and empty names;
+
 - the kernel carried hand-written `api.py`/`cli.py`/`base.py` skeletons and a no-op
   console script only to satisfy the NS-LAYOUT gate. Measured 2026-10-24: 10 members
   carry a placeholder `main()` that returns 0 (api, auth, core, db-oracle, grpc, ldap,
@@ -118,27 +134,38 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    This runtime support does not replace Protocol-based dependency declarations.
 2. **Composition root — pure DI, definitive.** `api.py` is the only place that
    constructs adapters and port-bearing services, by constructor injection.
-   `fetch_global()` remains only for port-free services. There is no Protocol-keyed
+   Services never call `fetch_global()`, port-free ones included (amended
+   2026-12-10, operator singleton decision of 2026-12-09; the former "remains
+   only for port-free services" is superseded): the composition root injects
+   every dependency as a `p` protocol. There is no Protocol-keyed
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
 3. **Truthful runtime.** The settings hook is read through `p.RuntimeBootstrapProvider`
    (no new base method, so no fleet-wide `@override` sweep); runtime seeds are
    `t.Port[p.X | None]`; validated construction replaces `model_copy(update=)`;
-   `unwrap()` chains the carried exception; the container rejects duplicate, empty and
-   reserved registrations.
-4. **Operations are the API.** A public instance method declared below `FlextService`
+   `unwrap()` re-raises the carried exception itself and preserves available
+   `error`, `error_code` and `error_data` in a JSON exception note. Without a carried
+   exception, it raises `RuntimeError`. This behavior is verified in
+   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/_result/behavior.py#L61-L73).
+   The container rejects duplicate, empty and reserved registrations.
+4. **Operations are the API.** An operation is a public `def` decorated with
+   `h.handler(...)` or `h.query(...)`; a method without that declaration is not an
+   operation and is never exposed, in every project (operator decision 2026-12-05).
+   An operation declared below `FlextService`
    takes nothing or one structural request Protocol, returns `p.Result[...]` and
    has a docstring. Request-taking operations declare their concrete Pydantic input
-   model once with `@h.handler(command=m.Namespace.Request)`. The signature uses
-   `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
+   model once with `@h.handler(command=m.Namespace.Request)` for commands or
+   `@h.query(command=m.Namespace.Request)` for read-only queries. The signature
+   uses `p.Namespace.Request` or its `t` alias, never the concrete model as a type.
    `u.service_operations(Service)` discovers the original callable and its model
    metadata lazily, without `eval` or class-creation checks. Missing, ambiguous or
    incompatible metadata fails; there is no fallback to concrete annotations.
-   Amendment 2026-10-24: an input-less operation may carry metadata
-   (`@h.handler(command=None, default=True)`); `@h.query` marks a read-only
-   operation; `m.ServiceOperation` records `public_name`, `kind`, `default` and the
-   `output` type derived from `p.Result[X]`. The request Protocols are generated from
+   Amendment 2026-10-24: an input-less command declares its metadata
+   (`@h.handler(command=None, options=m.DecoratorConfig(default=True))`);
+   `@h.query()` declares an input-less read-only query; `m.ServiceOperation` records
+   `public_name`, `kind`, `default` and the `output` type derived from
+   `p.Result[X]`. The request Protocols are generated from
    the models by flext-infra, never hand-mirrored. The accepted 2026-10-28
    [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
    contract owns generation of the service's own structural callable surface and
@@ -161,8 +188,11 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     - Input is parsed once (`u.invoke_operation`), `--help` and schema rendering build no
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
-   `cli.service_routes` and the route models stay as deprecated pass-throughs until
-   their census reaches zero.
+   `cli.service_routes` and the route models follow
+   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+   Their one-week window starts when the replacement adapters land and introduce
+   their marked transition. Every reported use is fixed immediately. An exception
+   exists only when the operator documents and authorizes it.
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
@@ -189,8 +219,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    outputs, state and port fields belong to `m`, capabilities to `p`, aliases to
    `t`, and pure helpers to `u`. Services do not duplicate constructors, singleton
    logic, settings cloning or validation. Port-bearing services are constructed at
-   the API root with every dependency supplied, not through `fetch_global()` or
-   `with_settings()` that reconstructs a class without its required ports.
+   the API root with every dependency supplied (services never call `fetch_global()`,
+   ADR-016 item 6), not through `with_settings()` that reconstructs a class without
+   its required ports.
 10. **One registry and dispatch owner.** `FlextRegistry` consumes an explicitly
     supplied runtime. `FlextDispatcher` owns atomic handler registration and
     immutable execution snapshots. Discovery receives an explicit module and
@@ -247,10 +278,25 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 ## Verification contract
 
-- Every slice: runtime proof through the public API, `make gen` twice with a fixed
-  point, `make fix`, `make fmt`, `make check` and `make tests` (selector-free; the
-  incremental testmon selection is the verb's own), and consumer revalidation before
-  merge.
+- Every slice follows [ADR-037](037-single-check-gate.md). Verify convergence
+  through `make check`, then run `make tests` and confirm that the changed
+  contract ran. Revalidate the consuming project. Keep the original fixed-point
+  requirement even though generation, fixes and formatting are now internal.
+- For each port, name the real caller, the smallest operation it needs and
+  the composition site. Inject the existing implementation there. Never add
+  a second registry or a forwarding class just to satisfy a layer diagram.
+  A domain operation must not resolve its own adapter from shared state.
+- Exercise the same public contract on each real implementation. Compare
+  accepted input, output, error cause and observable side effects. Reject an
+  invalid request before any external write. Check that composing a different
+  adapter requires no change to the use case. A passing type check alone
+  cannot establish those properties. Native
+  [runtime-checkable Protocol admission](https://docs.python.org/3.13/library/typing.html#typing.runtime_checkable)
+  checks member presence, not method signatures or return values. Keep static
+  compatibility, construction admission and the actual public call as separate
+  evidence. Exercise the smallest operation the real caller needs; do not add a
+  signature-inspection layer or a second container to claim that proof.
+  These checks do not promote this ADR.
 - End to end after S5: a service with a port and a real adapter is composed at the root,
   `service_routes` builds a real Typer app, a valid command exits 0 and renders the
   result, an invalid one exits non-zero with the validation cause, `--help` needs no
@@ -260,6 +306,13 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
   `--state`, `--test` and stdin; every installed console script runs outside the
   checkout; importing a facade loads no transport library.
 - Closure: this ADR moves to ACCEPTED with the merged SHAs and receipts of S1–S10.
+
+**Implementation census, 2026-12-13.** The inspected
+[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/api.py)
+still constructs the shared `core` facade through `FlextCore.fetch_global()` at
+import. Its presence is an implementation gap against the explicit-composition
+target, not an exception for new services. Container test results alone do not
+close the caller, adapter and consumer obligations above; status stays PROPOSED.
 
 ## 0.13 unified planning reconciliation (documentation only)
 

@@ -9,6 +9,8 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
+<!-- Revision 2026-12-13.4; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -24,6 +26,7 @@
 - [Verification contract](#verification-contract)
 - [References](#references)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
+- [Amendment 2026-12-11: family shape is one callback phase of the single cycle](#amendment-2026-12-11-family-shape-is-one-callback-phase-of-the-single-cycle)
 
 <!-- TOC END -->
 
@@ -133,6 +136,58 @@ directory's spelling. Children are planned before their owning facade, and their
 lazy projections, native source moves and dependent imports share one authenticated
 candidate and publisher. Convergence is a source fixed point, not a limit derived
 from the number of facade families.
+
+**Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
+
+[DRY concerns knowledge and intent](https://media.pragprog.com/titles/tpp20/dry.pdf),
+not merely matching text. Consolidate declarations that own the same domain fact;
+similar implementations with different reasons to change do not establish one
+responsibility. The existing duplication gate still applies. Its repair must preserve
+those responsibilities and consumer behavior, without padding, forwarding methods or
+extra bases introduced solely to improve a count.
+
+MRO composition preserves the admitted hierarchy and each public capability's contract.
+For cooperative overrides, preserve compatible calling signatures and the
+[native `super()` chain](https://docs.python.org/3.13/library/functions.html#super);
+do not introduce cooperative calls into declarations that require no such behavior.
+[Callable assignability](https://typing.python.org/en/latest/spec/callables.html#assignability-rules-for-callables)
+defines static compatibility; qualify the relevant cases against the locked checker
+and its current axioms. [Behavioral subtyping](https://www.cs.cmu.edu/~wing/publications/LiskovWing94.pdf) additionally requires
+preserving accepted inputs, promised outcomes, invariants and observable effects.
+Prove those through the composed public facade, including affected diamond paths;
+successful class construction or a type-check result alone is insufficient.
+
+Nominal MRO membership and virtual subclass recognition are distinct contracts.
+`A in B.__mro__` is not generally equivalent to `issubclass(B, A)`:
+[ABC registration and subclass hooks](https://docs.python.org/3.13/library/abc.html)
+can change the latter without adding `A` to `B`'s MRO. A modernization must retain
+the selected meaning and prove its preconditions before effects. The existing
+[codemod proof procedure](../../guides/codemod-rules.md#tests-and-snapshots) owns
+the positive, counterexample and fixed-point evidence.
+
+**Qualification record, 2026-12-13.** The isolated
+[Infra rule at 7889dc47](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/rules/ast-grep/rules/rewire-mro-membership-to-issubclass.yml)
+with ast-grep 0.51.3 applied four edits to a temporary test module. A second
+scan found zero matches. Direct inheritance stayed true. A registered virtual
+subclass changed from false to true. Two observable operand reads ran in the
+opposite order. A locally bound `issubclass` changed true to false. These
+results disprove general equivalence even at a fixed point. They do not
+establish which cases reach publication through the full pipeline.
+
+**Publication probe, 2026-12-13.** With the
+[Infra staging change](https://github.com/flext-sh/flext-infra/commit/184a9ab87d1d537562b477b7a3f7b0e91ac7084b),
+`FlextInfraModGateEngine.scan` applied both selected rules to disposable
+test modules. Executing the written files reproduced all three divergences
+above. The export control removed only `m` from `__all__` and retained `A`.
+A read-only rescan reported zero findings across both rules. This establishes
+a risk at the public scan boundary. The separate `make mod` preview on the
+control exited 137 after relocating temporary storage. End-to-end publication
+and adoption by consumers remain unverified.
+
+At review, require proof of the builtin binding, nominal semantics and
+effect-free operands before admitting this transformation. Retain the
+original expression whenever the owner cannot establish all three. A
+consumer regression must check both the result and the order of effects.
 
 #### Core lazy bootstrap
 
@@ -325,6 +380,25 @@ evidence, not published authority.
 - `make gen` proves the generation fixed point after any export-affecting move; zero
   residue (no `.bak`, no orphan files) remains in the tree.
 
+**Amendment 2026-12-13.** Semantic rewiring also satisfies
+[ADR-028 Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)'s
+behavioral acceptance contract through the current
+[Make lifecycle](../../guides/make-commands.md#operation-ownership); the earlier
+verb names above retain their historical meaning.
+Exercise the resulting public facade with its declared call signatures and
+parameters, including lawful neighboring cases that must remain unchanged.
+Prove preserved consumer behavior, intended MRO resolution and dependency direction;
+a clean generated tree or snapshot alone does not establish these properties.
+
+New-project bootstrap composes the auxiliary facades already declared in the
+generation plan before their directories exist. Planned roots use the same
+templates, classes and composition owner as existing roots; disk existence must
+not silently omit their MRO. Missing or ambiguous declarations still fail before
+publication. The public generated consumer must collect and execute from an empty
+project, then converge without changes on repeated generation. Select these
+affected `slow` contracts explicitly in the existing CI step, as required by the
+[testing guide](../../guides/testing.md#canonical-execution).
+
 ## References
 
 - ADR-005 (config/settings SSOT and canonical pattern), ADR-010 (unified
@@ -346,3 +420,14 @@ evidence, not published authority.
   `flext-1wjg1` plus separate authorization) and approval of the documented contracts
   and consumer migration matrix. Current 0.12 validation, bug fixes and documentation
   continue under their owners; the ADR's proposal/status is unchanged.
+
+## Amendment 2026-12-11: family shape is one callback phase of the single cycle
+
+The family part shape (this ADR's §3b rope-in-gen contract) is produced by one callback
+phase of the single cycle skeleton owned by ADR-028 Decision 18 (amended 2026-12-11),
+not by a separate reshape driver. The `mod` side already runs that skeleton
+(`codemod/batch_apply._advance_phases` with the `codemod/loop/` callback phases and
+`ModPhaseAdvance` receipts); the family-shape phase consumes the same memoized facts
+ledger over the same Rope workspace. Execution truth and the correction series (M1-M7)
+live in bead `flext-4psys`; the measurements are recorded once in the ADR-028 amendment
+and are not repeated here.

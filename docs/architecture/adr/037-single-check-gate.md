@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-11-29.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -19,6 +19,10 @@ and the fixed-point convergence of `feat/check-converges`.
 Amended 2026-11-29 (operator): expose the existing complete check phase through
 `check-full`, preserving the original check operation and phase selector.
 
+Amended 2026-12-10 (operator, `operator-order-2026-12-10-receipt-per-tree`,
+answer "Sim, recibo por árvore"): the receipt is recorded by `ai-hub wip save`
+and is bound to the exact tree it commits (items 2-3).
+
 ## Context
 
 The common Make surface exposed `gen`, `fix`, `fmt` and `lock` beside `check`.
@@ -28,30 +32,66 @@ and CI could not tell a forgotten local step from a real defect.
 
 ## Decision
 
-1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `tests`,
-   `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock` are not
-   public.
+> Attestation amendment 2026-12-04, receipt per tree 2026-12-10: target contract;
+> implementation tracked in flext-7a8hs. Until it lands, CI keeps executing the
+> gates.
+
+1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
+   `tests`, `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock`
+   are not public.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
-   Then the read-only gates run.
-3. In CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` converges nothing; its
-   gates are verify-only and fail when any byte would change.
+   Then the read-only gates run. Target contract: `ai-hub wip save` runs this
+   local `make check` once and records a receipt bound to the exact tree it
+   commits. The pre-commit hook finds a valid receipt for the same tree and does
+   not rerun the gates; a different tree reruns them. Agents never run
+   `make check` by hand before save.
+3. In current CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` skips convergence
+   and runs its read-only verification phase. CI still executes `make setup`,
+   `make check` and `make tests`. The accepted attestation target replaces gate
+   execution: pull-request CI runs only `make verify-attestation` against the
+   signed tag `attest/gates/v4/<tree>/<gate>/<sha256>` (ai-hub signer and
+   verifier executable; ADR-038 §7) and never reruns the gates; implementation
+   remains tracked in `flext-7a8hs`.
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
-   `tests-full`).
-6. Delivery order: fetch + `merge --no-ff` of the integration tip → `make check`
-   → runtime validation → `make tests` → commit → PR → merge → release deploy.
+   `tests-full`). Here `mod-full` is the internal admission label elected for
+   public `make mod` without `RULES` or `LAWS`, not a public Make target.
+   Preserve that distinction in examples; do not add a compatibility target.
+   The [owning Make template](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/templates/project/base/Makefile.j2)
+   derives the admission label separately from `PUBLIC_VERBS`.
+6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
+   validation → `make tests` → save (runs `make check` once and records the tree
+   receipt) → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
-7. FLEXT consumes nothing from AI Hub for this cycle.
+7. FLEXT consumes ai-hub only as the attestation signer and verifier
+   executable; FLEXT code never imports it.
 
 `make check-full` selects the existing `check` owner's `complete` phase only at
 the operator's request. It retains the ordinary `pre-check` and `post-check`
 hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
 
+**Verification scope, 2026-12-13.** `make lints` is the existing read-only
+format, lint and Pyrefly selection for the repository itself; it does not execute
+tests or certify the complete gate set. Record the actual phase, context, scope
+and selected gates with each result. Reuse the existing receipt instead of a
+parallel status document or a new command.
+
+The current same-tree CI proof is distinct from the pending signed-attestation
+target in item 3. Compare the tested tree with the candidate or integrated tree,
+including gitlinks, before asserting equality. A later successful documentation
+build can qualify a documentation-only merge difference; it does not make an
+earlier test run evidence for another tree. Keep each receipt's command, selected
+population, environment and conclusion attached to its own revision.
+
 ## Consequences
 
-- One local command leaves the tree in its canonical state; CI proves it was run.
+- One local command leaves the tree in its canonical state. Current CI verifies
+  the candidate by executing the declared gates. Under the pending attestation
+  target, `ai-hub wip save` records the receipt for the committed tree, the hook
+  reuses it for the same tree, ai-hub signs it, and CI verifies that signed proof
+  without rerunning the gates.
 - Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of

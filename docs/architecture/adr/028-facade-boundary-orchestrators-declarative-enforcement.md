@@ -5,6 +5,8 @@
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
 
+<!-- Revision 2026-12-14.1; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -28,6 +30,7 @@
   - [Decision 17](#decision-17)
   - [Decision 18](#decision-18)
   - [Decision 19](#decision-19)
+  - [Decision 20](#decision-20)
 - [Bidirectional Traceability](#bidirectional-traceability)
 - [Definitions](#definitions)
 - [Enforcement](#enforcement)
@@ -41,7 +44,10 @@
   equality, Decisions 15–19), the 2026-10-26 artifact-only fixture contract
   (Decision 6), and the 2026-10-28 engine-law amendments under campaign
   `flext-pipol` (Decision 8 gate-clean projections, Decision 17 complete rope-only
-  interpreter law, Decision 18 fix-form mandate)
+  interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
+  service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
+  one-week amendment (Decisions 7 and 20; exceptions only when the operator
+  documents and authorizes them)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -197,13 +203,16 @@ only while the pytester plugin is active.
   `MappingKV`, `SequenceOf`, `StrMapping` and siblings while their complete
   consumer closure had not migrated, breaking non-migrated siblings fleet-wide;
   the tree was repaired fix-forward by restoring those domain aliases in
-  `flext-core/src/flext_core/_typings/base.py` until the consumer migration
-  completes. The restoration is a managed transition, not a cancellation of
-  this decision: native collection annotations remain the target contract, the
+  `flext-core/src/flext_core/_typings/base.py`; their retirement follows
+  Decision 7 item 1. The 2026-10-29 date records the restoration; it does not
+  establish a per-alias replacement landing or deadline and grants no extension
+  to the one-week limit. The restoration is a managed transition, not a
+  cancellation of this decision: native collection annotations remain the target
+  contract, the
   consumer/rule/template closure migration resumes in the same campaign, and
   `VariadicTuple`/`Pair`/`Triple`/`Quad`/`Quint` carry no restoration — they
   continue through the deprecated-signature window to zero. Each wrapper's
-  removal closes only when its census reaches zero, external consumers
+  removal follows the one-week bound of Decision 7 item 1, external consumers
   included.
 
   Modernizing `typing.List` or `typing.Dict` preserves the concrete native
@@ -233,15 +242,25 @@ only while the pytester plugin is active.
     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
 
-```text
-The marked declaration does not fail CI. Every remaining use of it does: type
-checkers report deprecated use as an error, and that report is the census. The
-rewire is applied by rule in each consumer's wave. The pass-through is deleted when
-the census reaches zero, external projects included (bead `flext-1engx.11`). An
-unmarked old path, or a zero-use marked path still present, is a defect. Current
-state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
-corrected under bead `flext-xws5d`.
-```
+     The marked declaration does not fail CI. Every remaining use of it does: type
+     checkers report deprecated use as an error, and that report is the census. The
+     rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for
+     external projects), and every use is fixed immediately within the one-week
+     window (Decision 7 item 1).
+
+     Operator order 2026-12-05 makes this item the owner of the general rule. It
+     applies to every interface use and every standard enforcement: a replaced
+     interface, a marked pass-through or a newly enforced standard may emit a
+     `DeprecationWarning` for at most one week after its marked transition lands.
+     That event is the landing of the replacement or enforcement change that
+     introduces the deprecation, not the original introduction of the old interface.
+     A documentation update or a new consumer census does not restart the window.
+     The old path is deleted when the week ends. Every warning or reported use is
+     fixed immediately; consumer waves do not postpone a reported use. An exception
+     exists only when the operator documents and authorizes it. An unmarked old
+     path, or a marked path past its week, is a defect. Current state: rule
+     `report-compat-deprecated-marker.yml` still flags declarations; it is corrected
+     under bead `flext-xws5d`.
 
 ### Decision 8
 
@@ -520,8 +539,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     `operator-decision-2026-11-13-defer-build-restored`). Every model, settings,
     config and service class declares annotations that resolve from its own module,
     with no `model_rebuild`.
-     - The `m.*` presets set `defer_build=True`: the core schema is built on first
-       use, not when the declaring module loads. The public fresh-import gate of
+     - The `m.*` presets carry `defer_build=True` as a literal (operator decision
+       2026-12-10): the core schema is built on first use, not when the declaring
+       module loads. The public fresh-import gate of
        `make check` builds every model of every package, so an unresolved annotation
        still fails `check`; that gate is the completeness proof.
      - This supersedes the earlier import-time completeness target, which named the
@@ -640,8 +660,7 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     duplicatas por jscpd e smells de qlty com as regras strict de flext".
      - Dependencies are `p` protocols injected at the composition root; dependencies
        point inward.
-     - `ContextVar`, `lru_cache` and `ClassVar` holders used as service locators are
-       forbidden; a dependency arrives through its port.
+     - Caches, `ClassVar` and `ContextVar` follow R1–R3 below; none is a locator.
      - Pluggable implementations (LDIF and LDAP servers and their equivalents) are
        injected only by DI. Registries, priority lists and ready-made lists are
        forbidden, and their users — services and the `c/t/p/m/u` families — never
@@ -654,10 +673,100 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        gravíssima".
      - Library access happens only in the owning `c/t/p/m/u` modules (Decisions 1 and
        15).
+     - **Ban list (operator order 2026-12-09/10 and operator decision 2026-12-10;
+       epic `flext-v4rtx`).** Each rule is enforced by one generalized flext-infra
+       rule with an automatic fix in `make check` or `make mod`; the fix deletes
+       code by reusing the existing owner or letter, never manual guidance or a
+       wrapper (operator decision 2026-12-10, [Decision 18](#decision-18)).
+       `FlextSettings.fetch_global` and `FlextConfig.fetch_global` are the single
+       declared axiom
+       ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
+     - Any other singleton, `_instance`, `_global_instance`, `fetch_global` or
+       service locator, and the module-level `settings`/`config` instances
+       (D1, 2026-12-09: nothing is instantiated at import).
+     - Global registries and locators, including global model or capability
+       registries (module-level instance, singleton, `ClassVar`-held,
+       `ContextVar`-held, auto-discovery or name-keyed lookup). Operator ruling
+       2026-12-10: an instance registry (for example `FlextRegistry`, a future
+       `FlextCatalog`) built at the composition root and injected as a `p` protocol
+       is allowed ([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
+     - **Cache (R1, operator decision 2026-12-10).** A permanent cache lives only
+       in runtime memory and is filled only on the first access that needs it
+       (`functools.cache`, `lru_cache` or `cached_property` on the access path). It
+       is never pre-generated: not at import, at startup, in a class body, or by
+       stand-ins or generated listings. It holds only a value that is a pure
+       function of keys immutable for the process lifetime (type, class, literal)
+       and never changes once computed. Anything that can change at runtime (file,
+       environment, settings, connection, service) is never cached: it is read at
+       the boundary or injected as `p`.
+     - **Amendment 2026-12-12 to R1 — content-addressed derivation caches.**
+       Operator authorization, 2026-12-12, verbatim: "Authorize disk cache"
+       (relayed by session `session_012CHvbnS7GKME3JAjxvJSXq`). Motivation:
+       `protocol_model_projection_from_source` costs 128.5 s per planning pass
+       on the ai-hub consumer, and a local `make check` plans twice over
+       unchanged source. The exception is narrow. A derivation result may
+       persist under `settings.work_dir` only when it is content-addressed and
+       every lookup authenticates all of its inputs again before serving: the
+       key digests the deriving release (installed distribution identity,
+       editable sources included), the resolved configuration and every
+       external tool identity and resolved setting that feeds it, and the
+       entry records each source input the derivation read (contents,
+       membership probes and listings), which the lookup answers again from
+       the live boundary. Any difference, or an unreadable or invalid entry,
+       is a miss that recomputes and atomically replaces the entry, so nothing
+       that changed at runtime is served stale. A hit reports itself and
+       replays the diagnostics the derivation recorded. The declared owner set
+       has one SSOT, the `ignores` list of the flext-infra rule
+       `ban-work-dir-outside-cache-owner`, which fails any other
+       `settings.work_dir` writer in the engine. Such a cache is not the
+       publisher's operational record nor a global cache in the sense of
+       [ADR-018 single-read, single-batch publication](018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol):
+       it never authorizes publication, holds no transaction state and is
+       never a locator.
+     - **`ClassVar` (R2, operator decision 2026-12-10).** A `ClassVar` holds only
+       process-immutable declarative data, from this closed list: (1) a literal, an
+       enum member, or a `frozenset`/`tuple`/`MappingProxyType` of them;
+       (2) `model_config` as `ClassVar[t.ConfigDict]` or
+       `ClassVar[t.SettingsConfigDict]`; (3) only in `c`, a tuple of classes used as
+       an `isinstance`/`except` discriminator; (4) the singleton lock of the axiom
+       above, declared once in the tooling SSOT; (5) `re.compile`, `Path` or
+       `pytest.StashKey` called with a literal argument. It never holds an
+       implementation used as a dependency (inject `p` at the root), mutable state
+       (`PrivateAttr` or injected), or a value computed by any other call
+       (`TypeAdapter`, logger, clock), which becomes a cached access under R1. Type
+       aliases live in `t`, never as `ClassVar = X`. Model presets follow
+       [Decision 14](#decision-14).
+     - **Request context (R3, operator decision 2026-12-10).** Request-scoped
+       context (log and trace correlation: request id, operation, actor) uses only
+       native `structlog.contextvars` (bind and merge), owned by `u` and consumed by
+       services through a `p` port; no service creates its own `ContextVar` for it.
+       Any other `ContextVar` is execution state under this Decision and R2:
+       injected or held by its explicit owner, never a global locator.
+     - **Import weight (R6, operator decision 2026-12-10).** `import pkg` loads
+       nothing; each letter's first access loads only its real parts. The existing
+       fresh-import gate enforces this against a typed module budget declared in
+       configuration, overridable per project through the configuration layer, and
+       rule `ban-lazy-prediscovery` deletes pre-discovery
+       ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
+       No new verb.
+     - **Catches (R4, operator decision 2026-12-10).** Catches follow ADR-001: a
+       catch that does not re-raise is an explicit recovery by the owner with a
+       verified postcondition;
+       a broad `BaseException`/`Exception` catch, or turning a failure into a
+       success or default, is banned
+       ([ADR-001](001-railway-oriented-programming.md#decision)).
      - Every change leaves jscpd duplication and qlty smells at zero under the strict
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd
        exception is the license header.
+     - **Markdown in the duplication gate (operator decision 2026-12-12).** Lint-rule
+       change authorized by the operator under the Lint-Rule Change Freeze: key
+       `JSCPD_FORMAT_EXTENSIONS` (flext-infra `_constants/check.py`), old value
+       `python, yaml, django (j2)`, new value `python, yaml, django (j2), markdown`.
+       Reason: make the duplication gate catch duplicated documentation. The scan
+       scope keys (`JSCPD_SCOPE_DIRNAMES`, `source_scan.roots`,
+       `repository.duplication_trees`) are unchanged by this authorization; Markdown
+       is scanned where those keys already reach.
      - Rules are generalized and few (Decision 18).
      - `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
        `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
@@ -665,6 +774,40 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        `r.from_failure`) replace imperative `if res.failure: return ...` ladders,
        manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases,
        enforced and auto-repaired through `railroad-result.yml` in `make mod`.
+
+**Amendment 2026-12-13 — minimum implementation under CA, DI and SOLID.**
+
+Choose the smallest implementation that preserves the current consumer contract and
+the declared ownership boundaries. Apply SOLID to reasons for change and contracts:
+
+- **SRP:** keep one coherent domain responsibility, not an arbitrary method or class
+  quota. [Martin's formulation](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
+  concerns the people and business function requesting changes.
+- **OCP:** place an extension at the existing boundary required by a current variation;
+  do not build a plugin framework for a presumed future consumer.
+- **LSP:** apply [ADR-014's substitutability contract](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+  to composed facades and every implementation admitted through a port.
+- **ISP:** expose the capability the consumer uses. Avoid a broad protocol that
+  couples unrelated callers, and avoid a protocol per field without a domain reason.
+- **DIP/DI:** the inner policy owns its required port; the existing composition root
+  supplies the concrete dependency. Review construction, annotations, callback
+  contracts and boundary payloads as well as imports. A letter alias alone does not
+  prove dependency inversion.
+
+The [dependency rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+requires inward source dependencies; it does not prescribe a class count or the
+`c/t/p/m/u` layout. Those are FLEXT decisions. The [SOLID principles](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf) and
+[separation of configuration from use](https://martinfowler.com/articles/injection.html)
+explain the design rationale, while this ADR owns the local implementation contract.
+
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) excludes speculative capabilities;
+it does not justify omitting current correctness, isolation or refactoring work.
+Each added abstraction names its current caller and the absent capability it supplies.
+Prefer extending the existing owner over adding a factory, wrapper or framework.
+Judge reductions by preserved behavior, fewer independently maintained decisions and
+measured cost. LOC, clone percentage, class counts and green lints alone cannot prove
+better architecture; compression, moved duplication or removed regression coverage
+do not satisfy this amendment. Existing lint policies, budgets and axioms remain in force.
 
 ### Decision 17
 
@@ -758,9 +901,10 @@ owner places imports; parallel placement routes are deleted in the same cutover.
      - **Superseded routes use the deprecated-signature window** (Decision 7):
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
-       finding in its consumer, rewire in waves through `make mod`, and deletion
-       when the census reaches zero. No dual fallback; an unmarked old path is
-       a defect.
+       finding in its consumer, and correction in consumer waves through `make mod`.
+       Every reported use is fixed immediately, and the route is deleted within
+       one week of its marked transition landing (Decision 7 item 1). No dual
+       fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
        equivalent is reported as blocked on a named rope capability and stays
        untouched until the operator rules — it never silently keeps an
@@ -786,8 +930,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        rope-over-rope wrapper census. Beads `flext-u9h2i` (rope-only cutover)
        under campaign `flext-pipol` record execution truth in waves —
        deprecation marks and census, rewire, green infra, members one at a time
-       under `make mod` as the sole correction authority, deletion at census
-       zero. The Beads track that work; they do not establish acceptance.
+       under `make mod` as the sole correction authority, deletion within the
+       one-week window defined by Decision 7 item 1. The Beads track that work;
+       they do not establish acceptance.
      - Numbered inheritance fragments implementing the same capability do not gain
        artificial responsibilities to evade a destination collision. Their methods
        consolidate at one implementation owner while the public facade retains its
@@ -877,6 +1022,49 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        `pyrefly` (tracker key
        `operator-order-2026-11-02-direct-ruff-pyrefly-until-make-validated`).
      - The operator and the approved plan rank above any ADR text this law supersedes.
+     - **Amendment 2026-12-11 (operator goal: whole codegen under 5 s).** The one
+       pipeline is one cycle skeleton with callback phases over one Rope workspace:
+       discovery, planning, fixing and verification are callbacks over a memoized
+       facts ledger, never independent drivers. The skeleton is single-owned; the
+       `mod` side already implements it (`codemod/batch_apply._advance_phases` with
+       the `codemod/loop/` callback phases and `ModPhaseAdvance` receipts) and
+       `codegen conform` consumes the same skeleton instead of re-planning the same
+       snapshot. Measured on flext-infra 2026-12-11: conform planning 109 s for 187
+       files, the lazy-init stage 14.8 s twice in one invocation, `from flext_infra
+       import u` 3.0 s, the first `config.Infra` access 1.5-2.9 s, project discovery
+       0.87 s, and opening the Rope project 0.06 s (so the workspace model is never
+       the offender; repeated work over it is). Execution truth and the correction
+       series (M1-M7) live in bead `flext-4psys`.
+
+**Amendment 2026-12-13 — correctness is a precondition of automatic repair.**
+
+A generalized fix must establish its admitted semantic domain before publication.
+Record the owning law, resolved identities, applicable locked tool versions and the
+preserved observable contract in the existing rule evidence. A syntactic match is a
+candidate, not proof of equivalence. When a precondition is unproved, retain the
+source and report the reason through the existing receipt; repair the rule at its
+owner rather than forcing the transformation or concealing a false positive.
+The fix mandate applies to correct transformations. It does not authorize changing
+runtime meaning merely to remove a finding. This includes the observable order and
+number of evaluations, short-circuiting, failure-message evaluation and exception
+propagation. A single-expression rewrite must preserve those obligations; a shorter
+form cannot justify a different event trace. Qualify each rule with the
+[tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
+snapshot agreement and a zero census do not establish behavioral acceptance.
+
+Qualify the actual public consumer under the installed, frozen configuration.
+Missing tools, unaudited input, malformed output and swallowed native failures
+never become a successful gate. Preserve diagnostic metadata and native failure
+evidence in the existing receipt. Correct an analyzer defect at its native owner;
+do not conceal it by suppressing findings, raising thresholds or inventing a
+competing detector.
+
+Changed generated-test, bootstrap and enforcement contracts require their affected
+`slow` cases in the existing CI contract step through the declared Make selection;
+fast approval that deselects them is insufficient. Record owner, exact candidate,
+selected scope, executed receipt and remaining limits. Selected acceptance does
+not establish fleet completion. These are acceptance requirements, not claims of
+completed migration or clean gates.
 
 ### Decision 19
 
@@ -900,6 +1088,147 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        relocation stage to the family that owns its runtime kind, and every consumer is
        rewired in every repository.
 
+### Decision 20
+
+**Amendment 2026-12-04 — two-level service-operation catalogue** (operator decision
+of 2026-12-04; epic `flext-v4rtx`, bead `flext-6fekf`). Verbatim: "A cli tem que usar os
+handlers de services que exportam modelos pydantic direto das classes de serviços que
+montam os comandos e parâmetros, e isso tem que ser usado para outras formas de acesso
+no futuro como tudo e web e resto, por isso tem que ser totalmente ca/di desacoplado."
+Translated: the CLI uses the service handlers, which export Pydantic models straight from
+the service classes that build the commands and parameters; the same must serve other
+access forms later, such as TUI (typed "tudo") and web, so it is fully decoupled by
+CA/DI.
+
+1. **One transport-neutral port.** `u.service_operations` returns
+   `m.ServiceOperation` entries whose request model comes from
+   `h.handler(command=...)` or `h.query(command=...)`.
+   [ADR-019 Decision](019-service-contract-ports-operations.md#decision) items 4
+   and 5 own the operation contract; this decision makes that catalogue the only
+   source of every surface.
+2. **Surfaces are adapters.** CLI, TUI and web read the catalogue and keep no
+   command, route or option list of their own. The adapters are the ones
+   [ADR-019 Decision](019-service-contract-ports-operations.md#decision) item 5 owns:
+   `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
+   and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
+   only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
+   whose replacement and marked transition follow ADR-019 item 5 and the one-week
+   rule of [Decision 7](#decision-7) item 1.
+3. ~~**Listing level.** Operation names and summaries are read by decoding the service
+   class, without importing the service. Measured in ai-hub: 96 service classes and
+   386 public functions in 23 ms, with 0 modules imported. Importing the same classes
+   costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.~~
+   *(Superseded 2026-12-10: [ADR-018 no
+   pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
+   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   produced by flext-infra at generation/check time over sources and shipped as
+   generated data, never decoded at runtime import.)*
+4. **Execution level.** The invoked verb imports only its own service class and
+   resolves its request model through the handler.
+5. **Every service operation declares its handler per ADR-019.** Request-taking
+   operations declare `h.handler(command=<model>)` for commands or
+   `h.query(command=<model>)` for read-only queries. Input-less commands use
+   `h.handler(command=None, options=m.DecoratorConfig(default=True))`;
+   input-less read-only queries use `@h.query()`.
+   Static route specs, model lookup by name convention and `getattr`-by-name dispatch are
+   prohibited.
+
+~~The listing level decodes classes as the lazy runtime does:
+[ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).~~
+*(Superseded 2026-12-10: [ADR-018 no
+pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) — the
+runtime never decodes source, bytecode or AST. A listing, if one is kept, is produced by
+flext-infra at generation/check time over sources and shipped as generated data, never
+decoded at runtime import.)*
+
+**Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
+order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
+reviews found Python forms in which a decoded listing silently differs from
+`u.service_operations`. The accepted contract below requires the listing to prove
+the shape instead of following every Python feature:
+
+*(Superseded 2026-12-10: the runtime decoder this amendment constrains is removed by
+[ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10).
+Items 6-9 below are struck or restated where they depend on it; the handler-declaration
+rule of item 7 and the execution-level refusals of item 8 stay.)*
+
+6. ~~**Public entry.** `u.service_operation_listing(module, qualname)` returns
+   `m.ServiceOperationListing` entries (name, public name, summary), sorted by name,
+   for the class at `module`/`qualname`. It imports no module of the service class
+   or of its bases below the service root; package `__init__` modules and the
+   service root module may load.~~ *(Superseded 2026-12-10: [ADR-018 no
+   pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
+   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   produced by flext-infra at generation/check time over sources and shipped as
+   generated data, never decoded at runtime import.)*
+7. **Only handler-declared methods are operations.** A method is exposed by any
+   surface (CLI, TUI, web, listing and execution level alike) only when it is a
+   public `def` decorated with `h.handler(...)` or `h.query(...)`, identified by its
+   defining module and name. Without that declaration a method is not an
+   operation and is never exposed; `u.service_operations` follows the same rule.
+   ~~Accepted class shape: plain class statements whose bases resolve through a
+   `from` import, a single module alias or a package lazy export map, with every
+   class-body binding unconditional. Declarative `m.Field(...)` calls for service
+   ports remain part of this shape, as required by ADR-019 Decision 1. Passing an
+   adapter factory to `m.Field(default_factory=...)` is declarative; invoking that
+   factory in the class body is not.~~ (Superseded 2026-12-10: the accepted shape
+   existed for the runtime decoder retired in item 3. Declarative
+   `m.Field(...)` ports stay governed by ADR-019 Decision 1; a source-shape check,
+   if kept, is a flext-infra generation/check-time rule over sources, never a
+   runtime decode.)
+8. **Everything else is refused.** ~~A shape the decoder cannot prove raises
+   `TypeError` with a message formatted from `c.ERR_SERVICE_LISTING_UNDECODABLE`,
+   naming the class, member and reason and chained to the original cause when one
+   exists.~~ (Superseded 2026-12-10: there is no runtime decoder, so no runtime
+   `ERR_SERVICE_LISTING_UNDECODABLE` path. A shape check over class sources is a
+   flext-infra rule that runs at generation/check time, never at runtime import;
+   the [no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
+   law bans runtime source, bytecode and AST reading.) Operations that the execution
+   level rejects (missing docstring, `async`
+   or generic methods) raise `TypeError` with a message formatted from
+   `c.ERR_SERVICE_OPERATION`; a class without operations raises `TypeError` with a
+   message formatted from `c.ERR_SERVICE_NO_OPERATIONS`. These constants are message
+   templates, not exception types. ~~Refused forms include~~ (now generation/check-time
+   rules): conditional or deleted
+   class-body bindings, dynamic namespace writes, calls in the class body other than
+   decorator applications and the declarative `m.Field(...)` calls in item 7,
+   undeclared or locally defined decorators, class decorators, module-level mutation
+   of a class in the chain, `__init_subclass__` or `__set_name__` below the root,
+   star imports, and a module-level name bound more than once.
+9. **Parity is a test gate.** A test over every service class of the project asserts
+   that the listing equals the `(name, public_name, summary)` projection of
+   `u.service_operations`, sorted by name, ~~or raises the `TypeError` required by
+   item 8~~ (superseded 2026-12-10, see item 8); a silent difference fails the gate.
+   Rules that need the live signature
+   (sibling collision, signature validity, request-model resolution) are checked
+   only by the execution level.
+10. **One-week transition at most; exceptions only by the operator.** Every
+    FLEXT-based project adapts to items 5-9 and to
+    ~~the ADR-018 refusal rule~~ (superseded 2026-12-10, replaced by
+    [ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10):
+    a part that fails to import raises its own error with its cause)
+    under the general rule of [Decision 7](#decision-7) item 1 (operator order of
+    2026-12-05); an exception exists only when the operator documents and
+    authorizes it, per Decision 7 item 1.
+
+Status (2026-12-06): item 1's catalogue entry exists. Flext-core
+[PR #846](https://github.com/flext-sh/flext-core/pull/846) integrated item 6's
+listing entry at
+[`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
+That merge does not complete the strict contract in items 7-9 (`flext-8ljsv`):
+the runtime still admits undecorated input-less methods and deleted class-body
+bindings; listing does not validate docstrings or async/generic method shape;
+and undecodable errors do not provide the required member/reason details.
+The fixture parity tests do not establish the gate over every service class of
+a project. These remain implementation obligations of the accepted contract.
+Lazy-runtime correction and qualification remain tracked under `flext-qhekj`;
+items 2 and 4 belong to E8 (`aihub-xjxdi`); the rope rule
+`service-operation-declares-handler`
+(`flext-8r791`) will detect item 5 violations, first in detection mode, and
+`make mod` applies the correction (`flext-mrzzz`). Item 10 records the policy
+adopted on 2026-12-05; each window follows the marked transition defined by
+Decision 7 item 1.
+
 ## Bidirectional Traceability
 
 Each accepted decision links to its nearest workspace declaration and subproject
@@ -913,12 +1242,14 @@ architecture link.
 | [8 — one standard, automated; gate-clean projections](#decision-8) | Root `AGENTS.md`, Conventions and Patterns — automated correction; [make commands guide, Convergence](../../guides/make-commands.md#convergence-dirty-inputs-and-clean-rules); [ADR-018 verification contract](018-generator-declarations.md#verification-contract)                                                                                                          | Campaign `flext-pipol` (gate-clean slice `flext-wznvp`); lazy-init wrapping cure `flext-tlqrw`; engine post-cleanup removal tracked on `flext-pipol`                                                                                                                                                                                                    |
 | [5 — static enforcement](#decision-5)                              | [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                                                          | [Infra, ADR-028 Decision 5: Declarative enforcement](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-5-declarative-enforcement); Bead `flext-43iz8`                                                                                                                                                                  |
 | [15 — capability names](#decision-15)                              | Root `AGENTS.md`, Decision 15; [public core guide, What flext-core must not absorb](../../guides/using-flext-core.md#what-flext-core-must-not-absorb); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                   | [Infra `AGENTS.md`, Decision 15](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-15); external consumer census: `flext-1engx.11`                                                                                                                                                                                     |
-| [16 — CA/DI and zero findings](#decision-16)                       | Root `AGENTS.md`, Decision 16; [consumer law, R2](../../standards/consumption-law.md#r2--no-duplication-structural-scan); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                | [Infra `AGENTS.md`, Decision 16](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16); [Target LDAP CA/DI declaration](https://github.com/flext-sh/flext-target-ldap/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16-ca-di-and-quality); implementation and quality gates: `flext-1engx.15`, `flext-pawp5`              |
+| [16 — CA/DI and zero findings](#decision-16)                       | Root `AGENTS.md`, Decision 16; [consumer law, R2](../../standards/consumption-law.md#r2-no-duplication-structural-scan); [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                 | [Infra `AGENTS.md`, Decision 16](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16); [Target LDAP CA/DI declaration](https://github.com/flext-sh/flext-target-ldap/blob/0.12.0-dev/AGENTS.md#adr-028-decision-16-ca-di-and-quality); implementation and quality gates: `flext-1engx.15`, `flext-pawp5`              |
 | [17 — workspace model and native refactorings](#decision-17)       | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links); [Core failure-factory declaration](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/AGENTS.md#failure-factory-responsibility)                | [Infra `AGENTS.md`, Decision 17](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-17); [execution context, Workspace snapshot and analysis engine](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#workspace-snapshot-and-analysis-engine); implementation: `flext-1engx.15` |
 | [18 — generalized rules](#decision-18)                             | Root `AGENTS.md`, Decision 18; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links)                                                                  | [Infra `AGENTS.md`, Decision 18](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-18); projection cleanup: `flext-13s6n`                                                                                                                                                                                              |
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (supersedes lazy discovery on use, 2026-12-10); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
 ## Definitions
@@ -983,7 +1314,7 @@ All in flext-infra's declarative catalog, propagated to every consumer:
   biblioteca"): `ban-library-named-facade-member` flags a facade member whose name
   starts with an installed third-party distribution (`rope_*`, `Pytest*`), not a
   capability prefix (`git_`, `refactor_`, `workspace_`). The renames are mass-applied
-  through a deprecated-signature window.
+  through a deprecated-signature window (at most one week, Decision 7 item 1).
 
 The catalog follows one rule per law (operator order 2026-10-25). Facts that vary per
 package, letter or library become the values of one document (`constraints` regex,
@@ -993,6 +1324,8 @@ count per project is a gate metric whose budget is a typed configuration key
 ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
+Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and
+the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 
 ## Consequences
 

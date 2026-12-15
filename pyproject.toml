@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.3
+# @flext-rendered-by: flext-infra 0.12.8
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -31,6 +31,7 @@ dependencies = [
   "flext-plugin @ git+https://github.com/flext-sh/flext-plugin.git@0.12.0-dev",
   "flext-quality @ git+https://github.com/flext-sh/flext-quality.git@0.12.0-dev",
   "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
+  "pydantic-settings>=2.15.0",
 ]
 description = "FLEXT - Enterprise Data Integration Platform - Workspace Manager"
 keywords = ["coordination", "enterprise", "flext", "typed", "workspace"]
@@ -38,7 +39,7 @@ license = "MIT"
 name = "flext"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-version = "0.12.0"
+version = "0.12.4"
 
 [[project.authors]]
 email = "team@flext.sh"
@@ -61,80 +62,53 @@ dev = [
   "deptry",
   "bandit>=1.9.4",
   "properdocs>=1.6.7",                                                                                # flext: derived member environment
-  "mkdocs-autorefs",
-  "mkdocs-exclude>=1.0.2",
-  "mkdocs-git-revision-date-localized-plugin>=1.5.4",
-  "mkdocs-material>=9.7.7",
-  "mkdocs-mermaid2-plugin>=1.2.3",
-  "mkdocs-minify-plugin>=0.8.0",
-  "mkdocs-redirects>=1.2.3",
-  "mkdocs-section-index>=0.3.12",
-  "mkdocstrings>=1.0.6",
-  "mkdocstrings-python>=2.0.9",
-  "editables>=0.6",
-  "pymdown-extensions",
-  "pyrefly>=1.2.0,<1.5",                                                                              # flext: derived member environment
-  "pytest>=9.1.1",
-  "hypothesis",
-  "pytest-asyncio",
-  "pytest-benchmark",
-  "pytest-cov",
-  "pytest-markdown-docs",
-  "pytest-randomly>=4.1.0",
-  "pytest-reportlog",
-  "pytest-testmon>=2.2.0",
-  "pytest-timeout",
-  "pytest-xdist",
-  "platformdirs>=4.12.0",
-  "types-defusedxml>=0.7.0.20260504",
-  "types-docker>=7.2.0.20260827",
-  "types-grpcio",
-  "types-jsonschema>=4.26.0.20260518",
-  "types-ldap3>=2.9.13.20260827",
-  "types-networkx",
-  "msgpack-types",
-  "types-protobuf>=7.35.1.20260827",
-  "types-psutil>=7.2.2.20260827",
-  "types-psycopg2>=2.9.21.20260724",
-  "types-pyyaml>=6.0.12.20260815",
-  "types-requests>=2.33.0.20260712",
-  "types-openpyxl>=3.1.5.20260827",
-  "ruff>=0.16.5",
-  "rumdl>=0.2.62",
-  "vulture>=2.16",
-  "yamlfix>=1.19.1",
-  "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
-  "flext-tests @ git+https://github.com/flext-sh/flext-tests.git@0.12.0-dev",
-  "aiohttp>=3.14.5",
-  "annotated-types>=0.8.0",
-  "bcrypt>=5.0.0",
-  "beartype>=0.22.9",
-  "beartype>=0.23.1",
-  "click>=8.5.0",
-  "defusedxml>=0.7.1",
-  "dependency-injector>=4.49.1",
-  "docker>=7.2.0",
-  "fastapi>=0.143.0",
-  "fastmcp>=4.1.0",
-  "flask>=3.1.3",
-  "flext-api @ git+https://github.com/flext-sh/flext-api.git@0.12.0-dev",
-  "flext-auth @ git+https://github.com/flext-sh/flext-auth.git@0.12.0-dev",
-  "flext-cli @ git+https://github.com/flext-sh/flext-cli.git@0.12.0-dev",
-  "flext-core @ git+https://github.com/flext-sh/flext-core.git@0.12.0-dev",
-  "flext-db-oracle @ git+https://github.com/flext-sh/flext-db-oracle.git@0.12.0-dev",
+  "mkdocs-autorefs",                                                                                  # flext: derived member environment
+  "mkdocs-exclude>=1.0.2",                                                                            # flext: derived member environment
+  "mkdocs-git-revision-date-localized-plugin>=1.5.4",                                                 # flext: derived member environment
+  "mkdocs-material>=9.7.7",                                                                           # flext: derived member environment
+  "mkdocs-mermaid2-plugin>=1.2.3",                                                                    # flext: derived member environment
+  "mkdocs-minify-plugin>=0.8.0",                                                                      # flext: derived member environment
+  "mkdocs-redirects>=1.2.3",                                                                          # flext: derived member environment
+  "mkdocs-section-index>=0.3.12",                                                                     # flext: derived member environment
+  "mkdocstrings>=1.0.6",                                                                              # flext: derived member environment
+  "mkdocstrings-python>=2.0.9",                                                                       # flext: derived member environment
+  "editables>=0.6",                                                                                   # flext: derived member environment
+  "pymdown-extensions",                                                                               # flext: derived member environment
+  "pyrefly>=1.5.0,<1.6",                                                                              # flext: derived member environment
+  "pytest>=9.1.1",                                                                                    # flext: derived member environment
+  "hypothesis",                                                                                       # flext: derived member environment
+  "pytest-asyncio",                                                                                   # flext: derived member environment
+  "pytest-benchmark",                                                                                 # flext: derived member environment
+  "pytest-cov",                                                                                       # flext: derived member environment
+  "pytest-markdown-docs",                                                                             # flext: derived member environment
+  "pytest-randomly>=4.1.0",                                                                           # flext: derived member environment
+  "pytest-reportlog",                                                                                 # flext: derived member environment
+  "pytest-timeout",                                                                                   # flext: derived member environment
+  "pytest-xdist",                                                                                     # flext: derived member environment
+  "platformdirs>=4.12.0",                                                                             # flext: derived member environment
+  "types-defusedxml>=0.7.0.20260504",                                                                 # flext: derived member environment
+  "types-docker>=7.2.0.20260827",                                                                     # flext: derived member environment
+  "types-grpcio",                                                                                     # flext: derived member environment
+  "types-jsonschema>=4.26.0.20260518",                                                                # flext: derived member environment
+  "types-ldap3>=2.9.13.20260827",                                                                     # flext: derived member environment
+  "types-networkx",                                                                                   # flext: derived member environment
+  "msgpack-types",                                                                                    # flext: derived member environment
+  "types-protobuf>=7.35.1.20260827",                                                                  # flext: derived member environment
+  "types-psutil>=7.2.2.20260827",                                                                     # flext: derived member environment
+  "types-psycopg2>=2.9.21.20260724",                                                                  # flext: derived member environment
+  "types-pyyaml>=6.0.12.20260815",                                                                    # flext: derived member environment
+  "types-requests>=2.33.0.20260712",                                                                  # flext: derived member environment
+  "types-openpyxl>=3.1.5.20260827",                                                                   # flext: derived member environment
+  "ruff>=0.16.5",                                                                                     # flext: derived member environment
+  "rumdl>=0.2.62",                                                                                    # flext: derived member environment
+  "vulture>=2.16",                                                                                    # flext: derived member environment
+  "yamlfix>=1.19.1",                                                                                  # flext: derived member environment
+  "flext-infra",                                                                                      # flext: derived member environment
+  "flext-tests",                                                                                      # flext: derived member environment
   "flext-dbt-ldap @ git+https://github.com/flext-sh/flext-dbt-ldap.git@0.12.0-dev",
   "flext-dbt-ldif @ git+https://github.com/flext-sh/flext-dbt-ldif.git@0.12.0-dev",
   "flext-dbt-oracle @ git+https://github.com/flext-sh/flext-dbt-oracle.git@0.12.0-dev",
   "flext-dbt-oracle-wms @ git+https://github.com/flext-sh/flext-dbt-oracle-wms.git@0.12.0-dev",
-  "flext-grpc @ git+https://github.com/flext-sh/flext-grpc.git@0.12.0-dev",
-  "flext-ldap @ git+https://github.com/flext-sh/flext-ldap.git@0.12.0-dev",
-  "flext-ldif @ git+https://github.com/flext-sh/flext-ldif.git@0.12.0-dev",
-  "flext-meltano @ git+https://github.com/flext-sh/flext-meltano.git@0.12.0-dev",
-  "flext-observability @ git+https://github.com/flext-sh/flext-observability.git@0.12.0-dev",
-  "flext-oracle-oic @ git+https://github.com/flext-sh/flext-oracle-oic.git@0.12.0-dev",
-  "flext-oracle-wms @ git+https://github.com/flext-sh/flext-oracle-wms.git@0.12.0-dev",
-  "flext-plugin @ git+https://github.com/flext-sh/flext-plugin.git@0.12.0-dev",
-  "flext-quality @ git+https://github.com/flext-sh/flext-quality.git@0.12.0-dev",
   "flext-tap-ldap @ git+https://github.com/flext-sh/flext-tap-ldap.git@0.12.0-dev",
   "flext-tap-ldif @ git+https://github.com/flext-sh/flext-tap-ldif.git@0.12.0-dev",
   "flext-tap-oracle @ git+https://github.com/flext-sh/flext-tap-oracle.git@0.12.0-dev",
@@ -145,60 +119,6 @@ dev = [
   "flext-target-oracle @ git+https://github.com/flext-sh/flext-target-oracle.git@0.12.0-dev",
   "flext-target-oracle-oic @ git+https://github.com/flext-sh/flext-target-oracle-oic.git@0.12.0-dev",
   "flext-target-oracle-wms @ git+https://github.com/flext-sh/flext-target-oracle-wms.git@0.12.0-dev",
-  "flext-web @ git+https://github.com/flext-sh/flext-web.git@0.12.0-dev",
-  "gitdb>=4.0.12",
-  "GitPython>=3.2.1",
-  "grpcio>=1.84.0",
-  "httpx>=0.28.1",
-  "jinja2>=3.1.6",
-  "jsonschema>=4.26.0",
-  "ldap3>=2.10.2rc4",
-  "libcst>=1.9.0",
-  "Markdown>=3.11.1",
-  "meltano>=4.4.1",
-  "msgpack>=1.2.3",
-  "openpyxl>=3.1.5",
-  "oracledb>=26.0.1",
-  "packaging>=26.3",
-  "protobuf>=7.36.2",
-  "psutil>=7.2.2",
-  "psycopg2-binary>=2.9.13",
-  "pydantic-settings>=2.15.0",
-  "pydantic>=2.14.1,<3",
-  "PyJWT>=2.15.1",
-  "python-docx>=1.2.0",
-  "python-on-whales>=0.81.0",
-  "python-pptx>=1.0.2",
-  "pyyaml>=6.0.3",
-  "redis>=8.1.0",
-  "requests>=2.34.2",
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@1745c16c46142a7580c848d24fe4978c3022bbd9",
-  "ruamel.yaml>=0.19.1",
-  "schedule>=1.2.2",
-  "singer-sdk>=0.54.8",
-  "sqlalchemy>=2.0.54",
-  "starlette>=1.8.0",
-  "structlog>=25.5.0,<27",
-  "structlog>=25.5.0",
-  "structlog>=26.1.0,<27",
-  "structlog>=26.1.0",
-  "tomlkit>=0.15.1",
-  "typer>=0.27.3",
-  "types-cachetools>=7.0.0.20260713",
-  "types-cffi>=2.1.0.20260827",
-  "types-click>=7.1.8",
-  "types-Markdown",
-  "types-paramiko>=5.0.0.20260724",
-  "types-pyasn1>=0.6.0.20260724",
-  "types-pyopenssl>=24.1.0.20240722",
-  "types-python-dateutil>=2.9.0.20260807",
-  "types-redis>=4.6.0.20241004",
-  "types-setuptools>=84.0.0.20260812",
-  "types-tabulate>=0.10.0.20260508",
-  "types-toml>=0.10.8.20260518",
-  "typing-extensions>=4.16.0",
-  "uvicorn>=0.54.0",
-  "werkzeug>=3.1.9",
 ]
 codegen = [
   "flext-infra @ git+https://github.com/flext-sh/flext-infra.git@0.12.0-dev",
@@ -303,6 +223,7 @@ omit = [
   "*/_protocols/*",
 ]
 source = ["src"]
+branch = true
 
 [tool.deptry]
 known_first_party = ["flext"]
@@ -312,6 +233,8 @@ optional_dependencies_dev_groups = []
 disable-project-excludes-heuristics = true
 project-excludes = [
   "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
   "**/*.egg-info/**",
   "**/*.orig",
   "**/*.rej",
@@ -464,13 +387,13 @@ variance-mismatch = "error"
 [tool.pytest.ini_options]
 addopts = [
   "--benchmark-disable",
-  "--strict-markers",
+  "--strict",
   "--markdown-docs",
   "--durations=10",
   "--ignore=tests/fixtures",
 ]
 asyncio_default_fixture_loop_scope = "function"
-filterwarnings = ["error", "once::pytest.PytestAssertRewriteWarning"]
+filterwarnings = ["error"]
 flext_fixture_trees_root = "tests/fixtures"
 flext_make_ci_value = "Y"
 flext_make_ci_variable = "CI"
@@ -494,16 +417,19 @@ markers = [
   "singer: Singer protocol contract tests",
   "requires_engine: native check engine required by this test",
 ]
-minversion = "8.0"
+minversion = "9.1.1"
 python_classes = ["Test*"]
 python_files = ["*_test.py", "*_tests.py", "test_*.py"]
 testpaths = ["tests"]
 timeout = 20
 timeout_method = "signal"
+empty_parameter_set_mark = "fail_at_collect"
 
 [tool.ruff]
 extend-exclude = [
   "**/*.bak",
+  "**/*.bkp",
+  "**/*.bkp.*",
   "**/*.egg-info/**",
   "**/*.orig",
   "**/*.rej",
@@ -619,6 +545,7 @@ msg = "Use cli.create_app_with_common_params / cli.register_command from flext_c
 combine-as-imports = true
 force-single-line = false
 known-first-party = [
+  "examples",
   "flext",
   "flext_api",
   "flext_auth",
@@ -651,6 +578,8 @@ known-first-party = [
   "flext_target_oracle_wms",
   "flext_tests",
   "flext_web",
+  "scripts",
+  "tests",
 ]
 split-on-trailing-comma = false
 
@@ -694,6 +623,41 @@ section_whitelines = 1
 whitelines = 1
 
 [tool.uv]
+link-mode = "clone"
+override-dependencies = [
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@553940f9dc5903b679f5557386d3e20c1d0db001",
+  "flext-api",
+  "flext-auth",
+  "flext-ldif",
+  "flext-web",
+  "flext-cli",
+  "flext-core",
+  "flext-db-oracle",
+  "flext-dbt-ldap",
+  "flext-dbt-ldif",
+  "flext-dbt-oracle",
+  "flext-dbt-oracle-wms",
+  "flext-grpc",
+  "flext-infra",
+  "flext-ldap",
+  "flext-meltano",
+  "flext-observability",
+  "flext-oracle-oic",
+  "flext-oracle-wms",
+  "flext-plugin",
+  "flext-quality",
+  "flext-tap-ldap",
+  "flext-tap-ldif",
+  "flext-tap-oracle",
+  "flext-tap-oracle-oic",
+  "flext-tap-oracle-wms",
+  "flext-target-ldap",
+  "flext-target-ldif",
+  "flext-target-oracle",
+  "flext-target-oracle-oic",
+  "flext-target-oracle-wms",
+  "flext-tests",
+]
 constraint-dependencies = [
   "pillow>=13.0.0",
   "soupsieve>=4.0.0",
@@ -703,11 +667,156 @@ constraint-dependencies = [
   "filelock>=4.2.1",
   "uv>=0.13.4",
 ]
-environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
 exclude-newer = "P10D"
-link-mode = "clone"
-override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@1745c16c46142a7580c848d24fe4978c3022bbd9",
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+[[tool.uv.cache-keys]]
+file = "pyproject.toml"
+
+[[tool.uv.cache-keys]]
+file = "setup.py"
+
+[[tool.uv.cache-keys]]
+file = "setup.cfg"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!c]"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!y]c"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!p]yc"
+
+[[tool.uv.cache-keys]]
+file = "src/**/*[!.]pyc"
+[tool.uv.sources.flext-api]
+path = "flext-api"
+editable = true
+
+[tool.uv.sources.flext-auth]
+path = "flext-auth"
+editable = true
+
+[tool.uv.sources.flext-cli]
+path = "flext-cli"
+editable = true
+
+[tool.uv.sources.flext-core]
+path = "flext-core"
+editable = true
+
+[tool.uv.sources.flext-db-oracle]
+path = "flext-db-oracle"
+editable = true
+
+[tool.uv.sources.flext-dbt-ldap]
+path = "flext-dbt-ldap"
+editable = true
+
+[tool.uv.sources.flext-dbt-ldif]
+path = "flext-dbt-ldif"
+editable = true
+
+[tool.uv.sources.flext-dbt-oracle]
+path = "flext-dbt-oracle"
+editable = true
+
+[tool.uv.sources.flext-dbt-oracle-wms]
+path = "flext-dbt-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-grpc]
+path = "flext-grpc"
+editable = true
+
+[tool.uv.sources.flext-infra]
+path = "flext-infra"
+editable = true
+
+[tool.uv.sources.flext-ldap]
+path = "flext-ldap"
+editable = true
+
+[tool.uv.sources.flext-ldif]
+path = "flext-ldif"
+editable = true
+
+[tool.uv.sources.flext-meltano]
+path = "flext-meltano"
+editable = true
+
+[tool.uv.sources.flext-observability]
+path = "flext-observability"
+editable = true
+
+[tool.uv.sources.flext-oracle-oic]
+path = "flext-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-oracle-wms]
+path = "flext-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-plugin]
+path = "flext-plugin"
+editable = true
+
+[tool.uv.sources.flext-quality]
+path = "flext-quality"
+editable = true
+
+[tool.uv.sources.flext-tap-ldap]
+path = "flext-tap-ldap"
+editable = true
+
+[tool.uv.sources.flext-tap-ldif]
+path = "flext-tap-ldif"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle]
+path = "flext-tap-oracle"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle-oic]
+path = "flext-tap-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-tap-oracle-wms]
+path = "flext-tap-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-target-ldap]
+path = "flext-target-ldap"
+editable = true
+
+[tool.uv.sources.flext-target-ldif]
+path = "flext-target-ldif"
+editable = true
+
+[tool.uv.sources.flext-target-oracle]
+path = "flext-target-oracle"
+editable = true
+
+[tool.uv.sources.flext-target-oracle-oic]
+path = "flext-target-oracle-oic"
+editable = true
+
+[tool.uv.sources.flext-target-oracle-wms]
+path = "flext-target-oracle-wms"
+editable = true
+
+[tool.uv.sources.flext-tests]
+path = "flext-tests"
+editable = true
+
+[tool.uv.sources.flext-web]
+path = "flext-web"
+editable = true
+
+
+[tool.uv.workspace]
+members = []
+exclude = [
   "flext-api",
   "flext-auth",
   "flext-cli",
@@ -740,17 +849,6 @@ override-dependencies = [
   "flext-tests",
   "flext-web",
 ]
-[[tool.uv.cache-keys]]
-file = "pyproject.toml"
-
-[[tool.uv.cache-keys]]
-file = "setup.py"
-
-[[tool.uv.cache-keys]]
-file = "setup.cfg"
-
-[[tool.uv.cache-keys]]
-file = "src/**"
 
 [[tool.uv.exclude-dependencies]]
 dependencies = ["flext"]
@@ -940,163 +1038,3 @@ name = "flext-web"
 
 [tool.uv.exclude-newer-package]
 soupsieve = false
-
-[tool.uv.sources.flext-api]
-path = "flext-api"
-editable = true
-
-[tool.uv.sources.flext-auth]
-path = "flext-auth"
-editable = true
-
-[tool.uv.sources.flext-cli]
-path = "flext-cli"
-editable = true
-
-[tool.uv.sources.flext-core]
-path = "flext-core"
-editable = true
-
-[tool.uv.sources.flext-db-oracle]
-path = "flext-db-oracle"
-editable = true
-
-[tool.uv.sources.flext-dbt-ldap]
-path = "flext-dbt-ldap"
-editable = true
-
-[tool.uv.sources.flext-dbt-ldif]
-path = "flext-dbt-ldif"
-editable = true
-
-[tool.uv.sources.flext-dbt-oracle]
-path = "flext-dbt-oracle"
-editable = true
-
-[tool.uv.sources.flext-dbt-oracle-wms]
-path = "flext-dbt-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-grpc]
-path = "flext-grpc"
-editable = true
-
-[tool.uv.sources.flext-infra]
-path = "flext-infra"
-editable = true
-
-[tool.uv.sources.flext-ldap]
-path = "flext-ldap"
-editable = true
-
-[tool.uv.sources.flext-ldif]
-path = "flext-ldif"
-editable = true
-
-[tool.uv.sources.flext-meltano]
-path = "flext-meltano"
-editable = true
-
-[tool.uv.sources.flext-observability]
-path = "flext-observability"
-editable = true
-
-[tool.uv.sources.flext-oracle-oic]
-path = "flext-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-oracle-wms]
-path = "flext-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-plugin]
-path = "flext-plugin"
-editable = true
-
-[tool.uv.sources.flext-quality]
-path = "flext-quality"
-editable = true
-
-[tool.uv.sources.flext-tap-ldap]
-path = "flext-tap-ldap"
-editable = true
-
-[tool.uv.sources.flext-tap-ldif]
-path = "flext-tap-ldif"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle]
-path = "flext-tap-oracle"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle-oic]
-path = "flext-tap-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-tap-oracle-wms]
-path = "flext-tap-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-target-ldap]
-path = "flext-target-ldap"
-editable = true
-
-[tool.uv.sources.flext-target-ldif]
-path = "flext-target-ldif"
-editable = true
-
-[tool.uv.sources.flext-target-oracle]
-path = "flext-target-oracle"
-editable = true
-
-[tool.uv.sources.flext-target-oracle-oic]
-path = "flext-target-oracle-oic"
-editable = true
-
-[tool.uv.sources.flext-target-oracle-wms]
-path = "flext-target-oracle-wms"
-editable = true
-
-[tool.uv.sources.flext-tests]
-path = "flext-tests"
-editable = true
-
-[tool.uv.sources.flext-web]
-path = "flext-web"
-editable = true
-
-[tool.uv.workspace]
-members = []
-exclude = [
-  "flext-api",
-  "flext-auth",
-  "flext-cli",
-  "flext-core",
-  "flext-db-oracle",
-  "flext-dbt-ldap",
-  "flext-dbt-ldif",
-  "flext-dbt-oracle",
-  "flext-dbt-oracle-wms",
-  "flext-grpc",
-  "flext-infra",
-  "flext-ldap",
-  "flext-ldif",
-  "flext-meltano",
-  "flext-observability",
-  "flext-oracle-oic",
-  "flext-oracle-wms",
-  "flext-plugin",
-  "flext-quality",
-  "flext-tap-ldap",
-  "flext-tap-ldif",
-  "flext-tap-oracle",
-  "flext-tap-oracle-oic",
-  "flext-tap-oracle-wms",
-  "flext-target-ldap",
-  "flext-target-ldif",
-  "flext-target-oracle",
-  "flext-target-oracle-oic",
-  "flext-target-oracle-wms",
-  "flext-tests",
-  "flext-web",
-]

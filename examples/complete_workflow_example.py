@@ -1,14 +1,12 @@
-"""Complete Workflow Example.
+"""Demonstrate sequential workflow stages with parallel item processing.
 
-Demonstrates complete workflow integration with:
-- Complete integration of all capabilities
-- Comprehensive railway pattern
-- Parallel processing in all stages
-- Auto-detection and intelligent builders
-- End-to-end integrated validation
+Validation, processing and analysis pass their output to the next stage.
+The public result retains the aggregated items in input order and summarizes
+aggregate timing metrics and counts.
 
-This example showcases the complete FLEXT enterprise data integration
-workflow with comprehensive capabilities.
+Configuration is explicit. Validation records whether both id and name are truthy;
+scores and per-stage delays are illustrative. Worker and result-unwrapping exceptions
+remain visible to callers.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -18,7 +16,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Mapping, MutableSequence, Sequence
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
@@ -83,6 +81,9 @@ class FlextRootCompleteWorkflowExample:
         items_processed: int = m.Field(description="Total items processed in stage")
         items_succeeded: int = m.Field(description="Items that succeeded")
         items_failed: int = m.Field(description="Items that failed")
+        processed_items: Sequence[t.JsonMapping] = m.Field(
+            description="Stage output items in input order",
+        )
         processing_time: float = m.Field(description="Time taken to process stage")
         errors: Sequence[str] = m.Field(
             default_factory=tuple,
@@ -217,7 +218,7 @@ class FlextRootCompleteWorkflowExample:
 
             """
             if not stage_results:
-                return dict[str, t.Numeric]()
+                return {}
             total_items_processed = sum(r.items_processed for r in stage_results)
             total_items_succeeded = sum(r.items_succeeded for r in stage_results)
             total_processing_time = sum(r.processing_time for r in stage_results)
@@ -287,7 +288,7 @@ class FlextRootCompleteWorkflowExample:
             ],
             context: FlextRootCompleteWorkflowExample.WorkflowContext,
         ) -> p.Result[FlextRootCompleteWorkflowExample.WorkflowStageResult]:
-            """Execute a workflow stage in parallel.
+            """Execute a stage concurrently and preserve input order in its results.
 
             Returns:
                 The resulting
@@ -310,13 +311,8 @@ class FlextRootCompleteWorkflowExample:
                 workflow_data = stage_func(item, context).unwrap()
                 return {**workflow_data.content}
 
-            processed_results: MutableSequence[t.JsonMapping] = []
             with ThreadPoolExecutor(max_workers=max_workers) as executor:
-                future_to_item = {
-                    executor.submit(process_single_item, item): item for item in items
-                }
-                for future in as_completed(future_to_item):
-                    processed_results.append(future.result())
+                processed_results = tuple(executor.map(process_single_item, items))
             processing_time = time.time() - stage_start
             stage_result = FlextRootCompleteWorkflowExample.WorkflowStageResult(
                 stage_name=stage_name,
@@ -326,6 +322,7 @@ class FlextRootCompleteWorkflowExample:
                 items_processed=len(items),
                 items_succeeded=len(processed_results),
                 items_failed=len(items) - len(processed_results),
+                processed_items=processed_results,
                 processing_time=processing_time,
                 stage_metadata={
                     "parallel_execution": True,
@@ -391,7 +388,7 @@ class FlextRootCompleteWorkflowExample:
                     if stage_result.processing_time > 0
                     else 0,
                 }
-                current_data = current_data[: stage_result.items_succeeded]
+                current_data = stage_result.processed_items
             total_time = time.time() - context.start_time
             aggregated_metrics = self._aggregate_workflow_metrics(
                 stage_results,
@@ -417,6 +414,7 @@ class FlextRootCompleteWorkflowExample:
                 "completed_stages": workflow_result.completed_stages,
                 "total_processing_time": workflow_result.total_processing_time,
                 "performance_summary": dict(aggregated_metrics),
+                "processed_items": list(current_data),
             })
             workflow_data = (
                 FlextRootCompleteWorkflowExample.WorkflowData.model_validate({

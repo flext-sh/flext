@@ -1,5 +1,7 @@
 # FLEXT
 
+<!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 FLEXT is a multi-package Python workspace for data integration, platform tooling, and
 operational connectors.
 
@@ -41,12 +43,15 @@ Run `make help` before provisioning to inspect the typed command catalog. The
 workspace, member and independent-checkout examples. Product commands remain with
 their declaring projects.
 
-Invoke each required operation explicitly: setup installs locked inputs, upgrades
-resolve new locks, and generation and structural modification each publish the
-projections required by their own change. Checks are read-only. `make tests` executes
-the complete applicable suite once with the persistent Testmon database, after the real
-public consumer has proved the implemented behavior. A help result or source edit does
-not establish generation, runtime or fleet acceptance.
+Invoke each required operation explicitly: `make setup` installs locked inputs and
+`make upg` resolves new locks. Local `make check` converges generation, repair and
+formatting before its read-only verification phase; CI check is verify-only.
+`make mod` publishes the projections required by an admitted semantic change.
+`make tests` uses native incremental Testmon selection with the persistent database;
+`make tests-full` executes the complete applicable population once and records it in
+Testmon when explicitly required.
+Prove the changed behavior through its real public consumer before test validation.
+A help result or source edit does not establish generation, runtime or fleet acceptance.
 
 ## Docs Automation
 

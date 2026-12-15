@@ -30,7 +30,7 @@
 - **Status:** Accepted contract; consolidation and consumer runtime acceptance remain
   in progress under the active Bead.
 - **Date:** 2026-07-18
-- **Last updated:** 2026-10-29
+- **Last updated:** 2026-12-12
 - **Target line:** FLEXT `0.12.0-dev`, with `0.13.0` as the forward baseline.
 - **Scope:** One common, generated base for every project the workspace coordinates —
   root workspace, internal FLEXT packages, loose internal projects (treated as
@@ -196,6 +196,36 @@ or dependent-group compensation. See the Infra recovery guide for the separately
 authorized, bounded retirement of an incompatible journal without a production
 compatibility reader.
 
+#### Member guide link pages (amended 2026-12-12)
+
+Operator decision of 2026-12-12: member documentation references the single
+workspace source by link, never by a full copy. The workspace `docs/guides/*.md`
+files remain the only authored guides. For each of them, the existing documentation
+generator publishes in every attached member a short generated page at
+`docs/guides/<name>.md` that keeps the ownership header, the member title and profile,
+and links the branch-matched workspace guide
+`https://github.com/flext-sh/flext/blob/<branch>/docs/guides/<name>.md`. The branch is
+the captured governance reference the generator already resolves for governance links
+(the integration line of the governing workspace), so a standalone checkout of a member
+still carries a resolvable link. No body of the workspace guide is copied into a member.
+
+Consequences:
+
+- A member guide page changes only when its source title, file set or governance
+  reference changes. A change to the body of a workspace guide no longer rewrites
+  every member, which removes about 24,000 copied lines of `make-commands.md` alone
+  across the fleet and the corresponding per-member render, format and check load.
+- Content that exists only in a member copy is a hand edit of a projection and is
+  ported to the workspace source before the cutover (for example the flext-cli
+  `testing.md` edits of `4e40aa06`, now in [the testing guide](../../guides/testing.md)).
+- Custom member guides without the generated ownership header remain authored
+  member content and are not touched; a name collision with a workspace guide still
+  fails before effects.
+- The catalog and test-contract sections described above are generated only into the
+  workspace guide; member pages link to them.
+- AI Hub owns its own projections of `AGENTS.md` and `CLAUDE.md` and applies the same
+  link-not-copy decision through its own owner; FLEXT does not edit those projections.
+
 ### 3. Canonical structure, facades, and naming (measured, then enforced)
 
 The generated base fixes one structure for `src`, `tests`, `examples`, `scripts`:
@@ -247,7 +277,11 @@ running app's namespace.
 **Resolution rule (owned by `flext-core` `FlextSettings`).** Two things stay separate:
 
 - Normal settings fields keep the per-subclass namespaced pattern (each project reads
-  its own `settings` singleton and its own namespaced sections).
+  its own `settings` singleton and its own namespaced sections). *(2026-12-10: read
+  "singleton" as the inherited `fetch_global` mechanism, one instance per settings
+  class and no import-time instance, per
+  [ADR-016 item 6](016-settings-config-singleton-contract.md#decision); the
+  per-subclass reading is pending operator confirmation there.)*
 - The directory properties (`cache_dir`, `work_dir`, `data_dir`, `config_dir`,
   `state_dir`, `runtime_dir`) are NOT per-subclass. They ALWAYS resolve from the
   **root project namespace held by the settings root singleton** — a single shared
