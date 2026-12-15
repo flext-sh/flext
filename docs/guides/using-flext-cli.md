@@ -54,16 +54,18 @@ settings = FlextCliSettings.fetch_global()
 ```
 
 If you need a project-specific subclass, extend `FlextSettings` (or `FlextCliSettings`)
-with `SettingsConfigDict` (package lazy export):
+with `FlextSettingsConfig.SettingsConfigDict` (its own lazy entry):
 
 ```python
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, FlextSettingsConfig
 
 
 class FlextApiSettings(FlextSettings):
     """API settings read from ``FLEXT_API_*`` environment variables."""
 
-    model_config = SettingsConfigDict(env_prefix="FLEXT_API_", extra="ignore")
+    model_config = FlextSettingsConfig.SettingsConfigDict(
+        env_prefix="FLEXT_API_", extra="ignore"
+    )
 ```
 
 ## Model-driven command
