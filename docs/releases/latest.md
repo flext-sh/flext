@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(api-reference): publish the missing service\_runtime module pages (#884)
 - build(workspace): repin every member to its current 0.12.0-dev tip (#882)
 - chore(release): v0.12.2 (#864)
 - docs(run): standardize local execution across FLEXT guides (#879)
