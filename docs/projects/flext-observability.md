@@ -38,7 +38,7 @@ downstream FLEXT projects.
 ## Quick start
 
 ```bash
-pip install flext-observability
+ai-hub run -- pip install flext-observability
 ```
 
 ```python

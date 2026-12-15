@@ -54,7 +54,8 @@ Budgets are configuration-owned by `flext-infra/src/flext_infra/config/tooling.y
 `run-timeout-seconds` (240 s in the inspected shared defaults) is the per-member
 suite clock. Each dispatched member receives its own budget; later members do
 not inherit only the time left by predecessors. Collection, session setup,
-fixture teardown and plugin bookkeeping belong to the suite deadline. A test that starts a child process is
+fixture teardown and plugin bookkeeping belong to the suite deadline. A test that
+starts a child process is
 a process-boundary test and carries the `slow` marker instead of straining the ordinary
 budget.
 
@@ -96,13 +97,13 @@ to add unused `c/m/p/t/tm/u` imports.
 Add `flext_tests` to your project test dependencies and use these fixtures in
 `conftest.py` or directly in tests:
 
-| Fixture                  | Purpose                                                                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `reset_settings`         | Explicit fixture resetting `FlextSettings`, `FlextTestsSettings`, and `FlextContainer` before and after its consumer.       |
-| `test_runtime`           | Explicit lease of the shared reset lifecycle; it does not construct consumer dependencies or bind instance fields. |
-| `settings`               | Clean `FlextTestsSettings(debug=True, trace=False)`.                                                                        |
-| `settings_factory`       | Factory for creating project-specific settings instances.                                                                   |
-| `temp_dir` / `temp_file` | Temporary paths isolated per test.                                                                                          |
+| Fixture                  | Purpose                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `reset_settings`         | Explicit fixture resetting `FlextSettings`, `FlextTestsSettings`, and `FlextContainer` before and after its consumer. |
+| `test_runtime`           | Explicit lease of the shared reset lifecycle; it does not construct consumer dependencies or bind instance fields.    |
+| `settings`               | Clean `FlextTestsSettings(debug=True, trace=False)`.                                                                  |
+| `settings_factory`       | Factory for creating project-specific settings instances.                                                             |
+| `temp_dir` / `temp_file` | Temporary paths isolated per test.                                                                                    |
 
 With the settings plugin loaded, its `pytest_runtest_setup` and
 `pytest_runtest_teardown` hooks perform automatic isolation. The two explicit fixtures
@@ -201,16 +202,16 @@ call, then compare its observed result with an independent expectation. Use the
 include accepted inputs, errors, effects and teardown. Keep same-behavior rows
 together and different lifecycle conditions in separate tests.
 
-| Need | Existing public surface | Design constraint |
-| --- | --- | --- |
-| Named input/output cases | `c.Tests.MARK.parametrize` and `u.Tests.param` | Stable IDs; required empty tables fail collection |
-| Success or failure | `tm.ok`, `tm.fail`, `tm.that` | Validate payload/diagnostic, not only state |
-| Exceptions | `u.Tests.raises` | Assert the documented category and public detail; do not catch every exception |
-| Fresh structured data | `m.Tests`, `u.Tests` and `td` where declared | Construct through the actual typed owner; no copied schema |
-| Filesystem scenarios | `fixture_tree`, `tf`, `tmp_path` | Real isolated files; no private state injection |
-| CLI observation | `u.Tests.cli_in_process` | Observe exit/result, stdout/stderr and documented effects |
-| Property domains | Existing admitted library/facade integration | Supported invariants, fresh state per example and independent oracle |
-| General call skeleton (proposed extension) | Existing source-derived protocol/scaffold owner | Preserve signature; unimplemented expectations cannot become green tests |
+| Need                                       | Existing public surface                         | Design constraint                                                              |
+| ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
+| Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
+| Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
+| Exceptions                                 | `u.Tests.raises`                                | Assert the documented category and public detail; do not catch every exception |
+| Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |
+| Filesystem scenarios                       | `fixture_tree`, `tf`, `tmp_path`                | Real isolated files; no private state injection                                |
+| CLI observation                            | `u.Tests.cli_in_process`                        | Observe exit/result, stdout/stderr and documented effects                      |
+| Property domains                           | Existing admitted library/facade integration    | Supported invariants, fresh state per example and independent oracle           |
+| General call skeleton (proposed extension) | Existing source-derived protocol/scaffold owner | Preserve signature; unimplemented expectations cannot become green tests       |
 
 The current implementation already projects protocol contracts and supplies a
 typed [`test_api.py.j2` seed](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/tests/test_api.py.j2).
@@ -352,7 +353,7 @@ to obtain shorter runs. Compare the same scope and installed policy using the
 - [pytest parametrization](https://docs.pytest.org/en/stable/how-to/parametrize.html)
 - [Hypothesis health checks](https://hypothesis.readthedocs.io/en/latest/healthchecks.html)
 
-Revision 2026-12-13.1 · Marlon Costa · marlon.costa@datacosmos.com.br. Corrected
+Revision 2026-12-13.1 · Marlon Costa · <marlon.costa@datacosmos.com.br>. Corrected
 generated-namespace imports, fixture lifecycle and per-member budgets. Added
 declarative public-contract and cleanup guidance. Runtime acceptance belongs to
 each repository's recorded canonical validation, not to this documentation edit.
