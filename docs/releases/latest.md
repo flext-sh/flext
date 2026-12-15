@@ -1,8 +1,8 @@
-# Release v0.12.4
+# Release v0.12.5
 
 ## Scope
 
-- Release version: 0.12.4
+- Release version: 0.12.5
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,9 @@
 
 ## Pull requests since last release
 
+- refactor(models): one line-scope base for the binding inventory requests (flext-we0yy)
+  (#890)
+- chore(release): v0.12.4 (#887)
 - chore(workspace): pin the published flext-infra integration tip (#885)
 - build(workspace): repin flext-core to its merged codec tip (#889)
 - chore(wip): flext-5yc8f work-in-progress (#886)
