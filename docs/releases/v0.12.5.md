@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(adr-032): preserve the hook host-load exemption draft (supersede… (#899)
 - refactor(models): one line-scope base for the binding inventory requests (flext-we0yy)
   (#890)
 - chore(release): v0.12.4 (#887)
