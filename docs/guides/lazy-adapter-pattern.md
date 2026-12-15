@@ -68,10 +68,15 @@ violates the rule because `m` is composed by the facade MRO.
 
 ## Verification
 
-flext-core's settings facade test runs a fresh-interpreter probe through the
-public CLI runner: `import flext_core` loads neither `pydantic_settings` nor the
-`FlextSettingsConfig` owner, and the first access to `FlextSettingsConfig`
-loads both.
+```bash
+# Gate 3: import must not load the heavy library
+ai-hub run -- python -c "import flext_core; import sys; print('pydantic_settings' in sys.modules)"  # False
+
+# Benchmark
+ai-hub run -- python -X importtime -c "import flext_core" 2>&1 | tail -1
+```
+
+## Measured (flext-core, 2026-12-10)
 
 Known gap: touching `m` still loads `pydantic_settings`, because `c`
 (`_constants/config.py`) reads `FlextConfig`, whose module imports

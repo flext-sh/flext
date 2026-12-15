@@ -2,10 +2,14 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
+<!-- Revision 2026-12-14.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
+  - [Production usage and method visibility](#production-usage-and-method-visibility)
+  - [Derivation caches](#derivation-caches)
 - [ast-grep rules](#ast-grep-rules)
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
   - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
@@ -121,11 +125,68 @@ or repairs imports. Each stage's staged `sgconfig.yml` lives under
 The `make check` codemod gate and `make mod` read findings through one native scan
 route, `FlextInfraModGateEngine.native_findings` (ADR-028 Decision 18). Each
 source's native records are a fragment of the ast-grep scan cache in the Infra work
-directory. A fragment's key authenticates the scanner release, every byte of the
-staged ruleset (configuration, rule bundle and utilities), the source's path and its
-content. An unchanged rescan therefore starts no scanner, and an edit rescans only
-the edited sources, in one invocation; the run logs `cache hit=<n> miss=<n>` for
-each ruleset.
+directory. A fragment's key authenticates the Infra release, the scanner
+executable's bytes, every byte of the staged ruleset (configuration, rule bundle and
+utilities), the source's path and its content. An unchanged rescan therefore starts
+no scanner, and an edit rescans only the edited sources, in one invocation; the run
+logs `ast-grep-scan: cache hit=<n> miss=<n>` for each ruleset.
+
+### Production usage and method visibility
+
+Run `ai-hub run -- make mod RULES=callback:production-usage` from a project or
+the workspace root. The workspace coordinator visits governed repositories in
+dependency order. Inspect without publishing with
+`ai-hub run -- flext-infra refactor mod --repository-root . --rule
+callback:production-usage --dry-run`.
+A dry run that proposes edits exits unsuccessfully.
+
+Include every external caller in the analysis before removing or renaming
+methods. Pass one `--consumer-roots /path/to/project` per additional checkout
+to the CLI. With the generated Makefile, use
+`ai-hub run -- make mod RULES=callback:production-usage CONSUMER_ROOTS="/path/one /path/two"`.
+These roots are read-only. Use the same roots for inspection, application
+and verification. Selecting producers with `--projects` does not restrict
+the search for callers to those producers.
+
+The callback uses Rope occurrences to connect declarations to callers. It
+retains runtime entry points, distinguishes annotations from executable reads
+and follows dependencies through cycles. A test alone cannot establish
+production use. The callback removes an obsolete test only when it can isolate
+the operation under test. It checks local renames against Rope's changes and
+prunes imports that lose their final consumer.
+
+Each planning pass reports removals, privatizations, preserved declarations,
+unresolved locations and elapsed seconds. An unresolved location blocks its
+unsafe edit. Zero changes on the verification pass proves convergence for
+that selection. Review unresolved locations separately and exercise the
+affected public entry points before publishing.
+
+### Derivation caches
+
+The Infra work directory (`settings.work_dir`) holds only the content-addressed
+derivation caches admitted by
+[ADR-028 Decision 16 R1, amendment 2026-12-12](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+`c.Infra.DerivationCache` names them (`ast-grep-scan`, `codemod-renderings`,
+`protocol-projection`) and `u.Infra.derivation_cache_*` is their one owner: it
+locates, reads and atomically publishes entries and reports
+`<cache>: cache hit=<n> miss=<n>`. Rule `ban-work-dir-outside-cache-owner` fails any
+other engine module that names `settings.work_dir`; a scratch file belongs in a
+temporary directory.
+
+Every key starts with `u.Infra.derivation_release_identity()`: the interpreter and,
+for flext-infra and its requirement closure, each distribution's version,
+`direct_url.json` and `RECORD`, or the source tree of an editable install. Each
+lookup authenticates the inputs again before serving:
+
+- `ast-grep-scan` and `codemod-renderings` recompute their keys from the current
+  ruleset, configuration, manifest and source bytes.
+- `protocol-projection` keys one package projection by the release, the resolved
+  `config.Infra` and the Ruff normalizer's executable and resolved settings. Its
+  entry records every source-view question the projection asked (contents, physical
+  witnesses, membership probes and listings), each of which is asked again.
+
+Any difference, or an unreadable or invalid entry, is a miss that recomputes and
+replaces the entry. A projection hit replays the warnings the projection recorded.
 
 Machine-only native configurations use JSON-form YAML documents, serialized by
 the existing typed JSON owner. Elected scan rules share one multi-document YAML
@@ -523,6 +584,68 @@ FLEXT-owned CPython AST and LibCST interpretation are being retired separately.
   from those authored inputs; never repair stale labels by editing generated output.
 - A fixture asserting a semantic class match must contain valid Python; malformed
   source belongs to a separate parser-boundary case.
+
+**Amendment 2026-12-13 — semantic proof matrix.**
+
+Use the existing rule fixtures and evidence record. The authoring and review contract
+is [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18).
+Include each applicable row below; explain an inapplicable row in the same record.
+A native analyzer without an automatic fix still proves diagnostic, non-match
+and failure behavior; explain why edit-only rows do not apply.
+
+| Proof               | Required observation                                                                                                                                                                                                                                                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intended match      | A valid Python input violates the named law; the expected edit repairs that law. Retain the native rule ID, source location and severity; expected diagnostics come from the law, independently of the detector.                                                                                                                                   |
+| Output syntax       | Every admitted valid input produces valid Python after repair, including commas, comments, multiline forms and multiple edits. Malformed parser-boundary cases remain explicitly separate.                                                                                                                                                         |
+| Native-route parity | The locked fixture/snapshot verifier and the actual scan/apply route agree on edits and replacement ranges. Compare their native outputs before blaming a rule or regenerating its expected result.                                                                                                                                                |
+| Non-match           | A nearby valid form remains unchanged, including alias, shadowing and different binding cases relevant to the rule.                                                                                                                                                                                                                                |
+| Preconditions       | Native identities and the supported Python/tool versions justify the transformation; unresolved semantics do not authorize an edit.                                                                                                                                                                                                                |
+| Publication         | Run the selected rules on disposable tracked inputs. Record the tool revision, native receipts and actual file diff. With temporary storage on a separate device, check that staging and the final report share a filesystem. Execute the written files before rescanning. Report an interrupted Make run separately from the direct scan.         |
+| Public behavior     | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
+| Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
+| Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
+| Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
+
+For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in
+[ADR-014](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership):
+ordinary inheritance is only the baseline case. `ABC.register`, `__subclasshook__`
+and custom `__subclasscheck__` can make subclass recognition differ from nominal
+membership. Negated and nested forms require the same proof. Also account for a
+shadowed `issubclass` and operand expressions with observable effects:
+[Python evaluates expressions left to right](https://docs.python.org/3.13/reference/expressions.html#evaluation-order),
+whereas rewriting `A in B.__mro__` as `issubclass(B, A)` reverses the operand order.
+Without a proved admissible domain, preserve the original expression.
+
+**Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
+[membership rewrite](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/rules/ast-grep/rules/rewire-test-assert-compare.yml#L1-L40)
+maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
+the call evaluates B before A. A nearby expression with observable effects is a
+required counterexample to the claim that this rewrite always preserves order.
+The pattern alone does not establish that those effects are absent.
+
+The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
+also expects different lazy and eager event sequences for the original assertion
+and the rewritten call. Python evaluates an
+[assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
+only after its condition fails; a call argument is evaluated before the call.
+A test that accepts both traces does not prove unchanged behavior. The runtime
+counterexample must compare each admitted form against the same intended
+observable contract, including the successful path where the message is unused.
+
+The correction belongs to the existing admission and rewrite owner. Preserve the
+required evaluation or establish and test the precise preconditions for an
+equivalent emitted form. Until then, retain the source and report the unproved
+precondition through the existing receipt. This qualification does not disable
+the mandatory unsafe-fix channel or change rule severity, scope or `unfixable`
+policy. The cited source and fixture establish a qualification gap; the complete
+native transformation pipeline was not executed in this documentation review.
+
+Classify a finding against its actual law: language/type requirement, accepted FLEXT
+policy, or tool limitation. A tool diagnostic is evidence, not the specification.
+Correct false positives and unsound fixes at their existing owner. Requalification
+uses the locked versions and current axioms; this procedure changes no selection,
+severity, scope or suppression policy. Report unavailable runtime or CI proof as
+pending, with the missing command/environment, rather than as a pass.
 
 ## Workflow
 

@@ -5,6 +5,8 @@
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
 
+<!-- Revision 2026-12-14.1; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Context](#context)
@@ -697,6 +699,30 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        and never changes once computed. Anything that can change at runtime (file,
        environment, settings, connection, service) is never cached: it is read at
        the boundary or injected as `p`.
+     - **Amendment 2026-12-12 to R1 — content-addressed derivation caches.**
+       Operator authorization, 2026-12-12, verbatim: "Authorize disk cache"
+       (relayed by session `session_012CHvbnS7GKME3JAjxvJSXq`). Motivation:
+       `protocol_model_projection_from_source` costs 128.5 s per planning pass
+       on the ai-hub consumer, and a local `make check` plans twice over
+       unchanged source. The exception is narrow. A derivation result may
+       persist under `settings.work_dir` only when it is content-addressed and
+       every lookup authenticates all of its inputs again before serving: the
+       key digests the deriving release (installed distribution identity,
+       editable sources included), the resolved configuration and every
+       external tool identity and resolved setting that feeds it, and the
+       entry records each source input the derivation read (contents,
+       membership probes and listings), which the lookup answers again from
+       the live boundary. Any difference, or an unreadable or invalid entry,
+       is a miss that recomputes and atomically replaces the entry, so nothing
+       that changed at runtime is served stale. A hit reports itself and
+       replays the diagnostics the derivation recorded. The declared owner set
+       has one SSOT, the `ignores` list of the flext-infra rule
+       `ban-work-dir-outside-cache-owner`, which fails any other
+       `settings.work_dir` writer in the engine. Such a cache is not the
+       publisher's operational record nor a global cache in the sense of
+       [ADR-018 single-read, single-batch publication](018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol):
+       it never authorizes publication, holds no transaction state and is
+       never a locator.
      - **`ClassVar` (R2, operator decision 2026-12-10).** A `ClassVar` holds only
        process-immutable declarative data, from this closed list: (1) a literal, an
        enum member, or a `frozenset`/`tuple`/`MappingProxyType` of them;
@@ -733,6 +759,14 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        FLEXT configuration. The fix is extraction to the canonical owner, never an
        ignore, a raised threshold or a narrowed scope. The only authorized jscpd
        exception is the license header.
+     - **Markdown in the duplication gate (operator decision 2026-12-12).** Lint-rule
+       change authorized by the operator under the Lint-Rule Change Freeze: key
+       `JSCPD_FORMAT_EXTENSIONS` (flext-infra `_constants/check.py`), old value
+       `python, yaml, django (j2)`, new value `python, yaml, django (j2), markdown`.
+       Reason: make the duplication gate catch duplicated documentation. The scan
+       scope keys (`JSCPD_SCOPE_DIRNAMES`, `source_scan.roots`,
+       `repository.duplication_trees`) are unchanged by this authorization; Markdown
+       is scanned where those keys already reach.
      - Rules are generalized and few (Decision 18).
      - `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
        `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
@@ -740,6 +774,40 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        `r.from_failure`) replace imperative `if res.failure: return ...` ladders,
        manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases,
        enforced and auto-repaired through `railroad-result.yml` in `make mod`.
+
+**Amendment 2026-12-13 — minimum implementation under CA, DI and SOLID.**
+
+Choose the smallest implementation that preserves the current consumer contract and
+the declared ownership boundaries. Apply SOLID to reasons for change and contracts:
+
+- **SRP:** keep one coherent domain responsibility, not an arbitrary method or class
+  quota. [Martin's formulation](https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html)
+  concerns the people and business function requesting changes.
+- **OCP:** place an extension at the existing boundary required by a current variation;
+  do not build a plugin framework for a presumed future consumer.
+- **LSP:** apply [ADR-014's substitutability contract](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+  to composed facades and every implementation admitted through a port.
+- **ISP:** expose the capability the consumer uses. Avoid a broad protocol that
+  couples unrelated callers, and avoid a protocol per field without a domain reason.
+- **DIP/DI:** the inner policy owns its required port; the existing composition root
+  supplies the concrete dependency. Review construction, annotations, callback
+  contracts and boundary payloads as well as imports. A letter alias alone does not
+  prove dependency inversion.
+
+The [dependency rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+requires inward source dependencies; it does not prescribe a class count or the
+`c/t/p/m/u` layout. Those are FLEXT decisions. The [SOLID principles](https://objectmentor.com/resources/articles/Principles_and_Patterns.pdf) and
+[separation of configuration from use](https://martinfowler.com/articles/injection.html)
+explain the design rationale, while this ADR owns the local implementation contract.
+
+[YAGNI](https://martinfowler.com/bliki/Yagni.html) excludes speculative capabilities;
+it does not justify omitting current correctness, isolation or refactoring work.
+Each added abstraction names its current caller and the absent capability it supplies.
+Prefer extending the existing owner over adding a factory, wrapper or framework.
+Judge reductions by preserved behavior, fewer independently maintained decisions and
+measured cost. LOC, clone percentage, class counts and green lints alone cannot prove
+better architecture; compression, moved duplication or removed regression coverage
+do not satisfy this amendment. Existing lint policies, budgets and axioms remain in force.
 
 ### Decision 17
 
@@ -954,19 +1022,49 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        `pyrefly` (tracker key
        `operator-order-2026-11-02-direct-ruff-pyrefly-until-make-validated`).
      - The operator and the approved plan rank above any ADR text this law supersedes.
-    - **Amendment 2026-12-11 (operator goal: whole codegen under 5 s).** The one
-      pipeline is one cycle skeleton with callback phases over one Rope workspace:
-      discovery, planning, fixing and verification are callbacks over a memoized
-      facts ledger, never independent drivers. The skeleton is single-owned; the
-      `mod` side already implements it (`codemod/batch_apply._advance_phases` with
-      the `codemod/loop/` callback phases and `ModPhaseAdvance` receipts) and
-      `codegen conform` consumes the same skeleton instead of re-planning the same
-      snapshot. Measured on flext-infra 2026-12-11: conform planning 109 s for 187
-      files, the lazy-init stage 14.8 s twice in one invocation, `from flext_infra
-      import u` 3.0 s, the first `config.Infra` access 1.5-2.9 s, project discovery
-      0.87 s, and opening the Rope project 0.06 s (so the workspace model is never
-      the offender; repeated work over it is). Execution truth and the correction
-      series (M1-M7) live in bead `flext-4psys`.
+     - **Amendment 2026-12-11 (operator goal: whole codegen under 5 s).** The one
+       pipeline is one cycle skeleton with callback phases over one Rope workspace:
+       discovery, planning, fixing and verification are callbacks over a memoized
+       facts ledger, never independent drivers. The skeleton is single-owned; the
+       `mod` side already implements it (`codemod/batch_apply._advance_phases` with
+       the `codemod/loop/` callback phases and `ModPhaseAdvance` receipts) and
+       `codegen conform` consumes the same skeleton instead of re-planning the same
+       snapshot. Measured on flext-infra 2026-12-11: conform planning 109 s for 187
+       files, the lazy-init stage 14.8 s twice in one invocation, `from flext_infra
+       import u` 3.0 s, the first `config.Infra` access 1.5-2.9 s, project discovery
+       0.87 s, and opening the Rope project 0.06 s (so the workspace model is never
+       the offender; repeated work over it is). Execution truth and the correction
+       series (M1-M7) live in bead `flext-4psys`.
+
+**Amendment 2026-12-13 — correctness is a precondition of automatic repair.**
+
+A generalized fix must establish its admitted semantic domain before publication.
+Record the owning law, resolved identities, applicable locked tool versions and the
+preserved observable contract in the existing rule evidence. A syntactic match is a
+candidate, not proof of equivalence. When a precondition is unproved, retain the
+source and report the reason through the existing receipt; repair the rule at its
+owner rather than forcing the transformation or concealing a false positive.
+The fix mandate applies to correct transformations. It does not authorize changing
+runtime meaning merely to remove a finding. This includes the observable order and
+number of evaluations, short-circuiting, failure-message evaluation and exception
+propagation. A single-expression rewrite must preserve those obligations; a shorter
+form cannot justify a different event trace. Qualify each rule with the
+[tests and snapshots proof matrix](../../guides/codemod-rules.md#tests-and-snapshots);
+snapshot agreement and a zero census do not establish behavioral acceptance.
+
+Qualify the actual public consumer under the installed, frozen configuration.
+Missing tools, unaudited input, malformed output and swallowed native failures
+never become a successful gate. Preserve diagnostic metadata and native failure
+evidence in the existing receipt. Correct an analyzer defect at its native owner;
+do not conceal it by suppressing findings, raising thresholds or inventing a
+competing detector.
+
+Changed generated-test, bootstrap and enforcement contracts require their affected
+`slow` cases in the existing CI contract step through the declared Make selection;
+fast approval that deselects them is insufficient. Record owner, exact candidate,
+selected scope, executed receipt and remaining limits. Selected acceptance does
+not establish fleet completion. These are acceptance requirements, not claims of
+completed migration or clean gates.
 
 ### Decision 19
 
@@ -1226,6 +1324,8 @@ count per project is a gate metric whose budget is a typed configuration key
 ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
+Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and
+the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 
 ## Consequences
 

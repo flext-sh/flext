@@ -24,7 +24,7 @@ Discover and prepare the declared command surface before changing code:
 
 ```bash
 make setup
-make help
+ai-hub run -- make help
 ```
 
 Use only verbs printed by `make help`. Do not add undeclared project, file,
@@ -64,7 +64,9 @@ retains and uses Testmon; a direct test-runner invocation is invalid evidence.
 ## Documentation ownership
 
 Root guides are the writable source for generated member guides. Update the root source,
-then use `make check`; never hand-edit generated copies.
+then use `make check`; never hand-edit the generated member pages, which link the
+branch-matched root guide instead of copying it
+([ADR-010](../architecture/adr/010-unified-project-standardization-via-codegen.md#member-guide-link-pages-amended-2026-12-12)).
 
 ## Related guides
 

@@ -36,14 +36,14 @@ handling. Package description: "FLEXT CLI — Developer Command Line Interface".
 ## Quick start
 
 ```bash
-pip install flext-cli
+ai-hub run -- pip install flext-cli
 ```
 
 Run the installed command's help first to discover the public commands exposed by the
 current package build:
 
 ```bash
-python -m flext_cli --help
+ai-hub run -- python -m flext_cli --help
 ```
 
 Programmatic examples belong to the public API reference and must be generated from the

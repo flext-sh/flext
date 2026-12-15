@@ -20,8 +20,8 @@ code already follows it.
 ## Operator decision (2026-12-12)
 
 Asked how a `flext-infra` change should land while its commit hook fails in a cloud
-container for an environment reason, the operator chose to fix `flext-cli` first. Shown a
-child-subreaper proposal, the operator rejected it as the mechanism and ordered
+container for an environment reason, the operator chose to fix `flext-cli` first.
+Shown a child-subreaper proposal, the operator rejected it as the mechanism and ordered
 (translated from Portuguese): "flext-cli must use whatever is available, in priority
 order; it has to work in every environment, with and without support."
 
@@ -54,23 +54,26 @@ order; it has to work in every environment, with and without support."
    boundary, has exited. A member that has exited but is not yet reaped by its parent
    holds no execution and counts as gone, as Darwin `killpg` and cgroup v2 `populated`
    already treat it. A live member at the deadline fails loud, as today.
+
 2. **Mechanism by capability, highest first, chosen once in preflight.** Before the
    first owned child starts, `flext-cli` probes the host and selects exactly one
    mechanism, then records which one it selected:
-   1. a delegated, writable cgroup v2 subtree: one child cgroup per owned process;
+    1. a delegated, writable cgroup v2 subtree: one child cgroup per owned process;
       empty is `cgroup.events` `populated 0`; termination is `cgroup.kill`;
-   2. unprivileged user and PID namespaces: each owned process runs as the child of a
+    2. unprivileged user and PID namespaces: each owned process runs as the child of a
       minimal init inside its own PID namespace that reaps everything; empty is the
       namespace init having exited;
-   3. otherwise the process group: on Linux, empty is no `/proc` member of the group
+    3. otherwise the process group: on Linux, empty is no `/proc` member of the group
       outside state `Z`; on Darwin the existing `killpg`/`proc_pidinfo` path; on
       Windows the existing kill-on-close Job Object.
 
-   Every supported environment has at least the third rung, so the boundary works with
-   and without kernel support.
+    Every supported environment has at least the third rung, so the boundary works with
+    and without kernel support.
+
 3. **No fallback.** The capability probe is read-only and runs before any effect. Once a
    mechanism is selected, its failure (spawn, signal, probe) terminates the invocation
    with the native error; it never retries on a lower rung.
+
 4. **Typed selection.** The ladder order and capability probes are owned by typed
    `flext-cli` configuration; the selected mechanism is reported in the run's
    diagnostics, so the same result is explainable on a host, a CI runner and a
