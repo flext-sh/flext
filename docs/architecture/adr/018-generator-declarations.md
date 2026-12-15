@@ -704,11 +704,17 @@ marked superseded).
 
 When a facade letter would otherwise import a heavy third-party library at
 import time (e.g. ``pydantic_settings``), the library is moved to a dedicated
-module under ``_utilities/`` that imports the library at top level. That module
-is registered as a lazy export in the package ``__init__.py`` (PEP 562
+public module that imports the library at top level (flext-core:
+``settings_config.py`` declaring ``FlextSettingsConfig``). That module is
+registered as a lazy export in the generated package ``__init__.py`` (PEP 562
 ``__getattr__``), so the library loads only on first access. The facade letter
-(``m``) no longer references the library; consumers use the package-level lazy
-export (``flext_core.SettingsConfigDict``) instead of ``m.SettingsConfigDict``.
+(``m``) no longer owns the library types; consumers import the public root
+export (``from flext_core import FlextSettingsConfig``) and use
+``FlextSettingsConfig.SettingsConfigDict`` instead of ``m.SettingsConfigDict``.
+Removed ``m`` names with real consumers keep a marked one-week pass-through
+(ADR-028 Decision 7 item 1). Until ``c`` stops importing ``FlextConfig`` (which
+imports ``pydantic_settings`` at module level), touching ``m`` still loads the
+library through ``c``; that chain is a tracked follow-up.
 
 This follows ADR-018's "u — light boundary, private adapters" rule: a class that
 subclasses a library class is an adapter, a plain lazy export of its own, and no
@@ -717,6 +723,35 @@ facade composes it.
 Measured: ``import flext_core`` no longer loads ``pydantic_settings``
 (``pydantic_settings in sys.modules == False``); import time 163 ms → 152 ms.
 
+##### Amendment 2026-12-12: heavy library surfaces
+
+Operator decision of 2026-12-12 (bead `flext-v4rtx.12`), translated: a more elegant
+rule tied to the FLEXT patterns, close to option A. Measured: flext-infra `c.Infra`
+composed the libcst and pytest holders and `t.Infra` reached rope, so every start,
+`--help` included, imported libcst (0.42 s CPU), pytest (0.33 s) and rope (0.29 s).
+Where it differs from any text in this ADR, this amendment prevails.
+
+- **Declaration.** A `_constants/` or `_typings/` module named `<lib>_surface.py`
+  is a library surface, the only module of its family importing `<lib>` at
+  runtime. The file name is the whole declaration: no marker, list or table.
+- **Generation.** The facade renderers never compose a surface into `c`/`t`. The
+  root package map gets one plain entry per surface, `"<Owner>":
+  "._<family>.<lib>_surface"`; no family initializer re-exports it.
+- **Spelling.** `from flext_infra import FlextInfraConstantsCst`, then
+  `FlextInfraConstantsCst.Module`; annotations name `FlextInfraTypesCst.ClassDef`.
+  The owner holds the library names directly; the nested `<Lib>` class goes.
+- **Why.** It is the lazy adapter pattern above applied to `c` and `t`: the
+  same `name -> module` entry, PEP 562 resolution, no facade composing it. The
+  owner keeps its generated name; a new letter (`cst`) would break the c/t/p/m/u
+  grammar, and keeping `c.Infra.Cst` would need a banned stand-in.
+- **Static law `library-surface-out-of-mro`.** The codemod gate fails when a
+  facade names a surface, a non-surface `_constants/`/`_typings/` module imports
+  at runtime a distribution other than the standard library, pydantic and
+  `flext-*`, a module composed into a facade imports a surface outside
+  `TYPE_CHECKING`, or a family initializer exports a surface. The fresh-import
+  gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
+- **Status.** Decided; generator change and consumer rewiring pending.
+-
 ##### Heavy library holders of `c` and `t` (amended 2026-12-12)
 
 The stand-in removal of 2026-12-10 left the `c` and `t` library holders of the
@@ -804,7 +839,11 @@ imports each of the five letters and loads none of them.
   a module that declares nothing else, and it is the only module of its family
   that imports the distribution. A holder never shares its class with a member
   that another module reads while its own class is created: that read loads the
-  library for every importer of the facade.
+  library for every importer of the facade. *Amended 2026-12-12: a heavy
+  library leaves `c`/`t`; its holder is a
+  [library surface](#amendment-2026-12-12-heavy-library-surfaces), reached as
+  `<Owner>.<Name>` from the package root. Light vocabulary (own enums, budgets)
+  stays on the facade, e.g. `c.Infra.RopeImportStyle`.*
 - **`p` — structural only.** A protocol names library objects by shape. It
   imports no distribution at runtime.
 - **`m` — no library type in a field.** Pydantic evaluates every field when the
