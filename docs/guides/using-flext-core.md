@@ -188,13 +188,13 @@ Subprojects extend `FlextSettings` with their own `env_prefix`:
 ```python
 from __future__ import annotations
 
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, FlextSettingsConfig
 
 
 class GreetingSettings(FlextSettings):
     """Greeting settings read from ``GREETING_*`` environment variables."""
 
-    model_config = SettingsConfigDict(env_prefix="GREETING_")
+    model_config = FlextSettingsConfig.SettingsConfigDict(env_prefix="GREETING_")
 ```
 
 Family internals may consume settings/config through the acyclic layer-zero contract.
