@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(wip): preserva projecoes e gitlinks da raiz antes do sync da tip (#902)
 - wip: preserve local work on docs/flext-settings-config-v4rtx4 (operat… (#895)
 - wip: preserve lane state (wip/flext-v4rtx.12) (#894)
 - docs(adr-032): preserve the hook host-load exemption draft (supersede… (#899)
