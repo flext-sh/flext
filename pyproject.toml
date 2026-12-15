@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.5
+# @flext-rendered-by: flext-infra 0.12.8
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -580,7 +580,6 @@ known-first-party = [
   "flext_web",
   "scripts",
   "tests",
-  "worktrees",
 ]
 split-on-trailing-comma = false
 
@@ -626,7 +625,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@a27e405b2be23c850dc86867a378fc76e40f36ab",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@553940f9dc5903b679f5557386d3e20c1d0db001",
   "flext-api",
   "flext-auth",
   "flext-ldif",
