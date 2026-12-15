@@ -22,7 +22,32 @@ if TYPE_CHECKING:
     from flext_tests import api, td, tf, tk, tm
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "ExamplesFlextRootConstants": "._constants",
+    "FlextRootAclProcessingExample": ".acl_processing_example",
+    "FlextRootAdvancedProcessingExample": ".advanced_processing_example",
+    "FlextRootCompleteWorkflowExample": ".complete_workflow_example",
+    "api": "flext_tests",
+    "c": "flext",
+    "config": "flext",
+    "d": "flext",
+    "e": "flext_oracle_wms",
+    "h": "flext",
+    "m": "flext",
+    "main": "flext",
+    "p": "flext",
+    "r": "flext",
+    "s": "flext_oracle_oic",
+    "settings": "flext",
+    "t": "flext",
+    "td": "flext_tests",
+    "tf": "flext_tests",
+    "tk": "flext_tests",
+    "tm": "flext_tests",
+    "u": "flext",
+    "x": "flext",
+}
+__all__ = (
     "ExamplesFlextRootConstants",
     "FlextRootAclProcessingExample",
     "FlextRootAdvancedProcessingExample",
@@ -48,33 +73,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "ExamplesFlextRootConstants": "._constants",
-        "FlextRootAclProcessingExample": ".acl_processing_example",
-        "FlextRootAdvancedProcessingExample": ".advanced_processing_example",
-        "FlextRootCompleteWorkflowExample": ".complete_workflow_example",
-        "api": "flext_tests",
-        "c": "flext",
-        "config": "flext",
-        "d": "flext",
-        "e": "flext_oracle_wms",
-        "h": "flext",
-        "m": "flext",
-        "main": "flext",
-        "p": "flext",
-        "r": "flext",
-        "s": "flext_oracle_oic",
-        "settings": "flext",
-        "t": "flext",
-        "td": "flext_tests",
-        "tf": "flext_tests",
-        "tk": "flext_tests",
-        "tm": "flext_tests",
-        "u": "flext",
-        "x": "flext",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

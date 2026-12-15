@@ -1,4 +1,4 @@
-# flext_core.flextlazy_attribute
+# flext_target_ldap.service_runtime
 
 <!-- TOC START -->
 
@@ -6,7 +6,7 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-::: flext_core.flextlazy_attribute
+::: flext_target_ldap.service_runtime
 
     options:
       show_root_heading: true
