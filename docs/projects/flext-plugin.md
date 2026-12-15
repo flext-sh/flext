@@ -37,7 +37,7 @@ manages extensions the same way.
 ## Quick start
 
 ```bash
-pip install flext-plugin
+ai-hub run -- pip install flext-plugin
 ```
 
 ```python

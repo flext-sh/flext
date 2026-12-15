@@ -1,5 +1,7 @@
 # FLEXT Consumer Consumption Law
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [R1 — Facade-Only Import Grammar (Consumer Legality)](#r1-facade-only-import-grammar-consumer-legality)
@@ -17,7 +19,8 @@
 
 <!-- TOC END -->
 
-> **Authority**: [ADR-015](../architecture/adr/015-consumer-consumption-law.md) owns the R1-R6 consumer contract. For an architectural concern,
+> **Authority**: [ADR-015](../architecture/adr/015-consumer-consumption-law.md)
+> owns the R1-R6 consumer contract. For an architectural concern,
 > the accepted topic ADR is the precise technical source; this standard links to it and
 > does not create a competing architecture rule. Typed configuration owns tool settings.
 >
@@ -31,36 +34,25 @@
 
 ## R1 — Facade-Only Import Grammar (Consumer Legality)
 
-**Rule**: A consumer import is **legal** iff it matches:
+Use `from <package> import <declared export>`. Resolve the nearest owning
+facade and verify the export in the generated public contract. A module
+existing on disk does not make it a supported API. A family imports its own
+components from its generated family surface. Cross-family access goes
+through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
 
-```text
-from <flext-package> import <symbol>
-```
+| Consumer example                                   | What the rule fixture establishes                                   | Review decision                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
+| `from flext_cli import FlextCli`                   | Public root passes the path rule                                    | Verify the declared export and exercise it              |
+| `from flext_cli.services.app import FlextCliApp`   | Deep path fails even with an alias                                  | Resolve the public owner before rewriting               |
+| `from flext_cli.models import FlextCliModels`      | Compose leaf passes this one rule                                   | Prefer the declared class at the root for a facade base |
+| `from flext_core._models import FlextModels`       | Private path is outside this matcher and fails `ban-private-import` | Reject external use                                     |
+| `from flext_core.lazy import install_lazy_exports` | Bootstrap path is exempt                                            | Reserve for generated initialization                    |
 
-where `<symbol>` ∈ `pkg.__all__` (the published lazy export contract).
-
-**Violations** (any other form):
-
-- `import flext_cli.models` (facet module)
-- `from flext_cli import models` (submodule import)
-- `from flext_infra.workspace import detector` (nested reach-through)
-- `import flext_core.lazy` (internal machinery)
-- `from flext_core import lazy` (internal machinery)
-- Any `pkg.<submodule>` path — zero exceptions
-
-**Intra-family exemption**: Facade assembly _within the same package_ imports from the
-family package's generated lazy exports (e.g., `flext_cli` importing from
-`flext_cli._models`), never from a module path below it or a module object reached by
-attribute ([ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)).
-
-**Fix hints**: Resolve the declaration's native identity and its nearest published lazy
-surface under [ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
-A class name alone does not establish a facade letter. Preserve hierarchical family
-composition; rewrites must retain the resolved object's identity.
-
-**Enforcement**: `FlextInfraConsumerImportViolationsDetector` → ENFORCE-099
-(flext-infra, source: `flext_infra_detector`, violation_field:
-`consumer_import_violations`).
+Run the Infra fixture gate against its staged catalog. Inspect
+`tests/ban-consumer-submodule-import-test.yml` and `tests/ban-private-import-test.yml`
+under `src/flext_infra/config/rules/ast-grep`. The fixture project has its own
+generated utility values. Check the real consumer separately. A rule-local
+valid case means only that this particular rule should stay silent.
 
 ### R1a — Lazy-Init Re-Export Derivation (how `pkg.__all__` is built)
 
@@ -253,18 +245,18 @@ survivors are defects.
 
 ## Canonical Sources
 
-| Concern        | SSOT Location                                                         |
-| -------------- | --------------------------------------------------------------------- |
-| R1 Grammar     | `flext_core._utilities.family_surface.FlextUtilitiesFamilySurface`    |
-| R1a Lazy-Init  | `flext_infra._utilities.lazy_init_letters` (`lazy_init_resolve_aliases`) |
-| R1 Enforcement | `flext_infra.detectors.consumer_import_violations_detector`           |
+| Concern        | SSOT Location                                                                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1 Grammar     | `flext_core._utilities.family_surface.FlextUtilitiesFamilySurface`                                                                                                                             |
+| R1a Lazy-Init  | `flext_infra._utilities.lazy_init_letters` (`lazy_init_resolve_aliases`)                                                                                                                       |
+| R1 Enforcement | `flext_infra.detectors.consumer_import_violations_detector`                                                                                                                                    |
 | R2 Duplication | [ADR-028 Decision 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16); typed Infra tooling declaration and the declared duplication/smells gates |
-| R3 Layer Law   | `flext_infra.gates.namespace.FlextInfraGatesNamespace`                 |
-| R4 Config      | `config/codegen.yaml` → `codegen.yaml` scaffold.project.dev           |
-| R4 Budget Gate | `flext_infra.gates.budget` (new)                                      |
-| R4 Primitives  | `flext_core._utilities.files` (new)                                   |
-| R5 Versioning  | `config/codegen.yaml` scaffold.project.dev                            |
-| R6 Workflow    | `docs/GOVERNANCE.md`, Gas City contracts                              |
+| R3 Layer Law   | `flext_infra.gates.namespace.FlextInfraGatesNamespace`                                                                                                                                         |
+| R4 Config      | `config/codegen.yaml` → `codegen.yaml` scaffold.project.dev                                                                                                                                    |
+| R4 Budget Gate | `flext_infra.gates.budget` (new)                                                                                                                                                               |
+| R4 Primitives  | `flext_core._utilities.files` (new)                                                                                                                                                            |
+| R5 Versioning  | `config/codegen.yaml` scaffold.project.dev                                                                                                                                                     |
+| R6 Workflow    | `docs/GOVERNANCE.md`, Gas City contracts                                                                                                                                                       |
 
 ---
 
@@ -293,19 +285,19 @@ survivors are defects.
 
 ## ADR Cross-Reference
 
-| ADR         | Topic                                | Status       |
-| ----------- | ------------------------------------ | ------------ |
-| ADR-001     | Railway Result (`r`)                 | Accepted     |
-| ADR-005     | Config SSOT                          | Accepted     |
-| ADR-006     | Thin Drivers (Meltano)               | Accepted     |
-| ADR-008     | Agent-runtime symmetry               | Accepted     |
-| ADR-010     | Codegen Standardization              | Accepted     |
-| ADR-014     | Codemod Governance                   | Accepted     |
-| **ADR-015** | **Consumer Consumption Law (R1-R6)** | **Accepted** |
-| [ADR-028 Decision 15](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | Capability-named boundaries | Accepted |
-| [ADR-028 Decision 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16) | CA/DI and zero quality findings | Accepted |
-| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | Native workspace model and refactorings | Accepted |
-| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) | Generalized rules | Accepted |
+| ADR                                                                                                                 | Topic                                   | Status       |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------ |
+| ADR-001                                                                                                             | Railway Result (`r`)                    | Accepted     |
+| ADR-005                                                                                                             | Config SSOT                             | Accepted     |
+| ADR-006                                                                                                             | Thin Drivers (Meltano)                  | Accepted     |
+| ADR-008                                                                                                             | Agent-runtime symmetry                  | Accepted     |
+| ADR-010                                                                                                             | Codegen Standardization                 | Accepted     |
+| ADR-014                                                                                                             | Codemod Governance                      | Accepted     |
+| **ADR-015**                                                                                                         | **Consumer Consumption Law (R1-R6)**    | **Accepted** |
+| [ADR-028 Decision 15](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | Capability-named boundaries             | Accepted     |
+| [ADR-028 Decision 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16) | CA/DI and zero quality findings         | Accepted     |
+| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | Native workspace model and refactorings | Accepted     |
+| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) | Generalized rules                       | Accepted     |
 
 ---
 

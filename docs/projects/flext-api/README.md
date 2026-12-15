@@ -40,7 +40,7 @@ FLEXT API is the FLEXT platform's HTTP client layer: a typed REST client facade 
 ```bash
 cd flext-api
 make setup
-make check
+ai-hub run -- make check
 ```
 
 Programmatic use via the public facade:

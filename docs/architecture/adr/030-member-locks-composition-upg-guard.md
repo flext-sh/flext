@@ -16,6 +16,7 @@
 - [Current state](#current-state)
 - [Consequences](#consequences)
 - [Amendment 2026-12-01: the release relocks its own version bump](#amendment-2026-12-01-the-release-relocks-its-own-version-bump)
+- [Amendment 2026-12-12: only upg changes requirements](#amendment-2026-12-12-only-upg-changes-requirements)
 
 <!-- TOC END -->
 
@@ -339,8 +340,24 @@ of Decision 3, the "one uv lock writer" sentence of the 2026-10-31 closure and t
   the managed uv executable and commits the lock with the stamp. The only lock
   change is the project's own `version` line; upgrading dependencies stays owned
   by `make upg`.
-- Lock freshness (`uv lock --check`, the `lock-freshness` component of the
-  flext-infra `runtime-integrity` gate: `flext-infra/src/flext_infra/_constants/check.py`
-  `LOCK_FRESHNESS`, consumed by `flext-infra/src/flext_infra/gates/runtime_integrity.py`)
-  is a primary-check prerequisite, so local
-  `make check` and CI are red on a stale lock.
+- Lock freshness (`uv lock --check`) is a prerequisite of every check phase, so
+  local `make check` and CI are red on a stale lock
+  ([amendment 2026-12-12](#amendment-2026-12-12-only-upg-changes-requirements)).
+
+## Amendment 2026-12-12: only upg changes requirements
+
+Measured on ai-hub `2a19ae3`: the `make check` repair phase ran the flext-infra
+`deps` gate repair, which added `pydantic` to `[project] dependencies` without a
+lock writer, so `uv lock --check` and `uv export --locked` failed; the primary
+check (Ruff and Pyrefly) never ran lock freshness.
+
+- Requirement lists are resolution metadata. Only `make upg` changes them: after
+  its frozen installation it runs the requirement repairs (`check run --gate-set
+  upg`, flext-infra `c.Infra.UPG_REPAIR_GATE_IDS`), relocks without `--upgrade`
+  and installs again, in the same pass. Generation, repair and formatting in
+  `make check` never change a requirement.
+- Every `make check` phase and context (local, commit hook, CI) runs the read-only
+  `workspace verify-lock` (`uv lock --check`) after convergence and before the
+  gates; a stale lock fails naming `make upg`. It keeps network access: uv
+  validates a current lock without resolving, but a lock it must re-resolve
+  needs metadata a cold cache lacks, and offline that is a false red.

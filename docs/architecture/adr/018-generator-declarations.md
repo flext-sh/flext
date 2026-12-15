@@ -463,7 +463,7 @@ anything.*
   metaclass conflict, and `bc793fa494` replaced it on 2026-11-15 with eager
   decoding.
 - **Decision.**
-  1. ~~The facade root, already generated, is a lazy namespace at run time that
+    1. ~~The facade root, already generated, is a lazy namespace at run time that
      lists only its direct parts, built with the metaclass
      `FlextLazyNamespaceMeta(type)`. This supersedes the 2026-11-14 "Rejected"
      bullet that ruled out a metaclass on the namespace and the model root;
@@ -474,9 +474,9 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      there is no lazy namespace metaclass; the facade is the real class with its
      real parts as bases, composed by the native MRO. Kept as history.
-  2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
+    2. `__init__.py` is a pure export map: no `deferred_members`, no member list,
      no `defer_lazy_bases`.
-  3. ~~A name is resolved on miss. The runtime decodes the class bodies of the
+    3. ~~A name is resolved on miss. The runtime decodes the class bodies of the
      parts in inheritance order, stops at the owner, caches the answer in
      memory and imports only the owner. Measured: 226 of 725 parts decoded for
      `flext-infra --help` and 511 of 1,128 for `ai-hub --help`, at 0.3 to
@@ -485,7 +485,7 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      decoding is pre-discovery and there is no member-level resolution. Kept as
      history.
-  4. ~~One metaclass, `FlextModelMeta(ModelMetaclass, FlextLazyNamespaceMeta)`,
+    4. ~~One metaclass, `FlextModelMeta(ModelMetaclass, FlextLazyNamespaceMeta)`,
      on `FlextModelsPydantic.BaseModel`, the single root of models and
      services, lets a model or service inherit a facade. Higher layers inherit
      `u`: that inheritance is law and does not change. While Pydantic builds a
@@ -500,7 +500,7 @@ anything.*
      [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
      there is no hybrid metaclass; a model or service inherits the real facade
      through the native MRO (higher layers still inherit `u`). Kept as history.
-  5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
+    5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
      retired.
 - **Binding rules.**
   - A class is consumed only through its package's generated lazy
@@ -647,16 +647,16 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 - **Facades.** A facade is composed by the native MRO when it is accessed; a heavy
   capability is a separate lazy export that never sits in an eager MRO.
 - **Enforcement (no return): four blockers.** Each fails the build on its own.
-  1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
+    1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
      and tier (src, tests, examples, scripts and generated output), and its
      `fix:` deletes the pre-discovery code (operator decision 2026-12-10).
-  2. A generator test fails if the template or renderer can emit any of those
+    2. A generator test fails if the template or renderer can emit any of those
      names.
-  3. The existing fresh-import gate of `make check` imports each facade in a
+    3. The existing fresh-import gate of `make check` imports each facade in a
      clean subprocess and fails when `import pkg` loads anything, or when the
      first access to a letter exceeds its module budget (R6 of
      [ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
-  4. The runtime counter test, run in every project through the flext-tests
+    4. The runtime counter test, run in every project through the flext-tests
      pytest plugin, fails unless stand-ins built = 0 and parts imported = the
      owners actually used.
 - **Counters.** Of the three acceptance counters of the 2026-12-04 amendment,
@@ -745,6 +745,70 @@ Where it differs from any text in this ADR, this amendment prevails.
   `TYPE_CHECKING`, or a family initializer exports a surface. The fresh-import
   gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
 - **Status.** Decided; generator change and consumer rewiring pending.
+-
+##### Heavy library holders of `c` and `t` (amended 2026-12-12)
+
+The stand-in removal of 2026-12-10 left the `c` and `t` library holders of the
+[facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)
+in the eager MRO: on flext-infra `0.12.0-dev` (`526abe6c46`) a fresh
+`from flext_infra import c` loaded libcst and pytest, and `t` added
+`libcst.matchers` (about 0.35 s of libcst self time per process). That contradicts
+[no pre-discovery](#no-pre-discovery-amended-2026-12-10), which prevails: a heavy
+capability is a separate lazy export that never sits in an eager MRO. The holder
+rule of the facade letter structure is completed as follows.
+
+- **Capability name.** [ADR-028 Decision 15](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15)
+  governs every name below: the lazy entry and the `t` namespace carry the
+  capability (`SyntaxTree`, `TestRunner`), never the library (`Cst`, `Pytest`).
+  Only the private module and class names of `c/t/p/m/u` implementation modules
+  may name the library.
+- **Runtime operands.** The runtime classes of a heavy library (the
+  `isinstance`/`issubclass` operands and the type-set tuples built from them)
+  are one class in its own package-root module. The class exposes the library's
+  node module once, as a single snake_case attribute (`nodes`), and keeps only
+  the derived type-set tuples as constants; it never mirrors each library class
+  as its own attribute. The lazy entry landed in flext-infra#3202 on
+  2026-12-12. The single `nodes` attribute is the follow-up in flext-infra#3207
+  on 2026-12-13. Only that module imports the library for the facades. The
+  generated root `__init__.py` publishes the class as a plain lazy export, as in
+  the lazy adapter pattern above. No facade composes it. Only `c/t/p/m/u`
+  implementation modules import it. Orchestrators, services and other packages
+  reach the capability through
+  `t`/`p`/`u`, never through the lazy entry. The `c.<Ns>.<Lib>.<Name>` spelling
+  of the holder rule no longer applies to a heavy library.
+- **Annotation aliases.** [ADR-028 Decision 2](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-2)
+  still holds: annotations read `t.<Ns>.<Capability>.<Name>`. The typings holder
+  imports no library. Each PEP 695 alias value reads the runtime class through
+  the package object. Python evaluates an alias value only when `__value__` is
+  read, so composing `t` loads nothing, and a read resolves through the lazy
+  export to the library's own class.
+- **Operation-scoped libraries.** A library that only one operation reads (the
+  pytest runner's Testmon data in its config recorder) is resolved inside that
+  operation with `importlib.import_module`. Its annotations import under
+  `TYPE_CHECKING`, and the module that declares the operation imports no such
+  library.
+- **Renames.** The existing library-named members violate Decision 15 and are
+  renamed with `make mod`, under the deprecated-signature window of
+  [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+  for every external reader:
+  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
+    classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
+    `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
+    `DEFINITION_TYPES`.
+  - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
+  - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
+    test-runner capability (`TestRunner`).
+- **Cross-package holders (2026-12-14).** The generated root export
+  `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
+  decorators and constants there. Its type holder inherits
+  `t.Infra.TestRunner`. A type alias resolves through the package when
+  Python evaluates its value. The pytest plugin remains an installed entry
+  point outside the utilities MRO.
+- **Runtime evidence.** Fresh processes importing each of `c`, `t`, `p`,
+  `m` and `u` in flext-infra and ai-hub loaded no pytest, LibCST, Rope
+  or GitPython. Accessing `t.Infra.TestRunner.Config.__value__` returned
+  pytest's own class. The module-count budget and integrated qualification
+  remain open under `flext-sfy14` and `flext-qhekj`.
 
 ##### Structure of every facade letter (amended 2026-11-12)
 
