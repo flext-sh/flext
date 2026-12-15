@@ -8,7 +8,7 @@
 
 <!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
-- Version: `0.12.1`
+- Version: `0.12.2`
 - Description: FLEXT - Enterprise Data Integration Platform - Workspace Manager
 - Governed projects: `31`
 - Project classes: `domain`=15, `infra`=1, `integration`=14, `test`=1

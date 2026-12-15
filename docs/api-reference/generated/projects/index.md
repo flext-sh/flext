@@ -8,8 +8,8 @@
 
 Each project renders one page per public module, driven by docstrings.
 
-- [flext-api](flext-api/modules/index.md) — `9` modules
-- [flext-auth](flext-auth/modules/index.md) — `9` modules
+- [flext-api](flext-api/modules/index.md) — `10` modules
+- [flext-auth](flext-auth/modules/index.md) — `10` modules
 - [flext-cli](flext-cli/modules/index.md) — `10` modules
 - [flext-core](flext-core/modules/index.md) — `23` modules
 - [flext-db-oracle](flext-db-oracle/modules/index.md) — `12` modules
@@ -21,7 +21,7 @@ Each project renders one page per public module, driven by docstrings.
 - [flext-infra](flext-infra/modules/index.md) — `24` modules
 - [flext-ldap](flext-ldap/modules/index.md) — `9` modules
 - [flext-ldif](flext-ldif/modules/index.md) — `9` modules
-- [flext-meltano](flext-meltano/modules/index.md) — `10` modules
+- [flext-meltano](flext-meltano/modules/index.md) — `11` modules
 - [flext-observability](flext-observability/modules/index.md) — `9` modules
 - [flext-oracle-oic](flext-oracle-oic/modules/index.md) — `10` modules
 - [flext-oracle-wms](flext-oracle-wms/modules/index.md) — `9` modules
