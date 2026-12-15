@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- build(workspace): repin flext-core to its merged codec tip (#889)
 - chore(wip): flext-5yc8f work-in-progress (#886)
 - chore(release): v0.12.3 (#883)
 - docs(api-reference): publish the missing service\_runtime module pages (#884)
