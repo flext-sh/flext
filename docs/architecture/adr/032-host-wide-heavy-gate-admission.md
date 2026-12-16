@@ -501,20 +501,6 @@ Decision:
 
 Status: decided; implementation in `flext-infra`.
 
-## Amendment 2026-12-12: the projected pre-commit hook does not wait for host load
-
-The operator decided on 2026-12-12 ("pode liberar do pre-commit projetado por
-flext-infra"): gates run by the pre-commit hook that flext-infra projects are
-exempt from the host-load wait (`load_per_cpu_ceiling` and the host-pressure
-snapshot). Queue capacity and holders still apply to them. Batch and full-form
-verbs keep the wait of the 2026-12-10 amendment. Measured cause: on 2026-12-12
-the algar-oud-mig hook failed a docs-only commit with an empty queue
-(`holders:` empty) after the 900 s wait, at host load 2.53, 4.99 and 6.22 per
-CPU, so no commit could land while the fleet loaded the host. This realises
-item 3 of the 2026-12-11 amendment for the load check. Operator rule of the
-same day: overload is never the environment's fault; tests and checks must
-run fast under any load. Status: decided, implementation pending.
-
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of

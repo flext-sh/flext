@@ -5,6 +5,7 @@
 - [Problem](#problem)
 - [Solution: lazy adapter via PEP 562 \_\_getattr\_\_](#solution-lazy-adapter-via-pep-562-__getattr__)
 - [Verification](#verification)
+- [Measured (flext-core, 2026-12-10)](#measured-flext-core-2026-12-10)
 - [Consumers](#consumers)
 - [Related](#related)
 

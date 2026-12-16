@@ -232,8 +232,10 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   one subject per pull request; review is advisory where ADR-0038 declares zero
   approvals; the merged revision is then re-proven at its real entry point.
 - No lane waits for the host load to drop. Work proceeds on code, the smallest real
-  runtime proof and the lane's `check`/`upg` when sources change; the commit hook and
-  the required integration CI are the gate (engineering SOP §1 item 6). Heavy verbs
+  runtime proof and the lane's `check`/`upg` when sources change; the commit hook is
+  the gate and the required integration CI was retired by the operator's 2026-12-15
+  order (governance flag `disabled` in ai-hub, applied by `forge-governance`), kept
+  declared for the future (engineering SOP §1 item 6). Heavy verbs
   run in the background or a subagent, one at a time.
 - Fixes go to the root cause with correct CA/DI wiring and no duplicated code path;
   a fix already present on another unintegrated lane is cherry-picked (`-x`) instead
@@ -961,7 +963,7 @@ CLI + pytest plugin, **never imported at runtime**.
     "External libraries belong only in C,T,P,M,U, and exports must be prefixed by
     functionality rather than by library, for example git_, refactor_, workspace_").
     Only `c/t/p/m/u` implementation modules name or import a library
-    (rope, griffe, networkx, jinja2, ast-grep). Every outward surface (protocols, `u`
+    (rope, griffe, networkx, jinja2). Every outward surface (protocols, `u`
     methods, model fields, `t` aliases, CLI options) carries a capability name
     prefixed by functionality (`git_`, `refactor_`, `workspace_`; for example
     `p.Infra.WorkspaceSnapshot`), never `rope_*`, `Rope*`, `griffe_*` or another
@@ -1474,4 +1476,242 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
 
 ## Preferências e fatos aprendidos
 
-Ver [docs/agents/learned.md](docs/agents/learned.md).
+**Always prefix commands with `rtk`**. If RTK has a dedicated filter, it uses it. If
+not, it passes through unchanged. This means RTK is always safe to use.
+
+**Important**: Even in command chains with `&&`, use `rtk`:
+
+```bash
+# ❌ Wrong
+git add . && git commit -m "msg" && git push
+
+# ✅ Correct
+rtk git add . && rtk git commit -m "msg" && rtk git push
+```
+
+### RTK Commands by Workflow
+
+#### Build & Compile (80-90% savings)
+
+```bash
+rtk cargo build      # Cargo build output
+rtk cargo check      # Cargo check output
+rtk cargo clippy     # Clippy warnings grouped by file (80%)
+rtk tsc              # TypeScript errors grouped by file/code (83%)
+rtk lint             # ESLint/Biome violations grouped (84%)
+rtk prettier --check # Files needing format only (70%)
+rtk next build       # Next.js build with route metrics (87%)
+```
+
+#### Test (60-99% savings)
+
+```bash
+rtk cargo test          # Cargo test failures only (90%)
+rtk go test             # Go test failures only (90%)
+rtk jest                # Jest failures only (99.5%)
+rtk vitest              # Vitest failures only (99.5%)
+rtk playwright test     # Playwright failures only (94%)
+rtk pytest              # Python test failures only (90%)
+rtk rake test           # Ruby test failures only (90%)
+rtk rspec               # RSpec test failures only (60%)
+rtk test <cmd>          # Generic test wrapper - failures only
+```
+
+#### Git (59-80% savings)
+
+```bash
+rtk git status   # Compact status
+rtk git log      # Compact log (works with all git flags)
+rtk git diff     # Compact diff (80%)
+rtk git show     # Compact show (80%)
+rtk git add      # Ultra-compact confirmations (59%)
+rtk git commit   # Ultra-compact confirmations (59%)
+rtk git push     # Ultra-compact confirmations
+rtk git pull     # Ultra-compact confirmations
+rtk git branch   # Compact branch list
+rtk git fetch    # Compact fetch
+rtk git stash    # Compact stash
+rtk git worktree # Compact worktree
+```
+
+Note: Git passthrough works for ALL subcommands, even those not explicitly listed.
+
+#### GitHub (26-87% savings)
+
+```bash
+rtk gh pr view <num>    # Compact PR view (87%)
+rtk gh pr checks        # Compact PR checks (79%)
+rtk gh run list         # Compact workflow runs (82%)
+rtk gh issue list       # Compact issue list (80%)
+rtk gh api              # Compact API responses (26%)
+```
+
+#### JavaScript/TypeScript Tooling (70-90% savings)
+
+```bash
+rtk pnpm list           # Compact dependency tree (70%)
+rtk pnpm outdated       # Compact outdated packages (80%)
+rtk pnpm install        # Compact install output (90%)
+rtk npm run <script>    # Compact npm script output
+rtk npx <cmd>           # Compact npx command output
+rtk prisma              # Prisma without ASCII art (88%)
+rtk uv run <cmd>        # Compact uv project command output
+```
+
+#### Files & Search (60-75% savings)
+
+```bash
+rtk ls <path> # Tree format, compact (65%) rtk read <file> # Code reading with filtering
+(60%) rtk grep <pattern> # Search grouped by file (75%). Format flags (-c, -l, -L, -o,
+-Z) run raw. rtk find <pattern> # Find grouped by directory (70%)
+```
+
+#### Analysis & Debug (70-90% savings)
+
+```bash
+rtk err <cmd>           # Filter errors only from any command
+rtk log <file>          # Deduplicated logs with counts
+rtk json <file>         # JSON structure without values
+rtk deps                # Dependency overview
+rtk env                 # Environment variables compact
+rtk summary <cmd>       # Smart summary of command output
+rtk diff                # Ultra-compact diffs
+```
+
+#### Infrastructure (85% savings)
+
+```bash
+rtk docker ps           # Compact container list
+rtk docker images       # Compact image list
+rtk docker logs <c>     # Deduplicated logs
+rtk kubectl get         # Compact resource list
+rtk kubectl logs        # Deduplicated pod logs
+```
+
+#### Network (65-70% savings)
+
+```bash
+rtk curl <url>          # Compact HTTP responses (70%)
+rtk wget <url>          # Compact download output (65%)
+```
+
+#### Meta Commands
+
+```bash
+rtk gain                # View token savings statistics
+rtk gain --history      # View command history with savings
+rtk discover            # Analyze Claude Code sessions for missed RTK usage
+rtk proxy <cmd>         # Run command without filtering (for debugging)
+rtk init                # Add RTK instructions to CLAUDE.md
+rtk init --global       # Add RTK to ~/.claude/CLAUDE.md
+```
+
+### Token Savings Overview
+
+| Category         | Commands                       | Typical Savings |
+| ---------------- | ------------------------------ | --------------- |
+| Tests            | vitest, playwright, cargo test | 90-99%          |
+| Build            | next, tsc, lint, prettier      | 70-87%          |
+| Git              | status, log, diff, add, commit | 59-80%          |
+| GitHub           | gh pr, gh run, gh issue        | 26-87%          |
+| Package Managers | pnpm, npm, npx                 | 70-90%          |
+| Files            | ls, read, grep, find           | 60-75%          |
+| Infrastructure   | docker, kubectl                | 85%             |
+| Network          | curl, wget                     | 65-70%          |
+
+Overall average: **60-90% token reduction** on common development operations.
+
+<!-- /rtk-instructions -->
+
+[decision-15]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15
+[decision-16]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16
+[decision-17]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17
+[decision-18]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18
+[decision-9]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-9
+[workspace-analysis]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#workspace-snapshot-and-analysis-engine
+
+### Learned User Preferences
+
+- Nothing is simplified: every request, rule, refactoring and execution is carried out
+  whole (tracker key `operator-order-2026-11-13-no-simplified-interpretation`).
+  Decisions follow reality — the tool's official documentation, the routed skills, the
+  law and the owning ADR or guide — never opinion; a deviation from an approved plan
+  goes to the operator with evidence before any edit. While heavy gates wait on host
+  load, light checks on touched files and the other plan steps continue.
+- Tool data lives once at each tool's native default and is reused by every run,
+  checkout and test (Mise from its installer default, uv's cache with clone links,
+  pytest's own basetemp retention); no verb or fixture copies it per run, and a run
+  removes its own temporary files, also when stopped (epic `flext-b4gw3`).
+- **Never wait for load and never stop on a heavy operation.** Keep executing the
+  plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
+  background or a subagent, never as a reason to block or stall. Apply the approved
+  [local validation cycle](#build--test); the commit
+  hook and integration CI still validate their own candidate bytes. Review and
+  follow the real laws, rules, skills, research and best practices
+  before acting. Unhandled failures, suppressed diagnostics, unexplained output,
+  gambiarras, undeclared fallbacks, unauthorized hooks, non-standard code, bad UX
+  and latency above a few seconds block Done. Classify diagnostic impact and prove
+  recovery under ADR-001; a WARNING label alone does not block completion.
+- **The declaration-projection phase within local `make check` uses typed AST,
+  never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
+  (no second parse/scan); Rope semantic refactoring belongs to `make mod`; stage
+  budgets are typed configuration. A generation phase that opens a Rope workspace
+  or re-parses sources violates that contract. ADR-037 separately requires local
+  check to converge generation, repair and formatting before gates; CI check is
+  verify-only. The whole check is not limited to declaration projection.
+- Before changing code, search libraries, the project, worktrees, local and remote
+  branches, and pull requests. Adopt compatible work through the declared Git route,
+  keep the rig on its integration tip, and develop in lanes under the Rig and Lane
+  Contract. Integrate divergence with `git merge --no-ff`, without rebase or force-push.
+- Dependency locks are upgraded only through `make upg`, under ADR-030 (the
+  release stamp re-records only the root version). `make setup`
+  installs the declared locked environment; it does not resolve or rewrite a drifted
+  lock. The uv upgrade guard is the sole committed-state prerequisite of any verb.
+- New code is accepted only after the declared formatting, repair, structural and
+  read-only checks are clean and its real public behavior is proven. Smell and other
+  applicable audits belong to check, not extra common Make verbs. Do not close while
+  required gates fail or the diff introduces violations.
+- Reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
+  with evidence of command, working directory, exit status, and decisive output. Do
+  not bulk-relabel.
+- Keep the project and CI green at every step. Integration requires the declared
+  native gates, current-head CI, applicable review and post-merge proof.
+  Administrative merge authority never waives those requirements; repair a red at
+  its owner in the same cycle.
+- Reuse functions and owners that already exist in the imported projects and
+  libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
+  interfaces, and decouple instead of patching around a problem (no gambiarra).
+- Follow the current operator's division of work and the canonical coordination
+  rules. The commit hook is the gate (the required integration CI was retired by the
+  operator's 2026-12-15 order and stays declared for the future); runtime
+  proof at the real entry point still precedes closure.
+  Heavy operations follow their owning tools' admission and the validation cycle;
+  independent reads and documentation work may continue while they run.
+- A held heavy gate (host admission, a peer's request) never stops the session,
+  and nobody waits for the load to drop: research, Beads, documentation and owner
+  code continue at once; only the heavy verb is queued by its owning tool
+  (operator order 2026-11-13).
+- When the law already settles a design, apply it instead of asking: no opt-in
+  flag that makes a law optional, no criterion kept beside its replacement, no
+  input skipped silently. Ask only on a real authority conflict or a
+  destructive step (operator order 2026-11-13).
+
+### Learned Workspace Facts
+
+- Makefile commands share one place that sets `GITHUB_TOKEN`, `GH_TOKEN`, and
+  `MISE_GITHUB_TOKEN` from `gh auth token` when GitHub auth is available.
+- `make tests` executes the native incremental Testmon selection and retains the
+  persistent database; it does not force a full rerun on every invocation.
+- FLEXT and flext-infra integrate on `0.12.0-dev`. Resolve every member's integration
+  target from its current branch-matched authority and freshly fetched refs; never
+  select `develop` from a stale workspace summary.
+- Land the submodule commit first, then move the umbrella gitlink in a separate commit.
+- Gas City placement, preservation and retirement follow its currently selected
+  runtime owner and `~/agents/rules/coordination/gascity.md`. A historical sweep
+  marker never authorizes resetting a checkout or retiring another actor's work.
+- Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
+  allowed workflow. Preserve and reconcile their complete contents on the authorized
+  maintained lane; a pushed preservation branch is not integration. Retire
+  references only after fresh ancestry proof and explicit retirement authorization.
+  Never create, apply blindly, clear, or drop stashes to hide WIP.
+

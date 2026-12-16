@@ -45,6 +45,7 @@ Wiki generation never creates or closes Beads by itself.
 - [Context](#context)
 - [Decision](#decision)
   - [Nested facade projection](#nested-facade-projection)
+- [Status. Decided; generator change and consumer rewiring pending.](#status-decided-generator-change-and-consumer-rewiring-pending)
   - [Model and service protocol projection](#model-and-service-protocol-projection)
   - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
 - [Consequences](#consequences)
@@ -752,6 +753,7 @@ Where it differs from any text in this ADR, this amendment prevails.
   gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
 - **Status.** Decided; generator change and consumer rewiring pending.
 -
+
 ##### Heavy library holders of `c` and `t` (amended 2026-12-12)
 
 The stand-in removal of 2026-12-10 left the `c` and `t` library holders of the
