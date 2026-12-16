@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(cli): align the CLI submodule with integration (#920)
 - fix(infra): retain the integrated build toolchain revision (#925)
 - chore(workspace): retain the integrated submodule revisions (#924)
 - docs(codemod): isolate planning state across analysis passes (#919)
