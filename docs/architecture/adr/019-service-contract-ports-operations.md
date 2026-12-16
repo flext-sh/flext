@@ -58,10 +58,7 @@
   ruling). The transport surface (Decision 13) is epic `flext-itpd1.11.8`.
 - **Amendment, 2026-10-24 (operator orders):** Decision 5 becomes the single transport
   contract (CLI, HTTP, Singer) derived from core operations. Decision 6 follows the
-  ruling "core = composition root without a locator". Decision 13 is new. Old public
-  signatures follow the deprecated-signature window owned by
-  [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
-  (at most one week, every use fixed immediately).
+  ruling "core = composition root without a locator". Decision 13 is new.
 - **Amendment, 2026-11-19 (operator decision): a transport route binds to its owning
   service.** Decision 6's "a transport receives the composed facade, never resolves
   services by name" is replaced for command transports. Measured in ai-hub: every
@@ -188,11 +185,15 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     - Input is parsed once (`u.invoke_operation`), `--help` and schema rendering build no
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
-   `cli.service_routes` and the route models follow
-   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
-   Their one-week window starts when the replacement adapters land and introduce
-   their marked transition. Every reported use is fixed immediately. An exception
-   exists only when the operator documents and authorizes it.
+
+   **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
+   `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
+   subcommand from the same service handler the API uses. Callers supply request data and
+   receive the operation's result. Only the composition root for that operation
+   binds concrete adapters to typed ports through `flext-core`. Keep service
+   construction and adapter selection private. Move all consumers, preserve
+   behavior and delete the replaced path in the same phase. Do not introduce
+   fallbacks, placeholders, compatibility wrappers or a deprecation window.
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
@@ -297,10 +298,12 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
   evidence. Exercise the smallest operation the real caller needs; do not add a
   signature-inspection layer or a second container to claim that proof.
   These checks do not promote this ADR.
-- End to end after S5: a service with a port and a real adapter is composed at the root,
-  `service_routes` builds a real Typer app, a valid command exits 0 and renders the
-  result, an invalid one exits non-zero with the validation cause, `--help` needs no
-  adapter, and a non-conforming adapter fails at composition.
+- For each CLI/API phase, prove help without adapter construction, success through
+  both entry points, invalid input and service failure with the original cause.
+  Verify the CLI's output and exit status, the API's typed result and the rejection
+  of a non-conforming adapter at composition. Confirm zero consumers of the removed
+  path. Synchronize each project with its merged integration tip and repeat the
+  runtime checks there before advancing.
 - Transport (Decision 13): golden argv and `--help` through `cli.run`; real HTTP through
   the flext-tests client; Singer goldens for `--about`, `--discover`, `--catalog`,
   `--state`, `--test` and stdin; every installed console script runs outside the
