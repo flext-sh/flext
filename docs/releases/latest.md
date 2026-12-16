@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(workspace): advance 28 integrated member gitlinks (#923)
 - build: project targeted upgrades and external consumers from Infra (#917)
 - build: align API, Auth and CLI gitlinks for workspace lock resolution (#916)
 - build: pin the integrated Infra revision (#915)
