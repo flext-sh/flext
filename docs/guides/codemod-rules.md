@@ -148,6 +148,11 @@ These roots are read-only. Use the same roots for inspection, application
 and verification. Selecting producers with `--projects` does not restrict
 the search for callers to those producers.
 
+Each planning pass owns its snapshot, bindings, usage graph and pending
+edits. A reused callback starts a fresh analysis for the supplied sources
+and consumer roots. Only immutable indexes of identical consumer text can
+be shared between passes.
+
 The callback uses Rope occurrences to connect declarations to callers. It
 retains runtime entry points, distinguishes annotations from executable reads
 and follows dependencies through cycles. A test alone cannot establish
