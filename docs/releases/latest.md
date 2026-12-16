@@ -1,8 +1,8 @@
-# Release v0.12.4
+# Release v0.12.5
 
 ## Scope
 
-- Release version: 0.12.4
+- Release version: 0.12.5
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,13 @@
 
 ## Pull requests since last release
 
+- chore(wip): preserva projecoes e gitlinks da raiz antes do sync da tip (#902)
+- wip: preserve local work on docs/flext-settings-config-v4rtx4 (operat… (#895)
+- wip: preserve lane state (wip/flext-v4rtx.12) (#894)
+- docs(adr-032): preserve the hook host-load exemption draft (supersede… (#899)
+- refactor(models): one line-scope base for the binding inventory requests (flext-we0yy)
+  (#890)
+- chore(release): v0.12.4 (#887)
 - chore(workspace): pin the published flext-infra integration tip (#885)
 - build(workspace): repin flext-core to its merged codec tip (#889)
 - chore(wip): flext-5yc8f work-in-progress (#886)
