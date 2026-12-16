@@ -65,12 +65,17 @@ code is redesigned before it lands. The universal owner is law 2 in
    affected participants. One active integration candidate per lane.
 6. **One slice at a time.** `make check`/`make upg` when sources, dependencies, or generated
    surfaces change; commit through the hook, which runs the gates; `merge --no-ff` the
-   integration tip; push; pull request. The required integration CI checks are the gate:
-   a red is fixed at its cause in the same lane; then merge and runtime proof. Gates are
-   not rerun as a separate pre-commit or pre-push step. Long waits (gate queues, CI,
-   landings) run in the background or in a subagent.
+   integration tip; push; pull request. For internal repositories, verify that the
+   active ruleset for the target integration or production branch requires the declared
+   CI checks and that their workflows report success on the exact PR head. Repair
+   missing or failing checks at their owner before merging. Prove the merged runtime.
+   Run long waits in the background without duplicating local gates.
 7. **RCA gate.** A red gate found mid-slice is fixed in the same slice at its owner. No
-   new feature starts on a known-defective base.
+   new feature starts on a known-defective base. For an import budget failure, apply
+   the applicable `flext-infra` codemods through `make mod` in the affected project,
+   including lazy export fixes where indicated. If a repair is missing, fix the
+   codemod at its owner. Rerun the same measurement against the unchanged budget.
+   Never patch imports or generated exports by hand or relax the limit.
 8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. The
    worker implements and reports; the coordinator merges, closes, and retires.
 
@@ -96,8 +101,9 @@ change stays on its lane.
 | Remote             | Lane merged forward from integration tip, conflicts resolved, no conflict block |
 | CI                 | Required checks green on the exact head that will merge                         |
 
-Merge discipline: merge commit only, on the exact green head, one subject per PR. A
-merge needing elevated privileges runs only with explicit operator authorization.
+WIP uses a merge commit on the exact green head, one subject per PR, even when
+the repository offers squash. A merge needing elevated privileges runs only with
+explicit operator authorization.
 
 A change is not ready when any of these is true:
 

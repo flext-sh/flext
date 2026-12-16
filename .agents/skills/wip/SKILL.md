@@ -6,8 +6,8 @@ description: >-
   DO NOT USE FOR: unrelated projects, code edits, static checks or tests.
 license: MIT
 metadata:
-  version: "3.2"
-  updated: "2026-11-28"
+  version: "3.3"
+  updated: "2026-12-16"
   author: "Marlon Costa <marlon.costa@datacosmos.com.br>"
 ---
 
@@ -32,6 +32,11 @@ entry point. It does not own the WIP lifecycle.
 3. Keep authorized WIP published on its lane. Follow the root
    Build & Test cycle (`AGENTS.md#build--test`) and the
    retirement contract in `.agents/skills/flext-law/SKILL.md#fleet-integration-continuity`.
+4. Inspect the target and head with `ai-hub wip pr-list --json`. Read review
+   threads with `ai-hub wip reviews --pr <number> --json`. Compare the checks
+   reported by `ai-hub wip status --beads <id> --json` with the required checks
+   for that target under `docs/standards/engineering-sop.md#1-development-lifecycle`.
+   Recheck after the head changes and report missing evidence to AI Hub.
 
 ## Key rules
 
