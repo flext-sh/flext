@@ -232,11 +232,10 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   one subject per pull request; review is advisory where ADR-0038 declares zero
   approvals; the merged revision is then re-proven at its real entry point.
 - No lane waits for the host load to drop. Work proceeds on code, the smallest real
-  runtime proof and the lane's `check`/`upg` when sources change; the commit hook is
-  the gate and the required integration CI was retired by the operator's 2026-12-15
-  order (governance flag `disabled` in ai-hub, applied by `forge-governance`), kept
-  declared for the future (engineering SOP §1 item 6). Heavy verbs
-  run in the background or a subagent, one at a time.
+  runtime proof and the lane's `check`/`upg` when sources change. Follow the
+  [engineering SOP §1 item 6](docs/standards/engineering-sop.md#1-development-lifecycle)
+  for the commit hook and required CI on integration and production branches.
+  Run heavy verbs in the background or a subagent, one at a time.
 - Fixes go to the root cause with correct CA/DI wiring and no duplicated code path;
   a fix already present on another unintegrated lane is cherry-picked (`-x`) instead
   of rewritten.
@@ -1684,9 +1683,7 @@ Overall average: **60-90% token reduction** on common development operations.
   libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
   interfaces, and decouple instead of patching around a problem (no gambiarra).
 - Follow the current operator's division of work and the canonical coordination
-  rules. The commit hook is the gate (the required integration CI was retired by the
-  operator's 2026-12-15 order and stays declared for the future); runtime
-  proof at the real entry point still precedes closure.
+  rules. Prove the merged revision at its real entry point before closure.
   Heavy operations follow their owning tools' admission and the validation cycle;
   independent reads and documentation work may continue while they run.
 - A held heavy gate (host admission, a peer's request) never stops the session,
