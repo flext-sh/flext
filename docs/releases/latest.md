@@ -1,16 +1,8 @@
-# Release v0.12.5
-
-<!-- TOC START -->
-
-- [Scope](#scope)
-- [Projects impacted](#projects-impacted)
-- [Pull requests since last release](#pull-requests-since-last-release)
-
-<!-- TOC END -->
+# Release v0.12.6
 
 ## Scope
 
-- Release version: 0.12.5
+- Release version: 0.12.6
 - Projects packaged: 33
 
 ## Projects impacted
@@ -51,6 +43,23 @@
 
 ## Pull requests since last release
 
+- build: project targeted upgrades and external consumers from Infra (#917)
+- build: align API, Auth and CLI gitlinks for workspace lock resolution (#916)
+- build: pin the integrated Infra revision (#915)
+- chore(infra): align Rope and Mise provisioning (#914)
+- fix(wip): honor the requested Git hook policy in native commit and push adapters
+  (#913)
+- docs(governance): require declared CI on internal targets and automate import repairs
+  (#911)
+- docs: align atomic CLI and API service migration and portable FLEXT skills (#910)
+- docs(agents): reconcile the root AGENTS.md with the current surface (#906)
+- chore(merge-null): preserve expired-lease WIP snapshot (#907) (#909)
+- chore(wip): flext-jbu9b work-in-progress (#908)
+- chore(wip): flext-0i15s work-in-progress save (#904)
+- chore(merge-null): preserve active WIP snapshot wip/flext-v4rtx.5 (#892) (#905)
+- chore(merge-null): retire superseded WIP snapshots (#896 #893 #891 #789) from pending
+  (#903)
+- chore(release): v0.12.5 (#900)
 - chore(wip): preserva projecoes e gitlinks da raiz antes do sync da tip (#902)
 - wip: preserve local work on docs/flext-settings-config-v4rtx4 (operat… (#895)
 - wip: preserve lane state (wip/flext-v4rtx.12) (#894)
