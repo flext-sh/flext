@@ -438,8 +438,8 @@ run fast under any load. Status: decided, implementation pending.
 
 ## Amendment 2026-12-12: light verbs never wait on host load
 
-- **Status:** decided by the operator on 2026-12-12; implementation pending in
-  `flext-zsa6b`. Until it lands the generated Makefile still queues light verbs.
+- **Status:** accepted under `flext-zsa6b`. The implementation and consumer
+  qualification are tracked in `flext-j2k9d`.
 
 Measured on 2026-12-12: with host load about 58 (2.9 per CPU, ceiling 2.0) a
 `make tests TESTS=<one file>` in a lane waited in the admission queue with no
@@ -470,13 +470,11 @@ Decision:
    deadlines at start and arms no route budget. A light run that exceeds them
    is a defect of the test or verb, never a reason to queue it.
 
-Implementation: the slot queue is `Infra.gate_admission` in
-`flext-infra/src/flext_infra/config/infra.yaml`; the Make-prelude load wait is
-`make.admission` (with `overrides.<verb>`) in
-`flext-infra/src/flext_infra/config/codegen.yaml`. Neither
-declares a light-verb classification today: the implementation adds one
-declaration under `make.admission` (key to be declared), which
-`Infra.gate_admission` consumes, so both read the same typed declaration.
+Implementation: `make.admission.light_test_verb` names the verb accepting
+explicit selections. The Make prelude sets pool limits and forwards the
+pressure file without waiting. The gate owner reads the same typed verb
+and the parsed selection before admission. Empty selections retain global
+Testmon admission. Full and harness routes retain their own gates.
 
 ## Amendment 2026-12-12: a CI runner reads no pressure snapshot
 
