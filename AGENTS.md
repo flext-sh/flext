@@ -482,7 +482,7 @@ connectors. Every package follows one canonical Clean-Architecture shape built o
 flext/ # superproject: workspace manager + governance + docs ├── src/flext/ # root
 facade package (FlextRoot* facades + FlextRootCli) — AUTO-GENERATED facets ├── config/ #
 this repository's own deltas only (ADR-024); composition lives in .gitmodules ├──
-docs/architecture/adr/ # ADR-001..032 (011-013 absent) — architectural decisions (see
+docs/architecture/adr/ # ADR-001..039 (011-013 absent) — architectural decisions (see
 below) ├── Makefile + *.mk # root verb dispatcher (all work runs from here) ├──
 flext-core/ # foundation: c/t/p/m/u + r/e/x/h/d/s facades (every pkg depends on it) ├──
 flext-infra/ # build automation, codegen, enforcement (tooling; not a runtime dep) ├──
@@ -645,7 +645,9 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`lints`, `tests`, `tests-full`, `help`, `build`, and `clean`
+`lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
+`release-*` family (`release-plan`, `release-build`, `release-tag`,
+`release-version`, `release-publish`)
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
