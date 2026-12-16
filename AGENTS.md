@@ -232,8 +232,10 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   one subject per pull request; review is advisory where ADR-0038 declares zero
   approvals; the merged revision is then re-proven at its real entry point.
 - No lane waits for the host load to drop. Work proceeds on code, the smallest real
-  runtime proof and the lane's `check`/`upg` when sources change; the commit hook and
-  the required integration CI are the gate (engineering SOP §1 item 6). Heavy verbs
+  runtime proof and the lane's `check`/`upg` when sources change; the commit hook is
+  the gate and the required integration CI was retired by the operator's 2026-12-15
+  order (governance flag `disabled` in ai-hub, applied by `forge-governance`), kept
+  declared for the future (engineering SOP §1 item 6). Heavy verbs
   run in the background or a subagent, one at a time.
 - Fixes go to the root cause with correct CA/DI wiring and no duplicated code path;
   a fix already present on another unintegrated lane is cherry-picked (`-x`) instead
@@ -645,7 +647,8 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`lints`, `tests`, `tests-full`, `help`, `build`, and `clean`
+`lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
+`release-*` phases
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
 operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
@@ -959,7 +962,7 @@ CLI + pytest plugin, **never imported at runtime**.
     "External libraries belong only in C,T,P,M,U, and exports must be prefixed by
     functionality rather than by library, for example git_, refactor_, workspace_").
     Only `c/t/p/m/u` implementation modules name or import a library
-    (rope, griffe, networkx, jinja2, ast-grep). Every outward surface (protocols, `u`
+    (rope, griffe, networkx, jinja2). Every outward surface (protocols, `u`
     methods, model fields, `t` aliases, CLI options) carries a capability name
     prefixed by functionality (`git_`, `refactor_`, `workspace_`; for example
     `p.Infra.WorkspaceSnapshot`), never `rope_*`, `Rope*`, `griffe_*` or another
@@ -1678,7 +1681,8 @@ Overall average: **60-90% token reduction** on common development operations.
   libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
   interfaces, and decouple instead of patching around a problem (no gambiarra).
 - Follow the current operator's division of work and the canonical coordination
-  rules. The commit hook and the required integration CI are the gate; runtime
+  rules. The commit hook is the gate (the required integration CI was retired by the
+  operator's 2026-12-15 order and stays declared for the future); runtime
   proof at the real entry point still precedes closure.
   Heavy operations follow their owning tools' admission and the validation cycle;
   independent reads and documentation work may continue while they run.
