@@ -6,11 +6,11 @@
    is declared at the slow tier from measurement; a budget is never raised to hide a
    regression.
 3. **PR readiness**: complete the operator-approved cycle in the root
-   [Build & Test contract](../../../../AGENTS.md#build--test), with converged and
+   Build & Test contract (`AGENTS.md#build--test`), with converged and
    green `make check`, real public runtime proof and green `make tests`. An explicitly
    required `make tests-full` covers the complete applicable population and preserves
    Testmon; report any harness gate that did not run as NOT EXECUTED.
-4. Follow the [Rig and Lane Contract](../../../../AGENTS.md#rig-and-lane-contract)
+4. Follow the Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`)
    for landing authority and method. Revalidate after incorporating the latest
    integration tip and prove the merged revision at its real entry point. Keep
    authorized WIP published during execution.
@@ -18,7 +18,7 @@
    evidence capture; `make check` and `make tests` remain their native quality gates.
 6. **Contracts**: `docs/guides/wip-session-workflow.md` and `docs/worktrees.md` in
    `ai-hub` own the full lifecycle and placement rules.
-   [ADR-037](../../../../docs/architecture/adr/037-single-check-gate.md) owns the
-   public Make surface; [ADR-038](../../../../docs/architecture/adr/038-reproducible-setup-runtime.md)
+   ADR-037 (`docs/architecture/adr/037-single-check-gate.md`) owns the
+   public Make surface; ADR-038 (`docs/architecture/adr/038-reproducible-setup-runtime.md`)
    owns locked setup and candidate/runtime identity. CI check is verify-only; local
    convergence is not evidence that the integrated or installed bytes were tested.

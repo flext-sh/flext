@@ -231,8 +231,12 @@ only while the pytester plugin is active.
   invocation owns analysis and publication; historical declaration bytes used
   only to authenticate an interrupted cutover never become publication effects.
 
-  1. **The deprecated-signature window is the standard route to zero compatibility
-    code without breakage.** Operator order 2026-10-24 (verbatim): "toda a assinatura
+  1. **Deprecation scope.** The FLEXT CLI/API service migration follows
+     [ADR-019 item 5](019-service-contract-ports-operations.md#decision)
+     (`operator-order-2026-12-16-flext-cli-api-atomic`). Its cutover is atomic,
+     with no marked transition. The following window applies outside that scope.
+
+     Operator order 2026-10-24 (verbatim): "toda a assinatura
     antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
     exterminamos o código antigo (isso tem que incluir os projetos externos mais
     tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
@@ -1110,10 +1114,9 @@ CA/DI.
    command, route or option list of their own. The adapters are the ones
    [ADR-019 Decision](019-service-contract-ports-operations.md#decision) item 5 owns:
    `cli.run(source)` and `cli.entry(source)` for the CLI, `web.application(source)`
-   and `web.serve(source, request)` for HTTP. They are not implemented yet; today the
-   only derived CLI entry is `FlextCli.service_routes(service_type, provide=...)`,
-   whose replacement and marked transition follow ADR-019 item 5 and the one-week
-   rule of [Decision 7](#decision-7) item 1.
+   and `web.serve(source, request)` for HTTP. These are target contracts. Check
+   the installed facade before use. A replacement for `FlextCli.service_routes`
+   follows the atomic migration in [Decision 7](#decision-7) item 1.
 3. ~~**Listing level.** Operation names and summaries are read by decoding the service
    class, without importing the service. Measured in ai-hub: 96 service classes and
    386 public functions in 23 ms, with 0 modules imported. Importing the same classes

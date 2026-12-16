@@ -1,8 +1,9 @@
 ---
 name: flext-context-routing
-description: >
-  Route FLEXT repositories through global execution skills and the branch-matched local
-  flext-law domain delta after flext-core dependency detection. USE FOR: routing, context, flext-law. DO NOT USE FOR: upstream governance.
+description: >-
+  Determine whether the current checkout requires FLEXT law.
+  USE FOR: selecting branch-matched guidance for an internal FLEXT workspace or consumer.
+  DO NOT USE FOR: imposing FLEXT rules on upstream forks or unrelated projects.
 license: MIT
 metadata:
   version: "1.0"
@@ -10,8 +11,8 @@ metadata:
 
 # FLEXT Context Routing
 
-This is the sole always-loaded local FLEXT surface. It selects the exact branch-matched
-FLEXT law without duplicating universal execution governance.
+Global installation makes this router available to all enabled agents. Select
+FLEXT law only after checking the project association and dependency below.
 
 ## Required composition
 

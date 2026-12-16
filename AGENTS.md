@@ -1104,8 +1104,10 @@ CLI + pytest plugin, **never imported at runtime**.
     hooks, scenario data); `examples/`, `scripts/` and every other Python folder follow
     the `src/` rules exactly.
 
-  - **Deprecated-signature window: the standard route to zero compatibility code
-    without breaking anything** (operator order 2026-10-24, tracker memory
+  - **CLI/API service migration.** Apply [ADR-019 item 5](docs/architecture/adr/019-service-contract-ports-operations.md#decision)
+    across FLEXT consumers. This migration has no deprecation window.
+
+  - **Deprecated-signature window outside that migration** (tracker memory
     `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or
     renamed public signature stays as a thin pass-through to the new owner, marked
     with stdlib `warnings.deprecated` (`compat: <old> -> <new owner>; fix: <rewire>`).
@@ -1275,8 +1277,8 @@ CLI + pytest plugin, **never imported at runtime**.
   a generated projection, not an owned stub.
 - **No compat surface:** no shims, legacy branches, dual old+new paths, loose helpers,
   or suppression (`# type: ignore`/`# noqa`) without documented justification. A
-  public signature that still has consumers goes through the deprecated-signature
-  window above. Everything else superseded is removed in the same cycle.
+  public signature follows the scope of [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+  Remove everything else superseded in the same cycle.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with

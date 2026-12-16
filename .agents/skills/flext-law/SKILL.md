@@ -1,8 +1,9 @@
 ---
 name: flext-law
-description:
-  Apply the FLEXT-only architecture, workspace, generation, import, and fleet delta over
-  canonical global execution governance.
+description: >-
+  Apply the matching FLEXT architecture and delivery contracts.
+  USE FOR: internal FLEXT projects, including workspace members and standalone consumers selected by flext-context-routing.
+  DO NOT USE FOR: upstream forks, unrelated projects or universal governance.
 ---
 
 # FLEXT Law
@@ -23,19 +24,22 @@ rule. See the root `AGENTS.md` "Lint-Rule Change Freeze" block (operator order
 
 ## Composition
 
-Architecture decisions are recorded under `docs/architecture/adr/`; the ADR records
-there are the durable rationale this law enforces.
+Resolve project paths below from the matching FLEXT checkout. Architecture
+decisions live under `docs/architecture/adr/`.
 
-This repository is the sole owner of the skill named `flext-law`. AI Hub projects it but
-does not author it. Generic conduct, lane safety, evidence, Make-command selection, and
-completion gates remain owned by:
+This repository owns the branch-matched source of `flext-law`. The delivery
+contract for `ai-hub skills` is global installation on every enabled agent.
+Apply this skill only to internal FLEXT projects as selected by
+`flext-context-routing`. Use the matching FLEXT revision for references and
+never edit an installed copy. Generic conduct, lane safety, evidence,
+Make-command selection and completion gates remain owned by:
 
 - `~/.agents/AGENTS.md`
 - `~/.agents/skills/project-wide/shell/make-check/SKILL.md`
 - `~/.agents/skills/agent-wide/verification/verification-loop/SKILL.md`
 
 Read those skills and root `AGENTS.md`; this file adds only FLEXT domain law.
-[ADR-001](../../../docs/architecture/adr/001-railway-oriented-programming.md#decision)
+ADR-001 (`docs/architecture/adr/001-railway-oriented-programming.md#decision`)
 owns the FLEXT application of the global error-handling law: API propagation,
 service/CLI handling and Core's public logging methods. Apply its CLI/daemon
 severity, recovery and provider-qualification contract; neither a warning label
@@ -73,7 +77,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
   external inputs, `config` owns validated derivation, `base` owns reusable foundations,
   `services` orchestrate use cases, `api` is the sole composition root, and `cli` is a
   thin transport adapter when the project declares a CLI. Do not create competing
-  long-name or alias layers. [ADR-005 §2](../../../docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict)
+  long-name or alias layers. ADR-005 §2 (`docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict`)
   owns the narrow acyclic layer-zero helper allowance; it never admits a dependency
   from config/settings into their own `c/t/p/m/u` families.
 - Facade boundary (ADR-028; law text in root `AGENTS.md` "Facade boundary"): external
@@ -92,8 +96,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
   models with `_models/pydantic.py` (19); this skill restates none of them. Each of
   Decisions 15–19 and the examples clause of 9 quotes its 2026-10-25 operator order
   verbatim with its tracker key.
-- Semantic family shape follows [ADR-014 §1](../../../docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
-  and [ADR-018 nested projection](../../../docs/architecture/adr/018-generator-declarations.md#nested-facade-projection).
+- Semantic family shape follows ADR-014 §1 (`docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership`)
+  and ADR-018 nested projection (`docs/architecture/adr/018-generator-declarations.md#nested-facade-projection`).
   ADR-014's 2026-10-23 amendment supersedes the flat, one-level numbered-part and
   mixin prescription. The five private families retain `base.py`; meaningful domain
   facades compose their owned subclasses or subfacades recursively by MRO, not by
@@ -104,7 +108,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
   candidate and publisher through `make mod`. This is the target contract, not
   evidence that fleet migration or runtime validation is complete.
   Core's lazy bootstrap follows
-  [ADR-014's bootstrap specialization](../../../docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#core-lazy-bootstrap):
+  ADR-014's bootstrap specialization (`docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#core-lazy-bootstrap`):
   consolidate numbered implementations at the existing public owner without
   introducing a self-dependent generated child initializer.
 - Dependencies cross use-case boundaries through `p` protocols and are provided
@@ -121,7 +125,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
   `operator-order-2026-10-25-facades-rfc-extensions-metadata-only` and
   `operator-order-2026-10-25-dialects-never-know-each-other`).
 - Source-derived model and service protocols follow
-  [ADR-018's protocol contract](../../../docs/architecture/adr/018-generator-declarations.md#model-and-service-protocol-projection).
+  ADR-018's protocol contract (`docs/architecture/adr/018-generator-declarations.md#model-and-service-protocol-projection`).
   That owner defines module correspondence, complete Python-consumer migration,
   native semantic discovery and pilot acceptance. Apply its 2026-10-28 amendment
   before the older model-mirror retirement plan; the separate SDK/local-stub ban
@@ -133,12 +137,18 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - Each package has one thin `api.py` MRO facade and one simple generated root
   `__init__.py` with automatic lazy public exports. Custom import routers, eager
   alternatives, compatibility aliases, and duplicate facades are forbidden.
-- One active slice completes the root [Build & Test cycle](../../../AGENTS.md#build--test)
+- One active slice completes the root Build & Test cycle (`AGENTS.md#build--test`)
   in every affected repository, including real runtime and qualified integration,
   before another slice starts. Fix every red gate at its owner. Keep authorized
   WIP published on its lane and PR while executing; publication does not establish
   readiness or completion (ADR-029; root `AGENTS.md` contract item 9).
-- A removed or renamed public signature that still has consumers follows the
+- For a CLI/API service change, follow ADR-019 items 4–5 (`docs/architecture/adr/019-service-contract-ports-operations.md#decision`)
+  and ADR-028 Decision 20 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20`).
+  Trace the subcommand and API call to one service handler and its injected ports.
+  Update the owning docs, ADR, memory and Bead before code and at each step.
+  Record every consumer moved, the removal of the old path in the same phase and
+  the real CLI/API results on each synchronized integration tip before advancing.
+- Outside that migration, a removed or renamed public signature with consumers follows the
   deprecated-signature window (ADR-028 Decision 7; tracker memory
   `operator-ruling-2026-10-24-deprecated-signature-window`). It stays a marked
   pass-through to its new owner for at most one week after landing, every use is
@@ -150,8 +160,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
   preserve domain aliases and native collection semantics rather than restoring
   removed wrappers. Acceptance still requires real runtime and the full gates.
 - Lazy-init re-export (generated `__init__.py`, PEP 562) follows
-  [ADR-018](../../../docs/architecture/adr/018-generator-declarations.md#decision)
-  and [ADR-028 Decision 10](../../../docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
+  ADR-018 (`docs/architecture/adr/018-generator-declarations.md#decision`)
+  and ADR-028 Decision 10 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10`).
   ADR-018's 2026-09-20 decision supersedes the former filename-to-letter table,
   `ALIAS_NAMES` existence list and fixed upstream-provider prescription. A letter
   belongs to the module declaring it in explicit `__all__`; the initializer
@@ -165,7 +175,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
   generated lazy surface, with the symbol in that package's `__all__`. These
   declarations govern generation; they do not attest completed runtime convergence.
 - A deferred facade part is a plain stand-in class with no metaclass and no fallback
-  ([ADR-018 stand-in composition law](../../../docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14)):
+  (ADR-018 stand-in composition law (`docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14`)):
   it composes with any metaclass, its members and bases are resolved from the code
   at run time, a member the code does not bind fails, and a part a stand-in cannot
   represent is rejected at generation and corrected at its source.
@@ -189,10 +199,10 @@ missing projections authorize a concrete-model typing exception or protocol shim
 ## Runtime and language floor
 
 Analyzer environment selection follows
-[ADR-003, Decision 5](../../../docs/architecture/adr/003-workspace-tooling-hub-distribution.md#5-analyzers-use-the-environment-owned-by-the-checkout-topology).
+ADR-003, Decision 5 (`docs/architecture/adr/003-workspace-tooling-hub-distribution.md#5-analyzers-use-the-environment-owned-by-the-checkout-topology`).
 For MRO/Pydantic static/runtime divergence, use the canonical
 `pydantic-development` diagnosis procedure and
-[the FLEXT consumer guide](../../../docs/guides/using-pydantic.md#static-and-runtime-typing-evidence).
+the FLEXT consumer guide (`docs/guides/using-pydantic.md#static-and-runtime-typing-evidence`).
 The bounded 2026-10-28 approval is tracked by `flext-itpd1.13.11`; it does not
 authorize any additional frozen rule, severity or scope change.
 
@@ -225,10 +235,10 @@ authorize any additional frozen rule, severity or scope change.
 ## Sources, generation, and commands
 
 **One pipeline is the only correction route**
-([ADR-028 Decision 18 item 2](../../../docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18),
+(ADR-028 Decision 18 item 2 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18`),
 operator orders 2026-11-02; epic `flext-lqfqo`). Declaration generation, check and
 semantic refactoring share one pipeline and one rule set. Public command selection
-follows [ADR-037](../../../docs/architecture/adr/037-single-check-gate.md): local
+follows ADR-037 (`docs/architecture/adr/037-single-check-gate.md`): local
 `make check` converges generation, repair and formatting, then runs gates; CI check
 is verify-only. `make mod` owns semantic refactoring. The import law (Decision 10)
 is the bind stage and always runs. The work cycle is:
@@ -240,13 +250,13 @@ is the bind stage and always runs. The work cycle is:
 3. For an admitted semantic refactoring, use root `make mod` with the required
    `LAWS` or `RULES` selection declared by `make help`; do not add mod to the
    ordinary check cycle.
-4. Apply the root [Build & Test cycle](../../../AGENTS.md#build--test): no-change projection,
+4. Apply the root Build & Test cycle (`AGENTS.md#build--test`): no-change projection,
    real public runtime and tests for the affected repositories. Keep the fresh
    import and model-construction behavior required by the active acceptance.
 5. Commit by explicit paths and record the bead evidence.
 
 The 2026-11-01 operator correction in
-[ADR-018](../../../docs/architecture/adr/018-generator-declarations.md#nested-facade-projection)
+ADR-018 (`docs/architecture/adr/018-generator-declarations.md#nested-facade-projection`)
 supersedes earlier Rope-only generation requirements. The declaration-projection
 phase within local `make check` uses the existing typed AST inventory, with no Rope
 project, source movement, consumer rewrite or semantic convergence loop. That phase
@@ -262,15 +272,15 @@ Make-only requirements in this law, the session router and parent instructions:
 native-bootstrap diagnosis, real runtime, semantic refactoring and applicable gates
 use the existing public `flext-infra` CLI; Make integration is last. This is not
 a project-wide CLI relaxation or permission to invoke private workers or raw tools.
-The [execution-context contract](../../../flext-infra/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c)
+The execution-context contract (`flext-infra/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c`)
 owns the task's approved provisioning boundary and documentation-before-code
 sequence. Implementation approval is separate from this documentation slice,
 which executes no runtime, gates or distribution and proves no runtime readiness.
 Universal rules and skills remain authored in `~/agents/`, not installed projections.
 
 The approved native-bootstrap target and local/CI installation modes follow
-[ADR-038](../../../docs/architecture/adr/038-reproducible-setup-runtime.md) and the
-root [Build & Test contract](../../../AGENTS.md#build--test); implementation and
+ADR-038 (`docs/architecture/adr/038-reproducible-setup-runtime.md`) and the
+root Build & Test contract (`AGENTS.md#build--test`); implementation and
 rollout still require their own acceptance. Locks follow
 ADR-030 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`,
 superseding the earlier root-only lock decision): member `uv.lock` and `mise.lock`
@@ -324,7 +334,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   requests the existing complete phase only at the operator's request under
   ADR-037; `make check CHECK_PHASE=complete` remains supported. Follow the
   operator-approved validation and delivery cycle in the root
-  [Build & Test contract](../../../AGENTS.md#build--test); adopt other lanes' work with
+  Build & Test contract (`AGENTS.md#build--test`); adopt other lanes' work with
   `git cherry-pick -x`. Repository-owned product commands remain
   explicit extensions. Former subverbs are absorbed into their operation owner,
   never retained as aliases or a second pipeline.
@@ -334,7 +344,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   executes the complete applicable population once, without a preliminary incremental
   run, and records it in Testmon under the incremental environment. The 2026-11-19
   amendment supersedes the earlier no-Testmon instruction;
-  [ADR-029](../../../docs/architecture/adr/029-always-working-one-complete-cycle.md)
+  ADR-029 (`docs/architecture/adr/029-always-working-one-complete-cycle.md`)
   owns the current selection, recording and configured deadline contracts. No
   file/full compatibility aliases are added.
   The 2026-10-26 operator order requires global Ruff, Pyrefly and pytest evidence
@@ -470,7 +480,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
 
 ## Tracker: central Beads via direnv
 
-- The [Rig and Lane Contract](../../../AGENTS.md#rig-and-lane-contract) owns
+- The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
   tracker operations. Its Beads provider inherits the checkout environment and
   resolves the endpoint from the city's published state.
 - Every `bd` invocation runs inside the rig checkout environment
