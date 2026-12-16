@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- docs(codemod): isolate planning state across analysis passes (#919)
+- chore(infra): retain the integrated submodule revision (#918)
 - docs(admission): document light-context ticket restoration (#921)
 - chore(workspace): advance 28 integrated member gitlinks (#923)
 - build: project targeted upgrades and external consumers from Infra (#917)
