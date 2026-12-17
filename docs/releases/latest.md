@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- perf(constants): own the pytest exit-code surface without importing pytest (sfy14
+  slice) (#933)
 - docs(sop): require a Bead only where the tracker is available (#931)
 - chore(release): v0.12.8 (#930)
 - chore(wip): close flext-f3h4q without changes — codemod plan tolerates the empty
