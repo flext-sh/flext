@@ -1,16 +1,8 @@
-# Release v0.12.8
-
-<!-- TOC START -->
-
-- [Scope](#scope)
-- [Projects impacted](#projects-impacted)
-- [Pull requests since last release](#pull-requests-since-last-release)
-
-<!-- TOC END -->
+# Release v0.12.9
 
 ## Scope
 
-- Release version: 0.12.8
+- Release version: 0.12.9
 - Projects packaged: 33
 
 ## Projects impacted
@@ -51,6 +43,8 @@
 
 ## Pull requests since last release
 
+- docs(sop): require a Bead only where the tracker is available (#931)
+- chore(release): v0.12.8 (#930)
 - chore(wip): close flext-f3h4q without changes — codemod plan tolerates the empty
   ast-grep catalog and authenticates native rope rule ids; member and root checks green
   (#929)
