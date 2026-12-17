@@ -1475,6 +1475,8 @@ anti-patterns.
 
 Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
 
+<!-- rtk-instructions v2 -->
+
 ## Preferências e fatos aprendidos
 
 **Always prefix commands with `rtk`**. If RTK has a dedicated filter, it uses it. If
@@ -1713,4 +1715,3 @@ Overall average: **60-90% token reduction** on common development operations.
   maintained lane; a pushed preservation branch is not integration. Retire
   references only after fresh ancestry proof and explicit retirement authorization.
   Never create, apply blindly, clear, or drop stashes to hide WIP.
-
