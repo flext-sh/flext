@@ -237,14 +237,14 @@ only while the pytester plugin is active.
      with no marked transition. The following window applies outside that scope.
 
      Operator order 2026-10-24 (verbatim): "toda a assinatura
-     antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
-     exterminamos o código antigo (isso tem que incluir os projetos externos mais
-     tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
-     DE CÓDIGO ANTIGO DE COMPATIBILIDADE E SEM QUEBRAR O PROJETO" (tracker memory
-     `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or renamed
-     public signature stays as a thin pass-through to its new owner, marked with the
-     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
-     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
+    antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
+    exterminamos o código antigo (isso tem que incluir os projetos externos mais
+    tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
+    DE CÓDIGO ANTIGO DE COMPATIBILIDADE E SEM QUEBRAR O PROJETO" (tracker memory
+    `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or renamed
+    public signature stays as a thin pass-through to its new owner, marked with the
+    stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
+    rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
 
      The marked declaration does not fail CI. Every remaining use of it does: type
      checkers report deprecated use as an error, and that report is the census. The

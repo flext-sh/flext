@@ -1,14 +1,5 @@
 # RTK (Rust Token Killer) - comandos otimizados
 
-<!-- TOC START -->
-
-- [RTK (Rust Token Killer) - Token-Optimized Commands](#rtk-rust-token-killer-token-optimized-commands)
-  - [Golden Rule](#golden-rule)
-  - [RTK Commands by Workflow](#rtk-commands-by-workflow)
-  - [Token Savings Overview](#token-savings-overview)
-
-<!-- TOC END -->
-
 Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
 
 <!-- rtk-instructions v2 -->
@@ -163,3 +154,11 @@ rtk init --global       # Add RTK to ~/.claude/CLAUDE.md
 Overall average: **60-90% token reduction** on common development operations.
 
 <!-- /rtk-instructions -->
+
+[decision-15]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15
+[decision-16]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16
+[decision-17]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17
+[decision-18]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18
+[decision-9]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-9
+[workspace-analysis]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#workspace-snapshot-and-analysis-engine
+
