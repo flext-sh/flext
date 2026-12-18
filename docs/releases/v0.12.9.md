@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(wip): flext-udurb merge da tip e pin do membro flext-infra (#937)
 - chore(wip): close flext-f3h4q without changes — PR flext-sh/flext#929 merged into
   0.12.0-dev; codemod rope-only election delivered and member check green (#936)
 - chore(workspace): pin fleet gitlinks to integration tips (#934)
