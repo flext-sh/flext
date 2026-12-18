@@ -498,6 +498,17 @@ Decision:
    snapshot, without an exception traceback. An expired snapshot keeps the same
    warning; a malformed one still fails loud naming its path.
 
+## Amendment 2026-12-17: suite verbs get 2 CPUs
+
+Operator rule 2026-12-17: the suite verbs `tests`, `tests-full` and `tests-harness`
+get 2 CPUs (`make.admission.overrides.<verb>.max_processes: 2`) so a project's
+declared parallel-workers runs xdist with `-n 2`; every other verb keeps 1. Two
+admitted runs x 2 CPUs = 4 = `execution_budget.max_parallel`, which the load
+refuses to exceed (`require_admitted_runs_inside_budget`). The suite runner caps
+every declared ceiling, absolute or `cpu_fraction`, by the process CPU count the
+prelude exports (`PYTHON_CPU_COUNT`): a project declaring 1 runs `-n 0`, one
+declaring 2 or more runs `-n 2`.
+
 Status: decided; implementation in `flext-infra`.
 
 ## Consequences
