@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- chore(wip): close flext-f3h4q without changes — PR flext-sh/flext#929 merged into
+  0.12.0-dev; codemod rope-only election delivered and member check green (#936)
 - chore(workspace): pin fleet gitlinks to integration tips (#934)
 - perf(constants): own the pytest exit-code surface without importing pytest (sfy14
   slice) (#933)
