@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(workspace): pin fleet gitlinks to integration tips (#934)
 - perf(constants): own the pytest exit-code surface without importing pytest (sfy14
   slice) (#933)
 - docs(sop): require a Bead only where the tracker is available (#931)
