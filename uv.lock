@@ -811,7 +811,7 @@ wheels = [
 
 [[package]]
 name = "flext"
-version = "0.12.5"
+version = "0.12.8"
 source = { editable = "." }
 dependencies = [
     { name = "flext-cli" },
@@ -1379,7 +1379,7 @@ dev = [
 
 [[package]]
 name = "flext-core"
-version = "0.12.7"
+version = "0.12.11"
 source = { editable = "flext-core" }
 dependencies = [
     { name = "annotated-types" },
@@ -1974,7 +1974,7 @@ dev = [
 
 [[package]]
 name = "flext-infra"
-version = "0.12.18"
+version = "0.12.16"
 source = { editable = "flext-infra" }
 dependencies = [
     { name = "defusedxml" },
