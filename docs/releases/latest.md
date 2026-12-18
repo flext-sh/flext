@@ -1,8 +1,8 @@
-# Release v0.12.6
+# Release v0.12.8
 
 ## Scope
 
-- Release version: 0.12.6
+- Release version: 0.12.8
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,12 @@
 
 ## Pull requests since last release
 
+- chore(wip): close flext-f3h4q without changes — codemod plan tolerates the empty
+  ast-grep catalog and authenticates native rope rule ids; member and root checks green
+  (#929)
+- chore(release): v0.12.7 (#928)
+- chore(workspace): converge integrated fleet pins and pending docs (#927)
+- chore(release): v0.12.6 (#922)
 - chore(tests): adopt the integrated Docker lifecycle fix (#926)
 - chore(cli): align the CLI submodule with integration (#920)
 - fix(infra): retain the integrated build toolchain revision (#925)
