@@ -8,7 +8,7 @@
 - [Connect configuration to domain models](#connect-configuration-to-domain-models)
 - [Public exports manifest](#public-exports-manifest)
 - [Documentation configuration](#documentation-configuration)
-  - [Build API documentation with ProperDocs and mkdocstrings](#build-api-documentation-with-properdocs-and-mkdocstrings)
+    - [Build API documentation with ProperDocs and mkdocstrings](#build-api-documentation-with-properdocs-and-mkdocstrings)
 - [Apply and validate](#apply-and-validate)
 - [Related guides](#related-guides)
 
