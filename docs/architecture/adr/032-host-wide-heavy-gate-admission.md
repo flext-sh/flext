@@ -337,7 +337,10 @@ budget is armed only after admission, so queue time never counts against it.
 A waiter that is not admitted within `execution_budget.admission_wait_seconds`
 (typed configuration, overridable through the configuration layer) fails with a
 typed `TimeoutError` naming the load, the limit and the holders (operator
-decision 2026-12-10). The load ceiling is `load_per_cpu_ceiling` 2.0 per host
+decision 2026-12-10).
+
+*Superseded (kept as history): the wait timeout - see
+[Amendment 2026-12-18](#amendment-2026-12-18-the-queue-has-no-deadline-and-one-ticket-per-lane).* The load ceiling is `load_per_cpu_ceiling` 2.0 per host
 CPU, and the queue lives in `gate-admission/v<schema>/` under the location above.
 Light work continues while a heavy verb waits. The full-form scope above is
 unchanged; the cgroup run limits were already retired on 2026-12-08 (see the
@@ -500,6 +503,31 @@ Decision:
 
 Status: decided; implementation in `flext-infra`.
 
+## Amendment 2026-12-18: the queue has no deadline and one ticket per lane
+
+Operator order 2026-12-18: always obey the queue in background, at most one
+queued process per lane of any route, and the timeout only after admission.
+Measured: the wait was armed before admission and expired at 900 s while the
+ticket was still queued (seen in `ai-hub-wip-aihub-4fni3` and in other lanes'
+`make tests`), so queue time was treated as run time - exactly what the
+2026-12-10 amendment said it must not be.
+
+Decision:
+
+1. A waiter has no queue deadline. It keeps its FIFO position, renews its
+   liveness and is admitted when a slot frees; only the admitted run is bounded
+   by its route budget, armed at admission.
+   `execution_budget.admission_wait_seconds` and
+   `gate_admission.interactive.admission_wait_seconds` are removed: keeping them
+   would be dead configuration.
+2. One queued ticket per lane: a second enqueue from the same repository while
+   any live ticket exists - whatever the gate or class - is refused at once,
+   naming the live ticket. The capacity classes and their FIFOs are unchanged.
+3. Waiters keep reporting their position and holders while queued; that message
+   is diagnostic, not a limit.
+
+Status: decided; implementation in `flext-infra`.
+
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of
@@ -509,10 +537,8 @@ Status: decided; implementation in `flext-infra`.
   does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
   the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
   keep their interactive FIFO slot and only skip the host-load wait). The wait is
-  visible and names the holders; past `execution_budget.admission_wait_seconds` it
-  fails with a typed
-  `TimeoutError` (operator decision 2026-12-10, see
-  [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
+  visible, names the holders and has no deadline; the run budget arms at admission
+  ([Amendment 2026-12-18](#amendment-2026-12-18-the-queue-has-no-deadline-and-one-ticket-per-lane)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
   suites. The stale `~/.gc/gate-slots` files belong to Gas City and are not
   part of this contract.
