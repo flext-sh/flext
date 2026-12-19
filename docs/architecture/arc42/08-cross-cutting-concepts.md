@@ -7,7 +7,7 @@
 - [8.2 Strict Typing](#82-strict-typing)
 - [8.3 Configuration and Settings SSOT](#83-configuration-and-settings-ssot)
 - [8.4 MRO Composition](#84-mro-composition)
-  - [8.4.1 Facade Decomposition](#841-facade-decomposition)
+    - [8.4.1 Facade Decomposition](#841-facade-decomposition)
 - [8.5 Pydantic 2-way Boundary](#85-pydantic-2-way-boundary)
 - [8.6 Enforcement as Data](#86-enforcement-as-data)
 - [8.7 Continuous Green](#87-continuous-green)
@@ -24,13 +24,13 @@ package.
 ## Table of Contents
 
 - [8. Cross-cutting Concepts](#8-cross-cutting-concepts)
-  - [8.1 Result Railway](#81-result-railway)
-  - [8.2 Strict Typing](#82-strict-typing)
-  - [8.3 Configuration and Settings SSOT](#83-configuration-and-settings-ssot)
-  - [8.4 MRO Composition](#84-mro-composition)
-  - [8.5 Pydantic 2-way Boundary](#85-pydantic-2-way-boundary)
-  - [8.6 Enforcement as Data](#86-enforcement-as-data)
-  - [8.7 Continuous Green](#87-continuous-green)
+    - [8.1 Result Railway](#81-result-railway)
+    - [8.2 Strict Typing](#82-strict-typing)
+    - [8.3 Configuration and Settings SSOT](#83-configuration-and-settings-ssot)
+    - [8.4 MRO Composition](#84-mro-composition)
+    - [8.5 Pydantic 2-way Boundary](#85-pydantic-2-way-boundary)
+    - [8.6 Enforcement as Data](#86-enforcement-as-data)
+    - [8.7 Continuous Green](#87-continuous-green)
 
 ## 8.1 Result Railway
 
