@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- docs: mark the ast-grep codemod catalog as superseded and amend the admission ADR
+  (#943)
 - chore(wip): flext-juqqx work-in-progress save (#940)
 - chore(wip): flext-udurb merge da tip e pin do membro flext-infra (#937)
 - chore(wip): close flext-f3h4q without changes — PR flext-sh/flext#929 merged into
