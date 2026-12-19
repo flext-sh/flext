@@ -10,17 +10,17 @@ work_item: flext-ro6mj.1
 <!-- TOC START -->
 
 - [Verdict](#verdict)
-  - [Active resumption — 2026-09-15T02:06:56Z](#active-resumption-2026-09-15t020656z)
-  - [Current handoff — 2026-09-14T22:57:00Z](#current-handoff-2026-09-14t225700z)
-  - [Earlier audit, retained with corrections](#earlier-audit-retained-with-corrections)
-  - [Authority and requested behavior](#authority-and-requested-behavior)
-  - [Requirement-to-evidence assessment](#requirement-to-evidence-assessment)
-  - [Deep critique of execution](#deep-critique-of-execution)
-  - [Retain these sound choices](#retain-these-sound-choices)
-  - [Implementation cursor and source map](#implementation-cursor-and-source-map)
-  - [Native evidence ledger for this handoff only](#native-evidence-ledger-for-this-handoff-only)
-  - [Ordered resumption contract](#ordered-resumption-contract)
-  - [Publication receipts](#publication-receipts)
+    - [Active resumption — 2026-09-15T02:06:56Z](#active-resumption-2026-09-15t020656z)
+    - [Current handoff — 2026-09-14T22:57:00Z](#current-handoff-2026-09-14t225700z)
+    - [Earlier audit, retained with corrections](#earlier-audit-retained-with-corrections)
+    - [Authority and requested behavior](#authority-and-requested-behavior)
+    - [Requirement-to-evidence assessment](#requirement-to-evidence-assessment)
+    - [Deep critique of execution](#deep-critique-of-execution)
+    - [Retain these sound choices](#retain-these-sound-choices)
+    - [Implementation cursor and source map](#implementation-cursor-and-source-map)
+    - [Native evidence ledger for this handoff only](#native-evidence-ledger-for-this-handoff-only)
+    - [Ordered resumption contract](#ordered-resumption-contract)
+    - [Publication receipts](#publication-receipts)
 
 <!-- TOC END -->
 
