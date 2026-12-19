@@ -14,11 +14,14 @@
 
 The single versioned FLEXT plan. It absorbs the old FLEXT plans, handoffs and roadmap
 prose; [docs/roadmap/index.md](roadmap/index.md) now points here. Beads is the execution
-truth and this plan only records what remains and the order to do it.
+truth where the tracker is available (otherwise the pull request,
+[Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md))
+and this plan only records what remains and the order to do it.
 
 ## Sources of truth
 
-- Execution state: Gas City Beads, read and written through `ai-hub wip`.
+- Execution state: Gas City Beads, read and written through `ai-hub wip` where the
+  tracker is available; otherwise the pull request.
 - Law: `AGENTS.md`, `.agents/skills/flext-law/SKILL.md` and the global rules.
 - Technical decisions: the topic-owning ADR in `docs/architecture/adr/`.
 - Command surface: the root `Makefile` verbs (ADR-037).
