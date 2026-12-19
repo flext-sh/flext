@@ -8,7 +8,7 @@
 - [Authority](#authority)
 - [Owner Routing](#owner-routing)
 - [Declaration invariants (apply to every slice)](#declaration-invariants-apply-to-every-slice)
-  - [ADR-028 Decision Map](#adr-028-decision-map)
+    - [ADR-028 Decision Map](#adr-028-decision-map)
 - [Engineering Conformance Review](#engineering-conformance-review)
 - [Execution Contract](#execution-contract)
 - [Universal test contract (P0)](#universal-test-contract-p0)
