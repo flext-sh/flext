@@ -43,10 +43,13 @@ state kept in their separate owners:
    then the nearest member scope. These route and enforce ADRs; a conflict is repaired
    at the lower instruction owner unless higher operator/global law requires stricter
    behavior.
-5. Beads own the active work's scope, owner, dependencies, status, and evidence; they do
-   not redefine accepted architecture.
+5. Where the tracker is selected and available, Beads own the active work's scope,
+   owner, dependencies, status, and evidence; they do not redefine accepted
+   architecture.
 6. Supporting documentation and generated projections consume the owners above. Beads is
-   the execution truth; a generated `TODO.md` projection, where present, is updated
+   the execution truth where the tracker is selected and available; without one, the pull
+   request carries that state
+   ([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)); a generated `TODO.md` projection, where present, is updated
    through its owner, never by hand.
 
 When a higher source changes reality, update the affected lower sources in the same
@@ -137,6 +140,10 @@ not this checklist. Record decisions and evidence in the active Bead.
 | Runtime and fixed point   | Qualify integration and release through the [root validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test), with real public consumers, behavioral tests and every applicable lint/type/rule/build/docs gate. Expected config values come from typed SSOT, not frozen literals. That cycle owns operation order, source-owned convergence and renewed evidence after integration. Affected migrations must leave the unchanged candidate at a fixed point.                                                   |
 
 ## Execution Contract
+
+Every Bead step below applies where the tracker is selected and available; without one,
+the pull request carries the claim, evidence and blockers
+([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)).
 
 - Use the workspace Beads database for the root and every member project. Only an
   independent project owns a separate tracker.

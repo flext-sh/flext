@@ -1,8 +1,15 @@
 # Preferências e fatos aprendidos
 
+<!-- TOC START -->
+
+- [Learned User Preferences](#learned-user-preferences)
+  - [Learned Workspace Facts](#learned-workspace-facts)
+
+<!-- TOC END -->
+
 Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
 
-### Learned User Preferences
+## Learned User Preferences
 
 - Nothing is simplified: every request, rule, refactoring and execution is carried out
   whole (tracker key `operator-order-2026-11-13-no-simplified-interpretation`).
