@@ -88,11 +88,11 @@ See [Python docstring standards](docstrings/PEP257-GOOGLE-RUFF.md).
 
 ## Module documentation
 
-Every maintained module has one ficha in the document that owns it: the package
-README or `docs/guides/<module>.md` of the repository that owns the module. The
-superproject index links to the member ficha; it never copies it.
+Every maintained module has one module card in the document that owns it: the
+package README or `docs/guides/<module>.md` of the repository that owns the module.
+The superproject index links to the member card; it never copies it.
 
-A ficha states, in this order:
+A module card states, in this order:
 
 | Field | Meaning |
 | --- | --- |
@@ -105,11 +105,12 @@ A ficha states, in this order:
 | Decision | The ADR that originated it, linked. |
 | Code | The canonical path and `file:line` where the module starts. |
 
-Facts are extracted from the code, never copied by hand: names, entry points, paths
-and counts come from the tree or their typed owner. Generated pages are projections;
-edit the generator, never the output. A module removed loses its ficha in the same
-change. Rules and decisions are cited by code, with the legend kept in the index. The
-ficha explains the module, not an incident: no dates, beads or stories.
+Facts come from the code or their typed owner, never copied by hand: names, entry
+points, paths and counts. Generated pages are projections owned by
+[Writable owners](#writable-owners); edit the generator, never the output. A module
+removed loses its card in the same change. Rules and decisions are cited by their
+code (for example `R-PY`); the index keeps the legend mapping each code to its rule.
+The card explains the module, not an incident: no dates, beads or stories.
 
 ## Generation and validation
 
