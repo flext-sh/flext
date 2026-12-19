@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(workspace): align lane with integration (no content change) (#942)
 - docs: mark the ast-grep codemod catalog as superseded and amend the admission ADR
   (#943)
 - chore(wip): flext-juqqx work-in-progress save (#940)
