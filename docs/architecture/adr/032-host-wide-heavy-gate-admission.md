@@ -1,6 +1,6 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
-<!-- Revision 2026-12-12.1; supersedes 2026-12-10.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-16.1; supersedes 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 > **Local agent execution (flext-mwwvj).** Run local commands through
 > `ai-hub run -- COMMAND [ARG...]`, including `ai-hub run -- make lints`.
@@ -475,6 +475,7 @@ explicit selections. The Make prelude sets pool limits and forwards the
 pressure file without waiting. The gate owner reads the same typed verb
 and the parsed selection before admission. Empty selections retain global
 Testmon admission. Full and harness routes retain their own gates.
+The light context restores any enclosing ticket on return or failure.
 
 ## Amendment 2026-12-12: a CI runner reads no pressure snapshot
 
