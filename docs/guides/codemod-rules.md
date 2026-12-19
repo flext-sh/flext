@@ -8,13 +8,13 @@
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
-  - [Production usage and method visibility](#production-usage-and-method-visibility)
-  - [Derivation caches](#derivation-caches)
+    - [Production usage and method visibility](#production-usage-and-method-visibility)
+    - [Derivation caches](#derivation-caches)
 - [ast-grep rules](#ast-grep-rules)
-  - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
-  - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
-  - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
-  - [One rule per law](#one-rule-per-law)
+    - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
+    - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
+    - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
+    - [One rule per law](#one-rule-per-law)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -63,11 +63,11 @@ family imports remain forbidden. Family declarations composing upstream same-let
 facades follow ADR-028 Decision 10; they are not layer-zero self-imports.
 Generation and native-scan agreement require runtime validation after source changes.
 
-| Layer                             | ast-grep rules                                                                                | Text rules                                              |
-| --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Universal (every project)         | `flext-infra/src/flext_infra/config/rules/ast-grep/` (`sgconfig.yml` with `scope: universal`) | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
-| Runtime (consumers of a provider) | an installed package's `sgconfig.yml` with `scope: runtime`                                   | none                                                    |
-| Project overlay                   | `<repo>/config/rules/ast-grep/sgconfig.yml`                                                   | `<repo>/config/rules/mod/sed.yaml`                      |
+| Layer                             | ast-grep rules                                                                                                                                                                                                                                                                                                  | Text rules                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Universal (every project)         | ~~`flext-infra/src/flext_infra/config/rules/ast-grep/` (`sgconfig.yml` with `scope: universal`)~~ **superseded**: the ast-grep codemod catalog was exterminated ([flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890)); the law lives in the Rope import law and the governance catalog | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
+| Runtime (consumers of a provider) | ~~an installed package's `sgconfig.yml` with `scope: runtime`~~ **superseded** (same extermination)                                                                                                                                                                                                             | none                                                    |
+| Project overlay                   | ~~`<repo>/config/rules/ast-grep/sgconfig.yml`~~ **superseded** (same extermination)                                                                                                                                                                                                                             | `<repo>/config/rules/mod/sed.yaml`                      |
 
 The engine composes the providers in that order:
 `flext_infra/_utilities/codemod_rules.py`, `codemod_rule_plan`. Rule ids are unique across
@@ -240,7 +240,10 @@ project fact a catalog rule needs is a computed fact utility (`own-package`,
 `runtime-alias`, `package-published-import`, `compose-module`, ...) that the rule references
 through `matches:`, or a computed fact selector bound through `scope`. Catalog
 fixtures resolve those identities through
-`config/rules/ast-grep/fixture-utils/`, which only the fixture stage reads. A native
+`config/rules/ast-grep/fixture-utils/` (superseded: the ast-grep catalog was
+exterminated, [flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890);
+the fixture identities now live with their Rope owners), which only the fixture stage
+reads. A native
 rule that still reports an actionable finding after the rule stage fails `make mod`.
 
 The deep-import law has one rewrite rule, `rewire-deep-import-to-package`: a
@@ -334,8 +337,10 @@ and their orphaned imports are pruned automatically.
 
 A rule file holds one or more YAML documents (`---`). Each is standard ast-grep
 (`id`, `language`, `severity`, `message`, `files`, `rule`, `constraints`, `utils`
-references through `matches:`, `transform`, `fix`). Shared guards live in
-`config/rules/ast-grep/utils/`.
+references through `matches:`, `transform`, `fix`). Shared guards lived in
+`config/rules/ast-grep/utils/` (superseded: the ast-grep catalog was exterminated,
+[flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890); the
+guards now belong to their generated Rope document owners).
 
 The engine reads these `metadata` keys, declared in
 `flext-infra/src/flext_infra/_constants/refactor.py` (`CODEMOD_RULE_*`):
@@ -623,6 +628,8 @@ Without a proved admissible domain, preserve the original expression.
 
 **Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
 [membership rewrite](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/rules/ast-grep/rules/rewire-test-assert-compare.yml#L1-L40)
+(at that historical revision; the ast-grep catalog was later exterminated,
+[flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
 the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.

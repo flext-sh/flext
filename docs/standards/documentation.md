@@ -8,6 +8,7 @@
 - [Command and test examples](#command-and-test-examples)
 - [Authoring](#authoring)
 - [Docstrings](#docstrings)
+- [Module documentation](#module-documentation)
 - [Generation and validation](#generation-and-validation)
 - [Publication](#publication)
 
@@ -84,6 +85,32 @@ docstrings do not restate them. The typed Ruff configuration owns the exact enab
 ignored rules.
 
 See [Python docstring standards](docstrings/PEP257-GOOGLE-RUFF.md).
+
+## Module documentation
+
+Every maintained module has one module card in the document that owns it: the
+package README or `docs/guides/<module>.md` of the repository that owns the module.
+The superproject index links to the member card; it never copies it.
+
+A module card states, in this order:
+
+| Field | Meaning |
+| --- | --- |
+| What it is | One sentence naming the module boundary. |
+| What it does | The observable responsibilities, one bullet each. |
+| Owner | The rule, config or document that owns its behavior. |
+| Public contract | The entry points consumers may use: CLI verb, API, Make target, facade export. |
+| Dependencies | The ports it consumes, inward only. |
+| Consumers | Who calls it. |
+| Decision | The ADR that originated it, linked. |
+| Code | The canonical path and `file:line` where the module starts. |
+
+Facts come from the code or their typed owner, never copied by hand: names, entry
+points, paths and counts. Generated pages are projections owned by
+[Writable owners](#writable-owners); edit the generator, never the output. A module
+removed loses its card in the same change. Rules and decisions are cited by their
+code (for example `R-PY`); the index keeps the legend mapping each code to its rule.
+The card explains the module, not an incident: no dates, beads or stories.
 
 ## Generation and validation
 
