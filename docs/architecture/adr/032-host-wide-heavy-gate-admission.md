@@ -500,6 +500,36 @@ Decision:
 
 Status: decided; implementation in `flext-infra`.
 
+## Amendment 2026-12-18: the queue wait never fails; one lane holds one ticket
+
+The operator decided on 2026-12-18: a queued run obeys the FIFO queue until it
+is admitted; the typed timeout of a route starts only after admission, never
+while waiting. At most one entry per lane, whatever its gate, may be scheduled
+in the queue, and a background process obeys the same queue as any other run.
+
+Measured the same day: a `make tests` waiter queued at position 8 (13 in
+another run) of the batch class, capacity 1, behind other lanes, advanced to
+position 1 and was admitted with no `TimeoutError`.
+
+Decision:
+
+1. The admission wait has no deadline. A waiter is released only by admission
+   or by its own lease failure (reclaimed ticket, failed renewal); the
+   host-load and pressure waits of the earlier amendments still apply inside
+   its FIFO position. `execution_budget.admission_wait_seconds` and
+   `gate_admission.interactive.admission_wait_seconds` no longer expire a
+   waiter.
+2. A second live ticket for the same repository is refused at enqueue,
+   whatever the gates of the two tickets, naming the existing ticket.
+3. A process inherits an ancestor's ticket only while the ticket's owner is a
+   real ancestor of that process; a detached or background process enqueues
+   normally and obeys the queue.
+4. Every admitted heavy route carries a declared run budget, so a hung holder
+   is always expirable by the sweep.
+
+Status: decided; items 1-3 implemented in `flext-infra` (focused admission
+suite green, receipt `20261219T024346.085266Z`); item 4 is open.
+
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of
@@ -509,10 +539,9 @@ Status: decided; implementation in `flext-infra`.
   does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
   the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
   keep their interactive FIFO slot and only skip the host-load wait). The wait is
-  visible and names the holders; past `execution_budget.admission_wait_seconds` it
-  fails with a typed
-  `TimeoutError` (operator decision 2026-12-10, see
-  [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
+  visible, names the holders, and has no deadline
+  ([2026-12-18](#amendment-2026-12-18-the-queue-wait-never-fails-one-lane-holds-one-ticket)):
+  the route's own budget starts only after admission.
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
   suites. The stale `~/.gc/gate-slots` files belong to Gas City and are not
   part of this contract.
