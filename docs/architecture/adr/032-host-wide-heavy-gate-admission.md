@@ -500,6 +500,21 @@ Decision:
 
 Status: decided; implementation in `flext-infra`.
 
+## Amendment 2026-12-18: batch queue wait never fails, host FIFO and one queued process per lane
+
+Operator order (bead `flext-lat8r`). Measured: `make check` and `make tests` expired with "wait of 900s expired" before admission (capacity 1), while the admitted work costs about 8–30 s (check) and 6 s (lints).
+
+Decision:
+
+1. The queue wait never expires batch traffic. The route's budget starts only at admission (Decision 2 unchanged). Interactive hook traffic keeps its declared `interactive.admission_wait_seconds`, because a human waits for it.
+2. Batch waiters honor one host FIFO: a batch waiter never passes a waiter that arrived earlier, whatever that waiter's class. The blocked-head skip of the 2026-12-10 amendment stays, but only for workspace conflicts, never by class or weight.
+3. At most one queued process per lane, of any gate type: a second enqueue for the same resolved repository path is refused at once, naming the live ticket. This supersedes "same gate and same repository" of the 2026-12-10 amendment.
+4. The poll backs off while the reported state does not change (cap: `GATE_ADMISSION_POLL_BACKOFF_FACTOR` times `poll_seconds`), and a sweep re-parses a ticket only when its content changed (mtime and size). This lowers CPU and I/O per waiter without changing a decision.
+
+Consequences: a long queue no longer fails a run; the run waits. Deadline and holder expiry still reclaim hung or dead holders. Interactive traffic keeps its short deadline.
+
+Status: implemented under `flext-lat8r`; proof in the admission tests.
+
 ## Consequences
 
 - With the declared capacity, two lanes' `make check` runs queue instead of
