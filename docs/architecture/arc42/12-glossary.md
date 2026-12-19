@@ -17,10 +17,10 @@ Terms are defined once here; other documents link instead of redefining.
 ## Table of Contents
 
 - [12. Glossary](#12-glossary)
-  - [12.1 Structure Terms](#121-structure-terms)
-  - [12.2 Facade Aliases](#122-facade-aliases)
-  - [12.3 Runtime Terms](#123-runtime-terms)
-  - [12.4 Process Terms](#124-process-terms)
+    - [12.1 Structure Terms](#121-structure-terms)
+    - [12.2 Facade Aliases](#122-facade-aliases)
+    - [12.3 Runtime Terms](#123-runtime-terms)
+    - [12.4 Process Terms](#124-process-terms)
 
 ## 12.1 Structure Terms
 

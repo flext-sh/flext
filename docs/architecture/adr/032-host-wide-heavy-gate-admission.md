@@ -63,6 +63,7 @@
 - [Amendment 2026-12-12: light verbs never wait on host load](#amendment-2026-12-12-light-verbs-never-wait-on-host-load)
 - [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
+- [Amendment 2026-12-18: the queue is obeyed; the timeout bounds the admitted run](#amendment-2026-12-18-the-queue-is-obeyed-the-timeout-bounds-the-admitted-run)
 
 <!-- TOC END -->
 
@@ -537,8 +538,39 @@ Status: decided; implementation in `flext-infra`.
   does not, [2026-12-12](#amendment-2026-12-12-light-verbs-never-wait-on-host-load);
   the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)
   keep their interactive FIFO slot and only skip the host-load wait). The wait is
-  visible, names the holders and has no deadline; the run budget arms at admission
-  ([Amendment 2026-12-18](#amendment-2026-12-18-the-queue-has-no-deadline-and-one-ticket-per-lane)).
+  visible and names the holders. ~~Past `execution_budget.admission_wait_seconds` it
+  fails with a typed `TimeoutError`~~ (superseded by the
+  [2026-12-18 amendment](#amendment-2026-12-18-the-queue-is-obeyed-the-timeout-bounds-the-admitted-run):
+  a waiter has no wait deadline; the operator decision of 2026-12-10 is
+  [wait in a queue](#amendment-2026-12-10-wait-in-a-queue-never-refuse)).
 - Gas City's push-gate semaphore stays a separate owner for Gas City's own Go
   suites. The stale `~/.gc/gate-slots` files belong to Gas City and are not
   part of this contract.
+
+## Amendment 2026-12-18: the queue is obeyed; the timeout bounds the admitted run
+
+Operator decision, 2026-12-18. It supersedes the 900 s (batch) and 600 s
+(interactive) admission wait of the 2026-12-10 amendment.
+
+Decision:
+
+1. A waiter has no wait deadline. A queued ticket obeys its class FIFO, the
+   class capacity and the workspace conflicts until it is admitted. It never
+   fails because it waited.
+2. The timeout belongs to the admitted execution: the route's own budget is
+   armed at admission (`deadline_at = admitted_at + budget_seconds + grace`) and
+   is the only expiry a route runs under. The process supervisor stops the owned
+   children when it expires.
+3. One ticket per lane: a second enqueue of the same gate and repository while a
+   live ticket exists is refused at once, naming that ticket.
+4. `execution_budget.admission_wait_seconds` and
+   `gate_admission.interactive.admission_wait_seconds` are removed from the
+   configuration; nothing reads them.
+
+Rationale: the wait is not work, and a waiter that gives up only re-queues,
+repeating the same contention while its caller loses its place. A live owner is
+already bounded by its lease and budget (the 2026-12-11 amendment); a dead owner
+frees its slot at once. Background processes therefore always obey the queue
+instead of racing a timer.
+
+Status: decided; implementation in `flext-infra` (`FlextInfraUtilitiesGateAdmission`).
