@@ -58,7 +58,7 @@ flext-meltano (SSOT, W0):
 
 - `_models/declarative_tap.py` CREATE: `m.Meltano.StreamSpec` (name, json_schema,
   primary_keys, replication_key)
-  - `m.Meltano.TapSpec` (tap_name, config_jsonschema, streams).
+    - `m.Meltano.TapSpec` (tap_name, config_jsonschema, streams).
 - `_protocols/singer.py` MODIFY: add `p.Meltano.RecordFetcher`
   (`fetch(stream_name, config)->r[Sequence[JsonMapping]]`).
 - `services/declarative_tap.py` CREATE: singer_sdk builder — from `TapSpec` +
@@ -94,7 +94,7 @@ Target src ~3276 -> ~600 LOC (net approx -2600). Tests refactored to real consol
   negative LOC. Commit per slice.
 - W2 Skills + ADR: new skill `flext-singer-dbt-pattern`; update ADRs; new ADR for
   consumer architecture
-  - import boundaries.
+    - import boundaries.
 - W3 Fan out to the other 12 projects (each own commit), fixing the fleet-wide flat-CLI
   bug
-  - divergent console entries.
+    - divergent console entries.

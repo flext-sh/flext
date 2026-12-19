@@ -3,7 +3,7 @@
 <!-- TOC START -->
 
 - [Learned User Preferences](#learned-user-preferences)
-  - [Learned Workspace Facts](#learned-workspace-facts)
+    - [Learned Workspace Facts](#learned-workspace-facts)
 
 <!-- TOC END -->
 
