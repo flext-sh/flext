@@ -192,7 +192,7 @@ class TestsPublicResultContract:
 ## Declarative public contracts
 
 The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
-generator; `u.Tests.param` and `u.Tests.raises` expose native pytest functions
+generator; `u.Tests.param` and `pytest.raises` expose native pytest functions
 through their shared owner. There is no per-project wrapper, dispatch table or
 new declarative language. `tm` remains the assertion owner.
 
@@ -206,7 +206,7 @@ together and different lifecycle conditions in separate tests.
 | ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
 | Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
 | Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
-| Exceptions                                 | `u.Tests.raises`                                | Assert the documented category and public detail; do not catch every exception |
+| Exceptions                                 | `pytest.raises`                                | Assert the documented category and public detail; do not catch every exception |
 | Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |
 | Filesystem scenarios                       | `fixture_tree`, `tf`, `tmp_path`                | Real isolated files; no private state injection                                |
 | CLI observation                            | `u.Tests.cli_in_process`                        | Observe exit/result, stdout/stderr and documented effects                      |
