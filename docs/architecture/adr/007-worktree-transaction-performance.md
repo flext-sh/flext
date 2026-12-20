@@ -4,11 +4,11 @@
 
 - [Context](#context)
 - [Decision](#decision)
-    - [1. Transaction wrapper stages run in parallel when independent](#1-transaction-wrapper-stages-run-in-parallel-when-independent)
-    - [2. Large machine-readable output bypasses Rich styling](#2-large-machine-readable-output-bypasses-rich-styling)
-    - [3. Future optimizations must be evidence-driven and non-breaking](#3-future-optimizations-must-be-evidence-driven-and-non-breaking)
-    - [4. No optimization may bypass gates or suppress diagnostics](#4-no-optimization-may-bypass-gates-or-suppress-diagnostics)
-    - [5. Generated-artifact linting is a single batched stage, not per template](#5-generated-artifact-linting-is-a-single-batched-stage-not-per-template)
+  - [1. Transaction wrapper stages run in parallel when independent](#1-transaction-wrapper-stages-run-in-parallel-when-independent)
+  - [2. Large machine-readable output bypasses Rich styling](#2-large-machine-readable-output-bypasses-rich-styling)
+  - [3. Future optimizations must be evidence-driven and non-breaking](#3-future-optimizations-must-be-evidence-driven-and-non-breaking)
+  - [4. No optimization may bypass gates or suppress diagnostics](#4-no-optimization-may-bypass-gates-or-suppress-diagnostics)
+  - [5. Generated-artifact linting is a single batched stage, not per template](#5-generated-artifact-linting-is-a-single-batched-stage-not-per-template)
 - [Consequences](#consequences)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
