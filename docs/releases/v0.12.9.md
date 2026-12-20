@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
+  (#947)
 - docs(adr-032): one CPU per admitted run (#946)
 - chore(wip): flext-v1b8f work-in-progress save (#939)
 - chore(wip): flext-xhagm work-in-progress save (#944)
