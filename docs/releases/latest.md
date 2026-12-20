@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs: converge FLEXT documentation projections to their owners (flext-c5uhy) (#948)
 - docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
   (#947)
 - docs(adr-032): one CPU per admitted run (#946)
