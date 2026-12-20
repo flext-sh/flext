@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(adr-032): one CPU per admitted run (#946)
 - chore(wip): flext-v1b8f work-in-progress save (#939)
 - chore(wip): flext-xhagm work-in-progress save (#944)
 - chore(workspace): align lane with integration (no content change) (#942)
