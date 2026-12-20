@@ -273,7 +273,7 @@ this rule bounds when any verb may start and what each verb may use.
 - **Owner:** the generated Makefile prelude (`templates/project/base/Makefile.j2`,
   section `host admission`), configured once in `make.admission` of
   `flext-infra` `src/flext_infra/config/codegen.yaml`:
-  `host_load_gate`, `max_processes` (2) and `overrides` per declared public
+  `host_load_gate`, `max_processes` (1) and `overrides` per declared public
   verb. Key replacement (operator decision 2026-12-10, implementation pending in
   `flext-bz6n1`): `load_per_cpu_ceiling` (2.0 per host CPU) replaces
   `max_load5` (20); `refusal_guidance` is retired; memory is bounded by
@@ -390,8 +390,8 @@ with the bounded `interactive.admission_wait_seconds`. Batch routes count only
 batch holders against `capacity` (1), and a batch route run under the marker
 fails loud instead of taking an interactive slot. The configuration load
 refuses any declaration where `(capacity + interactive.capacity)` times the
-CPUs one admitted Make run receives (`make.admission.max_processes`, 2) exceeds
-`execution_budget.max_parallel` (4): `(1 + 1) x 2 = 4`.
+CPUs one admitted Make run receives (`make.admission.max_processes`, 1) exceeds
+`execution_budget.max_parallel` (4): `(1 + 1) x 1 = 2`, within 4.
 
 ## Amendment 2026-12-12: documentation-only changes skip the tests route
 
@@ -546,3 +546,12 @@ frees its slot at once. Background processes therefore always obey the queue
 instead of racing a timer.
 
 Status: decided; implementation in `flext-infra` (`FlextInfraUtilitiesGateAdmission`).
+
+## Amendment 2026-12-20: one CPU per admitted run
+
+The operator confirmed on 2026-12-20 the 2026-12-13 rule: each admitted Make run
+receives one CPU (`make.admission.max_processes: 1` in flext-infra
+`src/flext_infra/config/codegen.yaml`), including `tests`, `tests-full` and
+`tests-harness`. The 2026-12-17 proposal of two CPUs for those verbs is not
+adopted. The budget check above therefore reads `(1 + 1) x 1 = 2`, within
+`execution_budget.max_parallel` (4).
