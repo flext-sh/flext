@@ -1,12 +1,13 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-20.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
 - [Status](#status)
 - [Context](#context)
 - [Decision](#decision)
+- [Amendment 2026-12-20: Projection Freshness in Hook and CI](#amendment-2026-12-20-projection-freshness-in-hook-and-ci)
 - [Consequences](#consequences)
 
 <!-- TOC END -->
@@ -22,6 +23,11 @@ Amended 2026-11-29 (operator): expose the existing complete check phase through
 Amended 2026-12-10 (operator, `operator-order-2026-12-10-receipt-per-tree`,
 answer "Sim, recibo por árvore"): the receipt is recorded by `ai-hub wip save`
 and is bound to the exact tree it commits (items 2-3).
+
+Amended 2026-12-20 (operator, answer "sim, e tem que ser padronizado para todos
+os projetos e flext-infra"): the commit hook and CI fail on a stale projection
+through a read-only freshness check
+([Amendment 2026-12-20](#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
 ## Context
 
@@ -84,6 +90,30 @@ including gitlinks, before asserting equality. A later successful documentation
 build can qualify a documentation-only merge difference; it does not make an
 earlier test run evidence for another tree. Keep each receipt's command, selected
 population, environment and conclusion attached to its own revision.
+
+## Amendment 2026-12-20: Projection Freshness in Hook and CI
+
+1. The commit hook (pre-commit stage) and CI run a read-only
+   projection-freshness check in every check phase. flext-infra renders every
+   projection it owns for the invoked repository through codegen's own render
+   path, the conform generator in check mode (the same plan and normalized view
+   as publication, without effects), and compares it with the tree. The
+   committed lock freshness check (ADR-030) stays in the same read-only
+   prerequisite. Any difference fails loudly and names the drifting paths.
+   There is no separate tool and no per-project value.
+2. Convergence (generation, repairs and formatting) stays local in `make check`
+   (items 2-3); CI and the commit hook still converge nothing. A failed
+   freshness check is remedied by a local `make check` (or `make upg` for locks)
+   and committing the result.
+3. Consumers receive the gate through the generated Makefile, hook and CI on
+   `make setup` or `make upg`; no project is edited by hand.
+4. Rationale: a projection rendered by an older flext-infra (for example
+   0.12.11) was regenerated only by a full local `make check`, so stale
+   projections landed unnoticed through the hook and CI.
+5. Consumers: flext-infra, workspace `check` route
+   (flext-sh/flext-infra `src/flext_infra/services/cli_routes_workspace.py`);
+   ai-hub `ai-hub wip`, whose `wip save` runs the commit hook and therefore the
+   same check.
 
 ## Consequences
 
