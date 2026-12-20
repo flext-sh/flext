@@ -26,10 +26,10 @@
 > `db1a24e1a7cd756108bb7eab30418d5217e8e1ef`, retirou o wrapper
 > `systemd-run --user` e seus parâmetros `MemoryMax`/`CPUQuota` do dono
 > do Make. O
-> [contrato de execução](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/docs/guides/execution-context.md#L3262-L3274)
+> [contrato de execução](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#L3262-L3274)
 > registra a orientação do operador de 08/12/2026 e preserva a admissão
 > pela fila. O
-> [template atual](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
+> [template atual](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
 > mantém a recusa por carga das formas pesadas selecionadas (superseded on
 > 2026-12-10 by the "wait in a queue" decision; implementation pending in
 > `flext-bz6n1`) e
@@ -64,6 +64,7 @@
 - [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
 - [Amendment 2026-12-18: the queue is obeyed; the timeout bounds the admitted run](#amendment-2026-12-18-the-queue-is-obeyed-the-timeout-bounds-the-admitted-run)
+- [Amendment 2026-12-20: one CPU per admitted run](#amendment-2026-12-20-one-cpu-per-admitted-run)
 
 <!-- TOC END -->
 

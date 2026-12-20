@@ -9,14 +9,14 @@
 <!-- TOC START -->
 
 - [1. Estado vigente e próxima ação](#1-estado-vigente-e-proxima-acao)
-    - [Atualização das tips de integração](#atualizacao-das-tips-de-integracao)
-    - [Workspace e coordenação](#workspace-e-coordenacao)
-    - [2. Falhas operacionais e reparos causais](#2-falhas-operacionais-e-reparos-causais)
-    - [3. Ordem de execução até o fechamento](#3-ordem-de-execucao-ate-o-fechamento)
-    - [4. Plano, Beads e fontes](#4-plano-beads-e-fontes)
-    - [5. Crítica da execução e correções de método](#5-critica-da-execucao-e-correcoes-de-metodo)
-    - [6. Reconciliação de S0–S8](#6-reconciliacao-de-s0s8)
-    - [7. Contribuições históricas e adjudicação pendente](#7-contribuicoes-historicas-e-adjudicacao-pendente)
+  - [Atualização das tips de integração](#atualizacao-das-tips-de-integracao)
+  - [Workspace e coordenação](#workspace-e-coordenacao)
+  - [2. Falhas operacionais e reparos causais](#2-falhas-operacionais-e-reparos-causais)
+  - [3. Ordem de execução até o fechamento](#3-ordem-de-execucao-ate-o-fechamento)
+  - [4. Plano, Beads e fontes](#4-plano-beads-e-fontes)
+  - [5. Crítica da execução e correções de método](#5-critica-da-execucao-e-correcoes-de-metodo)
+  - [6. Reconciliação de S0–S8](#6-reconciliacao-de-s0s8)
+  - [7. Contribuições históricas e adjudicação pendente](#7-contribuicoes-historicas-e-adjudicacao-pendente)
 
 <!-- TOC END -->
 
