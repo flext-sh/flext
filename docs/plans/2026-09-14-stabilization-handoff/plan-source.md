@@ -9,16 +9,16 @@
 
 - [Atualização de autoridade (2026-09-14)](#atualizacao-de-autoridade-2026-09-14)
 - [FLEXT 0.12.0 estável — execução contínua até o pouso (causa raiz, extermínio)](#flext-0120-estavel-execucao-continua-ate-o-pouso-causa-raiz-exterminio)
-    - [Contexto](#contexto)
+  - [Contexto](#contexto)
 - [727). Execução contínua até o fim: cada fatia termina com verbos canônicos + commit](#727-execucao-continua-ate-o-fim-cada-fatia-termina-com-verbos-canonicos-commit)
-    - [Decisões do operador em vigor](#decisoes-do-operador-em-vigor)
-    - [Estado medido (14/09 ~16:20Z)](#estado-medido-1409-1620z)
-    - [Progresso 14/09 ~17:05Z (lane)](#progresso-1409-1705z-lane)
-    - [Progresso 14/09 ~17:45Z — PAUSA (handoff)](#progresso-1409-1745z-pausa-handoff)
-    - [Ciclo de cada fatia (sem exceção)](#ciclo-de-cada-fatia-sem-excecao)
-    - [Fatias](#fatias)
-    - [Verificação final](#verificacao-final)
-    - [Status 2026-09-20 (contribuição ZCode — ordem do operador: estabilizar esta lane)](#status-2026-09-20-contribuicao-zcode-ordem-do-operador-estabilizar-esta-lane)
+  - [Decisões do operador em vigor](#decisoes-do-operador-em-vigor)
+  - [Estado medido (14/09 ~16:20Z)](#estado-medido-1409-1620z)
+  - [Progresso 14/09 ~17:05Z (lane)](#progresso-1409-1705z-lane)
+  - [Progresso 14/09 ~17:45Z — PAUSA (handoff)](#progresso-1409-1745z-pausa-handoff)
+  - [Ciclo de cada fatia (sem exceção)](#ciclo-de-cada-fatia-sem-excecao)
+  - [Fatias](#fatias)
+  - [Verificação final](#verificacao-final)
+  - [Status 2026-09-20 (contribuição ZCode — ordem do operador: estabilizar esta lane)](#status-2026-09-20-contribuicao-zcode-ordem-do-operador-estabilizar-esta-lane)
 
 <!-- TOC END -->
 

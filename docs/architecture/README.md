@@ -4,9 +4,9 @@
 
 - [Canonical Documents](#canonical-documents)
 - [Code Communities](#code-communities)
-    - [Purpose](#purpose)
-    - [Regeneration and Publication](#regeneration-and-publication)
-    - [See Also](#see-also)
+  - [Purpose](#purpose)
+  - [Regeneration and Publication](#regeneration-and-publication)
+  - [See Also](#see-also)
 - [Interpretation Rule](#interpretation-rule)
 
 <!-- TOC END -->
