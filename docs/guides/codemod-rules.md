@@ -8,13 +8,13 @@
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
-    - [Production usage and method visibility](#production-usage-and-method-visibility)
-    - [Derivation caches](#derivation-caches)
+  - [Production usage and method visibility](#production-usage-and-method-visibility)
+  - [Derivation caches](#derivation-caches)
 - [ast-grep rules](#ast-grep-rules)
-    - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
-    - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
-    - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
-    - [One rule per law](#one-rule-per-law)
+  - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
+  - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
+  - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
+  - [One rule per law](#one-rule-per-law)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -627,7 +627,7 @@ whereas rewriting `A in B.__mro__` as `issubclass(B, A)` reverses the operand or
 Without a proved admissible domain, preserve the original expression.
 
 **Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
-[membership rewrite](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/rules/ast-grep/rules/rewire-test-assert-compare.yml#L1-L40)
+membership rewrite at `a5ac14bf` (`rewire-test-assert-compare.yml`)
 (at that historical revision; the ast-grep catalog was later exterminated,
 [flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
@@ -635,7 +635,7 @@ the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
 
-The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
+The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
 also expects different lazy and eager event sequences for the original assertion
 and the rewritten call. Python evaluates an
 [assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)

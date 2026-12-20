@@ -12,9 +12,9 @@
 - [Method Replacement Table](#method-replacement-table)
 - [Removed Concepts](#removed-concepts)
 - [Taxonomy Migration Checklists](#taxonomy-migration-checklists)
-    - [Tests](#tests)
-    - [Examples](#examples)
-    - [Scripts](#scripts)
+  - [Tests](#tests)
+  - [Examples](#examples)
+  - [Scripts](#scripts)
 - [Done Criteria](#done-criteria)
 
 <!-- TOC END -->

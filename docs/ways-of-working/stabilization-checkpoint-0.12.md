@@ -5,7 +5,7 @@
 <!-- TOC START -->
 
 - [Current authoritative decisions](#current-authoritative-decisions)
-    - [ADR-028 Decision Links](#adr-028-decision-links)
+  - [ADR-028 Decision Links](#adr-028-decision-links)
 - [(a) Canonical cycle](#a-canonical-cycle)
 - [(b) Central Beads contract](#b-central-beads-contract)
 - [(c) Integration](#c-integration)

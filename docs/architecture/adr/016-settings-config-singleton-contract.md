@@ -4,8 +4,8 @@
 
 - [Status](#status)
 - [Context](#context)
-    - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
-    - [Performance and SSOT debt](#performance-and-ssot-debt)
+  - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
+  - [Performance and SSOT debt](#performance-and-ssot-debt)
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
