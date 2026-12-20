@@ -466,6 +466,8 @@ post-render cleanup is pending removal, not implementation proof.
 local token `N`, either phase first converges generation, repairs and formatting.
 The CI token `Y` and commit-hook token `C` skip that private convergence. Hooks
 retain their own declared context guards.
+Both contexts still run the read-only projection-freshness check and fail on a
+stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
 `make check-full` explicitly selects the complete phase through the same native
 `check` owner and its ordinary `pre-check` and `post-check` hooks. Complete checking
@@ -550,7 +552,8 @@ The markdown standard lives once in `flext-infra/src/flext_infra/config/tooling.
   retired (ADR-025). The amended Bun
   project contract for distributed JavaScript tools does not change this formatter.
 - Local `make check` converges generation, repair and formatting before its selected
-  verification phase; CI and commit-hook contexts skip that convergence. Request
+  verification phase; CI and commit-hook contexts skip that convergence but fail
+  on a stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)). Request
   `make check-full` for projection and documentation validation outside the
   commit-hook context. Remaining authored prose, link and heading defects are
   corrected at their source; generated Markdown is corrected at its renderer,
