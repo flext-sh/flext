@@ -146,7 +146,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `unwrap()` re-raises the carried exception itself and preserves available
    `error`, `error_code` and `error_data` in a JSON exception note. Without a carried
    exception, it raises `RuntimeError`. This behavior is verified in
-   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/_result/behavior.py#L61-L73).
+   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_result/behavior.py#L61-L73).
    The container rejects duplicate, empty and reserved registrations.
 
 4. **Operations are the API.** An operation is a public `def` decorated with
@@ -323,7 +323,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 - Closure: this ADR moves to ACCEPTED with the merged SHAs and receipts of S1–S10.
 
 **Implementation census, 2026-12-13.** The inspected
-[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/api.py)
+[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/api.py)
 still constructs the shared `core` facade through `FlextCore.fetch_global()` at
 import. Its presence is an implementation gap against the explicit-composition
 target, not an exception for new services. Container test results alone do not

@@ -65,7 +65,7 @@ and CI could not tell a forgotten local step from a real defect.
    `tests-full`). Here `mod-full` is the internal admission label elected for
    public `make mod` without `RULES` or `LAWS`, not a public Make target.
    Preserve that distinction in examples; do not add a compatibility target.
-   The [owning Make template](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/templates/project/base/Makefile.j2)
+   The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
    validation → `make tests` → save (runs `make check` once and records the tree

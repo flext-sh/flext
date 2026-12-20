@@ -5,7 +5,7 @@
 - [Aliases](#aliases)
 - [Public capabilities](#public-capabilities)
 - [Imports and family composition](#imports-and-family-composition)
-    - [Strict composition standard](#strict-composition-standard)
+  - [Strict composition standard](#strict-composition-standard)
 - [Result flow](#result-flow)
 - [Settings](#settings)
 - [Configuration sources](#configuration-sources)
