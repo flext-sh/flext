@@ -1,8 +1,8 @@
-# Release v0.12.9
+# Release v0.12.10
 
 ## Scope
 
-- Release version: 0.12.9
+- Release version: 0.12.10
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(release): v0.12.9 (#932)
 - docs: converge FLEXT documentation projections to their owners (flext-c5uhy) (#948)
 - docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
   (#947)

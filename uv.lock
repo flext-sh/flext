@@ -811,7 +811,7 @@ wheels = [
 
 [[package]]
 name = "flext"
-version = "0.12.9"
+version = "0.12.10"
 source = { editable = "." }
 dependencies = [
     { name = "flext-cli" },
