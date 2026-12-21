@@ -1,8 +1,8 @@
-# Release v0.12.10
+# Release v0.12.11
 
 ## Scope
 
-- Release version: 0.12.10
+- Release version: 0.12.11
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +43,8 @@
 
 ## Pull requests since last release
 
+- chore(deps): update the flext-infra submodule (#961)
+- chore(release): v0.12.10 (#956)
 - chore(release): v0.12.9 (#932)
 - docs: converge FLEXT documentation projections to their owners (flext-c5uhy) (#948)
 - docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
