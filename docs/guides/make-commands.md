@@ -7,27 +7,27 @@
 - [Discover commands](#discover-commands)
 - [Architecture admission and acceptance](#architecture-admission-and-acceptance)
 - [Canonical workflow](#canonical-workflow)
-  - [Bootstrap and Member Lock Composition (ADR-030)](#bootstrap-and-member-lock-composition-adr-030)
-  - [Standard Lifecycle Sequence](#standard-lifecycle-sequence)
-  - [Submodule Initialization and Hook Dispatch](#submodule-initialization-and-hook-dispatch)
-  - [Release, Documentation, and Toolchain Contracts](#release-documentation-and-toolchain-contracts)
+    - [Bootstrap and Member Lock Composition (ADR-030)](#bootstrap-and-member-lock-composition-adr-030)
+    - [Standard Lifecycle Sequence](#standard-lifecycle-sequence)
+    - [Submodule Initialization and Hook Dispatch](#submodule-initialization-and-hook-dispatch)
+    - [Release, Documentation, and Toolchain Contracts](#release-documentation-and-toolchain-contracts)
 - [Operation ownership](#operation-ownership)
-  - [Public Verb Matrix](#public-verb-matrix)
-  - [Profiling and Semantic Publication Boundaries](#profiling-and-semantic-publication-boundaries)
-  - [Conformance, Environment, and Runtime Bindings](#conformance-environment-and-runtime-bindings)
+    - [Public Verb Matrix](#public-verb-matrix)
+    - [Profiling and Semantic Publication Boundaries](#profiling-and-semantic-publication-boundaries)
+    - [Conformance, Environment, and Runtime Bindings](#conformance-environment-and-runtime-bindings)
 - [Constants migration](#constants-migration)
 - [Verb single-pass contract](#verb-single-pass-contract)
-  - [Formatter and Repair Partitioning](#formatter-and-repair-partitioning)
-  - [Prerequisite and Full Check Execution](#prerequisite-and-full-check-execution)
-  - [Runtime Integrity and Report Receipts](#runtime-integrity-and-report-receipts)
+    - [Formatter and Repair Partitioning](#formatter-and-repair-partitioning)
+    - [Prerequisite and Full Check Execution](#prerequisite-and-full-check-execution)
+    - [Runtime Integrity and Report Receipts](#runtime-integrity-and-report-receipts)
 - [Markdown quality pipeline](#markdown-quality-pipeline)
 - [Test contract](#test-contract)
 - [Failure contract](#failure-contract)
 - [Scope and generation](#scope-and-generation)
-  - [Workspace vs. Member Scope Dispatch](#workspace-vs-member-scope-dispatch)
-  - [Scaffolding, Codemod Census, and Template Ownership](#scaffolding-codemod-census-and-template-ownership)
-  - [Convergence, Dirty Inputs, and Clean Rules](#convergence-dirty-inputs-and-clean-rules)
-  - [Worktree Registry](#worktree-registry)
+    - [Workspace vs. Member Scope Dispatch](#workspace-vs-member-scope-dispatch)
+    - [Scaffolding, Codemod Census, and Template Ownership](#scaffolding-codemod-census-and-template-ownership)
+    - [Convergence, Dirty Inputs, and Clean Rules](#convergence-dirty-inputs-and-clean-rules)
+    - [Worktree Registry](#worktree-registry)
 - [Related guides](#related-guides)
 
 <!-- TOC END -->
@@ -466,6 +466,8 @@ post-render cleanup is pending removal, not implementation proof.
 local token `N`, either phase first converges generation, repairs and formatting.
 The CI token `Y` and commit-hook token `C` skip that private convergence. Hooks
 retain their own declared context guards.
+Both contexts still run the read-only projection-freshness check and fail on a
+stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
 `make check-full` explicitly selects the complete phase through the same native
 `check` owner and its ordinary `pre-check` and `post-check` hooks. Complete checking
@@ -550,7 +552,8 @@ The markdown standard lives once in `flext-infra/src/flext_infra/config/tooling.
   retired (ADR-025). The amended Bun
   project contract for distributed JavaScript tools does not change this formatter.
 - Local `make check` converges generation, repair and formatting before its selected
-  verification phase; CI and commit-hook contexts skip that convergence. Request
+  verification phase; CI and commit-hook contexts skip that convergence but fail
+  on a stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)). Request
   `make check-full` for projection and documentation validation outside the
   commit-hook context. Remaining authored prose, link and heading defects are
   corrected at their source; generated Markdown is corrected at its renderer,
