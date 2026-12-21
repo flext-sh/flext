@@ -1,6 +1,6 @@
 # Engineering SOP — Pre-PR Readiness, Test Performance, and Test Quality
 
-<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-17.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -9,9 +9,9 @@
 - [2. PR readiness gate](#2-pr-readiness-gate)
 - [3. Test performance](#3-test-performance)
 - [4. Test quality and architecture](#4-test-quality-and-architecture)
-  - [4.1 Shallow-test pruning procedure](#41-shallow-test-pruning-procedure)
-  - [4.2 Implementation-detail protocol](#42-implementation-detail-protocol)
-  - [4.3 Assertion quality](#43-assertion-quality)
+    - [4.1 Shallow-test pruning procedure](#41-shallow-test-pruning-procedure)
+    - [4.2 Implementation-detail protocol](#42-implementation-detail-protocol)
+    - [4.3 Assertion quality](#43-assertion-quality)
 - [5. Pre-PR checklist](#5-pre-pr-checklist)
 - [6. Evidence contract](#6-evidence-contract)
 - [7. Roles, exceptions, and escalation](#7-roles-exceptions-and-escalation)
@@ -24,7 +24,8 @@ This SOP is the operational checklist a change passes before it becomes a pull r
 and again before it merges. It binds every lane in this workspace. It adds no rule that
 contradicts the root `AGENTS.md`, the owning ADR, or the operator's newest instruction;
 where they differ, those win. Normative terms: MUST and MUST NOT are mandatory; SHOULD
-is expected and a deviation needs a recorded reason on the active Bead.
+is expected and a deviation needs a recorded reason on the active Bead, or on the pull
+request when no tracker is available.
 
 ## Scope and authority
 
@@ -34,7 +35,11 @@ is expected and a deviation needs a recorded reason on the active Bead.
   topic-owning ADR, then root and member law, then the active Bead as execution state.
 - Execution authority: the canonical Make/CLI surface only. A broken verb is repaired at
   its owner and rerun through the same surface.
-- Beads is execution truth. A report, a commit, or a green local run is not delivery.
+- Beads is execution truth where the tracker is selected and available. Without one,
+  every Bead step in this SOP is carried by the pull request and nothing waits, blocks,
+  or fails for lack of a Bead
+  ([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)).
+  A report, a commit, or a green local run is not delivery.
 - One owner per rule. This SOP is the only pre-PR SOP; a second document restating it
   is a duplicate owner and is removed in favor of this one.
 
@@ -225,7 +230,8 @@ Repair protocol:
 Run in order from the workspace or worktree root. A lane never starts two heavy verbs at
 once; cross-lane concurrency is owned by the host admission queue.
 
-1. **Scope and lane.** One Bead claimed, lane declared, integration tip absorbed.
+1. **Scope and lane.** One Bead claimed where a tracker is available, lane declared,
+   integration tip absorbed.
 
     ```bash
     ai-hub run -- git fetch origin 0.12.0-dev

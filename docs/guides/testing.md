@@ -144,7 +144,7 @@ unchecked mapping, cast, or alternate model to satisfy the checker.
 ## Canonical execution
 
 **Strict collection and execution.** The
-[shared policy](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/tooling.yaml)
+[shared policy](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/tooling.yaml)
 requires pytest 9.1.1 or newer. Regenerate the managed pytest table with
 `make check` after adopting the producer. Confirm the resolved Infra revision,
 `--strict`, and the warning policy in the consumer before claiming adoption.
