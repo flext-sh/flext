@@ -11,26 +11,26 @@
 
 - [Context](#context)
 - [Decision](#decision)
-  - [Decision 1](#decision-1)
-  - [Decision 2](#decision-2)
-  - [Decision 3](#decision-3)
-  - [Decision 4](#decision-4)
-  - [Decision 5](#decision-5)
-  - [Decision 6](#decision-6)
-  - [Decision 7](#decision-7)
-  - [Decision 8](#decision-8)
-  - [Decision 9](#decision-9)
-  - [Decision 10](#decision-10)
-  - [Decision 11](#decision-11)
-  - [Decision 12](#decision-12)
-  - [Decision 13](#decision-13)
-  - [Decision 14](#decision-14)
-  - [Decision 15](#decision-15)
-  - [Decision 16](#decision-16)
-  - [Decision 17](#decision-17)
-  - [Decision 18](#decision-18)
-  - [Decision 19](#decision-19)
-  - [Decision 20](#decision-20)
+    - [Decision 1](#decision-1)
+    - [Decision 2](#decision-2)
+    - [Decision 3](#decision-3)
+    - [Decision 4](#decision-4)
+    - [Decision 5](#decision-5)
+    - [Decision 6](#decision-6)
+    - [Decision 7](#decision-7)
+    - [Decision 8](#decision-8)
+    - [Decision 9](#decision-9)
+    - [Decision 10](#decision-10)
+    - [Decision 11](#decision-11)
+    - [Decision 12](#decision-12)
+    - [Decision 13](#decision-13)
+    - [Decision 14](#decision-14)
+    - [Decision 15](#decision-15)
+    - [Decision 16](#decision-16)
+    - [Decision 17](#decision-17)
+    - [Decision 18](#decision-18)
+    - [Decision 19](#decision-19)
+    - [Decision 20](#decision-20)
 - [Bidirectional Traceability](#bidirectional-traceability)
 - [Definitions](#definitions)
 - [Enforcement](#enforcement)
@@ -237,14 +237,14 @@ only while the pytester plugin is active.
      with no marked transition. The following window applies outside that scope.
 
      Operator order 2026-10-24 (verbatim): "toda a assinatura
-    antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
-    exterminamos o código antigo (isso tem que incluir os projetos externos mais
-    tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
-    DE CÓDIGO ANTIGO DE COMPATIBILIDADE E SEM QUEBRAR O PROJETO" (tracker memory
-    `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or renamed
-    public signature stays as a thin pass-through to its new owner, marked with the
-    stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
-    rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
+     antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
+     exterminamos o código antigo (isso tem que incluir os projetos externos mais
+     tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
+     DE CÓDIGO ANTIGO DE COMPATIBILIDADE E SEM QUEBRAR O PROJETO" (tracker memory
+     `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or renamed
+     public signature stays as a thin pass-through to its new owner, marked with the
+     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
+     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
 
      The marked declaration does not fail CI. Every remaining use of it does: type
      checkers report deprecated use as an error, and that report is the census. The
