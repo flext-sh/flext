@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- chore(deps): reconcile FLEXT submodule references with integration (#962)
 - chore(deps): update the flext-infra submodule (#961)
 - chore(release): v0.12.10 (#956)
 - chore(release): v0.12.9 (#932)
