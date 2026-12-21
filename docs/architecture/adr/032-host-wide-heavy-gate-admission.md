@@ -245,16 +245,21 @@ unless `fail_fast` is set, and its default is false.
   explicit absence (CI runners, hosts without a host-budget owner) selects
   `capacity.normal`. A declared snapshot that is missing, malformed, unknown or
   older than `valid_seconds` stops the admission with its cause.~~ (Superseded
-  2026-12-10: a missing or expired snapshot never blocks and logs one warning
+  2026-12-10: a missing or expired snapshot alone never blocks and logs one warning
   per snapshot; a malformed snapshot still fails loud naming its path.
   Refined 2026-12-12: a CI runner has no host-budget owner, so the snapshot is
   not consulted there and its absence is no warning, see
   [a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot).)
-- ~~`high` and `critical` both select `capacity.high`.~~ (Superseded
-  2026-12-10: `high` and `critical`, like a load per host CPU above
-  `load_per_cpu_ceiling`, make the host hot, and a hot host admits no waiter of
-  either class until the load falls or the wait expires.) The host-budget
-  owner's critical-pressure spawn block applies before this queue is reached.
+- High and critical pressure hold batch work. The host-budget owner's
+  critical-pressure spawn block applies before the queue is reached.
+  Projected pre-commit hooks retain their [2026-12-12 exemption](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load).
+- When load per host CPU exceeds `load_per_cpu_ceiling`,
+  the first eligible batch ticket can start if **all admission classes are
+  idle** and the host-budget owner reports `normal` pressure. A reading is
+  current only when its age is between zero and `valid_seconds`, inclusive.
+  An absent, expired or future reading cannot authorize this start. Under
+  the queue lock, the first grant creates a holder before the next decision.
+  FIFO order, class capacity and workspace conflicts still apply.
 
 ## Host admission and run limits of every verb
 
@@ -333,7 +338,8 @@ The operator decided on 2026-12-10 ("Wait in a queue"; global rule
 `make tests` is exempt from the wait since the [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
 as are the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). It waits in the
 per-host admission queue, measures the load, polls with a visible message naming
-the load, the limit and the holders, and proceeds when the load drops. The run
+the load, the limit and the holders, and proceeds when the load drops or the
+[idle admission rule](#capacity-and-host-pressure) applies. The run
 stays within 2 vCPU and 8 GB with parallelism at most 4, and the verb's wall-time
 budget is armed only after admission, so queue time never counts against it.
 A waiter that is not admitted within `execution_budget.admission_wait_seconds`
@@ -496,7 +502,7 @@ Decision:
    The load ceiling still applies. An explicitly declared snapshot is read on
    any host.
 2. On any other host the snapshot belongs to the host-budget owner, so its
-   absence is unexpected: it never blocks and logs one diagnostic WARNING per
+   absence alone does not block admission. Log one diagnostic WARNING per
    snapshot, without an exception traceback. An expired snapshot keeps the same
    warning; a malformed one still fails loud naming its path.
 
