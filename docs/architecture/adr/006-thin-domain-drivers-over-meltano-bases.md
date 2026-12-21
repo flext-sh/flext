@@ -75,23 +75,23 @@ codegraph blast-radius on `connection_profile` ):
 
     singer = tap + target), all subclassing `FlextMeltanoServiceBase(s[t.JsonMapping])`:
 
-  - `FlextMeltanoDbtServiceBase` — `services/consumer_bases/dbt_service_base.py:32`;
+    - `FlextMeltanoDbtServiceBase` — `services/consumer_bases/dbt_service_base.py:32`;
 
-    abstract = `dbt_project_name` + `connection_profile` (`:61-69`); provides
+        abstract = `dbt_project_name` + `connection_profile` (`:61-69`); provides
 
-    `run_models/run_tests/compile_models/generate_docs/load_manifest/fetch_models/cli_main`.
+        `run_models/run_tests/compile_models/generate_docs/load_manifest/fetch_models/cli_main`.
 
-  - `FlextMeltanoTapServiceBase` — `tap_service_base.py:23`; abstract = `tap_name` +
+    - `FlextMeltanoTapServiceBase` — `tap_service_base.py:23`; abstract = `tap_name` +
 
-    `create_tap_instance() -> p.Meltano.SingerTapInstance` (`:54-62`); provides
+        `create_tap_instance() -> p.Meltano.SingerTapInstance` (`:54-62`); provides
 
-    `run_discover/run_sync/connect/disconnect/cli_main`.
+        `run_discover/run_sync/connect/disconnect/cli_main`.
 
-  - `FlextMeltanoTargetServiceBase` — `target_service_base.py:24`; abstract =
+    - `FlextMeltanoTargetServiceBase` — `target_service_base.py:24`; abstract =
 
-    `target_name` + `create_sink() -> p.Meltano.SingerDrainSink` (`:48-57`); provides
+        `target_name` + `create_sink() -> p.Meltano.SingerDrainSink` (`:48-57`); provides
 
-    `fetch_or_create_sink/flush/process_record/process_batch/connect/disconnect/cli_main`.
+        `fetch_or_create_sink/flush/process_record/process_batch/connect/disconnect/cli_main`.
 
 - **flext-db-oracle is the Oracle action library** (deps: flext-cli + flext-core only).
 

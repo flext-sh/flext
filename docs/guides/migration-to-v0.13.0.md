@@ -167,15 +167,15 @@ These concepts do not survive into the forward public architecture:
 
 - move example smoke tests out of `tests/unit/`
 - create or use:
-  - `tests/unit/`
-  - `tests/integration/`
-  - `tests/architecture/`
-  - `tests/performance/`
-  - `tests/fixtures/`
+    - `tests/unit/`
+    - `tests/integration/`
+    - `tests/architecture/`
+    - `tests/performance/`
+    - `tests/fixtures/`
 - remove suffixes:
-  - `_cov`
-  - `_real`
-  - `_smoke`
+    - `_cov`
+    - `_real`
+    - `_smoke`
 - remove `tests/examples` except `tests/integration/examples`
 
 ### Examples
@@ -189,10 +189,10 @@ These concepts do not survive into the forward public architecture:
 ### Scripts
 
 - reorganize scripts into:
-  - `analysis/`
-  - `migration/`
-  - `validation/`
-  - `maintenance/`
+    - `analysis/`
+    - `migration/`
+    - `validation/`
+    - `maintenance/`
 - move reusable code out of scripts and into governed packages
 
 ## Done Criteria

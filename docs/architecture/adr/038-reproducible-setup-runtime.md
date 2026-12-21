@@ -239,12 +239,12 @@ take.
   and the generator's version only. Generating from the rig, a linked worktree,
   a standalone clone or CI yields the same bytes.
 - Two facts are kept apart:
-  - **Repository role:** whether the repository governs members (its own
-    `.gitmodules` declares governed members). It is read from the repository and
-    selects the workspace-governance entries.
-  - **Execution mode:** whether a checkout runs as an attached member or
-    standalone (decision 2). Make decides it at execution from the containing
-    checkout. It never selects what is generated.
+    - **Repository role:** whether the repository governs members (its own
+      `.gitmodules` declares governed members). It is read from the repository and
+      selects the workspace-governance entries.
+    - **Execution mode:** whether a checkout runs as an attached member or
+      standalone (decision 2). Make decides it at execution from the containing
+      checkout. It never selects what is generated.
 - A repository without governed members that can run attached to a workspace
   receives the entries both execution modes need. Neither mode's rule is
   dropped.

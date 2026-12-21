@@ -371,7 +371,7 @@ For now, maintain awareness of key cross-project relationships:
 **Across Projects**:
 
 - [flext-core Documentation Standards](https://github.com/flext-sh/flext/tree/0.12.0-dev/flext-core/docs/standards/documentation.md)
-  - Core documentation patterns
+    - Core documentation patterns
 - [FLEXT Workspace Documentation](README.md) - Workspace-level documentation
 
 **External Resources**:

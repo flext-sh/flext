@@ -146,25 +146,25 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
 - Verbos: setup 0; gen ×2 0 (ponto fixo); fix 0 (WARN restantes); fmt 0 (32/32);
   `make check` #2 **rodou 32/32 até o fim**, exit 1, 32 FAIL por achados + 2 erros de
   execução:
-  - flext-infra `runtime_census`:
-    `ModuleNotFoundError flext_infra._utilities._gen_requirements` (lazy `__init__`
-    ainda aponta o módulo removido pelo A5; `make check` regenera). Revela também que
-    exceção de um gate derruba os demais gates do projeto.
-  - flext-tests `runtime_census`: `TypeError str | ModelMetaclass` em
-    `flext-tests/src/flext_tests/_typings/base.py:61` (`"TestobjectAtom"` entre aspas
-    dentro de alias PEP 695).
+    - flext-infra `runtime_census`:
+      `ModuleNotFoundError flext_infra._utilities._gen_requirements` (lazy `__init__`
+      ainda aponta o módulo removido pelo A5; `make check` regenera). Revela também que
+      exceção de um gate derruba os demais gates do projeto.
+    - flext-tests `runtime_census`: `TypeError str | ModelMetaclass` em
+      `flext-tests/src/flext_tests/_typings/base.py:61` (`"TestobjectAtom"` entre aspas
+      dentro de alias PEP 695).
 - **Não commitado em flext-infra** (validado por
   `flext-infra codegen conform --root flext-infra --what makefile --mode check`: plan
   OK, só drift esperado do Makefile):
-  - P-1c templates: WARN do mise não fatal; `uv` ausente no parse = `$(warning)`; setup
-    faz `direnv allow` nos membros.
-  - A5: `.gen` exterminado (yaml, enforcement, 9 specs, loader, `resolve_gen_path`,
-    constantes); políticas `delegated/manual/create-only` exterminadas (vocabulário
-    `full|merge`); exceção `.env.example` do release religada a
-    `codegen.templates.entries`.
-  - A4: ancestralidade de branch exterminada ponta a ponta (validação, plano, modelos,
-    campos baseline/technical/governed, `scaffolded_repository`, chaves yaml,
-    `GITHUB_SHA`/`MERGE_HEAD`, fixture, 4 testes).
+    - P-1c templates: WARN do mise não fatal; `uv` ausente no parse = `$(warning)`; setup
+      faz `direnv allow` nos membros.
+    - A5: `.gen` exterminado (yaml, enforcement, 9 specs, loader, `resolve_gen_path`,
+      constantes); políticas `delegated/manual/create-only` exterminadas (vocabulário
+      `full|merge`); exceção `.env.example` do release religada a
+      `codegen.templates.entries`.
+    - A4: ancestralidade de branch exterminada ponta a ponta (validação, plano, modelos,
+      campos baseline/technical/governed, `scaffolded_repository`, chaves yaml,
+      `GITHUB_SHA`/`MERGE_HEAD`, fixture, 4 testes).
 - P0.2 adjudicado: retirar #226/#235/#231/`wip/duplicate/*`; #239 adotado; de #225
   adotar só `[project.scripts]` raiz → `flext.workspace:FlextRootWorkspace.main`,
   `flext.dev:FlextRootDev.main`, `flext.docs:FlextRootDocs.main` (hoje apontam `:main`
@@ -495,7 +495,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 
 - Baseline limpo: 3 READMEs com resíduo prettier do épico markdown commitados nos
   membros (flext-cli `55af0268`, flext-ldif `d56c2018`, flext-tap-oracle-wms `4f3c937`)
-  - gitlinks avançados na raiz da lane (`ef57a57d0`: infra `3aab6ac6f` + os três).
+    - gitlinks avançados na raiz da lane (`ef57a57d0`: infra `3aab6ac6f` + os três).
 - Probe wave-2 OK: `FlextSettings` e `FlextInfraCodegenConform` importáveis no venv.
 - Lifecycle completo na worktree: `make setup` exit 0 (rumdl 0.2.75), `make upg` exit
   0, `make check` ×3 com ponto fixo PROVADO (pass 3 no-op por fingerprint de diff),

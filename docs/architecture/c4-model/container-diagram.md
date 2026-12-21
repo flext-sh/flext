@@ -33,44 +33,44 @@
 ## Table of Contents
 
 - [FLEXT Container Diagram](#flext-container-diagram)
-  - [Overview](#overview)
-  - [Container Diagram](#container-diagram)
-  - [Container Responsibilities](#container-responsibilities)
-    - [Web Layer](#web-layer)
-      - [FLEXT Web UI](#flext-web-ui)
-    - [API Layer](#api-layer)
-      - [API Gateway (flext-api)](#api-gateway-flext-api)
-      - [Authentication Service (flext-auth)](#authentication-service-flext-auth)
-    - [Core Services](#core-services)
-      - [Core Service (flext-core)](#core-service-flext-core)
-    - [Data Integration Services](#data-integration-services)
-      - [LDAP Service (flext-ldap)](#ldap-service-flext-ldap)
-      - [LDIF Service (flext-ldif)](#ldif-service-flext-ldif)
-      - [Oracle Service (flext-oracle-\*)](#oracle-service-flext-oracle-)
-    - [Singer Platform](#singer-platform)
-      - [Singer Taps (flext-tap-\*)](#singer-taps-flext-tap-)
-      - [Singer Targets (flext-target-\*)](#singer-targets-flext-target-)
-      - [DBT Transformations (flext-dbt-\*)](#dbt-transformations-flext-dbt-)
-    - [Runtime Service](#runtime-service)
-      - [Pipeline Runtime](#pipeline-runtime)
-    - [Quality and Observability](#quality-and-observability)
-      - [Quality Service (flext-quality)](#quality-service-flext-quality)
-      - [Observability Service (flext-observability)](#observability-service-flext-observability)
-    - [CLI and Tools](#cli-and-tools)
-      - [CLI Tool (flext-cli)](#cli-tool-flext-cli)
-  - [Data Storage Layer](#data-storage-layer)
-    - [PostgreSQL](#postgresql)
-    - [Redis](#redis)
-    - [File Storage](#file-storage)
-  - [Communication Patterns](#communication-patterns)
-    - [Synchronous Communication](#synchronous-communication)
-    - [Asynchronous Communication](#asynchronous-communication)
-    - [Data Flow Patterns](#data-flow-patterns)
-  - [Technology Decisions](#technology-decisions)
-    - [Programming Languages](#programming-languages)
-    - [Frameworks and Libraries](#frameworks-and-libraries)
-    - [Data Storage](#data-storage)
-    - [Integration Protocols](#integration-protocols)
+    - [Overview](#overview)
+    - [Container Diagram](#container-diagram)
+    - [Container Responsibilities](#container-responsibilities)
+        - [Web Layer](#web-layer)
+            - [FLEXT Web UI](#flext-web-ui)
+        - [API Layer](#api-layer)
+            - [API Gateway (flext-api)](#api-gateway-flext-api)
+            - [Authentication Service (flext-auth)](#authentication-service-flext-auth)
+        - [Core Services](#core-services)
+            - [Core Service (flext-core)](#core-service-flext-core)
+        - [Data Integration Services](#data-integration-services)
+            - [LDAP Service (flext-ldap)](#ldap-service-flext-ldap)
+            - [LDIF Service (flext-ldif)](#ldif-service-flext-ldif)
+            - [Oracle Service (flext-oracle-\*)](#oracle-service-flext-oracle-)
+        - [Singer Platform](#singer-platform)
+            - [Singer Taps (flext-tap-\*)](#singer-taps-flext-tap-)
+            - [Singer Targets (flext-target-\*)](#singer-targets-flext-target-)
+            - [DBT Transformations (flext-dbt-\*)](#dbt-transformations-flext-dbt-)
+        - [Runtime Service](#runtime-service)
+            - [Pipeline Runtime](#pipeline-runtime)
+        - [Quality and Observability](#quality-and-observability)
+            - [Quality Service (flext-quality)](#quality-service-flext-quality)
+            - [Observability Service (flext-observability)](#observability-service-flext-observability)
+        - [CLI and Tools](#cli-and-tools)
+            - [CLI Tool (flext-cli)](#cli-tool-flext-cli)
+    - [Data Storage Layer](#data-storage-layer)
+        - [PostgreSQL](#postgresql)
+        - [Redis](#redis)
+        - [File Storage](#file-storage)
+    - [Communication Patterns](#communication-patterns)
+        - [Synchronous Communication](#synchronous-communication)
+        - [Asynchronous Communication](#asynchronous-communication)
+        - [Data Flow Patterns](#data-flow-patterns)
+    - [Technology Decisions](#technology-decisions)
+        - [Programming Languages](#programming-languages)
+        - [Frameworks and Libraries](#frameworks-and-libraries)
+        - [Data Storage](#data-storage)
+        - [Integration Protocols](#integration-protocols)
 
 ## Overview
 
@@ -217,10 +217,10 @@ graph TB
 - **Technology**: React/TypeScript
 - **Port**: 3000
 - **Responsibilities**:
-  - User interface for data pipeline management
-  - Data quality dashboards and reports
-  - System Administration interface
-  - Real-time monitoring and alerting
+    - User interface for data pipeline management
+    - Data quality dashboards and reports
+    - System Administration interface
+    - Real-time monitoring and alerting
 
 ### API Layer
 
@@ -229,22 +229,22 @@ graph TB
 - **Technology**: Python 3.13+ with FastAPI
 - **Port**: 8081
 - **Responsibilities**:
-  - Central API endpoint for all client requests
-  - Request routing and load balancing
-  - API versioning and documentation
-  - Rate limiting and throttling
-  - OpenAPI specification generation
+    - Central API endpoint for all client requests
+    - Request routing and load balancing
+    - API versioning and documentation
+    - Rate limiting and throttling
+    - OpenAPI specification generation
 
 #### Authentication Service (flext-auth)
 
 - **Technology**: Python 3.13+ with flext-core
 - **Port**: 8082
 - **Responsibilities**:
-  - User authentication and session management
-  - OAuth2/OIDC integration
-  - Role-based access control (RBAC)
-  - JWT token generation and validation
-  - Multi-factor authentication support
+    - User authentication and session management
+    - OAuth2/OIDC integration
+    - Role-based access control (RBAC)
+    - JWT token generation and validation
+    - Multi-factor authentication support
 
 ### Core Services
 
@@ -252,12 +252,12 @@ graph TB
 
 - **Technology**: Python 3.13+ foundation library
 - **Responsibilities**:
-  - Railway-oriented programming patterns
-  - Dependency injection container
-  - Domain-driven design patterns
-  - Configuration management
-  - Structured logging and context propagation
-  - Event bus and messaging
+    - Railway-oriented programming patterns
+    - Dependency injection container
+    - Domain-driven design patterns
+    - Configuration management
+    - Structured logging and context propagation
+    - Event bus and messaging
 
 ### Data Integration Services
 
@@ -266,33 +266,33 @@ graph TB
 - **Technology**: Python 3.13+ with ldap3
 - **Port**: 8083
 - **Responsibilities**:
-  - LDAP directory connectivity
-  - User and group management
-  - Directory synchronization
-  - LDAP query optimization
-  - Connection pooling and failover
+    - LDAP directory connectivity
+    - User and group management
+    - Directory synchronization
+    - LDAP query optimization
+    - Connection pooling and failover
 
 #### LDIF Service (flext-ldif)
 
 - **Technology**: Python 3.13+ with RFC 2849/4512 compliance
 - **Port**: 8084
 - **Responsibilities**:
-  - LDIF file parsing and generation
-  - Data migration and synchronization
-  - Schema validation and transformation
-  - Batch processing and optimization
-  - Error handling and recovery
+    - LDIF file parsing and generation
+    - Data migration and synchronization
+    - Schema validation and transformation
+    - Batch processing and optimization
+    - Error handling and recovery
 
 #### Oracle Service (flext-oracle-\*)
 
 - **Technology**: Python 3.13+ with cx_Oracle
 - **Port**: 8085
 - **Responsibilities**:
-  - Oracle database connectivity
-  - WMS (Warehouse Management) integration
-  - OIC (Integration Cloud) connectivity
-  - Data extraction and loading
-  - Transaction management and rollback
+    - Oracle database connectivity
+    - WMS (Warehouse Management) integration
+    - OIC (Integration Cloud) connectivity
+    - Data extraction and loading
+    - Transaction management and rollback
 
 ### Singer Platform
 
@@ -300,31 +300,31 @@ graph TB
 
 - **Technology**: Python 3.13+ with Singer SDK
 - **Responsibilities**:
-  - Data extraction from various sources
-  - Schema discovery and cataloging
-  - Incremental data synchronization
-  - State management and checkpointing
-  - Error handling and retry logic
+    - Data extraction from various sources
+    - Schema discovery and cataloging
+    - Incremental data synchronization
+    - State management and checkpointing
+    - Error handling and retry logic
 
 #### Singer Targets (flext-target-\*)
 
 - **Technology**: Python 3.13+ with Singer SDK
 - **Responsibilities**:
-  - Data loading to various destinations
-  - Schema evolution and migration
-  - Data validation and quality checks
-  - Batch and streaming processing
-  - Performance optimization
+    - Data loading to various destinations
+    - Schema evolution and migration
+    - Data validation and quality checks
+    - Batch and streaming processing
+    - Performance optimization
 
 #### DBT Transformations (flext-dbt-\*)
 
 - **Technology**: Python 3.13+ with DBT Core
 - **Responsibilities**:
-  - Data transformation and modeling
-  - SQL generation and optimization
-  - Dependency management
-  - Testing and validation
-  - Documentation generation
+    - Data transformation and modeling
+    - SQL generation and optimization
+    - Dependency management
+    - Testing and validation
+    - Documentation generation
 
 ### Runtime Service
 
@@ -332,11 +332,11 @@ graph TB
 
 - **Technology**: Python 3.13+ with FLEXT service abstractions
 - **Responsibilities**:
-  - Pipeline runtime coordination
-  - Plugin execution and management
-  - Service orchestration and coordination
-  - Event sourcing and CQRS patterns
-  - Distributed coordination and scaling
+    - Pipeline runtime coordination
+    - Plugin execution and management
+    - Service orchestration and coordination
+    - Event sourcing and CQRS patterns
+    - Distributed coordination and scaling
 
 ### Quality and Observability
 
@@ -345,22 +345,22 @@ graph TB
 - **Technology**: Python 3.13+ with flext-core
 - **Port**: 8086
 - **Responsibilities**:
-  - Data quality validation and monitoring
-  - Schema validation and compliance
-  - Data lineage tracking
-  - Quality metrics and reporting
-  - Automated quality checks
+    - Data quality validation and monitoring
+    - Schema validation and compliance
+    - Data lineage tracking
+    - Quality metrics and reporting
+    - Automated quality checks
 
 #### Observability Service (flext-observability)
 
 - **Technology**: Python 3.13+ with OpenTelemetry
 - **Port**: 8087
 - **Responsibilities**:
-  - Metrics collection and aggregation
-  - Distributed tracing and correlation
-  - Log aggregation and analysis
-  - Alerting and notification
-  - Performance monitoring
+    - Metrics collection and aggregation
+    - Distributed tracing and correlation
+    - Log aggregation and analysis
+    - Alerting and notification
+    - Performance monitoring
 
 ### CLI and Tools
 
@@ -368,11 +368,11 @@ graph TB
 
 - **Technology**: Python 3.13+ with Click
 - **Responsibilities**:
-  - Command-line interface for all operations
-  - Pipeline configuration and management
-  - System Administration tasks
-  - Development and debugging tools
-  - Batch operations and scripting
+    - Command-line interface for all operations
+    - Pipeline configuration and management
+    - System Administration tasks
+    - Development and debugging tools
+    - Batch operations and scripting
 
 ## Data Storage Layer
 
