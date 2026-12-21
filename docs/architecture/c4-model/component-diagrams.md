@@ -10,15 +10,15 @@
 - [4. LDAP Service Components](#4-ldap-service-components)
 - [5. Singer Platform Components](#5-singer-platform-components)
 - [Component Interaction Patterns](#component-interaction-patterns)
-  - [1. Request-Response Pattern](#1-request-response-pattern)
-  - [2. Event-Driven Pattern](#2-event-driven-pattern)
-  - [3. Pipeline Pattern](#3-pipeline-pattern)
-  - [4. CQRS Pattern](#4-cqrs-pattern)
-  - [5. Railway Pattern](#5-railway-pattern)
+    - [1. Request-Response Pattern](#1-request-response-pattern)
+    - [2. Event-Driven Pattern](#2-event-driven-pattern)
+    - [3. Pipeline Pattern](#3-pipeline-pattern)
+    - [4. CQRS Pattern](#4-cqrs-pattern)
+    - [5. Railway Pattern](#5-railway-pattern)
 - [Technology Stack by Component](#technology-stack-by-component)
-  - [Runtime Components](#runtime-components)
-  - [Python Components (FLEXT Services)](#python-components-flext-services)
-  - [Common Patterns](#common-patterns)
+    - [Runtime Components](#runtime-components)
+    - [Python Components (FLEXT Services)](#python-components-flext-services)
+    - [Common Patterns](#common-patterns)
 
 <!-- TOC END -->
 
