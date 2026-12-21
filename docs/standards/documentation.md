@@ -94,16 +94,16 @@ The superproject index links to the member card; it never copies it.
 
 A module card states, in this order:
 
-| Field | Meaning |
-| --- | --- |
-| What it is | One sentence naming the module boundary. |
-| What it does | The observable responsibilities, one bullet each. |
-| Owner | The rule, config or document that owns its behavior. |
+| Field           | Meaning                                                                        |
+| --------------- | ------------------------------------------------------------------------------ |
+| What it is      | One sentence naming the module boundary.                                       |
+| What it does    | The observable responsibilities, one bullet each.                              |
+| Owner           | The rule, config or document that owns its behavior.                           |
 | Public contract | The entry points consumers may use: CLI verb, API, Make target, facade export. |
-| Dependencies | The ports it consumes, inward only. |
-| Consumers | Who calls it. |
-| Decision | The ADR that originated it, linked. |
-| Code | The canonical path and `file:line` where the module starts. |
+| Dependencies    | The ports it consumes, inward only.                                            |
+| Consumers       | Who calls it.                                                                  |
+| Decision        | The ADR that originated it, linked.                                            |
+| Code            | The canonical path and `file:line` where the module starts.                    |
 
 Facts come from the code or their typed owner, never copied by hand: names, entry
 points, paths and counts. Generated pages are projections owned by
