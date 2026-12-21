@@ -511,7 +511,8 @@ endif
 override FLEXT_INFRA_PYTHON := $(RUNTIME_PYTHON)
 override UV_PROJECT_ENVIRONMENT := $(RUNTIME_VENV)
 override VIRTUAL_ENV := $(RUNTIME_VENV)
-override PATH := $(RUNTIME_BIN):$(SANITIZED_CALLER_PATH)
+override MISE_BIN := $(MISE_DATA_ROOT)/installs/github-jdx-mise/2026.12.1/bin
+override PATH := $(RUNTIME_BIN):$(MISE_BIN):$(SANITIZED_CALLER_PATH)
 unexport UV MISE_PYTHON_UV_VENV_AUTO UV_PROJECT UV_WORKING_DIR UV_CONFIG_FILE UV_PROJECT_ENVIRONMENT UV_PYTHON UV_PYTHON_DOWNLOADS UV_NO_CONFIG UV_NO_SOURCES UV_NO_SOURCES_PACKAGE UV_NO_DEV UV_NO_GROUP UV_NO_DEFAULT_GROUPS UV_NO_EDITABLE UV_NO_INSTALL_PROJECT UV_NO_INSTALL_WORKSPACE UV_NO_INSTALL_LOCAL UV_FROZEN UV_LOCKED VIRTUAL_ENV PYTHONHOME PYTHONPATH PYTHONDONTWRITEBYTECODE
 # Native tool invocations run without the same caller-owned variables.
 override NATIVE_ENV_UNSET := env -u MISE_PYTHON_UV_VENV_AUTO -u UV_PROJECT -u UV_WORKING_DIR -u UV_CONFIG_FILE -u UV_PROJECT_ENVIRONMENT -u UV_PYTHON -u UV_PYTHON_DOWNLOADS -u UV_NO_CONFIG -u UV_NO_SOURCES -u UV_NO_SOURCES_PACKAGE -u UV_NO_DEV -u UV_NO_GROUP -u UV_NO_DEFAULT_GROUPS -u UV_NO_EDITABLE -u UV_NO_INSTALL_PROJECT -u UV_NO_INSTALL_WORKSPACE -u UV_NO_INSTALL_LOCAL -u UV_FROZEN -u UV_LOCKED -u VIRTUAL_ENV -u PYTHONHOME -u PYTHONPATH -u PYTHONDONTWRITEBYTECODE
@@ -1070,7 +1071,11 @@ _builtin-help:
 #       reports as uninitialized (leading `-`) and MOVES the clean ones it
 #       reports at another commit (leading `+`) to the recorded gitlink, so a
 #       new worktree or a merged tip needs no manual `git submodule update`.
-#       A member with tracked or untracked changes, or a detached HEAD that no
+#       A member whose HEAD already contains the recorded gitlink is ahead: it
+#       is lane work that `ai-hub wip pin` stages, so setup never moves it,
+#       dirty or not (a member committing its own change would otherwise
+#       deadlock on the guard). A behind member with tracked or untracked
+#       changes, or a detached HEAD that no
 #       ref contains, fails loud and is never touched: no work is discarded and
 #       a branch keeps its commits. No recursion; nested gitlinks belong to
 #       their own setup. Git fetches a recorded commit absent from the clone.
@@ -1108,8 +1113,12 @@ _builtin_setup_submodules:
 		esac; \
 	done; \
 	IFS=' '; \
+	behind=""; \
 	for path in $${moved}; do \
 		member="$${root}/$${path}"; \
+		recorded=$$(git --literal-pathspecs -C "$${root}" rev-parse ":$${path}"); \
+		if git -C "$${member}" merge-base --is-ancestor "$${recorded}" HEAD; then continue; fi; \
+		behind="$${behind} $${path}"; \
 		if [ -n "$$(git -C "$${member}" status --porcelain)" ]; then \
 			printf 'ERROR: governed member has local changes; commit them or move it to its recorded gitlink yourself: %s\n' "$${path}" >&2; exit 2; \
 		fi; \
@@ -1117,8 +1126,8 @@ _builtin_setup_submodules:
 			printf 'ERROR: governed member HEAD is on no ref; preserve it on a branch first: %s\n' "$${path}" >&2; exit 2; \
 		fi; \
 	done; \
-	if [ -n "$${moved}" ]; then \
-		set -- $${moved}; \
+	if [ -n "$${behind}" ]; then \
+		set -- $${behind}; \
 		GIT_TERMINAL_PROMPT=0 timeout --signal=TERM --kill-after=5s "$$(( ($$# + 1 - 1) / 1 * 120 ))s" \
 			git --literal-pathspecs -C "$${root}" \
 			submodule update --checkout --jobs "1" -- "$$@"; \
@@ -1205,6 +1214,9 @@ _builtin_require_environment: _builtin_require_interpreter
 # Only a full upgrade resolves new Mise versions across the workspace.
 .PHONY: _upg_toolchain _upg_lifecycle
 _upg_toolchain: _builtin_require_workspace
+ifneq ($(strip $(UPG_PACKAGES)),)
+	@test -s "$(PROJECT_ROOT)/mise.lock" || { printf 'ERROR: targeted upgrade requires mise.lock; run make upg\n' >&2; exit 2; }
+endif
 	+@set -eu; \
 	$(MISE_STAGED_TRAP) \
 	$(MISE_NETWORK_ADMISSION) \
