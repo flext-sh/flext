@@ -178,7 +178,7 @@ unless a later result is explicit.
 the provisioning changes. The branch now includes the producer base
 `9ee49fd6`. The [comparison with the workspace pin](https://github.com/flext-sh/flext-infra/compare/c63557174cc6956342fff9677af2c74db62f3a38...9ee49fd65f17b9041aaebfcd2aa5725df59179e7)
 spans 158 commits before the PR delta. The
-[producer change record](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/docs/guides/make-provisioning.md)
+[producer change record](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/make-provisioning.md)
 lists the owners, regression tests, controls and reversal steps. A PR in
 Infra does not change the workspace gitlink. Check the latest head and the
 consumer's installed revision before applying these conclusions.
@@ -261,13 +261,13 @@ belongs to scaffold planning. Existing files keep their collision checks.
 An empty tool inventory may leave a new lock absent. Test migration with a
 prior lock and require exact root and member bytes after publication.
 
-The [Infra extension](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/.github/ci-custom-post-steps.yml)
+The [Infra extension](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/.github/ci-custom-post-steps.yml)
 reuses the checkout, interpreter and installation for selected slow tests
 on affected PRs. Compare the actual pytest node sets and retain separate
 JUnit receipts. A name in a selector is insufficient. The CI collection
 policy excludes the fixture that resolves external tools. Run its
 repeat, removal and repair sequence in a disposable checkout outside CI.
-See the [producer verification steps](https://github.com/flext-sh/flext-infra/blob/9d2968bc6bf674d03213b8c78055f82ebd06d071/docs/guides/make-provisioning.md#selecting-the-provisioning-regressions)
+See the [producer verification steps](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/make-provisioning.md#selecting-the-provisioning-regressions)
 and record the real exit status, distribution and lock evidence.
 
 **How to adopt.** Compare the
@@ -281,7 +281,7 @@ Require no further change and run the normal and full gates described in
 [promotion and reversal](#promotion-and-reversal). Pin only the accepted
 revision. Retain the original pin and its matching outputs for reversal.
 
-The [producer execution context](https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/docs/guides/execution-context.md)
+The [producer execution context](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md)
 still describes checkout-dependent operation. The workspace
 [ADR-038 target][adr-sources] requires evidence for the transition.
 No change here removes member checkout, combines validation jobs, shortens
@@ -1343,65 +1343,65 @@ proof? If any answer is missing, keep the optimization experimental.
   criteria. No runtime change or approval of the proposed rollout.
 
 [cycle]: https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test
-[root]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile
-[pin]: https://github.com/flext-sh/flext-infra/blob/c63557174cc6956342fff9677af2c74db62f3a38/src/flext_infra/templates/project/base/Makefile.j2
-[infra]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/Makefile.j2
+[root]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile
+[pin]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2
+[infra]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2
 [delta]: https://github.com/flext-sh/flext-infra/compare/c63557174cc6956342fff9677af2c74db62f3a38...078332b25354c3bb1c347271891b2668d3375914
-[policy]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/config/codegen.yaml#L984-L1025
-[project]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/config/codegen.yaml
-[renderer]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/Makefile.j2#L608-L665
-[tools]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/tool_bootstrap_recipe.j2
-[paths]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/runtime_context_recipe.j2
-[modules]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/submodule_setup_recipe.j2
-[manifest]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.gitmodules
-[sources]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/pyproject.toml#L791-L826
-[route]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/services/cli_routes_workspace.py#L218-L310
-[resolver]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/check/workspace_check.py#L444-L477
-[attest]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/_utilities/_git/attestation.py#L213-L252
-[publish]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/codegen/_conform/execute.py#L225-L245
-[auth]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/workspace/setup_integration.py#L30-L94
-[hooks]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/.pre-commit-config.yaml.j2
-[validator]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/.github/scripts/validate-git-hook.sh.j2
-[root-hooks]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.pre-commit-config.yaml
-[runner]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/validate/_pytest_runner/command.py
-[ci-template]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/.github/workflows/ci.yml.j2
-[rp-template]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/.github/workflows/release-plan.yml.j2#L47-L70
-[planner]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/release/_release/plan.py#L185-L238
-[ci]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.github/workflows/ci.yml
-[release]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.github/workflows/release-plan.yml
-[custom]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/custom.mk
+[policy]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L984-L1025
+[project]: https://github.com/flext-sh/flext/blob/0.12.0-dev/config/codegen.yaml
+[renderer]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L608-L665
+[tools]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/tool_bootstrap_recipe.j2
+[paths]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/runtime_context_recipe.j2
+[modules]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/submodule_setup_recipe.j2
+[manifest]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.gitmodules
+[sources]: https://github.com/flext-sh/flext/blob/0.12.0-dev/pyproject.toml#L791-L826
+[route]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/services/cli_routes_workspace.py#L218-L310
+[resolver]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/check/workspace_check.py#L444-L477
+[attest]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_git/attestation.py#L213-L252
+[publish]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/codegen/_conform/execute.py#L225-L245
+[auth]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/workspace/setup_integration.py#L30-L94
+[hooks]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.pre-commit-config.yaml.j2
+[validator]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/scripts/validate-git-hook.sh.j2
+[root-hooks]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.pre-commit-config.yaml
+[runner]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/validate/_pytest_runner/command.py
+[ci-template]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/ci.yml.j2
+[rp-template]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/release-plan.yml.j2#L47-L70
+[planner]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/release/_release/plan.py#L185-L238
+[ci]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.github/workflows/ci.yml
+[release]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.github/workflows/release-plan.yml
+[custom]: https://github.com/flext-sh/flext/blob/0.12.0-dev/custom.mk
 [gnu]: https://www.gnu.org/software/make/manual/make.pdf#page=69
-[setup-root]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L692-L705
-[stamp]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/Makefile.j2#L479-L502
+[setup-root]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L692-L705
+[stamp]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L479-L502
 [uv]: https://docs.astral.sh/uv/reference/cli/#uv-sync
-[integrity]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/gates/runtime_integrity.py#L27-L83
+[integrity]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/gates/runtime_integrity.py#L27-L83
 [pr3097]: https://github.com/flext-sh/flext-infra/pull/3097
-[old-upg]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1239-L1290
-[new-upg]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/Makefile.j2#L857-L884
-[inventory]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L707-L734
-[batch]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1021-L1059
-[root-check]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1314-L1338
-[collection]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/config/plan-collection.yaml
-[gen-tail]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1374-L1388
-[old-capture]: https://github.com/flext-sh/flext-infra/blob/c63557174cc6956342fff9677af2c74db62f3a38/src/flext_infra/_utilities/_git/attestation.py#L218-L246
-[old-scope]: https://github.com/flext-sh/flext-infra/blob/c63557174cc6956342fff9677af2c74db62f3a38/src/flext_infra/check/workspace_check.py#L249-L264
+[old-upg]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1239-L1290
+[new-upg]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L857-L884
+[inventory]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L707-L734
+[batch]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1021-L1059
+[root-check]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1314-L1338
+[collection]: https://github.com/flext-sh/flext/blob/0.12.0-dev/config/plan-collection.yaml
+[gen-tail]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1374-L1388
+[old-capture]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_git/attestation.py#L218-L246
+[old-scope]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/check/workspace_check.py#L249-L264
 [pr3111]: https://github.com/flext-sh/flext-infra/pull/3111
-[v4]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/github/gate_attestation_tests.py#L898-L902
+[v4]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/github/gate_attestation_tests.py#L898-L902
 [events]: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request
-[docs-ci]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.github/workflows/docs.yml
-[dispatch]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_script_dispatch.py#L262-L272
-[bootstrap-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/makefile_bootstrap_soundness_tests.py
-[life-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_setup_lifecycle.py
-[sync-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/gates/runtime_integrity_environment_sync_unit_tests.py
-[lock-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/gates/runtime_integrity_lock_freshness_tests.py
-[git-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_workspace_root_setup_submodules.py
-[upg-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_make_upgrade.py
-[verb-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_make_verb_contract.py
-[pattern-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_hook_file_patterns.py
-[scope-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_codegen_make_check_partition.py
-[budget-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/gates/test_gate_admission_budget.py
-[attest-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/github/gate_attestation_tests.py
-[ci-test]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/tests/unit/codegen/test_ci_integration_branch_triggers.py
+[docs-ci]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.github/workflows/docs.yml
+[dispatch]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_script_dispatch.py#L262-L272
+[bootstrap-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/makefile_bootstrap_soundness_tests.py
+[life-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_setup_lifecycle.py
+[sync-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/gates/runtime_integrity_environment_sync_unit_tests.py
+[lock-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/gates/runtime_integrity_lock_freshness_tests.py
+[git-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_workspace_root_setup_submodules.py
+[upg-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_make_upgrade.py
+[verb-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_make_verb_contract.py
+[pattern-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_hook_file_patterns.py
+[scope-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_codegen_make_check_partition.py
+[budget-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/gates/test_gate_admission_budget.py
+[attest-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/github/gate_attestation_tests.py
+[ci-test]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codegen/test_ci_integration_branch_triggers.py
 [root-pr-822]: https://github.com/flext-sh/flext/pull/822
 [job-150076567263]: https://github.com/flext-sh/flext/actions/runs/48811724987/job/150076567263
 [job-150076773267]: https://github.com/flext-sh/flext/actions/runs/48811772123/job/150076773267
@@ -1422,44 +1422,44 @@ proof? If any answer is missing, keep the optimization experimental.
 [job-150309683833]: https://github.com/flext-sh/flext/actions/runs/48877416189/job/150309683833
 [job-150309893986]: https://github.com/flext-sh/flext/actions/runs/48877465998/job/150309893986
 [job-150309683288]: https://github.com/flext-sh/flext/actions/runs/48877416163/job/150309683288
-[workflow-policy]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/config/codegen.yaml#L891-L933
-[load-root]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L50-L74
-[load-template]: https://github.com/flext-sh/flext-infra/blob/078332b25354c3bb1c347271891b2668d3375914/src/flext_infra/templates/project/base/Makefile.j2#L88-L109
+[workflow-policy]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L891-L933
+[load-root]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L50-L74
+[load-template]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L88-L109
 [gnu-parallel]: https://www.gnu.org/s/make/manual/make.pdf#page=64
 [gnu-phony]: https://www.gnu.org/software/make/manual/html_node/Phony-Targets.html
 [tip-delta]: https://github.com/flext-sh/flext-infra/compare/078332b25354c3bb1c347271891b2668d3375914...3c2b376fc7bc43f5fcc7cfe18699eab9075e948b
 [pin-delta]: https://github.com/flext-sh/flext-infra/compare/c63557174cc6956342fff9677af2c74db62f3a38...3c2b376fc7bc43f5fcc7cfe18699eab9075e948b
-[setup-acquire]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L911-L922
-[upgrade-acquire]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1152-L1166
-[bootstrap-receipt]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L592-L628
-[mise-lock]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/mise.lock
-[source-key]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/pyproject.toml#L654-L664
-[sync-flags]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L782-L791
-[unset-owner]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/config/codegen.yaml#L824-L840
-[copy-mode]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/config/codegen.yaml#L307-L313
-[attach-reader]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/runtime_context_recipe.j2#L72-L88
+[setup-acquire]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L911-L922
+[upgrade-acquire]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1152-L1166
+[bootstrap-receipt]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L592-L628
+[mise-lock]: https://github.com/flext-sh/flext/blob/0.12.0-dev/mise.lock
+[source-key]: https://github.com/flext-sh/flext/blob/0.12.0-dev/pyproject.toml#L654-L664
+[sync-flags]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L782-L791
+[unset-owner]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L824-L840
+[copy-mode]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L307-L313
+[attach-reader]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/runtime_context_recipe.j2#L72-L88
 [overlays]: https://github.com/flext-sh/flext-infra/pull/3079
 [ledger-pr]: https://github.com/flext-sh/flext-infra/pull/3122
-[plans]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/codegen/lazy_init.py#L229-L252
-[ledger]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/codegen/_conform/plan.py#L365-L387
+[plans]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/codegen/lazy_init.py#L229-L252
+[ledger]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/codegen/_conform/plan.py#L365-L387
 [ci829]: https://github.com/flext-sh/flext/actions/runs/48955836287/job/150573486215
 [rp829]: https://github.com/flext-sh/flext/actions/runs/48955856846/job/150573567248
 [cancel829]: https://github.com/flext-sh/flext/actions/runs/48955836302/job/150573486176
-[jobs]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/config/codegen.yaml#L767-L772
-[missing]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/Makefile#L1064-L1076
-[ci-checkout]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/.github/workflows/ci.yml.j2#L92-L116
+[jobs]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L767-L772
+[missing]: https://github.com/flext-sh/flext/blob/0.12.0-dev/Makefile#L1064-L1076
+[ci-checkout]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/ci.yml.j2#L92-L116
 [act-command]: https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/src/git-command-manager.ts#L455-L468
 [act-env]: https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/src/git-command-manager.ts#L629-L635
-[cache-paths]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_paths.j2
-[cache-restore]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_restore.j2
-[cache-save]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_save.j2
-[testmon-policy]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/config/codegen.yaml#L808-L821
-[release-flow]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/.github/workflows/release.yml#L34-L130
+[cache-paths]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_paths.j2
+[cache-restore]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_restore.j2
+[cache-save]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/_fragments/toolchain_cache_save.j2
+[testmon-policy]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/codegen.yaml#L808-L821
+[release-flow]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.github/workflows/release.yml#L34-L130
 [reuse-pr]: https://github.com/flext-sh/flext-infra/pull/3051
 [reuse-run]: https://github.com/flext-sh/flext-infra/actions/runs/48197860000/job/147942332528
 [failure-job]: https://github.com/flext-sh/flext/actions/runs/48825828812/job/150126631162
-[failure-yml]: https://github.com/flext-sh/flext/blob/ab59b1f2e96ddd460890697c1518cc637759a01a/.github/workflows/ci.yml#L160-L204
-[receipt-globs]: https://github.com/flext-sh/flext-infra/blob/3c2b376fc7bc43f5fcc7cfe18699eab9075e948b/src/flext_infra/templates/project/base/.github/workflows/_fragments/gate_receipt_globs.j2
+[failure-yml]: https://github.com/flext-sh/flext/blob/0.12.0-dev/.github/workflows/ci.yml#L160-L204
+[receipt-globs]: https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/.github/workflows/_fragments/gate_receipt_globs.j2
 [uv-sync]: https://docs.astral.sh/uv/concepts/projects/sync/
 [uv-cache]: https://docs.astral.sh/uv/concepts/cache/
 [uv-env]: https://docs.astral.sh/uv/reference/environment/
@@ -1473,8 +1473,8 @@ proof? If any answer is missing, keep the optimization experimental.
 [cache-doc]: https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
 [action-cache]: https://github.com/actions/cache
 [concurrency]: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
-[adr-sources]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/docs/architecture/adr/038-reproducible-setup-runtime.md#L147-L170
-[source-map]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/pyproject.toml#L666-L826
-[lock-owner]: https://github.com/flext-sh/flext/blob/3013c44a0f41823dbca717e589e79b89620c9987/docs/architecture/adr/030-member-locks-composition-upg-guard.md#L89-L113
+[adr-sources]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/038-reproducible-setup-runtime.md#L147-L170
+[source-map]: https://github.com/flext-sh/flext/blob/0.12.0-dev/pyproject.toml#L666-L826
+[lock-owner]: https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/030-member-locks-composition-upg-guard.md#L89-L113
 [pep735]: https://peps.python.org/pep-0735/
 [uv-groups]: https://docs.astral.sh/uv/concepts/resolution/

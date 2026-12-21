@@ -92,28 +92,28 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
   `ENFORCEMENT_SMELL_RULE_IDS: frozenset` ENFORCE-067..074 (part_04).
 - 8 rows (problem, fix) em `ENFORCEMENT_RULES_TEXT` (part_05 → **resplit via make gen**,
   183/200). Textos FLEXT-law por tipo:
-  - `smell_function_parameters`: fix CONTEXTUAL — single caller → inline; option bag
-    verdadeiro → UM `m.<Domain>Spec` via `model_validate(kwargs)`; API pública
-    fixed-shape → mantém params tipados explícitos. "Criar params model só para calar a
-    regra é ABOMINABLE."
-  - `smell_function_complexity`: decomposição OO — extrair passos coesos em métodos de
-    mixin MRO/facade aninhada; `match-case` + dispatch `MappingProxyType`; combinadores
-    `r[T]`.
-  - `smell_file_complexity`: part-split via `make gen`; grupos coesos → mixins `_parts/`
-    compostos root-most via MRO; ≤200 LOC lógicas.
-  - `smell_return_statements`: railway — colapsar escadas de return em cadeias `r[T]`
-    (map/flat_map/match); guard-clauses só no head.
-  - `smell_nested_control_flow`: early returns/guards + `r[T]`; pirâmides loop+if →
-    comprehensions/dispatch tables.
-  - `smell_boolean_logic`: predicado nomeado (`@staticmethod`/`@computed_field`);
-    or-chains de igualdade → membership `StrEnum`/`frozenset`; escadas booleanas por
-    tipo → `match-case`.
-  - `smell_similar_code`: composição MRO mixin no projeto root-most (flext-core >
-    flext-cli/infra
-    > consumers); abstração nova exige prova ≥8× LOC dedup; scaffolding codegen
-    > conserta-se no TEMPLATE do gerador.
-  - `smell_identical_code`: deletar toda cópia exceto a root-most; re-exportar via
-    facade dona. Tolerância zero.
+    - `smell_function_parameters`: fix CONTEXTUAL — single caller → inline; option bag
+      verdadeiro → UM `m.<Domain>Spec` via `model_validate(kwargs)`; API pública
+      fixed-shape → mantém params tipados explícitos. "Criar params model só para
+      calar a regra é ABOMINABLE."
+    - `smell_function_complexity`: decomposição OO — extrair passos coesos em métodos de
+      mixin MRO/facade aninhada; `match-case` + dispatch `MappingProxyType`; combinadores
+      `r[T]`.
+    - `smell_file_complexity`: part-split via `make gen`; grupos coesos → mixins `_parts/`
+      compostos root-most via MRO; ≤200 LOC lógicas.
+    - `smell_return_statements`: railway — colapsar escadas de return em cadeias `r[T]`
+      (map/flat_map/match); guard-clauses só no head.
+    - `smell_nested_control_flow`: early returns/guards + `r[T]`; pirâmides loop+if →
+      comprehensions/dispatch tables.
+    - `smell_boolean_logic`: predicado nomeado (`@staticmethod`/`@computed_field`);
+      or-chains de igualdade → membership `StrEnum`/`frozenset`; escadas booleanas por
+      tipo → `match-case`.
+    - `smell_similar_code`: composição MRO mixin no projeto root-most (flext-core >
+      flext-cli/infra
+      > consumers); abstração nova exige prova ≥8× LOC dedup; scaffolding codegen
+      > conserta-se no TEMPLATE do gerador.
+    - `smell_identical_code`: deletar toda cópia exceto a root-most; re-exportar via
+      facade dona. Tolerância zero.
 - Catálogo: novo source kind `CODE_SMELL` (`EnforcementSourceKind` em
   `_models/_enforcement/_base.py:83-93`) +
   `EnforcementSmellSource(kind, smell, threshold)` (`_sources.py`) + braço na union
@@ -172,27 +172,27 @@ CODE_SMELL (warning sempre carrega ENFORCE-NNN + anchor + Fix).
 
 - **NOVO** `gates/smells.py` (~95 LOC, template loc_cap.py): `FlextInfraGatesSmells` —
   `gate_id="smells"`, `can_fix=False`.
-  - Resolver binário explícito: `shutil.which("qlty")` + fallback
-    `Path.home()/".qlty/bin/qlty"` (constante).
-    **Ausência = Issue visível severity NOTE/ERROR, nunca false-green** (base_gate.\_run
-    mascara spawn-failure como exit 1/stdout vazio — tratar).
-  - cwd = workspace root (config SSOT em `<workspace>/.qlty/`; projetos são submodules)
-    — novo hook template `_check_cwd()` em `base_gate.py` (+7 LOC, default project_dir,
-    zero mudança nos 10 gates existentes); comando
-    `[QLTY_BINARY, "smells", "--all", "sarif", "--include-tests", "--no-snippets",`
-    `"--quiet", "--no-upgrade-check", <project_dir.name>]`.
-  - `_issues_from_sarif` classmethod PURO (testável com fixture literal):
-    `u.Cli.json_parse` → `runs[0].results[]`; `ruleId "qlty:<type>"` → `Issue.code`; uri
-    prefix-stripped; mensagem enriquecida =
-    `"{sarif_text} — {problem}. Fix: {fix} [ENFORCE-NNN §anchor]"` via
-    `c.Infra.SMELLS_RULE_TAGS` (ruleId→tag) +
-    `from flext_core import c; c.ENFORCEMENT_RULES_TEXT[tag]` —
-    **SSOT de textos = flext-core, infra só mapeia** (drift test).
-  - **"Todos, sempre":** após parse,
-    `warnings.warn(issue.formatted, FlextSmellViolation, stacklevel=2)` por finding —
-    warnings emitidos em TODA execução do gate, independente do modo.
-  - `passed = True` em `GateMode.WARN`, `not issues` em STRICT; severity WARNING→ERROR
-    no flip.
+    - Resolver binário explícito: `shutil.which("qlty")` + fallback
+      `Path.home()/".qlty/bin/qlty"` (constante).
+      **Ausência = Issue visível severity NOTE/ERROR, nunca false-green** (base_gate.\_run
+      mascara spawn-failure como exit 1/stdout vazio — tratar).
+    - cwd = workspace root (config SSOT em `<workspace>/.qlty/`; projetos são submodules)
+      — novo hook template `_check_cwd()` em `base_gate.py` (+7 LOC, default project_dir,
+      zero mudança nos 10 gates existentes); comando
+      `[QLTY_BINARY, "smells", "--all", "sarif", "--include-tests", "--no-snippets",`
+      `"--quiet", "--no-upgrade-check", <project_dir.name>]`.
+    - `_issues_from_sarif` classmethod PURO (testável com fixture literal):
+      `u.Cli.json_parse` → `runs[0].results[]`; `ruleId "qlty:<type>"` → `Issue.code`; uri
+      prefix-stripped; mensagem enriquecida =
+      `"{sarif_text} — {problem}. Fix: {fix} [ENFORCE-NNN §anchor]"` via
+      `c.Infra.SMELLS_RULE_TAGS` (ruleId→tag) +
+      `from flext_core import c; c.ENFORCEMENT_RULES_TEXT[tag]` —
+      **SSOT de textos = flext-core, infra só mapeia** (drift test).
+    - **"Todos, sempre":** após parse,
+      `warnings.warn(issue.formatted, FlextSmellViolation, stacklevel=2)` por finding —
+      warnings emitidos em TODA execução do gate, independente do modo.
+    - `passed = True` em `GateMode.WARN`, `not issues` em STRICT; severity WARNING→ERROR
+      no flip.
 - Constantes (`_constants/check.py`, +~30 LOC): `GateMode(StrEnum)` WARN/STRICT;
   `SMELLS_GATE_MODE = GateMode.WARN` (**flip = esta linha**); `QLTY_BINARY`,
   `QLTY_BINARY_FALLBACK`, `SMELLS_QLTY_ARGS`, `SMELLS_RULE_PREFIX`, `SMELLS_RULE_TAGS`

@@ -226,15 +226,15 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 - PR **#854** `[WIP] Keep installed runtime wheels reproducible and workspaces isolated`
   (`fix/editable-runtime-assets`, não-draft): `ci` FAILURE, `merge-guard` FAILURE,
   `release-plan` FAILURE (run 35744553820).
-  - **WIP no commit**: guard rejeita subject `^\[WIP\]|^WIP|^wip` em dev ("WIP head
-    cannot merge into dev: [WIP] preserve deterministic installed wheel identity…").
-  - **WIP no título**: release-plan falhou com
-    `PR_TITLE: [WIP] Restore editable setup without release artifacts`.
-  - **3 projeções regeradas** (step "gen fixed point (blocking)", gerador republicou →
-    árvore suja → exit 1): `scripts/__init__.py`,
-    `src/ai_hub/services/_installed_runtime/__init__.py`,
-    `src/ai_hub/services/_session_learning/__init__.py`.
-  - Local dev estava clean — a divergência existe **só no branch do PR**.
+    - **WIP no commit**: guard rejeita subject `^\[WIP\]|^WIP|^wip` em dev ("WIP head
+      cannot merge into dev: [WIP] preserve deterministic installed wheel identity…").
+    - **WIP no título**: release-plan falhou com
+      `PR_TITLE: [WIP] Restore editable setup without release artifacts`.
+    - **3 projeções regeradas** (step "gen fixed point (blocking)", gerador republicou →
+      árvore suja → exit 1): `scripts/__init__.py`,
+      `src/ai_hub/services/_installed_runtime/__init__.py`,
+      `src/ai_hub/services/_session_learning/__init__.py`.
+    - Local dev estava clean — a divergência existe **só no branch do PR**.
 - dev tip com runs FAILURE: CI `35746445654`, Docs `35746445781`; PR #836 (dev→main) CI
   `35746454609`.
 - Outros PRs: #856/#855 drafts, #842-#838 dependabot, #836 release.

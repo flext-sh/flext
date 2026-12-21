@@ -504,14 +504,14 @@ anything.*
     5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
      retired.
 - **Binding rules.**
-  - A class is consumed only through its package's generated lazy
-    `__init__`. Authored code never imports from a module file and never calls
-    `importlib` or `__import__`. The sole exception is the generated
-    initializers and the flext-core lazy modules. A data-driven load by name,
-    such as a plugin or the generator, goes through the flext-core lazy public
-    loader.
-  - `__init__.py`, the `TYPE_CHECKING` view and every flext-core lazy wiring
-    are generator output, with one template and no exception.
+    - A class is consumed only through its package's generated lazy
+      `__init__`. Authored code never imports from a module file and never calls
+      `importlib` or `__import__`. The sole exception is the generated
+      initializers and the flext-core lazy modules. A data-driven load by name,
+      such as a plugin or the generator, goes through the flext-core lazy public
+      loader.
+    - `__init__.py`, the `TYPE_CHECKING` view and every flext-core lazy wiring
+      are generator output, with one template and no exception.
 - ~~**Diamond.** Depth-first discovery differs from C3 only when two branches of
   a diamond bind the same member. Generation rejects that case by name.~~
   **Superseded on 2026-12-10** by
@@ -799,13 +799,13 @@ rule of the facade letter structure is completed as follows.
   renamed with `make mod`, under the deprecated-signature window of
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   for every external reader:
-  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
-    classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
-    `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
-    `DEFINITION_TYPES`.
-  - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
-  - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
-    test-runner capability (`TestRunner`).
+    - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
+      classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
+      `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
+      `DEFINITION_TYPES`.
+    - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
+    - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
+      test-runner capability (`TestRunner`).
 - **Cross-package holders (2026-12-14).** The generated root export
   `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
   decorators and constants there. Its type holder inherits

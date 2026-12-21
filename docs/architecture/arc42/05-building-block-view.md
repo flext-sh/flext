@@ -20,10 +20,10 @@ that is the single public surface of each package.
 ## Table of Contents
 
 - [5. Building Block View](#5-building-block-view)
-  - [5.1 Workspace Level](#51-workspace-level)
-  - [5.2 Package Level](#52-package-level)
-  - [5.3 Facade Level](#53-facade-level)
-  - [5.4 Operational Layer](#54-operational-layer)
+    - [5.1 Workspace Level](#51-workspace-level)
+    - [5.2 Package Level](#52-package-level)
+    - [5.3 Facade Level](#53-facade-level)
+    - [5.4 Operational Layer](#54-operational-layer)
 
 ## 5.1 Workspace Level
 
