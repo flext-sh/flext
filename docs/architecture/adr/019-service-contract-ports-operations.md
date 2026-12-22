@@ -79,6 +79,13 @@
     4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
+- **Clarification, 2026-12-22 (operator decision: one `config.DcFinan` in dc-finan).**
+  Items 1 and 4 of the 2026-11-19 amendment bound which config domains a route loads,
+  not how many a package declares. A package may declare a single config domain; a
+  command that reads config then loads and validates that whole domain, so one invalid
+  rule fails every command that reads config. Help still loads no config domain, a
+  command whose owner reads no config loads none, and no other package gains an
+  exemption from items 1 and 4.
 
 ## Context
 
@@ -139,6 +146,16 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
+
+   **When `adapters/` exists (operator order 2026-12-22, verbatim: "adatpers/ é quando
+   há multiplas opç!oes de implementação, documente em flext, faça skills melhore e
+   ajuste globalmente").** A package has an `adapters/` directory only for a port with
+   two or more implementations, one of which `api.py` selects and injects. With a single
+   implementation there is no `adapters/` module: the external library enters through
+   the owning domain's `u`
+   ([ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
+   A directory is never created for a future second implementation. The word "adapter"
+   elsewhere in this ADR names the role behind a port, not that directory.
 
 3. **Truthful runtime.** The settings hook is read through `p.RuntimeBootstrapProvider`
    (no new base method, so no fleet-wide `@override` sweep); runtime seeds are

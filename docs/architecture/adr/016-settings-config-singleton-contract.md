@@ -106,7 +106,11 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    and every other declared consumer) consume the typed facade only (ADR-015
    R1); local re-implementations of env/config resolution are exterminated in the same
    cutover, with migration through `make gen` projections — never hand-edited
-   duplicates.
+   duplicates. *(Amendment 2026-12-22: the formats, the section derivation and the
+   error provenance of the configuration source belong to
+   [ADR-005](005-config-settings-constants-templates-schemas-ssot.md#domain-boundaries-and-value-flow-amended-2026-10-28).
+   They do not change the lifecycle described here, and the interpretation in item 6
+   remains pending operator confirmation.)*
 
 6. **Single declared axiom (operator decision D1, 2026-12-09; epic `flext-v4rtx`).**
    `FlextSettings.fetch_global` and `FlextConfig.fetch_global` are the one declared
