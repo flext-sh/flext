@@ -25,8 +25,12 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   unrelated real-work tests. Done: 35 load-bound modules slow-marked with measurements;
   PR #3204 merged as `a66a666c9e`; the bead is closed. Keep the same treatment for new
   measured cases and never slow-mark a module with a real red (`flext-btkf2`).
-- `flext-kq8x3` (P1, bug) - The pytest plugin imports heavy modules. Remains: import
-  weight in the plugin path. Next: measure it and make the heavy imports lazy.
+- `flext-sfy14` (P0, bug) - Lazy import campaign for flext-core, flext-cli, flext-infra,
+  flext-tests and ai-hub (operator, 2026-12-22). Measured at the tip on 2026-12-22:
+  `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, against a budget of
+  fewer than 100. Order: the codemod first, fast and complete; then the gate; then one
+  project per PR; then `make gen` and the commit-stage gate; then every other project.
+  Manual edits only where the codemod refuses. Next: `flext-sfy14.1`.
 - `flext-7a8hs` (P1, epic) - Per-tree attestation receipt for check and tests. Remains:
   `make verify-attestation` against signed tags and PR CI reading it. Next: implement the
   receipt verifier (ADR-037, ADR-038 §7).

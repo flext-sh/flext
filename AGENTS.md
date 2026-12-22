@@ -650,7 +650,8 @@ The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-ful
 `release-*` family (`release-plan`, `release-build`, `release-tag`,
 `release-version`, `release-publish`)
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
-operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
+operator 2026-11-25, amended 2026-11-29 and 2026-12-22). `make gen` is public: it runs
+the lazy import codemod and then every generation. There is no public `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;

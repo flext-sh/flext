@@ -523,7 +523,11 @@ anything.*
   **Superseded on 2026-12-10** by
   [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
   a facade imports its real parts normally and the accepted cost is that touching
-  a facade loads all its parts. Kept as history.
+  a facade loads all its parts. Kept as history. *Amended 2026-12-22 (operator):*
+  that cost is bounded by the module budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+  A part is light enough to load with its facade: it imports no SDK and, in `u`,
+  no Pydantic, and its method delegates at call time to a private adapter.
 - **Acceptance.** *(2026-12-10: the "parts decoded" counter below is dead,
   because decoding is itself pre-discovery; the other two counters are carried
   into the blocking runtime counter test of

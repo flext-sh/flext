@@ -468,6 +468,15 @@ A letter of any facade package read through its module object (`import pkg`,
 then `pkg.u.X`) is rewritten by the same letter-binding rule data to the binding
 this decision elects.
 
+**Amendment 2026-12-22 — lazy loading never justifies the package object**
+(operator: `flext_core.FlextSettings(...)` and `examples.m.StructlogOptions(...)`
+are a severe violation). Reading a letter or class as `<pkg>.<Name>` is
+forbidden in `src`, `tests`, `examples` and `scripts`, also when it is meant to
+defer an import. No codemod or generator emits it, and `make mod` rewrites the
+existing sites to `from <pkg> import <letter>`. One site that cannot be
+rewritten is reported with its file, line and reason and never stops the repair
+of the others.
+
 **Amendment 2026-11-02 — import header, automatic repair and rewiring**
 (operator order, tracker memory `operator-order-2026-11-02-import-header-auto-rewire`,
 translated from Portuguese: "a serious example of rule simplification that breaks
@@ -755,6 +764,15 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        rule `ban-lazy-prediscovery` deletes pre-discovery
        ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
        No new verb.
+       *Amended 2026-12-22 (operator).* The budget is fewer than 100 new modules,
+       standard library included, for the package, for each letter and for each
+       entry point, measured in a fresh process. `m` owns Pydantic, so Pydantic's
+       own modules do not count there; `import u` never loads Pydantic. `pytest` is
+       loaded by `tests` and never by `src`: only a project's `tests/`,
+       `flext-tests` and the plugin pytest itself opens import it. The gate runs at
+       the commit stage, which CI repeats. An excess is repaired by the flext-infra
+       codemod, never by raising the budget; a manual edit is admitted only for a
+       site the codemod refuses with its file, line and reason.
      - **Catches (R4, operator decision 2026-12-10).** Catches follow ADR-001: a
        catch that does not re-raise is an explicit recovery by the owner with a
        verified postcondition;

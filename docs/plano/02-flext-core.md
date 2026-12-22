@@ -39,7 +39,5 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 ## Without an owning bead yet
 
-- CLI import cost is about 3 s from the eager `flext_core` + `flext_cli` group: profile
-  first, then make the group lazy (P1).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).
