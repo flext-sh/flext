@@ -730,9 +730,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        que ser sempre descoplada 100% do tempo e sempre, qq coisa fora isso é violação
        gravíssima".
      - Library access happens only in the owning `c/t/p/m/u` modules (Decisions 1 and
-       15). A port with several implementations keeps them in `adapters/`;
-       [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision) owns when
-       that directory exists.
+       15). [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision) owns
+       when an `adapters/` directory exists.
      - **Ban list (operator order 2026-12-09/10 and operator decision 2026-12-10;
        epic `flext-v4rtx`).** Each rule is enforced by one generalized flext-infra
        rule with an automatic fix in `make check` or `make mod`; the fix deletes
