@@ -1178,7 +1178,8 @@ CLI + pytest plugin, **never imported at runtime**.
       [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
       `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
       through the native MRO; a heavy capability is its own lazy entry outside any
-      eager MRO. The generated init carries only `_LAZY_IMPORTS`,
+      eager MRO, except in `u`, whose domain facades are composed by MRO within the
+      module budget (operator, 2026-12-22). The generated init carries only `_LAZY_IMPORTS`,
       `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
       `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
       only on an actual attribute access; a name the code does not bind is an
