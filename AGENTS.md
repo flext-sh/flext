@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -646,11 +646,12 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
+`gen`, `lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
 `release-*` family (`release-plan`, `release-build`, `release-tag`,
 `release-version`, `release-publish`)
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
-operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
+operator 2026-11-25, amended 2026-11-29 and 2026-12-22). `make gen` is public: it runs
+the lazy import codemod and then every generation. There is no public `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
@@ -1020,6 +1021,8 @@ CLI + pytest plugin, **never imported at runtime**.
     know which implementation they hold; their interface stays fully decoupled. The
     flext-ldif ADR-005 auto-discovery registry and priority resolution are superseded
     (amended 2026-10-25).
+    [ADR-019 Decision 2](docs/architecture/adr/019-service-contract-ports-operations.md#decision)
+    owns when an `adapters/` directory exists.
 
   - **Facades and services understand only the standard; dialects never know each
     other** (operator orders 2026-10-25, tracker keys

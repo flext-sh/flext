@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-20.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -29,6 +29,10 @@ os projetos e flext-infra"): the commit hook and CI fail on a stale projection
 through a read-only freshness check
 ([Amendment 2026-12-20](#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
+Amended 2026-12-22 (operator: the statement that `gen` is not public "está
+errada"): `make gen` is a public verb again (item 1). `make check` stays the
+single gate. Implementation is tracked by `flext-sfy14`.
+
 ## Context
 
 The common Make surface exposed `gen`, `fix`, `fmt` and `lock` beside `check`.
@@ -43,8 +47,9 @@ and CI could not tell a forgotten local step from a real defect.
 > gates.
 
 1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
-   `tests`, `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock`
-   are not public.
+   `tests`, `tests-full`, `gen`, `help`, `build` and `clean`. `fix`, `fmt` and `lock`
+   are not public. `make gen` runs the lazy import codemod and then every
+   generation (operator, 2026-12-22); it verifies nothing and replaces no gate.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
@@ -122,7 +127,7 @@ population, environment and conclusion attached to its own revision.
   target, `ai-hub wip save` records the receipt for the committed tree, the hook
   reuses it for the same tree, ai-hub signs it, and CI verifies that signed proof
   without rerunning the gates.
-- Instructions naming `make gen`, `make fix`, `make fmt` or `make lock` are stale
+- Instructions naming `make fix`, `make fmt` or `make lock` are stale
   and are corrected at their owner.
 - A non-converging generator or fixer surfaces as a failing `make check` instead of
   a silent oscillation.
