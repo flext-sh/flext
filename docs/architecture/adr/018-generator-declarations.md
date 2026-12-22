@@ -791,15 +791,22 @@ rule of the facade letter structure is completed as follows.
   of the holder rule no longer applies to a heavy library.
 - **Annotation aliases.** [ADR-028 Decision 2](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-2)
   still holds: annotations read `t.<Ns>.<Capability>.<Name>`. The typings holder
-  imports no library. Each PEP 695 alias value reads the runtime class through
+  imports no library. ~~Each PEP 695 alias value reads the runtime class through
   the package object. Python evaluates an alias value only when `__value__` is
   read, so composing `t` loads nothing, and a read resolves through the lazy
-  export to the library's own class.
-- **Operation-scoped libraries.** A library that only one operation reads (the
+  export to the library's own class.~~ **Superseded on 2026-12-22** by
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  reading through a package object is forbidden. The codemod pilot
+  (`flext-sfy14.1`) proves the compliant form within the budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+- ~~**Operation-scoped libraries.** A library that only one operation reads (the
   pytest runner's Testmon data in its config recorder) is resolved inside that
   operation with `importlib.import_module`. Its annotations import under
   `TYPE_CHECKING`, and the module that declares the operation imports no such
-  library.
+  library.~~ **Superseded on 2026-12-22** by
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  only package `__init__.py` files and the lazy import modules load a module
+  directly.
 - **Renames.** The existing library-named members violate Decision 15 and are
   renamed with `make mod`, under the deprecated-signature window of
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
@@ -863,9 +870,13 @@ imports each of the five letters and loads none of them.
   class whose methods delegate at call time. The modules that import the
   distribution are adapters in a private subpackage. A class that subclasses a
   library class is an adapter: it is a plain lazy export of its own, and no
-  facade composes it. A boundary reaches an adapter through its
+  facade composes it. ~~A boundary reaches an adapter through its
   subpackage object at call time (`_xlsx.FlextCliUtilitiesXlsxRenderer`,
-  `_rope.FlextInfraRopeProject`), never through a name bound at import.
+  `_rope.FlextInfraRopeProject`), never through a name bound at import.~~
+  **Superseded on 2026-12-22** by
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  reading through a subpackage object is forbidden. The codemod pilot
+  (`flext-sfy14.1`) proves the compliant form within the module budget.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.

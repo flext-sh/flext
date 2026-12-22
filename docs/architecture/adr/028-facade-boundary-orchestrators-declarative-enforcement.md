@@ -469,17 +469,24 @@ A letter of any facade package read through its module object (`import pkg`,
 then `pkg.u.X`) is rewritten by the same letter-binding rule data to the binding
 this decision elects.
 
-**Amendment 2026-12-22 — lazy loading never justifies the package object**
+**Amendment 2026-12-22 — one import form, one exception**
 (operator: `flext_core.FlextSettings(...)` and `examples.m.StructlogOptions(...)`
-are a severe violation). Reading a letter or class as `<pkg>.<Name>` is
-forbidden in `src`, `tests`, `examples` and `scripts`, also when it is meant to
-defer an import. No codemod or generator emits it, and `make mod` rewrites the
-existing sites to `from <pkg> import <letter>`. One site that cannot be
-rewritten is reported with its file, line and reason and never stops the repair
-of the others. The rewrite never turns a site into a direct import from a module
-path: that stays absolutely forbidden, because it breaks the lazy import chain.
-Only package `__init__.py` files and the flext-core lazy modules import that way
-(operator, 2026-12-22).
+are a severe violation; "a única excessao é para INIT E O PRÓPRIOS LAZY IMPORT,
+TODO O RESTO EM ABSOLUTO, COMPLETO E TOTAL NÃO PODE SER NAMESPACE E NEM POR
+MODULO DIRETO"; "QQ COISA FORA DISSO TEM QUE SER EXPRESSAMENTE PROIBIDO E
+REFATORADO POR FLEXT-INFRA CODEMOD"). The only exception is the package
+`__init__.py` files and the lazy import modules themselves. Everywhere else, in
+every tier and file, reading a name through a package object (`<pkg>.<Name>`, a
+subpackage object read at call time included) and importing from a module path
+(`from <pkg>.<module> import <name>`) are expressly forbidden, also when meant
+to defer an import, because either one breaks the lazy import chain. The only
+form is `from <pkg> import <name>`, from the package whose lazy `__init__`
+publishes the name. No codemod or generator emits a forbidden form, and the
+flext-infra codemod (`make mod`) refactors every other one. It derives the sites
+from the sources, with no hardcoded list and no exclusion beyond that one
+exception. A site it cannot rewrite is reported with its file, line and reason
+and never stops the repair of the others. This amendment prevails over any
+earlier passage that allows such a read.
 
 **Amendment 2026-11-02 — import header, automatic repair and rewiring**
 (operator order, tracker memory `operator-order-2026-11-02-import-header-auto-rewire`,
