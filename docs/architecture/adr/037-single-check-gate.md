@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-20.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 

@@ -1,11 +1,12 @@
 # ADR-028 — Facade Boundary: External Libraries, Orchestrators, Declarative Enforcement
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
-> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
-> correção e formatação são fases do `make check`; o texto abaixo registra a
-> decisão como foi tomada.
+> **Nota (27/11/2026, emendada em 22/12/2026):** os verbos `make fix` e
+> `make fmt` citados nesta ADR foram retirados pela
+> [ADR-037](037-single-check-gate.md); `make gen` voltou a ser público. Geração,
+> correção e formatação são também fases do `make check`; o texto abaixo
+> registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-14.1; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; supersedes 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -771,8 +772,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        loaded by `tests` and never by `src`: only a project's `tests/`,
        `flext-tests` and the plugin pytest itself opens import it. The gate runs at
        the commit stage, which CI repeats. An excess is repaired by the flext-infra
-       codemod, never by raising the budget; a manual edit is admitted only for a
-       site the codemod refuses with its file, line and reason.
+       codemod, never by raising the budget, a project override included; a manual
+       edit is admitted only for a site the codemod refuses with its file, line and
+       reason.
      - **Catches (R4, operator decision 2026-12-10).** Catches follow ADR-001: a
        catch that does not re-raise is an explicit recovery by the owner with a
        verified postcondition;

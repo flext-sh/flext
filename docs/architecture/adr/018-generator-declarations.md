@@ -1,9 +1,10 @@
 # ADR-018 — Generator Declarations Law
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
-> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
-> correção e formatação são fases do `make check`; o texto abaixo registra a
-> decisão como foi tomada.
+> **Nota (27/11/2026, emendada em 22/12/2026):** os verbos `make fix` e
+> `make fmt` citados nesta ADR foram retirados pela
+> [ADR-037](037-single-check-gate.md); `make gen` voltou a ser público. Geração,
+> correção e formatação são também fases do `make check`; o texto abaixo
+> registra a decisão como foi tomada.
 
 ## Offline dependency and architecture references (amended 2026-10-28)
 

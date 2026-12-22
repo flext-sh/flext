@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -646,7 +646,7 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
+`gen`, `lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
 `release-*` family (`release-plan`, `release-build`, `release-tag`,
 `release-version`, `release-publish`)
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
