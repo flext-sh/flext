@@ -801,8 +801,8 @@ rule of the facade letter structure is completed as follows.
   export to the library's own class.~~ **Superseded on 2026-12-22** by
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
   reading through a package object is forbidden. The only form is
-  `from <pkg> import <Name>`; the codemod pilot (`flext-sfy14.1`) proves it
-  within the budget of
+  `from <pkg> import <Name>`, with the domain facade form of the `u` rule below;
+  the budget stays that of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
 - ~~**Operation-scoped libraries.** A library that only one operation reads (the
   pytest runner's Testmon data in its config recorder) is resolved inside that
@@ -885,9 +885,12 @@ imports each of the five letters and loads none of them.
   `_rope.FlextInfraRopeProject`), never through a name bound at import.~~
   **Superseded on 2026-12-22** by
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
-  reading through a subpackage object is forbidden. The only form is
-  `from <pkg> import <Name>`; the codemod pilot (`flext-sfy14.1`) proves it
-  within the module budget.
+  reading through a subpackage object is forbidden. The form (operator,
+  2026-12-22): a domain facade module (`_utilities/xlsx.py`) is the facade of
+  the classes in `_utilities/_xlsx/*.py`, composed by MRO
+  ([ADR-014 §1](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)),
+  and every name comes by `from <pkg> import <Name>`. Imports, classes and facade
+  MRO are adjusted to this form, with no exception.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
