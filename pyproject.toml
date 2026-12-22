@@ -280,6 +280,7 @@ project-excludes = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -475,6 +476,7 @@ extend-exclude = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -626,7 +628,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@c053608e9348260a8ec9005cb50e5f6aeee7e9eb",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@8de14ffe4873b407a7ce29be789c03a7d7ff50aa",
   "flext-api",
   "flext-auth",
   "flext-ldif",
