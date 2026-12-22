@@ -1020,6 +1020,8 @@ CLI + pytest plugin, **never imported at runtime**.
     know which implementation they hold; their interface stays fully decoupled. The
     flext-ldif ADR-005 auto-discovery registry and priority resolution are superseded
     (amended 2026-10-25).
+    [ADR-019 Decision 2](docs/architecture/adr/019-service-contract-ports-operations.md#decision)
+    owns when an `adapters/` directory exists.
 
   - **Facades and services understand only the standard; dialects never know each
     other** (operator orders 2026-10-25, tracker keys
