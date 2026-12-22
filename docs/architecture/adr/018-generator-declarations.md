@@ -145,8 +145,11 @@ bytes, parse a replacement module or inject that replacement into the native
 module cache. Repair the operation that produced the invalid candidate.
 
 The 2026-11-01 projection correction below confines this semantic refactoring
-contract to `make mod`; `make gen` consumes declarations without changing authored
-structure. Preserve existing class/member shapes, bodies and public functionality.
+contract to `make mod`; the projection phase of `make gen` consumes declarations
+without changing authored structure. *Amended 2026-12-22 (operator):* before that
+phase, `make gen` runs the `import-normalization` codemod on Rope
+([ADR-037](037-single-check-gate.md#decision)). Preserve existing class/member
+shapes, bodies and public functionality.
 Compose the existing typed owners through CA and explicit DI to reduce coupling
 and the execution chain; do not replace it with wrappers or another engine.
 
@@ -173,8 +176,8 @@ two such classes never combines their instance layouts in the facade's MRO.
 
 **Projection-engine correction, approved 2026-11-01.** The incident mandate
 supersedes the 2026-10-29 requirement to use native semantic machinery during
-generation. `make gen` projects declarations through one typed, invocation-local
-source inventory parsed with the standard-library AST. It opens no Rope projects,
+generation. The projection phase of `make gen` projects declarations through one
+typed, invocation-local source inventory parsed with the standard-library AST. It opens no Rope projects,
 moves no modules, rewrites no consumers and runs no semantic convergence loop.
 Family composition and direct exports retain all declared module correspondence,
 types and identities. Missing or ambiguous declarations fail explicitly; generated
@@ -524,11 +527,7 @@ anything.*
   **Superseded on 2026-12-10** by
   [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10):
   a facade imports its real parts normally and the accepted cost is that touching
-  a facade loads all its parts. Kept as history. *Amended 2026-12-22 (operator):*
-  that cost is bounded by the module budget of
-  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
-  A part is light enough to load with its facade: it imports no SDK and, in `u`,
-  no Pydantic, and its method delegates at call time to a private adapter.
+  a facade loads all its parts. Kept as history.
 - **Acceptance.** *(2026-12-10: the "parts decoded" counter below is dead,
   because decoding is itself pre-discovery; the other two counters are carried
   into the blocking runtime counter test of
@@ -704,7 +703,12 @@ marked superseded).
 - **Owner defect.** A facade that cannot compose this way (an import cycle or a
   heavy part) is an owner defect, repaired at the owner; it is never worked around
   with member-level laziness.
-- **Accepted cost.** Touching a facade loads all of its parts.
+- **Accepted cost.** Touching a facade loads all of its parts. *Amended
+  2026-12-22 (operator):* that cost is bounded by the module budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+  A part is light enough to load with its facade: it imports no SDK and, in `u`,
+  no Pydantic, and its method delegates at call time to a private adapter,
+  imported by name (`from <pkg> import <Name>`).
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
@@ -796,8 +800,9 @@ rule of the facade letter structure is completed as follows.
   read, so composing `t` loads nothing, and a read resolves through the lazy
   export to the library's own class.~~ **Superseded on 2026-12-22** by
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
-  reading through a package object is forbidden. The codemod pilot
-  (`flext-sfy14.1`) proves the compliant form within the budget of
+  reading through a package object is forbidden. The only form is
+  `from <pkg> import <Name>`; the codemod pilot (`flext-sfy14.1`) proves it
+  within the budget of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
 - ~~**Operation-scoped libraries.** A library that only one operation reads (the
   pytest runner's Testmon data in its config recorder) is resolved inside that
@@ -821,9 +826,14 @@ rule of the facade letter structure is completed as follows.
 - **Cross-package holders (2026-12-14).** The generated root export
   `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
   decorators and constants there. Its type holder inherits
-  `t.Infra.TestRunner`. A type alias resolves through the package when
-  Python evaluates its value. The pytest plugin remains an installed entry
-  point outside the utilities MRO.
+  `t.Infra.TestRunner`. ~~A type alias resolves through the package when
+  Python evaluates its value.~~ The pytest plugin remains an installed entry
+  point outside the utilities MRO. *Amended 2026-12-22 (operator):* reading
+  through a package object is forbidden
+  ([ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)),
+  and under
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)
+  no `src` module reads this holder: only the test tier loads it.
 - **Runtime evidence.** Fresh processes importing each of `c`, `t`, `p`,
   `m` and `u` in flext-infra and ai-hub loaded no pytest, LibCST, Rope
   or GitPython. Accessing `t.Infra.TestRunner.Config.__value__` returned
@@ -875,8 +885,9 @@ imports each of the five letters and loads none of them.
   `_rope.FlextInfraRopeProject`), never through a name bound at import.~~
   **Superseded on 2026-12-22** by
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
-  reading through a subpackage object is forbidden. The codemod pilot
-  (`flext-sfy14.1`) proves the compliant form within the module budget.
+  reading through a subpackage object is forbidden. The only form is
+  `from <pkg> import <Name>`; the codemod pilot (`flext-sfy14.1`) proves it
+  within the module budget.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
@@ -1101,7 +1112,9 @@ invocation; `make check` compares its drift
 without mutation. Authored annotation and layout cutover, structural consumer
 rewiring and obsolete-owner retirement belong to `make mod`, under
 [ADR-010's operation ownership](010-unified-project-standardization-via-codegen.md#3b-semantic-discovery-and-automated-rewiring).
-Generation does not execute an authored codemod or invoke `make mod`. The existing
+The projection phase executes no codemod and invokes no `make mod`; the
+`make gen` verb runs the `import-normalization` codemod before it (amended
+2026-12-22, [ADR-037](037-single-check-gate.md#decision)). The existing
 modification candidate includes dependent protocols, facades and lazy exports
 through their existing projection owner as coherent migration effects; it neither
 invokes `make gen` nor implements another generator.

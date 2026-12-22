@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-22.1; supersedes 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.2; supersedes 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -482,11 +482,12 @@ subpackage object read at call time included) and importing from a module path
 to defer an import, because either one breaks the lazy import chain. The only
 form is `from <pkg> import <name>`, from the package whose lazy `__init__`
 publishes the name. No codemod or generator emits a forbidden form, and the
-flext-infra codemod (`make mod`) refactors every other one. It derives the sites
+flext-infra codemod refactors every other one, on Rope, by extending the existing
+`import-normalization` law, never through a parallel law. It derives the sites
 from the sources, with no hardcoded list and no exclusion beyond that one
-exception. A site it cannot rewrite is reported with its file, line and reason
-and never stops the repair of the others. This amendment prevails over any
-earlier passage that allows such a read.
+exception. A site it cannot rewrite is reported with its file, line and reason,
+stays a violation and never stops the repair of the others. This amendment
+prevails over any earlier passage that allows such a read.
 
 **Amendment 2026-11-02 — import header, automatic repair and rewiring**
 (operator order, tracker memory `operator-order-2026-11-02-import-header-auto-rewire`,
@@ -856,9 +857,12 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
      - **Projection exception approved 2026-11-01.** [ADR-018's pure-projection
        correction](018-generator-declarations.md#nested-facade-projection)
        supersedes this decision's Rope-only parsing and project requirements for
-       `make gen` alone. Generation uses the existing typed standard-library AST
-       declaration inventory, opens no Rope project and performs no source movement,
-       consumer rewiring or semantic convergence. Preserve existing declaration
+       the projection phase of `make gen` alone. That phase uses the existing typed
+       standard-library AST declaration inventory, opens no Rope project and
+       performs no source movement, consumer rewiring or semantic convergence.
+       *Amended 2026-12-22 (operator):* `make gen` runs the `import-normalization`
+       codemod on Rope before that phase
+       ([ADR-037](037-single-check-gate.md#decision)). Preserve existing declaration
        shapes and public contracts; the complete generation budget is below twenty
        seconds. Semantic modification remains native Rope-owned. This exception
        authorizes no alternate semantic engine, LibCST route or parallel publisher.
