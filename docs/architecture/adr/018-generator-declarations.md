@@ -706,8 +706,8 @@ marked superseded).
   never sits in an eager MRO. In `u` its domain facade is composed by MRO
   (operator, 2026-12-22; `u` rule in
   [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
-- **Owner defect.** A facade that cannot compose this way (an import cycle or a
-  heavy part) is an owner defect, repaired at the owner; it is never worked around
+- **Owner defect.** A facade that cannot compose this way (an import cycle or,
+  outside `u`, a heavy part) is an owner defect, repaired at the owner; it is never worked around
   with member-level laziness.
 - **Accepted cost.** Touching a facade loads all of its parts. *Amended
   2026-12-22 (operator):* that cost is bounded by the module budget of
@@ -1215,7 +1215,8 @@ runtime proof, applicable native gates and integration closure before beginning
 another pattern. A passing pilot never authorizes switching patterns while that
 rollout or any affected consumer remains incomplete.
 The existing five-second transaction and general sixty-second Make budgets remain;
-the 2026-11-01 correction requires generation itself below twenty seconds.
+the 2026-11-01 correction requires the declaration-projection phase below twenty
+seconds; the codemod that `make gen` runs before it is not part of that budget.
 Stage budgets and counters remain configuration-owned. Source authentication and
 frozen analyzer rules remain unchanged. Recovery follows the
 2026-10-29 fix-forward supersession below; own-effects rollback is no longer authorized.

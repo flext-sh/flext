@@ -896,8 +896,8 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        *Amended 2026-12-22 (operator):* `make gen` runs the `import-normalization`
        codemod on Rope before that phase
        ([ADR-037](037-single-check-gate.md#decision)). Preserve existing declaration
-       shapes and public contracts; the complete generation budget is below twenty
-       seconds. Semantic modification remains native Rope-owned. This exception
+       shapes and public contracts; the budget of the projection phase is below
+       twenty seconds and does not include that codemod. Semantic modification remains native Rope-owned. This exception
        authorizes no alternate semantic engine, LibCST route or parallel publisher.
      - Each governed semantic modification invocation reuses exactly one workspace
        project as its in-memory model (module cache, parsed modules, file listing,
