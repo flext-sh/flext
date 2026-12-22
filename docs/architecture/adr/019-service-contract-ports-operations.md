@@ -79,6 +79,13 @@
     4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
+- **Clarification, 2026-12-22 (operator decision: one `config.DcFinan` in dc-finan).**
+  Items 1 and 4 of the 2026-11-19 amendment bound which config domains a route loads,
+  not how many a package declares. A package may declare a single config domain; a
+  command that reads config then loads and validates that whole domain, so one invalid
+  rule fails every command that reads config. Help still loads no config domain, a
+  command whose owner reads no config loads none, and no other package gains an
+  exemption from items 1 and 4.
 
 ## Context
 
