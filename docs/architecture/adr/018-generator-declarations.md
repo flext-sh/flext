@@ -182,8 +182,9 @@ moves no modules, rewrites no consumers and runs no semantic convergence loop.
 Family composition and direct exports retain all declared module correspondence,
 types and identities. Missing or ambiguous declarations fail explicitly; generated
 initializers and existing generated filenames never become declaration authorities.
-The second generation must produce identical bytes, and the canonical generation
-budget is below 20 seconds. Semantic discovery, structural repair, consumer
+The second generation must produce identical bytes, and the budget of this
+projection phase is below 20 seconds; the codemod that `make gen` runs before it is
+not part of that budget. Semantic discovery, structural repair, consumer
 rewiring and source movement remain owned by `make mod` and its native workspace.
 This separation introduces no substitute semantic engine or alternate publisher.
 
@@ -649,8 +650,11 @@ the native MRO. Where it differs from any text above, this subsection prevails.
   one cache write in the module globals. A name the code does not bind raises
   `AttributeError`; a part that fails to import raises its own error with its
   cause. There is no fallback.
-- **Facades.** A facade is composed by the native MRO when it is accessed; a heavy
-  capability is a separate lazy export that never sits in an eager MRO.
+- **Facades.** A facade is composed by the native MRO when it is accessed. ~~A heavy
+  capability is a separate lazy export that never sits in an eager MRO.~~
+  **Superseded in `u` on 2026-12-22 (operator)** by the domain facade form of the
+  `u` rule in [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12);
+  it stands for the other letters.
 - **Enforcement (no return): four blockers.** Each fails the build on its own.
     1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
      and tier (src, tests, examples, scripts and generated output), and its
@@ -698,16 +702,17 @@ marked superseded).
   `settings` and `config` are package-map entries whose owner obtains the instance
   through `fetch_global()` on first access (singleton axiom above;
   [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
-- **Heavy capabilities.** A heavy capability is a separate export and never sits
-  in an eager MRO.
+- **Heavy capabilities.** Outside `u`, a heavy capability is a separate export and
+  never sits in an eager MRO. In `u` its domain facade is composed by MRO
+  (operator, 2026-12-22; `u` rule in
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
 - **Owner defect.** A facade that cannot compose this way (an import cycle or a
   heavy part) is an owner defect, repaired at the owner; it is never worked around
   with member-level laziness.
 - **Accepted cost.** Touching a facade loads all of its parts. *Amended
   2026-12-22 (operator):* that cost is bounded by the module budget of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
-  A part is light enough to load with its facade: it imports no SDK and, in `u`,
-  no Pydantic, and its method delegates at call time to a private adapter,
+  No part delegates to an adapter to escape it: the parts are composed by MRO and
   imported by name (`from <pkg> import <Name>`).
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
@@ -726,9 +731,10 @@ Removed ``m`` names with real consumers keep a marked one-week pass-through
 imports ``pydantic_settings`` at module level), touching ``m`` still loads the
 library through ``c``; that chain is a tracked follow-up.
 
-This follows ADR-018's "u — light boundary, private adapters" rule: a class that
-subclasses a library class is an adapter, a plain lazy export of its own, and no
-facade composes it.
+A settings class that subclasses a library class is a plain lazy export of its
+own, and `m` does not compose it. This pattern is for settings libraries only; in
+`u` the domain facade form applies (operator, 2026-12-22; see
+[facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
 
 Measured: ``import flext_core`` no longer loads ``pydantic_settings``
 (``pydantic_settings in sys.modules == False``); import time 163 ms → 152 ms.
@@ -876,18 +882,19 @@ imports each of the five letters and loads none of them.
   field carries an own enum whose values a contract test binds to the installed
   library, a protocol the library object satisfies, or `Hashable` when the
   object is only an identity key.
-- **`u` — light boundary, private adapters.** The facade composes a boundary
+- **`u` — domain facade composed by MRO.** ~~The facade composes a boundary
   class whose methods delegate at call time. The modules that import the
   distribution are adapters in a private subpackage. A class that subclasses a
   library class is an adapter: it is a plain lazy export of its own, and no
-  facade composes it. ~~A boundary reaches an adapter through its
+  facade composes it. A boundary reaches an adapter through its
   subpackage object at call time (`_xlsx.FlextCliUtilitiesXlsxRenderer`,
   `_rope.FlextInfraRopeProject`), never through a name bound at import.~~
   **Superseded on 2026-12-22** by
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
-  reading through a subpackage object is forbidden. The form (operator,
-  2026-12-22): a domain facade module (`_utilities/xlsx.py`) is the facade of
-  the classes in `_utilities/_xlsx/*.py`, composed by MRO
+  reading through a subpackage object is forbidden, and `u` has no delegating
+  boundary. The only form (operator, 2026-12-22): a domain facade module
+  (`_utilities/xlsx.py`) is the facade of the classes in `_utilities/_xlsx/*.py`,
+  composed by MRO
   ([ADR-014 §1](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)),
   and every name comes by `from <pkg> import <Name>`. Imports, classes and facade
   MRO are adjusted to this form, with no exception. The domain facade stays
@@ -913,6 +920,9 @@ imports each of the five letters and loads none of them.
 - **Acceptance.** For each of `c`, `t`, `p`, `m` and `u`, a fresh process
   imports the letter and holds no import package of a declared distribution in
   `sys.modules`; a deferred member read afterwards is the library's own object.
+  *Amended 2026-12-22 (operator):* `u` is accepted by its R6 budget instead, and a
+  library loaded by a composed domain facade counts in that budget; `import u`
+  still loads no Pydantic.
 
 **Error-handling amendment, 2026-10-29.** Generation handles operational and
 domain failures through the existing typed models/results and publisher at the

@@ -30,7 +30,8 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, against a budget of
   fewer than 100. Order: the codemod first, fast and complete; then the gate; then one
   project per PR; then `make gen` and the commit-stage gate; then every other project.
-  Manual edits only where the codemod refuses. Every codemod run or adjustment is
+  Manual edits only where the codemod refuses, never in facades, their MRO or their
+  declarations (ADR-028 Decision 10). Every codemod run or adjustment is
   piloted and validated first in the outermost projects. Next: `flext-sfy14.1`.
 - `flext-7a8hs` (P1, epic) - Per-tree attestation receipt for check and tests. Remains:
   `make verify-attestation` against signed tags and PR CI reading it. Next: implement the
