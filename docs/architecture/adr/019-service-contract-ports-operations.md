@@ -147,6 +147,16 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
 
+   **When `adapters/` exists (operator order 2026-12-22, verbatim: "adatpers/ é quando
+   há multiplas opç!oes de implementação, documente em flext, faça skills melhore e
+   ajuste globalmente").** A package has an `adapters/` directory only for a port with
+   two or more implementations, one of which `api.py` selects and injects. With a single
+   implementation there is no `adapters/` module: the external library enters through
+   the owning domain's `u`
+   ([ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
+   A directory is never created for a future second implementation. The word "adapter"
+   elsewhere in this ADR names the role behind a port, not that directory.
+
 3. **Truthful runtime.** The settings hook is read through `p.RuntimeBootstrapProvider`
    (no new base method, so no fleet-wide `@override` sweep); runtime seeds are
    `t.Port[p.X | None]`; validated construction replaces `model_copy(update=)`;
