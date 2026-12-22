@@ -476,7 +476,10 @@ forbidden in `src`, `tests`, `examples` and `scripts`, also when it is meant to
 defer an import. No codemod or generator emits it, and `make mod` rewrites the
 existing sites to `from <pkg> import <letter>`. One site that cannot be
 rewritten is reported with its file, line and reason and never stops the repair
-of the others.
+of the others. The rewrite never turns a site into a direct import from a module
+path: that stays absolutely forbidden, because it breaks the lazy import chain.
+Only package `__init__.py` files and the flext-core lazy modules import that way
+(operator, 2026-12-22).
 
 **Amendment 2026-11-02 — import header, automatic repair and rewiring**
 (operator order, tracker memory `operator-order-2026-11-02-import-header-auto-rewire`,
