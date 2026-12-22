@@ -298,6 +298,12 @@ only while the pytester plugin is active.
     A check run in which the codemod had to repair something does not pass that
     commit, the run made by `ai-hub wip save` included; the author commits the
     converged tree in a new run.
+    A numbered module (`*_part_NN.py`, `part_NN.py`) is such a violation: it is
+    split by responsibility, named by what the class does and composed by MRO into
+    its facade. Where no rule can express the name, it is corrected by hand, and
+    the commit aborts until then
+    (`operator-order-2026-12-22-numbered-modules-fixed-by-hand`; see
+    [ADR-014 §1](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)).
     *Decided, not yet active:* the `codemod`, `layout`, `fresh-import` and
     `enforcement-catalog` gates run at the push stage today, so the commit does not
     run them; `flext-sfy14.1` moves them to the commit stage. No rule of this
