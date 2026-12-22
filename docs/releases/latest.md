@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(adr): admit native TOML and path-derived sections in FlextConfig (#968)
 - chore(wip): flext-n994r work-in-progress save (#967)
 - chore(wip): preserve superseded history from FLEXT PR #963 (#966)
 - docs(admission): describe idle batch progress under current normal pressure (#965)
