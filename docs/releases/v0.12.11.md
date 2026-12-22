@@ -43,6 +43,7 @@
 
 ## Pull requests since last release
 
+- docs(adr): adapters/ exists only for ports with several implementations (#969)
 - docs(adr): admit native TOML and path-derived sections in FlextConfig (#968)
 - chore(wip): flext-n994r work-in-progress save (#967)
 - chore(wip): preserve superseded history from FLEXT PR #963 (#966)
