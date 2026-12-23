@@ -26,10 +26,10 @@
 > `db1a24e1a7cd756108bb7eab30418d5217e8e1ef`, retirou o wrapper
 > `systemd-run --user` e seus parâmetros `MemoryMax`/`CPUQuota` do dono
 > do Make. O
-> [contrato de execução](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/docs/guides/execution-context.md#L3262-L3274)
+> [contrato de execução](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#L3262-L3274)
 > registra a orientação do operador de 08/12/2026 e preserva a admissão
 > pela fila. O
-> [template atual](https://github.com/flext-sh/flext-infra/blob/10868c9f72ef302d0e14a7416d414c91cf6486b1/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
+> [template atual](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2#L71-L115)
 > mantém a recusa por carga das formas pesadas selecionadas (superseded on
 > 2026-12-10 by the "wait in a queue" decision; implementation pending in
 > `flext-bz6n1`) e
@@ -64,6 +64,7 @@
 - [Amendment 2026-12-12: a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot)
 - [Consequences](#consequences)
 - [Amendment 2026-12-18: the queue is obeyed; the timeout bounds the admitted run](#amendment-2026-12-18-the-queue-is-obeyed-the-timeout-bounds-the-admitted-run)
+- [Amendment 2026-12-20: one CPU per admitted run](#amendment-2026-12-20-one-cpu-per-admitted-run)
 
 <!-- TOC END -->
 
@@ -244,16 +245,21 @@ unless `fail_fast` is set, and its default is false.
   explicit absence (CI runners, hosts without a host-budget owner) selects
   `capacity.normal`. A declared snapshot that is missing, malformed, unknown or
   older than `valid_seconds` stops the admission with its cause.~~ (Superseded
-  2026-12-10: a missing or expired snapshot never blocks and logs one warning
+  2026-12-10: a missing or expired snapshot alone never blocks and logs one warning
   per snapshot; a malformed snapshot still fails loud naming its path.
   Refined 2026-12-12: a CI runner has no host-budget owner, so the snapshot is
   not consulted there and its absence is no warning, see
   [a CI runner reads no pressure snapshot](#amendment-2026-12-12-a-ci-runner-reads-no-pressure-snapshot).)
-- ~~`high` and `critical` both select `capacity.high`.~~ (Superseded
-  2026-12-10: `high` and `critical`, like a load per host CPU above
-  `load_per_cpu_ceiling`, make the host hot, and a hot host admits no waiter of
-  either class until the load falls or the wait expires.) The host-budget
-  owner's critical-pressure spawn block applies before this queue is reached.
+- High and critical pressure hold batch work. The host-budget owner's
+  critical-pressure spawn block applies before the queue is reached.
+  Projected pre-commit hooks retain their [2026-12-12 exemption](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load).
+- When load per host CPU exceeds `load_per_cpu_ceiling`,
+  the first eligible batch ticket can start if **all admission classes are
+  idle** and the host-budget owner reports `normal` pressure. A reading is
+  current only when its age is between zero and `valid_seconds`, inclusive.
+  An absent, expired or future reading cannot authorize this start. Under
+  the queue lock, the first grant creates a holder before the next decision.
+  FIFO order, class capacity and workspace conflicts still apply.
 
 ## Host admission and run limits of every verb
 
@@ -273,7 +279,7 @@ this rule bounds when any verb may start and what each verb may use.
 - **Owner:** the generated Makefile prelude (`templates/project/base/Makefile.j2`,
   section `host admission`), configured once in `make.admission` of
   `flext-infra` `src/flext_infra/config/codegen.yaml`:
-  `host_load_gate`, `max_processes` (2) and `overrides` per declared public
+  `host_load_gate`, `max_processes` (1) and `overrides` per declared public
   verb. Key replacement (operator decision 2026-12-10, implementation pending in
   `flext-bz6n1`): `load_per_cpu_ceiling` (2.0 per host CPU) replaces
   `max_load5` (20); `refusal_guidance` is retired; memory is bounded by
@@ -332,7 +338,8 @@ The operator decided on 2026-12-10 ("Wait in a queue"; global rule
 `make tests` is exempt from the wait since the [2026-12-12 light-verbs amendment](#amendment-2026-12-12-light-verbs-never-wait-on-host-load),
 as are the [projected pre-commit hook gates](#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load)). It waits in the
 per-host admission queue, measures the load, polls with a visible message naming
-the load, the limit and the holders, and proceeds when the load drops. The run
+the load, the limit and the holders, and proceeds when the load drops or the
+[idle admission rule](#capacity-and-host-pressure) applies. The run
 stays within 2 vCPU and 8 GB with parallelism at most 4, and the verb's wall-time
 budget is armed only after admission, so queue time never counts against it.
 A waiter that is not admitted within `execution_budget.admission_wait_seconds`
@@ -390,8 +397,8 @@ with the bounded `interactive.admission_wait_seconds`. Batch routes count only
 batch holders against `capacity` (1), and a batch route run under the marker
 fails loud instead of taking an interactive slot. The configuration load
 refuses any declaration where `(capacity + interactive.capacity)` times the
-CPUs one admitted Make run receives (`make.admission.max_processes`, 2) exceeds
-`execution_budget.max_parallel` (4): `(1 + 1) x 2 = 4`.
+CPUs one admitted Make run receives (`make.admission.max_processes`, 1) exceeds
+`execution_budget.max_parallel` (4): `(1 + 1) x 1 = 2`, within 4.
 
 ## Amendment 2026-12-12: documentation-only changes skip the tests route
 
@@ -495,7 +502,7 @@ Decision:
    The load ceiling still applies. An explicitly declared snapshot is read on
    any host.
 2. On any other host the snapshot belongs to the host-budget owner, so its
-   absence is unexpected: it never blocks and logs one diagnostic WARNING per
+   absence alone does not block admission. Log one diagnostic WARNING per
    snapshot, without an exception traceback. An expired snapshot keeps the same
    warning; a malformed one still fails loud naming its path.
 
@@ -546,3 +553,12 @@ frees its slot at once. Background processes therefore always obey the queue
 instead of racing a timer.
 
 Status: decided; implementation in `flext-infra` (`FlextInfraUtilitiesGateAdmission`).
+
+## Amendment 2026-12-20: one CPU per admitted run
+
+The operator confirmed on 2026-12-20 the 2026-12-13 rule: each admitted Make run
+receives one CPU (`make.admission.max_processes: 1` in flext-infra
+`src/flext_infra/config/codegen.yaml`), including `tests`, `tests-full` and
+`tests-harness`. The 2026-12-17 proposal of two CPUs for those verbs is not
+adopted. The budget check above therefore reads `(1 + 1) x 1 = 2`, within
+`execution_budget.max_parallel` (4).

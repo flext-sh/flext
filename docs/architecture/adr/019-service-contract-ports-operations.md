@@ -79,6 +79,13 @@
     4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
+- **Clarification, 2026-12-22 (operator decision: one `config.DcFinan` in dc-finan).**
+  Items 1 and 4 of the 2026-11-19 amendment bound which config domains a route loads,
+  not how many a package declares. A package may declare a single config domain; a
+  command that reads config then loads and validates that whole domain, so one invalid
+  rule fails every command that reads config. Help still loads no config domain, a
+  command whose owner reads no config loads none, and no other package gains an
+  exemption from items 1 and 4.
 
 ## Context
 
@@ -140,13 +147,23 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
 
+   **When `adapters/` exists (operator order 2026-12-22, verbatim: "adatpers/ é quando
+   há multiplas opç!oes de implementação, documente em flext, faça skills melhore e
+   ajuste globalmente").** A package has an `adapters/` directory only for a port with
+   two or more implementations, one of which `api.py` selects and injects. With a single
+   implementation there is no `adapters/` module: the external library enters through
+   the owning domain's `u`
+   ([ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
+   A directory is never created for a future second implementation. The word "adapter"
+   elsewhere in this ADR names the role behind a port, not that directory.
+
 3. **Truthful runtime.** The settings hook is read through `p.RuntimeBootstrapProvider`
    (no new base method, so no fleet-wide `@override` sweep); runtime seeds are
    `t.Port[p.X | None]`; validated construction replaces `model_copy(update=)`;
    `unwrap()` re-raises the carried exception itself and preserves available
    `error`, `error_code` and `error_data` in a JSON exception note. Without a carried
    exception, it raises `RuntimeError`. This behavior is verified in
-   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/_result/behavior.py#L61-L73).
+   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_result/behavior.py#L61-L73).
    The container rejects duplicate, empty and reserved registrations.
 
 4. **Operations are the API.** An operation is a public `def` decorated with
@@ -323,7 +340,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 - Closure: this ADR moves to ACCEPTED with the merged SHAs and receipts of S1–S10.
 
 **Implementation census, 2026-12-13.** The inspected
-[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/api.py)
+[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/api.py)
 still constructs the shared `core` facade through `FlextCore.fetch_global()` at
 import. Its presence is an implementation gap against the explicit-composition
 target, not an exception for new services. Container test results alone do not

@@ -15,6 +15,11 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 ## Items
 
+- `flext-sfy14` (P0, bug) - Owns the lazy import campaign, described in
+  [01 flext-infra](01-flext-infra.md#items). Remains here: the flext-core facades
+  within the module budget of
+  [ADR-028 R6](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+  Next: the codemod slice, `flext-sfy14.1`.
 - `flext-b4gw3` (P1, epic) - Tool data lives once at each tool's native default and the
   venv syncs in place. Remains: the plan's open slices. Next: land the next slice.
 - `flext-pipol` (P1, epic) - Lazy initialization without pre-discovery. Remains: removal
@@ -39,7 +44,5 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 ## Without an owning bead yet
 
-- CLI import cost is about 3 s from the eager `flext_core` + `flext_cli` group: profile
-  first, then make the group lazy (P1).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).

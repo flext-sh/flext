@@ -166,7 +166,7 @@ the selected meaning and prove its preconditions before effects. The existing
 the positive, counterexample and fixed-point evidence.
 
 **Qualification record, 2026-12-13.** The isolated
-[Infra rule at 7889dc47](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/rules/ast-grep/rules/rewire-mro-membership-to-issubclass.yml)
+Infra rule at `7889dc47` (`rewire-mro-membership-to-issubclass.yml`)
 (at that historical revision; the ast-grep catalog was later exterminated,
 [flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 with ast-grep 0.51.3 applied four edits to a temporary test module. A second

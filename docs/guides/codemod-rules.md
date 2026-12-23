@@ -21,6 +21,11 @@
 
 <!-- TOC END -->
 
+Every rule in this guide, in every form (Rope, text, callback, rename, move and
+generation), is under the absolute codemod law of
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Where this guide says less, that decision wins.
+
 FLEXT applies structural migrations through the codemod engine that flext-infra owns.
 The provider-neutral authoring procedure (one law per rule, generalization, exactness,
 consolidation) is the `codemod` skill. This guide covers the FLEXT engine:
@@ -627,7 +632,7 @@ whereas rewriting `A in B.__mro__` as `issubclass(B, A)` reverses the operand or
 Without a proved admissible domain, preserve the original expression.
 
 **Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
-[membership rewrite](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/rules/ast-grep/rules/rewire-test-assert-compare.yml#L1-L40)
+membership rewrite at `a5ac14bf` (`rewire-test-assert-compare.yml`)
 (at that historical revision; the ast-grep catalog was later exterminated,
 [flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
@@ -635,7 +640,7 @@ the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
 
-The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
+The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
 also expects different lazy and eager event sequences for the original assertion
 and the rewritten call. Python evaluates an
 [assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
