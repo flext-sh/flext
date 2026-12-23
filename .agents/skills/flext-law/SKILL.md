@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -247,7 +247,8 @@ is verify-only. `make mod` owns semantic refactoring. The import law (Decision 1
 is the bind stage and always runs. The work cycle is:
 
 1. Perfect the law at its single owner (stage, rule YAML, Rope rule or generator), with
-   fixtures and the native test. Never edit a violating source by hand.
+   fixtures and the native test. Never edit a violating source by hand, except a site
+   no rule can express (ADR-028 Decision 8 item 1).
 2. Run setup and check from the active workspace root through the canonical Make
    dispatcher. Diagnose and repair the owner, then repeat setup after changes.
 3. For an admitted semantic refactoring, use root `make mod` with the required

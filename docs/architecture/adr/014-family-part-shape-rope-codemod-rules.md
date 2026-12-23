@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-13.4; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-13.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -111,7 +111,10 @@ has already passed its runtime and native validation gates.
    direction and use explicit protocol injection where a runtime back-import
    would otherwise create a cycle.
    The operator's 2026-10-29 clarification limits lazy dispatch to generated
-   `__init__.py` exports. Consumers import the public namespace statically at module
+   `__init__.py` exports. Since 2026-12-22 (operator) the generated form of a facade
+   letter in `src/` also resolves on use, as
+   [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22) states.
+   Consumers import the public namespace statically at module
    scope; method-local, deferred or ad hoc dynamic imports cannot repair a cycle.
    Resolve the responsibility and injected dependency before regenerating those
    exports. Type-only annotations retain their declaring layer's import contract.
