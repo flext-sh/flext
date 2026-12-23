@@ -100,6 +100,13 @@ build can qualify a documentation-only merge difference; it does not make an
 earlier test run evidence for another tree. Keep each receipt's command, selected
 population, environment and conclusion attached to its own revision.
 
+Release dispatch requests CI on the release branch and passes the expected
+commit. The final `proof` check requires the event SHA, checked-out SHA and
+requested SHA to agree. It requires successful CI on dispatch. Only a
+non-draft pull request may reuse verified evidence for the same tree.
+Release plan checks the open release pull request's actual title and version
+on that commit. A dispatch cannot supply the title or authorize a new head.
+
 ## Amendment 2026-12-20: Projection Freshness in Hook and CI
 
 1. The commit hook (pre-commit stage) and CI run a read-only
