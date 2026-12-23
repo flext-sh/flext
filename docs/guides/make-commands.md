@@ -679,10 +679,10 @@ established repository is not permission to initialize Git or create a new proje
 Generated settings use `FlextSettings.resolve_env_file` with the project's declared
 namespace: an explicit `FLEXT_ENV_FILE` takes precedence over the namespace file and
 the consumer's working-directory `.env`. Discovery never depends on the installed
-package's location. Settings use the framework's per-class singleton; YAML business
-configuration keeps its independent frozen lifecycle. Hosted setup selects the
-existing non-editable installation path, so runtime acceptance must also verify that
-the generated package is loaded from its own environment.
+package's location. Settings use the framework's per-class singleton; typed business
+configuration keeps its independent frozen lifecycle. Hosted setup selects the existing
+non-editable installation path, so runtime acceptance must also verify that the
+generated package is loaded from its own environment.
 The generated API supplies the ping service's configuration and settings ports
 explicitly. Its service base uses the Core kernel, and separate service instances
 retain their injected settings without reading module globals. The CLI binds the
