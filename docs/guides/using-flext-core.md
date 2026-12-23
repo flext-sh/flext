@@ -239,8 +239,8 @@ if not resolved.success or resolved.value != expected_service:
 ## Context, registry and dispatcher
 
 `core` currently exposes registry and dispatcher services through cooperative MRO.
-Applications compose their own adapters and services in their own `api.py`; they do
-not use the foundation singleton as an application service locator.
+Each application service selects the implementations of its own ports, and the
+application's `api.py` is the MRO facade over its services; applications do not use the foundation singleton as an application service locator.
 
 An execution context carries metadata without selecting implementations. Inject a
 registry's runtime explicitly and retain its dispatcher for that runtime. A handler
@@ -315,8 +315,7 @@ if not result.success or result.value != expected_greeting:
 
 ## Ports and composition
 
-An application composition root constructs adapters and passes them to its
-services. A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
+The owning service declares its ports and selects their implementations. A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
 excluded field declaration, so service construction validates the supplied
 collaborator without serializing it into the request or response.
 
