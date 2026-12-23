@@ -326,8 +326,10 @@ canonical cure, applied at the origin and never by suppression or rule change
   arithmetic instead of asserting or casting.
 
 The railway-result and rewire-test-assert families above remain the model for
-turning each cure into one generalized, budgeted rule once the census reaches
-zero; detection-only candidates first, with `expected` receipts.
+turning each cure into one generalized, budgeted rule with `expected` receipts;
+detection, repair and commit gate are delivered together
+([ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+items 4 and 6).
 
 The universal `railroad-result.yml` rule family implements Railway-Oriented
 Programming (ROP) normalization over `FlextResult` (`r`): terminal `if res.failure:
@@ -486,7 +488,10 @@ under bead `flext-brr3y`:
   facade exports, the import law). It never ships one clone per member.
 - **Retired migrations leave.** A one-shot migration rule (`retire-*`,
   `rewire-*`, `remove-*`, `rename-*`) whose fleet census is zero is deleted with
-  its test and snapshot.
+  its test and snapshot. The name does not decide it: a rule that forbids a form
+  stays whatever the census
+  ([ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
+  item 1).
 - **Executed rules are a gate metric.** The number of rules a `make mod` run
   executes per project is reported from `mod-findings.json` (`totals_by_rule`).
   Its budget is a typed configuration key, never a number in code.
