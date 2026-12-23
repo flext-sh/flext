@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-22.4; supersedes 2026-12-22.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-22.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -1056,7 +1056,11 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
     features (ast-grep `constraints`, `utils`, `transform`, `rewriters`; rope
     refactorings); no per-package or per-library clones; a one-shot migration rule
     with a zero fleet census is deleted with its test and snapshot; the number of
-    executed rules is tracked against a typed budget. **Every declarative rule
+    executed rules is tracked against a typed budget. Only a rule that moves code
+    once and forbids no form is a one-shot migration. A rule that forbids a form
+    stays with its repair, gate and test whatever the census
+    ([Decision 21](#decision-21) item 7), and the generalized rule that replaces
+    repeated ones keeps every prohibition they had. **Every declarative rule
     carries its generalized fix** (amended 2026-10-28, the operator order recorded
     with the rope-only interpreter law under [Decision 17](#decision-17)):
     detection and correction are one rule, not two deliverables. A detection-only
@@ -1313,7 +1317,9 @@ rule of item 7 and the execution-level refusals of item 8 stay.)*
     a part that fails to import raises its own error with its cause)
     under the general rule of [Decision 7](#decision-7) item 1 (operator order of
     2026-12-05); an exception exists only when the operator documents and
-    authorizes it, per Decision 7 item 1.
+    authorizes it, per Decision 7 item 1. The window covers a replaced signature,
+    never a form that a rule enforces: that one aborts
+    ([Decision 21](#decision-21) items 2 and 6).
 
 Status (2026-12-06): item 1's catalogue entry exists. Flext-core
 [PR #846](https://github.com/flext-sh/flext-core/pull/846) integrated item 6's
@@ -1328,10 +1334,11 @@ a project. These remain implementation obligations of the accepted contract.
 Lazy-runtime correction and qualification remain tracked under `flext-qhekj`;
 items 2 and 4 belong to E8 (`aihub-xjxdi`); the rope rule
 `service-operation-declares-handler`
-(`flext-8r791`) will detect item 5 violations, first in detection mode, and
-`make mod` applies the correction (`flext-mrzzz`). Item 10 records the policy
-adopted on 2026-12-05; each window follows the marked transition defined by
-Decision 7 item 1.
+(`flext-8r791`) will detect item 5 violations and `make mod` applies the correction
+(`flext-mrzzz`); the two are delivered as one rule with its commit gate
+([Decision 21](#decision-21) items 4 and 6), with no detection-only stage. Item 10
+records the policy adopted on 2026-12-05; each window follows the marked transition
+defined by Decision 7 item 1.
 
 ### Decision 21
 
@@ -1486,9 +1493,10 @@ All in flext-infra's declarative catalog, propagated to every consumer:
 The catalog follows one rule per law (operator order 2026-10-25). Facts that vary per
 package, letter or library become the values of one document (`constraints` regex,
 `any` branches, `utils`, `rewriters` with a `rewrite` transform), never one document
-per value. One-shot migrations with a zero fleet census are deleted. The executed-rule
-count per project is a gate metric whose budget is a typed configuration key
-([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
+per value. One-shot migrations with a zero fleet census are deleted; a rule that
+forbids a form is not one and stays ([Decision 18](#decision-18) item 1). The
+executed-rule count per project is a gate metric whose budget is a typed configuration
+key ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
 Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and

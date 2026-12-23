@@ -1067,7 +1067,8 @@ CLI + pytest plugin, **never imported at runtime**.
     One generalized rule per law through the tool's native features
     (ast-grep constraints, utils, transforms and rewriters; rope refactorings), no
     per-package or per-library clones, zero-finding one-shot migrations deleted after
-    a fleet census, and the executed-rule count tracked against a typed budget
+    a fleet census (a rule that forbids a form is never one of them), and the
+    executed-rule count tracked against a typed budget
     ([codemod rules, One rule per law](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/codemod-rules.md#one-rule-per-law)).
     **One pipeline** (ADR-028 Decision 18 item 2, operator orders 2026-11-02,
     translated from Portuguese: "it has to be a processing pipeline"; "check, gen and
