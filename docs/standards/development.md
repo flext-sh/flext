@@ -32,7 +32,7 @@ External forks retain their upstream-specific architecture and delivery workflow
   direction.
 - Put generic reusable declarations and behavior in the package's canonical `c`, `t`,
   `p`, `m`, or `u` facade.
-- Wire dependencies once through typed `p` protocols at the public composition root.
+- Wire dependencies once, through typed `p` protocols, in the service that owns them.
 - Remove replaced owners after every consumer is rewired. Compatibility aliases,
   duplicate registries, fallback paths, and temporary bridges are prohibited.
 - Apply DDD, Clean Architecture, DI, DRY, YAGNI, SSOT, KISS and SOLID.

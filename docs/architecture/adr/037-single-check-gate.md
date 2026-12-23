@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -48,16 +48,20 @@ and CI could not tell a forgotten local step from a real defect.
 
 1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
    `tests`, `tests-full`, `gen`, `help`, `build` and `clean`. `fix`, `fmt` and `lock`
-   are not public. `make gen` runs the lazy import codemod and then every
-   generation (operator, 2026-12-22); it verifies nothing and replaces no gate.
+   are not public. `make gen` runs the lazy import codemod, which is the existing
+   `import-normalization` law on Rope, and then every generation (operator,
+   2026-12-22); it verifies nothing and replaces no gate.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
-   gen → fix → fmt to a fixed point: passes repeat until the working tree stops
+   gen (this same verb) → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run. Target contract: `ai-hub wip save` runs this
    local `make check` once and records a receipt bound to the exact tree it
    commits. The pre-commit hook finds a valid receipt for the same tree and does
    not rerun the gates; a different tree reruns them. Agents never run
-   `make check` by hand before save.
+   `make check` by hand before save. *Amended 2026-12-22 (operator):* a run in
+   which the codemod had to repair a violation does not pass the commit
+   ([ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8));
+   decided, not yet active.
 3. In current CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` skips convergence
    and runs its read-only verification phase. CI still executes `make setup`,
    `make check` and `make tests`. The accepted attestation target replaces gate
@@ -95,6 +99,13 @@ including gitlinks, before asserting equality. A later successful documentation
 build can qualify a documentation-only merge difference; it does not make an
 earlier test run evidence for another tree. Keep each receipt's command, selected
 population, environment and conclusion attached to its own revision.
+
+Release dispatch requests CI on the release branch and passes the expected
+commit. The final `proof` check requires the event SHA, checked-out SHA and
+requested SHA to agree. It requires successful CI on dispatch. Only a
+non-draft pull request may reuse verified evidence for the same tree.
+Release plan checks the open release pull request's actual title and version
+on that commit. A dispatch cannot supply the title or authorize a new head.
 
 ## Amendment 2026-12-20: Projection Freshness in Hook and CI
 
