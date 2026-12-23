@@ -3,9 +3,9 @@
 <!-- TOC START -->
 
 - [RTK (Rust Token Killer) - Token-Optimized Commands](#rtk-rust-token-killer-token-optimized-commands)
-  - [Golden Rule](#golden-rule)
-  - [RTK Commands by Workflow](#rtk-commands-by-workflow)
-  - [Token Savings Overview](#token-savings-overview)
+    - [Golden Rule](#golden-rule)
+    - [RTK Commands by Workflow](#rtk-commands-by-workflow)
+    - [Token Savings Overview](#token-savings-overview)
 
 <!-- TOC END -->
 

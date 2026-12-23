@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.8
+# @flext-rendered-by: flext-infra 0.12.20
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -39,7 +39,7 @@ license = "MIT"
 name = "flext"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-version = "0.12.8"
+version = "0.12.10"
 
 [[project.authors]]
 email = "team@flext.sh"
@@ -74,6 +74,7 @@ dev = [
   "mkdocstrings-python>=2.0.9",                                                                       # flext: derived member environment
   "editables>=0.6",                                                                                   # flext: derived member environment
   "pymdown-extensions",                                                                               # flext: derived member environment
+  "mdx-truly-sane-lists>=1.3",
   "pyrefly>=1.5.0,<1.6",                                                                              # flext: derived member environment
   "pytest>=9.1.1",                                                                                    # flext: derived member environment
   "hypothesis",                                                                                       # flext: derived member environment
@@ -279,6 +280,7 @@ project-excludes = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -474,6 +476,7 @@ extend-exclude = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -625,7 +628,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@2f24f7a7c5701fa9b0b8a59a69b8e3734e507021",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@8de14ffe4873b407a7ce29be789c03a7d7ff50aa",
   "flext-api",
   "flext-auth",
   "flext-ldif",

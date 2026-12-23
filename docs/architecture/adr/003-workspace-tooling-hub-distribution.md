@@ -4,11 +4,11 @@
 
 - [Context](#context)
 - [Decision](#decision)
-  - [1. A typed manifest owns repository topology](#1-a-typed-manifest-owns-repository-topology)
-  - [2. Root workspace and library metadata have distinct responsibilities](#2-root-workspace-and-library-metadata-have-distinct-responsibilities)
-  - [3. Make orchestrates the root workspace environment](#3-make-orchestrates-the-root-workspace-environment)
-  - [4. Generated profiles define attachment behavior](#4-generated-profiles-define-attachment-behavior)
-  - [5. Analyzers use the environment owned by the checkout topology](#5-analyzers-use-the-environment-owned-by-the-checkout-topology)
+    - [1. A typed manifest owns repository topology](#1-a-typed-manifest-owns-repository-topology)
+    - [2. Root workspace and library metadata have distinct responsibilities](#2-root-workspace-and-library-metadata-have-distinct-responsibilities)
+    - [3. Make orchestrates the root workspace environment](#3-make-orchestrates-the-root-workspace-environment)
+    - [4. Generated profiles define attachment behavior](#4-generated-profiles-define-attachment-behavior)
+    - [5. Analyzers use the environment owned by the checkout topology](#5-analyzers-use-the-environment-owned-by-the-checkout-topology)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
@@ -172,6 +172,15 @@ relative path rather than counting a fixed number of parents. Other declared
 editor environment paths use the same election; no environment is borrowed
 merely because it exists nearby. The configuration declares a generation token
 for that environment; publication resolves it to native VS Code tokens.
+
+Operator decision 2026-12-21 supersedes that member binding for the committed
+editor projection: a repository's versioned `.vscode/settings.json` always
+binds that repository's own `.venv`,
+`${workspaceFolder}/.venv/bin/python` in every topology, because a subproject
+cloned alone keeps its environment inside itself. The shared workspace runtime
+remains the execution environment of an attached member and a local
+convenience; it never rewrites a member's committed editor settings. The
+runtime owner above still elects the interpreter that executes verbs and gates.
 
 This amendment is a target contract, not proof of implementation or editor
 activation. Verification covers workspace, attached member and independent
