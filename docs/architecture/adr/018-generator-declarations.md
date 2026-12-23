@@ -1286,7 +1286,7 @@ reuse native caches and changed resources refresh incrementally under the
 transaction contract below.
 
 Complete this entire pattern before extending the same native mechanism to other
-expensive ast-grep patterns. Profile the real path with cProfile, tune
+expensive patterns. Profile the real path with cProfile, tune
 the measured owner through CA/DI and existing native capabilities, and preserve
 all detection and runtime behavior. The first pilots are distant from core and
 follow the existing S5 order: `flext-dbt-ldif`, then `flext-tap-ldif`, then

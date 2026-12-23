@@ -342,9 +342,9 @@ second model for a shape an existing model already expresses, or call
 ## Enforcement
 
 Infra's existing typed rule catalogs own detection and migration. Python semantic
-refactors use the native Rope workspace/candidate/publisher; native ast-grep
-catalogs retain their declared independent mechanical and verification roles.
-Neither role permits another Python parser or a handwritten fleet rewrite.
+refactors use the native Rope workspace/candidate/publisher; the declared text rules
+keep their mechanical role. Neither permits another Python parser or a handwritten
+fleet rewrite.
 The presence of a rule does not prove that every forbidden form is covered:
 retain positive, negative and fixed-point fixtures and real consumer evidence.
 `make mod` owns migration and `make check` owns residual findings. Tests exercise

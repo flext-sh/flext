@@ -4,6 +4,11 @@
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
 > correção e formatação são fases do `make check`; o texto abaixo registra a
 > decisão como foi tomada.
+>
+> **Note (2026-12-23):** flext-infra removed the ast-grep engine on 2026-12-20. Where this
+> record assigns ast-grep a role, its rewrite role moved to Rope and the text rules; the
+> detection still missing is listed in
+> [ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
 
 <!-- TOC START -->
 
@@ -75,8 +80,8 @@ standalone verbs.
 5. **Phase engines obey the rope-only interpreter law** (reconciled 2026-10-28;
    operator order referenced in
    [ADR-028 Decision 17](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)).
-   A phase never introduces its own Python parser: mechanical phases drive ast-grep
-   declarative rules that carry their fix forms (ADR-028
+   A phase never introduces its own Python parser: mechanical phases drive
+   declarative Rope rules and text rules that carry their fix forms (ADR-028
    [Decision 11](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-11)
    and [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18));
    semantic phases operate on the single rope index per repository through `p.Infra`

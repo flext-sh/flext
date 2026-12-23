@@ -1,6 +1,6 @@
 # Testing
 
-<!-- Revision 2026-12-13.2; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -71,11 +71,13 @@ environment. Do not assume another city's activation or connection settings.
   Readiness And Connectivity Tests"; they never prove the omitted service works.
 
 Private attribute usage is covered by Ruff's `private-member-access` (`SLF001`)
-according to the typed path policy and by the existing `ban-test-private-access`
-ast-grep rule within its declared scope. That ast-grep rule also detects dynamic
-private-module imports through `import_module`. Direct private-module imports
-from the package under test belong to `ban-test-own-private-import`; cross-package
-private imports belong to `ban-private-import`. Preserve those owners and scopes.
+according to the typed path policy. These laws also stay in force: no dynamic
+private-module import through `import_module`, no direct private-module import from
+the package under test, and no cross-package private import. Their ast-grep rules were
+deleted. The `import-normalization` phase and Ruff's `PLC2701` cover direct private
+imports in part, and the dynamic form has no detector;
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists what passes today.
 Correct the public consumer path and preserve its behavioral scenarios instead
 of making a private implementation part of the test contract. Catalog changes
 and consumer scans require their own proof.

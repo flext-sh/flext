@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-23.1; supersedes 2026-12-13.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.2; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -122,6 +122,23 @@ has already passed its runtime and native validation gates.
    exports, and generated surfaces together. Preserve payload behavior and intended
    MRO; reject unresolved ownership and occupied destinations before publication.
    Compatibility aliases and duplicate old/new owners are not migration results.
+
+**Amendment 2026-12-22 — how a domain is read (item 2).** Operator: "esses modulos tipo
+docx_<name>.py tem que ser convertido para _docx/<name>.py e ter uma facade gerada
+automaticamente docx.py , arrume todos em todos os lugares e use o maximo de automação".
+*Decided, not yet active:* `flext-mewkj` lands the codemod that applies it. The domain
+of a module is read from the sources, never from a list of names:
+
+- A leading name is a domain when two or more sibling modules repeat it, or when one
+  module repeats it beside an existing `<domain>.py` or `_<domain>/`. The domain name
+  is the longest run of leading words that all its modules share, so
+  `atomic_file_lock.py` and `atomic_file_read.py` form `_atomic_file/`.
+- A module that repeats the name of the private directory it already is in drops it.
+- Nested domains follow the same reading, from the outermost to the innermost.
+- A module whose remaining name is a number, a Python keyword or already taken keeps
+  its place and is a violation with its reason: `fresh_import.py` beside a
+  `fresh_*.py` sibling cannot become `_fresh/import.py`, so its owner gives it a
+  name that states the responsibility.
 
 The accepted 2026-10-28 [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
 contract owns the corresponding protocol-module layout and its complete semantic

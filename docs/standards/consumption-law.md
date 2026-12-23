@@ -1,6 +1,6 @@
 # FLEXT Consumer Consumption Law
 
-<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -40,23 +40,21 @@ existing on disk does not make it a supported API. A family imports its own
 components from its generated family surface. Cross-family access goes
 through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
 
-| Consumer example                                   | What the rule fixture establishes                                   | Review decision                                         |
-| -------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| `from flext_cli import FlextCli`                   | Public root passes the path rule                                    | Verify the declared export and exercise it              |
-| `from flext_cli.services.app import FlextCliApp`   | Deep path fails even with an alias                                  | Resolve the public owner before rewriting               |
-| `from flext_cli.models import FlextCliModels`      | Compose leaf passes this one rule                                   | Prefer the declared class at the root for a facade base |
-| `from flext_core._models import FlextModels`       | Private path is outside this matcher and fails `ban-private-import` | Reject external use                                     |
-| `from flext_core.lazy import install_lazy_exports` | Bootstrap path is exempt                                            | Reserve for generated initialization                    |
+| Consumer example                                   | What judges it today                                                                                 | Review decision                                         |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `from flext_cli import FlextCli`                   | Allowed: public root                                                                                 | Verify the declared export and exercise it              |
+| `from flext_cli.services.app import FlextCliApp`   | `import-normalization` rewrites it to the root or aborts                                             | Resolve the public owner before rewriting               |
+| `from flext_cli.models import FlextCliModels`      | `import-normalization` rewrites it to the root                                                       | Prefer the declared class at the root for a facade base |
+| `from flext_core._models import FlextModels`       | `import-normalization` rewrites it or aborts; Ruff `PLC2701` reports it                              | Reject external use                                     |
+| `from flext_core.lazy import install_lazy_exports` | Not judged in generated `__init__.py` and bootstrap modules; elsewhere `import-normalization` aborts | Reserve for generated initialization                    |
 
-Run the Infra fixture gate against its staged catalog. The ast-grep cases
-`tests/ban-consumer-submodule-import-test.yml` and `tests/ban-private-import-test.yml`
-under `src/flext_infra/config/rules/ast-grep` are superseded
-([flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890)):
-the Rope import law owns the fixture proof
+The Rope import law owns the fixture proof
 (`flext-infra/tests/unit/refactor/test_infra_refactor_import_normalization*.py`).
-The fixture project has its own
-generated utility values. Check the real consumer separately. A rule-local
-valid case means only that this particular rule should stay silent.
+The rules `ban-consumer-submodule-import` and `ban-private-import` were deleted with the
+ast-grep catalog; the Rope law and Ruff's `PLC2701` cover them in part;
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists what passes today. Check the real consumer separately. A valid case means only
+that the law under test should stay silent.
 
 ### R1a — Lazy-Init Re-Export Derivation (how `pkg.__all__` is built)
 

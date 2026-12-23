@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -253,9 +253,17 @@ long-running WIP in the rig checkout.
 
 - The rig checkout (this workspace root and every attached member) sits on the
   integration branch `0.12.0-dev` at its tip (operator answer of the same day, "0.12.0-dev"),
-  every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
-  committed. It applies hotfixes through the validated gitflow route and is the base
-  local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
+  every member HEAD equal to its recorded gitlink; a checkout behind its gitlink is
+  synced, and its older commit is never recorded. It applies hotfixes through the
+  validated gitflow route and is the base local consumers use. `upload-20261007` is a
+  lane, promoted into `0.12.0-dev` once green.
+- The root tip does not prove current libraries. Before each lane step, compare every
+  recorded gitlink with the tip of that member's own integration branch
+  (`operator-order-2026-12-23-always-on-tip`). `ai-hub wip pin` advances a stale
+  gitlink; commit it, then run `make upg` for the locks, in the order
+  [ADR-030](docs/architecture/adr/030-member-locks-composition-upg-guard.md#the-upgrade-guard)
+  requires. The rope commit is declared in `flext-infra` (`codegen.yaml`) and advances
+  there first.
 - Operate Git, GitHub and Beads through `ai-hub wip` in the target checkout's
   shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
@@ -714,10 +722,9 @@ others) and standalone FLEXT checkouts develop against a local FLEXT tree only t
 distribution that `<path>` provides as editable into the consumer's own `.venv`
 (fast development; local only, refused in CI, and reported by `make check` as a
 non-locked environment). Without it, external FLEXT distributions come from the
-lock; a workspace's own subprojects are always editable locally. The environment selector
-`FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT`, persisted selections and the `.flext/uv/*`
-resolver views are retired in the same flext-infra cutover (`flext-1engx` P2); until
-that lands, the parameter is the declared target, not yet the running behavior.
+lock; a workspace's own subprojects are always editable locally. The parameter is the
+running behavior and the only selector: the environment selector, the persisted
+selections and the `.flext` resolver views that preceded it are retired.
 
 The verb order of a slice, of the generated pre-commit hook and of CI is owned by
 [ADR-029](docs/architecture/adr/029-always-working-one-complete-cycle.md);
@@ -967,7 +974,7 @@ CLI + pytest plugin, **never imported at runtime**.
     methods, model fields, `t` aliases, CLI options) carries a capability name
     prefixed by functionality (`git_`, `refactor_`, `workspace_`; for example
     `p.Infra.WorkspaceSnapshot`), never `rope_*`, `Rope*`, `griffe_*` or another
-    library name. The mass rename runs by rule through sed, ast-grep and rope via
+    library name. The mass rename runs by rule through text rules and Rope via
     `make mod`, with the deprecated-signature window below, and then reaches ai-hub
     and every other consumer of flext-infra (ADR-028 Decision 15).
 
@@ -988,7 +995,8 @@ CLI + pytest plugin, **never imported at runtime**.
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
     covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
     `r.from_failure`) replace imperative `if res.failure: return ...` ladders and
-    local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`
+    local `outcome = r[T]` type aliases
+    ([what repairs this form today](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)),
     only when callback exceptions, failure metadata and effects remain equivalent
     under ADR-001. A failed Result never implies unconditional `unwrap()`.
 
@@ -1065,7 +1073,7 @@ CLI + pytest plugin, **never imported at runtime**.
     generalized, automatic form, making maximum use of their underlying tools'
     standard capabilities and minimizing the number of executed rules").
     One generalized rule per law through the tool's native features
-    (ast-grep constraints, utils, transforms and rewriters; rope refactorings), no
+    (Rope refactorings and declared text rules), no
     per-package or per-library clones, zero-finding one-shot migrations deleted after
     a fleet census (a rule that forbids a form is never one of them), and the
     executed-rule count tracked against a typed budget
@@ -1086,7 +1094,7 @@ CLI + pytest plugin, **never imported at runtime**.
       fixtures and the native test; duplicates, fallbacks and compatibility paths are
       exterminated without a remaining reference.
     - Admitted semantic refactoring uses `make mod` with the current native
-      `LAWS` or `RULES` selection; the import law remains part of its pipeline.
+      `RULES` selection; the import law remains part of its pipeline.
       The bounded public-CLI exception and standard cycle are owned by
       [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
@@ -1336,15 +1344,14 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Tools are used natively and fully** (operator order 2026-10-24): not using a
   tool's own capability the correct way because of a local defect is an extremely
   grave violation, equivalent to a bypass or fallback. The fix is to our wrapper,
-  never a reduced use of the tool: for example, the codemod catalog applies through
-  ast-grep's own `scan --update-all`, and rule semantics are expressed with
-  ast-grep's native features (utils, constraints, transforms), so a native scan and
-  `make mod` agree (ADR-028 Decision 8).
+  never a reduced use of the tool: for example, the codemod applies Rope's native
+  refactorings and the declared text rules, and the codemod gate reads the same
+  route, so `make check` and `make mod` agree (ADR-028 Decision 11).
 - **Exterminate without fear** (global `zero-residue` rule, operator order 2026-10-24):
   Git history is the recovery for tracked code, so delete superseded, excessive, wrong
   or duplicated code and executions wherever found — for example a `setup` that
   re-runs verifications `check` already owns. Keep only real functionality a current
-  consumer exercises; measure consumers (code graph, ast-grep) instead of keeping a
+  consumer exercises; measure consumers (code graph, Rope) instead of keeping a
   path "just in case".
 - **English-only** in all code, comments, docstrings, log strings, and `.j2` templates.
 - **Tests** (`flext-tests`): evidence, never SSOT; authored tests import only the

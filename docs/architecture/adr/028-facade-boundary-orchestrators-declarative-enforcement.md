@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-23.3; supersedes 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.4; supersedes 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -159,7 +159,6 @@ outside the facades across 12 repositories.
     `testing/observable-runtime` rule's artifact-only amendment of 2026-10-26
     supersedes permission for executable fixture modules under `tests/fixtures/`.
 
-```text
 That root contains artifacts and data only, including source-shaped bytes used
 as engine inputs. It contains no executable test classes, builders, aliases,
 models, package initializers or `conftest.py`, at any depth. File extension
@@ -183,7 +182,6 @@ plugin keeps every scenario directory out of live collection and hands tests
 the test's `tmp_path` or into a declared consumer destination.
 Tests never use pytester's `copy_example`, whose `pytester_example_dir` key exists
 only while the pytester plugin is active.
-```
 
 ### Decision 7
 
@@ -268,8 +266,8 @@ only while the pytester plugin is active.
      path, or a marked path past its week, is a defect. The 2026-12-05 order also
      gave this window to a newly enforced standard; since 2026-12-22
      [Decision 21](#decision-21) prevails and a standard has no window: every
-     violation aborts. Current state: rule `report-compat-deprecated-marker.yml` still
-     flags declarations; it is corrected under bead `flext-xws5d`.
+     violation aborts. Current state of the marker report (bead `flext-xws5d`): no
+     detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`.
 
 ### Decision 8
 
@@ -314,8 +312,8 @@ only while the pytester plugin is active.
      `docx_<name>.py` tem que ser convertido para `_docx/<name>.py` e ter uma facade
      gerada automaticamente `docx.py` , arrume todos em todos os lugares e use o
      maximo de automação"): the codemod moves it to `_<domain>/<name>.py` and
-     generates the facade `<domain>.py`. The same section of ADR-014 decides the
-     domain and the ambiguous cases.
+     generates the facade `<domain>.py`. ADR-014 §1 owns how the domain is
+     read and when the codemod refuses; `flext-mewkj` lands its implementation.
      *Partly active (measured 2026-12-23):* the `codemod`, `layout`, `fresh-import`
      and `enforcement-catalog` gates are at the commit stage on the flext-infra tip
      (`flext-sfy14.1`, [flext-infra PR #3430](https://github.com/flext-sh/flext-infra/pull/3430)).
@@ -348,7 +346,6 @@ only while the pytester plugin is active.
     `make fix` are no-ops, on every repository
     ([ADR-018 verification contract](018-generator-declarations.md#verification-contract)).
 
-```text
 **Implementation status:** this is an accepted contract pending complete
 engine implementation and runtime proof under `flext-pipol`. Existing
 post-render repair code is a migration finding, not evidence that the
@@ -356,7 +353,6 @@ contract is already satisfied. Small publication transactions use
 [ADR-018's cooperative-reader barrier](018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol);
 their fast validation does not reduce any frozen gate policy or replace
 full slice acceptance.
-```
 
 ### Decision 9
 
@@ -376,7 +372,6 @@ full slice acceptance.
     follows every decision of this ADR (root-letter imports, no library names
     outside the facades, the Pydantic way).
 
-```text
 **Amendment 2026-11-02 — universal automatic rewiring** (operator order, tracker
 memory `operator-order-2026-11-02-universal-auto-rewiring`, translated from
 Portuguese: "the auto-rewiring law must cover all Python code; the mechanism must be
@@ -389,7 +384,6 @@ through flext-infra on the native Rope workspace model ([Decision 17](#decision-
 using its documentation occurrences and the existing `_utilities/_docs` owners.
 Text scripts and hand edits are not a rewrite mechanism. A cutover that leaves
 stale embedded code is incomplete, never a follow-up item.
-```
 
 ### Decision 10
 
@@ -424,7 +418,6 @@ stale embedded code is incomplete, never a follow-up item.
     module's `__all__`; an `__init__.py` only re-exports it (or inherits it from the
     parent namespace) and never assigns it.
 
-```text
 Operator orders 2026-11-02 (tracker key
 `operator-order-2026-11-02-import-and-composition-forms`; epic `flext-lqfqo`).
 The operator showed, by example, forms that the generators and the codemod
@@ -436,6 +429,7 @@ already well documented"; "I gave examples of rules being violated and the
 correct form, but you must do it calculated for every case and NOT USE hardcoded
 lists or rules"). The examples are fixtures, never the rule; every decision below
 is computed from facts the sources already declare:
+
 - A facade or consumer imports a family's classes in one statement from the
   package that publishes them (`from examples._models import
   (ExamplesFlextModelsEx00, …)`), never one module-path statement per part
@@ -475,8 +469,8 @@ is computed from facts the sources already declare:
   `from flext_cli import p` beside `from flext_core import p` inside flext-cli's
   own `_protocols` is corrected, never reported as competing import origins.
 - Every form above is one authored, generalized rule in flext-infra's rule
-  catalog (`src/flext_infra/config/rules/**`: native ast-grep documents and
-  declarative Rope rules, each with fixtures and its native test). No rule is
+  catalog (`src/flext_infra/config/rules/**`: declarative Rope rules and
+  text rules, each with fixtures and its native test). No rule is
   generated: the operator ruled (verbatim) "NAO TEM QUE EXISTIR REGRAS GERADAS,
   ISSO É COMPLETAMENTE FAKE, SE DÁ PARA GERAR NÃO É REGRA". The Python engine
   only computes facts (publication, MRO upstream, layer rank, runtime reads, the
@@ -503,20 +497,21 @@ facades are being composed, the letters of the upstream packages it composes
 read through a letter (`t.X`, `p.Y`); the facade class itself composes the
 upstream same-letter class by MRO through its declared class name (rule
 `facade-base-by-class-name`, amended 2026-11-12). The boundaries around it:
-  - Elect the spelling from native references at the class header. Retain a bare
-    upstream letter when its identity is used there; when an existing verified
-    alias is the used binding, retain only that alias. A later publication of the
-    package's own letter does not make an earlier bare binding occupied. Never
-    emit both `u` and `u as provider_u` from one provider when the bare binding
-    has no independent reference. This applies equally to nested namespaces;
-    it does not create a per-library alias list or change the MRO identity.
-  - the package's own letter inside its own family is forbidden in every form,
-    including `<pkg>.u` reached through the package module object (ENFORCE-051);
-  - a same-family sibling is imported from the family package;
-  - modules outside the families read every letter from their own package root
-    (ENFORCE-003, which also owns `if TYPE_CHECKING:` imports);
-  - a later layer stays TYPE_CHECKING-only from any package
-    (`ban-reverse-runtime-import`).
+
+- Elect the spelling from native references at the class header. Retain a bare
+  upstream letter when its identity is used there; when an existing verified
+  alias is the used binding, retain only that alias. A later publication of the
+  package's own letter does not make an earlier bare binding occupied. Never
+  emit both `u` and `u as provider_u` from one provider when the bare binding
+  has no independent reference. This applies equally to nested namespaces;
+  it does not create a per-library alias list or change the MRO identity.
+- the package's own letter inside its own family is forbidden in every form,
+  including `<pkg>.u` reached through the package module object (ENFORCE-051);
+- a same-family sibling is imported from the family package;
+- modules outside the families read every letter from their own package root
+  (ENFORCE-003, which also owns `if TYPE_CHECKING:` imports);
+- a later layer stays TYPE_CHECKING-only from any package
+  (`ban-reverse-runtime-import`).
 
 A letter of any facade package read through its module object (`import pkg`,
 then `pkg.u.X`) is rewritten by the same letter-binding rule data to the binding
@@ -565,7 +560,6 @@ inside `make mod`, never detection-only. It runs on the native Rope workspace
 model ([Decision 17](#decision-17)), rewiring references to their defining classes
 in the correct family location, imported through the family package. Exactly one
 owner places imports; parallel placement routes are deleted in the same cutover.
-```
 
 ### Decision 11
 
@@ -577,19 +571,19 @@ owner places imports; parallel placement routes are deleted in the same cutover.
     is repaired at once so the tool's full capability runs through it; deferring,
     narrowing or degrading its use meanwhile is the same bypass. For the codemod
     catalog this means:
-     - rules apply through `ast-grep scan --update-all`, and rule semantics are native
-       ast-grep (`utils`, `constraints`, `transforms`, `rewriters`). Every rule is
+     - rules apply through Rope's native refactorings and the declared text rules, and
+       rule semantics are native to those tools. Every rule is
        authored in the catalog with fixtures and its native test; no rule is
        generated (operator order 2026-11-02; [Decision 10](#decision-10));
      - no per-finding Python admission exists: every finding is the native match. A
        project fact a rule needs (own package, facade package, publication, layer
        rank, runtime alias, …) is computed by the engine and bound to the authored rule
-       through a declared utility referenced by `matches:` or a declared parameter; a
+       through a declared parameter; a
        fact never carries a law. Runtime import cycles are a fact of the engine's
        import graph: the placement rule defers a cycle-closing binding, and candidate
        validation proves zero cycles;
-     - the staged scan configuration is reproducible with native ast-grep, so a native
-       scan and `make mod` agree.
+     - the codemod gate reads `refactor mod --check`, the route `make mod` rewrites
+       from, so `make check` and `make mod` agree.
 
 ### Decision 12
 
@@ -723,7 +717,7 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        functionality (`git_`, `refactor_`, `workspace_`; `p.Infra.WorkspaceSnapshot`,
        `module_ast`, `rename`, `move`, `extract`), never `rope_*`, `Rope*`, `griffe_*`
        or any other library name;
-     - the rename is a mass refactoring by rule (sed, ast-grep and rope through
+     - the rename is a mass refactoring by rule (text rules and Rope through
        `make mod`), keeps the deprecated-signature window (Decision 7) for external
        consumers, and is then applied to ai-hub and every other project that uses
        flext-infra (census under bead `flext-1engx.11`).
@@ -838,7 +832,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        repositories repeats the command, and no second source derives the same
        fact. The result lives for that run only, as R1 requires. The order forbids
        the unnecessary repeat: a proof of current state that another law requires
-       before or after an effect is still read.
+       before or after an effect is still read. *Decided, not yet active:* no rule or
+       gate checks this yet (measured 2026-12-23); `flext-g6fin` owns the rule, its
+       repair and its gate.
      - **Import weight (R6, operator decision 2026-12-10; amended 2026-12-22).**
        `import pkg` loads nothing; touching a letter loads no part, and the first use
        of a name loads only the part that owns it and the ones the acceptance of
@@ -884,8 +880,11 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
        covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
        `r.from_failure`) replace imperative `if res.failure: return ...` ladders,
-       manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases,
-       enforced and auto-repaired through `railroad-result.yml` in `make mod`.
+       manual `for`/`try` accumulation blocks, and local `outcome = r[T]` type aliases.
+       The rule that repaired this form (`railroad-result`) was deleted with the
+       ast-grep catalog. Today only `result-failure-rebind` (`rope/contracts.yaml`)
+       repairs one part: `r[T].fail(x.error or ...)` becomes `r[T].from_failure(x)`.
+       Bead `flext-brr3y` owns the missing coverage.
 
 **Amendment 2026-12-13 — minimum implementation under CA, DI and SOLID.**
 
@@ -973,18 +972,17 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
      - Custom parse, discovery, import-graph and rename/move planners that duplicate
        that model are deleted in the cutover that rewires their consumers (bead
        `flext-1engx.15`).
-     - **Amendment 2026-10-28 (operator order 2026-10-28; campaigns `flext-pipol`
-       and its rope-only cutover daughter `flext-u9h2i`): rope is the only accepted
-       Python interpreter in FLEXT-authored semantic modification code.** Except
-       for the narrowly approved generation projection above, the engine never parses,
-       analyzes or rewrites Python source with the `ast` module, `libcst`, or `re`
-       applied to code — every such site is exterminated and rewired to rope's
-       PyModules from the single indexed project. Custom transforms operate on that
-       index through rope's public API; never a re-parse, a second index, or a
-       rope-over-rope wrapper. ast-grep remains the canonical declarative rules
-       engine (Decision 11), and sed, the generator and non-Python text keep their
-       own owners: the ban is on FLEXT-authored Python parsing, not on those
-     engines. The complete decision form:
+     - **Amendment 2026-10-28 (operator order 2026-10-28; campaigns `flext-pipol` and
+       its rope-only cutover daughter `flext-u9h2i`): rope is the only accepted Python
+       interpreter in FLEXT-authored semantic modification code.** Except for the
+       narrowly approved generation projection above, the engine never parses, analyzes
+       or rewrites Python source with the `ast` module, `libcst`, or `re` applied to
+       code — every such site is exterminated and rewired to rope's PyModules from the
+       single indexed project. Custom transforms operate on that index through rope's
+       public API; never a re-parse, a second index, or a rope-over-rope wrapper.
+       Declared text rules, the generator and non-Python text keep their own owners: the
+       ban is on FLEXT-authored Python parsing, not on those engines. The complete
+       decision form:
      - **Single loop, single index, single transaction.** One rope loop per
        semantic modification invocation. Exactly one index per repository per
        invocation — no phase, planner, checker or validator opens a second project
@@ -1064,31 +1062,30 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
     ast-grep rules tem que estar sempre alinhados com as regras corretas de forma
     generalizada e automaticas usando sempre máximo de funcionalidades padrões das
     ferrametnas que as embasam e reduzir ao máximo ao número de rules que são
-    executadas". One generalized rule per law, expressed with the tool's native
-    features (ast-grep `constraints`, `utils`, `transform`, `rewriters`; rope
-    refactorings); no per-package or per-library clones; a one-shot migration rule
-    with a zero fleet census is deleted with its test and snapshot; the number of
-    executed rules is tracked against a typed budget. Only a rule that moves code
-    once and forbids no form is a one-shot migration. A rule that forbids a form
-    stays with its repair, gate and test whatever the census
-    ([Decision 21](#decision-21) item 7), and the generalized rule that replaces
-    repeated ones keeps every prohibition they had. **Every declarative rule
-    carries its generalized fix** (amended 2026-10-28, the operator order recorded
-    with the rope-only interpreter law under [Decision 17](#decision-17)):
-    detection and correction are one rule, not two deliverables. A detection-only
-    rule is a defect whenever a fix is expressible with the tool's native
-    features; the fix is added at the rule's owner in the same change, never
-    deferred behind manual edits (Decision 8). Evidence 2026-10-28 (bead
-    `flext-u9h2i`): on flext-ldap the existing declarative rules detected 12
-    diagnostics (5 unique) in one generated facade file — detection worked, and
-    the missing engine fix form, not detection, was the gap; the rope-only
-    cutover waves close it. The authoring declaration is
+    executadas". One generalized rule per law, expressed with the tool's native features
+    (Rope refactorings and declared text rules); no per-package or per-library clones; a
+    one-shot migration rule with a zero fleet census is deleted with its test and
+    snapshot; the number of executed rules is tracked against a typed budget. Only a
+    rule that moves code once and forbids no form is a one-shot migration. A rule that
+    forbids a form stays with its repair, gate and test whatever the census
+    ([Decision 21](#decision-21) item 7), and the generalized rule that replaces repeated ones
+    keeps every prohibition they had. **Every declarative rule carries its generalized
+    fix** (amended 2026-10-28, the operator order recorded with the rope-only
+    interpreter law under [Decision 17](#decision-17)): detection and correction are one
+    rule, not two deliverables. A detection-only rule is a defect whenever a fix is
+    expressible with the tool's native features; the fix is added at the rule's owner in
+    the same change, never deferred behind manual edits (Decision 8). Evidence
+    2026-10-28 (bead `flext-u9h2i`): on flext-ldap the existing declarative rules
+    detected 12 diagnostics (5 unique) in one generated facade file — detection worked,
+    and the missing engine fix form, not detection, was the gap; the rope-only cutover
+    waves close it. The authoring declaration is
     [Codemod Rules, One rule per law](../../guides/codemod-rules.md#one-rule-per-law).
-    Model-reception fixes under Decision 15 use native binding and expression
-    context: only type positions migrate to protocols. Constructors, schema
-    providers, validators and handler metadata retain their runtime model owners;
-    class patterns retain their proven subject contract. An unbound or incompatible
-    projection fails before effects. A prefix substitution is not a generalized fix.
+    Model-reception fixes under
+    Decision 15 use native binding and expression context: only type positions migrate
+    to protocols. Constructors, schema providers, validators and handler metadata retain
+    their runtime model owners; class patterns retain their proven subject contract. An
+    unbound or incompatible projection fails before effects. A prefix substitution is
+    not a generalized fix.
 
  2. **One pipeline; each law owned once and perfected by automation** (amended
     2026-11-02, night; epic `flext-lqfqo`). Operator orders, verbatim:
@@ -1131,9 +1128,10 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        rule. Its duplicates, clones, fallbacks and compatibility paths are exterminated
        per item 1, leaving no reference.
      - A law is perfected at its owner with fixtures and the native test before it
-       joins the pipeline. `refactor mod --laws <set>` and `--rule-ids` are the
-       diagnostic and repair route for one law; the import law always runs, inside a
-       selected run too. A selector-free `make mod` runs the complete active catalog
+       joins the pipeline. One `RULES` id of `make mod` (`refactor mod
+       --rule`) selects a concrete owner, and several (`--rule-ids`) select declared
+       text rules, as the diagnostic and repair route; the import law always runs,
+       inside a selected run too. A selector-free `make mod` runs the complete active catalog
        (every law and rule) to its fixed point; selection only narrows the focus
        (operator decision 2026-11-07, tracker key
        `operator-decision-2026-11-07-bare-mod-all-laws`).
@@ -1141,9 +1139,12 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        rule, generator and engine owners plus their fixtures. The one exception is a
        site no rule can express, such as the numbered module of
        [Decision 8 item 1](#decision-8), which is corrected by hand.
-     - Until make is repaired and validated, lint verdicts come from direct `ruff` and
-       `pyrefly` (tracker key
-       `operator-order-2026-11-02-direct-ruff-pyrefly-until-make-validated`).
+     - Lint and type verdicts come from `make lints` and `make check`; direct `ruff` and
+       `pyrefly` runs are forbidden (operator, 2026-11-17, tracker key
+       `operator-order-2026-11-17-canonical-commands-only`, which replaces the
+       temporary permission of 2026-11-02, tracker key
+       `operator-order-2026-11-02-direct-ruff-pyrefly-until-make-validated`). A broken
+       route is repaired at its owner.
      - The operator and the approved plan rank above any ADR text this law supersedes.
      - **Amendment 2026-12-11 (operator goal: whole codegen under 5 s).** The one
        pipeline is one cycle skeleton with callback phases over one Rope workspace:
@@ -1447,7 +1448,7 @@ architecture link.
 | [17 — workspace model and native refactorings](#decision-17)       | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links); [Core failure-factory declaration](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/AGENTS.md#failure-factory-responsibility)                | [Infra `AGENTS.md`, Decision 17](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-17); [execution context, Workspace snapshot and analysis engine](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#workspace-snapshot-and-analysis-engine); implementation: `flext-1engx.15` |
 | [18 — generalized rules](#decision-18)                             | Root `AGENTS.md`, Decision 18; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law); [stabilization decision-link section](../../ways-of-working/stabilization-checkpoint-0.12.md#adr-028-decision-links)                                                                  | [Infra `AGENTS.md`, Decision 18](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/AGENTS.md#adr-028-decision-18); projection cleanup: `flext-13s6n`                                                                                                                                                                                              |
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
-| [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
+| [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declared Rope and text rules in `src/flext_infra/config/rules/`, run by `make mod` (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                                 |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
 | [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (narrowed 2026-12-22); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                               | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
 | [21 — absolute codemod law](#decision-21)                          | Root `AGENTS.md`, Conventions and Patterns — absolute codemod law; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [engine guide](../../guides/engine.md)                                                                                                                                                                                               | Import-form rule and its gate: `flext-c8mf3`; commit-stage gates: `flext-sfy14.1`                                                                                                                                                                                                                                                                       |
@@ -1489,42 +1490,101 @@ architecture link.
 
 ## Enforcement
 
-All in flext-infra's declarative catalog, propagated to every consumer:
+The laws below stay in force. The ast-grep catalog that carried their rules no longer
+exists: flext-infra commit `6d922fea` (2026-12-14) deleted its rule files and commit
+`fd4a47e3` (2026-12-20) removed the engine. The coverage of each prohibition is being
+mapped in bead `flext-brr3y`; each entry names a detector only where one was verified at
+the flext-infra tip on 2026-12-23. A rule id cited elsewhere in this ADR that
+`src/flext_infra/config/rules/` does not declare names a deleted rule, not an active
+detector.
 
-- **Owner routing** (`library-facade-boundary.yml`, `ban-*-library-import`): which
-  distribution owns each library; rows stay in step with
-  `c.ENFORCEMENT_LIBRARY_OWNERS` in the same change.
-- **Facade boundary** (this ADR, Decision 1): any runtime import outside the allowed
-  roots in a non-facade module. Derived roots, no library names.
-- **Library types** (Decision 2): an external library's types referenced inline outside
-  `_typings`/`_protocols`, `u` included.
-- **Declaration placement** (Decisions 3–4): the declaration-placement rule family
-  (constants, aliases, `Literal` domains, protocols, models, payload dicts, reusable
-  helpers outside their family; cross-family violations), with fixtures and `make mod`
-  fixes wherever the move is mechanical, and where/why/how diagnostics otherwise.
-- **Embedded code** (Decision 9, `ban-embedded-source-literal`): a multi-line string
-  literal (one string, a triple-quoted block or an implicit concatenation) whose lines
-  start a Python statement, and any implicit concatenation spanning three or more line
-  breaks. Rendered source moves to a template under `templates/` rendered through
-  `u.Cli.template_*`; test source moves to files under `tests/fixtures/<scenario>`, which
-  a test receives through the `fixture_tree` fixture (owner `u.Tests.materialize`,
-  flext-tests).
-- **Pydantic completeness** (Decision 14): `ban-enclosing-family-field-reference`,
-  `ban-arbitrary-types-allowed` and `ban-model-rebuild`.
-- **Library-prefixed exports** (operator ruling 2026-10-25: "bibliotecas externas só
-  em C,T,P,M,U e a exportação tem que ser prefixada pela funcionalidade e não pela
-  biblioteca"): `ban-library-named-facade-member` flags a facade member whose name
-  starts with an installed third-party distribution (`rope_*`, `Pytest*`), not a
-  capability prefix (`git_`, `refactor_`, `workspace_`). The renames are mass-applied
-  through a deprecated-signature window (at most one week, Decision 7 item 1).
+The `codemod` gate (`gates/codemod.py`, commit stage) runs `refactor mod --check`: every
+source `make mod` would rewrite is a finding, beside the runtime import cycles and the
+service isolation of `_utilities/_codemod/import_law_rules.py`. Paths are relative to
+`src/flext_infra/`.
+
+- **Owner routing** (which distribution owns each library): Ruff's `banned-api`
+  (`config/tooling.yaml`) judges `argparse`, `click`, `rich`, `tabulate` and `typer`.
+  For the other libraries: no detector found on 2026-12-23; coverage is being mapped in
+  `flext-brr3y`.
+- **Facade boundary** (this ADR, Decision 1; any runtime import outside the allowed
+  roots in a non-facade module): `ban-service-coupling`
+  (`_utilities/_codemod/import_law_rules.py`) judges the services and tests of a project
+  whose `config/tooling.yaml` declares `import_law`. For every other module: no detector
+  found on 2026-12-23; the rule that adds it is not yet active (`flext-c8mf3`).
+- **Library types** (Decision 2; an external library's types referenced inline outside
+  `_typings`/`_protocols`, `u` included): no detector found on 2026-12-23; coverage is
+  being mapped in `flext-brr3y`.
+- **Declaration placement** (Decisions 3–4): the `facade-components` phase
+  (`codemod/loop/phase_facade_components.py`) judges domain owners and model nesting.
+  For constants, aliases, `Literal` domains, payload dicts and reusable helpers outside
+  their family: no detector found on 2026-12-23; coverage is being mapped in
+  `flext-brr3y`.
+- **Embedded code** (Decision 9; a multi-line string literal whose lines start a Python
+  statement, and any implicit concatenation spanning three or more line breaks): no
+  detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`. Rendered
+  source moves to a template under `templates/` rendered through `u.Cli.template_*`;
+  test source moves to files under `tests/fixtures/<scenario>`, which a test receives
+  through the `fixture_tree` fixture (owner `u.Tests.materialize`, flext-tests). The
+  `markdown-code` gate (`gates/markdown_code.py`) judges the format of documentation
+  examples.
+- **Pydantic completeness** (Decision 14; enclosing-family field references, arbitrary
+  types and `model_rebuild`): the `fresh-import` gate (`validate/fresh_import.py`; its
+  stage is stated in [Decision 8](#decision-8)) builds the package's own Pydantic classes
+  reachable from its exports. It fails on an annotation that does not resolve and on a
+  field type without its own schema. It does not judge the text of a `model_rebuild`
+  call or of an `arbitrary_types_allowed` setting: for those, no detector found on
+  2026-12-23; coverage is being mapped in `flext-brr3y`. The `pydantic-census` gate
+  (`gates/pydantic_census.py`) fails only on protocol projection parity.
+- **Library-prefixed exports** (operator ruling 2026-10-25: "bibliotecas externas só em
+  C,T,P,M,U e a exportação tem que ser prefixada pela funcionalidade e não pela
+  biblioteca"): no detector found on 2026-12-23; coverage is being mapped in
+  `flext-brr3y`. The law bans a facade member whose name starts with an installed
+  third-party distribution (`rope_*`, `Pytest*`), not a capability prefix (`git_`,
+  `refactor_`, `workspace_`). The renames are mass-applied through a
+  deprecated-signature window (at most one week, Decision 7 item 1).
+- **Railway results** (Decision 16): the Rope contract `result-failure-rebind`
+  (`config/rules/rope/contracts.yaml`) judges its own form. For the other
+  normalizations: no detector found on 2026-12-23; coverage is being mapped in
+  `flext-brr3y`.
+- **Deprecated markers** (Decision 7 item 1): no detector found on 2026-12-23; coverage
+  is being mapped in `flext-brr3y`.
+- **Deep and private imports** (Decision 10): the `import-normalization` phase
+  (`_utilities/_import_law/normalization.py`) covers part of the deleted
+  `ban-private-import`, `ban-test-own-private-import` and `ban-consumer-submodule-import`.
+  It rewrites `from package._module import Name` to the package that publishes the name
+  and aborts when that root does not publish it; it passes a name Rope cannot resolve and
+  a package without lazy exports. Ruff's `PLC2701` judges `from package._module import
+  Name`, `from package import _module` and `import package._module as x` from another
+  package, tests included, and `SLF001` judges private attribute access. Three forms pass
+  both today: a plain `import package._module`, a dynamic
+  `import_module("package._module")` and, for `PLC2701`, a private import used only in
+  annotations when the phase also passes it. The rule that closes these gaps is not
+  yet active (`flext-c8mf3`).
+
+**Not active.** These laws stay in force, but their detector is missing: their rules
+were deleted on 2026-12-14, and no detector was found on 2026-12-23 at the tips of
+flext-infra, flext-core and flext-tests. Coverage of the other prohibitions is being
+mapped in `flext-brr3y`.
+
+- Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
+  `S101` exception in `tests/` does not lift this law.
+- Test doubles in tests: `ban-test-doubles`, `ban-test-fakes`,
+  `ban-test-double-infix-name`, `ban-test-recorder-assertions`.
+- Tests that prove no behavior: `ban-test-tautology`,
+  `ban-test-source-introspection-assertion`, `ban-test-source-text-assertion`,
+  `ban-test-production-ast`.
+- Other laws: `ban-embedded-source-literal` (Decision 9), `ban-pragma-no-cover`,
+  `ban-pydantic-v1-api`, `ban-pydantic-v1-model-api`.
+
+`library-facade-boundary` (Decision 1) and `railroad-result` (Decision 16) were deleted
+too; the partial detectors listed above cover only part of what they judged.
 
 The catalog follows one rule per law (operator order 2026-10-25). Facts that vary per
-package, letter or library become the values of one document (`constraints` regex,
-`any` branches, `utils`, `rewriters` with a `rewrite` transform), never one document
-per value. One-shot migrations with a zero fleet census are deleted; a rule that
-forbids a form is not one and stays ([Decision 18](#decision-18) item 1). The
-executed-rule count per project is a gate metric whose budget is a typed configuration
-key ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
+package, letter or library become the values of one rule, never one rule per value.
+One-shot migrations with a zero fleet census are deleted; a rule that forbids a form is
+not one and stays ([Decision 18](#decision-18) item 1). The executed-rule count per
+project is a gate metric whose budget is a typed configuration key ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
 Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and

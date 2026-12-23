@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -252,7 +252,7 @@ is the bind stage and always runs. The work cycle is:
 2. Run setup and check from the active workspace root through the canonical Make
    dispatcher. Diagnose and repair the owner, then repeat setup after changes.
 3. For an admitted semantic refactoring, use root `make mod` with the required
-   `LAWS` or `RULES` selection declared by `make help`; do not add mod to the
+   `RULES` selection declared by `make help`; do not add mod to the
    ordinary check cycle.
 4. Apply the root Build & Test cycle (`AGENTS.md#build--test`): no-change projection,
    real public runtime and tests for the affected repositories. Keep the fresh
@@ -397,7 +397,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   Every module is one nested class with nothing loose; the existing rules for that are
   `error`. Exceptions exist only by explicit operator authorization, one bead each.
 - Structural rewires run through `make mod`. Its canonical FLEXT engine composes
-  `ast-grep` rewrites and Rope semantic refactors. Native symbol resolution and
+  declared text rules and Rope semantic refactors. Native symbol resolution and
   publication integrity belong to that transformation; independent quality and
   fresh-import diagnostics belong to explicit verification. Repetitive manual
   call-site editing is prohibited; change the codemod or its typed automation owner
@@ -405,7 +405,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   (`.map`, `.flat_map`, `.map_or`, `.unwrap_or`, `r.traverse`, `r.from_validation`,
   `r.create_from_callable`) and covariant `p.Result[Never]` failure constructors
   (`r.fail`, `r.fail_op`, `r.from_failure`) replace imperative `if res.failure: return ...`
-  ladders and local `outcome = r[T]` aliases through `railroad-result.yml` only when
+  ladders and local `outcome = r[T]` aliases (ADR-028 Decision 16 names what repairs
+  this form today), only when
   callback exceptions, failure metadata and effects remain equivalent under
   ADR-001. Neither unconditional `unwrap()` nor a default may erase that contract.
 - Symbol placement and nesting are discovered from the live typed module path, native

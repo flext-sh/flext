@@ -1,6 +1,6 @@
 # Testing Standards
 
-<!-- Revision 2026-12-13.3; supersedes 2026-12-13.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -426,10 +426,10 @@ It is not a claim that every repository has completed the migration.
 
 | Requirement                    | Canonical owner                                                                                         | Evidence/status required                                                                                                     |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Direct public test imports     | Infra `ban-test-own-private-import` for the package under test; `ban-private-import` for other packages | Reject direct private-module imports; verify the changed catalog and consumer scan                                           |
-| Dynamic private imports        | Infra `ban-test-private-access` for `import_module` in its declared scope                               | Existing rule owner; verify the dynamic consumer path independently of static imports                                        |
-| Private attribute access       | Ruff `SLF001` under the typed path policy and existing Infra `ban-test-private-access`                  | Preserve the current analyzer scopes; do not add a competing rule or weaken enforcement                                      |
-| Matcher assertions             | `flext-tests` `tm`; Infra `rewire-test-assert-*`                                                        | Existing public matcher contract and migration owner; no competing matcher or bare-assert policy                             |
+| Direct public test imports     | Infra `import-normalization` and Ruff `PLC2701`, in part; gaps in ADR-028 Enforcement                   | Reject direct private-module imports; verify the changed catalog and consumer scan                                           |
+| Dynamic private imports        | No detector today; `ban-test-private-access` was deleted (`flext-c8mf3`)                                | Law stays in force; verify the dynamic consumer path apart from static imports                                               |
+| Private attribute access       | Ruff `SLF001` under the typed path policy                                                               | Preserve the current analyzer scopes; do not add a competing rule or weaken enforcement                                      |
+| Matcher assertions             | `flext-tests` `tm`; Infra migration not active, see `flext-brr3y`                                       | Existing public matcher contract and migration owner; no competing matcher or bare-assert policy                             |
 | Declarative scaffold           | Infra project test templates                                                                            | Seed uses public namespace and native named parameters; generated consumer execution remains required                        |
 | Empty case tables              | Infra pytest configuration projection                                                                   | `fail_at_collect` must be published and consumed; an edited source file alone is not activation                              |
 | Strict warnings and collection | Existing pytest policy, enforcement plugin and runner                                                   | Preserve native diagnostics, selection accounting and teardown errors; confirm the elected installed policy                  |
@@ -496,8 +496,6 @@ and PyPI metadata. A newer PyPI release is not authorization to change the lock.
   [PEP 692](https://peps.python.org/pep-0692/).
 - [Python 3.13 runtime-checkable protocols](https://docs.python.org/3.13/library/typing.html#typing.runtime_checkable)
   — attribute presence does not validate signatures or behavior.
-- [ast-grep rule testing](https://ast-grep.github.io/guide/test-rule.html)
-  — native valid/invalid cases distinguish correct detection, noise and missed violations.
 - [Bandit 1.9.4 release](https://pypi.org/project/bandit/1.9.4/)
   — version identity for the B105 predicate example; no dependency change is implied.
 
