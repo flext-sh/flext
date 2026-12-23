@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-22.3; supersedes 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.4; supersedes 2026-12-22.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -32,6 +32,7 @@
     - [Decision 18](#decision-18)
     - [Decision 19](#decision-19)
     - [Decision 20](#decision-20)
+    - [Decision 21](#decision-21)
 - [Bidirectional Traceability](#bidirectional-traceability)
 - [Definitions](#definitions)
 - [Enforcement](#enforcement)
@@ -48,7 +49,8 @@
   interpreter law, Decision 18 fix-form mandate), and the 2026-12-04 two-level
   service-operation catalogue (Decision 20) and the 2026-12-05 strict listing and
   one-week amendment (Decisions 7 and 20; exceptions only when the operator
-  documents and authorizes them)
+  documents and authorizes them), and the 2026-12-22 absolute codemod law
+  (Decision 21)
 - **Date:** 2026-10-24
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
@@ -285,6 +287,7 @@ only while the pytester plugin is active.
     reason is stated in the commit.
 
      **Amendment 2026-12-22 — every detectable violation is corrected and aborts**
+     (applies the absolute law of [Decision 21](#decision-21))
      (operator, `operator-order-2026-12-22-codemod-corrects-all-violation-aborts`:
      "em projetos flext, sempre os nomes de modulos, nomes de diretorios , nomes de
      classes tem que ser auto corrigidos e ajustados por flext-infra codemod tb, e
@@ -309,33 +312,16 @@ only while the pytester plugin is active.
      run them; `flext-sfy14.1` moves them to the commit stage. No rule of this
      amendment counts as delivered before its pilot proves it.
 
-     **Amendment 2026-12-22 — a law is applied whole, in one atomic change**
-     (operator, tracker memory
-     `operator-order-2026-12-22-law-whole-atomic-never-half`: "TRANSFORME TUDO ISSO
-     DE ORIENTAÇÃO EM LEI UNIVERSAL DE FLEXT PARA SER SEMPRE SEGUIDA EM MUDANCÁS
-     ATOMICAS, E NUNCA PERMITIR MUDANÇAS PELA METADE"). The laws of import form
-     ([Decision 10](#decision-10)), of facades and their MRO composition, and of
-     module, directory and class names (amendment above) bind every internal FLEXT
-     project, workspace member or external. A project receives such a law whole or
-     not at all:
-     - **One change carries everything.** For one project it holds every site the law
-       reaches in every tier, the removal of the replaced form, the rewired
-       consumers, the regenerated files and the gate that blocks the return.
-     - **No remainder is recorded.** While one site is left, a refused site included,
-       the commit aborts. A pending list, baseline, locked count, per-project switch
-       or path exclusion is a partial application and is forbidden.
-     - **One tool.** The flext-infra codemod on Rope makes the change
-       ([Decision 17](#decision-17)); a hand edit is admitted only where the
-       amendment above admits it, and an ad hoc script never.
-     - **Outermost first.** The change is proven at real runtime in a project no
-       other FLEXT project depends on, then goes inward one dependency layer at a
-       time, `flext-core` last. The blocking gate follows the same order, inside
-       each project's change. For these laws this order replaces item 1 of the
-       [Rollout](#rollout).
-
-     These laws have no warning period: a violation aborts from the change that brings
-     the gate. The window of [Decision 7](#decision-7) item 1 stays only for a public
-     signature.
+     **Amendment 2026-12-22 — one project, one atomic change** (operator,
+     `operator-order-2026-12-22-law-whole-atomic-never-half`: "LEI UNIVERSAL DE FLEXT
+     PARA SER SEMPRE SEGUIDA EM MUDANCÁS ATOMICAS, E NUNCA PERMITIR MUDANÇAS PELA
+     METADE"; applies items 3 and 8 of [Decision 21](#decision-21)). A project,
+     workspace member or external, receives a law in one change that carries every
+     site in every tier, the removal of the replaced form, the rewired consumers, the
+     generated files and the gate; a public signature follows
+     [Decision 7](#decision-7). The pilot is a project no other FLEXT project depends
+     on. The codemod then goes inward one dependency layer at a time, `flext-core`
+     last.
 
   2. **Generated projections are gate-clean by construction** (amended 2026-10-28,
     campaign `flext-pipol`): every projection published by `make gen` or `make mod`
@@ -1337,6 +1323,69 @@ items 2 and 4 belong to E8 (`aihub-xjxdi`); the rope rule
 adopted on 2026-12-05; each window follows the marked transition defined by
 Decision 7 item 1.
 
+### Decision 21
+
+**Absolute codemod law** (operator, 2026-12-22,
+`operator-order-2026-12-22-codemod-absolute-law`: "vc entende pq a mudança tem que
+ser por flext-infra codemod automatizada e valida para para todas as regras ?";
+"escreva esa interpretação COMO A LEI MAIS ABSOLUTA POSSÍVEL DE FLEXT-INFRA CODEMOD
+E QUE NUNCA MAIS SEJA VIOLADA"; "EM TODAS AS FORMAS DE FLEXT-INFRA CODEMOD E
+REFATORAÇÃO EM MASSA"; "VC TEM QUE PROIBIR DE FORMA ABSOLUTA QQ FORMA NAO STRICT
+CANONICA FLEXT"; "fazer pela METADE NÃO VAI FUNCIONAR").
+
+Only the operator's own words and the universal law rank above this decision. It
+prevails over every earlier passage of this ADR and over every other ADR, guide,
+rule, skill, plan, bead and prompt. Decisions 8, 10, 13, 17 and 18 apply it.
+
+ 1. **Every correction in mass is made by the flext-infra codemod.** This covers
+    every rule and every form of it: `make mod`, `make gen`, the convergence inside
+    `make check`, each `flext-infra` refactor and codegen command, and each Rope,
+    text, callback, rename, move and generation rule. A correction that a rule can
+    express is never made by hand, by a script or by a search-and-replace.
+ 2. **The strict canonical form is the only form.** Any other form is forbidden in
+    every project, tier and file. No list of pending sites, baseline, allowance,
+    suppression, per-project switch or "later" exists. The only exceptions are the
+    ones the operator has written in the law that owns the form; for imports, the
+    one in [Decision 10](#decision-10).
+ 3. **A law applies whole.** All of its rules act together, in all of its scope. A
+    law applied in part is not applied: one module outside the import law loads the
+    whole chain again and cancels the gain of all the others.
+ 4. **One verdict detects and repairs.** The same rule, on the same engine and the
+    same computed facts, finds the violation, repairs it and refuses it. Two
+    calculations drift apart, and one ends up accepting what the other refuses. A
+    rule that only detects is incomplete: its repair is written at its owner in the
+    same change.
+ 5. **A missing repair never permits the form.** A site the codemod cannot prove
+    safe to rewrite keeps its source, is reported with file, line and reason, does
+    not stop the repair of the others, and stays a violation. The rule is then
+    completed at its owner.
+ 6. **Every violation aborts the commit.** The gate of each law runs at the commit
+    stage, in every project. A repaired tree is committed in a new run
+    ([Decision 8](#decision-8)). No push stage, CI run or later review replaces it.
+ 7. **There is no way back.** A rule, its repair, its gate and its commit stage are
+    never removed, weakened, narrowed or moved to a later stage, neither by a merge
+    nor by a cleanup, and a zero census is no reason to do so. One test per
+    forbidden form proves that the form aborts; losing the rule or the test fails
+    the same gate. One-shot migrations stay under [Decision 18](#decision-18).
+ 8. **The rollout reaches every project.** A new or changed law is proved in a pilot
+    in the outermost projects, applied by the codemod to every project and
+    subproject of the fleet, and integrated on each tip. Until the last one is
+    clean, the law is not delivered.
+
+Only an express order of the operator that names this decision changes it. An agent
+that finds it in conflict with another text corrects the other text.
+
+*Why (2026-12-22).* Dynamic lazy import was lost because its parts were removed one
+at a time and no commit refused it: the engine left flext-core on 2026-12-10, and
+the import form was judged only at the push stage. A first census on 2026-12-22,
+made with the rule still in draft, counted 5,915 imports outside the canonical form
+in 32 projects.
+
+*Decided, not yet active.* The rule that judges the import form and its commit-stage
+gate are being built in `flext-c8mf3`. This decision binds now. Until each law has
+its rule, its repair and its gate at the commit stage, items 4 to 7 remain an
+obligation, not a delivered protection.
+
 ## Bidirectional Traceability
 
 Each accepted decision links to its nearest workspace declaration and subproject
@@ -1358,7 +1407,6 @@ architecture link.
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
 | [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (supersedes lazy discovery on use, 2026-12-10); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
 | [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
-| [8 amendment 2026-12-22 — atomic change](#decision-8)              | Root `AGENTS.md`, Conventions & Patterns — a law reaches a project whole; skill `flext-law`                                                                                                                                                                                                                                                                                  | Bead `flext-mgzg6`; codemod beads `flext-4bsbj` (facades), `flext-c8mf3` (imports)                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
 ## Definitions
@@ -1448,8 +1496,9 @@ the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 ## Rollout
 
 1. flext-infra first (its four sweep scopes, the griffe owner, then the remaining
-   sites), then every other repository in dependency order. The laws of the
-   2026-12-22 amendment of [Decision 8](#decision-8) go outermost first instead.
+   sites), then every other repository in dependency order. A law under
+   [Decision 21](#decision-21) goes outermost first instead
+   ([Decision 8](#decision-8)).
 2. flext-core static enforcement migrates to flext-infra declarative rules in one cutover
    and is deleted from flext-core.
 3. Proof per repository: the declarative rules report zero findings, `make mod` is a

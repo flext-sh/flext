@@ -21,6 +21,11 @@
 
 <!-- TOC END -->
 
+Every rule in this guide, in every form (Rope, text, callback, rename, move and
+generation), is under the absolute codemod law of
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Where this guide says less, that decision wins.
+
 FLEXT applies structural migrations through the codemod engine that flext-infra owns.
 The provider-neutral authoring procedure (one law per rule, generalization, exactness,
 consolidation) is the `codemod` skill. This guide covers the FLEXT engine:

@@ -1127,14 +1127,6 @@ CLI + pytest plugin, **never imported at runtime**.
     flext-infra and the code-review graph; duplication and domain violations are
     rejected.
 
-  - **A law reaches a project whole, in one atomic change** (operator, 2026-12-22;
-    [ADR-028 Decision 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
-    Import form, facades and names change together with every site, the generated
-    files and the blocking gate; one site left aborts the commit, and no pending list
-    or baseline records it. Outermost project first, `flext-core` last. A command
-    that only identifies something is read once per run
-    ([Decision 16](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
-
   - Imports go through the nearest package's generated lazy exports (package root
     for consumers, family package such as `_models`/`_utilities` for siblings and
     facade composition), never a module path below it and never a module object
@@ -1290,6 +1282,14 @@ CLI + pytest plugin, **never imported at runtime**.
   or suppression (`# type: ignore`/`# noqa`) without documented justification. A
   public signature follows the scope of [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
   Remove everything else superseded in the same cycle.
+- **Absolute codemod law** (operator order 2026-12-22): every correction in mass, in
+  every form of the flext-infra codemod, is automated, applies the whole law in one
+  atomic change per project, uses one verdict to detect and to repair, aborts the
+  commit on every violation and never goes back. No list, baseline, switch or manual
+  edit replaces it; no change stops halfway. The text and its rank are
+  in [ADR-028 Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+  The law binds now; the import-form rule, its repair and the commit-stage gates are
+  not yet active: `flext-c8mf3` and `flext-sfy14.1` build them.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
