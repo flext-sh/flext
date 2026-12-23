@@ -1363,8 +1363,9 @@ made with the rule still in draft, counted 5,915 imports outside the canonical f
 in 32 projects.
 
 *Decided, not yet active.* The rule that judges the import form and its commit-stage
-gate are being built in `flext-c8mf3`. Until each law has its gate at the commit
-stage, items 6 and 7 are an obligation, not a delivered protection.
+gate are being built in `flext-c8mf3`. This decision binds now. Until each law has
+its rule, its repair and its gate at the commit stage, items 4 to 7 remain an
+obligation, not a delivered protection.
 
 ## Bidirectional Traceability
 
