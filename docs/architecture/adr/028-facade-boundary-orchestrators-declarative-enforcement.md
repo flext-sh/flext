@@ -822,8 +822,9 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        request, bead) has one typed owner. A run reads it once, in one batch, and
        passes the typed result inward as `p`. No loop over branches, worktrees or
        repositories repeats the command, and no second source derives the same
-       fact. The result lives for that run only, as R1 requires. The one admitted
-       second read is the proof taken immediately before a destructive effect.
+       fact. The result lives for that run only, as R1 requires. The order forbids
+       the unnecessary repeat: a proof of current state that another law requires
+       before or after an effect is still read.
      - **Import weight (R6, operator decision 2026-12-10).** `import pkg` loads
        nothing; each letter's first access loads only its real parts. The existing
        fresh-import gate enforces this against a typed module budget declared in

@@ -178,9 +178,10 @@ missing projections authorize a concrete-model typing exception or protocol shim
   (`docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10`)
   forbids stand-ins and every member or base table, and owns how a part resolves.
 - A law the flext-infra codemod applies reaches a project whole, in one atomic change,
-  its commit gate included; one site left aborts the commit. ADR-028 Decision 21
+  its commit gate included; one site left is a violation. ADR-028 Decision 21
   (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21`)
-  owns it. ADR-028 Decision 16 owns the single read of an identity per run.
+  owns it and states which gates are not yet active. ADR-028 Decision 16 owns the
+  single read of an identity per run.
 - Before proposing an architectural change, or stating what a rule, a lint result or
   a lint configuration is, apply root `AGENTS.md` "Architectural Change Admission".
 - Service exposure follows the canonical short alias: `base.py` imports `s` from
