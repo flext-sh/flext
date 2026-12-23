@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -1090,7 +1090,8 @@ CLI + pytest plugin, **never imported at runtime**.
       The bounded public-CLI exception and standard cycle are owned by
       [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
-      generator and engine owners plus their fixtures.
+      generator and engine owners plus their fixtures. The one exception is a site no
+      rule can express (ADR-028 Decision 8 item 1).
     - Lint and type verdicts come from the canonical check. Repair a broken Make
       route at its owner; do not substitute direct `ruff` or `pyrefly` commands.
     - The operator and the approved plan rank above superseded ADR text.
@@ -1117,9 +1118,9 @@ CLI + pytest plugin, **never imported at runtime**.
     Constants carry the equivalent PEP 593 marker (bead `flext-1engx.12`). The marked
     declaration never fails CI. Every use of it is reported and fails, and that report
     is the census. Owner: [ADR-028 Decision 7 item 1](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
-    (operator order 2026-12-05): the pass-through, or any replaced interface or newly
-    enforced standard, may emit a `DeprecationWarning` for at most one week after it
-    lands (a standard under ADR-028 Decision 21 has no window: it aborts); every
+    (operator order 2026-12-05): the pass-through, or any replaced interface, may emit
+    a `DeprecationWarning` for at most one week after it lands (an enforced standard
+    has no window: under ADR-028 Decision 21 it aborts); every
     warning or reported use, external projects included, is fixed immediately, and the
     old path is deleted when the week ends. Exceptions exist only when the operator
     documents and authorizes them. An unmarked old path, or a marked path past its
@@ -1182,8 +1183,9 @@ CLI + pytest plugin, **never imported at runtime**.
       pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
       cache"; [ADR-018](docs/architecture/adr/018-generator-declarations.md) owns the
       form). `import pkg` loads nothing. The first use of a name on a facade letter
-      finds the part that owns it, imports only that part's module and caches the
-      answer; a name the code does not bind is an `AttributeError`, with no fallback.
+      finds the part that owns it, imports only that part's module (and the ones
+      ADR-018 allows) and caches the answer; a name the code does not bind is an
+      `AttributeError`, with no fallback.
       The generated init carries only `_LAZY_IMPORTS`, that literal `__all__` and
       `install_lazy_exports` (no eager dunder: `__version__` is a lazy entry). The lazy
       runtime is stdlib-only. Stand-ins, member or base tables and any read or work at
@@ -1294,8 +1296,9 @@ CLI + pytest plugin, **never imported at runtime**.
   commit on every violation and never goes back. No list, baseline, switch or manual
   edit replaces it; no change stops halfway. The text and its rank are
   in [ADR-028 Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
-  The law binds now; the import-form rule, its repair and the commit-stage gates are
-  not yet active: `flext-c8mf3` and `flext-sfy14.1` build them.
+  The law binds now. The import-form rule, its repair and its gate are not yet active
+  (`flext-c8mf3`); the four gates of ADR-028 Decision 8 item 1 reach a project when
+  its locked flext-infra carries them (`flext-sfy14.1`).
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
@@ -1527,9 +1530,10 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   (no second parse/scan); stage budgets are typed configuration. The
   `import-normalization` codemod runs on Rope before this phase, outside its budget
   (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
-  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037 separately requires local
-  check to converge generation, repair and formatting before gates; CI check is
-  verify-only. The whole check is not limited to declaration projection.
+  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037
+  separately requires local check to converge generation, repair and formatting before
+  gates; CI check is verify-only. The whole check is not limited to declaration
+  projection.
 - Before changing code, search libraries, the project, worktrees, local and remote
   branches, and pull requests. Adopt compatible work through the declared Git route,
   keep the rig on its integration tip, and develop in lanes under the Rig and Lane

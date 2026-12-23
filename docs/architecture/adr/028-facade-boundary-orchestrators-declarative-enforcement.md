@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-23.2; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.3; supersedes 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -257,18 +257,19 @@ only while the pytester plugin is active.
 
      Operator order 2026-12-05 makes this item the owner of the general rule. It
      applies to every interface use and every standard enforcement: a replaced
-     interface, a marked pass-through or a newly enforced standard may emit a
-     `DeprecationWarning` for at most one week after its marked transition lands.
-     That event is the landing of the replacement or enforcement change that
-     introduces the deprecation, not the original introduction of the old interface.
+     interface or a marked pass-through may emit a `DeprecationWarning` for at most
+     one week after its marked transition lands. That event is the landing of the
+     replacement that introduces the deprecation, not the original introduction of
+     the old interface.
      A documentation update or a new consumer census does not restart the window.
      The old path is deleted when the week ends. Every warning or reported use is
      fixed immediately; consumer waves do not postpone a reported use. An exception
      exists only when the operator documents and authorizes it. An unmarked old
-     path, or a marked path past its week, is a defect. A standard enforced under
-     [Decision 21](#decision-21) has no such window: every violation aborts. Current
-     state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
-     corrected under bead `flext-xws5d`.
+     path, or a marked path past its week, is a defect. The 2026-12-05 order also
+     gave this window to a newly enforced standard; since 2026-12-22
+     [Decision 21](#decision-21) prevails and a standard has no window: every
+     violation aborts. Current state: rule `report-compat-deprecated-marker.yml` still
+     flags declarations; it is corrected under bead `flext-xws5d`.
 
 ### Decision 8
 
@@ -315,9 +316,12 @@ only while the pytester plugin is active.
      maximo de automação"): the codemod moves it to `_<domain>/<name>.py` and
      generates the facade `<domain>.py`. The same section of ADR-014 decides the
      domain and the ambiguous cases.
-     *Decided, not yet active:* the `codemod`, `layout`, `fresh-import` and
-     `enforcement-catalog` gates run at the push stage today, so the commit does not
-     run them; `flext-sfy14.1` moves them to the commit stage. `flext-mewkj` builds
+     *Partly active (measured 2026-12-23):* the `codemod`, `layout`, `fresh-import`
+     and `enforcement-catalog` gates are at the commit stage on the flext-infra tip
+     (`flext-sfy14.1`, [flext-infra PR #3430](https://github.com/flext-sh/flext-infra/pull/3430)).
+     A project whose locked flext-infra is older still has them at the push stage. No
+     push hook is installed and CI leaves that stage out, so there only a manual
+     `make check` runs them until its lock moves. `flext-mewkj` builds
      the move of the `<domain>_<name>.py` modules. No rule of this amendment counts as
      delivered before its pilot proves it.
 
@@ -328,9 +332,10 @@ only while the pytester plugin is active.
      workspace member or external, receives a law in one change that carries every
      site in every tier, the removal of the replaced form, the rewired consumers, the
      generated files and the gate; a public signature follows
-     [Decision 7](#decision-7). The pilot is a project no other FLEXT project depends
-     on. The codemod then goes inward one dependency layer at a time, `flext-core`
-     last.
+     [Decision 7](#decision-7). The pilot runs in the outermost projects, the ones no
+     other FLEXT project depends on. Every project then follows, in the order its
+     dependencies require (operator, 2026-12-23,
+     `operator-ruling-2026-12-23-rollout-order-pilot-then-dependencies`).
 
   2. **Generated projections are gate-clean by construction** (amended 2026-10-28,
     campaign `flext-pipol`): every projection published by `make gen` or `make mod`
@@ -836,12 +841,14 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        before or after an effect is still read.
      - **Import weight (R6, operator decision 2026-12-10; amended 2026-12-22).**
        `import pkg` loads nothing; touching a letter loads no part, and the first use
-       of a name loads only the part that owns it
-       ([ADR-018](018-generator-declarations.md) owns the form; not yet active, epic
-       `flext-v4rtx`). The existing fresh-import gate enforces this against a typed
-       module budget declared in configuration, overridable per project through the
-       configuration layer. Rule `ban-lazy-prediscovery`, decided and not yet written,
-       deletes pre-discovery
+       of a name loads only the part that owns it and the ones the acceptance of
+       [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
+       allows (ADR-018 owns the form; not yet active, epic
+       `flext-v4rtx`). The existing fresh-import gate checks the package import
+       alone: it refuses an export bound at import and holds the import to a typed
+       module budget declared in configuration, which is still higher than the one
+       decided below. It does not yet measure a letter or an entry point. Rule
+       `ban-lazy-prediscovery`, decided and not yet written, deletes pre-discovery
        ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
        No new verb.
        *Amended 2026-12-22 (operator).* The budget is fewer than 100 new modules,
@@ -932,8 +939,9 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        codemod on Rope before that phase
        ([ADR-037](037-single-check-gate.md#decision)). Preserve existing declaration
        shapes and public contracts; the budget of the projection phase is below
-       twenty seconds and does not include that codemod. Semantic modification remains native Rope-owned. This exception
-       authorizes no alternate semantic engine, LibCST route or parallel publisher.
+       twenty seconds and does not include that codemod. Semantic modification remains
+       native Rope-owned. This exception authorizes no alternate semantic engine, LibCST
+       route or parallel publisher.
      - Each governed semantic modification invocation reuses exactly one workspace
        project as its in-memory model (module cache, parsed modules, file listing,
        import tools and change validation), exposed only through
@@ -1019,8 +1027,8 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        nothing: under [Decision 21](#decision-21), item 5, the site stays a violation
        and the rule is completed at its owner. Three known sites require
        live-object semantics (census 2026-10-28): the two generators in
-       `codemod_type_set_rules.py` (tuple-member identity by `is`, runtime `__mro__`, PEP 702 markers in
-       `Annotated`), the `typing.is_protocol` check in
+       `codemod_type_set_rules.py` (tuple-member identity by `is`, runtime
+       `__mro__`, PEP 702 markers in `Annotated`), the `typing.is_protocol` check in
        `codemod_native_package_utilities.py`, and the same file's check of a
        package's installed lazy-export form. The proposed probe — a
        `python -I -c` payload run against `runtime_python(project)` and emitting
@@ -1130,7 +1138,9 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        (operator decision 2026-11-07, tracker key
        `operator-decision-2026-11-07-bare-mod-all-laws`).
      - Hand edits of violating sources are prohibited. Workers change only stage,
-       rule, generator and engine owners plus their fixtures.
+       rule, generator and engine owners plus their fixtures. The one exception is a
+       site no rule can express, such as the numbered module of
+       [Decision 8 item 1](#decision-8), which is corrected by hand.
      - Until make is repaired and validated, lint verdicts come from direct `ruff` and
        `pyrefly` (tracker key
        `operator-order-2026-11-02-direct-ruff-pyrefly-until-make-validated`).
@@ -1232,9 +1242,9 @@ CA/DI.
    costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.~~
    *(Superseded 2026-12-10: [ADR-018 no
    pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
-   a listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is
-   produced by flext-infra at generation/check time over sources and shipped as
-   generated data, never decoded at runtime import.)*
+   a listing never decodes source, bytecode or AST at run time. A listing, if one is
+   kept, is produced by flext-infra at generation/check time over sources and shipped
+   as generated data, never decoded at runtime import.)*
 4. **Execution level.** The invoked verb imports only its own service class and
    resolves its request model through the handler.
 5. **Every service operation declares its handler per ADR-019.** Request-taking
@@ -1249,9 +1259,9 @@ CA/DI.
 [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).~~
 *(Superseded 2026-12-10: [ADR-018 no
 pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) — a
-listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is produced by
-flext-infra at generation/check time over sources and shipped as generated data, never
-decoded at runtime import.)*
+listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is
+produced by flext-infra at generation/check time over sources and shipped as generated
+data, never decoded at runtime import.)*
 
 **Amendment 2026-12-05 — the listing accepts only the strict service shape** (operator
 order of 2026-12-05 to take the decision; bead `flext-8ljsv`). Four independent
@@ -1270,9 +1280,9 @@ rule of item 7 and the execution-level refusals of item 8 stay.)*
    or of its bases below the service root; package `__init__` modules and the
    service root module may load.~~ *(Superseded 2026-12-10: [ADR-018 no
    pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
-   a listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is
-   produced by flext-infra at generation/check time over sources and shipped as
-   generated data, never decoded at runtime import.)*
+   a listing never decodes source, bytecode or AST at run time. A listing, if one is
+   kept, is produced by flext-infra at generation/check time over sources and shipped
+   as generated data, never decoded at runtime import.)*
 7. **Only handler-declared methods are operations.** A method is exposed by any
    surface (CLI, TUI, web, listing and execution level alike) only when it is a
    public `def` decorated with `h.handler(...)` or `h.query(...)`, identified by its
@@ -1411,11 +1421,12 @@ ordered its return on 2026-12-22 (`operator-order-2026-12-22-dynamic-lazy-restor
 "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
 pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
 cache"). [ADR-018](018-generator-declarations.md) owns the form. A first census
-on 2026-12-22, made with the rule still in draft, counted 5,915 imports outside the canonical form
-in 32 projects.
+on 2026-12-22, made with the rule still in draft, counted 5,915 imports outside the
+canonical form in 32 projects.
 
 *Decided, not yet active.* The rule that judges the import form and its commit-stage
-gate are being built in `flext-c8mf3`. This decision binds now. Until each law has
+gate are being built in `flext-c8mf3`; [Decision 8 item 1](#decision-8) records which
+gates already run at the commit stage. This decision binds now. Until each law has
 its rule, its repair and its gate at the commit stage, items 4 to 7 remain an
 obligation, not a delivered protection.
 
@@ -1438,7 +1449,8 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (supersedes lazy discovery on use, 2026-12-10); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                                                                                                                | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (narrowed 2026-12-22); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                               | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [21 — absolute codemod law](#decision-21)                          | Root `AGENTS.md`, Conventions and Patterns — absolute codemod law; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [engine guide](../../guides/engine.md)                                                                                                                                                                                               | Import-form rule and its gate: `flext-c8mf3`; commit-stage gates: `flext-sfy14.1`                                                                                                                                                                                                                                                                       |
 | [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
 
@@ -1531,8 +1543,8 @@ the [native proof matrix](../../guides/codemod-rules.md#tests-and-snapshots).
 
 1. flext-infra first (its four sweep scopes, the griffe owner, then the remaining
    sites), then every other repository in dependency order. A law under
-   [Decision 21](#decision-21) goes outermost first instead
-   ([Decision 8](#decision-8)).
+   [Decision 21](#decision-21) is proved first in a pilot in the outermost projects
+   ([Decision 8 item 1](#decision-8)).
 2. flext-core static enforcement migrates to flext-infra declarative rules in one cutover
    and is deleted from flext-core.
 3. Proof per repository: the declarative rules report zero findings, `make mod` is a

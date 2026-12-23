@@ -2,7 +2,7 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-<!-- Revision 2026-12-14.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -458,8 +458,9 @@ library-named exports to capability names follows ADR-028 Decision 15.
 pipeline with one rule set. Each law is owned by exactly one stage or generalized rule,
 perfected with fixtures and the native test, and applied through the pipeline;
 duplicates are exterminated. `--laws <set>` diagnoses or repairs one law; the import law
-always runs. Violating sources are never edited by hand. The law sets below are tracked
-under bead `flext-brr3y`:
+always runs. Violating sources are never edited by hand, except a site no rule can
+express ([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+The law sets below are tracked under bead `flext-brr3y`:
 
 | Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
