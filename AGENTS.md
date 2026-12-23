@@ -1282,6 +1282,11 @@ CLI + pytest plugin, **never imported at runtime**.
   or suppression (`# type: ignore`/`# noqa`) without documented justification. A
   public signature follows the scope of [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
   Remove everything else superseded in the same cycle.
+- **Absolute codemod law** (operator order 2026-12-22): every correction in mass, in
+  every form of the flext-infra codemod, is automated, applies the whole law, uses one
+  verdict to detect and to repair, aborts the commit on every violation and never goes
+  back. No list, baseline, switch or manual edit replaces it. The text and its rank are
+  in [ADR-028 Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
