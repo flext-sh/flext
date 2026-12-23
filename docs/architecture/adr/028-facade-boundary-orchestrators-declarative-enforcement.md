@@ -259,17 +259,16 @@ only while the pytester plugin is active.
      applies to every interface use and every standard enforcement: a replaced
      interface, a marked pass-through or a newly enforced standard may emit a
      `DeprecationWarning` for at most one week after its marked transition lands.
-     A standard enforced under [Decision 21](#decision-21) has no such window: every
-     violation aborts.
      That event is the landing of the replacement or enforcement change that
      introduces the deprecation, not the original introduction of the old interface.
      A documentation update or a new consumer census does not restart the window.
      The old path is deleted when the week ends. Every warning or reported use is
      fixed immediately; consumer waves do not postpone a reported use. An exception
      exists only when the operator documents and authorizes it. An unmarked old
-     path, or a marked path past its week, is a defect. Current state: rule
-     `report-compat-deprecated-marker.yml` still flags declarations; it is corrected
-     under bead `flext-xws5d`.
+     path, or a marked path past its week, is a defect. A standard enforced under
+     [Decision 21](#decision-21) has no such window: every violation aborts. Current
+     state: rule `report-compat-deprecated-marker.yml` still flags declarations; it is
+     corrected under bead `flext-xws5d`.
 
 ### Decision 8
 
