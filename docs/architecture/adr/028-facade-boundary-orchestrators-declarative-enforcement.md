@@ -259,6 +259,8 @@ only while the pytester plugin is active.
      applies to every interface use and every standard enforcement: a replaced
      interface, a marked pass-through or a newly enforced standard may emit a
      `DeprecationWarning` for at most one week after its marked transition lands.
+     A standard enforced under [Decision 21](#decision-21) has no such window: every
+     violation aborts.
      That event is the landing of the replacement or enforcement change that
      introduces the deprecation, not the original introduction of the old interface.
      A documentation update or a new consumer census does not restart the window.
@@ -307,10 +309,18 @@ only while the pytester plugin is active.
      the commit aborts until then
      (`operator-order-2026-12-22-numbered-modules-fixed-by-hand`; see
      [ADR-014 §1](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)).
+     A module named `<domain>_<name>.py` is such a violation too (operator,
+     `operator-order-2026-12-22-domain-prefixed-modules`: "esses modulos tipo
+     `docx_<name>.py` tem que ser convertido para `_docx/<name>.py` e ter uma facade
+     gerada automaticamente `docx.py` , arrume todos em todos os lugares e use o
+     maximo de automação"): the codemod moves it to `_<domain>/<name>.py` and
+     generates the facade `<domain>.py`. The same section of ADR-014 decides the
+     domain and the ambiguous cases.
      *Decided, not yet active:* the `codemod`, `layout`, `fresh-import` and
      `enforcement-catalog` gates run at the push stage today, so the commit does not
-     run them; `flext-sfy14.1` moves them to the commit stage. No rule of this
-     amendment counts as delivered before its pilot proves it.
+     run them; `flext-sfy14.1` moves them to the commit stage. `flext-mewkj` builds
+     the move of the `<domain>_<name>.py` modules. No rule of this amendment counts as
+     delivered before its pilot proves it.
 
      **Amendment 2026-12-22 — one project, one atomic change** (operator,
      `operator-order-2026-12-22-law-whole-atomic-never-half`: "LEI UNIVERSAL DE FLEXT

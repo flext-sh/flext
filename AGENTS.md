@@ -1118,10 +1118,11 @@ CLI + pytest plugin, **never imported at runtime**.
     is the census. Owner: [ADR-028 Decision 7 item 1](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
     (operator order 2026-12-05): the pass-through, or any replaced interface or newly
     enforced standard, may emit a `DeprecationWarning` for at most one week after it
-    lands; every warning or reported use, external projects included, is fixed
-    immediately, and the old path is deleted when the week ends. Exceptions exist only
-    when the operator documents and authorizes them. An unmarked old path, or a marked
-    path past its week, is a defect.
+    lands (a standard under ADR-028 Decision 21 has no window: it aborts); every
+    warning or reported use, external projects included, is fixed immediately, and the
+    old path is deleted when the week ends. Exceptions exist only when the operator
+    documents and authorizes them. An unmarked old path, or a marked path past its
+    week, is a defect.
 
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
