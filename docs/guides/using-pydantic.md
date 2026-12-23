@@ -46,17 +46,17 @@ Two operator rulings bind every FLEXT model (root `AGENTS.md`
 
 ## Where each Pydantic concern lives
 
-| Concern                       | FLEXT owner                                      | Consumer form                                                                       |
-| ----------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Model configuration           | Existing `m.*` presets in Core                   | Inherit the preset matching the contract; do not copy its `ConfigDict`              |
-| Reusable constrained types    | `t` aliases over native annotations              | `field: t.NonEmptyStr`; metadata and hooks come from their existing owners          |
-| Closed domains                | `StrEnum` classes in `c`                         | Declare the owning enum directly; a union tag uses its declared subset              |
-| Dependency-typed fields       | Minimal runtime-checkable capabilities in `p`    | Use the existing `t.Port` contract and exclude the dependency from serialization    |
-| Payload and service protocols | Source-derived projection owner under ADR-018    | Generate from actual declarations; never hand-mirror models                         |
-| Non-model validation          | Existing adapter owner, with its typed contracts | Reuse an adapter for the actual scalar, collection or union contract                |
-| Outcomes                      | `r` / `p.Result[T]`                              | Convert `ValidationError` once at the declared ingress boundary; preserve its cause |
-| Runtime knobs                 | `settings.<Namespace>.*` (pydantic-settings)     | read through the singleton, never `os.environ`                                      |
-| Static rules                  | `config.<Namespace>.*` from `config/*.yaml`      | read through the singleton                                                          |
+| Concern                       | FLEXT owner                                              | Consumer form                                                                       |
+| ----------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Model configuration           | Existing `m.*` presets in Core                           | Inherit the preset matching the contract; do not copy its `ConfigDict`              |
+| Reusable constrained types    | `t` aliases over native annotations                      | `field: t.NonEmptyStr`; metadata and hooks come from their existing owners          |
+| Closed domains                | `StrEnum` classes in `c`                                 | Declare the owning enum directly; a union tag uses its declared subset              |
+| Dependency-typed fields       | Minimal runtime-checkable capabilities in `p`            | Use the existing `t.Port` contract and exclude the dependency from serialization    |
+| Payload and service protocols | Source-derived projection owner under ADR-018            | Generate from actual declarations; never hand-mirror models                         |
+| Non-model validation          | Existing adapter owner, with its typed contracts         | Reuse an adapter for the actual scalar, collection or union contract                |
+| Outcomes                      | `r` / `p.Result[T]`                                      | Convert `ValidationError` once at the declared ingress boundary; preserve its cause |
+| Runtime knobs                 | `settings.<Namespace>.*` (pydantic-settings)             | read through the singleton, never `os.environ`                                      |
+| Static rules                  | `config.<Namespace>.*` from `config/` YAML or TOML files | read through the singleton                                                          |
 
 Only flext-core imports `pydantic`, `pydantic_settings` or `pydantic_core`.
 
