@@ -205,10 +205,10 @@ classes, singleton identity and the current loading-performance contract.
 
 ## Configuration sources
 
-Repository YAML declarations live in the root `config/` tree and ship through the
-declared distribution mechanism. Read them through `FlextConfig` and the standard
-distribution-tree resolver so the same contract works from an editable workspace,
-wheel or source distribution. Do not join package-relative paths or reconstruct a
+Repository YAML or TOML declarations live in the root `config/` tree and ship through
+the declared distribution mechanism. Read them through `FlextConfig` and the standard
+distribution-tree resolver so the same contract works from an editable workspace, wheel
+or source distribution. Do not join package-relative paths or reconstruct a
 configuration parser in the consumer.
 
 `FlextStrictYamlConfigSource` is the settings-source boundary for YAML input. Its
