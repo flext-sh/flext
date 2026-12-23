@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-23.1; supersedes 2026-12-22.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.2; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -834,11 +834,14 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        fact. The result lives for that run only, as R1 requires. The order forbids
        the unnecessary repeat: a proof of current state that another law requires
        before or after an effect is still read.
-     - **Import weight (R6, operator decision 2026-12-10).** `import pkg` loads
-       nothing; each letter's first access loads only its real parts. The existing
-       fresh-import gate enforces this against a typed module budget declared in
-       configuration, overridable per project through the configuration layer, and
-       rule `ban-lazy-prediscovery` deletes pre-discovery
+     - **Import weight (R6, operator decision 2026-12-10; amended 2026-12-22).**
+       `import pkg` loads nothing; touching a letter loads no part, and the first use
+       of a name loads only the part that owns it
+       ([ADR-018](018-generator-declarations.md) owns the form; not yet active, epic
+       `flext-v4rtx`). The existing fresh-import gate enforces this against a typed
+       module budget declared in configuration, overridable per project through the
+       configuration layer. Rule `ban-lazy-prediscovery`, decided and not yet written,
+       deletes pre-discovery
        ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
        No new verb.
        *Amended 2026-12-22 (operator).* The budget is fewer than 100 new modules,
@@ -1011,11 +1014,12 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        one week of its marked transition landing (Decision 7 item 1). No dual
        fallback; an unmarked old path is a defect.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
-       equivalent is reported as blocked on a named rope capability and stays
-       untouched until the operator rules — it never silently keeps an
-       alternative parser. Three known sites require live-object semantics
-       (census 2026-10-28): the two generators in `codemod_type_set_rules.py`
-       (tuple-member identity by `is`, runtime `__mro__`, PEP 702 markers in
+       equivalent is reported as blocked on a named rope capability and keeps its
+       source; it never silently keeps an alternative parser. The report permits
+       nothing: under [Decision 21](#decision-21), item 5, the site stays a violation
+       and the rule is completed at its owner. Three known sites require
+       live-object semantics (census 2026-10-28): the two generators in
+       `codemod_type_set_rules.py` (tuple-member identity by `is`, runtime `__mro__`, PEP 702 markers in
        `Annotated`), the `typing.is_protocol` check in
        `codemod_native_package_utilities.py`, and the same file's check of a
        package's installed lazy-export form. The proposed probe — a
@@ -1228,7 +1232,7 @@ CA/DI.
    costs 1.51 s, 1,475 modules and 821 Pydantic classes. `--help` uses this level.~~
    *(Superseded 2026-12-10: [ADR-018 no
    pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
-   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   a listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is
    produced by flext-infra at generation/check time over sources and shipped as
    generated data, never decoded at runtime import.)*
 4. **Execution level.** The invoked verb imports only its own service class and
@@ -1244,8 +1248,8 @@ CA/DI.
 ~~The listing level decodes classes as the lazy runtime does:
 [ADR-018, lazy discovery on use](018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04).~~
 *(Superseded 2026-12-10: [ADR-018 no
-pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) — the
-runtime never decodes source, bytecode or AST. A listing, if one is kept, is produced by
+pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) — a
+listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is produced by
 flext-infra at generation/check time over sources and shipped as generated data, never
 decoded at runtime import.)*
 
@@ -1266,7 +1270,7 @@ rule of item 7 and the execution-level refusals of item 8 stay.)*
    or of its bases below the service root; package `__init__` modules and the
    service root module may load.~~ *(Superseded 2026-12-10: [ADR-018 no
    pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) —
-   the runtime never decodes source, bytecode or AST. A listing, if one is kept, is
+   a listing never decodes source, bytecode or AST at run time. A listing, if one is kept, is
    produced by flext-infra at generation/check time over sources and shipped as
    generated data, never decoded at runtime import.)*
 7. **Only handler-declared methods are operations.** A method is exposed by any
@@ -1290,8 +1294,8 @@ rule of item 7 and the execution-level refusals of item 8 stay.)*
    exists.~~ (Superseded 2026-12-10: there is no runtime decoder, so no runtime
    `ERR_SERVICE_LISTING_UNDECODABLE` path. A shape check over class sources is a
    flext-infra rule that runs at generation/check time, never at runtime import;
-   the [no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
-   law bans runtime source, bytecode and AST reading.) Operations that the execution
+   under [no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
+   a listing never reads source, bytecode or AST at run time.) Operations that the execution
    level rejects (missing docstring, `async`
    or generic methods) raise `TypeError` with a message formatted from
    `c.ERR_SERVICE_OPERATION`; a class without operations raises `TypeError` with a
@@ -1384,6 +1388,12 @@ rule, skill, plan, bead and prompt. Decisions 8, 10, 13, 17 and 18 apply it.
     nor by a cleanup, and a zero census is no reason to do so. One test per
     forbidden form proves that the form aborts; losing the rule or the test fails
     the same gate. One-shot migrations stay under [Decision 18](#decision-18).
+    Merging duplicate rules into one, as Decision 18 requires, stays allowed when no
+    prohibition is lost (operator, 2026-12-23,
+    `operator-ruling-2026-12-23-merge-duplicate-codemod-rules`; asked whether
+    Decision 21 still lets repeated rules be merged into one "sem perder nenhuma
+    proibição", answered "Sim, deixa"): the merged rule keeps every forbidden form,
+    its repair, its test and its commit stage.
  8. **The rollout reaches every project.** A new or changed law is proved in a pilot
     in the outermost projects, applied by the codemod to every project and
     subproject of the fleet, and integrated on each tip. Until the last one is
@@ -1394,8 +1404,14 @@ that finds it in conflict with another text corrects the other text.
 
 *Why (2026-12-22).* Dynamic lazy import was lost because its parts were removed one
 at a time and no commit refused it: the engine left flext-core on 2026-12-10, and
-the import form was judged only at the push stage. A first census on 2026-12-22,
-made with the rule still in draft, counted 5,915 imports outside the canonical form
+the import form was judged only at the push stage. That engine was not
+the stand-ins: it resolved each name at its first use, with a cache. It returns as it
+worked; no other engine is designed. The operator
+ordered its return on 2026-12-22 (`operator-order-2026-12-22-dynamic-lazy-restored`:
+"a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
+pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
+cache"). [ADR-018](018-generator-declarations.md) owns the form. A first census
+on 2026-12-22, made with the rule still in draft, counted 5,915 imports outside the canonical form
 in 32 projects.
 
 *Decided, not yet active.* The rule that judges the import form and its commit-stage
