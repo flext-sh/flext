@@ -632,7 +632,8 @@ anything.*
 
 **Narrowed on 2026-12-22** by
 [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22):
-resolving a member at its first use, with a cache, is the required form. The ban on
+resolving a member at its first use, with a cache, is the required form, and reading
+the code of the classes to do it is authorized (operator, 2026-12-23). The ban on
 stand-ins, tables and any work at import or startup stands.
 
 The operator ordered this on 2026-12-10 (decision D3; epic `flext-v4rtx`, bead
@@ -647,12 +648,15 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 
 - **Forbidden, statically and dynamically.** Stand-ins, `FlextLazyMember`,
   `FlextLazyInstance`; member, base or class-linearization tables, caches or
-  metadata; any reading of bytecode, source or AST at runtime (`dis`, `get_code`,
-  `co_consts`, `ast`); `deferred_members`, `defer_lazy_bases`,
+  metadata; ~~any reading of bytecode, source or AST at runtime (`dis`, `get_code`,
+  `co_consts`, `ast`)~~ **superseded on 2026-12-23 (operator)** by
+  [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22);
+  `deferred_members`, `defer_lazy_bases`,
   `defer_lazy_instances`, `eager_dunders`; `id()`-keyed caches; pydantic inside the
   lazy machinery; any `try`/`except` fallback.
 - **Generated initializer.** It carries only `_LAZY_IMPORTS: {name:
-  "module[:attr]"}`, `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports`.
+  "module[:attr]"}`, `__all__` as a literal tuple of the same names and
+  `install_lazy_exports`.
   No eager dunder exists: `__version__` is a lazy entry like any other name.
 - **Runtime.** It uses the standard library only (`importlib`, `sys`, `types`).
   Resolution is PEP 562 `__getattr__`, then `import_module`, then `getattr`, then
@@ -738,6 +742,11 @@ com cache"; "não invente soluções malucas, a que tinhamos estava funcionando 
 perfeita e extremamente rápida e dentro dos padrões flext 100% STRICT COMPLETO E
 TOTAL"; "quero otimização real de código".
 
+Operator order of 2026-12-23. Question: "você autoriza o motor a ler o código das
+classes no primeiro uso, com cache, mudando o ADR-018?" Answer, verbatim: "e a única
+forma autorizada". The engine reads the code of the classes on first use, with a
+cache, and no other lazy form is authorized.
+
 This subsection prevails over every text above it, in two places:
 
 - [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10): "Facade
@@ -745,8 +754,8 @@ This subsection prevails over every text above it, in two places:
   "Heavy capabilities" stand.
 - [No pre-discovery](#no-pre-discovery-amended-2026-12-10): the ban on stand-ins, on
   tables and on any work at import or startup stands whole. The ban on resolving a
-  member at run time ends, and blocker 1 does not fail the flext-core lazy modules for
-  reading a part at the first use of a name.
+  member at run time ends, the ban on reading the code of the classes ends for the
+  flext-core lazy modules, and blocker 1 does not fail them for the reads listed below.
 
 - **Decision.** The first use of a name on a facade letter finds the part that owns
   it, imports only the module of that part, and caches the answer. Touching a letter
@@ -755,23 +764,36 @@ This subsection prevails over every text above it, in two places:
   4, its binding rules and its "refusal, never fallback" rule: they are in force
   again and their strikes are history. It returns as new code on the integration tip,
   never as a rollback, and no other engine is designed.
-- **When the runtime may read a part.** Only at the first use of a name, to find its
-  owner, and once: the answer is cached. The read uses the compiled code of the class
-  bodies, as the 2026-12-04 design did. Nothing is read at import, at startup or by
-  the generator.
+- **When the runtime may read a part.** At the first use of a name, to find its owner;
+  when the package root publishes a part, so that `issubclass` answers right for it;
+  and when a class joins a facade with another base, so that the search order does not
+  change. Each part is read once, the answer is cached, and only the module that is
+  needed is imported. The read uses the compiled code of the class bodies. The import
+  of a letter, startup and the generator read no part.
 - **Forbidden, with no exception.** A stand-in in any form, generated or built at run
   time; a member or linearization table in generated output, where a letter names only
   its direct parts; a namespace or module-path import; importing every part to resolve
   one name; a pre-generated help page or any shortcut before the real CLI.
 - **Authored form.** It does not change. A facade is a class whose bases are its
   parts, imported by name from the lazy package that publishes them. A domain facade
-  `<domain>.py` inherits the classes of `_<domain>/*.py` and repeats no call. The
-  engine belongs to the generated wiring of the letters; no author defers anything by
-  hand.
+  `<domain>.py` inherits the classes of `_<domain>/*.py` and repeats no call. No
+  author defers anything by hand.
+- **Generated form of a letter.** In `src/` the generator writes two views of that one
+  list of bases. Under `if not TYPE_CHECKING:`, the class with the metaclass
+  `FlextLazyNamespaceMeta` and one `lazy_namespace` call that names its direct parts,
+  each as (package root, exported name). Under `else:`, the same class inheriting the
+  same parts, which type checkers and Rope read; it comes last because Rope reads the
+  last definition. A parent facade is a part like any other, and a member written in
+  the facade itself is refused. Facades in `tests/`, `examples/` and `scripts/` keep
+  the composed form.
 - **Identity.** The owner of a name is the one the native inheritance order (C3) of the
-  parts gives, diamonds included. A facade answers `__mro__`, `issubclass` and
-  `isinstance` as the native composition of its parts does. An engine that answers
-  otherwise is not delivered.
+  parts gives, diamonds included, never a depth-first search. An order that the code
+  does not let the engine read is an `ImportError` with its cause. A loaded part is a
+  real base of the facade, so `issubclass` and `isinstance` answer for it as the native
+  composition does, and `__mro__` lists the parts loaded so far in the declared C3
+  order. It does not list the others, because that would load them. One exception:
+  while its own package is still being imported, a part whose name is hidden by a part
+  not yet loaded waits for the next export.
 - **Whole law.** The gain exists only when every import of the chain follows
   [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
   one module outside it loads the chain again.
@@ -782,14 +804,14 @@ This subsection prevails over every text above it, in two places:
   which only goes down; `ai-hub --help` answers in a few milliseconds. The commit
   aborts when a budget is exceeded.
 
-*Evidence (2026-12-22).* Modules loaded by the first access to `u`, before and with
-the engine in a pilot copy: `flext_cli` 917 and 210; `flext_infra` 1,975 and 212. The
-engine alone does not make `ai_hub.api` light: it still loads 2,529 modules, because
-services import external libraries directly.
+*Evidence (2026-12-23), measured by the owner of the engine in a copy with the facades
+connected.* Opening any of `c`, `t`, `p`, `m`, `u` loads 112 to 116 modules, none of
+them from pydantic. `import ai_hub.cli` goes from 3,301 modules to 974. The owner and
+the order of 16,823 names equal those of the native inheritance.
 
-*Decided, not yet active.* The integration tip still imports the real parts. The pilot
-engine does not meet the identity rule yet: `__mro__` of a nested namespace lists only
-itself and `object`. Implementation and acceptance stay under epic `flext-v4rtx`.
+*Decided, not yet active.* The integration tip still imports the real parts. The root
+class `AiHub`, a Pydantic model that composes the services, stays eager and is not
+proven with the engine. Implementation and acceptance stay under epic `flext-v4rtx`.
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
