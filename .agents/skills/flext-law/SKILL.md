@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -174,11 +174,14 @@ missing projections authorize a concrete-model typing exception or protocol shim
   their owning class boundary. Consumers import from the nearest owning package's
   generated lazy surface, with the symbol in that package's `__all__`. These
   declarations govern generation; they do not attest completed runtime convergence.
-- A deferred facade part is a plain stand-in class with no metaclass and no fallback
-  (ADR-018 stand-in composition law (`docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14`)):
-  it composes with any metaclass, its members and bases are resolved from the code
-  at run time, a member the code does not bind fails, and a part a stand-in cannot
-  represent is rejected at generation and corrected at its source.
+- A facade part is never replaced by a stand-in: ADR-018 no pre-discovery
+  (`docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10`)
+  forbids stand-ins and every member or base table, and owns how a part resolves.
+- The import, facade and naming laws reach a project whole, in one atomic change made
+  by the flext-infra codemod, blocking gate included; one site left aborts the commit.
+  ADR-028 Decision 8 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8`)
+  owns the unit, the order (outermost project first, `flext-core` last) and the ban on
+  pending lists and baselines. Decision 16 owns the single read of an identity per run.
 - Before proposing an architectural change, or stating what a rule, a lint result or
   a lint configuration is, apply root `AGENTS.md` "Architectural Change Admission".
 - Service exposure follows the canonical short alias: `base.py` imports `s` from

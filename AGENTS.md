@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -1126,6 +1126,14 @@ CLI + pytest plugin, **never imported at runtime**.
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
     rejected.
+
+  - **A law reaches a project whole, in one atomic change** (operator, 2026-12-22;
+    [ADR-028 Decision 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+    Import form, facades and names change together with every site, the generated
+    files and the blocking gate; one site left aborts the commit, and no pending list
+    or baseline records it. Outermost project first, `flext-core` last. A command
+    that only identifies something is read once per run
+    ([Decision 16](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
 
   - Imports go through the nearest package's generated lazy exports (package root
     for consumers, family package such as `_models`/`_utilities` for siblings and
