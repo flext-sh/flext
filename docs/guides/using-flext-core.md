@@ -59,7 +59,7 @@ named capabilities and singletons with distinct responsibilities:
 | `FlextCore`, `core`           | Compose the foundation's registry and dispatcher services                   | Use the composed public facade; inject application dependencies at the application root |
 | `FlextSettings`, `settings`   | Read and validate external inputs                                           | Reuse the process singleton or an explicitly constructed isolated settings class        |
 | `FlextConfig`, `config`       | Load and derive typed configuration                                         | Consume the validated owner rather than parsing the same configuration again            |
-| `FlextStrictYamlConfigSource` | Supply strict YAML settings input                                           | Configure at the settings owner; do not create a competing YAML loader                  |
+| `FlextStrictYamlConfigSource` | Supply strict YAML or TOML config input                                     | Configure at the settings owner; do not create a competing config loader                |
 | `FlextContainer`              | Manage explicitly named infrastructure registrations                        | Restrict construction and lookup to composition                                         |
 | `FlextContext`                | Carry execution context and metadata                                        | Pass the context explicitly to the consuming boundary                                   |
 | `FlextRegistry`               | Register services, plugins and handler bindings against an explicit runtime | Preserve payload identity and registry ownership                                        |
@@ -205,14 +205,14 @@ classes, singleton identity and the current loading-performance contract.
 
 ## Configuration sources
 
-Repository YAML declarations live in the root `config/` tree and ship through the
-declared distribution mechanism. Read them through `FlextConfig` and the standard
-distribution-tree resolver so the same contract works from an editable workspace,
-wheel or source distribution. Do not join package-relative paths or reconstruct a
+Repository YAML or TOML declarations live in the root `config/` tree and ship through
+the declared distribution mechanism. Read them through `FlextConfig` and the standard
+distribution-tree resolver so the same contract works from an editable workspace, wheel
+or source distribution. Do not join package-relative paths or reconstruct a
 configuration parser in the consumer.
 
-`FlextStrictYamlConfigSource` is the settings-source boundary for YAML input. Its
-strict parsing and failure behavior belong to that owner. Typed settings/config
+`FlextStrictYamlConfigSource` is the settings-source boundary for YAML and TOML input.
+Its strict parsing and failure behavior belong to that owner. Typed settings/config
 values remain the source of expected configurable values in tests and executable
 documentation; examples and golden files must not freeze today's project defaults.
 

@@ -17,8 +17,8 @@ Tests, golden files, and executable documentation (including markdown examples a
 docstring snippets) must remain valid when config or settings change. They are never
 allowed to hardcode, freeze, or implicitly assume the values that exist today.
 
-- The canonical owner of every configurable fact is `config/*.yaml`, `settings`, or the
-  generator that derives from them. Tests only validate that owner.
+- The canonical owner of every configurable fact is a `config/` file (YAML or TOML),
+  `settings`, or the generator that derives from them. Tests only validate that owner.
 - Expected values owned by config/settings must be read from the same typed SSOT
   production reads, or proven through a generator/consumer round-trip.
 - A test that breaks on a legitimate config/settings change is a test defect. Fix the
@@ -200,7 +200,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     what fits THIS session.
 
 24. **Canonical-source-first, minimal-surgical, validate-before-claim.** Before changing
-    configuration or behavior, READ the canonical source of truth (config/\*.yaml,
+    configuration or behavior, READ the canonical source of truth (config/ YAML or TOML,
     models catalog, generator, schema) — never guess by grep or pattern-match. Make the
     MINIMAL change the operator asked for; do not generalize a targeted request into a
     broad rewrite. Never claim a change works from the fact that you wrote it: a config
@@ -881,8 +881,8 @@ from <namespace> import config, settings   # e.g. from flext_core import config,
 config.<Namespace>.*      settings.<Namespace>.*
 ```
 
-Config = business rules (`config/*.yaml`, validated); settings = env/CLI-tunable knobs.
-Facades never hardcode values the SSOT holds. Config/settings modules import only
+Config = business rules (`config/` YAML or TOML, validated); settings = env/CLI-tunable
+knobs. Facades never hardcode values the SSOT holds. Config/settings modules import only
 stdlib, their authenticated upstream foundation, or source-proven, acyclic layer-zero
 helpers of their own package
 ([ADR-005 §2](docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict)) —
