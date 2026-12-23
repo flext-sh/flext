@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -1173,24 +1173,28 @@ CLI + pytest plugin, **never imported at runtime**.
     `operator-ruling-2026-10-08-lazy-init-direct-imports`, and
     `operator-order-2026-10-25-lazy-imports-max`.
     - Every package exposes its declarations only through its generated lazy
-      `__init__.py` (`_LAZY_IMPORTS`, `__all__ = tuple(_LAZY_IMPORTS)`,
+      `__init__.py` (`_LAZY_IMPORTS`, `__all__` as a literal tuple of the same names,
       `install_lazy_exports` last). That init re-exports exactly what its folder's
       modules declare and is never empty while its members have consumers.
-    - **No pre-discovery** (operator orders D2 2026-12-09 and D3 2026-12-10;
-      [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
-      `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
-      through the native MRO; a heavy capability is its own lazy entry outside any
-      eager MRO, except in `u`, whose domain facades are composed by MRO within the
-      module budget (operator, 2026-12-22). The generated init carries only `_LAZY_IMPORTS`,
-      `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
-      `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
-      only on an actual attribute access; a name the code does not bind is an
-      `AttributeError`, with no fallback (decided, implementation pending in
-      `flext-qhekj.1`; the pinned flext-core still ships the stand-in modules).
-      Stand-ins, member/base tables, bytecode or
-      AST reading at runtime and any other pre-discovery are forbidden statically
-      and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
-      import-weight gate block their return.
+    - **Resolution on use, never pre-discovery** (operator orders D2 2026-12-09, D3
+      2026-12-10 and 2026-12-22, `operator-order-2026-12-22-dynamic-lazy-restored`:
+      "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
+      pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
+      cache"; [ADR-018](docs/architecture/adr/018-generator-declarations.md) owns the
+      form). `import pkg` loads nothing. The first use of a name on a facade letter
+      finds the part that owns it, imports only that part's module and caches the
+      answer; a name the code does not bind is an `AttributeError`, with no fallback.
+      The generated init carries only `_LAZY_IMPORTS`, that literal `__all__` and
+      `install_lazy_exports` (no eager dunder: `__version__` is a lazy entry). The lazy
+      runtime is stdlib-only. Stand-ins, member or base tables and any read or work at
+      import or startup are forbidden statically and dynamically. A heavy capability is
+      its own lazy entry outside any eager MRO, except in `u`, whose domain facades are
+      composed by MRO within the module budget (operator, 2026-12-22).
+      *Decided, not yet active:* flext-core has no stand-in, but accessing a letter
+      still loads all its real parts through the native MRO until the engine returns
+      (epic `flext-v4rtx`). A generator test and the fresh-import gate already refuse
+      the removed lazy names and any export bound at import; rule
+      `ban-lazy-prediscovery` does not exist yet.
     - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
       builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
