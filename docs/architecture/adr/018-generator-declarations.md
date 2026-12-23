@@ -822,12 +822,22 @@ The form in force is:
   each letter, by the CLI and by a real verb stay within the budget of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16),
   which only goes down; `ai-hub --help` answers in a few milliseconds. The commit
-  aborts when a budget is exceeded.
+  aborts when a budget is exceeded. Running a facade equals running the native
+  inheritance while any of its parts is not loaded yet, whatever name is used first:
+  `super()`, `__init__`, the special methods Python looks up on the class,
+  `__init_subclass__` and `dir()`. Comparing only the owner of each name does not
+  prove it: the test calls the methods.
 
 *Evidence (2026-12-23), measured by the owner of the engine in a copy with the facades
 connected.* Opening any of `c`, `t`, `p`, `m`, `u` loads 112 to 116 modules, none of
 them from pydantic. `import ai_hub.cli` goes from 3,301 modules to 974. The owner and
 the order of 16,823 names equal those of the native inheritance.
+
+*Defect found in that engine (2026-12-23).* The evidence above compared owners and ran no
+method. With a part not loaded yet, `super()`, `__init__`, `len()` and calling an
+instance failed, and `__init_subclass__` was ignored without an error. Its owner reports
+a corrected engine, not yet integrated nor independently reviewed. No engine is adopted,
+and the generator writes no facade for it, until the acceptance above passes.
 
 *Decided, not yet active.* The integration tip still imports the real parts. The root
 class `AiHub`, a Pydantic model that composes the services, stays eager and is not
