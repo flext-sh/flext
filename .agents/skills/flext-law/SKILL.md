@@ -75,7 +75,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - The canonical responsibility map is: `c` constants, `t` type aliases, `p` dependency
   protocols, `m` Pydantic v2 data models, and `u` pure utilities. `settings` owns
   external inputs, `config` owns validated derivation, `base` owns reusable foundations,
-  `services` orchestrate use cases, `api` is the sole composition root, and `cli` is a
+  `services` orchestrate use cases, `api` is the MRO facade over the ports, and `cli` is a
   thin transport adapter when the project declares a CLI. Do not create competing
   long-name or alias layers. ADR-005 §2 (`docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict`)
   owns the narrow acyclic layer-zero helper allowance; it never admits a dependency
@@ -111,9 +111,10 @@ missing projections authorize a concrete-model typing exception or protocol shim
   ADR-014's bootstrap specialization (`docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#core-lazy-bootstrap`):
   consolidate numbered implementations at the existing public owner without
   introducing a self-dependent generated child initializer.
-- Dependencies cross use-case boundaries through `p` protocols and are provided
-  explicitly by `api`. A service may not construct infrastructure, read process-global
-  configuration, or resolve a dependency by string, reflection, service locator, hidden
+- Dependencies cross use-case boundaries through `p` protocols. The owning service
+  declares its ports and selects their implementations (ADR-019 Decision 2,
+  `docs/architecture/adr/019-service-contract-ports-operations.md#decision`). A service
+  may not read process-global configuration, or resolve a dependency by string, reflection, service locator, hidden
   singleton, or module global. A container owned by `flext-core` may wire the graph only
   at the composition root. Pluggable implementations (LDIF/LDAP servers and their
   equivalents) are injected only by DI, never chosen from a registry, priority list or
