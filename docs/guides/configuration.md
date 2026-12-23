@@ -14,9 +14,10 @@
 
 <!-- TOC END -->
 
-Configuration has one writable authority. Prefer typed `config/*.yaml` and settings; use
-`pyproject.toml` only for package and tool metadata that it owns. Derived files are
-generated projections.
+Configuration has one writable authority. Prefer typed `config/` files (YAML or TOML,
+[ADR-005](../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md))
+and settings; use `pyproject.toml` only for package and tool metadata that it owns.
+Derived files are generated projections.
 
 ## Ownership order
 
