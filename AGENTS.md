@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -646,11 +646,12 @@ submodule. Use `make`, never bare
 `uv`/`ruff`/`pyrefly`/`pytest`.
 
 The approved common Make interface is `setup`, `upg`, `mod`, `check`, `check-full`,
-`lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
+`gen`, `lints`, `tests`, `tests-full`, `tests-harness`, `help`, `build`, `clean` and the
 `release-*` family (`release-plan`, `release-build`, `release-tag`,
 `release-version`, `release-publish`)
 ([ADR-037](docs/architecture/adr/037-single-check-gate.md), flext-infra #2791,
-operator 2026-11-25, amended 2026-11-29). There is no public `gen`, `fix`, `fmt` or
+operator 2026-11-25, amended 2026-11-29 and 2026-12-22). `make gen` is public: it runs
+the lazy import codemod and then every generation. There is no public `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
 would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
@@ -1177,7 +1178,8 @@ CLI + pytest plugin, **never imported at runtime**.
       [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
       `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
       through the native MRO; a heavy capability is its own lazy entry outside any
-      eager MRO. The generated init carries only `_LAZY_IMPORTS`,
+      eager MRO, except in `u`, whose domain facades are composed by MRO within the
+      module budget (operator, 2026-12-22). The generated init carries only `_LAZY_IMPORTS`,
       `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
       `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
       only on an actual attribute access; a name the code does not bind is an
@@ -1280,6 +1282,14 @@ CLI + pytest plugin, **never imported at runtime**.
   or suppression (`# type: ignore`/`# noqa`) without documented justification. A
   public signature follows the scope of [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
   Remove everything else superseded in the same cycle.
+- **Absolute codemod law** (operator order 2026-12-22): every correction in mass, in
+  every form of the flext-infra codemod, is automated, applies the whole law in one
+  atomic change per project, uses one verdict to detect and to repair, aborts the
+  commit on every violation and never goes back. No list, baseline, switch or manual
+  edit replaces it; no change stops halfway. The text and its rank are
+  in [ADR-028 Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+  The law binds now; the import-form rule, its repair and the commit-stage gates are
+  not yet active: `flext-c8mf3` and `flext-sfy14.1` build them.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
@@ -1508,9 +1518,10 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   recovery under ADR-001; a WARNING label alone does not block completion.
 - **The declaration-projection phase within local `make check` uses typed AST,
   never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
-  (no second parse/scan); Rope semantic refactoring belongs to `make mod`; stage
-  budgets are typed configuration. A generation phase that opens a Rope workspace
-  or re-parses sources violates that contract. ADR-037 separately requires local
+  (no second parse/scan); stage budgets are typed configuration. The
+  `import-normalization` codemod runs on Rope before this phase, outside its budget
+  (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
+  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037 separately requires local
   check to converge generation, repair and formatting before gates; CI check is
   verify-only. The whole check is not limited to declaration projection.
 - Before changing code, search libraries, the project, worktrees, local and remote
