@@ -17,12 +17,13 @@
 FLEXT tests prove observable runtime behavior through public package facades. The
 workspace root `AGENTS.md` and the nearest package scope remain authoritative.
 
-Where Gas City and Beads are selected, resolve their effective state and canonical
-store through the rig environment (`direnv exec <repo> bd ...`; the
-`ai-hub gascity-*` verbs own Gas City runtime state). The active Bead owns the
-declared scope and evidence. A running supervisor or session is not project runtime
-or test acceptance, and orchestration is not a workaround for a missing native
-environment. Do not assume another city's activation or connection settings.
+Whether Beads is selected is decided by
+`~/agents/rules/workflow/beads-traceability.md`. Tracker operations go through
+`ai-hub wip`; the `ai-hub gascity-*` verbs own Gas City runtime state. The active
+Bead owns the declared scope and evidence. A running supervisor or session is not
+project runtime or test acceptance, and orchestration is not a workaround for a
+missing native environment. Do not assume another city's activation or connection
+settings.
 
 ## Test design
 
