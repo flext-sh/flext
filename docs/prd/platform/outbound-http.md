@@ -1,9 +1,9 @@
 # Outbound HTTP requirements
 
-- **Status:** Approved; R-13 and the metrics are Draft
+- **Status:** Approved; R-14 is Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer
+- **Target phase:** MVP is R-01 to R-09 and R-11 to R-14; R-10 waits for a consumer
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
@@ -76,14 +76,14 @@ their packages.
 Measured on 2026-12-24 at the `0.12.0-dev` tips, by import census of `src` in the
 members and in fresh Python 3.13 processes.
 
-| Fact                                                              | Value                                                                                  |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Implementations of the client-credentials flow above its owner    | 2: `flext-oracle-oic`, `flext-tap-oracle-oic`                                          |
-| Modules that import an HTTP library outside `flext-api`           | 6: four in `flext-quality`, two in `flext-auth` (`http.client`, gone in its candidate) |
-| Tooling modules that use the standard library before installation | 3, in `flext-infra`; allowed                                                           |
-| Lines repeated above their owner in the OIC and WMS lineages      | 1,120, listed in ADR-040                                                               |
-| New modules behind `from flext_api import FlextApi`               | 703, `flext_web` among them                                                            |
-| Asynchronous port of the client                                   | none; `FlextApiAsyncClient` exists as a class only                                     |
+| Fact                                                              | Value                                                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Implementations of the client-credentials flow above its owner    | 2: `flext-oracle-oic`, `flext-tap-oracle-oic`                                                         |
+| Modules that import an HTTP library outside `flext-api`           | 5: three link checkers in `flext-quality`, two in `flext-auth` (`http.client`, gone in its candidate) |
+| Tooling modules that use the standard library before installation | 3, in `flext-infra`; allowed                                                                          |
+| Lines repeated above their owner in the OIC and WMS lineages      | 1,120, listed in ADR-040                                                                              |
+| New modules behind `from flext_api import FlextApi`               | 975, with no server; 703 before the import rule required each letter at module level                  |
+| Asynchronous port of the client                                   | `p.Api.AsyncRequester`, with `FlextApiAsyncClient` at the root                                        |
 
 `flext-observability` also imports the client library, to instrument it. That import
 belongs to the [runtime capabilities](runtime-capabilities.md), not
@@ -91,26 +91,25 @@ to a call.
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                  | Origin                                                                          |
-| ---- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| R-01 | Must     | Depend on "execute one request" without naming a library     | an internal consumer duplicates the port                                        |
-| R-02 | Must     | Inject the credential; send it only to the configured origin | `flext-oracle-oic`, `flext-oracle-wms`, `flext-tap-oracle-oic`                  |
-| R-03 | Must     | Issue, reuse and renew a client-credentials token            | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
-| R-04 | Must     | Build the Basic header once                                  | `flext-oracle-oic`, `flext-oracle-wms`, two internal consumers                  |
-| R-05 | Must     | Require success and parse into the declared model            | every consumer                                                                  |
-| R-06 | Must     | Reuse connections inside an explicit scope                   | `flext-oracle-oic`, an internal consumer                                        |
-| R-07 | Must     | Accept a time budget above 300 s                             | an internal consumer                                                            |
-| R-08 | Must     | Ignore environment proxies                                   | an internal consumer                                                            |
-| R-09 | Must     | Apply the declared TLS policy                                | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer                    |
-| R-10 | Could    | Upload a file as multipart                                   | waits for a second consumer (ADR-040)                                           |
-| R-11 | Must     | The HTTP client installs and inherits no HTTP server         | every consumer of `flext-api`                                                   |
-| R-12 | Must     | A package reuses the service of the layer below, not a copy  | the OIC and WMS lineages                                                        |
-| R-13 | Must     | Depend on "execute one request" in asynchronous code too     | an internal consumer injects both forms; `flext-quality` awaits its link checks |
+| ID   | Priority | Requirement                                                                                                | Origin                                                                          |
+| ---- | -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| R-01 | Must     | Depend on "execute one request" without naming a library                                                   | an internal consumer duplicates the port                                        |
+| R-02 | Must     | Inject the credential; send it only to the configured origin                                               | `flext-oracle-oic`, `flext-oracle-wms`, `flext-tap-oracle-oic`                  |
+| R-03 | Must     | Issue, reuse and renew a client-credentials token                                                          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
+| R-04 | Must     | Build the Basic header once                                                                                | `flext-oracle-oic`, `flext-oracle-wms`, two internal consumers                  |
+| R-05 | Must     | Require success and parse into the declared model                                                          | every consumer                                                                  |
+| R-06 | Must     | Reuse connections inside an explicit scope                                                                 | `flext-oracle-oic`, an internal consumer                                        |
+| R-07 | Must     | Accept a time budget above 300 s                                                                           | an internal consumer                                                            |
+| R-08 | Must     | Ignore environment proxies                                                                                 | an internal consumer                                                            |
+| R-09 | Must     | Apply the declared TLS policy                                                                              | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer                    |
+| R-10 | Could    | Upload a file as multipart                                                                                 | waits for a second consumer (ADR-040)                                           |
+| R-11 | Must     | The HTTP client installs and inherits no HTTP server                                                       | every consumer of `flext-api`                                                   |
+| R-12 | Must     | A package reuses the service of the layer below, not a copy                                                | the OIC and WMS lineages                                                        |
+| R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
+| R-14 | Must     | Follow redirects up to a declared limit and report the final address; a credential never leaves its origin | three link checkers of `flext-quality`                                          |
 
-State at the tip: `flext-api` implements R-01, R-02 and R-04 to R-09. R-03 is ready in
-`flext-auth` and waits for its lock. R-11 is ready in `flext-api` and waits for the same
-thing. R-12 and R-13 have no code. The settings that no code read (`max_retries`,
-`log_requests`, `log_responses`, `headers`) were deleted.
+State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13. R-03 is
+ready in `flext-auth` and waits for its lock. R-12 and R-14 have no code.
 
 ## What each library contributes
 
@@ -133,14 +132,14 @@ The client and the credential hold state, so they rise by port and not by inheri
 
 ## Consumers in FLEXT
 
-| Member                    | Today                                                                               | Change                                                                                                             | Removes                                                                |
-| ------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks            | Hold a port of the `flext-oracle-oic` record service; keep only streams and mapping                                | `authenticator.py` (132 lines), `client.py` (171), the paginator (148) |
-| `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found          | `FlextAuthClientCredentials`; `with FlextApi(...)`; `decode_response`; publish the paginated read as one operation | Nine token and client methods of `ext_client.py` (169 lines)           |
-| `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`, `auth.py` (110 lines)                                |
-| `flext-quality`           | `requests` in four modules and `aiohttp` in one                                     | `FlextApi` and `flext_api.services.FlextApiAsyncClient`                                                            | Two HTTP libraries                                                     |
-| `flext-target-oracle-oic` | Declares `flext-api` and imports nothing from it                                    | Remove the dependency                                                                                              | One dependency                                                         |
-| `flext-infra`             | `urllib` and `http.client` for bootstrap provenance                                 | None: tooling runs before the package environment exists                                                           | Nothing                                                                |
+| Member                    | Today                                                                                                               | Change                                                                                                             | Removes                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks                                            | Hold a port of the `flext-oracle-oic` record service; keep only streams and mapping                                | `authenticator.py` (132 lines), `client.py` (171), the paginator (148) |
+| `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found                                          | `FlextAuthClientCredentials`; `with FlextApi(...)`; `decode_response`; publish the paginated read as one operation | Nine token and client methods of `ext_client.py` (169 lines)           |
+| `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator                                 | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`, `auth.py` (110 lines)                                |
+| `flext-quality`           | Three link checkers with `requests` and `aiohttp`; one repeats a failed request, which the engineering core forbids | One link checker over the client, with R-14                                                                        | Two HTTP libraries and two of the three checkers                       |
+| `flext-target-oracle-oic` | Declares `flext-api` and imports nothing from it                                                                    | Remove the dependency                                                                                              | One dependency                                                         |
+| `flext-infra`             | `urllib` and `http.client` for bootstrap provenance                                                                 | None: tooling runs before the package environment exists                                                           | Nothing                                                                |
 
 The other members make no outbound HTTP call. Each internal consumer keeps its own
 migration record with its owner.
@@ -160,12 +159,12 @@ migration record with its owner.
 
 ## Success metrics
 
-| Metric                                                    | Today | Target | Measurement method                               | Review point        |
-| --------------------------------------------------------- | ----: | -----: | ------------------------------------------------ | ------------------- |
-| Client-credentials flows above `flext-auth`               |     2 |      0 | search for the grant name in `src`               | delivery of slice 5 |
-| Modules that import an HTTP library outside `flext-api`   |     6 |      0 | import census; tooling and instrumentation apart | delivery of slice 7 |
-| Lines repeated in the OIC and WMS lineages                | 1,120 |      0 | the ADR-040 table, repeated                      | delivery of slice 6 |
-| HTTP servers installed with the client                    |     2 |      0 | `uv.lock` of `flext-api`: FastAPI and Uvicorn    | delivery of slice 2 |
+| Metric                                                  | Today | Target | Measurement method                               | Review point        |
+| ------------------------------------------------------- | ----: | -----: | ------------------------------------------------ | ------------------- |
+| Client-credentials flows above `flext-auth`             |     2 |      0 | search for the grant name in `src`               | delivery of slice 5 |
+| Modules that import an HTTP library outside `flext-api` |     5 |      0 | import census; tooling and instrumentation apart | delivery of slice 7 |
+| Lines repeated in the OIC and WMS lineages              | 1,120 |      0 | the ADR-040 table, repeated                      | delivery of slice 6 |
+| HTTP servers installed with the client                  |     0 |      0 | `uv.lock` of `flext-api`: FastAPI and Uvicorn    | done                |
 
 The number of modules loaded at first use has its own target in the hierarchical reuse
 requirements.
@@ -195,16 +194,16 @@ The order follows the layers from the bottom, because each step deletes what the
 one would have copied. One service per pull request; a step starts when the lock of the
 step before it has moved through `make upg`.
 
-| Slice | Owner                  | Delivers                                                         | Requirements             | Waits for                   |
-| ----- | ---------------------- | ---------------------------------------------------------------- | ------------------------ | --------------------------- |
-| 1     | `flext-api`            | The client over `httpx2`, ports, effective settings              | R-01, R-02, R-04 to R-09 | done, 2026-12-24            |
-| 2     | `flext-api`            | Leaves `flext-web`; adds the asynchronous port with its consumer | R-11, R-13               | `make upg`                  |
-| 3     | `flext-auth`           | `FlextAuthClientCredentials`                                     | R-03                     | `make upg` after slice 1    |
-| 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read              | R-03, R-12               | slice 3                     |
-| 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                  | R-12                     | slice 4                     |
-| 6     | `flext-oracle-wms`     | One client                                                       | R-02, R-04, R-12         | slice 3                     |
-| 7     | `flext-quality`        | `FlextApi` instead of two other libraries                        | R-01, R-13               | slice 2                     |
-| 8     | internal consumers     | Their own migration record                                       | all                      | the slice that they consume |
+| Slice | Owner                  | Delivers                                                               | Requirements             | Waits for                                                |
+| ----- | ---------------------- | ---------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------- |
+| 1     | `flext-api`            | The client over `httpx2`, ports, effective settings                    | R-01, R-02, R-04 to R-09 | done, 2026-12-24                                         |
+| 2     | `flext-api`            | Leaves `flext-web`; the asynchronous client and its port at the root   | R-11, R-13               | done, 2026-12-24                                         |
+| 3     | `flext-auth`           | `FlextAuthClientCredentials`                                           | R-03                     | full `make upg`: its `mise.lock` lacks one declared tool |
+| 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read                    | R-03, R-12               | slice 3                                                  |
+| 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                        | R-12                     | slice 4                                                  |
+| 6     | `flext-oracle-wms`     | One client                                                             | R-02, R-04, R-12         | slice 3                                                  |
+| 7     | `flext-quality`        | Notifications over `FlextApi`: done, 2026-12-24. Then one link checker | R-01, R-14               | R-14                                                     |
+| 8     | internal consumers     | Their own migration record                                             | all                      | the slice that they consume                              |
 
 Until slice 5, the tap keeps a live defect: a client secret with `&`, `%` or `+` is
 corrupted.
@@ -231,22 +230,21 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Open decisions
 
-1. Confirm R-13: publish an asynchronous port beside `p.Api.Requester`, together with the
-   first consumer that deletes its own. Recommendation: accept; without it that consumer
-   keeps a copy of both ports. The name and the form belong to the PRD of `flext-api`
-   about its root ([flext-api #268](https://github.com/flext-sh/flext-api/pull/268)): one
-   answer there closes this item too.
+1. Confirm R-14. Recommendation: accept. The link checkers of `flext-quality` follow
+   redirects and read the final address, so they cannot leave their two libraries without
+   it. The limit is declared, and the credential rule of R-02 applies at every hop.
 
 ## Approval
 
-| Stakeholder    | Decision                          | Date       |
-| -------------- | --------------------------------- | ---------- |
-| FLEXT operator | Approved: R-01 to R-12            | 2026-12-24 |
-| FLEXT operator | Pending: R-13                     | 2026-12-24 |
+| Stakeholder    | Decision               | Date       |
+| -------------- | ---------------------- | ---------- |
+| FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
+| FLEXT operator | Pending: R-14          | 2026-12-24 |
 
 ## History
 
-| Date       | Change                                                                | Section | Authority                      |
-| ---------- | --------------------------------------------------------------------- | ------- | ------------------------------ |
-| 2026-12-24 | First version, accepted with ADR-040                                  | all     | operator decision              |
-| 2026-12-24 | Measured state, metrics, direction and R-13; form of the PRD standard | all     | operator request of 2026-12-24 |
+| Date       | Change                                                                         | Section             | Authority                         |
+| ---------- | ------------------------------------------------------------------------------ | ------------------- | --------------------------------- |
+| 2026-12-24 | First version, accepted with ADR-040                                           | all                 | operator decision                 |
+| 2026-12-24 | Measured state, metrics, direction and R-13; form of the PRD standard          | all                 | operator request of 2026-12-24    |
+| 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order | operator order to finish the plan |

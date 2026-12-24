@@ -55,7 +55,7 @@
 - **Scope:** every internal FLEXT project (`internal_flext`) and all code tracked in its
   repository — `src/` packages and every other tier (`tests/`, `examples/`, `scripts/`,
   docs code) — with the same standardized rules in every project
-- **Complements:** ADR-005 (config/settings SSOT), ADR-014 (family shape), ADR-018
+- **Relates to:** ADR-005 (config/settings SSOT), ADR-014 (family shape), ADR-018
   (generator declarations: derive, never list), ADR-027 (facade single-owner law)
 
 ## Context

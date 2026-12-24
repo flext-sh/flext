@@ -2,7 +2,6 @@
 
 <!-- TOC START -->
 
-- [Status](#status)
 - [Context (measured 2026-12-24)](#context-measured-2026-12-24)
 - [Decision](#decision)
 - [Reuse in the HTTP lineage](#reuse-in-the-http-lineage)
@@ -14,10 +13,8 @@
 
 <!-- TOC END -->
 
-## Status
-
-**ACCEPTED**, 2026-12-24, by the operator, items 1 to 12.
-
+- **Status:** ACCEPTED, 2026-12-24, by the operator, items 1 to 12
+- **Date:** 2026-12-24
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
 - **PRD:** [outbound HTTP](../../prd/platform/outbound-http.md), a slice of
   [hierarchical reuse](../../prd/platform/hierarchical-reuse.md).
@@ -156,12 +153,12 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status                                                                          | Durable evidence                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api`; candidates in `flext-auth`, `flext-grpc`, `flext-plugin` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
-| 11            | Direction                                                                       | a prototype passes 79 of 81 tests; the other two assert the removed base, and the four packages above pass unchanged |
-| 12            | Direction                                                                       | the gap table above; no service migrated                                                                             |
-| Consumers     | Direction                                                                       | none migrated; order in the requirements                                                                             |
+| Decision item | Status                                                                             | Durable evidence                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api` and `flext-plugin`; candidates in `flext-auth`, `flext-grpc` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
+| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
+| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
+| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
 
 ## Operator decisions
 

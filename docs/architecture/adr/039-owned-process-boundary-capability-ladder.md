@@ -11,9 +11,12 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-12-12); partially implemented
+- **Date:** 2026-12-12
+
 ## Status
 
-Accepted (operator, 2026-12-12). Partially implemented in `flext-cli` (`u.Cli` runtime
+Partially implemented in `flext-cli` (`u.Cli` runtime
 spawn and process cleanup), read on its `0.12.0-dev` tip on 2026-12-23:
 
 - Done: the process-group rung on Linux. A member in state `Z` counts as gone and a live
