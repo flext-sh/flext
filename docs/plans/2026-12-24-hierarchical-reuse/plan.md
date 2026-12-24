@@ -9,7 +9,6 @@
   on use), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (ports), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
   (facades and import budget)
-- **Revision:** 2026-12-24.2, adds the measured prototype of open decision 1
 
 <!-- TOC START -->
 
@@ -29,7 +28,6 @@
 - [Scope boundary](#scope-boundary)
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
-- [Prototype of loading by namespace](#prototype-of-loading-by-namespace)
 - [Open decisions](#open-decisions)
 - [Approval](#approval)
 
@@ -91,7 +89,7 @@ than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
 | `flext-api`  |       14 | 285 | 262 | 377 | 668 | 1,076 |
 | `flext-auth` |       14 | 294 | 303 | 414 | 722 | 1,162 |
 
-Four findings change the plan:
+Five findings change the plan:
 
 1. **The weight is ours.** Of the 863 modules behind `u` of `flext-cli`, 453 are FLEXT
    modules, 177 are the standard library, 59 are Pydantic and its types, and 174 are
@@ -101,7 +99,10 @@ Four findings change the plan:
    367 modules, because its own imports open whole letters of `flext-core`.
 3. **One namespace is one block.** `u.Cli` inherits 35 parts. It is the most used
    namespace of the fleet, with 2,648 reads, so loading by namespace loads the block.
-4. **One hook is written 60 times.** The function that publishes `settings` and `config`
+4. **Most letters already nest their domain.** Of the 155 letters, 143 declare one nested
+   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u` of
+   `flext-ldif`. For the others, loading by namespace renames nothing.
+5. **One hook is written 60 times.** The function that publishes `settings` and `config`
    has 60 copies in the members, 789 lines.
 
 ## Requirements
@@ -153,14 +154,14 @@ inverts that order in `u`.
 
 A new library, or a new capability in an existing one, writes only the author rows.
 
-| Place                                       | Contains                                          | Written by |
-| ------------------------------------------- | ------------------------------------------------- | ---------- |
-| `_constants/` … `_utilities/`               | Parts of its own namespace, one class per module  | author     |
-| `constants.py` … `utilities.py`             | The letter: parents as bases, its own namespace   | generator  |
-| `__init__.py`                               | The package map                                   | generator  |
-| `_settings.py`, `_config.py`                | Its own fields and the line that publishes them   | author     |
-| `services/`                                 | Its operations and the ports they need            | author     |
-| `api.py`, `cli.py`                          | Composition only                                  | author     |
+| Place                           | Contains                                         | Written by |
+| ------------------------------- | ------------------------------------------------ | ---------- |
+| `_constants/` … `_utilities/`   | Parts of its own namespace, one class per module | author     |
+| `constants.py` … `utilities.py` | The letter: parents as bases, its own namespace  | generator  |
+| `__init__.py`                   | The package map                                  | generator  |
+| `_settings.py`, `_config.py`    | Its own fields and the line that publishes them  | author     |
+| `services/`                     | Its operations and the ports they need           | author     |
+| `api.py`, `cli.py`              | Composition only                                 | author     |
 
 A module at the package root that is none of these moves into one of the folders, or
 leaves the library.
@@ -233,115 +234,88 @@ One slice completes its cycle in every affected repository before the next start
 | 6     | Retirement of what has no consumer                                                    | R-12         | decision 3             |
 
 With the engine of ADR-018, slice 2 comes before slice 3: any name would still open 341
-or more modules of `flext-core`. With loading by namespace, slice 3 comes first, because
-it alone takes the weight of the lower libraries out of every letter; slice 2 then has to
+or more modules of `flext-core`. With lazy namespaces, slice 3 comes first, because it
+alone takes the weight of the lower libraries out of every letter; slice 2 then has to
 reach the budget in `flext-core` and inside `u.Cli`, not in 31 repositories.
 
 ## Assumptions and risks
 
-| Assumption or risk                                 | Validation or response                                                                      |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second   |
-| The value is cached on the class that owns the map | Reproduced: the child then receives the value of the parent, or not, by order of use (R-08) |
-| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                         |
-| The value is stored on the class that declares it  | With one descriptor per letter the order defect does not occur; the prototype tests it      |
-| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                        |
-
-## Prototype of loading by namespace
-
-The review form was built on a copy of seven libraries on 2026-12-24. Nothing of it is in
-a repository.
-
-```python
-class FlextApiUtilities(FlextCliUtilities):
-    if TYPE_CHECKING:
-        Api = FlextApiUtilitiesApiNamespace
-    else:
-        Api = FlextNamespace("flext_api", "FlextApiUtilitiesApiNamespace")
-```
-
-The letter keeps its native bases, the letters of its parents. Its own namespace becomes
-one descriptor of 20 lines, `FlextNamespace`, which imports the real class at the first
-read and stores it on the class that declares it. The generator can write both views, as
-it writes the letter today. Because each letter declares its own descriptor, the native
-order finds a child's namespace before the parent's stored value: the order defect listed
-in the risks does not occur.
-
-New modules loaded by each letter, before and after:
-
-| Library            |          c |          t |          p |          m |          u |
-| ------------------ | ---------: | ---------: | ---------: | ---------: | ---------: |
-| `flext-core`       |        101 |        174 |        233 |        357 |        342 |
-| `flext-cli`        | 120 -> 104 | 252 -> 177 | 330 -> 236 | 606 -> 360 | 864 -> 345 |
-| `flext-web`        | 126 -> 106 | 257 -> 179 | 354 -> 238 | 648 -> 362 | 872 -> 347 |
-| `flext-api`        | 277 -> 106 | 258 -> 179 | 354 -> 238 | 627 -> 362 | 898 -> 347 |
-| `flext-auth`       | 286 -> 108 | 295 -> 181 | 387 -> 240 | 681 -> 364 | 967 -> 349 |
-| `flext-oracle-oic` | 291 -> 110 | 297 -> 183 | 394 -> 242 | 692 -> 366 | 989 -> 351 |
-| `flext-oracle-wms` | 282 -> 108 | 262 -> 181 | 362 -> 240 | 639 -> 364 | 952 -> 349 |
-
-`flext-api` runs here without its `flext-web` base, so its first numbers are lower than
-in [current state](#current-state-measured). Each layer adds two modules to its parent.
-
-| Criterion                | Result on the prototype                                                                                                                  |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| AC-04, nothing on import | Pass: `import flext_auth` loads no letter part                                                                                           |
-| AC-05, budget            | **Not met.** The floor is `flext-core`. Reading `u.Cli` still loads 760 modules in total, `m.Cli` 612, `u.Api` 364                       |
-| AC-06, native behavior   | Pass: the test calls `super()`, `__init__`, `len()`, an instance and `__init_subclass__`                                                 |
-| AC-07, order of use      | Pass: parent first, child first and a diamond give the same objects                                                                      |
-| AC-08, types             | Pass: `reveal_type` names the real class; an invented namespace and an invented member are errors                                        |
-| Also checked             | 16 threads on the first read get one object; `dir()` lists the namespaces and loads nothing; a missing module keeps its own import error |
-
-| Suite of the library | Result with the tests unchanged                                                       |
-| -------------------- | ------------------------------------------------------------------------------------- |
-| `flext-cli`          | 1,614 passed; the same 2 failures as without it, for a formatter absent in the host   |
-| `flext-api`          | 86 passed                                                                             |
-| `flext-auth`         | 218 passed, 2 skipped                                                                 |
-| `flext-oracle-oic`   | 166 passed                                                                            |
-| `flext-oracle-wms`   | 325 passed                                                                            |
-| `flext-web`          | 155 passed, 1 failed                                                                  |
-
-The new failure and seven new Pyrefly findings, two in `flext-api` and five in
-`flext-oracle-wms`, have one cause: a letter module lists in `__all__` a part that moved.
-The generator must map that name to the package that declares it, as was done by hand for
-`flext-cli`.
-
-**No caller changes.** In the 31 members and four internal applications, `u` is read
-6,346 times through a namespace and 2,405 times by a flat name; `p`, 24,389 and 8,967.
-The flat names belong to `flext-core`, whose letters stay inherited.
-
-Not covered: the other 24 members, a real command line, and the cut of `u.Cli` into
-smaller namespaces.
+| Assumption or risk                                 | Validation or response                                                                    |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second |
+| The value is cached on the class that owns the map | Reproduced with a shared map. It does not happen with one descriptor in each class (R-08) |
+| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                       |
+| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                      |
 
 ## Open decisions
 
 **1. Which loading form meets R-06 to R-09?** ADR-018 records the operator order of
 2026-12-23: reading the code of the classes on first use is the only authorized form. A
-later review recommends another form. Both are recorded here; ADR-018 stands until the
-operator changes it.
+later review recommends another form, now measured. Both are recorded here; ADR-018
+stands until the operator changes it.
 
-| Criterion                              | Engine that finds the owner on use (ADR-018)                                    | One lazy namespace per library (prototype)                                         |
-| -------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Names in the callers                   | Unchanged                                                                       | Unchanged; they change only if `u.Cli` is later split                              |
-| Loads for one name                     | Only the owner                                                                  | The whole namespace of that library                                                |
-| `super()`, `__init__`, special methods | Failed with a part not loaded; its owner reports a correction, not yet accepted | Correct, tested                                                                    |
-| Same answer in any order               | Must be proven                                                                  | Correct, tested                                                                    |
-| New runtime code                       | A metaclass that reads compiled classes and rebuilds the C3 order               | A descriptor of 20 lines                                                           |
-| Conflict with standing law             | None                                                                            | ADR-018 authorizes no other form and forbids a namespace import                    |
-| Evidence                               | 112 to 116 modules per letter, in a copy, by its owner                          | 104 to 366 modules per letter, in a copy; six suites, see the prototype            |
+| Criterion                              | Engine that finds the owner on use (ADR-018)                                      | One lazy namespace per domain (measured prototype)                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Names in the callers                   | Unchanged                                                                         | Unchanged in 143 of 155 letters; a flat part would need a new name                               |
+| Loads for one name                     | Only the owner                                                                    | The whole namespace; `u.Cli` is 35 parts                                                         |
+| `super()`, `__init__`, special methods | Failed with a part not loaded; its owner reports a correction, not yet accepted   | Correct: each namespace is an ordinary class. The calls of AC-06 pass on a small model           |
+| Same answer in any order               | Must be proven                                                                    | Proven parent first and child first, with a child that redefines the namespace                   |
+| Class that joins a letter and a model  | Needs one metaclass shared with Pydantic                                          | No metaclass: `FlextCliServiceBase` works as written                                             |
+| Size of the mechanism                  | 1,231 lines in [flext-core #922](https://github.com/flext-sh/flext-core/pull/922) | 11 lines, and one line per nested letter                                                         |
+| Conflict with standing law             | None                                                                              | ADR-018 authorizes only the engine, and forbids a namespace import and any object that stands in |
+| Evidence                               | 112 to 116 modules per letter, in a copy, by its owner                            | The table below, in a copy                                                                       |
 
-The engine meets a lower number; the namespace form keeps native Python and has passed
-AC-04 and AC-06 to AC-08. Python itself explains the difference: bases are resolved when
-the class is created ([PEP 560](https://peps.python.org/pep-0560/)) and special methods
-are looked up on the type
-([data model](https://docs.python.org/3/reference/datamodel.html#special-method-lookup)),
-so an engine that defers a base must imitate both.
+The prototype converted the letters of `flext-cli`, `flext-web`, `flext-api` and
+`flext-auth` and left `flext-core` as it is. New modules in a fresh process, with the
+packages locked by `flext-auth`, so the first column differs slightly from the table
+above:
 
-Recommendation: adopt loading by namespace, and reach the budget with R-10 in
-`flext-core` and in the parts of `u.Cli`. It needs this amendment of ADR-018, in force
-only after the operator accepts it: "The generator publishes the own namespace of each
-library as one `FlextNamespace` entry in its letters. The bases of a letter are the real
-letters of its direct parents. No engine defers a base." If the operator keeps ADR-018 as
-it is, the corrected engine still owes one run of AC-05 to AC-08.
+| First use                        | Native letters | Lazy namespaces |
+| -------------------------------- | -------------: | --------------: |
+| `c` of `flext-auth`              |            296 |             111 |
+| `t` of `flext-auth`              |            305 |             184 |
+| `p` of `flext-auth`              |            416 |             241 |
+| `m` of `flext-auth`              |            724 |             367 |
+| `u` of `flext-auth`              |          1,011 |             352 |
+| `u.Auth` of `flext-auth`         |          1,011 |             544 |
+| `u` of `flext-cli`               |            863 |             346 |
+| `u.Cli` of `flext-cli`           |            863 |             758 |
+| the `auth` object                |          1,175 |             716 |
+| time to read `u` of `flext-auth` |         463 ms |          143 ms |
+
+The unit suite of `flext-auth` gives the same result with both forms: 218 passed, 2
+skipped. In `flext-cli` the same 5 tests fail with both forms, and 2 test files were not
+run with the prototype, because its converter drops a part that the letter re-exports.
+
+A second prototype, built separately the same day, repeated the result and added the two
+connector libraries and `flext-web`. In every one of the six libraries above `flext-core`,
+`u` falls to between 345 and 351 modules. It used a base of `flext-api` without
+`flext-web`. Suites with their tests unchanged: `flext-cli` 1,614 passed, with the same 2
+failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166;
+`flext-oracle-wms` 325; `flext-web` 155 passed and 1 failed. It also settled three points:
+
+- **The re-exported part has a cure.** The new `flext-web` failure and seven new Pyrefly
+  findings share one cause: a letter lists in `__all__` a part that its namespace took
+  over. The generator must map that name to the package that declares it. Done by hand for
+  `flext-cli`, it restored the complete suite.
+- **Threads are safe.** Sixteen threads on the first read receive one object, `dir()`
+  loads nothing, and a missing module keeps its own import error.
+- **No caller changes.** `u` is read 6,346 times through a namespace and 2,405 times by a
+  flat name; `p`, 24,389 and 8,967. The flat names belong to `flext-core`, whose letters
+  stay inherited.
+
+What the numbers say:
+
+- Adding a layer costs 2 to 4 modules instead of tens or hundreds.
+- **The budget is still not met.** What remains is `flext-core`: 343 modules for `u`,
+  102 for `c`. Its parts are flat, so namespaces do not help there. Slice 2 stays
+  necessary with either form.
+- A namespace as wide as `u.Cli` still loads almost everything it holds.
+
+Recommendation: use lazy namespaces for the 143 nested letters, and keep the engine
+question only for the six flat ones, after slice 2 is measured. The proposed form is in
+[ADR-018](../../architecture/adr/018-generator-declarations.md#proposed-lazy-namespace-for-nested-letters-2026-12-24).
+ADR-018 stands until the operator accepts it.
 
 **2.** Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
 Each of the 60 copies becomes `__getattr__ = FlextApiConfig.lazy_global("config")`, with

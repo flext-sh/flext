@@ -843,6 +843,59 @@ and the generator writes no facade for it, until the acceptance above passes.
 class `AiHub`, a Pydantic model that composes the services, stays eager and is not
 proven with the engine. Implementation and acceptance stay under epic `flext-v4rtx`.
 
+###### Proposed: lazy namespace for nested letters (2026-12-24)
+
+**PROPOSED, not in force.** The form above stays the only authorized one until the
+operator accepts this text. The requirements and the measurements belong to the
+[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions).
+
+- **Scope.** The letters whose domain is one nested class, such as `u.Cli`: 143 of 155.
+  Flat parts, in `flext-core` and in `u` of `flext-ldif`, are outside it.
+- **Form.** A letter inherits the letters of its parents by native MRO and declares its
+  own namespace with a descriptor. The first read imports the namespace, which is an
+  ordinary class with real bases, and binds it to the class that declares it.
+- **Why a descriptor.** It needs no metaclass, so a Pydantic model or a service can
+  inherit the letter. It also answers on an instance, and a child can redefine the
+  namespace of its parent, in any order of use.
+- **Type checking.** The generator writes the two views it already writes: the nested
+  class under `TYPE_CHECKING` and the descriptor otherwise. Pyrefly then reports a
+  mistyped name.
+- **What it changes in the law above.** It is an import by namespace, and the descriptor
+  holds the place of the namespace until the first read. Both are forbidden above, so
+  only the operator can accept it.
+- **What it does not solve.** It loads the whole namespace, and it does not lower the
+  cost of `flext-core`.
+
+```python
+from importlib import import_module
+
+
+class Namespace:
+    def __init__(self, target: str) -> None:
+        self.target = target
+
+    def __set_name__(self, owner: type, name: str) -> None:
+        self.owner, self.name = owner, name
+
+    def __get__(self, instance: object, owner: type | None = None) -> type:
+        module, _, attribute = self.target.partition(":")
+        value: type = getattr(import_module(module), attribute)
+        setattr(self.owner, self.name, value)
+        return value
+
+
+class ParentUtilities:
+    Text = Namespace("string:Template")
+
+
+class ChildUtilities(ParentUtilities):
+    Number = Namespace("fractions:Fraction")
+
+
+assert ChildUtilities.Text("$x").substitute(x=1) == "1"
+assert ChildUtilities.Number(1, 2) + 1 == ChildUtilities.Number(3, 2)
+```
+
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
 When a facade letter would otherwise import a heavy third-party library at
