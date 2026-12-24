@@ -533,8 +533,8 @@ adds these boundaries:
 
 ## Runtime and lane ownership
 
-- A lane worktree lives under the owning rig's ignored `worktrees/<bead-id>` and is
-  removed after its work merges (the lane rule,
+- A lane worktree lives at `~/<project>-wip-<bead-id>` and is removed after its work
+  merges (the lane rule,
   `~/agents/rules/coordination/lane-collision.md`).
 - Runtime belongs to the checkout. A linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
