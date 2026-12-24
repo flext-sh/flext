@@ -73,7 +73,11 @@ sent, because the shared base does not start from the saved position.
 - No package calls the standard tests of `singer_sdk`.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
 - In a trial with five records and the saved position on the fourth, the base sent five
-  again. A candidate correction sent two, and is not integrated.
+  again. A candidate correction sent two, and is not integrated. Repeated through the
+  real command line at the tip: five with the saved position; two when the base passes
+  the start value of the SDK in the fetch request; five without a saved position.
+- `m.Meltano.FetchRequest` has no field for that start value, and `get_records` discards
+  the context that the SDK gives it.
 - No application of the census of 2026-12-24 imports one of these connectors.
 
 ## Requirements

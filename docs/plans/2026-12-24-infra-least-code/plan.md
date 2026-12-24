@@ -33,7 +33,7 @@
 ## Problem
 
 `flext-infra` checks and generates every project, and it is larger than all the other
-`flext-*` packages together. When the ast-grep catalog was retired on 2026-12-20, 348 of
+`flext-*` packages together. When the ast-grep catalog was retired on 2026-12-20, 346 of
 its 366 rule ids left the code, and no record says which laws are still checked by
 another tool. Shrinking the engine now could remove a law without anybody noticing.
 
@@ -74,10 +74,15 @@ come from the study of the same day at `8678dcf` and were not measured again.
 | Lines in `src`                                              | 293,947 |
 | Rules in the packaged `contracts.yaml`                      |      31 |
 | Entries in the Ruff `banned-api` table                      |       5 |
-| Retired rule ids absent from `src` and `config`*            |     348 |
+| Retired rule ids absent from `src` and `config`             |     346 |
 | Prohibitions among them*                                    |     160 |
 | Generated protocols without a consumer*                     |     854 |
 | Definitions with no reference anywhere*                     |     355 |
+
+To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
+`banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
+17 of `typing.cast`, 7 of `ldap3`, 4 of `yaml`, 4 of `requests` and 9 of five other names.
+Some belong to the owner of the library itself, as `pydantic` in `flext-core`.
 
 An absent id does not prove an absent law: Ruff or a Rope phase may cover it under
 another name.
@@ -110,7 +115,7 @@ another name.
 
 | Metric                                | Today | Target | Measurement method          | Review point        |
 | ------------------------------------- | ----: | -----: | --------------------------- | ------------------- |
-| Rule ids without a disposition        |   348 |      0 | the ledger                  | delivery of slice 1 |
+| Rule ids without a disposition        |   346 |      0 | the ledger                  | delivery of slice 1 |
 | Entries in `banned-api`               |     5 |     23 | `tooling.yaml`              | delivery of slice 2 |
 | Unreferenced definitions              |   355 |      0 | the corrected phase         | delivery of slice 3 |
 
@@ -152,9 +157,15 @@ flowchart LR
 ## Open decisions
 
 1. Accept ADR-042.
-2. Generate a protocol only when something reads it. ADR-018 says today that a missing
+2. Authorize slice 2 under the lint-rule freeze of the
+   [workspace contract](../../standards/workspace-contract.md). Key:
+   `lint.flake8-tidy-imports.banned-api` in `flext-infra/config/tooling.yaml`. Old value:
+   `argparse`, `click`, `rich`, `tabulate`, `typer`. New value: the same five plus each
+   name that the ledger assigns to it. Reason: laws that lost their rule. No agent may
+   change the key before that.
+3. Generate a protocol only when something reads it. ADR-018 says today that a missing
    consumer does not limit the projection.
-3. Move the Git capability to a light runtime package, or wait for the loading form of
+4. Move the Git capability to a light runtime package, or wait for the loading form of
    [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md) and measure again.
 
 ## Approval

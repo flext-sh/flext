@@ -16,8 +16,7 @@
 FLEXT Observability is the enterprise monitoring, metrics, and telemetry platform of
 FLEXT. It models every observability signal — metrics, traces, alerts, health checks,
 and log entries — as validated Pydantic entities, and records them through
-railway-oriented services, decorators, and instrumentation helpers shared by all
-downstream FLEXT projects.
+railway-oriented services, decorators, and instrumentation helpers.
 
 ## Status & health
 
@@ -103,9 +102,10 @@ change telemetry settings or claim that a configured remote exporter is healthy.
   composes with the rest of the FLEXT stack without exceptions as control flow.
 - **Decorator instrumentation**: `flext_monitor_function` wraps callables to record
   execution metrics through the same monitor service used directly.
-- **Integration-ready**: HTTP client/server instrumentation, logging integration, and
-  sampling services provide the hooks downstream projects (API, auth, web) use for
-  shared telemetry.
+- **Local only**: signals stay in the memory of the process. The package has no exporter,
+  and no other library imports it. The
+  [runtime capabilities PRD](../plans/2026-12-24-runtime-capabilities/plan.md) requires
+  how telemetry returns over OpenTelemetry with its first consumer.
 
 ## Testing & quality
 
