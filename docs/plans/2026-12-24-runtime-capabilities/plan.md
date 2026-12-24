@@ -96,8 +96,8 @@ members and by running the installed packages on Python 3.13.
 
 R-01 is the body of `reset_for_testing` under a public name, with the exception turned
 into a result. The test helper then calls it, so there is still one implementation. R-03
-keeps one rule for services in every plan: settings arrive as a value, and new settings
-arrive as a new value.
+details R-06 of [service composition](../2026-12-24-service-composition/plan.md): settings
+arrive as a value, and new settings arrive as a new value.
 
 ## Who owns each capability
 
@@ -186,7 +186,7 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 1. Accept the public reload as an amendment of ADR-016, which records lifecycle and
    reload as open. Recommendation: accept; it renames behavior that already exists.
 2. Remove the reload pair and the file loader of `flext-plugin`. Whether the package is
-   archived belongs to the [reuse PRD](../2026-12-24-hierarchical-reuse/plan.md) (R-12);
+   archived belongs to [capability retirement](../2026-12-24-capability-retirement/plan.md);
    this one asks only that no method announces a false result.
 3. When the first consumer needs telemetry, delete the registry of `flext-observability`
    and rebuild the package over OpenTelemetry. Recommendation: accept the principle now.

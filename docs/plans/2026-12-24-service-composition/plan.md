@@ -135,7 +135,8 @@ flowchart LR
 | 3     | Result and early failure checked over the operation catalog             | R-04, R-05   | ADR-001               |
 | 4     | Python 3.14 beside 3.13                                                 | R-07         | ADR-030               |
 
-R-06 and R-08 wait for the first long-running service that needs them.
+R-06 and R-08 wait for the first long-running service that needs them. Their requirements
+and evidence are in [runtime capabilities](../2026-12-24-runtime-capabilities/plan.md).
 
 ## Assumptions and risks
 

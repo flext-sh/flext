@@ -29,6 +29,7 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 - PRDs of 2026-12-24, all Draft: [hierarchical reuse](../plans/2026-12-24-hierarchical-reuse/plan.md),
   [operation transports](../plans/2026-12-24-operation-transports/plan.md),
   [service composition](../plans/2026-12-24-service-composition/plan.md),
+  [runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md),
   [connector drivers](../plans/2026-12-24-connector-drivers/plan.md),
   [data governance](../plans/2026-12-24-data-governance/plan.md) and
   [capability retirement](../plans/2026-12-24-capability-retirement/plan.md). Next: the
