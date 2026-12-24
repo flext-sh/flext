@@ -41,7 +41,7 @@ HTTP belongs to `flext-web`
 ```bash
 cd flext-api
 make setup
-ai-hub run -- make check
+make check
 ```
 
 Programmatic use via the public facade:

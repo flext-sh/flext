@@ -33,8 +33,9 @@
 > command examples are not current workspace guidance. Use the root `AGENTS.md` and
 > `make help` for the active contract. Operator-approved. Flext-side topic monopoly
 > (WS-F1..F7). Epic beads: `flext-ssnc7` (+ children `.1`–`.7`, validations
-> `.1.1`/`.2.1`). Sibling programs are NOT executed here: agents WS-A..D and the ai-hub
-> runtime (WS-H1..H5) belong to other agents — coordinate by workstream ID.
+> `.1.1`/`.2.1`). Sibling programs are NOT executed here: governance catalog WS-A..D and
+> the host runner runtime (WS-H1..H5) belong to other agents — coordinate by workstream
+> ID.
 >
 > **v2 (2026-09-11 12:35): self-critique applied.** F1 reopened (premature closure: no
 > landing on 0.12.0-dev). Detector/budget fixed at the root (`c8a429d59`). Docs ledger
@@ -69,7 +70,7 @@ mão para "concordar").
 | `.2.1` validação F2            | ○                         | —                                                                                                                | —                                                                       | twin plantado RED após pouso                                                                                                       |
 | `.3` F3 docs                   | ◐ in_progress             | super `feat/flext-gov-consumption-law` `3ebf812055`+`b25d519d51`                                                 | ledger honesto (ENFORCE pendências declaradas)                          | gates markdown do super após P0 — agente flext                                                                                     |
 | `.4` F4 gates-as-products      | ◐ in_progress             | infra `ba1e5ab70`+`c8a429d59`; core `14c63121d`                                                                  | budget deriva de `ALLOWED_GATES`; primitivas provadas em runtime        | fsync/O_NOFOLLOW/EINTR; domínio único (`u.Cli` → core `u`); telemetria budget; verdadeiro projection em project_new — agente flext |
-| `.5` F5 tags/versão consumível | ○ (bloqueado por .1 + .4) | —                                                                                                                | —                                                                       | tags 0.12.x + `AI_HUB_CONSUMER.md` após pousos que satisfaçam gates                                                                |
+| `.5` F5 tags/versão consumível | ○ (bloqueado por .1 + .4) | —                                                                                                                | —                                                                       | tags 0.12.x + contrato de consumidor após pousos que satisfaçam gates                                                              |
 | `.6` F6 contribuição           | ○                         | —                                                                                                                | R6 descrito em `GOVERNANCE.md`                                          | formalizar gates de workflow (fluxo separado)                                                                                      |
 | `.7` F7 docs auditor           | ○                         | —                                                                                                                | —                                                                       | three-file gate docs + bijection (pré-requisito F5)                                                                                |
 | `.8` F-AGE automação/piloto    | ◐ in_progress             | super `bcf2a130bb` (proposta)                                                                                    | ciclo canonizado; crg doctor diagnosticou graph crítico e registrou fix | AGUARDA APROVAÇÃO DO OPERADOR → P0 pouso → `crg build` → piloto RED→GREEN                                                          |
@@ -226,10 +227,10 @@ Depende F1+F4+F7. Plano de produção:
 
 1. Tags 0.12.x só em tips com gates verdes no SHA mesclado (proibido tag em
    local-green).
-2. `AI_HUB_CONSUMER.md` versionado por release: gerado a partir de consumption-law +
+2. Contrato de consumidor versionado por release: gerado a partir de consumption-law +
    changelog (não hand-edit); pipeline docs.
-3. ai-hub consome via pin de tag + verificação R1 no CI do consumidor (baseline RED →
-   refatorar → GREEN), registrado nos dois trackers por WS ID.
+3. O host runner consome via pin de tag + verificação R1 no CI do consumidor (baseline
+   RED → refatorar → GREEN), registrado nos dois trackers por WS ID.
 
 ### WS-F6 — R6 lei do caminho de contribuição · bead `flext-ssnc7.6`
 
@@ -247,11 +248,11 @@ ver bead; prerequisite para F5.
 
 | Entregável | Aceite de produção                                                                                                   |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| R1 gate    | RED sintética → GREEN; zero hardcode de rostos; consumidores (ai-hub pilot) lintam com gate em CI; docs R1 validados |
+| R1 gate    | RED sintética → GREEN; zero hardcode de rostos; consumidores (host pilot) lintam com gate em CI; docs R1 validados   |
 | R2 gate    | baselines por membro classificados; threshold sob config SSOT; ENFORCE-100 registrado                                |
 | Budget     | telemetria real em GateExecution; warn→hard após 1 ciclo verde; ENFORCE-101                                          |
 | Primitivas | domínio único (core-u), consumidores `u.Cli` migrados/deletados, fsync+O_NOFOLLOW, fixed point (+idempotence)        |
-| Tags F5    | tag após gates no SHA mesclado; AI_HUB_CONSUMER gerado e versionado                                                  |
+| Tags F5    | tag após gates no SHA mesclado; contrato de consumidor gerado e versionado                                           |
 | Docs       | markdown gates verdes no super; zero texto duplicado entre docs (router-only).                                       |
 
 ## Onda de automação canonizada (pesquisa 2026-09-11 12:5x — APROVE-REQUEST]
@@ -264,8 +265,8 @@ não explorava os escopos do `mod` nem o grafo de reviews.
    `--namespace <c|m|p|t|u…>` — ondas por módulo/slot, sem varrer a frota. Catálogo
    vivo: 101 regras yaml em `flext-infra/src/flext_infra/codemod/rules/` (donos
    ADR-014).
-2. **`code-review-graph` (crg)** como ferramenta de agente (CLI ai-hub; nunca
-   dependência de código — regra `ban-ai-hub-crg-library-boundary.yml`):
+2. **`code-review-graph` (crg)** como ferramenta de agente (CLI do host runner; nunca
+   dependência de código — regra de fronteira de biblioteca CRG):
    `build`/`update --brief`, `detect-changes`, `impact <sym>` (raio de explosão p/
    pousos e PR reviews), `dead-code` (YAGNI objetivo p/ R2), `refactor suggest`,
    `install`/`daemon` (hooks de watch), `doctor`. Registry multi-repo JÁ contém
@@ -282,10 +283,10 @@ não explorava os escopos do `mod` nem o grafo de reviews.
 - P0 — pouso infra+core (lanes → PRs → merge `--no-ff`, gates no SHA).
 - P1 — regime crg: `code-review-graph build` (core + infra tips mesclados) +
   `daemon start` opcional durante a onda; `doctor` verde.
-- P2 — piloto consumidor: escolher 1 consumidor real (ai-hub plate) -> baseline
+- P2 — piloto consumidor: escolher 1 consumidor real (host runner) -> baseline
   `codes-review-graph detect-changes` + consumer-grammar gate **RED** (violações
   derivadas, ex. `flext_core.lazy`, `flext_cli.models`) → fix forward dos consumidores
-  no piloto → **GREEN** → evidência no bead (4 fontes) + `AI_HUB_CONSUMER.md` base (F5
+  no piloto → **GREEN** → evidência no bead (4 fontes) + contrato de consumidor base (F5
   antecipado mínimo).
 - P3 — se RED→GREEN provado: elevar gate a strict nos membros (warn→hard) e liberar F5
   tags na linha 0.12.x.

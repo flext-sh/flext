@@ -10,7 +10,7 @@
 - [R2 — No Duplication (Structural Scan)](#r2-no-duplication-structural-scan)
 - [R3 — Layer Law (Declaration vs Behavior)](#r3-layer-law-declaration-vs-behavior)
 - [R4 — Gates as Products (Budget + Primitives)](#r4-gates-as-products-budget-primitives)
-- [R5 — Release Consumption (Versioning + AI\_HUB\_CONSUMER)](#r5-release-consumption-versioning-ai_hub_consumer)
+- [R5 — Release Consumption (Versioning + Consumer Contract)](#r5-release-consumption-versioning-consumer-contract)
 - [R6 — Contribution Path Law](#r6-contribution-path-law)
 - [Canonical Sources](#canonical-sources)
 - [Anti-Hardcode Law (Enforcement)](#anti-hardcode-law-enforcement)
@@ -186,7 +186,7 @@ open.
 
 ---
 
-## R5 — Release Consumption (Versioning + AI_HUB_CONSUMER)
+## R5 — Release Consumption (Versioning + Consumer Contract)
 
 **Rule**: Every FLEXT member releases on the **0.12.x line** via per-repository GitHub
 Releases (wheel + sdist artifacts) at per-repository SEMVER (`0.12.x`) determined by
@@ -199,20 +199,21 @@ Releases (wheel + sdist artifacts) at per-repository SEMVER (`0.12.x`) determine
   and repos where `v0.12.0` already exists advance to `v0.12.1`)
 - `gc-mail` ceremony protocol: `[coord] [@city-hall] gate-window START <repo> release-build`
   before merge/cut and `[coord] landed <repo> v0.12.x` naming downstream consumers
-  (`ai-hub` and every other declared consumer) before `gate-window END`
-- Consumer SSOT projection: external consumers (`ai-hub`) declare `@v0.12.x` tag refs in
+  (the host runner and every other declared consumer) before `gate-window END`
+- Consumer SSOT projection: external consumers (such as the host runner) declare
+  `@v0.12.x` tag refs in
   `config/codegen.yaml` (`branch_policy.integration_branch`, `project.flext_source`, and
   per-distribution overrides in `toolchain.uv_override_dependencies` + `tools.yaml`
   `uv-tools`) and project `pyproject.toml` via `make check` and `uv.lock` via `make upg`
   (never hand-editing `pyproject.toml`)
-- `AI_HUB_CONSUMER.md` versioned with each release in English (consumer-facing contract
-  and clean-consumer receipt proving fresh `.venv` install and public smoke imports
-  without `FLEXT=`)
+- A consumer contract document versioned with each release in English (consumer-facing
+  contract and clean-consumer receipt proving fresh `.venv` install and public smoke
+  imports without `FLEXT=`)
 - Dependencies: F1 (grammar), F4 (budget), F7 (doc hardening)
 
-**AI_HUB_CONSUMER.md**: Machine-readable and human-auditable English consumer contract
-recording exact per-repository `@v0.12.x` release tags, what changed, what is legal,
-migration path, and clean-consumer verification evidence.
+**Consumer contract document**: Machine-readable and human-auditable English consumer
+contract recording exact per-repository `@v0.12.x` release tags, what changed, what is
+legal, migration path, and clean-consumer verification evidence.
 
 **Enforcement**: Release pipeline (`release-plan` / `release.yml`), `deps` gate tag-ref
 alignment, and consumer docs gate.

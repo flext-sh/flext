@@ -10,15 +10,16 @@
 - [5. Ordem de execução](#5-ordem-de-execucao)
 - [6. Bloqueios nomeados](#6-bloqueios-nomeados)
 - [7. Regras de execução](#7-regras-de-execucao)
-- [8. Dispatch Gas City 20/12/2026 - continuação do épico aihub-k4nnr](#8-dispatch-gas-city-20122026-continuacao-do-epico-aihub-k4nnr)
+- [8. Dispatch Gas City 20/12/2026 - continuação de um épico privado](#8-dispatch-gas-city-20122026-continuacao-de-um-epico-privado)
 
 <!-- TOC END -->
 
-- **Data:** 19/12/2026 · atualizado 20/12/2026 (dispatch Gas City do epic aihub-k4nnr)
+- **Data:** 19/12/2026 · atualizado 20/12/2026 (dispatch Gas City de um épico privado)
 - **Dono:** operador Marlon · **Executor:** sessão OpenCode no rig `~/flext`
 - **Autoridade:** operador > lei (`~/.agents/rules/law.md`) > ADRs > skills > docs.
   OP0-OP20 aplicáveis.
-- **Cursor:** F1 e F5 completos; F2 no limite do ai-hub; F3/F4/F6 com bloqueios nomeados.
+- **Cursor:** F1 e F5 completos; F2 no limite do host runner; F3/F4/F6 com bloqueios
+  nomeados.
 - **Regra de análise:** fato atual medido vence;
   evidência antiga só desempata quando é a única disponível.
 
@@ -70,19 +71,20 @@ e o restante migra para superfícies SSOT por tipo de lugar.
 
 ## 3. Superfícies SSOT e direção dos ponteiros
 
-| Superfície | Dono                                     | Estado                                        | Ação                                    |
-| ---------- | ---------------------------------------- | --------------------------------------------- | --------------------------------------- |
-| Código     | repo `flext` / membros                   | fatias F1/F2/F3/F5 no rig (diff preservado)   | integrar por lane/PR                    |
-| ADR        | `docs/architecture/adr`                  | ADR-032 emendada                              | manter sincronizada                     |
-| Plano      | este arquivo (+ cópia em ~/tmp/opencode) | criado 19/12, atualizado 20/12                | atualizar cursor a cada fase            |
-| Beads      | rig unificada (Dolt 127.0.0.1:14499)     | `aihub-k4nnr.*`, `flext-j2k9d`, `flext-qx22j` | registrar cada passo; nunca store local |
-| OpenViking | ai-hub memória                           | checkpoints por fase                          | salvar por fase                         |
-| Notion HQ  | Datacosmos HQ                            | páginas do tema existem                       | OP6: seção datada após confirmação      |
-| Jira       | espelho Beads↔Jira                       | não citar Notion/Beads                        | vínculo pelo processo de espelho        |
-| Confluence | índice operacional                       | não citar Notion/Beads                        | atualizar pelo espelho                  |
+| Superfície | Dono                                     | Estado                                      | Ação                                    |
+| ---------- | ---------------------------------------- | ------------------------------------------- | --------------------------------------- |
+| Código     | repo `flext` / membros                   | fatias F1/F2/F3/F5 no rig (diff preservado) | integrar por lane/PR                    |
+| ADR        | `docs/architecture/adr`                  | ADR-032 emendada                            | manter sincronizada                     |
+| Plano      | este arquivo (+ cópia em ~/tmp/opencode) | criado 19/12, atualizado 20/12              | atualizar cursor a cada fase            |
+| Beads      | rig unificada (Dolt 127.0.0.1:14499)     | épico privado, `flext-j2k9d`, `flext-qx22j` | registrar cada passo; nunca store local |
+| OpenViking | memória do host runner                   | checkpoints por fase                        | salvar por fase                         |
+| Notas HQ   | notas externas do operador               | páginas do tema existem                     | OP6: seção datada após confirmação      |
+| Jira       | espelho Beads↔Jira                       | não citar notas externas/Beads              | vínculo pelo processo de espelho        |
+| Confluence | índice operacional                       | não citar notas externas/Beads              | atualizar pelo espelho                  |
 
-Direção: código → nunca Notion; bead → pode apontar Notion;
-Notion → Jira, Confluence, GitHub e código; Jira/Confluence → nunca Notion/Beads.
+Direção: código → nunca notas externas; bead → pode apontar notas externas;
+notas externas → Jira, Confluence, GitHub e código; Jira/Confluence → nunca notas
+externas/Beads.
 
 ## 4. Fases refinadas com gate de aceitação
 
@@ -94,7 +96,8 @@ Pendente: PR integrado (lane j2k9d de outro dono).
 
 **F2 - reuso/atestado**: lado flext completo (rota `verify-attestation` testada
 `20261219T040143`, verbo `make verify-attestation` tipado, docs.yml sem check duplicado).
-Aceite restante: wiring hook/CI depende do ai-hub publicar documentos assinados por tree
+Aceite restante: wiring hook/CI depende do host runner publicar documentos assinados por
+tree
 (`wip_ports.py:2001-2038`) - bloqueado, não mascarar.
 
 **F3 - caches/temporários**: `.pyrefly_cache` exterminado com prova;
@@ -108,23 +111,24 @@ Sem mudança lícita no flext; achado entregue ao dono do Rope.
 **F5 - métricas**: ledger + tendência + testes (2 passed `20261219T041802`). Aceite restante:
 consumidor público de tendência quando houver demanda declarada.
 
-**F6 - skills ECC**: 12 skills selecionadas; bloqueado por escrita em `~/agents`.
+**F6 - skills ECC**: 12 skills selecionadas; bloqueado por escrita no catálogo de
+governança do operador.
 
 ## 5. Ordem de execução
 
 1. Fechar F1 (PR pela lane) e preservar o diff do rig.
-2. F2: aguardar contrato do ai-hub.
-3. F3/F4/F6: executar o que o operador destravar (host, Rope, ~/agents).
+2. F2: aguardar contrato do host runner.
+3. F3/F4/F6: executar o que o operador destravar (host, Rope, catálogo de governança).
 4. Alinhamento multi-superfície após confirmação OP6.
 
 ## 6. Bloqueios nomeados
 
 - `uv.lock` dessincronizado (flext-core/ flext-infra entre checkout e lock):
   cura `make upg` no dono.
-- Hook/CI verify-first: ai-hub precisa persistir documentos assinados por tree.
-- F6: `~/agents` fora do escopo gravável.
+- Hook/CI verify-first: o host runner precisa persistir documentos assinados por tree.
+- F6: catálogo de governança do operador fora do escopo gravável.
 - Host caches/worktrees: ação do operador.
-- Notion/Jira/Confluence: escrita só após OP6.
+- Notas externas/Jira/Confluence: escrita só após OP6.
 
 ## 7. Regras de execução
 
@@ -133,10 +137,10 @@ um dono por cache com teto; nunca editar lane com lease vivo;
 preservar antes de remover; evidência sempre; bead atualizada;
 sem fallback, exceção não-axioma ou validação completa por hábito.
 
-## 8. Dispatch Gas City 20/12/2026 - continuação do épico aihub-k4nnr
+## 8. Dispatch Gas City 20/12/2026 - continuação de um épico privado
 
 - Gas City ATIVO por ordem mais nova do operador
-  (registrado em `aihub-k4nnr` e OV: de suspenso OP16 para ativo).
+  (registrado no épico privado e OV: de suspenso OP16 para ativo).
   Config validada: `gc doctor` saudável
   (avisos advisory: fork rate, dolt noms 4,32 GB, backup 37 h, SSH keepalive)
   e `gc config show` (workspace "gc", provider opencode,
@@ -146,9 +150,8 @@ sem fallback, exceção não-axioma ou validação completa por hábito.
   (demais protegidos por PR/lane em uso), 46 worktrees mantidas;
   39 commits falharam por defeitos das lanes
   (`.envrc` bloqueado, HEAD sem ref, lock drift).
-- Épico já estruturado: 17 filhos `aihub-k4nnr.*` (adoção, sem duplicar).
-  Evidência registrada em `.13` (admissão) e `.4` (publicar patch/lock).
-- Próximo comando exato: retomar `aihub-k4nnr.5`/`.14` (gateway no host)
-  quando `~/ai-hub` estiver limpo na dev (`ai-hub deploy --scope host-runtime`;
-  `systemctl --user start ai-hub-hooks.socket ai-hub-hooks.service`;
-  `ai-hub hook-runtime-ready`; provar outcome=dispatch; medir p50/p95).
+- Épico já estruturado no tracker privado: 17 filhos (adoção, sem duplicar), com a
+  evidência de admissão e de publicação de patch/lock registrada neles.
+- Próximo passo: retomar o gateway no host pelos itens privados quando o checkout do
+  host runner estiver limpo na dev (deploy do runtime de host, ativação dos hooks,
+  prova de outcome=dispatch e medição de p50/p95).
