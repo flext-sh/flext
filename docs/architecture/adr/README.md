@@ -66,8 +66,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-009: Ecosystem coordination and reusable-library evaluation](009-ecosystem-coordination-and-library-evaluation.md)
   — **ACCEPTED TARGET** (future `0.13.x` line;
   accepted-to-build, rejected and deferred feature verdicts preserved; no implementation
-  receipt; [§9](009-ecosystem-coordination-and-library-evaluation.md#9-consumer-census-and-reuse-verdicts-proposed-2026-12-24),
-  the consumer census and reuse verdicts of 2026-12-24, is **PROPOSED**)
+  receipt; [§9](009-ecosystem-coordination-and-library-evaluation.md#9-capabilities-evaluated-and-not-extracted-proposed-2026-12-24),
+  what was evaluated and not extracted, is **PROPOSED**)
 - [ADR-010: Unified project standardization (Make, scripts, tests, structure) via codegen](010-unified-project-standardization-via-codegen.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-014: Family Part Shape, Rope, Codemod Rules](014-family-part-shape-rope-codemod-rules.md)

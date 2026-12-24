@@ -100,8 +100,8 @@ Five findings change the plan:
 3. **One namespace is one block.** `u.Cli` inherits 35 parts. It is the most used
    namespace of the fleet, with 2,648 reads, so loading by namespace loads the block.
 4. **Most letters already nest their domain.** Of the 155 letters, 143 declare one nested
-   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u` of
-   `flext-ldif`. For the others, loading by namespace renames nothing.
+   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u`
+   of `flext-ldif`. For the others, loading by namespace renames nothing.
 5. **One hook is written 60 times.** The function that publishes `settings` and `config`
    has 60 copies in the members, 789 lines.
 
@@ -290,8 +290,8 @@ run with the prototype, because its converter drops a part that the letter re-ex
 A second prototype, built separately the same day, repeated the result and added the two
 connector libraries and `flext-web`. In every one of the six libraries above `flext-core`,
 `u` falls to between 345 and 351 modules. It used a base of `flext-api` without
-`flext-web`. Suites with their tests unchanged: `flext-cli` 1,614 passed, with the same 2
-failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166;
+`flext-web`. Suites with their tests unchanged: `flext-cli` 1,614 passed, with the same
+2 failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166;
 `flext-oracle-wms` 325; `flext-web` 155 passed and 1 failed. It also settled three points:
 
 - **The re-exported part has a cure.** The new `flext-web` failure and seven new Pyrefly
@@ -300,8 +300,8 @@ failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166
   `flext-cli`, it restored the complete suite.
 - **Threads are safe.** Sixteen threads on the first read receive one object, `dir()`
   loads nothing, and a missing module keeps its own import error.
-- **No caller changes.** `u` is read 6,346 times through a namespace and 2,405 times by a
-  flat name; `p`, 24,389 and 8,967. The flat names belong to `flext-core`, whose letters
+- **No caller changes.** `u` is read 6,346 times through a namespace and 2,405 times by
+  a flat name; `p`, 24,389 and 8,967. The flat names belong to `flext-core`, whose letters
   stay inherited.
 
 What the numbers say:

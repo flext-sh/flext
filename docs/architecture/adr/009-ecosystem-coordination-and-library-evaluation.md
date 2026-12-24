@@ -14,7 +14,7 @@ external projects
   - [6. Platform selection (ecosystem-wide)](#6-platform-selection-ecosystem-wide)
   - [7. Open libraries and possible new flext-\* packages](#7-open-libraries-and-possible-new-flext-packages)
   - [8. Extraction gate for any new flext-\* package](#8-extraction-gate-for-any-new-flext-package)
-  - [9. Consumer census and reuse verdicts (proposed 2026-12-24)](#9-consumer-census-and-reuse-verdicts-proposed-2026-12-24)
+  - [9. Capabilities evaluated and not extracted (proposed 2026-12-24)](#9-capabilities-evaluated-and-not-extracted-proposed-2026-12-24)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
@@ -190,52 +190,23 @@ A capability moves from an application into a FLEXT package only when all hold:
 Otherwise the behavior stays in its application. "Might be reusable" is not a reason to
 create a package.
 
-### 9. Consumer census and reuse verdicts (proposed 2026-12-24)
+### 9. Capabilities evaluated and not extracted (proposed 2026-12-24)
 
-**Maturity: PROPOSED.** Item 1 is measured; item 2 is implemented on a lane; items 3 to
-5 need the operator's decision before any code follows them.
+**Maturity: PROPOSED.** Until the operator accepts it, section 8 alone decides.
 
 Method: imports read from the syntax tree of every tracked Python file outside `tests/`
-and `examples/`, at the `0.12.0-dev` tips and the default branch of six applications, on
-2026-12-24. "Consumer" means a repository other than the owner; the root facade, which
-only recomposes the letters, is not one.
+and `examples/`, in the members and six applications, on 2026-12-24.
 
-1. **Who uses each platform library.**
+1. **The section 8 gate rejects two candidates.**
 
-   | Library               | Lines  | Consumers                                                                | Verdict                      |
-   | --------------------- | ------ | ------------------------------------------------------------------------ | ---------------------------- |
-   | `flext-api`           | 4,336  | 4 applications, `flext-auth`, `flext-quality`, 2 Oracle libraries, 1 tap | keep; HTTP client only       |
-   | `flext-auth`          | 8,964  | 1 application, `flext-oracle-oic`                                        | keep; prune what is unused   |
-   | `flext-db-oracle`     | 7,483  | 1 application, 3 Singer packages                                         | keep                         |
-   | `flext-web`           | 5,186  | `flext-quality` (and `flext-api`, until item 2)                          | freeze                       |
-   | `flext-observability` | 6,743  | none                                                                     | freeze; retirement candidate |
-   | `flext-grpc`          | 7,421  | none                                                                     | freeze; retirement candidate |
-   | `flext-plugin`        | 3,941  | none                                                                     | freeze; retirement candidate |
-   | `flext-quality`       | 14,858 | none                                                                     | freeze; retirement candidate |
+   | Capability        | Evidence                                                                  | Verdict                                                       |
+   | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
+   | ClickHouse access | one active application; the second use sits in code already marked legacy | rejected: one consumer                                        |
+   | PostgreSQL access | one application, with SQLAlchemy in 117 modules                           | rejected: one consumer; SQLAlchemy is already the shared tool |
 
-   Frozen means defect and dependency fixes only: no new capability lands until a named
-   consumer needs it. Retirement is a separate operator decision, because a repository
-   outside this census may consume the published package.
-
-2. **A client library never depends on a server library.** `flext-api` inherited its
-   letters from `flext-web`, so every HTTP consumer installed FastAPI and Uvicorn. It
-   read nothing from the `Web` namespace in `src/`; its letters now come from
-   `flext-cli`. A consumer that reached `c.Web` through `flext-api` uses the standard
-   library or depends on `flext-web` explicitly.
-
-3. **Capability gaps and the section 8 gate.**
-
-   | Capability                                          | Evidence                                                                                                                                                                         | Verdict                                                                 |
-   | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-   | Outbound HTTP: scoped pool, credentials, one engine | 100 sequential calls opened 100 connections; `flext-api` uses `httpx` while `flext-tests` and the agent control plane use `httpx2`; four consumers call an HTTP library directly | extend `flext-api` once, under ADR-040; `httpx2` replaces `httpx`       |
-   | MCP server and client boundary                      | the agent control plane (11 modules) and `flext-quality` (1) import the MCP framework directly                                                                                   | hold until `flext-quality` is decided; without it there is one consumer |
-   | ClickHouse access                                   | one active application; the second use sits in code already marked legacy                                                                                                        | rejected: one consumer                                                  |
-   | PostgreSQL access                                   | one application, with SQLAlchemy in 117 modules                                                                                                                                  | rejected: one consumer; SQLAlchemy is already the shared tool           |
-
-4. **In-process tenancy is not built.** The platform isolates each customer by its own
-   identity realm and its own database, and rejected both a shared realm and a shared
-   table with a tenant column. A process therefore serves one tenant, chosen by its
-   settings, and no Python consumer needs to elect a tenant per request. The first
+2. **In-process tenancy is not built.** The platform isolates each customer by its own
+   identity realm and its own database. A process therefore serves one tenant, chosen by
+   its settings, and no Python consumer needs to elect a tenant per request. The first
    consumer that does reopens this item with these constraints:
 
    - the tenant derives from the verified token issuer, never from a header, a gRPC
@@ -246,9 +217,8 @@ only recomposes the letters, is not one.
      Starlette's `BaseHTTPMiddleware` does not propagate context variables upwards;
    - an operation that requires a tenant fails when none is bound.
 
-5. **Where shared code goes.** The
-   [hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md) places a
-   capability at the lowest common ancestor of its consumers and owns the order of work.
+Where shared code goes, and in which order, belongs to the
+[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md).
 
 ## Consequences
 

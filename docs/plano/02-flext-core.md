@@ -47,8 +47,9 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 - Two decisions of the
   [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions)
-  now have a measured prototype: loading by namespace, which would replace the engine of
-  `flext-sfy14.19`, and one inherited hook for settings and config. Next: the operator
+  now have a measured prototype: lazy namespaces for the nested letters, which would leave
+  the engine of `flext-sfy14.19` only the six flat ones, and one inherited hook for
+  settings and config. Next: the operator
   answers both (P0 and P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).
