@@ -85,6 +85,9 @@
   rule fails every command that reads config. Help still loads no config domain, a
   command whose owner reads no config loads none, and no other package gains an
   exemption from items 1 and 4.
+- **Related proposal, 2026-12-24:** [ADR-041](041-one-operation-every-transport.md)
+  proposes how a transport selects, authorizes and runs the operations of Decision 4. It
+  changes nothing here before it is accepted.
 
 ## Context
 
