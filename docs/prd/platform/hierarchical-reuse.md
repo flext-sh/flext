@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-09; R-10 to R-12 follow
-- **Domain:** platform foundation
+- **Domain:** platform
 - **Related ADRs:** [ADR-018](../../architecture/adr/018-generator-declarations.md) (loading
   on use), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (ports), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -53,9 +53,9 @@ everything below it, so each new layer makes every program above slower to start
 - `lazy import` of Python 3.15 (PEP 810): the packages support Python 3.13 only, and a
   lazy base is loaded anyway when the class that inherits it is created.
 - Outbound HTTP and its credentials, required in
-  [outbound HTTP](../2026-12-24-outbound-http/plan.md).
+  [outbound HTTP](outbound-http.md).
 - CLI, HTTP and MCP over one operation, required in
-  [operation transports](../2026-12-24-operation-transports/plan.md).
+  [operation transports](operation-transports.md).
 
 ## Users and use cases
 
@@ -128,23 +128,23 @@ A library lists its direct parents and adds one subject. What is below arrives b
 inheritance and is never rebuilt. "Nothing found" means that the census of 2026-12-24
 found no second implementation, not that a review closed the question.
 
-| Library                                        | Direct parents                          | Adds                                              | Rebuilds today, to remove                                              |
-| ---------------------------------------------- | --------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
-| `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)                  |
-| `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                          |
-| `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                          |
-| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client            |
-| `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                          |
-| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | no operation consumer (R-12)                                           |
-| `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                           |
-| `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                          |
-| `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                          |
-| `flext-oracle-oic`                             | auth                                    | product endpoints and models                      | token flow of `flext-auth`                                             |
-| `flext-oracle-wms`                             | api                                     | product endpoints and models                      | HTTP client of `flext-api`                                             |
-| `flext-meltano`                                | cli                                     | Singer, Meltano and dbt bases                     | nothing found                                                          |
-| `flext-tap-*`, `flext-target-*`, `flext-dbt-*` | meltano, then the library of the system | one driver: streams and record mapping            | `flext-tap-oracle-oic` rebuilds token, client and pagination           |
-| `flext-infra`, `flext-tests`, `flext-quality`  | cli; `flext-quality` takes web          | generation and gates; test helpers; quality       | tools: never a runtime parent of a library                             |
-| Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](../2026-12-24-operation-transports/plan.md) |
+| Library                                        | Direct parents                          | Adds                                              | Rebuilds today, to remove                                    |
+| ---------------------------------------------- | --------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
+| `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)        |
+| `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                |
+| `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                |
+| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client  |
+| `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
+| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | no operation consumer (R-12)                                 |
+| `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
+| `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                |
+| `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                |
+| `flext-oracle-oic`                             | auth                                    | product endpoints and models                      | token flow of `flext-auth`                                   |
+| `flext-oracle-wms`                             | api                                     | product endpoints and models                      | HTTP client of `flext-api`                                   |
+| `flext-meltano`                                | cli                                     | Singer, Meltano and dbt bases                     | nothing found                                                |
+| `flext-tap-*`, `flext-target-*`, `flext-dbt-*` | meltano, then the library of the system | one driver: streams and record mapping            | `flext-tap-oracle-oic` rebuilds token, client and pagination |
+| `flext-infra`, `flext-tests`, `flext-quality`  | cli; `flext-quality` takes web          | generation and gates; test helpers; quality       | tools: never a runtime parent of a library                   |
+| Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](operation-transports.md)          |
 
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
 parent first and the system parent second in all five letters. `flext-tap-oracle-oic`

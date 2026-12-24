@@ -30,7 +30,7 @@ The operator order of 2026-12-24 (ADR-028 Decision 17) ends direct use of `ast` 
 `libcst`. The declaration-projection phase within local `make check` is a callback of the
 single Rope cycle, with no source movement and no consumer rewrite. The code does not
 comply yet; the flext-infra PRD
-(`docs/plans/2026-12-24-infra-least-code/plan.md`) holds the order of the work. That phase
+(`docs/prd/infra/infra-least-code.md`) holds the order of the work. That phase
 must finish below twenty seconds; stage budgets and counters belong to typed
 configuration. The whole check also owns convergence and gates under ADR-037; its
 total duration is not the projection-phase budget. `make mod` retains native Rope
