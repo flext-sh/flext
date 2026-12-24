@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-13; R-10 to R-12 follow
+- **Target phase:** MVP is R-01 to R-09 and R-13; the others follow
 - **Domain:** platform capabilities
 - **Related ADRs:** [ADR-041](../../architecture/adr/041-one-operation-every-transport.md)
   (decision), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -24,6 +24,7 @@
 - [Scope boundary](#scope-boundary)
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
+- [Direction of the standards](#direction-of-the-standards)
 - [Open decisions](#open-decisions)
 - [Approval](#approval)
 
@@ -47,6 +48,8 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 - NAT traversal, WebRTC, "ETL bytecode", native plugins loaded at run time. The June 2025
   "FLX" study proposed them; ADR-041 records why the evidence does not support them.
 - A gRPC projection, a `flext-mcp` package, a data catalog or a governance engine.
+- A decorator that builds the request model from a loose signature, `validate_call` over an
+  operation, or a runtime type checker. ADR-041 records why.
 - Idempotency keys, job handles and multi-tenancy in the core. They wait for a second
   consumer with the same rule.
 
@@ -68,21 +71,22 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                          | Phase  |
-| ---- | -------- | ---------------------------------------------------------------------------------------------------- | ------ |
-| R-01 | Must     | A transport publishes only the names it lists; an unknown name fails                                 | MVP    |
-| R-02 | Must     | HTTP has no default list                                                                             | MVP    |
-| R-03 | Must     | Every transport validates and runs an operation through one entry point                              | MVP    |
-| R-04 | Must     | A command that declares no scope needs `write`; a query needs `read`                                 | MVP    |
-| R-05 | Must     | The caller is admitted before the input is read                                                      | MVP    |
-| R-06 | Must     | The authorizer is injected and has no default                                                        | MVP    |
-| R-07 | Must     | Failures map to one table; the cause of an internal failure is logged and never sent                 | MVP    |
-| R-08 | Must     | A strict model accepts the text that a transport carries: date, enum, decimal, path                  | MVP    |
-| R-09 | Must     | A command can be wrapped (audit, precondition) without rebuilding its route                          | MVP    |
-| R-10 | Must     | MCP exposes a chosen subset, and each user keeps their own identity                                  | Future |
-| R-11 | Should   | Pipeline run, state and test are operations of `flext-meltano`                                       | Future |
-| R-12 | Could    | A remote executor opens the connection outwards and holds no state                                   | Future |
-| R-13 | Must     | An input failure names the field and the rule, never the value received                              | MVP    |
+| ID   | Priority | Requirement                                                                                           | Phase  |
+| ---- | -------- | ----------------------------------------------------------------------------------------------------- | ------ |
+| R-01 | Must     | A transport publishes only the names it lists; an unknown name fails                                  | MVP    |
+| R-02 | Must     | HTTP has no default list                                                                              | MVP    |
+| R-03 | Must     | Every transport validates and runs an operation through one entry point                               | MVP    |
+| R-04 | Must     | A command that declares no scope needs `write`; a query needs `read`                                  | MVP    |
+| R-05 | Must     | The caller is admitted before the input is read                                                       | MVP    |
+| R-06 | Must     | The authorizer is injected and has no default                                                         | MVP    |
+| R-07 | Must     | Failures map to one table; the cause of an internal failure is logged and never sent                  | MVP    |
+| R-08 | Must     | A strict model accepts the text that a transport carries: date, enum, decimal, path                   | MVP    |
+| R-09 | Must     | A command can be wrapped (audit, precondition) without rebuilding its route                           | MVP    |
+| R-10 | Must     | MCP exposes a chosen subset, and each user keeps their own identity                                   | Future |
+| R-11 | Should   | Pipeline run, state and test are operations of `flext-meltano`                                        | Future |
+| R-12 | Could    | A remote executor opens the connection outwards and holds no state                                    | Future |
+| R-13 | Must     | An input failure names the field and the rule, never the value received                               | MVP    |
+| R-14 | Should   | MCP follows revision 2026-07-28: no session, and a long operation answers through the tasks extension | Future |
 
 ## What each layer contributes
 
@@ -112,6 +116,7 @@ in [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md).
 | AC-08 | R-10        | Two users with different scopes get different answers through the same MCP server                  |
 | AC-09 | all         | `make check` and `make tests` pass on the merged revision of each repository                       |
 | AC-10 | R-13        | A marker sent as invalid input appears in no message, failure data, response or log                |
+| AC-11 | R-14        | Two requests of one user reach two replicas of the server, and both answer                         |
 
 ## Success metrics
 
@@ -146,16 +151,16 @@ flowchart LR
 
 The order rises through the layers, so no consumer waits for a parent that is not merged.
 
-| Slice | Owner              | Delivers                                                                 | State                           |
-| ----- | ------------------ | ------------------------------------------------------------------------ | ------------------------------- |
-| 1     | `flext-core`       | selection, invocation, scope default                                     | candidate patch, not integrated |
-| 2     | `flext-cli`        | one route per operation, with wrapper                                    | candidate patch, not integrated |
-| 3     | `flext-auth`       | codes on failures                                                        | candidate patch, not integrated |
-| 4     | `flext-web`        | the application; repair of `/openapi.json`, broken for every application | candidate patch, not integrated |
-| 5     | first consumer     | route builder deleted; what only reads is marked as a query              | candidate patch, not integrated |
-| 6     | other consumers    | adoption, one consumer per delivery                                      | not started                     |
-| 7     | first MCP consumer | published subset with identity per user                                  | not started                     |
-| 8     | `flext-meltano`    | pipeline operations                                                      | not started                     |
+| Slice | Owner              | Delivers                                                                 | State                                                                                                             |
+| ----- | ------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| 1     | `flext-core`       | selection, invocation, scope default                                     | invocation in [#928](https://github.com/flext-sh/flext-core/pull/928); the rest is a candidate patch              |
+| 2     | `flext-cli`        | one route per operation, with wrapper                                    | single entry in [#593](https://github.com/flext-sh/flext-cli/pull/593), after #928; the rest is a candidate patch |
+| 3     | `flext-auth`       | codes on failures                                                        | candidate patch, not integrated                                                                                   |
+| 4     | `flext-web`        | the application; repair of `/openapi.json`, broken for every application | candidate patch, not integrated                                                                                   |
+| 5     | first consumer     | route builder deleted; what only reads is marked as a query              | candidate patch, not integrated                                                                                   |
+| 6     | other consumers    | adoption, one consumer per delivery                                      | not started                                                                                                       |
+| 7     | first MCP consumer | published subset with identity per user                                  | not started                                                                                                       |
+| 8     | `flext-meltano`    | pipeline operations                                                      | not started                                                                                                       |
 
 Slice 3 touches the module that
 [flext-auth pull request 215](https://github.com/flext-sh/flext-auth/pull/215) also
@@ -171,11 +176,33 @@ changes; the patch applies over it. Each consumer keeps its own migration record
 | MCP was proven with one fixed credential for the whole server             | AC-08 must pass before a shared server is exposed                                 |
 | The candidates were checked by their own suites, Ruff and Pyrefly         | Run the Make verbs on the host before each merge                                  |
 
+## Direction of the standards
+
+Read on 2026-12-24. New work follows the right column, so that it does not adopt what is
+already leaving.
+
+| Topic                  | Leaving                                    | Entering                                             |
+| ---------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| MCP transport          | sessions, HTTP with SSE                    | stateless requests over Streamable HTTP [1]          |
+| Long operation in MCP  | experimental tasks in the core protocol    | the tasks extension, read by polling [1]             |
+| Client registration    | OAuth dynamic registration                 | client ID metadata documents [1]                     |
+| Log and trace in MCP   | the logging feature of the protocol        | OpenTelemetry, with trace context in the request [1] |
+
+The realm must accept client ID metadata documents before MCP leaves the internal
+network; that support is not verified here.
+
+1. [MCP specification, changes of revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+
 ## Open decisions
 
 1. Accept [ADR-041](../../architecture/adr/041-one-operation-every-transport.md).
 2. For each consumer, name the operations that only read.
-3. Decide whether R-12 deserves a measured spike. It has no user today.
+3. Choose how MCP derives (R-10). ADR-041 Decision 7 converts the HTTP application. The
+   other form is one FastMCP tool per operation, which publishes the schema of the request
+   model and calls the single entry point. It needs no web server and turns a failure into
+   a tool error; it adds a small adapter to maintain. Neither is proven with one identity
+   per user, so AC-08 decides.
+4. Decide whether R-12 deserves a measured spike. It has no user today.
 
 ## Approval
 

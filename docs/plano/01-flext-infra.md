@@ -102,6 +102,8 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 
 ## Without an owning bead yet
 
+- [flext-infra with less code](../plans/2026-12-24-infra-least-code/plan.md), PRD in Draft:
+  the ledger of retired rules comes before any reduction of the engine (P0).
 - PR #3136 is conflicting: merge the tip, regenerate the initializers, port the
   `cst_surface` work to its successor (#848) and resolve the three files (P1).
 - `make mod` in ai-hub stops at 900 s in import normalization; the FLEXT-owned side is

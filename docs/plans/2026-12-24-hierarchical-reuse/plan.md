@@ -20,6 +20,7 @@
 - [Current state, measured](#current-state-measured)
 - [Requirements](#requirements)
 - [What each library owns](#what-each-library-owns)
+- [What every library contains](#what-every-library-contains)
 - [Which mechanism carries what](#which-mechanism-carries-what)
 - [Acceptance criteria](#acceptance-criteria)
 - [Success metrics](#success-metrics)
@@ -51,8 +52,8 @@ everything below it, so each new layer makes every program above slower to start
 - Replacing the five letters by plain modules.
 - `lazy import` of Python 3.15 (PEP 810): the packages support Python 3.13 only, and a
   lazy base is loaded anyway when the class that inherits it is created.
-- Outbound HTTP and its credentials, required in their own document
-  ([pull request 1000](https://github.com/flext-sh/flext/pull/1000)).
+- Outbound HTTP and its credentials, required in
+  [outbound HTTP](../2026-12-24-outbound-http/plan.md).
 - CLI, HTTP and MCP over one operation, required in
   [operation transports](../2026-12-24-operation-transports/plan.md).
 
@@ -99,8 +100,8 @@ Five findings change the plan:
 3. **One namespace is one block.** `u.Cli` inherits 35 parts. It is the most used
    namespace of the fleet, with 2,648 reads, so loading by namespace loads the block.
 4. **Most letters already nest their domain.** Of the 155 letters, 143 declare one nested
-   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u` of
-   `flext-ldif`. For the others, loading by namespace renames nothing.
+   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u`
+   of `flext-ldif`. For the others, loading by namespace renames nothing.
 5. **One hook is written 60 times.** The function that publishes `settings` and `config`
    has 60 copies in the members, 789 lines.
 
@@ -148,6 +149,27 @@ found no second implementation, not that a review closed the question.
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
 parent first and the system parent second in all five letters. `flext-tap-oracle-oic`
 inverts that order in `u`.
+
+Loading by namespace was tried with two parents, on a copy of `flext-tap-ldap`: its six
+tests gave the same result, and the letter kept both namespaces. Its `m` fell from 1,179
+to 397 modules. Its `u` fell only from 1,314 to 909, because `flext-ldif` lists flat
+parts.
+
+## What every library contains
+
+A new library, or a new capability in an existing one, writes only the author rows.
+
+| Place                           | Contains                                         | Written by |
+| ------------------------------- | ------------------------------------------------ | ---------- |
+| `_constants/` … `_utilities/`   | Parts of its own namespace, one class per module | author     |
+| `constants.py` … `utilities.py` | The letter: parents as bases, its own namespace  | generator  |
+| `__init__.py`                   | The package map                                  | generator  |
+| `_settings.py`, `_config.py`    | Its own fields and the line that publishes them  | author     |
+| `services/`                     | Its operations and the ports they need           | author     |
+| `api.py`, `cli.py`              | Composition only                                 | author     |
+
+A module at the package root that is none of these moves into one of the folders, or
+leaves the library.
 
 ## Which mechanism carries what
 
@@ -211,13 +233,15 @@ One slice completes its cycle in every affected repository before the next start
 | ----- | ------------------------------------------------------------------------------------- | ------------ | ---------------------- |
 | 1     | The edge check in the generator; the inverted `u` of `flext-tap-oracle-oic` corrected | R-02, R-03   | none                   |
 | 2     | Parts of `flext-core`, then of `flext-cli`, import only the owners they use           | R-10         | slice 1                |
-| 3     | The loading form chosen in [open decisions](#open-decisions), in `flext-core`         | R-05 to R-09 | slice 2 and decision 1 |
+| 3     | The loading form chosen in [open decisions](#open-decisions), in `flext-core`         | R-05 to R-09 | decision 1             |
 | 4     | The inherited hook, then its 60 readers                                               | R-11         | decision 2             |
 | 5     | Each row of "rebuilds today", from the lowest library up                              | R-01, R-04   | slice 1                |
 | 6     | Retirement of what has no consumer                                                    | R-12         | decision 3             |
 
-Slice 2 comes before slice 3 on purpose: without it, any loading form still opens 341 or
-more modules for one name.
+With the engine of ADR-018, slice 2 comes before slice 3: any name would still open 341
+or more modules of `flext-core`. With lazy namespaces, slice 3 comes first, because it
+alone takes the weight of the lower libraries out of every letter; slice 2 then has to
+reach the budget in `flext-core` and inside `u.Cli`, not in 31 repositories.
 
 ## Assumptions and risks
 
@@ -268,6 +292,23 @@ The unit suite of `flext-auth` gives the same result with both forms: 218 passed
 skipped. In `flext-cli` the same 5 tests fail with both forms, and 2 test files were not
 run with the prototype, because its converter drops a part that the letter re-exports.
 
+A second prototype, built separately the same day, repeated the result and added the two
+connector libraries and `flext-web`. In every one of the six libraries above `flext-core`,
+`u` falls to between 345 and 351 modules. It used a base of `flext-api` without
+`flext-web`. Suites with their tests unchanged: `flext-cli` 1,614 passed, with the same
+2 failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166;
+`flext-oracle-wms` 325; `flext-web` 155 passed and 1 failed. It also settled three points:
+
+- **The re-exported part has a cure.** The new `flext-web` failure and seven new Pyrefly
+  findings share one cause: a letter lists in `__all__` a part that its namespace took
+  over. The generator must map that name to the package that declares it. Done by hand for
+  `flext-cli`, it restored the complete suite.
+- **Threads are safe.** Sixteen threads on the first read receive one object, `dir()`
+  loads nothing, and a missing module keeps its own import error.
+- **No caller changes.** `u` is read 6,346 times through a namespace and 2,405 times by
+  a flat name; `p`, 24,389 and 8,967. The flat names belong to `flext-core`, whose letters
+  stay inherited.
+
 What the numbers say:
 
 - Adding a layer costs 2 to 4 modules instead of tens or hundreds.
@@ -282,6 +323,10 @@ question only for the six flat ones, after slice 2 is measured. The proposed for
 ADR-018 stands until the operator accepts it.
 
 **2.** Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
+Each of the 60 copies becomes `__getattr__ = FlextApiConfig.lazy_global("config")`, with
+one owner of about 17 lines in `FlextSettings`. On a copy of `flext-core` and `flext-api`
+it returned the same instance as `fetch_global()`, 86 of 86 tests passed and Pyrefly had
+no error. AC-10 then reads: no module defines `__getattr__` as a function.
 
 **3.** Confirm the libraries without a consumer, and whether they are archived or frozen.
 

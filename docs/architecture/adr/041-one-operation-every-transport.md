@@ -18,7 +18,7 @@
 [operation transports PRD](../../plans/2026-12-24-operation-transports/plan.md).
 [ADR-019](019-service-contract-ports-operations.md) stays the owner of the service
 contract. Decisions 1 to 6 exist as candidate patches; nothing is integrated. Number 040
-belongs to [pull request 1000](https://github.com/flext-sh/flext/pull/1000).
+belongs to [ADR-040](040-outbound-http-capability-ownership.md).
 
 ## Context
 
@@ -83,13 +83,15 @@ Each row sits in the lowest library that all its users share, as the
 
 ## Options
 
-| Option                                        | Why it is rejected                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| A route builder in each application           | It is what exists: the same wiring written again in every consumer                          |
-| Publish everything that is declared           | It would expose internal operations of an existing consumer                                 |
-| A higher service inherits the lower one       | It would publish every operation of the lower service as its own                            |
-| A gRPC projection                             | No consumer needs operations over gRPC                                                      |
-| A `flext-mcp` package                         | FastMCP already derives the tools; a package would be a second projection                   |
+| Option                                                 | Why it is rejected                                                                                                                |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| A route builder in each application                    | It is what exists: the same wiring written again in every consumer                                                                |
+| Publish everything that is declared                    | It would expose internal operations of an existing consumer                                                                       |
+| A higher service inherits the lower one                | It would publish every operation of the lower service as its own                                                                  |
+| A decorator that builds the request from the signature | The December 2025 `typed_params` study. The request model is what help, schemas and tests read; a generated one is a second owner |
+| `validate_call` or a runtime checker on operations     | It validates the same input twice and hides the model from the catalog                                                            |
+| A gRPC projection                                      | No consumer needs operations over gRPC                                                                                            |
+| A `flext-mcp` package                                  | FastMCP already derives the tools; a package would be a second projection                                                         |
 
 ## Consequences
 
