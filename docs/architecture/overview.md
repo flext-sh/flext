@@ -62,7 +62,7 @@ no logic.
 Today step 2 loads the parts of every layer. The engine of
 [ADR-018](adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
 will load only what is used; its acceptance is in the
-[hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md).
+[hierarchical reuse PRD](../prd/platform/hierarchical-reuse.md).
 
 ## Add something: where it goes
 
@@ -100,8 +100,8 @@ The generator writes the package map, the `c` and `u` aliases and the re-exports
 
 | Topic                                        | Owner                                                                                                                    |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Layers, placement and what each library owns | [Hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md)                                                 |
-| CLI, HTTP and MCP from one operation         | [Operation transports PRD](../plans/2026-12-24-operation-transports/plan.md)                                             |
+| Layers, placement and what each library owns | [Hierarchical reuse PRD](../prd/platform/hierarchical-reuse.md)                                                          |
+| CLI, HTTP and MCP from one operation         | [Operation transports PRD](../prd/platform/operation-transports.md)                                                      |
 | Facades, imports and module budget           | [ADR-028](adr/028-facade-boundary-orchestrators-declarative-enforcement.md)                                              |
 | Generated maps and loading on use            | [ADR-018](adr/018-generator-declarations.md)                                                                             |
 | Ports, services and operations               | [ADR-019](adr/019-service-contract-ports-operations.md)                                                                  |

@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP
-- **Domain:** platform portfolio
+- **Domain:** platform
 - **Related ADRs:** [ADR-009](../../architecture/adr/009-ecosystem-coordination-and-library-evaluation.md)
   (evaluation and extraction gate)
 
@@ -63,15 +63,15 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                                                                     |
-| --------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                            |
-| `flext-plugin`        | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                            |
-| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                     |
-| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                   |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                        |
-| `flext-web`           | `flext-api` and `flext-quality` | retire, unless the HTTP transport of [operation transports](../2026-12-24-operation-transports/plan.md) lands with a real consumer |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                                                            |
+| Library               | Who imports it                  | Proposed state                                                                                                          |
+| --------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                 |
+| `flext-plugin`        | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                 |
+| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                          |
+| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                        |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                             |
+| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1 |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                            |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
 The universal law deletes production code without a consumer, so this document proposes

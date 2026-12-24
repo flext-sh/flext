@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP
-- **Domain:** platform foundation
+- **Domain:** platform
 - **Related ADRs:** [ADR-018](../../architecture/adr/018-generator-declarations.md) (loading
   on use), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (ports), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -53,9 +53,9 @@ everything below it, so each new layer makes every program above slower to start
 - `lazy import` of Python 3.15 (PEP 810): the packages support Python 3.13 only, and a
   lazy base is loaded anyway when the class that inherits it is created.
 - Outbound HTTP and its credentials, required in
-  [outbound HTTP](../2026-12-24-outbound-http/plan.md).
+  [outbound HTTP](outbound-http.md).
 - CLI, HTTP and MCP over one operation, required in
-  [operation transports](../2026-12-24-operation-transports/plan.md).
+  [operation transports](operation-transports.md).
 
 ## Users and use cases
 
@@ -108,20 +108,20 @@ classes on first use is the only authorized one
 and no other form is proposed, prototyped or kept. R-06 to R-09 are its acceptance: until
 they pass, the generator writes no facade for it.
 
-| ID   | Priority | Requirement                                                                                                     | Phase |
-| ---- | -------- | --------------------------------------------------------------------------------------------------------------- | ----- |
-| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers                 | MVP   |
-| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                       | MVP   |
-| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                    | MVP   |
-| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                          | MVP   |
-| R-05 | Must     | `import <package>` loads no part of any letter                                                                  | MVP   |
-| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                     | MVP   |
-| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()`    | MVP   |
-| R-08 | Must     | The answer does not depend on which name was used first                                                         | MVP   |
-| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                         | MVP   |
-| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                         | MVP   |
-| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                            | MVP   |
-| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](../2026-12-24-capability-retirement/plan.md) | MVP   |
+| ID   | Priority | Requirement                                                                                                  | Phase |
+| ---- | -------- | ------------------------------------------------------------------------------------------------------------ | ----- |
+| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers              | MVP   |
+| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                    | MVP   |
+| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                 | MVP   |
+| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                       | MVP   |
+| R-05 | Must     | `import <package>` loads no part of any letter                                                               | MVP   |
+| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                  | MVP   |
+| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()` | MVP   |
+| R-08 | Must     | The answer does not depend on which name was used first                                                      | MVP   |
+| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                      | MVP   |
+| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                      | MVP   |
+| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                         | MVP   |
+| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](capability-retirement.md)                 | MVP   |
 
 ## What each library owns
 
@@ -129,23 +129,23 @@ A library lists its direct parents and adds one subject. What is below arrives b
 inheritance and is never rebuilt. "Nothing found" means that the census of 2026-12-24
 found no second implementation, not that a review closed the question.
 
-| Library                                        | Direct parents                          | Adds                                              | Rebuilds today, to remove                                              |
-| ---------------------------------------------- | --------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
-| `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)                  |
-| `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                          |
-| `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                          |
-| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client            |
-| `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                          |
-| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | no operation consumer (R-12)                                           |
-| `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                           |
-| `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                          |
-| `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                          |
-| `flext-oracle-oic`                             | auth                                    | product endpoints and models                      | token flow of `flext-auth`                                             |
-| `flext-oracle-wms`                             | api                                     | product endpoints and models                      | HTTP client of `flext-api`                                             |
-| `flext-meltano`                                | cli                                     | Singer, Meltano and dbt bases                     | nothing found                                                          |
-| `flext-tap-*`, `flext-target-*`, `flext-dbt-*` | meltano, then the library of the system | one driver: streams and record mapping            | `flext-tap-oracle-oic` rebuilds token, client and pagination           |
-| `flext-infra`, `flext-tests`, `flext-quality`  | cli; `flext-quality` takes web          | generation and gates; test helpers; quality       | tools: never a runtime parent of a library                             |
-| Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](../2026-12-24-operation-transports/plan.md) |
+| Library                                        | Direct parents                          | Adds                                              | Rebuilds today, to remove                                    |
+| ---------------------------------------------- | --------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
+| `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)        |
+| `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                |
+| `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                |
+| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client  |
+| `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
+| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | no operation consumer (R-12)                                 |
+| `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
+| `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                |
+| `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                |
+| `flext-oracle-oic`                             | auth                                    | product endpoints and models                      | token flow of `flext-auth`                                   |
+| `flext-oracle-wms`                             | api                                     | product endpoints and models                      | HTTP client of `flext-api`                                   |
+| `flext-meltano`                                | cli                                     | Singer, Meltano and dbt bases                     | nothing found                                                |
+| `flext-tap-*`, `flext-target-*`, `flext-dbt-*` | meltano, then the library of the system | one driver: streams and record mapping            | `flext-tap-oracle-oic` rebuilds token, client and pagination |
+| `flext-infra`, `flext-tests`, `flext-quality`  | cli; `flext-quality` takes web          | generation and gates; test helpers; quality       | tools: never a runtime parent of a library                   |
+| Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](operation-transports.md)          |
 
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
 parent first and the system parent second in all five letters. `flext-tap-oracle-oic`

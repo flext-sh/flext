@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-06; R-07 to R-10 wait for a named consumer
-- **Domain:** platform foundation
+- **Domain:** platform
 - **Related ADRs:** [ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md)
   (settings lifecycle), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (ports, dispatcher), [ADR-039](../../architecture/adr/039-owned-process-boundary-capability-ladder.md)
@@ -50,8 +50,8 @@ running process has no supported way to read its settings again.
 - A second container, event bus, plugin framework or settings loader.
 - Replacing the code of a running process in production.
 - Choosing a broker, a cluster or a telemetry backend before a consumer needs it.
-- How names load ([hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md)) and how
-  operations reach a user ([operation transports](../2026-12-24-operation-transports/plan.md)).
+- How names load ([hierarchical reuse](hierarchical-reuse.md)) and how
+  operations reach a user ([operation transports](operation-transports.md)).
 
 ## Users and use cases
 
@@ -96,7 +96,7 @@ members and by running the installed packages on Python 3.13.
 
 R-01 is the body of `reset_for_testing` under a public name, with the exception turned
 into a result. The test helper then calls it, so there is still one implementation. R-03
-details R-06 of [service composition](../2026-12-24-service-composition/plan.md): settings
+details R-06 of [service composition](service-composition.md): settings
 arrive as a value, and new settings arrive as a new value.
 
 ## Who owns each capability
@@ -186,11 +186,11 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 1. Accept the public reload as an amendment of ADR-016, which records lifecycle and
    reload as open. Recommendation: accept; it renames behavior that already exists.
 2. Remove the reload pair and the file loader of `flext-plugin`. Whether the package is
-   archived belongs to [capability retirement](../2026-12-24-capability-retirement/plan.md);
+   archived belongs to [capability retirement](capability-retirement.md);
    this one asks only that no method announces a false result.
 3. Accept that telemetry returns over OpenTelemetry, with its first consumer. The registry
    of `flext-observability` leaves with the package, by
-   [capability retirement](../2026-12-24-capability-retirement/plan.md).
+   [capability retirement](capability-retirement.md).
 
 ## Approval
 

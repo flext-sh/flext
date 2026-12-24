@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP, except R-07
-- **Domain:** tooling
+- **Domain:** infra
 - **Related ADRs:** [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md)
   (decision), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
   (rules, codemod and the engine), [ADR-018](../../architecture/adr/018-generator-declarations.md)

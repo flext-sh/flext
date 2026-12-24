@@ -46,11 +46,11 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 ## Without an owning bead yet
 
 - One decision of the
-  [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions):
+  [hierarchical reuse PRD](../prd/platform/hierarchical-reuse.md#open-decisions):
   the inherited hook for settings and config, an amendment of ADR-016. Next: the operator
   answers it (P2). The loading form is decided: the engine of ADR-018, under
   `flext-sfy14.19` (P0).
-- [Runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md): PRD. Next: the
+- [Runtime capabilities](../prd/platform/runtime-capabilities.md): PRD. Next: the
   public settings reload, slice 1, once the operator accepts it in ADR-016 (P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).
