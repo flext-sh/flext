@@ -33,7 +33,7 @@ declarative pilot: **flext-tap-ldap**, landed). Rollout to the remaining
 | `flext-tap-oracle`     | **Not converted**                        | Still has hand-rolled `tap.py` (`:26/:91/:167/:220`) and `streams.py` (`:40/:268`); bypasses the meltano base entirely                                   |
 | `flext-target-oracle`  | **Not converted**                        | 3211 src LOC; Loader pattern, declares no `sink_factory` (the former `create_sink()` stub raising `TypeError` was deleted 2026-10-25)                    |
 | `flext-dbt-*` (all)    | **Not converted**                        | Each pilot re-declares Oracle connection scalars from `settings.DbOracle`                                                                                |
-| `flext-tap-oracle-oic` | **Runtime-broken** (measured 2026-10-24) | Both console scripts exit 1 for any argv: `api.py:29-44` raises `TypeError`, `tap_service_base.py:78` turns it into `SystemExit(1)` (bead `flext-ceqsw`) |
+| `flext-tap-oracle-oic` | **Not converted**; runs again (measured 2026-12-24) | `--help`, `--version` and `--about` exit 0 and discovery lists 5 streams. It still owns its client, credential and pagination; [ADR-040](040-outbound-http-capability-ownership.md#gap-letters-rise-services-do-not) lists them |
 
 **Transport amendment (2026-10-24):** the Singer and dbt adapters are part of the single
 transport contract of ADR-019 Decision 5 and epic `flext-itpd1.11.8`. Measured defects

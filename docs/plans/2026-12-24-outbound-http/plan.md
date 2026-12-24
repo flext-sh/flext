@@ -33,8 +33,9 @@ declared setting.
 ## Non-goals
 
 Retry, circuit breaker, response cache, HTTP/3, GraphQL, WebSocket, runtime OpenAPI
-discovery and a shared paginator. Only `flext-oracle-oic` paginates, so its loop stays
-with it. gRPC and plugin operations have no caller outside their packages.
+discovery and a generic paginator. Only the OIC lineage paginates, by offset, so its loop
+has one owner: `flext-oracle-oic`. gRPC and plugin operations have no caller outside
+their packages.
 
 ## Requirements
 
@@ -50,15 +51,19 @@ with it. gRPC and plugin operations have no caller outside their packages.
 | R-08 | Must     | Ignore environment proxies                                   | an internal consumer                                           |
 | R-09 | Must     | Apply the declared TLS policy                                | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer   |
 | R-10 | Could    | Upload a file as multipart                                   | one internal consumer; open decision in ADR-040                |
+| R-11 | Must     | The HTTP client installs and inherits no HTTP server         | every consumer of `flext-api`                                  |
+| R-12 | Must     | A package reuses the service of the layer below, not a copy  | the OIC and WMS lineages                                       |
 
-The candidate implements R-01 to R-09.
+The candidate implements R-01 to R-09. R-11 and R-12 follow the
+[reuse hierarchy](../../architecture/adr/040-outbound-http-capability-ownership.md#reuse-hierarchy)
+and have no code yet.
 
 ## Consumers in FLEXT
 
 | Member                    | Today                                                                 | Change                                                                                     | Removes                                                   |
 | ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks | Inject `FlextAuthClientCredentials` (`parameters={"audience": …}`); call `FlextApi`     | `authenticator.py` (132 lines), most of `client.py` (171) |
-| `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found | Same credentials, with `scope`; `with FlextApi(...)`; `decode_response`               | The token and client builders of `ext_client.py`          |
+| `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks | Hold a port of the `flext-oracle-oic` record service; keep only streams and mapping     | `authenticator.py` (132 lines), `client.py` (171), the paginator (148) |
+| `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found | `FlextAuthClientCredentials`; `with FlextApi(...)`; `decode_response`; publish the paginated read as one operation | Nine token and client methods of `ext_client.py` (169 lines) |
 | `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator | One domain client over `FlextApi`; a credential port for the Basic header    | `http_client.py`, `auth.py` (110 lines)                   |
 | `flext-quality`           | `requests` in four modules and `aiohttp` in one                       | `FlextApi` and `flext_api.services.FlextApiAsyncClient`                                    | Two HTTP libraries                                        |
 | `flext-target-oracle-oic` | Declares `flext-api` and imports nothing from it                      | Remove the dependency                                                                      | One dependency                                            |
@@ -69,10 +74,17 @@ migration record with its owner.
 
 ## Order
 
-1. `flext-api`, then `flext-auth`: one pull request each.
-2. `flext-tap-oracle-oic`: the smallest consumer and the one with a live defect.
-3. `flext-oracle-oic`, then `flext-oracle-wms`.
-4. Internal consumers and `flext-quality`, one service per pull request.
+The order follows the layers from the bottom, because each step deletes what the next
+one would have copied:
+
+1. `flext-api`, without `flext-web`, and the internal consumer that reads the inherited
+   constant.
+2. `flext-auth`.
+3. `flext-oracle-oic`: adopt the credential and publish the paginated read.
+4. `flext-tap-oracle-oic`: rise to the service of step 3. Until then it keeps a live
+   defect: a client secret with `&`, `%` or `+` is corrupted.
+5. `flext-oracle-wms`: one client.
+6. Internal consumers and `flext-quality`, one service per pull request.
 
 Locks move only through `make upg`, after each owner merges.
 
@@ -85,11 +97,14 @@ Locks move only through `make upg`, after each owner merges.
 | AC-3 | all          | the removed names have zero references in the repository                |
 | AC-4 | goals        | the diff removes more lines than it adds                                |
 | AC-5 | all          | `make check` and `make tests` are green on the merged revision          |
+| AC-6 | R-11         | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api` |
+| AC-7 | R-12         | the token, the client and the pagination of OIC exist in one package each |
 
 ## Assumptions and risks
 
 | Item                                                                       | Response                                                                              |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| The library and the tap ask OIC for a token in two different ways          | Prove one request against a real identity service before deleting the other            |
 | A consumer set `verify_ssl=False` while the setting had no effect          | Read each value before the upgrade; the setting now disables verification             |
 | An older consumer lock cannot import the current `flext-api`               | Move that lock first; the failure exists on the tip, without this change               |
 | The candidate was verified with each repository's locked tools, not `make` | Run the Make verbs on the host before the merge                                       |
