@@ -3,6 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Date:** 2026-12-24
+- **Domain:** platform
 - **Scope:** XDG directories, configuration layers, `${NAME}` placeholders and their
   enforcement, in four repositories
 - **Governing ADRs:**
@@ -26,9 +27,9 @@
 
 <!-- TOC END -->
 
-This page is the only home of what the four PRDs share: their order, the measured state
-of the code and the reuse matrix. Each PRD owns its requirements, and each ADR owns its
-decision. Neither is restated here.
+This page is not a PRD. It is the only home of what the four PRDs share: their order,
+the measured state of the code and the reuse matrix. Each PRD owns its requirements, and
+each ADR owns its decision. Neither is restated here.
 
 ## PRD set
 
@@ -56,15 +57,15 @@ Lowest layer first. The implementation order follows the table.
 
 Records of other owners that touch the same code:
 
-- [Hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md) owns the placement
-  rule, what each library owns, the loading form still open and every module count.
-- [Service composition](../2026-12-24-service-composition/plan.md) owns how a service
-  receives its settings.
-- [Runtime capabilities](../2026-12-24-runtime-capabilities/plan.md) owns reading the
-  settings of a running process again.
-- [Outbound HTTP](../2026-12-24-outbound-http/plan.md) owns HTTP and its credentials.
-- [flext-infra with less code](../2026-12-24-infra-least-code/plan.md) owns where a new
-  law is written.
+- [Hierarchical reuse](hierarchical-reuse.md) owns the placement rule, what each library
+  owns and every module count.
+- [Service composition](service-composition.md) owns how a service receives its
+  settings.
+- [Runtime capabilities](runtime-capabilities.md) owns reading the settings of a running
+  process again.
+- [Outbound HTTP](outbound-http.md) owns HTTP and its credentials.
+- [flext-infra with less code](../infra/infra-least-code.md) owns where a new law is
+  written.
 - [AI Hub: FLEXT reuse](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/prd/flext-reuse.md)
   owns HTTP, locks, processes and MCP in AI Hub (private repository).
 
