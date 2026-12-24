@@ -1,4 +1,4 @@
-# @flext-generated: continuous
+# @flext-generated: merge
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
@@ -39,7 +39,7 @@ license = "MIT"
 name = "flext"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-version = "0.12.10"
+version = "0.12.11"
 
 [[project.authors]]
 email = "team@flext.sh"
@@ -257,7 +257,6 @@ project-excludes = [
   "**/.omo/**",
   "**/.opencode/**",
   "**/.pylance_cache/**",
-  "**/.pyrefly_cache/**",
   "**/.pytest_cache/**",
   "**/.reports/**",
   "**/.ruff_cache/**",
@@ -280,6 +279,7 @@ project-excludes = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -452,7 +452,6 @@ extend-exclude = [
   "**/.omo/**",
   "**/.opencode/**",
   "**/.pylance_cache/**",
-  "**/.pyrefly_cache/**",
   "**/.pytest_cache/**",
   "**/.reports/**",
   "**/.ruff_cache/**",
@@ -475,6 +474,7 @@ extend-exclude = [
   "**/incoming/**",
   "**/legado/**",
   "**/node_modules/**",
+  "**/ragops-demo/**",
   "**/reports/**",
   "**/site-packages/**",
   "**/site/**",
@@ -626,7 +626,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@c053608e9348260a8ec9005cb50e5f6aeee7e9eb",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@8de14ffe4873b407a7ce29be789c03a7d7ff50aa",
   "flext-api",
   "flext-auth",
   "flext-ldif",

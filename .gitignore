@@ -1,3 +1,4 @@
+# @flext-generated: merge
 # BLOCK EVERYTHING BY DEFAULT
 /*
 /*/
@@ -112,6 +113,7 @@ scripts/*.md
 .harnesskit/
 .trigger-tree/
 .crewmarshal/
+.cto-toolkit/
 .forge/
 .githubclip/
 .hordev/
@@ -387,6 +389,7 @@ __pyrefly_virtual__/
 .omo/
 .pylance_cache/
 .pytest_cache/
+ragops-demo/
 .ropeproject/
 .ruff_cache/
 .scope/
@@ -407,7 +410,6 @@ node_modules/
 typings/
 site/
 target/
-.pyrefly_cache/
 .tox/
 venv/
 .sync.lock
@@ -514,3 +516,6 @@ CLAUDE.local.md
 !/flext-tests/**
 !/flext-web/
 !/flext-web/**
+
+# RUNTIME: local projections (derived)
+/.envrc.local

@@ -28,9 +28,19 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 - `flext-sfy14` (P0, bug) - Lazy import campaign for flext-core, flext-cli, flext-infra,
   flext-tests and ai-hub (operator, 2026-12-22). Measured at the tip on 2026-12-22:
   `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, against a budget of
-  fewer than 100. Order: the codemod first, fast and complete; then the gate; then one
-  project per PR; then `make gen` and the commit-stage gate; then every other project.
-  Manual edits only where the codemod refuses. Next: `flext-sfy14.1`.
+  fewer than 100. Measured on 2026-12-23 with core, cli and infra at their tips:
+  `ai-hub --help` loads 3,875 modules and takes 11 s of CPU. Order: (1) the codemod no
+  longer stops on ai-hub (`flext-qq72t`); (2) the engine of
+  [ADR-018](../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
+  passes its acceptance (`flext-sfy14.19`) and the generator writes the facades for it
+  (`flext-sfy14.10`); (3) flext-core, flext-cli and flext-infra receive facades and
+  strict imports in one change each, the import gate with flext-infra
+  (`flext-sfy14.20`); (4) ai-hub loads each service on use; (5) every other project.
+  Changing only the import form makes a facade heavier (`flext_cli.u`: 1,030 to 1,888
+  modules), so it never lands without the facades.
+  Manual edits only where the codemod refuses, never in facades, their MRO or their
+  declarations (ADR-028 Decision 10). Every codemod run or adjustment is
+  piloted and validated first in the outermost projects. Next: `flext-qq72t`.
 - `flext-7a8hs` (P1, epic) - Per-tree attestation receipt for check and tests. Remains:
   `make verify-attestation` against signed tags and PR CI reading it. Next: implement the
   receipt verifier (ADR-037, ADR-038 §7).

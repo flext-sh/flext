@@ -2,24 +2,29 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-<!-- Revision 2026-12-14.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
-    - [Production usage and method visibility](#production-usage-and-method-visibility)
-    - [Derivation caches](#derivation-caches)
+  - [Production usage and method visibility](#production-usage-and-method-visibility)
+  - [Derivation caches](#derivation-caches)
 - [ast-grep rules](#ast-grep-rules)
-    - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
-    - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
-    - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
-    - [One rule per law](#one-rule-per-law)
+  - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
+  - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
+  - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
+  - [One rule per law](#one-rule-per-law)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
 
 <!-- TOC END -->
+
+Every rule in this guide, in every form (Rope, text, callback, rename, move and
+generation), is under the absolute codemod law of
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Where this guide says less, that decision wins.
 
 FLEXT applies structural migrations through the codemod engine that flext-infra owns.
 The provider-neutral authoring procedure (one law per rule, generalization, exactness,
@@ -229,10 +234,10 @@ repository. The workspace coordinator visits repositories in dependency order in
 process, and each stage scans only its repository's owned sources. `ast-grep scan -c`
 on the staged provider reproduces the run.
 
-| Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                        |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Codemod native utilities](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_codemod/native_utilities.py) |
-| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | The authored catalog is the single rule owner; repository plans bind computed facts to it.                                                  |
+| Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Workspace snapshot owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/workspace_snapshot.py)                |
+| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | The authored catalog is the single rule owner; repository plans bind computed facts to it.                                                          |
 
 Every finding is the native match; no Python admission runs after the scan. A
 project fact a catalog rule needs is a computed fact utility (`own-package`,
@@ -321,8 +326,10 @@ canonical cure, applied at the origin and never by suppression or rule change
   arithmetic instead of asserting or casting.
 
 The railway-result and rewire-test-assert families above remain the model for
-turning each cure into one generalized, budgeted rule once the census reaches
-zero; detection-only candidates first, with `expected` receipts.
+turning each cure into one generalized, budgeted rule with `expected` receipts;
+detection, repair and commit gate are delivered together
+([ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+items 4 and 6).
 
 The universal `railroad-result.yml` rule family implements Railway-Oriented
 Programming (ROP) normalization over `FlextResult` (`r`): terminal `if res.failure:
@@ -451,8 +458,9 @@ library-named exports to capability names follows ADR-028 Decision 15.
 pipeline with one rule set. Each law is owned by exactly one stage or generalized rule,
 perfected with fixtures and the native test, and applied through the pipeline;
 duplicates are exterminated. `--laws <set>` diagnoses or repairs one law; the import law
-always runs. Violating sources are never edited by hand. The law sets below are tracked
-under bead `flext-brr3y`:
+always runs. Violating sources are never edited by hand, except a site no rule can
+express ([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+The law sets below are tracked under bead `flext-brr3y`:
 
 | Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
@@ -481,7 +489,10 @@ under bead `flext-brr3y`:
   facade exports, the import law). It never ships one clone per member.
 - **Retired migrations leave.** A one-shot migration rule (`retire-*`,
   `rewire-*`, `remove-*`, `rename-*`) whose fleet census is zero is deleted with
-  its test and snapshot.
+  its test and snapshot. The name does not decide it: a rule that forbids a form
+  stays whatever the census
+  ([ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
+  item 1).
 - **Executed rules are a gate metric.** The number of rules a `make mod` run
   executes per project is reported from `mod-findings.json` (`totals_by_rule`).
   Its budget is a typed configuration key, never a number in code.
@@ -635,13 +646,11 @@ the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
 
-The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
-also expects different lazy and eager event sequences for the original assertion
-and the rewritten call. Python evaluates an
+Python evaluates an
 [assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
 only after its condition fails; a call argument is evaluated before the call.
-A test that accepts both traces does not prove unchanged behavior. The runtime
-counterexample must compare each admitted form against the same intended
+A test that accepts both evaluation orders does not prove unchanged behavior. The
+runtime counterexample must compare each admitted form against the same intended
 observable contract, including the successful path where the message is unused.
 
 The correction belongs to the existing admission and rewrite owner. Preserve the
@@ -649,7 +658,7 @@ required evaluation or establish and test the precise preconditions for an
 equivalent emitted form. Until then, retain the source and report the unproved
 precondition through the existing receipt. This qualification does not disable
 the mandatory unsafe-fix channel or change rule severity, scope or `unfixable`
-policy. The cited source and fixture establish a qualification gap; the complete
+policy. The cited source establishes a qualification gap; the complete
 native transformation pipeline was not executed in this documentation review.
 
 Classify a finding against its actual law: language/type requirement, accepted FLEXT

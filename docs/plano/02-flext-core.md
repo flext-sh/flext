@@ -19,7 +19,8 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
   [01 flext-infra](01-flext-infra.md#items). Remains here: the flext-core facades
   within the module budget of
   [ADR-028 R6](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
-  Next: the codemod slice, `flext-sfy14.1`.
+  Next: the engine, `flext-sfy14.19`: with a part not loaded yet, `super()`,
+  `__init__` and the special methods must behave as in the native inheritance.
 - `flext-b4gw3` (P1, epic) - Tool data lives once at each tool's native default and the
   venv syncs in place. Remains: the plan's open slices. Next: land the next slice.
 - `flext-pipol` (P1, epic) - Lazy initialization without pre-discovery. Remains: removal

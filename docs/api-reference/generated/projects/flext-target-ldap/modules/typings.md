@@ -1,10 +1,10 @@
 # flext_target_ldap.typings
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_target_ldap.typings
 

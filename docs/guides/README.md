@@ -5,10 +5,10 @@
 <!-- TOC START -->
 
 - [Canonical Guides](#canonical-guides)
-    - [Onboarding & Getting Started](#onboarding-getting-started)
-    - [Daily Workflow & Make Lifecycle](#daily-workflow-make-lifecycle)
-    - [Framework & Library Usage](#framework-library-usage)
-    - [Refactoring, Automation & Migration](#refactoring-automation-migration)
+  - [Onboarding & Getting Started](#onboarding-getting-started)
+  - [Daily Workflow & Make Lifecycle](#daily-workflow-make-lifecycle)
+  - [Framework & Library Usage](#framework-library-usage)
+  - [Refactoring, Automation & Migration](#refactoring-automation-migration)
 - [Scope](#scope)
 
 <!-- TOC END -->
@@ -39,7 +39,7 @@ shared owner rather than copying engineering law into each package.
   covers the root performance review, reusable services and rollout criteria.
 - [Development](development.md) — day-to-day coding workflow, facade MRO
   (`c -> t -> p -> m -> u`), and code generation.
-- [Configuration](configuration.md) — layer-0 `FlextSettings`, YAML configuration
+- [Configuration](configuration.md) — layer-0 `FlextSettings`, YAML/TOML configuration
   layers, and environment precedence (`ADR-024`).
 - [Testing](testing.md) — incremental and full Testmon suite execution,
   `flext-tests` factories, and real-consumer validation (`ADR-029`).

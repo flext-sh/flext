@@ -8,15 +8,16 @@
 - [Connect configuration to domain models](#connect-configuration-to-domain-models)
 - [Public exports manifest](#public-exports-manifest)
 - [Documentation configuration](#documentation-configuration)
-    - [Build API documentation with ProperDocs and mkdocstrings](#build-api-documentation-with-properdocs-and-mkdocstrings)
+  - [Build API documentation with ProperDocs and mkdocstrings](#build-api-documentation-with-properdocs-and-mkdocstrings)
 - [Apply and validate](#apply-and-validate)
 - [Related guides](#related-guides)
 
 <!-- TOC END -->
 
-Configuration has one writable authority. Prefer typed `config/*.yaml` and settings; use
-`pyproject.toml` only for package and tool metadata that it owns. Derived files are
-generated projections.
+Configuration has one writable authority. Prefer typed `config/` files (YAML or TOML,
+[ADR-005](../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md))
+and settings; use `pyproject.toml` only for package and tool metadata that it owns.
+Derived files are generated projections.
 
 ## Ownership order
 
