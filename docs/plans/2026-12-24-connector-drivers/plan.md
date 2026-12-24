@@ -76,8 +76,11 @@ sent again what was already sent, because the shared base ignored the saved posi
 - No package calls the standard tests of `singer_sdk`.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
 - In a trial with five records and the saved position on the fourth, the base sent five
-  again. With [the correction](https://github.com/flext-sh/flext-meltano/pull/234) it
-  sends two: the record at the position and the next one.
+  again, also through the real command line. With
+  [the correction](https://github.com/flext-sh/flext-meltano/pull/234) it sends two: the
+  record at the position and the next one. Without a saved position it sends the five.
+- `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
+  everything and discards; R-06 gives the value to the source.
 - No application of the census of 2026-12-24 imports one of these connectors.
 
 ## Requirements
