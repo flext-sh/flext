@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-05; R-06 to R-08 follow
+- **Target phase:** MVP is R-01 to R-05 and R-09; R-06 to R-08 follow
 - **Domain:** data integration
 - **Related ADRs:** [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md)
   (thin drivers), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -34,8 +34,8 @@
 
 Fourteen Singer and dbt packages should declare only their own system and take the
 mechanics from `flext-meltano`. One of them does. The others still carry their own
-command line, reading or loading, and an incremental run can send again what was already
-sent, because the shared base does not start from the saved position.
+command line, reading or loading. Until the correction of slice 1, an incremental run also
+sent again what was already sent, because the shared base ignored the saved position.
 
 ## Goals
 
@@ -67,17 +67,20 @@ sent, because the shared base does not start from the saved position.
 
 ## Current state, measured
 
+- The fourteen packages have 30,047 physical lines in `src/`: 9,610 in the five taps,
+  10,952 in the five targets and 9,485 in the four dbt packages.
 - `flext-tap-ldap` is the pilot: 3,276 lines became 914 (ADR-006).
-- `flext-tap-oracle` and `flext-target-oracle` do not use the base;
-  `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
+- `flext-tap-oracle` reads the whole table. `flext-target-oracle` alone has 4,010 lines
+  and its own loader. Both inherit the base and bypass it.
+- `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
 - No package calls the standard tests of `singer_sdk`.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
 - In a trial with five records and the saved position on the fourth, the base sent five
-  again. A candidate correction sent two, and is not integrated. Repeated through the
-  real command line at the tip: five with the saved position; two when the base passes
-  the start value of the SDK in the fetch request; five without a saved position.
-- `m.Meltano.FetchRequest` has no field for that start value, and `get_records` discards
-  the context that the SDK gives it.
+  again, also through the real command line. With
+  [the correction](https://github.com/flext-sh/flext-meltano/pull/234) it sends two: the
+  record at the position and the next one. Without a saved position it sends the five.
+- `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
+  everything and discards; R-06 gives the value to the source.
 - No application of the census of 2026-12-24 imports one of these connectors.
 
 ## Requirements
@@ -89,6 +92,7 @@ sent, because the shared base does not start from the saved position.
 | R-03 | Must     | Access to the system comes from its library, such as `flext-db-oracle`                   | MVP    |
 | R-04 | Must     | `flext-tests` exposes the standard tests of the SDK through one declaration              | MVP    |
 | R-05 | Must     | Conversion begins with the connector that has a real user                                | MVP    |
+| R-09 | Must     | The library of the system publishes what a connector needs before the connector drops it | MVP    |
 | R-06 | Should   | The saved position reaches the source as a filter, instead of reading all and discarding | Future |
 | R-07 | Should   | Run, state and test of a pipeline are typed operations                                   | Future |
 | R-08 | Should   | A transformation is a dbt project with models and SQL tests, without Python              | Future |
@@ -104,21 +108,23 @@ sent, because the shared base does not start from the saved position.
 
 ## Acceptance criteria
 
-| ID    | Requirement | Pass condition                                                               |
-| ----- | ----------- | ---------------------------------------------------------------------------- |
-| AC-01 | R-01        | A second run on unchanged data sends no record older than the saved position |
-| AC-02 | R-02        | A converted driver defines no command, state handling or exit status         |
-| AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target       |
-| AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs    |
-| AC-05 | R-06        | The query sent to the source contains the saved position                     |
-| AC-06 | all         | `make check` and `make tests` pass on the merged revision                    |
+| ID    | Requirement | Pass condition                                                                                                |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| AC-01 | R-01        | With a date-time or numeric key, a second run on unchanged data sends no record older than the saved position |
+| AC-02 | R-02        | A converted driver defines no command, state handling or exit status                                          |
+| AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target                                        |
+| AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs                                     |
+| AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent                                               |
+| AC-08 | R-09        | The connector and the library of its system, together, lose lines                                             |
+| AC-05 | R-06        | The query sent to the source contains the saved position                                                      |
+| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                     |
 
 ## Success metrics
 
-| Metric                                        | Today | Target | Measurement method      | Review point        |
-| --------------------------------------------- | ----: | -----: | ----------------------- | ------------------- |
-| Connectors that run the SDK standard tests    |     0 |     10 | census of the tests     | delivery of slice 4 |
-| Repeated records in the five-record trial     |     3 |      0 | the regression test     | delivery of slice 1 |
+| Metric                                     |               Today | Target | Measurement method  | Review point        |
+| ------------------------------------------ | ------------------: | -----: | ------------------- | ------------------- |
+| Connectors that run the SDK standard tests |                   0 |     10 | census of the tests | delivery of slice 4 |
+| Repeated records in the five-record trial  | 0; 3 before slice 1 |      0 | the regression test | delivery of slice 1 |
 
 The provider may resend the record at the saved position, because the comparison is
 inclusive; that one is not counted as repeated.
@@ -142,13 +148,13 @@ flowchart LR
 
 ## Delivery order
 
-| Slice | Delivers                                                     | Requirements | Depends on    |
-| ----- | ------------------------------------------------------------ | ------------ | ------------- |
-| 1     | The base starts from the saved position                      | R-01         | none          |
-| 2     | Standard tests in `flext-tests`                              | R-04         | none          |
-| 3     | The first connector with a real user                         | R-02, R-03   | decision 1    |
-| 4     | The others, one per delivery                                 | R-02, R-05   | slice 3       |
-| 5     | The filter at the source and the pipeline operations         | R-06, R-07   | slice 3       |
+| Slice | Delivers                                                                                                         | Requirements     | Depends on |
+| ----- | ---------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
+| 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234)) | R-01             | none       |
+| 2     | Standard tests in `flext-tests`                                                                                  | R-04             | none       |
+| 3     | The first connector with a real user                                                                             | R-02, R-03, R-09 | decision 1 |
+| 4     | The others, one per delivery                                                                                     | R-02, R-05       | slice 3    |
+| 5     | The filter at the source and the pipeline operations                                                             | R-06, R-07       | slice 3    |
 
 ## Assumptions and risks
 
@@ -163,6 +169,12 @@ flowchart LR
 1. Where do the connectors run today? The answer sets the order; no user at all moves
    them to [capability retirement](../2026-12-24-capability-retirement/plan.md).
 2. Accept the filter at the source as an amendment of ADR-006.
+3. Accept two rules in ADR-006. They apply only after the operator accepts the text:
+   - "The declarative tap base honors state: it leaves out only the records that surely
+     precede the saved position. A driver declares its replication key and never reads or
+     writes state."
+   - "Every tap and target runs the standard tests of `singer_sdk` through one shared
+     declaration, plus one incremental case: run, save the state, run again."
 
 ## Approval
 

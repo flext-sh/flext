@@ -150,6 +150,11 @@ A connector has two parents. Native C3 order resolves the diamond, with the mech
 parent first and the system parent second in all five letters. `flext-tap-oracle-oic`
 inverts that order in `u`.
 
+Loading by namespace was tried with two parents, on a copy of `flext-tap-ldap`: its six
+tests gave the same result, and the letter kept both namespaces. Its `m` fell from 1,179
+to 397 modules. Its `u` fell only from 1,314 to 909, because `flext-ldif` lists flat
+parts.
+
 ## What every library contains
 
 A new library, or a new capability in an existing one, writes only the author rows.
