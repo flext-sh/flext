@@ -74,8 +74,8 @@ Imports in the source of the 31 members, the aggregator and five applications, o
 | Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                                                            |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
-The universal law deletes production code without a consumer, so this document proposes no
-state in between.
+The universal law deletes production code without a consumer, so this document proposes
+no state in between.
 
 ## Requirements
 
