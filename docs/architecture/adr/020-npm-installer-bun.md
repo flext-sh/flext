@@ -17,7 +17,7 @@
   environment, and the user-global Mise registry (ai-hub ADR-0037).
 - **Decides:** `npm.package_manager = "bun"` fleet-wide; the embedded aube
   no longer installs npm tools.
-- **Relates to:** ADR-005 (SSOT), ADR-010 (standardization), ai-hub
+- **Complements:** ADR-005 (SSOT), ADR-010 (standardization), ai-hub
   ADR-0037 (user registry).
 
 ## Decision

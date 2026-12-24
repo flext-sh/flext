@@ -5,7 +5,7 @@
 - **Date:** 2026-12-24
 - **Domain:** platform
 - **Scope:** XDG directories, configuration layers, `${NAME}` placeholders and their
-  enforcement, in four repositories
+  enforcement, in three repositories
 - **Governing ADRs:**
   [ADR-005](../../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md),
   [ADR-010](../../architecture/adr/010-unified-project-standardization-via-codegen.md),
@@ -21,26 +21,25 @@
   - [flext-core](#flext-core)
   - [flext-cli](#flext-cli)
   - [flext-infra](#flext-infra)
-  - [AI Hub](#ai-hub)
 - [Reuse matrix](#reuse-matrix)
 - [Why each piece sits where it does](#why-each-piece-sits-where-it-does)
 
 <!-- TOC END -->
 
-This page is not a PRD. It is the only home of what the four PRDs share: their order,
+This page is not a PRD. It is the only home of what the three PRDs share: their order,
 the measured state of the code and the reuse matrix. Each PRD owns its requirements, and
 each ADR owns its decision. Neither is restated here.
 
 ## PRD set
 
-Lowest layer first. The implementation order follows the table.
+Lowest layer first. The implementation order follows the table. The first consumer
+starts after them: it deletes what it derives today and keeps declarations only.
 
 | Order | Repository             | PRD                                                                                                                                       | Scope                                                                                 |
 | ----- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 1     | `flext-sh/flext-core`  | [Runtime directories and config ingress](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/prd/runtime-dirs-config-settings.md) | XDG directories, config layers, `${NAME}` expansion at load, config/settings contract |
 | 2     | `flext-sh/flext-cli`   | [Deferred placeholder binding](https://github.com/flext-sh/flext-cli/blob/0.12.0-dev/docs/prd/deferred-binding.md)                        | Binding of verbatim values to a chosen home; portability check                        |
 | 3     | `flext-sh/flext-infra` | [Gates that enforce hierarchical reuse](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/prd/hierarchy-enforcement.md)        | Generated facades, upstream-ownership, unused-parent and budget gates                 |
-| 4     | `datacosmos-br/ai-hub` | [Declare-only runtime configuration](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/prd/declare-only-runtime-config.md)            | First consumer: delete the re-derivations, keep declarations                          |
 
 ## Decisions this set depends on
 
@@ -66,8 +65,6 @@ Records of other owners that touch the same code:
 - [Outbound HTTP](outbound-http.md) owns HTTP and its credentials.
 - [flext-infra with less code](../infra/infra-least-code.md) owns where a new law is
   written.
-- [AI Hub: FLEXT reuse](https://github.com/datacosmos-br/ai-hub/blob/dev/docs/prd/flext-reuse.md)
-  owns HTTP, locks, processes and MCP in AI Hub (private repository).
 
 ## Current state, verified
 
@@ -111,25 +108,19 @@ The first slice of its PRD is integrated
 | The fresh-import gate measures the package only, with a limit of 400 modules               | `fresh_import_max_modules` in `src/flext_infra/config/codegen.yaml`                                                                         |
 | Four flext-infra modules already hold `Path.home()` or the literal name of an XDG variable | `workspace/setup_integration.py`, `_utilities/base.py`, `_utilities/gate_admission.py` and `_constants/config.py`, under `src/flext_infra/` |
 
-### AI Hub
-
-AI Hub is the first consumer. It derives the user roots, the placeholder expansion, the
-overlay layers and the binding to another home by itself. The measured list, module by
-module, is in the current state of its own PRD, which is in a private repository.
-
 ## Reuse matrix
 
-| Capability                                                            | Owner                             | How a consumer gets it | Copies to delete                             |
-| --------------------------------------------------------------------- | --------------------------------- | ---------------------- | -------------------------------------------- |
-| User directories                                                      | flext-core `FlextSettings`        | inherited fields       | root chains of the AI Hub settings           |
-| System directories                                                    | flext-core `FlextSettings`        | inherited fields       | none                                         |
-| `home`, `directories_for(home)`; `bin_dir` if the operator accepts it | flext-core `FlextSettings`        | inherited              | home and `~/.local/bin` paths of AI Hub      |
-| Names of the XDG variables and placeholder grammar                    | flext-core `c` (new)              | the consumer's own `c` | constants of AI Hub                          |
-| Layers: packaged, system, user, override                              | flext-core `FlextConfig`          | subclass               | overlay source of AI Hub                     |
-| `${NAME}` at load, with a closed table                                | flext-core `FlextConfig` (new)    | class declarations     | expansion engine and table of AI Hub         |
-| Binding to a chosen home and portability check                        | flext-cli `u.Cli` (new)           | the consumer's own `u` | path binding and portability check of AI Hub |
-| Template rendering                                                    | flext-cli `u.Cli.template_render` | the consumer's own `u` | none                                         |
-| Ownership and budget gates                                            | flext-infra (new)                 | `make check`           | local gates                                  |
+| Capability                                                            | Owner                             | How a consumer gets it |
+| --------------------------------------------------------------------- | --------------------------------- | ---------------------- |
+| User directories                                                      | flext-core `FlextSettings`        | inherited fields       |
+| System directories                                                    | flext-core `FlextSettings`        | inherited fields       |
+| `home`, `directories_for(home)`; `bin_dir` if the operator accepts it | flext-core `FlextSettings`        | inherited              |
+| Names of the XDG variables and placeholder grammar                    | flext-core `c` (new)              | the consumer's own `c` |
+| Layers: packaged, system, user, override                              | flext-core `FlextConfig`          | subclass               |
+| `${NAME}` at load, with a closed table                                | flext-core `FlextConfig` (new)    | class declarations     |
+| Binding to a chosen home and portability check                        | flext-cli `u.Cli` (new)           | the consumer's own `u` |
+| Template rendering                                                    | flext-cli `u.Cli.template_render` | the consumer's own `u` |
+| Ownership and budget gates                                            | flext-infra (new)                 | `make check`           |
 
 Loading on use belongs to ADR-018, and outbound HTTP to ADR-040.
 
@@ -141,4 +132,4 @@ Loading on use belongs to ADR-018, and outbound HTTP to ADR-040.
 3. Binding to another home is template and output behavior, which ADR-005 §2 gives to
    flext-cli.
 4. Enforcement is configuration data of flext-infra, by ADR-005 §6.
-5. AI Hub keeps declarations only.
+5. A consumer keeps declarations only.

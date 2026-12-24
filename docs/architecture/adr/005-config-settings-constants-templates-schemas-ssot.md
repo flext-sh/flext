@@ -299,7 +299,7 @@ Across packages:
   owns ALL static enforcement rules as config data (§6).
 
 Consumers use only `u.Cli.config_load`, `u.Cli.config_load_dir`,
-`u.Cli.yaml_validate_schema`, and `u.Cli.render_template` for the corresponding
+`u.Cli.yaml_validate_schema`, and `u.Cli.template_render` for the corresponding
 operations. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or Click implementations in
 `flext-infra` are invalid.
 
