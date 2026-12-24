@@ -13,7 +13,11 @@
     MCP sobre uma operação;
   - [composição de serviços](../2026-12-24-service-composition/plan.md): portas
     declaradas no serviço, fim da instância global de fachada, settings recebidos;
-  - HTTP de saída: ADR-040 e PRD proposto na [flext #1000](https://github.com/flext-sh/flext/pull/1000).
+  - [HTTP de saída](../2026-12-24-outbound-http/plan.md) e a
+    [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), aceita em
+    24/12 (flext #1000);
+  - [flext-infra com menos código](../2026-12-24-infra-least-code/plan.md) e
+    [aposentadoria de capacidades](../2026-12-24-capability-retirement/plan.md).
 - **ADRs relacionadas:** [ADR-015 R1](../../architecture/adr/015-consumer-consumption-law.md#r1--facade-only-import-grammar),
   [ADR-019 Decisão 2](../../architecture/adr/019-service-contract-ports-operations.md#decision),
   [ADR-028 Decisões 10 e 21](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -220,9 +224,9 @@ vale a evidência.
 
 | Tema                        | O que os estudos diziam                      | Evidência                                                                                 | Decisão                                       |
 | --------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Números de ADR              | Quatro decisões diferentes com o número 040  | ADR-040 é a de HTTP (flext #1000); ADR-041 é a de transportes de operação, na ponta       | Sem número novo aqui                          |
+| Números de ADR              | Quatro decisões diferentes com o número 040  | ADR-040 é a de HTTP, aceita (flext #1000); ADR-041 é a de transportes de operação         | Sem número novo aqui                          |
 | `flext-api` sem `flext-web` | Um estudo dava a troca como feita            | A ponta ainda depende de `flext-web` (`flext-api/pyproject.toml:25`)                      | Pendente; PRD de reuso hierárquico, fatia 5   |
-| gRPC e plugin               | "Arquivar" e "congelar"                      | ADR-040 proposta mantém e corrige; PRD de reuso hierárquico, decisão 3                    | Decisão do operador                           |
+| gRPC e plugin               | "Arquivar" e "congelar"                      | PRD de aposentadoria de capacidades: censo no dia e aprovação por biblioteca              | Dono: aquele PRD                              |
 | `make gen`                  | "Aposentado" (19/12) e "público" (22/12)     | Nota de 22/12 no topo da ADR-028                                                          | Público                                       |
 | Tamanho do `flext-infra`    | 212.730 e 293.464 linhas                     | 258.879 linhas não vazias de Python em `src`, revisão `59d3b6e4d5`                        | Métodos diferentes; cada censo cita o seu     |
 | Código copiado              | "Quase nenhum" e "60 cópias"                 | Cópia textual é rara; a repetição é de capacidade e do hook de `settings` e `config`      | As duas valem, em granularidades diferentes   |
@@ -252,12 +256,12 @@ vale a evidência.
   [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md),
   [ADR-029](../../architecture/adr/029-always-working-one-complete-cycle.md),
   [padrão de consumo R1](../../standards/consumption-law.md#r1--facade-only-import-grammar-consumer-legality).
-- PRs: [flext #1000](https://github.com/flext-sh/flext/pull/1000) (ADR-040, aberta),
+- PRs: [flext #1000](https://github.com/flext-sh/flext/pull/1000) (ADR-040, integrada),
   [flext-api #265](https://github.com/flext-sh/flext-api/pull/265) (integrada em `3db9c909`).
 - Regra de import: `flext-infra`
   [`d7f5598756`](https://github.com/flext-sh/flext-infra/commit/d7f5598756d31dcb320525210ee15927419c44dd)
   e [`65c97e57d5`](https://github.com/flext-sh/flext-infra/commit/65c97e57d5) (`flext-qq72t`).
-- Revisões lidas: `flext` `263b697cb`, `flext-core` `43f3e36c52`, `flext-api`
+- Revisões lidas: `flext` `45cc2504e`, `flext-core` `43f3e36c52`, `flext-api`
   `3db9c909`, `flext-infra` `59d3b6e4d5`.
 - Estudos de 24/12/2026 que este PRD e os das bibliotecas substituem: "Plataforma FLEXT:
   reuso máximo, código mínimo", "flext-infra: menos código, mais reuso", "FLEXT: máximo
