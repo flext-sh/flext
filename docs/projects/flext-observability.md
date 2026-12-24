@@ -37,7 +37,7 @@ railway-oriented services, decorators, and instrumentation helpers.
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-observability
+pip install flext-observability
 ```
 
 ```python

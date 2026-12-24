@@ -29,10 +29,10 @@ the facts that land on flext-side surfaces; do not duplicate the full campaign h
   par-backend: `_assigned` rebinding, `header_end`, `import_layouts`,
   `string_mapping_arguments`, `move.py` — required by flext-infra HEAD; rollback is
   impossible). Rope suite 247/247 in both states.
-- **Operator decrees recorded as rules**: `~/agents/rules/ethics/no-preexisting-debt.md`
-  (no preexisting failure; `--no-verify` banned; fix-forward); budget/deadline/flock and
-  profiling-through-declared-binding were already owned by
-  `~/agents/rules/workflow/canonical-commands.md` and `gate-budget.md`.
+- **Operator decrees recorded as rules**: the no-preexisting-debt rule of the operator's
+  governance catalog (no preexisting failure; `--no-verify` banned; fix-forward);
+  budget/deadline/flock and profiling-through-declared-binding were already owned by
+  the catalog's canonical-commands and gate-budget rules.
 
 ## In flight (flext-infra tree, commit blocked by the lane's 117 lint findings)
 

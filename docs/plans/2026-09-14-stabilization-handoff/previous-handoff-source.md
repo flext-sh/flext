@@ -30,8 +30,8 @@ Publicação atual é WIP; green/green não foi alcançado.
 
 Pausado pelo operador em 2026-09-14 ~17:45Z. Plano aprovado (SSOT de escopo e decisões):
 `~/.claude/plans/happy-puzzling-flask.md`. Épico `flext-itpd1`, bead ativa
-`flext-itpd1.1` (notas completas com todos os SHAs). Pacote ai-hub:
-`~/.claude/plans/ai-hub-envrc-agent-hooks.md`.
+`flext-itpd1.1` (notas completas com todos os SHAs). Pacote do host runner: seu plano
+local de hooks de agente.
 
 ## Como retomar
 
@@ -47,7 +47,7 @@ Pausado pelo operador em 2026-09-14 ~17:45Z. Plano aprovado (SSOT de escopo e de
 - Executar o plano até o fim; validar cada ação antes de declarar pronto.
 - Sempre: fix-forward/adopt, PRs propagados à integração `0.12.0-dev` (merge commit
   autorizado), propagar a `~/flext`, beads fechadas com evidência.
-- flext com zero conhecimento de ai-hub/Gas City; beads só identidade; nenhum verbo Make
+- flext com zero conhecimento do host runner/Gas City; beads só identidade; nenhum verbo Make
   com modo não-apply; Makefile não valida parâmetros; AGENTS.md 4 regiões; gh/GitHub
   runtime sai, mas `.github/**` gerado pelo SSOT do flext-infra e arquivos custom ficam
   (fronteira por `.gitignore` genérico); `.envrc` termina só com
@@ -96,7 +96,7 @@ Pausado pelo operador em 2026-09-14 ~17:45Z. Plano aprovado (SSOT de escopo e de
    `.envrc.beads-workspace.j2`; `check-beads-policy.sh.j2` sem invocador → remover com
    entradas. Testes listados no plano §S2. Então gen ×2, setup, fix, fmt, check (executa
    até o fim), grep de resíduo, commit sem `[WIP]`, PR, merge, propagar membros
-   (`land_members.sh`) e super; enviar merge SHA à sessão ai-hub (ela espera o SHA do
+   (`land_members.sh`) e super; enviar merge SHA à sessão do host runner (ela espera o SHA do
    `.envrc.j2`).
 4. S2b, S3, S4 (isolamento de exceção por gate em `check/workspace_check_gates.py`), S5,
    S6, S7, S8 conforme plano.

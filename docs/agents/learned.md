@@ -87,8 +87,8 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner (the `ai-hub gascity-*` verbs) and
-  `~/agents/rules/coordination/lane-collision.md`. A historical sweep
+  runtime owner (the host runner's Gas City verbs) and
+  the lane-collision rule of the operator's governance catalog. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

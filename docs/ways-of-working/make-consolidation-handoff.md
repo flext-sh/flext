@@ -52,12 +52,12 @@ The five approved batches remain open:
 | Batch                            | Intended result                                                              | Current qualification                                  |
 | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------ |
 | Stabilization and editable setup | Real Make paths and authenticated physical environments                      | Blocked by bootstrap; source repairs exist             |
-| Existing automation pilot        | AI Hub `require_prepared` transfer to `u.Cli.verify_guarded_directory_chain` | Full consumer cutover and runtime unproved             |
+| Existing automation pilot        | Runner `require_prepared` transfer to `u.Cli.verify_guarded_directory_chain` | Full consumer cutover and runtime unproved             |
 | Native Rope completion           | Remove Infra AST/LibCST, duplicate analyses and fallbacks                    | Native and legacy paths still coexist                  |
 | Semantic standardization         | Names, domains, nesting, imports and model/protocol contracts                | Automation repairs and source moves remain unqualified |
 | Templates and consumers          | One declared owner per output and full scenario matrix                       | Full generation and propagation unproved               |
 
-The AI Hub ownership-transfer pilot was explicitly approved in the resumed plan.
+The host runner ownership-transfer pilot was explicitly approved in the resumed plan.
 It precedes that plan's earlier peripheral rollout. Preserve the additional
 DBT-LDIF, TAP-LDIF and TARGET-LDIF coverage; an attempted DBT command stopped before
 Make and did not qualify a pilot.
@@ -66,7 +66,7 @@ The full matrix remains root FLEXT plus its declared members; a member Makefile
 selected from the root; independent clones; `CI=Y` selecting only its target even
 with absent members; a hosted runner; explicit scaffold including Python automation
 for a non-Python project; generated and mixed files; interruptions and `clean`;
-and the physical workspaces `~/devops-oud-iac`, `~/ai-hub`, the
+and the physical workspaces `~/devops-oud-iac`, the host runner's checkout, the
 external consumer workspaces and `~/invest`. Reconfirm membership from `.gitmodules` and
 preserve unmanaged gitlinks, authored deltas and project-owned operations.
 
@@ -171,10 +171,9 @@ owner for a coherent static/class-method batch. Its first implementation still
 had review findings involving shadowing, receiver identity, imports, private
 mangling and implicit slots. Do not adopt it before the next review/runtime.
 
-AI Hub requested the path/read pair from
-`ai_hub.services._deploy.receipts.AiHubDeployReceipts` to
-`ai_hub.adapters.deployment_receipt.AiHubDeploymentReceiptAdapter.path/read`.
-The destination may be seeded only inside the same unpublished native candidate.
+The host runner requested moving its deployment-receipt path/read pair from a
+service module to an adapter module of its own. The destination may be seeded only
+inside the same unpublished native candidate.
 Do not publish a stub or copy the reader into callers. `DeploymentReceipt` and
 `RuntimeDeploymentReceipt` are different contracts despite similar filenames.
 
@@ -251,28 +250,27 @@ before launching a new heavy command.
 | `01a18299-c89c-7640-80ec-c72894daa59f`, `flext-vjj1s.8` | Unique bootstrap writer; setup/editable installs; control helper/execute/conform; prefix candidates and CAS composition   |
 | `01a1827e-4146-7a23-80f7-1463b40c7d6c`, `flext-u9h2i`   | Dirty Rope SDK, MRO/version guard/MoveMethod; Core Result/MOD; composition predicate                                      |
 | `01a18a11-80aa-7b90-8958-d6788ce6468a`                  | Facade DSL, existing renderer/templates, native-cutover adapters; plan outcomes/publication and blocked-control consumers |
-| `01a1826e-a543-7873-bb13-3454a45b7e53`, `aihub-6sls5.1` | AI Hub application, environment/credentials, hook/JSONC/reader consumers; no competing Infra installer                    |
-| `01a18502-adf4-7b72-8a71-cf98b88afdda`, `aihub-6sls5.2` | Canonical governance, plan collector, existing tracker/receipt transport and projection delivery                          |
+| `01a1826e-a543-7873-bb13-3454a45b7e53`, private item    | Host runner application, environment/credentials, hook/JSONC/reader consumers; no competing Infra installer               |
+| `01a18502-adf4-7b72-8a71-cf98b88afdda`, private item    | Canonical governance, plan collector, existing tracker/receipt transport and projection delivery                          |
 
 The Main actor also had an active `imports.py` Result producer/consumer cut and
 template-render-context changes. Consume their SourceEND before evaluating that
 dependency scope. This is not a request for a globally quiet or clean tree.
 
-AI Hub's companion handoff is persisted at
-`~/ai-hub/docs/plans/2026-10-30-aihub-stabilization-handoff.md`, with its own ADR
-and Bead links. Its latest reported HEAD was
+The host runner's companion handoff is persisted in its own repository, with its own
+ADR and Bead links. Its latest reported HEAD was
 `ebff70b7d032fef5f91f6d7e1a0febc3412a1b38`; this is not an integrated runtime
 receipt. Fresh PEP 610 evidence still showed seven FLEXT editables and Rope from
 Git revision `becece05`, so eight local origins were not admitted. The declared
-AI Hub product verb `maintain-environment` still needs native generation before
+host runner product verb `maintain-environment` still needs native generation before
 use. Environment/credentials, JSONC and installed artifacts retain that handoff's
 owners; do not copy its plan or infer deployment from source or SDK tests.
 
-Governance/collector context remains with the QA chat. Its companion handoff is
-`~/ai-hub/docs/plans/2026-10-30-aihub-stabilization-handoff.md`. Collector Markdown
+Governance/collector context remains with the QA chat. Its companion handoff is the
+same host runner handoff. Collector Markdown
 normalization was source-only, still had `.unwrap` paths, and its all-Result cut
 was incomplete. The MaintainTracker bridge was still proposed, with an `ok(None)`
-defect reported in `maintain_todo`. Agents HEAD reported at handoff was
+defect reported in `maintain_todo`. The governance catalog HEAD reported at handoff was
 `75a2e28d7afbff0daae8cf33f9c87df9d74ecbcf`; PR 255's last reported remote head
 was `d79e37670fb8e05cf0cde48522e1e4418d4215ac`. Older green local receipts do not
 qualify those newer sources or integration. These are peer snapshots, not new
@@ -298,7 +296,7 @@ qualified by the historical runs. Do not reset any checkout to these values.
    Root `gen` must demonstrate the control projections actually published before
    Python analysis; all failures and written effects retain their native receipts.
 4. Have the installer owner prove dirty Rope and all declared FLEXT editable origins
-   in the physical AI Hub/OUD environments. Do not infer origins from Root setup,
+   in the physical host runner/OUD environments. Do not infer origins from Root setup,
    an old pin or a successful selector subprocess. Do not prepare dc16 yet.
 5. Continue the ownership-transfer pilot and semantic naming/refactoring through
    existing typed rules and native Rope. Close bodies, signatures, aliases,

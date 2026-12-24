@@ -372,8 +372,8 @@ Fontes canônicas de planejamento a reler integralmente ao retomar:
   operador mais recente.
 - `~/.claude/plans/happy-puzzling-flask-handoff.md` — handoff anterior, evidência
   histórica.
-- `~/.claude/plans/ai-hub-envrc-agent-hooks.md` — coordenação externa e fronteiras
-  ai-hub.
+- o plano local de hooks de agente do host runner — coordenação externa e fronteiras
+  do host runner.
 - `docs/plans/2026-09-14-stabilization-handoff/README.md` — handoff vigente, publicado
   como checkpoint; não comprova integração.
 
@@ -478,7 +478,7 @@ fica no repositório do próprio consumidor.
 
 Cada fatia implementada muda seu próprio candidato e deve ser validada e pousada por PR
 com merge commit. S8 consolida essas provas; não estreia os testes. Enviar o SHA da S2
-completa à sessão ai-hub somente após pouso e dentro da autorização de comunicação
+completa à sessão do host runner somente após pouso e dentro da autorização de comunicação
 existente.
 
 Outras reconciliações: retirar integralmente o modo APPLY e migrar suas fixtures
