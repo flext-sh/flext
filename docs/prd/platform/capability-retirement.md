@@ -63,19 +63,19 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                                                          |
-| --------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                 |
-| `flext-plugin`        | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                 |
-| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                          |
-| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                        |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                             |
-| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1 |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                            |
+| Library               | Who imports it                  | Proposed state                                                                                                                                |
+| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | frozen until a consumer exists: the operator decided it in [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) item 3 |
+| `flext-plugin`        | the aggregator only             | frozen until a consumer exists: the operator decided it in [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) item 3 |
+| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                                |
+| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                              |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                                   |
+| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                       |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                                                  |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
-The universal law deletes production code without a consumer, so this document proposes
-no state in between.
+The universal law deletes production code without a consumer. The only frozen state is the
+one the operator decided for `flext-grpc` and `flext-plugin`; no other library enters it.
 
 ## Requirements
 
@@ -131,10 +131,7 @@ flowchart LR
 
 ## Open decisions
 
-[ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) froze
-`flext-grpc` and `flext-plugin` until a consumer exists. The universal law
-deletes production code without a consumer. Item 3 is accepted and stands until the
-operator amends it; this document asks for the amendment, and retires the two only then.
+None. The two frozen libraries are decided, and the law decides the others.
 
 ## Approval
 
