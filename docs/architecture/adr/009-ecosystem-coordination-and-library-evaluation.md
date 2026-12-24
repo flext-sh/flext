@@ -14,6 +14,7 @@ external projects
   - [6. Platform selection (ecosystem-wide)](#6-platform-selection-ecosystem-wide)
   - [7. Open libraries and possible new flext-\* packages](#7-open-libraries-and-possible-new-flext-packages)
   - [8. Extraction gate for any new flext-\* package](#8-extraction-gate-for-any-new-flext-package)
+  - [9. Capabilities evaluated and not extracted (proposed 2026-12-24)](#9-capabilities-evaluated-and-not-extracted-proposed-2026-12-24)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
@@ -188,6 +189,36 @@ A capability moves from an application into a FLEXT package only when all hold:
 
 Otherwise the behavior stays in its application. "Might be reusable" is not a reason to
 create a package.
+
+### 9. Capabilities evaluated and not extracted (proposed 2026-12-24)
+
+**Maturity: PROPOSED.** Until the operator accepts it, section 8 alone decides.
+
+Method: imports read from the syntax tree of every tracked Python file outside `tests/`
+and `examples/`, in the members and six applications, on 2026-12-24.
+
+1. **The section 8 gate rejects two candidates.**
+
+   | Capability        | Evidence                                                                  | Verdict                                                       |
+   | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
+   | ClickHouse access | one active application; the second use sits in code already marked legacy | rejected: one consumer                                        |
+   | PostgreSQL access | one application, with SQLAlchemy in 117 modules                           | rejected: one consumer; SQLAlchemy is already the shared tool |
+
+2. **In-process tenancy is not built.** The platform isolates each customer by its own
+   identity realm and its own database. A process therefore serves one tenant, chosen by
+   its settings, and no Python consumer needs to elect a tenant per request. The first
+   consumer that does reopens this item with these constraints:
+
+   - the tenant derives from the verified token issuer, never from a header, a gRPC
+     metadata entry or a claim that a customer's realm administrator can set;
+   - it travels as one key in the existing `structlog` context owned by `flext-core`
+     `u`, with no second `ContextVar`;
+   - the HTTP boundary is plain ASGI middleware with an injected `p` resolver, because
+     Starlette's `BaseHTTPMiddleware` does not propagate context variables upwards;
+   - an operation that requires a tenant fails when none is bound.
+
+Where shared code goes, and in which order, belongs to the
+[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md).
 
 ## Consequences
 

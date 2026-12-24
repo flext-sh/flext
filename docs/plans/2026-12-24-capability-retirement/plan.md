@@ -1,0 +1,142 @@
+# Capability retirement requirements
+
+- **Status:** Draft
+- **Owner:** FLEXT operator
+- **Decision date:** 2026-12-24
+- **Target phase:** MVP
+- **Domain:** platform portfolio
+- **Related ADRs:** [ADR-009](../../architecture/adr/009-ecosystem-coordination-and-library-evaluation.md)
+  (evaluation and extraction gate)
+
+<!-- TOC START -->
+
+- [Problem](#problem)
+- [Goals](#goals)
+- [Non-goals](#non-goals)
+- [Users and use cases](#users-and-use-cases)
+- [User stories](#user-stories)
+- [Current state, measured](#current-state-measured)
+- [Requirements](#requirements)
+- [Acceptance criteria](#acceptance-criteria)
+- [Success metrics](#success-metrics)
+- [User journey](#user-journey)
+- [Scope boundary](#scope-boundary)
+- [Assumptions and risks](#assumptions-and-risks)
+- [Open decisions](#open-decisions)
+- [Approval](#approval)
+
+<!-- TOC END -->
+
+## Problem
+
+Some libraries are maintained, generated, tested and upgraded with every other one, and
+nothing uses them. They cost attention at each change of the platform, and they suggest
+to a reader that FLEXT offers something that no program has exercised.
+
+## Goals
+
+- Every maintained library has a known user.
+- Removing one is reversible, announced and proven not to break a consumer.
+
+## Non-goals
+
+- Completing an unused library so that it looks useful.
+- Deleting history: Git and the published versions stay.
+- Retiring by line count or by age.
+
+## Users and use cases
+
+| User               | Need                               | Use case                                       |
+| ------------------ | ---------------------------------- | ---------------------------------------------- |
+| Platform operator  | To pay only for what is used       | Decides one row of the table below             |
+| Maintainer         | Fewer packages in each change      | Upgrades the fleet without the retired ones    |
+| Unknown consumer   | Notice and a way back              | Reads the notice and pins the last version     |
+
+## User stories
+
+- As an operator, I want evidence of use for each library, so that I decide on facts.
+- As a consumer outside the census, I want a last version and a notice, so that my
+  program keeps running.
+
+## Current state, measured
+
+Imports in the source of the 31 members, the aggregator and five applications, on
+2026-12-24, tests left out:
+
+| Library               | Who imports it                  | Proposed state                                                                          |
+| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | archive until a consumer exists                                                         |
+| `flext-plugin`        | the aggregator only             | archive until a consumer exists                                                         |
+| `flext-observability` | the aggregator only             | freeze; return over OpenTelemetry with a consumer                                       |
+| `flext-quality`       | the aggregator only             | freeze; its documentation engine repeats another                                        |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | archive; a real case starts as a dbt project                                            |
+| `flext-web`           | `flext-api` and `flext-quality` | keep: [operation transports](../2026-12-24-operation-transports/plan.md) gives it a use |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                 |
+
+Frozen means corrections and upgrades only, with no new capability. Archived means that
+the package leaves the workspace and its repository becomes read-only.
+
+## Requirements
+
+| ID   | Priority | Requirement                                                                               | Phase |
+| ---- | -------- | ----------------------------------------------------------------------------------------- | ----- |
+| R-01 | Must     | The census is repeated on the day of each retirement, including use by name and by script | MVP   |
+| R-02 | Must     | The operator approves each library separately                                             | MVP   |
+| R-03 | Must     | A last version is published, with a notice that names the replacement or says none        | MVP   |
+| R-04 | Must     | The aggregator, the generators and the documents stop naming the package in one delivery  | MVP   |
+| R-05 | Must     | An archived library returns only through the extraction gate of ADR-009                   | MVP   |
+| R-06 | Should   | The same rule reaches unused modules inside a library that stays                          | MVP   |
+
+## Acceptance criteria
+
+| ID    | Requirement | Pass condition                                                                  |
+| ----- | ----------- | ------------------------------------------------------------------------------- |
+| AC-01 | R-01        | The record shows the command, the date and zero consumers                       |
+| AC-02 | R-03        | An environment that pins the last version installs and imports it               |
+| AC-03 | R-04        | A search in the workspace finds the name only in history and in this decision   |
+| AC-04 | R-04        | The aggregator imports, and one outside consumer runs on the new tip            |
+| AC-05 | all         | `make check` and `make tests` pass on the merged revision                       |
+
+## Success metrics
+
+| Metric                                            | Today | Target | Measurement method | Review point               |
+| ------------------------------------------------- | ----: | -----: | ------------------ | -------------------------- |
+| Libraries imported by nobody but the aggregator   |     4 |      0 | the census of R-01 | after the last retirement  |
+| dbt packages without a model                      |     4 |      0 | search for models  | after the last retirement  |
+
+A frozen library still counts in the first row until it gains a user or is archived.
+
+## User journey
+
+```mermaid
+flowchart LR
+    A[Census finds no user] --> B[Operator approves]
+    B --> C[Last version and notice]
+    C --> D[Out of the workspace]
+    D -. real consumer .-> E[Extraction gate]
+```
+
+## Scope boundary
+
+```mermaid
+flowchart LR
+    I[Libraries and modules without a user] -. excluded .-> O[Completing them, deleting history]
+```
+
+## Assumptions and risks
+
+| Assumption or risk                                               | Validation or response                                           |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| The census does not see use by text, by script or outside GitHub | R-01 repeats it; R-03 keeps a version; the notice asks for users |
+| `flext-observability` returns with the first remote service      | Freezing keeps the name; the return starts from OpenTelemetry    |
+
+## Open decisions
+
+One answer per row of the table: archive, freeze or keep. The recommendation is the third
+column.
+
+## Approval
+
+| Stakeholder    | Decision | Date       |
+| -------------- | -------- | ---------- |
+| FLEXT operator | Pending  | 2026-12-24 |
