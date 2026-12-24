@@ -1,6 +1,6 @@
 # ADR-019 — Service Contract: Protocol Ports, Explicit Composition Root, Typed Operations
 
-<!-- Revision 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
@@ -70,9 +70,8 @@
      package's generated lazy export and constructs only it; no other service, model
      family or config domain is loaded for that route.
     2. A service declares the ports it consumes as its own fields with their adapter
-     factories (Decision 2's constructor injection, moved from the aggregate to the
-     owner). `api.py` composes services only for consumers that need the aggregate;
-     it is not the route resolver, and a route never reaches it.
+     factories (Decision 2). `api.py` is the MRO facade for consumers that need the
+     aggregate; it is not the route resolver, and a route never reaches it.
     3. There is still no locator: resolution is the declared owner name in the route
      table through the generated lazy export, never a Protocol-keyed container or a
      string search across services.
@@ -137,19 +136,21 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    origins and concrete classes; it does not recursively validate generic arguments.
    This runtime support does not replace Protocol-based dependency declarations.
 
-2. **Composition root — pure DI, definitive.** `api.py` is the only place that
-   constructs adapters and port-bearing services, by constructor injection.
-   Services never call `fetch_global()`, port-free ones included (amended
-   2026-12-10, operator singleton decision of 2026-12-09; the former "remains
-   only for port-free services" is superseded): the composition root injects
-   every dependency as a `p` protocol. There is no Protocol-keyed
-   container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
-   conditional slice S2b is removed). The container stays a truthful registry of named
-   infrastructure (S2), never a port resolver.
+2. **The owning service composes its ports — pure DI, definitive (bead
+   `flext-chmxc`).** A service declares the ports it consumes
+   as its own fields, with the factories of their implementations, and it alone
+   selects the implementation, for every consumer and transport: it is the
+   composition root of its ports. `api.py` is only the package's MRO facade over the
+   ports: it constructs and selects no implementation.
+   Services never call `fetch_global()`, port-free ones included: every dependency is
+   held as a `p` protocol.
+   There is no Protocol-keyed container and no `FlextService.compose(container)`
+   (operator ruling 2026-09-26; the conditional slice S2b is removed). The container
+   stays a truthful registry of named infrastructure (S2), never a port resolver.
 
-   **When `adapters/` exists (operator order 2026-12-22, bead `flext-42y4i`).** A
+   **When `adapters/` exists (bead `flext-42y4i`).** A
    package has an `adapters/` directory only for a port with two or more
-   implementations, one of which `api.py` selects and injects; never for a future second
+   implementations, one of which the owning service selects; never for a future second
    one. With a single implementation the external library enters through the owning
    domain's `u`. The directory does not widen the library boundary:
    [ADR-028 Decision 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-1)
@@ -209,18 +210,18 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
     `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
     subcommand from the same service handler the API uses. Callers supply request data and
-    receive the operation's result. Only the composition root for that operation
-    binds concrete adapters to typed ports through `flext-core`. Keep service
-    construction and adapter selection private. Move all consumers, preserve
+    receive the operation's result. Only the service that owns the operation
+    binds concrete adapters to typed ports through `flext-core` (Decision 2). Keep
+    service construction and adapter selection private. Move all consumers, preserve
     behavior and delete the replaced path in the same phase. Do not introduce
     fallbacks, placeholders, compatibility wrappers or a deprecation window.
 
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
-   (it composes services) and `cli.py` (it declares a console script and operations).
+   (its services need one public MRO facade) and `cli.py` (it declares a console script and operations).
    Amendment 2026-10-24 supersedes the earlier blanket removal of kernel `api.py`:
-   core retains its real consumed composition root without a locator (bead
+   core retains its real consumed facade without a locator (bead
    `flext-itpd1.11.3`); a transport receives the composed facade, never resolves
    services by name. This target does not certify current runtime compliance.
    Superseded for command transports by the 2026-11-19 amendment above: a route
@@ -243,8 +244,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `s`; domain services inherit it and their model-owned port options. Requests,
    outputs, state and port fields belong to `m`, capabilities to `p`, aliases to
    `t`, and pure helpers to `u`. Services do not duplicate constructors, singleton
-   logic, settings cloning or validation. Port-bearing services are constructed at
-   the API root with every dependency supplied (services never call `fetch_global()`,
+   logic, settings cloning or validation. Port-bearing services are constructed with
+   the ports they declare (Decision 2; services never call `fetch_global()`,
    ADR-016 item 6), not through `with_settings()` that reconstructs a class without
    its required ports.
 
@@ -274,9 +275,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 13. **Transport surface (2026-10-24).** `m.ServiceSurface` describes a facade as
     operations plus sub-service groups, which are model fields with `exclude=True`, so
-    there is no registry or list of groups. `u.provide_service` builds the facade at
-    the `api.py` root with its injected infrastructure. Consumers never import a
-    transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk); a
+    there is no registry or list of groups. `u.provide_service` provides the `api.py`
+    facade; each service brings the ports it declares (Decision 2). Consumers never
+    import a transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk); a
     flext-infra catalog rule reports every such import. Work is tracked in epic
     `flext-itpd1.11.8`.
 

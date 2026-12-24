@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-08.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Lint-rule change freeze (inviolable)
 
@@ -75,7 +75,7 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - The canonical responsibility map is: `c` constants, `t` type aliases, `p` dependency
   protocols, `m` Pydantic v2 data models, and `u` pure utilities. `settings` owns
   external inputs, `config` owns validated derivation, `base` owns reusable foundations,
-  `services` orchestrate use cases, `api` is the sole composition root, and `cli` is a
+  `services` orchestrate use cases, `api` is the MRO facade over the ports, and `cli` is a
   thin transport adapter when the project declares a CLI. Do not create competing
   long-name or alias layers. ADR-005 §2 (`docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict`)
   owns the narrow acyclic layer-zero helper allowance; it never admits a dependency
@@ -111,9 +111,10 @@ missing projections authorize a concrete-model typing exception or protocol shim
   ADR-014's bootstrap specialization (`docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md#core-lazy-bootstrap`):
   consolidate numbered implementations at the existing public owner without
   introducing a self-dependent generated child initializer.
-- Dependencies cross use-case boundaries through `p` protocols and are provided
-  explicitly by `api`. A service may not construct infrastructure, read process-global
-  configuration, or resolve a dependency by string, reflection, service locator, hidden
+- Dependencies cross use-case boundaries through `p` protocols. The owning service
+  declares its ports and selects their implementations (ADR-019 Decision 2,
+  `docs/architecture/adr/019-service-contract-ports-operations.md#decision`). A service
+  may not read process-global configuration, or resolve a dependency by string, reflection, service locator, hidden
   singleton, or module global. A container owned by `flext-core` may wire the graph only
   at the composition root. Pluggable implementations (LDIF/LDAP servers and their
   equivalents) are injected only by DI, never chosen from a registry, priority list or
@@ -174,11 +175,14 @@ missing projections authorize a concrete-model typing exception or protocol shim
   their owning class boundary. Consumers import from the nearest owning package's
   generated lazy surface, with the symbol in that package's `__all__`. These
   declarations govern generation; they do not attest completed runtime convergence.
-- A deferred facade part is a plain stand-in class with no metaclass and no fallback
-  (ADR-018 stand-in composition law (`docs/architecture/adr/018-generator-declarations.md#stand-in-composition-law-amended-2026-11-14`)):
-  it composes with any metaclass, its members and bases are resolved from the code
-  at run time, a member the code does not bind fails, and a part a stand-in cannot
-  represent is rejected at generation and corrected at its source.
+- A facade part is never replaced by a stand-in: ADR-018 no pre-discovery
+  (`docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10`)
+  forbids stand-ins and every member or base table, and owns how a part resolves.
+- A law the flext-infra codemod applies reaches a project whole, in one atomic change,
+  its commit gate included; one site left is a violation. ADR-028 Decision 21
+  (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21`)
+  owns it and states which gates are not yet active. ADR-028 Decision 16 owns the
+  single read of an identity per run.
 - Before proposing an architectural change, or stating what a rule, a lint result or
   a lint configuration is, apply root `AGENTS.md` "Architectural Change Admission".
 - Service exposure follows the canonical short alias: `base.py` imports `s` from
@@ -244,7 +248,8 @@ is verify-only. `make mod` owns semantic refactoring. The import law (Decision 1
 is the bind stage and always runs. The work cycle is:
 
 1. Perfect the law at its single owner (stage, rule YAML, Rope rule or generator), with
-   fixtures and the native test. Never edit a violating source by hand.
+   fixtures and the native test. Never edit a violating source by hand, except a site
+   no rule can express (ADR-028 Decision 8 item 1).
 2. Run setup and check from the active workspace root through the canonical Make
    dispatcher. Diagnose and repair the owner, then repeat setup after changes.
 3. For an admitted semantic refactoring, use root `make mod` with the required

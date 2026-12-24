@@ -2,7 +2,7 @@
 
 <!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-<!-- Revision 2026-12-14.1; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -20,6 +20,11 @@
 - [Workflow](#workflow)
 
 <!-- TOC END -->
+
+Every rule in this guide, in every form (Rope, text, callback, rename, move and
+generation), is under the absolute codemod law of
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Where this guide says less, that decision wins.
 
 FLEXT applies structural migrations through the codemod engine that flext-infra owns.
 The provider-neutral authoring procedure (one law per rule, generalization, exactness,
@@ -321,8 +326,10 @@ canonical cure, applied at the origin and never by suppression or rule change
   arithmetic instead of asserting or casting.
 
 The railway-result and rewire-test-assert families above remain the model for
-turning each cure into one generalized, budgeted rule once the census reaches
-zero; detection-only candidates first, with `expected` receipts.
+turning each cure into one generalized, budgeted rule with `expected` receipts;
+detection, repair and commit gate are delivered together
+([ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+items 4 and 6).
 
 The universal `railroad-result.yml` rule family implements Railway-Oriented
 Programming (ROP) normalization over `FlextResult` (`r`): terminal `if res.failure:
@@ -451,8 +458,9 @@ library-named exports to capability names follows ADR-028 Decision 15.
 pipeline with one rule set. Each law is owned by exactly one stage or generalized rule,
 perfected with fixtures and the native test, and applied through the pipeline;
 duplicates are exterminated. `--laws <set>` diagnoses or repairs one law; the import law
-always runs. Violating sources are never edited by hand. The law sets below are tracked
-under bead `flext-brr3y`:
+always runs. Violating sources are never edited by hand, except a site no rule can
+express ([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+The law sets below are tracked under bead `flext-brr3y`:
 
 | Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
@@ -481,7 +489,10 @@ under bead `flext-brr3y`:
   facade exports, the import law). It never ships one clone per member.
 - **Retired migrations leave.** A one-shot migration rule (`retire-*`,
   `rewire-*`, `remove-*`, `rename-*`) whose fleet census is zero is deleted with
-  its test and snapshot.
+  its test and snapshot. The name does not decide it: a rule that forbids a form
+  stays whatever the census
+  ([ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
+  item 1).
 - **Executed rules are a gate metric.** The number of rules a `make mod` run
   executes per project is reported from `mod-findings.json` (`totals_by_rule`).
   Its budget is a typed configuration key, never a number in code.
