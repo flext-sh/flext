@@ -42,7 +42,7 @@
 - **Current consolidation:** `flext-9t6gn`; see the dated
   [restart handoff](../../ways-of-working/make-consolidation-handoff.md)
   before treating naming or native-tool source changes as qualified execution.
-- **Complements:** ADR-005 (config/settings SSOT and canonical pattern), ADR-010
+- **Relates to:** ADR-005 (config/settings SSOT and canonical pattern), ADR-010
   (unified standardization via codegen), `flext-law` (facade and import law).
 - **Operator basis:** operator directives of 2026-09-09 (this session): flat part
   declarations, no pure namespace wrappers, hoist-not-alias, rules in dedicated folders

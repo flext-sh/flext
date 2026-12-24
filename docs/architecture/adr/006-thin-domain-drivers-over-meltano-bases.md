@@ -15,9 +15,11 @@
 
 <!-- TOC END -->
 
-## Status
+- **Status:** Accepted — ACCEPTED TARGET (tap pilot realized 2026-07-17; full rollout
+  in progress)
+- **Relates to:** ADR-005
 
-Accepted — ACCEPTED TARGET (tap pilot realized 2026-07-17; full rollout in progress)
+## Status
 
 **Tracking:** beads lane `mro-rn88` (dbt/target inventory) + `mro-6int.3` (tap
 

@@ -74,7 +74,9 @@ test has to change global state to replace a collaborator.
   owns that removal.
 - Settings are also fetched inside services and clients, for example in the client of
   `flext-db-oracle`.
-- All 31 members require Python `>=3.13,<3.14`.
+- All 31 members require Python `>=3.13,<3.14`. Since October 2026, Python 3.13 gets
+  security fixes only, without new binaries; Python 3.14 gets bug fixes until October 2027
+  ([support table](https://devguide.python.org/versions/), read on 2026-12-24).
 - A single member declares `structlog`, so the version conflict of an earlier study no
   longer exists.
 
@@ -149,6 +151,8 @@ evidence. R-08 waits for the first service that needs it.
 ## Open decisions
 
 Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
+The support dates above set the price of waiting. A 3.14 job needs the upper limit moved
+in the branch that runs it: `uv` refuses an interpreter outside `requires-python`.
 The removal of the global facades is not open: ADR-016 already decided it.
 
 ## Approval

@@ -46,7 +46,6 @@ Wiki generation never creates or closes Beads by itself.
 - [Context](#context)
 - [Decision](#decision)
   - [Nested facade projection](#nested-facade-projection)
-- [Status. Decided; generator change and consumer rewiring pending.](#status-decided-generator-change-and-consumer-rewiring-pending)
   - [Model and service protocol projection](#model-and-service-protocol-projection)
   - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
 - [Consequences](#consequences)
@@ -63,7 +62,7 @@ Wiki generation never creates or closes Beads by itself.
   `make fix`, the namespace validator and its gates) and every consumer of them: the
   `flext` workspace and its 31 members, and every external consumer workspace and its
   FLEXT subprojects.
-- **Complements:** ADR-010 (standardization via codegen), ADR-014 (family shape +
+- **Relates to:** ADR-010 (standardization via codegen), ADR-014 (family shape +
   codemod rules), ADR-017 (parametrized rule surfaces). Supersedes every filename→letter
   table, closed folder list and advisory-gate list those ADRs tolerated.
 - **Rule owner (routing reconciled 2026-10-26):** this branch-matched ADR and the
@@ -902,7 +901,6 @@ Where it differs from any text in this ADR, this amendment prevails.
   `TYPE_CHECKING`, or a family initializer exports a surface. The fresh-import
   gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
 - **Status.** Decided; generator change and consumer rewiring pending.
--
 
 ##### Heavy library holders of `c` and `t` (amended 2026-12-12)
 

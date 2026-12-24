@@ -25,7 +25,7 @@
   SSOT comments), every generated `Makefile`, the lint repair inside `make fix`, the
   external-consumer propagation lanes (ADR-022), and every member and consumer that
   regenerates the verb.
-- **Complements:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
+- **Relates to:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
   `flext-infra/src/flext_infra/config/codegen.yaml`, never hand-edited into a
   Makefile), ADR-005
   (config SSOT — `unfixable` stays a `tooling.yaml` rule selection), ADR-015
