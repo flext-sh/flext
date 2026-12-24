@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09; R-10 to R-12 follow
+- **Target phase:** MVP is R-01 to R-09 and R-13; R-10 to R-12 follow
 - **Domain:** platform capabilities
 - **Related ADRs:** [ADR-041](../../architecture/adr/041-one-operation-every-transport.md)
   (decision), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -82,6 +82,7 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 | R-10 | Must     | MCP exposes a chosen subset, and each user keeps their own identity                                  | Future |
 | R-11 | Should   | Pipeline run, state and test are operations of `flext-meltano`                                       | Future |
 | R-12 | Could    | A remote executor opens the connection outwards and holds no state                                   | Future |
+| R-13 | Must     | An input failure names the field and the rule, never the value received                              | MVP    |
 
 ## What each layer contributes
 
@@ -110,6 +111,7 @@ in [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md).
 | AC-07 | R-09        | The consumer that audits each command deletes its route builder and its own suite passes unchanged |
 | AC-08 | R-10        | Two users with different scopes get different answers through the same MCP server                  |
 | AC-09 | all         | `make check` and `make tests` pass on the merged revision of each repository                       |
+| AC-10 | R-13        | A marker sent as invalid input appears in no message, failure data, response or log                |
 
 ## Success metrics
 
@@ -165,6 +167,7 @@ changes; the patch applies over it. Each consumer keeps its own migration record
 | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | R-04 changes the scope of every command that declared none                | List them per consumer before slice 1; no transport enforces scopes today         |
 | A read declared as a command would ask for `write`                        | Slice 5 and 6 mark reads as queries before HTTP is published                      |
+| A Pydantic validation error carries the rejected input                    | Convert it once, in `flext-core`; `SecretStr` does not hide a value that failed   |
 | MCP was proven with one fixed credential for the whole server             | AC-08 must pass before a shared server is exposed                                 |
 | The candidates were checked by their own suites, Ruff and Pyrefly         | Run the Make verbs on the host before each merge                                  |
 
