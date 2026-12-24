@@ -12,10 +12,10 @@
 - [What consumers never do](#what-consumers-never-do)
 - [Enforcement](#enforcement)
 - [Static and runtime typing evidence](#static-and-runtime-typing-evidence)
-    - [Analyzer rule review](#analyzer-rule-review)
-    - [Analyzer declaration owners](#analyzer-declaration-owners)
+  - [Analyzer rule review](#analyzer-rule-review)
+  - [Analyzer declaration owners](#analyzer-declaration-owners)
 - [Source-derived protocol contracts](#source-derived-protocol-contracts)
-    - [Dependency documentation references](#dependency-documentation-references)
+  - [Dependency documentation references](#dependency-documentation-references)
 
 <!-- TOC END -->
 

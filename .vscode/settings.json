@@ -1,3 +1,4 @@
+// @flext-generated: merge
 {
   "[markdown]": {
     "editor.defaultFormatter": "rvben.rumdl",
@@ -30,7 +31,6 @@
     "**/.mimosa": true,
     "**/.omo": true,
     "**/.pylance_cache": true,
-    "**/.pyrefly_cache": true,
     "**/.pytest_cache": true,
     "**/.reports": true,
     "**/.ropeproject": true,
@@ -76,7 +76,6 @@
     "**/.mimosa/**": true,
     "**/.omo/**": true,
     "**/.pylance_cache/**": true,
-    "**/.pyrefly_cache/**": true,
     "**/.pytest_cache/**": true,
     "**/.reports/**": true,
     "**/.ropeproject/**": true,
@@ -195,7 +194,6 @@
     "**/.mimosa": true,
     "**/.omo": true,
     "**/.pylance_cache": true,
-    "**/.pyrefly_cache": true,
     "**/.pytest_cache": true,
     "**/.reports": true,
     "**/.ropeproject": true,

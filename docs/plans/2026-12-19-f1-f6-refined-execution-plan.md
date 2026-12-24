@@ -15,15 +15,15 @@ e o restante migra para superfícies SSOT por tipo de lugar.
 
 ## 1. Autocrítica: o que falhou nesta execução e a regra que corrige
 
-| Falha observada | Evidência | Correção aplicada | Regra que previne |
-| --- | --- | --- | --- |
-| Editei o rig de integração em vez de uma lane | Edits diretos em `~/flext/flext-infra` enquanto `flext-j2k9d` tinha lease vivo | Trabalho preservado em diff; alinhamento registrado na bead; lane alheia não tocada | OP10 e contrato do rig |
-| Duplicei trabalho de lane ativa antes de checar beads | j2k9d já tinha espera sem deadline e 1 ticket por lane | Comparei a lane, parei a duplicação, anotei a lacuna restante | Pesquisar beads/lanes antes de criar |
-| Waiter em thread violava contrato de deadline | `process_deadline_scope` recusa fora da main thread (`process_cleanup.py:172-174`) | Waiter em filho e depois timer + gate na main thread | Ler o dono antes de projetar teste |
-| Várias rodadas de `make check` para o mesmo ciclo | 6+ execuções em 19/12 | Cada rodada reparou defeito real exposto pelo gate anterior | Convergir correções antes; uma execução por escopo |
-| Claim prematuro de conclusão (F1 "completo" com item 4 aberto) | Reviewer do goal apontou item 4 aberto na ADR | Item 4 implementado e testado (34/34) | Anti-phase-skip: fase só DONE com escopo inteiro |
-| Nota em bead com `$(error)` interpretado pelo shell | Saída "/bin/bash: error: comando não encontrado" | Conteúdo essencial registrado; lição: quote em notas | Evitar metassintaxe de shell em texto de bead |
-| Arquivo de plano sumiu do workspace | `docs/plans/2026-12-19-...md` ausente horas depois de escrito | Reescrito e preservado em `~/tmp/opencode` | Preservar fora do repo o que é cursor |
+| Falha observada                                                | Evidência                                                                          | Correção aplicada                                                                   | Regra que previne                                  |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Editei o rig de integração em vez de uma lane                  | Edits diretos em `~/flext/flext-infra` enquanto `flext-j2k9d` tinha lease vivo     | Trabalho preservado em diff; alinhamento registrado na bead; lane alheia não tocada | OP10 e contrato do rig                             |
+| Duplicei trabalho de lane ativa antes de checar beads          | j2k9d já tinha espera sem deadline e 1 ticket por lane                             | Comparei a lane, parei a duplicação, anotei a lacuna restante                       | Pesquisar beads/lanes antes de criar               |
+| Waiter em thread violava contrato de deadline                  | `process_deadline_scope` recusa fora da main thread (`process_cleanup.py:172-174`) | Waiter em filho e depois timer + gate na main thread                                | Ler o dono antes de projetar teste                 |
+| Várias rodadas de `make check` para o mesmo ciclo              | 6+ execuções em 19/12                                                              | Cada rodada reparou defeito real exposto pelo gate anterior                         | Convergir correções antes; uma execução por escopo |
+| Claim prematuro de conclusão (F1 "completo" com item 4 aberto) | Reviewer do goal apontou item 4 aberto na ADR                                      | Item 4 implementado e testado (34/34)                                               | Anti-phase-skip: fase só DONE com escopo inteiro   |
+| Nota em bead com `$(error)` interpretado pelo shell            | Saída "/bin/bash: error: comando não encontrado"                                   | Conteúdo essencial registrado; lição: quote em notas                                | Evitar metassintaxe de shell em texto de bead      |
+| Arquivo de plano sumiu do workspace                            | `docs/plans/2026-12-19-...md` ausente horas depois de escrito                      | Reescrito e preservado em `~/tmp/opencode`                                          | Preservar fora do repo o que é cursor              |
 
 ## 2. Módulos tocados (o que é cada um, o que faz)
 
@@ -48,16 +48,16 @@ e o restante migra para superfícies SSOT por tipo de lugar.
 
 ## 3. Superfícies SSOT e direção dos ponteiros
 
-| Superfície | Dono | Estado | Ação |
-| --- | --- | --- | --- |
-| Código | repo `flext` / membros | fatias F1/F2/F3/F5 no rig (diff preservado) | integrar por lane/PR |
-| ADR | `docs/architecture/adr` | ADR-032 emendada | manter sincronizada |
-| Plano | este arquivo (+ cópia em ~/tmp/opencode) | criado 19/12, atualizado 20/12 | atualizar cursor a cada fase |
-| Beads | rig unificada (Dolt 127.0.0.1:14499) | `aihub-k4nnr.*`, `flext-j2k9d`, `flext-qx22j` | registrar cada passo; nunca store local |
-| OpenViking | ai-hub memória | checkpoints por fase | salvar por fase |
-| Notion HQ | Datacosmos HQ | páginas do tema existem | OP6: seção datada após confirmação |
-| Jira | espelho Beads↔Jira | não citar Notion/Beads | vínculo pelo processo de espelho |
-| Confluence | índice operacional | não citar Notion/Beads | atualizar pelo espelho |
+| Superfície | Dono                                     | Estado                                        | Ação                                    |
+| ---------- | ---------------------------------------- | --------------------------------------------- | --------------------------------------- |
+| Código     | repo `flext` / membros                   | fatias F1/F2/F3/F5 no rig (diff preservado)   | integrar por lane/PR                    |
+| ADR        | `docs/architecture/adr`                  | ADR-032 emendada                              | manter sincronizada                     |
+| Plano      | este arquivo (+ cópia em ~/tmp/opencode) | criado 19/12, atualizado 20/12                | atualizar cursor a cada fase            |
+| Beads      | rig unificada (Dolt 127.0.0.1:14499)     | `aihub-k4nnr.*`, `flext-j2k9d`, `flext-qx22j` | registrar cada passo; nunca store local |
+| OpenViking | ai-hub memória                           | checkpoints por fase                          | salvar por fase                         |
+| Notion HQ  | Datacosmos HQ                            | páginas do tema existem                       | OP6: seção datada após confirmação      |
+| Jira       | espelho Beads↔Jira                       | não citar Notion/Beads                        | vínculo pelo processo de espelho        |
+| Confluence | índice operacional                       | não citar Notion/Beads                        | atualizar pelo espelho                  |
 
 Direção: código → nunca Notion; bead → pode apontar Notion; Notion → Jira, Confluence, GitHub e
 código; Jira/Confluence → nunca Notion/Beads.

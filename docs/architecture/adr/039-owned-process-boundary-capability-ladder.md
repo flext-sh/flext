@@ -75,8 +75,8 @@ order; it has to work in every environment, with and without support."
       outside state `Z`; on Darwin the existing `killpg`/`proc_pidinfo` path; on
       Windows the existing kill-on-close Job Object.
 
-    Every supported environment has at least the third rung, so the boundary works with
-    and without kernel support.
+   Every supported environment has at least the third rung, so the boundary works with
+   and without kernel support.
 
 3. **No fallback.** The capability probe is read-only and runs before any effect. Once a
    mechanism is selected, its failure (spawn, signal, probe) terminates the invocation

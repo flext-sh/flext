@@ -151,10 +151,10 @@ Source, generated consumers, runtime proof and integration remain separate state
    default location (git-ignored, never relocated) and uses native
    dependency selection over the global applicable inventory. Preserve external
    and slow-test applicability, configuration/toolchain identity, cache integrity,
-    and the applicable admission guard. Initial source admission and complete
-    check acceptance are distinct typed workflow phases; neither substitutes for
-    the other. Repeated full runs, cache resets and deadline inflation do not
-    resolve slowness; profile and repair the causal owner.
+   and the applicable admission guard. Initial source admission and complete
+   check acceptance are distinct typed workflow phases; neither substitutes for
+   the other. Repeated full runs, cache resets and deadline inflation do not
+   resolve slowness; profile and repair the causal owner.
    A project can elect its independently prepared private checkout in effective
    pytest tooling. The existing Make and systemd admission precedes fixture
    election. That checkout owns its native Testmon database and sidecars.
@@ -183,11 +183,11 @@ Source, generated consumers, runtime proof and integration remain separate state
    runtime proof remain mandatory for every slice. Neither a committed small
    transaction nor its fast gate closes a slice or authorizes advancement.
 
-    The narrow authorization to reverse an unsuccessful transaction's own
-    authenticated effects supersedes the older blanket rollback prohibition
-    only at this boundary. It never authorizes discarding shared WIP or undoing
-    an independently completed transaction. An interrupted transaction or
-    conflicting external edit keeps recovery and the containing slice open.
+   The narrow authorization to reverse an unsuccessful transaction's own
+   authenticated effects supersedes the older blanket rollback prohibition
+   only at this boundary. It never authorizes discarding shared WIP or undoing
+   an independently completed transaction. An interrupted transaction or
+   conflicting external edit keeps recovery and the containing slice open.
 
 ## The cycle
 
