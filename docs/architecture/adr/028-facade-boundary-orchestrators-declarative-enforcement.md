@@ -12,27 +12,27 @@
 
 - [Context](#context)
 - [Decision](#decision)
-    - [Decision 1](#decision-1)
-    - [Decision 2](#decision-2)
-    - [Decision 3](#decision-3)
-    - [Decision 4](#decision-4)
-    - [Decision 5](#decision-5)
-    - [Decision 6](#decision-6)
-    - [Decision 7](#decision-7)
-    - [Decision 8](#decision-8)
-    - [Decision 9](#decision-9)
-    - [Decision 10](#decision-10)
-    - [Decision 11](#decision-11)
-    - [Decision 12](#decision-12)
-    - [Decision 13](#decision-13)
-    - [Decision 14](#decision-14)
-    - [Decision 15](#decision-15)
-    - [Decision 16](#decision-16)
-    - [Decision 17](#decision-17)
-    - [Decision 18](#decision-18)
-    - [Decision 19](#decision-19)
-    - [Decision 20](#decision-20)
-    - [Decision 21](#decision-21)
+  - [Decision 1](#decision-1)
+  - [Decision 2](#decision-2)
+  - [Decision 3](#decision-3)
+  - [Decision 4](#decision-4)
+  - [Decision 5](#decision-5)
+  - [Decision 6](#decision-6)
+  - [Decision 7](#decision-7)
+  - [Decision 8](#decision-8)
+  - [Decision 9](#decision-9)
+  - [Decision 10](#decision-10)
+  - [Decision 11](#decision-11)
+  - [Decision 12](#decision-12)
+  - [Decision 13](#decision-13)
+  - [Decision 14](#decision-14)
+  - [Decision 15](#decision-15)
+  - [Decision 16](#decision-16)
+  - [Decision 17](#decision-17)
+  - [Decision 18](#decision-18)
+  - [Decision 19](#decision-19)
+  - [Decision 20](#decision-20)
+  - [Decision 21](#decision-21)
 - [Bidirectional Traceability](#bidirectional-traceability)
 - [Definitions](#definitions)
 - [Enforcement](#enforcement)
@@ -313,13 +313,13 @@ only while the pytester plugin is active.
      gerada automaticamente `docx.py` , arrume todos em todos os lugares e use o
      maximo de automação"): the codemod moves it to `_<domain>/<name>.py` and
      generates the facade `<domain>.py`. ADR-014 §1 owns how the domain is
-     read and when the codemod refuses; `flext-mewkj` lands its implementation.
+     read and when the codemod refuses; `flext-pse94` lands its implementation.
      *Partly active (measured 2026-12-23):* the `codemod`, `layout`, `fresh-import`
      and `enforcement-catalog` gates are at the commit stage on the flext-infra tip
      (`flext-sfy14.1`, [flext-infra PR #3430](https://github.com/flext-sh/flext-infra/pull/3430)).
      A project whose locked flext-infra is older still has them at the push stage. No
      push hook is installed and CI leaves that stage out, so there only a manual
-     `make check` runs them until its lock moves. `flext-mewkj` builds
+     `make check` runs them until its lock moves. `flext-pse94` builds
      the move of the `<domain>_<name>.py` modules. No rule of this amendment counts as
      delivered before its pilot proves it.
 
@@ -752,9 +752,8 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        que ser sempre descoplada 100% do tempo e sempre, qq coisa fora isso é violação
        gravíssima".
      - Library access happens only in the owning `c/t/p/m/u` modules (Decisions 1 and
-       15). A port with several implementations keeps them in `adapters/`;
-       [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision) owns when
-       that directory exists.
+       15). [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision) owns
+       when an `adapters/` directory exists.
      - **Ban list (operator order 2026-12-09/10 and operator decision 2026-12-10;
        epic `flext-v4rtx`).** Each rule is enforced by one generalized flext-infra
        rule with an automatic fix in `make check` or `make mod`; the fix deletes
@@ -1585,6 +1584,8 @@ package, letter or library become the values of one rule, never one rule per val
 One-shot migrations with a zero fleet census are deleted; a rule that forbids a form is
 not one and stays ([Decision 18](#decision-18) item 1). The executed-rule count per
 project is a gate metric whose budget is a typed configuration key ([codemod rules guide](../../guides/codemod-rules.md#one-rule-per-law)).
+Today no reporter of that count and no budget key were found (2026-12-24); both are
+tracked in `flext-brr3y`.
 
 A violation is RED in `make check`; a diagnostic is guidance, never a waiver.
 Rule changes also satisfy [Decision 18](#decision-18)'s behavioral acceptance and

@@ -7,27 +7,27 @@
 - [Governed Scope](#governed-scope)
 - [Authority](#authority)
 - [Forward Public Surface](#forward-public-surface)
-    - [Core Class Matrix](#core-class-matrix)
-    - [Namespace Composition Classes](#namespace-composition-classes)
+  - [Core Class Matrix](#core-class-matrix)
+  - [Namespace Composition Classes](#namespace-composition-classes)
 - [Core Class Contracts](#core-class-contracts)
-    - [FlextRuntime retirement target](#flextruntime-retirement-target)
-    - [FlextDi](#flextdi)
-    - [FlextLogger](#flextlogger)
-    - [FlextContext](#flextcontext)
-    - [FlextContainer](#flextcontainer)
-    - [s](#s)
-    - [FlextDispatcher](#flextdispatcher)
-    - [FlextHandler](#flexthandler)
-    - [FlextCatalog](#flextcatalog)
-    - [d](#d)
+  - [FlextRuntime retirement target](#flextruntime-retirement-target)
+  - [FlextDi](#flextdi)
+  - [FlextLogger](#flextlogger)
+  - [FlextContext](#flextcontext)
+  - [FlextContainer](#flextcontainer)
+  - [s](#s)
+  - [FlextDispatcher](#flextdispatcher)
+  - [FlextHandler](#flexthandler)
+  - [FlextCatalog](#flextcatalog)
+  - [d](#d)
 - [DI Baseline](#di-baseline)
 - [Alias Baseline](#alias-baseline)
 - [Extension Baseline](#extension-baseline)
 - [Project Naming Baseline](#project-naming-baseline)
 - [Workspace Taxonomy](#workspace-taxonomy)
-    - [Tests](#tests)
-    - [Examples](#examples)
-    - [Scripts](#scripts)
+  - [Tests](#tests)
+  - [Examples](#examples)
+  - [Scripts](#scripts)
 - [Expansion Rules](#expansion-rules)
 - [Migration Entry Points](#migration-entry-points)
 - [References](#references)
@@ -147,211 +147,211 @@ Application and orchestration code should target:
   a deprecated pass-through for at most one week, every use fixed immediately.
   The public `u` utility facade remains an owner; it is not the retired runtime class.
 - Ownership migration:
-    - value and container normalization → `u` (`FlextUtilities`) and native
-      Pydantic v2 serialization
-    - metadata and UTC timestamp validation → `m` (`FlextModels`) field validators
-    - dependency wiring and container creation → explicit composition under ADR-019
-    - logger creation → the existing public logging utility
-    - service bootstrap → `s` (`FlextService`)
+  - value and container normalization → `u` (`FlextUtilities`) and native
+    Pydantic v2 serialization
+  - metadata and UTC timestamp validation → `m` (`FlextModels`) field validators
+  - dependency wiring and container creation → explicit composition under ADR-019
+  - logger creation → the existing public logging utility
+  - service bootstrap → `s` (`FlextService`)
 
 ### FlextDi
 
 - Role: only bridge to `dependency_injector`
 - Ownership:
-    - build the dependency graph
-    - add service values
-    - add factories
-    - add resources
-    - bind typed settings
-    - wire and unwire targets
+  - build the dependency graph
+  - add service values
+  - add factories
+  - add resources
+  - bind typed settings
+  - wire and unwire targets
 - Public methods:
-    - `build`
-    - `add_service`
-    - `add_factory`
-    - `add_resource`
-    - `bind_config`
-    - `wire`
-    - `unwire`
+  - `build`
+  - `add_service`
+  - `add_factory`
+  - `add_resource`
+  - `bind_config`
+  - `wire`
+  - `unwire`
 - Explicit exclusions:
-    - no service orchestration
-    - no business selection logic
-    - no plugin storage
+  - no service orchestration
+  - no business selection logic
+  - no plugin storage
 
 ### FlextLogger
 
 - Role: structured logging and context binding
 - Ownership:
-    - logger retrieval
-    - scoped binding
-    - unbinding
-    - context-aware logger creation
+  - logger retrieval
+  - scoped binding
+  - unbinding
+  - context-aware logger creation
 - Public methods:
-    - `get`
-    - `bind`
-    - `unbind`
-    - `scope`
-    - `clear_scope`
-    - `from_context`
+  - `get`
+  - `bind`
+  - `unbind`
+  - `scope`
+  - `clear_scope`
+  - `from_context`
 - Explicit exclusions:
-    - no runtime inheritance
-    - no DI creation
-    - no generic automation helpers
+  - no runtime inheritance
+  - no DI creation
+  - no generic automation helpers
 
 ### FlextContext
 
 - Role: execution context only
 - Ownership:
-    - scoped execution values
-    - metadata propagation
-    - cloning and merging
-    - export and serialization support
+  - scoped execution values
+  - metadata propagation
+  - cloning and merging
+  - export and serialization support
 - Public methods:
-    - `get`
-    - `set`
-    - `has`
-    - `remove`
-    - `clear`
-    - `clone`
-    - `merge`
-    - `export`
-    - `get_meta`
-    - `set_meta`
+  - `get`
+  - `set`
+  - `has`
+  - `remove`
+  - `clear`
+  - `clone`
+  - `merge`
+  - `export`
+  - `get_meta`
+  - `set_meta`
 - Explicit exclusions:
-    - no service location
-    - no container ownership
-    - no nested public service helper classes
+  - no service location
+  - no container ownership
+  - no nested public service helper classes
 
 ### FlextContainer
 
 - Role: runtime dependency store and resolver
 - Ownership:
-    - scoped container instances
-    - service values
-    - factories
-    - resources
-    - lookup and requirement APIs
-    - wiring hooks
+  - scoped container instances
+  - service values
+  - factories
+  - resources
+  - lookup and requirement APIs
+  - wiring hooks
 - Public methods:
-    - `shared`
-    - `scope`
-    - `add_service`
-    - `add_factory`
-    - `add_resource`
-    - `get`
-    - `require`
-    - `has`
-    - `list`
-    - `remove`
-    - `wire`
-    - `unwire`
+  - `shared`
+  - `scope`
+  - `add_service`
+  - `add_factory`
+  - `add_resource`
+  - `get`
+  - `require`
+  - `has`
+  - `list`
+  - `remove`
+  - `wire`
+  - `unwire`
 - Explicit exclusions:
-    - no message dispatch logic
-    - no plugin catalog logic
-    - no context orchestration
+  - no message dispatch logic
+  - no plugin catalog logic
+  - no context orchestration
 
 ### s
 
 - Role: only runtime bootstrapper
 - Ownership:
-    - create settings
-    - create context
-    - create container
-    - expose a direct execution contract for facades and service bases
+  - create settings
+  - create context
+  - create container
+  - expose a direct execution contract for facades and service bases
 - Public methods:
-    - `make_settings`
-    - `make_context`
-    - `make_container`
-    - `run`
+  - `make_settings`
+  - `make_context`
+  - `make_container`
+  - `run`
 - Explicit exclusions:
-    - no plugin storage
-    - no handler registry duties
-    - no compatibility surfaces
+  - no plugin storage
+  - no handler registry duties
+  - no compatibility surfaces
 
 ### FlextDispatcher
 
 - Role: only message dispatch and handler registration
 - Ownership:
-    - dispatch commands and queries
-    - publish events
-    - register and remove handlers
-    - report handler inventory
+  - dispatch commands and queries
+  - publish events
+  - register and remove handlers
+  - report handler inventory
 - Public methods:
-    - `dispatch`
-    - `publish`
-    - `add`
-    - `add_many`
-    - `remove`
-    - `has`
-    - `list`
-    - `clear`
+  - `dispatch`
+  - `publish`
+  - `add`
+  - `add_many`
+  - `remove`
+  - `has`
+  - `list`
+  - `clear`
 - Explicit exclusions:
-    - no plugin storage
-    - no settings bootstrapping
-    - no DI ownership
+  - no plugin storage
+  - no settings bootstrapping
+  - no DI ownership
 
 ### FlextHandler
 
 - Role: only individual handler contract and execution pipeline
 - Ownership:
-    - message validation
-    - single-handler execution
-    - capability checks
-    - callable adaptation
+  - message validation
+  - single-handler execution
+  - capability checks
+  - callable adaptation
 - Public methods:
-    - `handle`
-    - `run`
-    - `validate`
-    - `can_handle`
-    - `from_callable`
+  - `handle`
+  - `run`
+  - `validate`
+  - `can_handle`
+  - `from_callable`
 - Explicit exclusions:
-    - no batch registry behavior
-    - no plugin storage
-    - no runtime bootstrap
+  - no batch registry behavior
+  - no plugin storage
+  - no runtime bootstrap
 
 ### FlextCatalog
 
 - Role: only typed extension storage
 - Ownership:
-    - add and remove extensions
-    - retrieve and require extensions
-    - inventory and clearing
+  - add and remove extensions
+  - retrieve and require extensions
+  - inventory and clearing
 - Public methods:
-    - `add`
-    - `add_many`
-    - `get`
-    - `require`
-    - `has`
-    - `list`
-    - `remove`
-    - `clear`
+  - `add`
+  - `add_many`
+  - `get`
+  - `require`
+  - `has`
+  - `list`
+  - `remove`
+  - `clear`
 - Explicit exclusions:
-    - no handler registration
-    - no dispatch
-    - no extension invocation pipelines
+  - no handler registration
+  - no dispatch
+  - no extension invocation pipelines
 
 ### d
 
 - Role: only automation wrappers
 - Ownership:
-    - injection wrappers
-    - logging wrappers
-    - measurement wrappers
-    - scope wrappers
-    - result wrappers
-    - retry and timeout wrappers
+  - injection wrappers
+  - logging wrappers
+  - measurement wrappers
+  - scope wrappers
+  - result wrappers
+  - retry and timeout wrappers
 - Public methods:
-    - `inject`
-    - `log`
-    - `measure`
-    - `scope`
-    - `compose`
-    - `result`
-    - `retry`
-    - `timeout`
+  - `inject`
+  - `log`
+  - `measure`
+  - `scope`
+  - `compose`
+  - `result`
+  - `retry`
+  - `timeout`
 - Explicit exclusions:
-    - no container creation shortcuts
-    - no hidden runtime creation
-    - no compatibility aliases such as `combined`
+  - no container creation shortcuts
+  - no hidden runtime creation
+  - no compatibility aliases such as `combined`
 
 ## DI Baseline
 

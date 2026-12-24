@@ -6,8 +6,8 @@
 - [Members](#members)
 - [Execution Flows](#execution-flows)
 - [Dependencies](#dependencies)
-    - [Outgoing](#outgoing)
-    - [Incoming](#incoming)
+  - [Outgoing](#outgoing)
+  - [Incoming](#incoming)
 
 <!-- TOC END -->
 

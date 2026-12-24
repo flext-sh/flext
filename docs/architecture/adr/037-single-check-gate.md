@@ -72,7 +72,7 @@ and CI could not tell a forgotten local step from a real defect.
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
    `tests-full`). Here `mod-full` is the internal admission label elected for
-   public `make mod` without `RULES` or `LAWS`, not a public Make target.
+   public `make mod` without `RULES`, not a public Make target.
    Preserve that distinction in examples; do not add a compatibility target.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.

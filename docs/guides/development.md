@@ -53,7 +53,7 @@ retains and uses Testmon; a direct test-runner invocation is invalid evidence.
   Use canonical Pydantic presets and typed ports, not model-local algorithms.
 - Search and reuse domain-owned public helpers first. SSOT, YAGNI, DRY, and SOLID
   prohibit speculative abstractions and parallel/divergent implementations.
-- Inject `p` ports at the `api` composition root; keep Clean Architecture dependencies
+- Declare `p` ports on the owning service, which selects their implementations; keep Clean Architecture dependencies
   inward and config/settings at layer zero, with no runtime import of build tooling.
 - Tests use public facades, `tm`, the unified `conftest.py`, and typed shared fixtures.
 - Mocks, fakes, stubs, patching, private construction, duplicated setup, and hardcoded

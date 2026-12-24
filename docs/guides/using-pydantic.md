@@ -12,10 +12,10 @@
 - [What consumers never do](#what-consumers-never-do)
 - [Enforcement](#enforcement)
 - [Static and runtime typing evidence](#static-and-runtime-typing-evidence)
-    - [Analyzer rule review](#analyzer-rule-review)
-    - [Analyzer declaration owners](#analyzer-declaration-owners)
+  - [Analyzer rule review](#analyzer-rule-review)
+  - [Analyzer declaration owners](#analyzer-declaration-owners)
 - [Source-derived protocol contracts](#source-derived-protocol-contracts)
-    - [Dependency documentation references](#dependency-documentation-references)
+  - [Dependency documentation references](#dependency-documentation-references)
 
 <!-- TOC END -->
 
@@ -161,9 +161,11 @@ and its adapter translates a foreign payload once when the meanings differ.
 Do not translate an already matching model into another dict-shaped DTO merely
 because the call crosses a package boundary.
 
-`api.py` elects concrete adapters and constructs port-bearing services. It reads
-the validated settings/config owners and passes the needed values or contracts
-to those collaborators. Leaf models never acquire runtime knobs, open files,
+The owning service declares its ports and selects their implementations; `api.py` is
+only the MRO facade over them
+([ADR-019 Decision 2](../architecture/adr/019-service-contract-ports-operations.md#decision)).
+The service reads the validated settings/config owners and passes the needed values or
+contracts to those collaborators. Leaf models never acquire runtime knobs, open files,
 resolve services or read globals to discover dependencies. The port-free
 singleton and bootstrap exceptions remain owned by ADR-019; this guide does not
 turn the service container into a protocol resolver.

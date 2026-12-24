@@ -268,7 +268,7 @@ long-running WIP in the rig checkout.
   shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
   reporting missing operations to AI Hub. Use the documented worktree placement
-  in the global Gas City rule (`~/agents/rules/coordination/gascity.md`).
+  in the lane rule (`~/agents/rules/coordination/lane-collision.md`).
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
@@ -1167,11 +1167,14 @@ CLI + pytest plugin, **never imported at runtime**.
     - Modules outside the families read every letter from their own package root.
     - The layer direction still holds: a later letter is TYPE_CHECKING-only, from
       any package; the import law calculates that placement.
-    - Declared as one authored letter-binding rule in flext-infra's rule catalog
-      (`config/rules/**`; no rule is generated) over facts the engine computes, and
-      executed by check, its declaration-projection phase and admitted mod; it claims
-      ENFORCE-003, ENFORCE-051 and
-      ENFORCE-080, and ai-hub's hooks consume the same catalog ([ADR-028 Decision 10](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
+    - The law binds. Today no letter-binding rule exists in flext-infra's rule
+      catalog (`config/rules/**`), and no rule there claims ENFORCE-003 or
+      ENFORCE-051; ENFORCE-080 is claimed only by `facade-surface-composition`.
+      Import forms are rewritten by engine code, `import-normalization`
+      (`_utilities/_import_law/`), run by generation and by admitted mod. A
+      catalog rule and coverage of every case above are without detection; their
+      return is tracked in `flext-brr3y`
+      ([ADR-028 Decision 10](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
       epic `flext-lqfqo`).
 
   - **Imports are lazy, maximally and without exception: nothing loads until it is
@@ -1587,7 +1590,8 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner and `~/agents/rules/coordination/gascity.md`. A historical sweep
+  runtime owner (the `ai-hub gascity-*` verbs) and
+  `~/agents/rules/coordination/lane-collision.md`. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

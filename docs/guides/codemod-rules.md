@@ -8,14 +8,14 @@
 
 - [Catalogs and layers](#catalogs-and-layers)
 - [Make verbs](#make-verbs)
-    - [Production usage and method visibility](#production-usage-and-method-visibility)
-    - [Derivation caches](#derivation-caches)
+  - [Production usage and method visibility](#production-usage-and-method-visibility)
+  - [Derivation caches](#derivation-caches)
 - [Structural rules](#structural-rules)
-    - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
-    - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
-    - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
-    - [One domain layout: `_<domain>/<part>.py` behind `<domain>.py`](#one-domain-layout-_domainpartpy-behind-domainpy)
-    - [One rule per law](#one-rule-per-law)
+  - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
+  - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
+  - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
+  - [One domain layout: `_<domain>/<part>.py` behind `<domain>.py`](#one-domain-layout-_domainpartpy-behind-domainpy)
+  - [One rule per law](#one-rule-per-law)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -203,20 +203,20 @@ the retired rule's N802 identity exemption. UP040 publication policy is separate
 and unchanged. This preserves ADR-028 Decision 8: transformations must not create
 new lint or type violations. See the [typing specification](https://typing.python.org/en/latest/spec/protocol.html#protocol-members).
 
-The universal `rewire-test-assert-*` family implements the
+The universal `rewire-test-assert-*` family is to implement the
 [workspace assertion standard](using-flext-tests.md#workspace-assertion-standard)
 (not active: the family and `ban-test-assert` were deleted with the ast-grep catalog,
 and their return is tracked in `flext-brr3y`; the duty to use `tm` stays).
 Its matcher owner is `flext-tests`; its patterns, native fixtures, and generated
-snapshots have one writable owner in `flext-infra`. Consumers reexport the same
+snapshots must have one writable owner in `flext-infra`. Consumers reexport the same
 `tm` binding rather than copying matcher or transformation implementations.
-Rules must preserve Python's evaluation and scope semantics, not merely remove
-the `assert` token. A plain condition becomes one `tm.that(..., truth=...)`
+Its rules must preserve Python's evaluation and scope semantics, not merely remove
+the `assert` token. A plain condition must become one `tm.that(..., truth=...)`
 expression, with `assertion_message` when the assert carried one; a condition
 that needs its branch (the `branch-condition` util: narrowing or short-circuit)
-keeps one negated branch with the terminating `tm.reject`, without rebinding a
+must keep one negated branch with the terminating `tm.reject`, without rebinding a
 referenced name or changing the exception category. Runtime comparisons
-against the original snippets validate these properties; snapshot text alone
+against the original snippets must validate these properties; snapshot text alone
 does not prove them.
 
 ### Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)
@@ -251,9 +251,10 @@ canonical cure, applied at the origin and never by suppression or rule change
   are `int | None`; guard with an explicit `if ... is None: continue` before
   arithmetic instead of asserting or casting.
 
-The railway-result and rewire-test-assert families above remain the model for
-turning each cure into one generalized, budgeted rule with `expected` receipts;
-detection, repair and commit gate are delivered together
+Neither the railway-result nor the rewire-test-assert family exists in the catalog
+today. They remain the model for turning each cure into one generalized, budgeted
+rule with `expected` receipts; detection, repair and commit gate are delivered
+together
 ([ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 items 4 and 6).
 
@@ -261,14 +262,14 @@ Current state of the family below: the Rope contract `result-failure-rebind`
 (`config/rules/rope/contracts.yaml`) judges its own form. For the rest:
 no detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`.
 
-The universal railway-result rule family implements Railway-Oriented
+The universal railway-result rule family is to implement Railway-Oriented
 Programming (ROP) normalization over `FlextResult` (`r`): terminal `if res.failure:
-return ...` passthrough guards collapse to `return res`, single-argument transform
-and chain tails collapse to `.map(...)` and `.flat_map(...)`, ternary/branch
-unwraps collapse to `.unwrap_or(...)` and `.map_or(...)`, and manual
-`model_validate` `try`/`except` blocks collapse to `r[M].from_validation(...)`.
-Consecutive failure guards at the end of a function collapse bottom-up, and unused
-local `outcome = r[...]` aliases and their orphaned imports are pruned.
+return ...` passthrough guards must collapse to `return res`, single-argument
+transform and chain tails to `.map(...)` and `.flat_map(...)`, ternary/branch
+unwraps to `.unwrap_or(...)` and `.map_or(...)`, and manual `model_validate`
+`try`/`except` blocks to `r[M].from_validation(...)`. Consecutive failure guards at
+the end of a function must collapse bottom-up, and unused local
+`outcome = r[...]` aliases and their orphaned imports must be pruned.
 
 ### One relocation law: every declaration lives in its family
 
@@ -355,11 +356,12 @@ A module named `<domain>_<part>.py` moves to `_<domain>/<part>.py`, and `<domain
 inherits the parts. No source is moved or rewired by hand.
 
 - **Election.** Two or more prefixed modules in one directory, or one beside an
-  existing `<domain>.py`, form a domain. Nested domains settle in the same plan.
+  existing `<domain>.py` or `_<domain>/`, form a domain. Nested domains settle in the
+  same plan. ADR-014 owns the
+  [criteria](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#how-a-module-elects-its-domain).
 - **Facade.** The class of `<domain>.py` inherits every part, imported from the
   private package: `from flext_sample._utilities._docx import ...`. A missing facade
-  is generated inside the five families. Outside them the project declares it. A
-  class that already is the facade of one domain never becomes the facade of another
+  is generated. A class that already is the facade of one domain never becomes the facade of another
   domain it reads.
 - **Consumers.** Every reader imports the facade from the package that publishes it.
   A module named as text in a docstring, `import_module` or a `.json`, `.toml`,
@@ -368,8 +370,9 @@ inherits the parts. No source is moved or rewired by hand.
   private package of a moved module goes with it.
 - **Refusal.** The callback names every site it cannot prove, with its reason: an
   occupied or numbered destination, a module that reads its own location, a family
-  read as an object, two domains that need each other, or a facade the project must
-  declare. A refused site stays a violation.
+  read as an object, or two domains that need each other. ADR-014 lists every
+  reason. A refusal stops the run before any module moves, and the site stays a
+  violation.
 
 ### One rule per law
 
@@ -415,7 +418,7 @@ not an active detector.
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | T0 law selector                   | superseded: `--laws` no longer exists; use `RULES`                                                                                                                                       | `flext-brr3y.4`  |
 | TH1 protocol construction         | `ban-protocol-constructor`                                                                                                                                                               | `flext-brr3y.5`  |
-| TH2 letter binding, import header | the authored letter-binding rule (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions | `flext-brr3y.6`  |
+| TH2 letter binding, import header | the letter-binding law (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions              | `flext-brr3y.6`  |
 | TH3 protocol projection           | model-to-protocol generator; holder composition; duplicate retirement                                                                                                                    | `flext-brr3y.7`  |
 | TH4 Pydantic ConfigDict           | `config-dict-type-from-typings`, `rewire-relaxed-*`                                                                                                                                      | `flext-brr3y.8`  |
 | TH5 deep import                   | `rewire-deep-import-to-package`, `ban-consumer-submodule-import`, `ban-test-deep-module-import`                                                                                          | `flext-brr3y.9`  |
@@ -443,20 +446,24 @@ not an active detector.
 - **Executed rules are a gate metric.** The number of rules a `make mod` run
   executes per project is reported
   (no reporter found on 2026-12-23).
-  Its budget is a typed configuration key, never a number in code.
+  Its budget is a typed configuration key, never a number in code
+  (no budget key found on 2026-12-24; tracked in `flext-brr3y`).
 
-These laws are authored rules over computed facts, each with fixtures (epic
+These laws bind. No catalog rule in `config/rules/` states them today; what exists
+is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 `flext-lqfqo`):
 
 - **Letter binding and import header.** A name a module uses but binds nowhere is
   bound from the package that publishes it, grouped into one statement per package;
   the own letter, competing and duplicate origins, module-path and module-object
-  reads are rewritten to the binding ADR-028 Decision 10 elects.
+  reads are rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
+  `import-normalization` (`_utilities/_import_law/`), rewrites import forms; coverage
+  of each case here is not mapped.
 - **Constant type sets.** `isinstance(value, <set>)` outside the constants family,
   when the set is exactly a declared tuple-of-classes constant, is replaced by that
-  constant. The rule renderer resolves deferred constants through the facade's
-  lazy member owner before electing the set by value. Two unmarked constants
-  with the same set fail with both paths.
+  constant. A renderer exists (`_utilities/_codemod/type_set_rules.py`: it elects
+  the set by value and fails on two constants holding the same set, naming both
+  paths), but no caller runs it, so the law is without detection.
 - **No deprecation window in this pipeline.** Every consumer of a renamed or moved
   name in the governed roots is rewired in the same cutover, so no pass-through or
   compatibility read survives.
@@ -584,13 +591,11 @@ the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
 
-The [comparison fixture](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/tests/unit/codemod/test_rule_fixture_snapshots.py#L443-L505)
-also expects different lazy and eager event sequences for the original assertion
-and the rewritten call. Python evaluates an
+Python evaluates an
 [assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
 only after its condition fails; a call argument is evaluated before the call.
-A test that accepts both traces does not prove unchanged behavior. The runtime
-counterexample must compare each admitted form against the same intended
+A test that accepts both evaluation orders does not prove unchanged behavior. The
+runtime counterexample must compare each admitted form against the same intended
 observable contract, including the successful path where the message is unused.
 
 The correction belongs to the existing admission and rewrite owner. Preserve the
@@ -598,7 +603,7 @@ required evaluation or establish and test the precise preconditions for an
 equivalent emitted form. Until then, retain the source and report the unproved
 precondition through the existing receipt. This qualification does not disable
 the mandatory unsafe-fix channel or change rule severity, scope or `unfixable`
-policy. The cited source and fixture establish a qualification gap; the complete
+policy. The cited source establishes a qualification gap; the complete
 native transformation pipeline was not executed in this documentation review.
 
 Classify a finding against its actual law: language/type requirement, accepted FLEXT

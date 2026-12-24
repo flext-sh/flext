@@ -9,24 +9,25 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-23.2; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-24.1; supersedes 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
 - [Context](#context)
 - [Decision](#decision)
-    - [1. Semantic facade ownership](#1-semantic-facade-ownership)
-    - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
-    - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
-    - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
-    - [4. Centralized backup cycle](#4-centralized-backup-cycle)
-    - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
-    - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
+  - [1. Semantic facade ownership](#1-semantic-facade-ownership)
+  - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
+  - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
+  - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
+  - [4. Centralized backup cycle](#4-centralized-backup-cycle)
+  - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
+  - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 - [Amendment 2026-12-11: family shape is one callback phase of the single cycle](#amendment-2026-12-11-family-shape-is-one-callback-phase-of-the-single-cycle)
+- [History](#history)
 
 <!-- TOC END -->
 
@@ -79,17 +80,19 @@ has already passed its runtime and native validation gates.
 1. Each package retains its canonical private families and `base.py` entry points.
    Ordinary module filenames do not begin with `_`; facade-owned directories do.
    Python protocol files retain their required names.
-2. Related declarations form a meaningful domain directory, such as `_acl`, with
-   responsibility-based modules such as `behavioral.py`, `comparator.py`,
-   `converter.py`, `events.py`, and `runtime.py`. Do not emit `_part`, `_parts`,
-   numeric chunk identities, or arbitrary collision suffixes as module owners.
-   At every nested domain level, the module basename states the remaining
-   responsibility without repeating a directory-owned prefix. For example,
-   `_rope/rope_source_bases_runtime.py` becomes `_rope/source_bases_runtime.py`;
-   `_rope/_analysis/rope_analysis_workspace.py` becomes `_rope/_analysis/workspace.py`
-   only when native identity proves one unoccupied destination. Preserve a repeated
-   word when it names a distinct domain responsibility; ambiguity fails before
-   effects rather than manufacturing another suffix.
+2. Related declarations form a domain directory, such as `_acl`, with modules named by
+   responsibility, such as `behavioral.py`, `comparator.py` or `events.py`. A module
+   named `<domain>_<part>.py` is converted to `_<domain>/<part>.py` behind the facade
+   `<domain>.py`, which the codemod generates. This applies everywhere, with the most
+   automation possible (operator order
+   `operator-order-2026-12-22-domain-prefixed-modules`, quoted in
+   [ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+   At every level, the module name states only what its directories do not state. A
+   module that repeats the name of its private directory drops that word. For example,
+   `_rope/rope_source_bases_runtime.py` becomes `_rope/source_bases_runtime.py`. Do not
+   emit `_part`, `_parts`, numeric chunk identities or collision suffixes as module
+   owners. An ambiguous or occupied destination fails before any effect.
+   [How a module elects its domain](#how-a-module-elects-its-domain) owns the criteria.
 3. A facade imports its owned concrete subclasses or subfacades and reexports
    only those through its canonical base-class namespace. Implementations remain
    in their declaration owners; the facade does not duplicate their bodies or
@@ -123,23 +126,6 @@ has already passed its runtime and native validation gates.
    MRO; reject unresolved ownership and occupied destinations before publication.
    Compatibility aliases and duplicate old/new owners are not migration results.
 
-**Amendment 2026-12-22 — how a domain is read (item 2).** Operator: "esses modulos tipo
-docx_<name>.py tem que ser convertido para _docx/<name>.py e ter uma facade gerada
-automaticamente docx.py , arrume todos em todos os lugares e use o maximo de automação".
-*Decided, not yet active:* `flext-mewkj` lands the codemod that applies it. The domain
-of a module is read from the sources, never from a list of names:
-
-- A leading name is a domain when two or more sibling modules repeat it, or when one
-  module repeats it beside an existing `<domain>.py` or `_<domain>/`. The domain name
-  is the longest run of leading words that all its modules share, so
-  `atomic_file_lock.py` and `atomic_file_read.py` form `_atomic_file/`.
-- A module that repeats the name of the private directory it already is in drops it.
-- Nested domains follow the same reading, from the outermost to the innermost.
-- A module whose remaining name is a number, a Python keyword or already taken keeps
-  its place and is a violation with its reason: `fresh_import.py` beside a
-  `fresh_*.py` sibling cannot become `_fresh/import.py`, so its owner gives it a
-  name that states the responsibility.
-
 The accepted 2026-10-28 [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
 contract owns the corresponding protocol-module layout and its complete semantic
 consumer cutover. Apply the family ownership rules above to that projection;
@@ -156,6 +142,48 @@ directory's spelling. Children are planned before their owning facade, and their
 lazy projections, native source moves and dependent imports share one authenticated
 candidate and publisher. Convergence is a source fixed point, not a limit derived
 from the number of facade families.
+
+#### How a module elects its domain
+
+This is the target contract. It is not active yet (bead `flext-pse94`). No project
+counts as converted before its pilot proves it.
+
+The codemod reads the domain from the module paths, never from a list of names. It
+looks at the modules of a package (a directory with `__init__.py`).
+
+1. Inside a private directory `_<domain>/`, a module named `<domain>_<part>.py` becomes
+   `<part>.py` in the same directory.
+2. Otherwise the first word of the name is a domain when two or more sibling modules
+   share it. One module is enough when `<word>.py` or the package `_<word>/` already
+   exists beside it.
+3. The domain name is the longest run of words that the whole group shares. An existing
+   `<word>.py` or `_<word>/` keeps it at that one word.
+4. The rule repeats inside each new domain until no module moves. The private package
+   `_<module>/` of a moved module moves with it.
+5. A generated protocol module follows the place of its model.
+6. The codemod does not rename test modules that pytest collects, `conftest.py`,
+   modules whose name begins with `_`, or declared generated trees.
+
+One plan carries the moves, the consumers, the module names and paths written as text,
+the generated facade and the exports. Only the facade imports the parts.
+
+A refusal stops the whole run before any module moves, and the commit aborts. The
+codemod reports every refused site with its reason:
+
+- the rest of the name is not a valid module name, such as the reserved word left by
+  `fresh_import.py`;
+- the module is numbered, because its name must state a responsibility;
+- the destination is occupied;
+- the facade `<domain>.py` would be a generated contract;
+- the domain has no single owner, or a part cannot free the class name of the facade;
+- a module that moves, its private package included, reads its own location
+  (`__file__`, `__package__`, `__path__`, `__spec__`);
+- a consumer reads the private package as an object, whatever the import form;
+- a consumer cannot use the facade in place of a part;
+- two domains need each other.
+
+The owner corrects the name or the consumer by hand and runs the codemod again. A
+refusal is never recorded as an exception.
 
 **Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
 
@@ -453,3 +481,9 @@ not by a separate reshape driver. The `mod` side already runs that skeleton
 ledger over the same Rope workspace. Execution truth and the correction series (M1-M7)
 live in bead `flext-4psys`; the measurements are recorded once in the ADR-028 amendment
 and are not repeated here.
+
+## History
+
+| Date | Change | Section | Authority |
+| --- | --- | --- | --- |
+| 2026-12-24 | Item 2 rewritten: `<domain>_<part>.py` becomes `_<domain>/<part>.py` behind a generated facade; domain election added (target, `flext-pse94`) | §1 item 2; §1 "How a module elects its domain" | Operator orders `operator-order-2026-12-22-domain-prefixed-modules` and 2026-12-24 (rewrite in place) |
