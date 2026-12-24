@@ -32,7 +32,7 @@ entry point. It does not own the WIP lifecycle.
    its work in progress; never wait for it.
 3. Keep authorized WIP published on its lane. Follow the root
    Build & Test cycle (`AGENTS.md#build--test`) and the
-   retirement contract in `.agents/skills/flext-law/SKILL.md#fleet-integration-continuity`.
+   retirement contract in `.agents/skills/flext-law/references/integration-and-tracker.md#fleet-integration-continuity`.
 4. Inspect the target and head with `ai-hub wip pr-list --json`. Read review
    threads with `ai-hub wip reviews --pr <number> --json`. Compare the checks
    reported by `ai-hub wip status --beads <id> --json` with the required checks
