@@ -24,7 +24,7 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
 - **Never wait for load and never stop on a heavy operation.** Keep executing the
   plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
   background or a subagent, never as a reason to block or stall. Apply the approved
-  [local validation cycle](#build--test); the commit
+  [local validation cycle](../../AGENTS.md#build--test); the commit
   hook and integration CI still validate their own candidate bytes. Review and
   follow the real laws, rules, skills, research and best practices
   before acting. Unhandled failures, suppressed diagnostics, unexplained output,
