@@ -1,5 +1,24 @@
 # ADR-032 — Host-Wide Admission for Heavy Gates
 
+<!-- TOC START -->
+
+- [Context](#context)
+- [Decision](#decision)
+  - [Queue and slots](#queue-and-slots)
+  - [Classes, capacity and host load](#classes-capacity-and-host-load)
+  - [Which runs queue](#which-runs-queue)
+  - [Repeat limit and early failure](#repeat-limit-and-early-failure)
+  - [Run limits and consumers](#run-limits-and-consumers)
+- [Options considered](#options-considered)
+- [Architecture impact](#architecture-impact)
+- [Consequences](#consequences)
+- [Verification](#verification)
+- [State of implementation](#state-of-implementation)
+- [References](#references)
+- [History](#history)
+
+<!-- TOC END -->
+
 - **Status:** Accepted
 - **Date:** 2026-11-12
 - **Domain:** toolchain
@@ -190,20 +209,23 @@ busy all day.
     - Every full-weight run that completes with exit 0 appends one record to
       `history/<checkout-digest>.jsonl` in the queue directory, under the queue
       lock: verb, selection, checkout root, admission time and finish time.
+
     - A run that fails, is refused, times out or is killed writes no record, so
       the corrected run is always admitted.
+
     - A full-weight request is refused before it queues when the same verb
       succeeded in that checkout less than its window ago. The refusal is a
       failure (exit 75, never a pass, never a silent downgrade) and names the
       earlier run, the time left and the lighter command.
+
     - Windows are declared in `Infra.gate_admission.repeat`:
 
-      | Full-weight (limited) | Window | Lighter form (not limited by this rule) |
-      | --- | --- | --- |
-      | `make check-full` | 30 min | `make check` |
-      | `make tests-full` | 60 min | `make tests` (Testmon selection) |
-      | `make mod` without `LAWS`/`RULES` | 120 min | `make mod` with `LAWS` or `RULES` |
-      | `make mod` with the same `LAWS`/`RULES` selection | 5 min | a different selection |
+      | Full-weight (limited)                             | Window  | Lighter form (not limited by this rule) |
+      | ------------------------------------------------- | ------- | --------------------------------------- |
+      | `make check-full`                                 | 30 min  | `make check`                            |
+      | `make tests-full`                                 | 60 min  | `make tests` (Testmon selection)        |
+      | `make mod` without `LAWS`/`RULES`                 | 120 min | `make mod` with `LAWS` or `RULES`       |
+      | `make mod` with the same `LAWS`/`RULES` selection | 5 min   | a different selection                   |
 
     - Lighter heavy forms still queue. CI runners and the generated pre-push hook,
       which runs the full matrix once per push, are not limited. `make gen` is not
@@ -268,22 +290,22 @@ busy all day.
 
 ## Options considered
 
-| Option | Benefits | Costs and risks | Result |
-| --- | --- | --- | --- |
-| Refuse a verb above the load limit | fails at once | the caller has to come back and try again | Rejected 2026-12-10 |
-| Queue with a wait deadline (900 s batch, 600 s interactive) | bounded wait | a waiter that gives up re-queues and loses its place | Rejected 2026-12-18 |
-| Queue with no wait deadline, budget armed at admission | queue time is never run time | a verb may wait long | Accepted |
-| Wrap each recipe in a transient scope with kernel limits | bounds real memory and CPU of the process tree | retired on operator guidance of 2026-12-08 | Retired |
-| Two CPUs for the test verbs (proposed 2026-12-17) | more CPU per test run | changes the one-CPU rule of 2026-12-13 | Not adopted 2026-12-20 |
+| Option                                                      | Benefits                                       | Costs and risks                                      | Result                 |
+| ----------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------- | ---------------------- |
+| Refuse a verb above the load limit                          | fails at once                                  | the caller has to come back and try again            | Rejected 2026-12-10    |
+| Queue with a wait deadline (900 s batch, 600 s interactive) | bounded wait                                   | a waiter that gives up re-queues and loses its place | Rejected 2026-12-18    |
+| Queue with no wait deadline, budget armed at admission      | queue time is never run time                   | a verb may wait long                                 | Accepted               |
+| Wrap each recipe in a transient scope with kernel limits    | bounds real memory and CPU of the process tree | retired on operator guidance of 2026-12-08           | Retired                |
+| Two CPUs for the test verbs (proposed 2026-12-17)           | more CPU per test run                          | changes the one-CPU rule of 2026-12-13               | Not adopted 2026-12-20 |
 
 ## Architecture impact
 
-| Area | Change | Owner | Unchanged boundary |
-| --- | --- | --- | --- |
-| Heavy routes | admit in process before work | `flext-infra` (`u.Infra` gate admission) | no wrapper and no consumer queue |
+| Area                           | Change                                          | Owner                                        | Unchanged boundary                                 |
+| ------------------------------ | ----------------------------------------------- | -------------------------------------------- | -------------------------------------------------- |
+| Heavy routes                   | admit in process before work                    | `flext-infra` (`u.Infra` gate admission)     | no wrapper and no consumer queue                   |
 | Generated Make and commit hook | no `timeout` prefix; class marker and pool size | `flext-infra` templates and `make.admission` | public verbs ([ADR-037](037-single-check-gate.md)) |
-| Process runtime | lock-free signal handlers | `flext-cli` | route budgets |
-| Host pressure | read from a published snapshot | the host-budget owner | `flext-infra` does not measure it |
+| Process runtime                | lock-free signal handlers                       | `flext-cli`                                  | route budgets                                      |
+| Host pressure                  | read from a published snapshot                  | the host-budget owner                        | `flext-infra` does not measure it                  |
 
 ## Consequences
 
@@ -312,23 +334,23 @@ busy all day.
 Checked on 2026-12-24 by sampling `flext-infra/src`; no test was run for this
 table.
 
-| Decision item | Status | Durable evidence |
-| --- | --- | --- |
-| 1 | Implemented; `upg` (item 12) has no admitted route | `services/cli_routes_workspace.py`, `cli_routes_refactor.py`, `codegen.py` |
-| 2 | Implemented; an unselected full test run arms no route budget | `_utilities/gate_admission.py` (`gate_admission_suite_budget`) |
-| 3 | Implemented: one live ticket per checkout, whatever its gate | `_utilities/gate_admission.py` (`_enqueue`), `tests/unit/gates/test_gate_admission_budget.py` |
-| 4 | Implemented as budget-based expiry; no `ttl_seconds` exists | `_utilities/gate_admission.py`, `config/infra.yaml` |
-| 5, 6 | Implemented; a process that the ticket owner is not an ancestor of does not inherit the ticket and queues instead of failing | `_utilities/gate_admission.py` (`_inherited_ticket`), `_constants/make.py` |
-| 7, 8 | Implemented. The execution-context guide still computes `(1 + 1) × 2`; item 16 governs | flext-infra #3151, `config/infra.yaml` |
-| 9, 10, 11 | Implemented | flext-infra #3100, `_utilities/gate_admission.py` |
-| 12 | Direction for light runs: `light_test_verb` is absent and `_tests` admits selected runs too. [ADR-037](037-single-check-gate.md) Decision 5 still limits the load queue to the full forms; this item, from the later order of 2026-12-12, governs | `services/cli_routes_workspace.py` |
-| 13 | Direction: only the CI changed-path filter exists (`docs_only_globs`); the hook has none, no `c.Infra` suffix constant exists, and no public `docs` verb exists (`PUBLIC_VERBS`; [ADR-037](037-single-check-gate.md) lists none) | `templates/project/base/.github/workflows/ci.yml.j2` |
-| 14 | Implemented | `config/infra.yaml`, `_utilities/gate_admission.py` |
-| 15 | Phase order implemented; preflight implemented in part (toolchain, repeat limit, `mod` selection) | flext-infra #2426, `check/workspace_check.py` |
-| 16 | Implemented. [ADR-029](029-always-working-one-complete-cycle.md) still states a load average of 20 and two workers for `tests-full`; items 9 and 16, later dated, govern | flext-infra #3054, `config/codegen.yaml` |
-| 17 | Implemented, not re-checked | flext-cli #550 |
-| 18 | Consumer side not checked | none |
-| 19 | Implemented | flext-infra #3248, `services/run_platform.py` |
+| Decision item | Status                                                                                                                                                                                                                                            | Durable evidence                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1             | Implemented; `upg` (item 12) has no admitted route                                                                                                                                                                                                | `services/cli_routes_workspace.py`, `cli_routes_refactor.py`, `codegen.py`                    |
+| 2             | Implemented; an unselected full test run arms no route budget                                                                                                                                                                                     | `_utilities/gate_admission.py` (`gate_admission_suite_budget`)                                |
+| 3             | Implemented: one live ticket per checkout, whatever its gate                                                                                                                                                                                      | `_utilities/gate_admission.py` (`_enqueue`), `tests/unit/gates/test_gate_admission_budget.py` |
+| 4             | Implemented as budget-based expiry; no `ttl_seconds` exists                                                                                                                                                                                       | `_utilities/gate_admission.py`, `config/infra.yaml`                                           |
+| 5, 6          | Implemented; a process that the ticket owner is not an ancestor of does not inherit the ticket and queues instead of failing                                                                                                                      | `_utilities/gate_admission.py` (`_inherited_ticket`), `_constants/make.py`                    |
+| 7, 8          | Implemented. The execution-context guide still computes `(1 + 1) × 2`; item 16 governs                                                                                                                                                            | flext-infra #3151, `config/infra.yaml`                                                        |
+| 9, 10, 11     | Implemented                                                                                                                                                                                                                                       | flext-infra #3100, `_utilities/gate_admission.py`                                             |
+| 12            | Direction for light runs: `light_test_verb` is absent and `_tests` admits selected runs too. [ADR-037](037-single-check-gate.md) Decision 5 still limits the load queue to the full forms; this item, from the later order of 2026-12-12, governs | `services/cli_routes_workspace.py`                                                            |
+| 13            | Direction: only the CI changed-path filter exists (`docs_only_globs`); the hook has none, no `c.Infra` suffix constant exists, and no public `docs` verb exists (`PUBLIC_VERBS`; [ADR-037](037-single-check-gate.md) lists none)                  | `templates/project/base/.github/workflows/ci.yml.j2`                                          |
+| 14            | Implemented                                                                                                                                                                                                                                       | `config/infra.yaml`, `_utilities/gate_admission.py`                                           |
+| 15            | Phase order implemented; preflight implemented in part (toolchain, repeat limit, `mod` selection)                                                                                                                                                 | flext-infra #2426, `check/workspace_check.py`                                                 |
+| 16            | Implemented. [ADR-029](029-always-working-one-complete-cycle.md) still states a load average of 20 and two workers for `tests-full`; items 9 and 16, later dated, govern                                                                          | flext-infra #3054, `config/codegen.yaml`                                                      |
+| 17            | Implemented, not re-checked                                                                                                                                                                                                                       | flext-cli #550                                                                                |
+| 18            | Consumer side not checked                                                                                                                                                                                                                         | none                                                                                          |
+| 19            | Implemented                                                                                                                                                                                                                                       | flext-infra #3248, `services/run_platform.py`                                                 |
 
 ## References
 
@@ -339,21 +361,21 @@ table.
 
 ## History
 
-| Date | Change | Section | Authority |
-| --- | --- | --- | --- |
-| 2026-11-12 | Host-wide queue created | Decision 1–6 | 2026-11-12, flext #590 |
-| 2026-11-13 | Repeat limit, fail early, run limits of every verb | Decision 14–16 | 2026-11-13, flext #595, #601 |
-| 2026-11-27 | `make gen`, `fix` and `fmt` retired (ADR-037; `gen` public again 2026-12-22) | Decision 14, 18 | flext #750 |
-| 2026-11-29 | Full public check is `make check-full` | Decision 14 | — |
-| 2026-12-08 | Transient scope wrapper and `MemoryMax`/`CPUQuota` retired | Decision 16 | 2026-12-09, flext #810 |
-| 2026-12-10 | Wait in a queue, never refuse; ceiling per CPU replaces the load-average limit; idle start under normal pressure | Decision 9 | — |
-| 2026-12-10 | Blocked head skipped; duplicate enqueue refused | Decision 3 | 2026-12-10, flext #837 |
-| 2026-12-11 | Budget enforced by the owner; lock-free handlers; interactive class | Decision 4, 7, 17 | 2026-12-11, flext #828 |
-| 2026-12-12 | Documentation-only skip | Decision 13 | — |
-| 2026-12-12 | Commit hook skips the load wait | Decision 10 | 2026-12-12, flext #899 |
-| 2026-12-12 | Light test runs never wait | Decision 12 | 2026-12-12, flext #847, #921 |
-| 2026-12-12 | CI runner reads no snapshot | Decision 11 | 2026-12-12, flext #849 |
-| 2026-12-18 | No wait deadline; admission wait keys removed; one ticket per lane whatever the gate (the refusal of 2026-12-10 named the same gate) | Decision 2, 3, 5 | — |
-| 2026-12-20 | One CPU per admitted run (two CPUs proposed 2026-12-17, not adopted) | Decision 16 | 2026-12-20, flext #946 |
-| — | Local commands through the command runner | Decision 19 | flext #876 |
-| 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept | all | — |
+| Date       | Change                                                                                                                               | Section           | Authority                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------- | ---------------------------- |
+| 2026-11-12 | Host-wide queue created                                                                                                              | Decision 1–6      | 2026-11-12, flext #590       |
+| 2026-11-13 | Repeat limit, fail early, run limits of every verb                                                                                   | Decision 14–16    | 2026-11-13, flext #595, #601 |
+| 2026-11-27 | `make gen`, `fix` and `fmt` retired (ADR-037; `gen` public again 2026-12-22)                                                         | Decision 14, 18   | flext #750                   |
+| 2026-11-29 | Full public check is `make check-full`                                                                                               | Decision 14       | —                            |
+| 2026-12-08 | Transient scope wrapper and `MemoryMax`/`CPUQuota` retired                                                                           | Decision 16       | 2026-12-09, flext #810       |
+| 2026-12-10 | Wait in a queue, never refuse; ceiling per CPU replaces the load-average limit; idle start under normal pressure                     | Decision 9        | —                            |
+| 2026-12-10 | Blocked head skipped; duplicate enqueue refused                                                                                      | Decision 3        | 2026-12-10, flext #837       |
+| 2026-12-11 | Budget enforced by the owner; lock-free handlers; interactive class                                                                  | Decision 4, 7, 17 | 2026-12-11, flext #828       |
+| 2026-12-12 | Documentation-only skip                                                                                                              | Decision 13       | —                            |
+| 2026-12-12 | Commit hook skips the load wait                                                                                                      | Decision 10       | 2026-12-12, flext #899       |
+| 2026-12-12 | Light test runs never wait                                                                                                           | Decision 12       | 2026-12-12, flext #847, #921 |
+| 2026-12-12 | CI runner reads no snapshot                                                                                                          | Decision 11       | 2026-12-12, flext #849       |
+| 2026-12-18 | No wait deadline; admission wait keys removed; one ticket per lane whatever the gate (the refusal of 2026-12-10 named the same gate) | Decision 2, 3, 5  | —                            |
+| 2026-12-20 | One CPU per admitted run (two CPUs proposed 2026-12-17, not adopted)                                                                 | Decision 16       | 2026-12-20, flext #946       |
+| —          | Local commands through the command runner                                                                                            | Decision 19       | flext #876                   |
+| 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                            |

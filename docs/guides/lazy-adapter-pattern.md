@@ -73,10 +73,10 @@ violates the rule because `m` is composed by the facade MRO.
 
 ```bash
 # Gate 3: import must not load the heavy library
-ai-hub run -- python -c "import flext_core; import sys; print('pydantic_settings' in sys.modules)"  # False
+python -c "import flext_core; import sys; print('pydantic_settings' in sys.modules)"  # False
 
 # Benchmark
-ai-hub run -- python -X importtime -c "import flext_core" 2>&1 | tail -1
+python -X importtime -c "import flext_core" 2>&1 | tail -1
 ```
 
 ## Measured (flext-core, 2026-12-10)

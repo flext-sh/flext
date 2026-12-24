@@ -111,17 +111,17 @@ repairs imports.
 
 ### Production usage and method visibility
 
-Run `ai-hub run -- make mod RULES=callback:production-usage` from a project or
+Run `make mod RULES=callback:production-usage` from a project or
 the workspace root. The workspace coordinator visits governed repositories in
 dependency order. Inspect without publishing with
-`ai-hub run -- flext-infra refactor mod --repository-root . --rule
+`flext-infra refactor mod --repository-root . --rule
 callback:production-usage --dry-run`.
 A dry run that proposes edits exits unsuccessfully.
 
 Include every external caller in the analysis before removing or renaming
 methods. Pass one `--consumer-roots /path/to/project` per additional checkout
 to the CLI. With the generated Makefile, use
-`ai-hub run -- make mod RULES=callback:production-usage CONSUMER_ROOTS="/path/one /path/two"`.
+`make mod RULES=callback:production-usage CONSUMER_ROOTS="/path/one /path/two"`.
 These roots are read-only. Use the same roots for inspection, application
 and verification. Selecting producers with `--projects` does not restrict
 the search for callers to those producers.

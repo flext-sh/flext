@@ -334,7 +334,7 @@ worktree root. `make tests` uses persistent native Testmon selection; an explici
 required `make tests-full` executes the complete applicable population once and
 records it under the incremental Testmon environment, without a preliminary run
 ([ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md)). The shared
-[canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+canonical commands rule of the operator's governance catalog
 owns the time limits; the `flext-infra` tooling configuration and runner apply them.
 
 Use only the scope supported by the root dispatcher. Keep Testmon state and obtain

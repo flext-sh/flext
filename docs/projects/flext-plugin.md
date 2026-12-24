@@ -37,7 +37,7 @@ railway-oriented service facade. Hot reload is declared but not implemented:
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-plugin
+pip install flext-plugin
 ```
 
 ```python

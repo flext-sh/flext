@@ -58,7 +58,7 @@ shape, and [ADR-028 Decision 18](architecture/adr/028-facade-boundary-orchestrat
 owns generalized rules. The [owner map](GOVERNANCE.md#owner-routing) routes their
 implementation and validation; a rule match alone does not prove runtime behavior.
 
-For Notion project indexes and official copies, follow the existing
+For external project indexes and official copies, follow the existing
 [publication and source-traceability contract](standards/documentation.md#publication).
 Keep repository sources, curated indexes and dated evidence in their declared owners.
 
