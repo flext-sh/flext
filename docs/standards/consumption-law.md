@@ -48,15 +48,10 @@ through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-f
 | `from flext_core._models import FlextModels`       | Private path is outside this matcher and fails `ban-private-import` | Reject external use                                     |
 | `from flext_core.lazy import install_lazy_exports` | Bootstrap path is exempt                                            | Reserve for generated initialization                    |
 
-Run the Infra fixture gate against its staged catalog. The ast-grep cases
-`tests/ban-consumer-submodule-import-test.yml` and `tests/ban-private-import-test.yml`
-under `src/flext_infra/config/rules/ast-grep` are superseded
-([flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890)):
-the Rope import law owns the fixture proof
+The Rope import law owns the fixture proof
 (`flext-infra/tests/unit/refactor/test_infra_refactor_import_normalization*.py`).
-The fixture project has its own
-generated utility values. Check the real consumer separately. A rule-local
-valid case means only that this particular rule should stay silent.
+Check the real consumer separately: a valid case means only that this particular rule
+should stay silent.
 
 ### R1a — Lazy-Init Re-Export Derivation (how `pkg.__all__` is built)
 
