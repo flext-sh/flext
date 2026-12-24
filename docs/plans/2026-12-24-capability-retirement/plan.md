@@ -63,29 +63,30 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                          |
-| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | archive until a consumer exists                                                         |
-| `flext-plugin`        | the aggregator only             | archive until a consumer exists                                                         |
-| `flext-observability` | the aggregator only             | freeze; return over OpenTelemetry with a consumer                                       |
-| `flext-quality`       | the aggregator only             | freeze; its documentation engine repeats another                                        |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | archive; a real case starts as a dbt project                                            |
-| `flext-web`           | `flext-api` and `flext-quality` | keep: [operation transports](../2026-12-24-operation-transports/plan.md) gives it a use |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                 |
+| Library               | Who imports it                  | Proposed state                                                                                     |
+| --------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | retire; see the open decision                                                                      |
+| `flext-plugin`        | the aggregator only             | retire; see the open decision                                                                      |
+| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                     |
+| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                   |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                        |
+| `flext-web`           | `flext-api` and `flext-quality` | stays while [operation transports](../2026-12-24-operation-transports/plan.md) gives it a consumer |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                            |
 
-Frozen means corrections and upgrades only, with no new capability. Archived means that
-the package leaves the workspace and its repository becomes read-only.
+Retired means that the package leaves the workspace and its repository becomes read-only.
+There is no state in between: the universal law deletes production code without a
+consumer, and a library kept only for corrections and upgrades is that code.
 
 ## Requirements
 
 | ID   | Priority | Requirement                                                                               | Phase |
 | ---- | -------- | ----------------------------------------------------------------------------------------- | ----- |
 | R-01 | Must     | The census is repeated on the day of each retirement, including use by name and by script | MVP   |
-| R-02 | Must     | The operator approves each library separately                                             | MVP   |
+| R-02 | Must     | The operator authorizes the act of archiving each repository; the retirement is the law   | MVP   |
 | R-03 | Must     | A last version is published, with a notice that names the replacement or says none        | MVP   |
 | R-04 | Must     | The aggregator, the generators and the documents stop naming the package in one delivery  | MVP   |
 | R-05 | Must     | An archived library returns only through the extraction gate of ADR-009                   | MVP   |
-| R-06 | Should   | The same rule reaches unused modules inside a library that stays                          | MVP   |
+| R-06 | Must     | The same rule reaches unused modules inside a library that stays                          | MVP   |
 
 ## Acceptance criteria
 
@@ -103,8 +104,6 @@ the package leaves the workspace and its repository becomes read-only.
 | ------------------------------------------------- | ----: | -----: | ------------------ | -------------------------- |
 | Libraries imported by nobody but the aggregator   |     4 |      0 | the census of R-01 | after the last retirement  |
 | dbt packages without a model                      |     4 |      0 | search for models  | after the last retirement  |
-
-A frozen library still counts in the first row until it gains a user or is archived.
 
 ## User journey
 
@@ -128,12 +127,14 @@ flowchart LR
 | Assumption or risk                                               | Validation or response                                           |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
 | The census does not see use by text, by script or outside GitHub | R-01 repeats it; R-03 keeps a version; the notice asks for users |
-| `flext-observability` returns with the first remote service      | Freezing keeps the name; the return starts from OpenTelemetry    |
+| `flext-observability` returns with the first remote service      | It returns through R-05, over OpenTelemetry                      |
 
 ## Open decisions
 
-One answer per row of the table: archive, freeze or keep. The recommendation is the third
-column.
+[ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) froze
+`flext-grpc` and `flext-plugin` until a consumer exists. That keeps code that the universal
+law deletes. The operator says which one holds: retire the two, as the table does, or keep
+the item of the ADR as a declared exception.
 
 ## Approval
 

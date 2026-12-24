@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-04 and R-09 to R-12; the others follow
+- **Target phase:** MVP, except R-07
 - **Domain:** tooling
 - **Related ADRs:** [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md)
   (decision), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -137,34 +137,35 @@ the owners above join it, instead of opening their own reader.
 | R-02 | Must     | Each prohibition has a test that shows the forbidden form aborting the commit                 | MVP    |
 | R-03 | Must     | A law uses the lowest rung of the ADR-042 ladder that can hold it                             | MVP    |
 | R-04 | Must     | No engine reduction touches a law with an open disposition                                    | MVP    |
-| R-05 | Must     | `production-usage` sees nested classes and generated modules, and ignores look-alike text     | Future |
-| R-06 | Should   | Code reached only by tests leaves with those tests                                            | Future |
+| R-05 | Must     | `production-usage` sees nested classes and generated modules, and ignores look-alike text     | MVP    |
+| R-06 | Must     | Code reached only by tests leaves with those tests                                            | MVP    |
 | R-07 | Should   | Large fixtures are generated during the test                                                  | Future |
-| R-08 | Could    | The Git capability has a runtime owner that does not load the whole tool                      | Future |
+| R-08 | Must     | No program imports `flext-infra` at run time; the Git capability moves to a runtime owner     | MVP    |
 | R-09 | Must     | `libcst` leaves the source, `pyproject.toml` and the lock                                     | MVP    |
 | R-10 | Must     | No module reads or rewrites Python by calling `ast` directly                                  | MVP    |
 | R-11 | Must     | Discovery, projection, repair and verification are callbacks over one Rope project            | MVP    |
 | R-12 | Must     | An operation uses the native Rope refactoring before any code of ours                         | MVP    |
-| R-13 | Should   | Every member locks the same revision of the Rope fork                                         | MVP    |
-| R-14 | Should   | A validator of YAML or TOML comes from the Pydantic model, never written by hand              | Future |
+| R-13 | Must     | Every member locks the same revision of the Rope fork                                         | MVP    |
+| R-14 | Must     | A validator of YAML or TOML comes from the Pydantic model, never written by hand              | MVP    |
 
 ## Acceptance criteria
 
-| ID    | Requirement | Pass condition                                                                             |
-| ----- | ----------- | ------------------------------------------------------------------------------------------ |
-| AC-01 | R-01        | The ledger lists 366 ids and none is open                                                  |
-| AC-02 | R-02        | Each prohibition test fails when its rule is removed                                       |
-| AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                         |
-| AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported                |
-| AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base          |
-| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                  |
-| AC-07 | R-09        | No `libcst` in `src`, `tests`, `pyproject.toml` or `uv.lock`                               |
-| AC-08 | R-10        | A `banned-api` row or a `contracts.yaml` row makes a new `ast.parse` abort the commit      |
-| AC-09 | R-11        | One run of `make check` opens one Rope project for the repository, counted by its receipt  |
-| AC-10 | R-11        | The projection phase stays below 20 seconds and a second run changes no byte               |
-| AC-11 | R-12        | Each transformer that leaves names its Rope operation, or the Rope gap that was fixed      |
-| AC-12 | R-12        | Fixtures with `type X = ...` and `class C[T]` pass through each migrated operation         |
-| AC-13 | R-13        | The locks of the 32 repositories name one revision                                         |
+| ID    | Requirement | Pass condition                                                                            |
+| ----- | ----------- | ----------------------------------------------------------------------------------------- |
+| AC-01 | R-01        | The ledger lists 366 ids and none is open                                                 |
+| AC-02 | R-02        | Each prohibition test fails when its rule is removed                                      |
+| AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                        |
+| AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported               |
+| AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base         |
+| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                 |
+| AC-07 | R-09        | No `libcst` in `src`, `tests`, `pyproject.toml` or `uv.lock`                              |
+| AC-08 | R-10        | A `banned-api` row or a `contracts.yaml` row makes a new `ast.parse` abort the commit     |
+| AC-09 | R-11        | One run of `make check` opens one Rope project for the repository, counted by its receipt |
+| AC-10 | R-11        | The projection phase stays below 20 seconds and a second run changes no byte              |
+| AC-11 | R-12        | Each transformer that leaves names its Rope operation, or the Rope gap that was fixed     |
+| AC-12 | R-12        | Fixtures with `type X = ...` and `class C[T]` pass through each migrated operation        |
+| AC-13 | R-13        | The locks of the 32 repositories name one revision                                        |
+| AC-14 | R-08        | No `src` of a program imports `flext_infra`                                               |
 
 ## Success metrics
 
@@ -234,10 +235,11 @@ same operation.
    `argparse`, `click`, `rich`, `tabulate`, `typer`. New value: the same five plus each
    name that the ledger assigns to it. Reason: laws that lost their rule. No agent may
    change the key before that.
-3. Generate a protocol only when something reads it. ADR-018 says today that a missing
-   consumer does not limit the projection.
-4. Move the Git capability to a light runtime package, or wait for the loading form of
-   [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md) and measure again.
+3. Amend ADR-018, which says that a missing consumer does not limit the projection. The
+   universal law admits nothing without a consumer and ranks above the ADR, so the 854
+   protocols leave; the text of the ADR changes only by the operator's word.
+4. Name the runtime owner of the Git capability. That it leaves `flext-infra` is not open:
+   the tool is never imported at run time.
 5. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
    imported. Either it runs after the locked environment exists and uses Rope, or it is
    deleted with the state it repairs. The order of 2026-12-24 leaves no third option.

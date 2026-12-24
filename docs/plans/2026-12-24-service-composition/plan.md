@@ -147,8 +147,8 @@ and evidence are in [runtime capabilities](../2026-12-24-runtime-capabilities/pl
 
 ## Open decisions
 
-1. Confirm the removal of the global facades across the fleet, under `flext-4jtcb.6`.
-2. Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
+Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
+The removal of the global facades is not open: ADR-016 already decided it.
 
 ## Approval
 

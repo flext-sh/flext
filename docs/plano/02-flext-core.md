@@ -39,18 +39,17 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
   Remains: the strict service shape and the surface adapters. Next: continue from its
   current child.
 - `flext-hesfr` (P3, bug) - Open drift in the service base type argument. Remains:
-  reassess at the tip. Next: fix when the area is touched.
+  reassess at the tip. Next: fix at the tip; a violation does not wait for another change.
 - `flext-4jtcb.6` (P3, task) - No service locator and no fake kernel facades. Remains:
-  reassess at the tip. Next: fix when the area is touched.
+  reassess at the tip. Next: fix at the tip; a violation does not wait for another change.
 
 ## Without an owning bead yet
 
-- Two decisions of the
-  [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions)
-  now have a measured prototype: lazy namespaces for the nested letters, which would leave
-  the engine of `flext-sfy14.19` only the six flat ones, and one inherited hook for
-  settings and config. Next: the operator
-  answers both (P0 and P2).
+- One decision of the
+  [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions):
+  the inherited hook for settings and config, an amendment of ADR-016. Next: the operator
+  answers it (P2). The loading form is decided: the engine of ADR-018, under
+  `flext-sfy14.19` (P0).
 - [Runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md): PRD. Next: the
   public settings reload, slice 1, once the operator accepts it in ADR-016 (P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
