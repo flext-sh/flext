@@ -260,7 +260,7 @@ long-running WIP in the rig checkout.
   shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
   reporting missing operations to AI Hub. Use the documented worktree placement
-  in the global Gas City rule (`~/agents/rules/coordination/gascity.md`).
+  in the lane rule (`~/agents/rules/coordination/lane-collision.md`).
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
@@ -1580,7 +1580,8 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner and `~/agents/rules/coordination/gascity.md`. A historical sweep
+  runtime owner (the `ai-hub gascity-*` verbs) and
+  `~/agents/rules/coordination/lane-collision.md`. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

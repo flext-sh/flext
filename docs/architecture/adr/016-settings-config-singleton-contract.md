@@ -4,8 +4,8 @@
 
 - [Status](#status)
 - [Context](#context)
-    - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
-    - [Performance and SSOT debt](#performance-and-ssot-debt)
+  - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
+  - [Performance and SSOT debt](#performance-and-ssot-debt)
 - [Decision](#decision)
 - [Consequences](#consequences)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
@@ -127,18 +127,18 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    singleton, `ClassVar`-held, `ContextVar`-held, auto-discovery or name-keyed
    lookup).
 
-    **Per-package subclasses (interpretation pending operator confirmation).**
-    Member packages declare their own settings and config classes by inheriting
-    `FlextSettings`/`FlextConfig` (for example
-    `FlextOracleWmsSettings(FlextSettings)`; see
-    [ADR-010](010-unified-project-standardization-via-codegen.md) and
-    [ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)).
-    This ADR reads the axiom as the inherited `fetch_global` mechanism: one
-    instance per settings or config class, held by the base-class classmethod,
-    with no hand-rolled singleton,
-    `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
-    the operator; until it is, no rule or code may depend on it beyond what the
-    inherited mechanism already does today.
+   **Per-package subclasses (interpretation pending operator confirmation).**
+   Member packages declare their own settings and config classes by inheriting
+   `FlextSettings`/`FlextConfig` (for example
+   `FlextOracleWmsSettings(FlextSettings)`; see
+   [ADR-010](010-unified-project-standardization-via-codegen.md) and
+   [ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)).
+   This ADR reads the axiom as the inherited `fetch_global` mechanism: one
+   instance per settings or config class, held by the base-class classmethod,
+   with no hand-rolled singleton,
+   `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
+   the operator; until it is, no rule or code may depend on it beyond what the
+   inherited mechanism already does today.
 
 ## Consequences
 
