@@ -231,9 +231,11 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Open decisions
 
-1. Confirm R-13: publish `p.Api.AsyncRequester` beside `p.Api.Requester`, together with
-   the first consumer that deletes its own. Recommendation: accept; without it that
-   consumer keeps a copy of both ports.
+1. Confirm R-13: publish an asynchronous port beside `p.Api.Requester`, together with the
+   first consumer that deletes its own. Recommendation: accept; without it that consumer
+   keeps a copy of both ports. The name and the form belong to the PRD of `flext-api`
+   about its root ([flext-api #268](https://github.com/flext-sh/flext-api/pull/268)): one
+   answer there closes this item too.
 
 ## Approval
 
