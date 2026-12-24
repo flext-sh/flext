@@ -1,10 +1,10 @@
 # flext_dbt_ldif.protocols
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_dbt_ldif.protocols
 

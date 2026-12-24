@@ -12,8 +12,8 @@ are unchanged. Resolve the current owner and lane before any historical command.
 <!-- TOC START -->
 
 - [Resumption contract](#resumption-contract)
-    - [Read-only preflight](#read-only-preflight)
-    - [Exact continuation](#exact-continuation)
+  - [Read-only preflight](#read-only-preflight)
+  - [Exact continuation](#exact-continuation)
 
 <!-- TOC END -->
 
