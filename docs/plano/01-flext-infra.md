@@ -103,7 +103,31 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 ## Without an owning bead yet
 
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
-  the ledger of retired rules comes before any reduction of the engine (P0).
+  the ledger of retired rules comes before any reduction of the engine (P0). These
+  entries of that ledger had lost their text in the docs; the laws bind, and the ids name
+  rules deleted on 2026-12-14. No detector was found for them on 2026-12-24; the mapping
+  is tracked in `flext-brr3y`:
+  - `concrete-mixin-runtime-ellipsis`: a concrete class holds no typing shell, that is a
+    body with only an ellipsis, discarded parameters, or `del` with
+    `NotImplementedError`. Real Protocols, ABC members and overloads are not shells, and
+    a generated header exempts nothing.
+  - `ban-loose-module-object`, `require-module-class`, `declare-single-class-export` and
+    `ban-pytest-hook-outside-conftest`: a module of `src`, tests, scripts, examples or
+    docs code holds one top-level class, its published bindings, `__all__` and imports.
+    The closed exceptions are the guarded `main()` of an executable module, the dunders
+    a generator writes and, only in `conftest.py` and `tests/fixtures/**`, pytest fixtures,
+    `pytest_*` hooks and `pytest_plugins`. Another exception needs the operator.
+  - `ban-stub-file`: every first-party `.pyi` is a finding, also when it is empty,
+    invalid, generated or outside `src`. Part of it lives: the `owned_paths` of the rule
+    and the artifacts marked `retired_typing_root` still admit stubs to the source
+    inventory, and a codegen plan refuses to publish a `.pyi`. No code was found that
+    turns an admitted stub into a finding.
+  - Railway results: a final `if res.failure: return ...` becomes `return res`;
+    transforms and chains become `.map` and `.flat_map`; branches that unwrap become
+    `.unwrap_or` and `.map_or`; a `try` around `model_validate` becomes
+    `r[M].from_validation`; consecutive guards collapse from the last one up; unused
+    `outcome = r[...]` aliases go with their imports. `result-failure-rebind` executes
+    only its own form.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead

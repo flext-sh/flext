@@ -31,8 +31,11 @@ Reconciled 2026-10-28 with the rope-only interpreter law (operator order
 the Python rewrite engines named in the [Context](#context) below (`re`, `ast`,
 `libcst`, `tokenize`) are exterminated under that law, not consolidated as
 parametrized rule surfaces. `make mod` stays the single modernize surface; its
-Python work is ast-grep declarative rules carrying their fix forms where
-mechanical and the single rope index per repository where semantic.
+Python work is declarative Rope contracts and text rules carrying their fix forms where
+mechanical and the single rope index per repository where semantic. (The 2026-10-28 text
+named ast-grep; flext-infra removed that engine on 2026-12-20, and
+[ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the detection that is still missing.)
 
 - **Status:** ACCEPTED TARGET — implementation in progress
 - **Date:** 2026-09-15

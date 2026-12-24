@@ -123,6 +123,46 @@ has already passed its runtime and native validation gates.
    MRO; reject unresolved ownership and occupied destinations before publication.
    Compatibility aliases and duplicate old/new owners are not migration results.
 
+**Amendment 2026-12-22 — how a domain is read (item 2).** Operator
+(`operator-order-2026-12-22-domain-prefixed-modules`): "esses modulos tipo
+`docx_<name>.py` tem que ser convertido para `_docx/<name>.py` e ter uma facade gerada
+automaticamente `docx.py` , arrume todos em todos os lugares e use o maximo de automação".
+The domain of a module is read from the sources, never from a list of names:
+
+- A leading name is a domain when two or more sibling modules repeat it, or when one module
+  repeats it beside an existing `<domain>.py` or `_<domain>/` package. Beside one of them,
+  that name is the domain. Otherwise the domain is the longest run of leading words that
+  all its modules share, so `atomic_file_lock.py` and `atomic_file_read.py` form
+  `_atomic_file/`.
+- A module that repeats the name of the private directory it already is in drops it.
+- Nested domains follow the same reading, from the outermost to the innermost. The private
+  package of a moved module moves with it.
+- Modules that pytest collects, modules whose name starts with `_` and the declared
+  generated trees have no domain.
+- A generated contract keeps the place of its model: `_protocols/` mirrors `_models/`. An
+  authored module that wants the place of a generated contract is refused.
+
+A domain is refused whole, with the reason, when it has no single canonical layout:
+
+- the last word of a remaining name is a number;
+- a remaining name is a Python keyword or not an identifier: `fresh_import.py` beside a
+  `fresh_*.py` sibling cannot become `_fresh/import.py`, so its owner gives it a name that
+  states the responsibility;
+- the destination is taken, or its `<domain>.py` is a generated contract;
+- one of its modules reads `__file__`, `__package__`, `__path__` or `__spec__`;
+- a private package is imported as an object;
+- it is outside the five facade families and has no `<domain>.py` of its own;
+- two domains would import each other.
+
+*State on 2026-12-24:* `callback:domain-modules` of flext-infra applies this reading
+([flext-infra PR #3444](https://github.com/flext-sh/flext-infra/pull/3444)). It runs only
+when selected. One refused domain stops the whole selection before any module moves, and
+every refusal is reported at once; [Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+item 5 asks instead that a refused site does not stop the repair of the others, which is
+not built. [ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)
+states what the gate reads. The usage is in the
+[codemod rules guide](../../guides/codemod-rules.md#one-domain-layout-private-parts-behind-one-facade).
+
 The accepted 2026-10-28 [model and service protocol projection](018-generator-declarations.md#model-and-service-protocol-projection)
 contract owns the corresponding protocol-module layout and its complete semantic
 consumer cutover. Apply the family ownership rules above to that projection;

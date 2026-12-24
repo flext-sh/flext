@@ -78,9 +78,17 @@ long-running WIP in the rig checkout.
 
 - The rig checkout (this workspace root and every attached member) sits on the
   integration branch `0.12.0-dev` at its tip (operator answer of the same day, "0.12.0-dev"),
-  every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
-  committed. It applies hotfixes through the validated gitflow route and is the base
-  local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
+  every member HEAD equal to its recorded gitlink. A checkout behind its recorded
+  gitlink is synced to it, and that difference is never committed. A recorded gitlink
+  behind the member's integration tip is a different case: it is advanced on purpose,
+  through a lane, with `pin --member PATH`
+  ([lane commands](../../.agents/skills/wip/references/commands.md)). Every gitlink at
+  its member tip is the open work of `flext-izg0x`
+  ([root plan](../plano/03-workspace-raiz.md)), and
+  [ADR-030](../architecture/adr/030-one-lock-per-repository-no-release-lock.md#the-upgrade-guard)
+  owns the comparison that `make upg` needs before a lock. It applies hotfixes through
+  the validated gitflow route and is the base local consumers use. `upload-20261007` is
+  a lane, promoted into `0.12.0-dev` once green.
 - Operate Git, GitHub and Beads through `ai-hub wip` in the target checkout's
   shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](../../.agents/skills/wip/SKILL.md) owns local candidate selection and
@@ -536,10 +544,12 @@ others) and standalone FLEXT checkouts develop against a local FLEXT tree only t
 distribution that `<path>` provides as editable into the consumer's own `.venv`
 (fast development; local only, refused in CI, and reported by `make check` as a
 non-locked environment). Without it, external FLEXT distributions come from the
-lock; a workspace's own subprojects are always editable locally. The environment selector
-`FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT`, persisted selections and the `.flext/uv/*`
-resolver views are retired in the same flext-infra cutover (`flext-1engx` P2); until
-that lands, the parameter is the declared target, not yet the running behavior.
+lock; a workspace's own subprojects are always editable locally. This is the running
+behavior of flext-infra. `.venv/flext-editable-selection.json` is the receipt of the last
+setup: a setup with `FLEXT=<path>` writes it and a plain setup removes it, so no setup
+reads an earlier selection. The environment selector
+`FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT` no longer exists, and generation deletes the retired
+`.flext/uv/*` resolver views.
 
 The verb order of a slice, of the generated pre-commit hook and of CI is owned by
 [ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md);
@@ -801,19 +811,20 @@ CLI + pytest plugin, **never imported at runtime**.
     tracker key `operator-order-2026-10-25-max-decoupling-ca-di`, translated from Portuguese:
     "Remember that everything must be maximally decoupled under flext-core's CA/DI
     rules, and always fix jscpd duplicates and qlty smells under FLEXT's strict
-    rules"). Dependencies are `p` protocols injected at composition
-    roots; caches, `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16;
-    dependencies point inward. Every change leaves jscpd duplication and qlty
-    smells at zero, fixed by extraction to the canonical owner, never by ignores or
-    thresholds (the only
+    rules"). Dependencies are `p` protocols injected at composition roots; caches,
+    `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16; dependencies point
+    inward. Every change leaves jscpd duplication and qlty smells at zero, fixed by
+    extraction to the canonical owner, never by ignores or thresholds (the only
     authorized jscpd exception is the license header) (ADR-028 Decision 16).
     `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
     covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
-    `r.from_failure`) replace imperative `if res.failure: return ...` ladders and
-    local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`
-    only when callback exceptions, failure metadata and effects remain equivalent
-    under ADR-001. A failed Result never implies unconditional `unwrap()`.
+    `r.from_failure`) replace imperative `if res.failure: return ...` ladders and local
+    `outcome = r[T]` type aliases. In `make mod` the Rope contract
+    `result-failure-rebind` executes its own form of this law; no detector was found for
+    the other forms (`flext-brr3y`). A rewrite is valid only when callback exceptions,
+    failure metadata and effects remain equivalent under ADR-001. A failed Result never
+    implies unconditional `unwrap()`.
 
   - **Single singleton axiom** (operator decision 2026-12-09; ADR-016 item 6,
     ADR-028 Decision 16): `FlextSettings`/`FlextConfig.fetch_global` is the one
@@ -908,8 +919,9 @@ CLI + pytest plugin, **never imported at runtime**.
     - Each law is owned by exactly one stage or generalized rule, perfected with
       fixtures and the native test; duplicates, fallbacks and compatibility paths are
       exterminated without a remaining reference.
-    - Admitted semantic refactoring uses `make mod` with the current native
-      `LAWS` or `RULES` selection; the import law remains part of its pipeline.
+    - Admitted semantic refactoring uses `make mod` with a `RULES` selection of
+      declared rule ids. The import law is part of every selection (ADR-028 Decision 18
+      item 2); at the flext-infra tip a selected run executes only its selection.
       The bounded public-CLI exception and standard cycle are owned by
       [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,

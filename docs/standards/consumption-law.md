@@ -40,18 +40,21 @@ existing on disk does not make it a supported API. A family imports its own
 components from its generated family surface. Cross-family access goes
 through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).
 
-| Consumer example                                   | What the rule fixture establishes                                   | Review decision                                         |
-| -------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| `from flext_cli import FlextCli`                   | Public root passes the path rule                                    | Verify the declared export and exercise it              |
-| `from flext_cli.services.app import FlextCliApp`   | Deep path fails even with an alias                                  | Resolve the public owner before rewriting               |
-| `from flext_cli.models import FlextCliModels`      | Compose leaf passes this one rule                                   | Prefer the declared class at the root for a facade base |
-| `from flext_core._models import FlextModels`       | Private path is outside this matcher and fails `ban-private-import` | Reject external use                                     |
-| `from flext_core.lazy import install_lazy_exports` | Bootstrap path is exempt                                            | Reserve for generated initialization                    |
+| Consumer example                                      | What judges it today                                                                                                                  | Review decision                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `from flext_cli import FlextCli`                      | Nothing to judge: public root                                                                                                         | Verify the declared export and exercise it              |
+| `from flext_cli.services.cli import FlextCliCli`      | `import-normalization` rewrites it to the root facade that composes it (`FlextCli`)                                                   | Resolve the public owner before rewriting               |
+| `from flext_cli.models import FlextCliModels`         | `import-normalization` rewrites it to the root                                                                                        | Prefer the declared class at the root for a facade base |
+| `from flext_core._models.base import FlextModelsBase` | `import-normalization` rewrites it to the root facade, or aborts when the root serves no owner of the name; Ruff `PLC2701` reports it | Reject external use                                     |
+| `from flext_core.lazy import install_lazy_exports`    | Not judged in a generated `__init__.py`; elsewhere `import-normalization` aborts                                                      | Reserve for generated initialization                    |
 
-The Rope import law owns the fixture proof
-(`flext-infra/tests/unit/refactor/test_infra_refactor_import_normalization*.py`).
-Check the real consumer separately: a valid case means only that this particular rule
-should stay silent.
+The results were measured on 2026-12-24 at the flext-infra, flext-core and flext-cli
+tips. The Rope import law owns the fixture proof
+(`flext-infra/tests/unit/refactor/test_infra_refactor_import_normalization*.py`). It
+leaves an import that Rope cannot resolve as it is.
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the forms that pass today. Check the real consumer separately: silence means only
+that this law found nothing.
 
 ### R1a — Lazy-Init Re-Export Derivation (how `pkg.__all__` is built)
 

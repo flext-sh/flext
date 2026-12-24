@@ -60,6 +60,13 @@ standalone verbs.
    never renamed inside the loop either. Phases are injected as
    `phase_callbacks: tuple[t.Port[p.Infra.ModLoopPhase], ...],` into the batch
    apply — the loop knows the port, not the implementations.
+   *State on 2026-12-24:* the accessor phase runs in the loop
+   (`codemod/loop/accessor_rename.py`). The namespace phase is not implemented:
+   flext-infra `fd4a47e389` (2026-12-20) removed it together with the engine it read from.
+   `callback:namespace-relocations` is still declared in the flext-infra
+   `config/infra.yaml`. Its law binds and is not detected today; the repair must come back
+   on Rope
+   ([ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)).
 3. **One engine per repair, three invocation surfaces.** The relocation cascade and
    the accessor rewrite each exist once. They are invoked from: (a) the mod loop, as
    callback phases inside the joint fixed point; (b) the standalone thin verbs
