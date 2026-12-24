@@ -40,7 +40,7 @@ complete consumer cutover, and runtime/fixed-point evidence.
 
 ```bash
 make setup
-ai-hub run -- make help
+make help
 ```
 
 The workspace virtual environment and root dispatcher are the only command surface.

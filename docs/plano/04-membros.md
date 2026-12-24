@@ -17,7 +17,7 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 - `flext-5dbxq` (P1, task) - The serial fleet queue. Remains: its queued PRs. Next: keep
   one PR at a time through it.
 - `flext-cttuv` (P1, bug) - Member startup overhead: `make test-file` took 97-101 s in a
-  datacosmos-backup lane while pytest itself took 3.9 s (direnv + mise + the pytest
+  consumer backup lane while pytest itself took 3.9 s (direnv + mise + the pytest
   entry). Remains: the measured startup timeline. Next: cut the startup cost at its
   owner.
 - `flext-itpd1.13.11` (P3, bug) - Analyzer `venvPath` topology: a linked worktree must

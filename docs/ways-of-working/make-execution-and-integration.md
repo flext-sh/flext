@@ -818,7 +818,7 @@ unvisited member. Keep the documented primary restrictions on partial inputs.
 The target in ADR-038 binds the save operation, commit hook and verifier
 to the same tree. The sampled CI still executes its gates. Keep FLEXT coupled
 to the external signer and verifier through their public contract. Avoid
-importing AI Hub code or adding another signer in the Makefile.
+importing host runner code or adding another signer in the Makefile.
 
 1. Establish the tree after local convergence. Compare the actual index tree
    that will be committed. A later edit, changed gitlink or different staged

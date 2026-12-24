@@ -219,12 +219,12 @@ mkdocs.yml                     # generated configuration
 The offline references, full llms context and published CRG wiki are accepted
 targets in [ADR-018](../architecture/adr/018-generator-declarations.md), not an
 assertion that acquisition or publication is already active. CRG creates its own
-wiki; AI Hub authenticates its publication and Infra consumes that artifact in
+wiki; the host runner authenticates its publication and Infra consumes that artifact in
 the same documentation inventory. Do not copy the graph storage into `docs/`.
 
 Run each declared public verb from the active worktree root in its owned runtime.
 Execution deadlines and admission remain owned by the typed Make/tooling policy
-and the [canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md);
+and the canonical commands rule of the operator's governance catalog;
 this guide does not maintain another timeout wrapper or copy their configured limits.
 
 Generation and build do not replace the

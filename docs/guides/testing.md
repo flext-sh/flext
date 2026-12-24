@@ -17,9 +17,9 @@
 FLEXT tests prove observable runtime behavior through public package facades. The
 workspace root `AGENTS.md` and the nearest package scope remain authoritative.
 
-Whether Beads is selected is decided by
-`~/agents/rules/workflow/beads-traceability.md`. Tracker operations go through
-`ai-hub wip`; the `ai-hub gascity-*` verbs own Gas City runtime state. The active
+Whether Beads is selected is decided by the Beads traceability rule of the
+operator's governance catalog. Tracker operations go through
+the host runner's WIP verbs; its Gas City verbs own Gas City runtime state. The active
 Bead owns the declared scope and evidence. A running supervisor or session is not
 project runtime or test acceptance, and orchestration is not a workaround for a
 missing native environment. Do not assume another city's activation or connection
@@ -163,12 +163,12 @@ requires pytest 9.1.1 or newer. Regenerate the managed pytest table with
 - Record collected, selected, passed, skipped and deselected counts separately.
   Verify the intended regression appears in the receipt. An incremental pass
   covers only the selected tests.
-  Use `ai-hub run -- make tests-full` for full qualification.
+  Use `make tests-full` for full qualification.
 
 Run tests only through the selected repository's Make dispatcher:
 
 ```bash
-ai-hub run -- make tests
+make tests
 ```
 
 `make tests` discovers the complete applicable inventory and executes native
@@ -198,7 +198,7 @@ explains how those reads affect incremental selection.
 For an explicitly requested complete execution, use:
 
 ```bash
-ai-hub run -- make tests-full
+make tests-full
 ```
 
 `make tests-full` executes the complete applicable population once without a
@@ -215,8 +215,8 @@ exist only under the harness that provides them. That harness runs them through
 the same runner:
 
 ```bash
-ai-hub run -- make tests-harness
-ai-hub run -- make tests-harness MARKER=docker
+make tests-harness
+make tests-harness MARKER=docker
 ```
 
 `make tests-harness` selects only the harness gate markers, through the
@@ -303,7 +303,7 @@ lint, type, coverage, or post-merge proof.
 Run the complete verification phase through the same dispatcher:
 
 ```bash
-ai-hub run -- make check CHECK_PHASE=complete
+make check CHECK_PHASE=complete
 ```
 
 Bare `make check` selects the primary prerequisites. The complete phase retains
@@ -338,7 +338,7 @@ Member copies of this guide are generated projections. Change this root source a
 regenerate from the workspace root:
 
 ```bash
-ai-hub run -- make check
+make check
 ```
 
 Do not edit a member projection by hand.

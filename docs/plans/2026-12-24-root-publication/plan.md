@@ -239,7 +239,7 @@ the evidence, the evidence wins.
 | `flext-infra` size              | 212,730 and 293,464 lines              | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                                   | Different methods; each census cites its own |
 | Copied code                     | "Almost none" and "60 copies"          | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities        |
 | Lazy form                       | "Only the ADR-018 engine"              | The hierarchical reuse PRD measures a second form and leaves the choice to the operator          | Outside this PRD; decision 1 there           |
-| `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the `agents` catalog                                   | Fix whoever cites it (question 4)            |
+| `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the governance catalog                                 | Fix whoever cites it (question 4)            |
 
 ## Open questions for the operator
 
