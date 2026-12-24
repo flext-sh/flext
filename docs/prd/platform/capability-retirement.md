@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP
-- **Domain:** platform portfolio
+- **Domain:** platform
 - **Related ADRs:** [ADR-009](../../architecture/adr/009-ecosystem-coordination-and-library-evaluation.md)
   (evaluation and extraction gate)
 
@@ -63,15 +63,15 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                          |
-| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | archive until a consumer exists                                                         |
-| `flext-plugin`        | the aggregator only             | archive until a consumer exists                                                         |
-| `flext-observability` | the aggregator only             | freeze; return over OpenTelemetry with a consumer                                       |
-| `flext-quality`       | the aggregator only             | freeze; its documentation engine repeats another                                        |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | archive; a real case starts as a dbt project                                            |
-| `flext-web`           | `flext-api` and `flext-quality` | keep: [operation transports](../2026-12-24-operation-transports/plan.md) gives it a use |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                 |
+| Library               | Who imports it                  | Proposed state                                                       |
+| --------------------- | ------------------------------- | -------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | archive until a consumer exists                                      |
+| `flext-plugin`        | the aggregator only             | archive until a consumer exists                                      |
+| `flext-observability` | the aggregator only             | freeze; return over OpenTelemetry with a consumer                    |
+| `flext-quality`       | the aggregator only             | freeze; its documentation engine repeats another                     |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | archive; a real case starts as a dbt project                         |
+| `flext-web`           | `flext-api` and `flext-quality` | keep: [operation transports](operation-transports.md) gives it a use |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)         |
 
 Frozen means corrections and upgrades only, with no new capability. Archived means that
 the package leaves the workspace and its repository becomes read-only.
