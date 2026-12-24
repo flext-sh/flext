@@ -24,7 +24,7 @@ typed slot content, preserving authored code and native identity. See
 Operator order, 2026-12-24: the removal of `libcst` is finished, no code calls `ast`
 without Rope, and **every phase is a callback of one Rope cycle**. The order has no
 exception for the projection. The open sites, their order and the acceptance criteria are
-in the [flext-infra PRD](../plans/2026-12-24-infra-least-code/plan.md#one-rope-cycle).
+in the [flext-infra PRD](../prd/infra/infra-least-code.md#one-rope-cycle).
 
 Operator law, 2026-10-28: **rope is the only accepted Python interpreter in
 FLEXT's own code.** The flext-infra engine never parses, analyzes or rewrites
