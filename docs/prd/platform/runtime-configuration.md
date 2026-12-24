@@ -72,25 +72,25 @@ Read on 2026-12-24 at these integration tips:
 
 | Repository             | Branch       | Commit      |
 | ---------------------- | ------------ | ----------- |
-| `flext-sh/flext`       | `0.12.0-dev` | `04d8031`   |
-| `flext-sh/flext-core`  | `0.12.0-dev` | `b6ff3593a` |
-| `flext-sh/flext-cli`   | `0.12.0-dev` | `aacc358`   |
-| `flext-sh/flext-infra` | `0.12.0-dev` | `fcd361b72` |
+| `flext-sh/flext`       | `0.12.0-dev` | `2a78a54b1` |
+| `flext-sh/flext-core`  | `0.12.0-dev` | `4ca3bcec3` |
+| `flext-sh/flext-cli`   | `0.12.0-dev` | `27837cf5`  |
+| `flext-sh/flext-infra` | `0.12.0-dev` | `076d974b7` |
 
 ### flext-core
 
 The first slice of its PRD is integrated
 ([#932](https://github.com/flext-sh/flext-core/pull/932)).
 
-| Fact                                                                                                                                         | Source                                                                                                                    |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `settings` gives six user directories, `home`, `system_data_dirs` and `system_config_dirs`; `directories_for(home)` answers for another home | `src/flext_core/_settings_directories.py`                                                                                 |
-| `<APP>_<KIND>_DIR` overrides each user directory; a relative `XDG_*_HOME` is ignored                                                         | the same file                                                                                                             |
-| `bin_dir` does not exist; it waits for the operator                                                                                          | the same file                                                                                                             |
-| `config` reads four layers: packaged, system, user and `<PACKAGE>_CONFIG_DIR`                                                                | `config_files` in `src/flext_core/_config.py`                                                                             |
-| The layers of `config` use the package name; `settings.config_dir` uses the application name                                                 | the [settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers) |
-| There is no `${NAME}` expansion; `_transform_loaded_yaml` is the only extension point                                                        | `src/flext_core/_config.py`                                                                                               |
-| The loading engine of ADR-018 is not integrated: there is no `FlextLazyNamespaceMeta`                                                        | `src/flext_core/`                                                                                                         |
+| Fact                                                                                                                                                                                               | Source                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `settings` gives six user directories, `home`, `system_data_dirs` and `system_config_dirs`; `directories_for(home)` answers for another home                                                       | `src/flext_core/_settings_directories.py`                                                                                 |
+| `<APP>_<KIND>_DIR` overrides each user directory; a relative `XDG_*_HOME` is ignored                                                                                                               | the same file                                                                                                             |
+| `bin_dir` does not exist; it waits for the operator                                                                                                                                                | the same file                                                                                                             |
+| `config` reads four layers: packaged, system, user and `<PACKAGE>_CONFIG_DIR`                                                                                                                      | `config_files` in `src/flext_core/_config.py`                                                                             |
+| The layers of `config` use the package name; `settings.config_dir` uses the application name                                                                                                       | the [settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers) |
+| There is no `${NAME}` expansion; `_transform_loaded_yaml` is the only extension point                                                                                                              | `src/flext_core/_config.py`                                                                                               |
+| The loading engine of ADR-018 is in the tip since [#922](https://github.com/flext-sh/flext-core/pull/922); its `make check` and independent review are still owed, and no generated facade uses it | `src/flext_core/flextlazy_namespace.py`                                                                                   |
 
 ### flext-cli
 
