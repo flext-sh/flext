@@ -222,7 +222,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
-   (its services need one public MRO facade) and `cli.py` (it declares a console script and operations).
+   (its services need one public MRO facade)
+   and `cli.py` (it declares a console script and operations).
    Amendment 2026-10-24 supersedes the earlier blanket removal of kernel `api.py`:
    core retains its real consumed facade without a locator (bead
    `flext-itpd1.11.3`); a transport receives the composed facade, never resolves
@@ -280,8 +281,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     operations plus sub-service groups, which are model fields with `exclude=True`, so
     there is no registry or list of groups. `u.provide_service` provides the `api.py`
     facade; each service brings the ports it declares (Decision 2). Consumers never
-    import a transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk); a
-    flext-infra catalog rule reports every such import. Work is tracked in epic
+    import a transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk);
+    a flext-infra catalog rule reports every such import. Work is tracked in epic
     `flext-itpd1.11.8`.
 
 ## Consequences
