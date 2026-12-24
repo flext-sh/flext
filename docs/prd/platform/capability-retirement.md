@@ -101,10 +101,10 @@ Frozen means corrections and upgrades only, with no new capability.
 
 ## Success metrics
 
-| Metric                                                    | Today | Target | Measurement method | Review point              |
-| --------------------------------------------------------- | ----: | -----: | ------------------ | ------------------------- |
-| Libraries without a user and without an operator decision |     2 |      0 | the census of R-01 | after the last retirement |
-| dbt packages without a model                              |     4 |      0 | search for models  | after the last retirement |
+| Metric                                                                        | Today | Target | Measurement method | Review point              |
+| ----------------------------------------------------------------------------- | ----: | -----: | ------------------ | ------------------------- |
+| Libraries imported by nobody but the aggregator, without an operator decision |     2 |      0 | the census of R-01 | after the last retirement |
+| dbt packages without a model                                                  |     4 |      0 | search for models  | after the last retirement |
 
 ## User journey
 
