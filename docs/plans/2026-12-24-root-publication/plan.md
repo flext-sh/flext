@@ -35,6 +35,9 @@
 - [Users and consumers](#users-and-consumers)
 - [Requirements](#requirements)
 - [Architecture](#architecture)
+  - [Publication forms](#publication-forms)
+  - [Route election](#route-election)
+  - [Applying it to the anchor case](#applying-it-to-the-anchor-case)
 - [Migration and rollout](#migration-and-rollout)
 - [Acceptance criteria](#acceptance-criteria)
 - [Success metrics](#success-metrics)
@@ -106,33 +109,33 @@ pair, because the root offers no contract.
 
 ## Users and consumers
 
-| User                     | Need                                                    | Observable use case                                    |
-| ------------------------ | ------------------------------------------------------- | ------------------------------------------------------ |
-| `flext-*` library author | Know how to make a stateful capability public           | Chooses one of the P-02 forms; the generator publishes the root |
-| Consumer author          | Use the capability without reading the library tree     | Imports only from the root                             |
-| `flext-infra` codemod    | Rewrite every import to the published route             | `make mod` rewrites; `make gen` reports what is missing |
-| Operator                 | Decide what changes the public contract                 | Open questions, one at a time                          |
+| User                     | Need                                                | Observable use case                                             |
+| ------------------------ | --------------------------------------------------- | --------------------------------------------------------------- |
+| `flext-*` library author | Know how to make a stateful capability public       | Chooses one of the P-02 forms; the generator publishes the root |
+| Consumer author          | Use the capability without reading the library tree | Imports only from the root                                      |
+| `flext-infra` codemod    | Rewrite every import to the published route         | `make mod` rewrites; `make gen` reports what is missing         |
+| Operator                 | Decide what changes the public contract             | Open questions, one at a time                                   |
 
 Known consumers, anonymized (the library PRDs do not name them):
 
-| Consumer                  | Subpackage use today                                                        | Root route requested                       |
-| ------------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
+| Consumer                  | Subpackage use today                                                         | Root route requested                                   |
+| ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------ |
 | A, agent application      | synchronous client (3 modules), asynchronous (1), workspace detector (tests) | `FlextApi`; P-02 form of the asynchronous client; P-07 |
-| Members above `flext-api` | HTTP client through the class                                               | port `p.Api.Requester` (flext-api #265)    |
+| Members above `flext-api` | HTTP client through the class                                                | port `p.Api.Requester` (flext-api #265)                |
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                                                                                                                                  | Owner         |
-| ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| P-01 | Must     | A package's public surface is the root: letters, the facade class `Flext<Package>` (no global instance, R-02 of [service composition](../2026-12-24-service-composition/plan.md)), the `settings` and `config` singletons and the exports the owner declares at the root. A subpackage is an owner detail. | each library  |
-| P-02 | Must     | A stateful capability reaches the root through one of three forms, in this order: (a) a facade operation, composed by MRO from the parts; (b) a class declared in a root module, when the parts do not compose; (c) a port `p.<Package>.<Capability>` whose implementation the owning service chooses (ADR-019 D2). | each library  |
-| P-03 | Must     | When the root publishes the same object, the codemod rewrites the consumer import to the root.                                                                                                               | flext-infra   |
-| P-04 | Must     | Without a route, the failure names, per location, the owning package, the name and the P-02 forms.                                                                                                           | flext-infra   |
-| P-05 | Must     | Synchronous and asynchronous HTTP have a route at the `flext_api` root.                                                                                                                                      | flext-api     |
-| P-06 | Must     | No package reaches a class through a module object or imports a private module, its own facade included.                                                                                                    | each library  |
-| P-07 | Must     | Reading the workspace specification has a route at the `flext_infra` root.                                                                                                                                   | flext-infra   |
-| P-08 | Should   | A consumer that declares a port already published by a library deletes its local protocol in the same migration.                                                                                            | consumer      |
-| P-09 | Should   | A library does not name a consumer in code, configuration or guide.                                                                                                                                          | each library  |
+| ID   | Priority | Requirement                                                                                                                                                                                                                                                                                                         | Owner        |
+| ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| P-01 | Must     | A package's public surface is the root: letters, the facade class `Flext<Package>` (no global instance, R-02 of [service composition](../2026-12-24-service-composition/plan.md)), the `settings` and `config` singletons and the exports the owner declares at the root. A subpackage is an owner detail.          | each library |
+| P-02 | Must     | A stateful capability reaches the root through one of three forms, in this order: (a) a facade operation, composed by MRO from the parts; (b) a class declared in a root module, when the parts do not compose; (c) a port `p.<Package>.<Capability>` whose implementation the owning service chooses (ADR-019 D2). | each library |
+| P-03 | Must     | When the root publishes the same object, the codemod rewrites the consumer import to the root.                                                                                                                                                                                                                      | flext-infra  |
+| P-04 | Must     | Without a route, the failure names, per location, the owning package, the name and the P-02 forms.                                                                                                                                                                                                                  | flext-infra  |
+| P-05 | Must     | Synchronous and asynchronous HTTP have a route at the `flext_api` root.                                                                                                                                                                                                                                             | flext-api    |
+| P-06 | Must     | No package reaches a class through a module object or imports a private module, its own facade included.                                                                                                                                                                                                            | each library |
+| P-07 | Must     | Reading the workspace specification has a route at the `flext_infra` root.                                                                                                                                                                                                                                          | flext-infra  |
+| P-08 | Should   | A consumer that declares a port already published by a library deletes its local protocol in the same migration.                                                                                                                                                                                                    | consumer     |
+| P-09 | Should   | A library does not name a consumer in code, configuration or guide.                                                                                                                                                                                                                                                 | each library |
 
 The loading requirements (`import` without parts, module budget, native inheritance
 behavior) are R-05 to R-09 of the hierarchical reuse PRD and apply to every P-02 route.
@@ -174,12 +177,12 @@ becomes a report item for the owner or the consumer.
 
 ### Applying it to the anchor case
 
-| Capability         | Owner         | Form                                  | State at the tip                              |
-| ------------------ | ------------- | ------------------------------------- | --------------------------------------------- |
-| Synchronous HTTP   | `flext-api`   | (a) `FlextApi`                        | exists; the consumer migrates                 |
-| Asynchronous HTTP  | `flext-api`   | (b) and (c), recommended              | does not exist; question 1                    |
-| HTTP contract      | `flext-api`   | (c) `p.Api.Requester`                 | exists since flext-api #265 (`3db9c909`)      |
-| Workspace reading  | `flext-infra` | (a) in `u.Infra`, if it is a pure read | does not exist; question 3                   |
+| Capability        | Owner         | Form                                   | State at the tip                         |
+| ----------------- | ------------- | -------------------------------------- | ---------------------------------------- |
+| Synchronous HTTP  | `flext-api`   | (a) `FlextApi`                         | exists; the consumer migrates            |
+| Asynchronous HTTP | `flext-api`   | (b) and (c), recommended               | does not exist; question 1               |
+| HTTP contract     | `flext-api`   | (c) `p.Api.Requester`                  | exists since flext-api #265 (`3db9c909`) |
+| Workspace reading | `flext-infra` | (a) in `u.Infra`, if it is a pure read | does not exist; question 3               |
 
 ## Migration and rollout
 
@@ -187,12 +190,12 @@ The order goes from the lowest layer to the highest; each phase closes with its 
 integrated into `0.12.0-dev` and proven on the real command before the next
 ([ADR-029](../../architecture/adr/029-always-working-one-complete-cycle.md)).
 
-| Phase | Library       | Delivery                                                                  | Depends on                                        |
-| ----- | ------------- | ------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1     | `flext-infra` | P-04, P-06 and P-07 in its own facade; synthetic route fixtures           | -                                                 |
-| 2     | `flext-api`   | P-05 through the form chosen in question 1                                | decision 1                                        |
+| Phase | Library       | Delivery                                                                  | Depends on                                            |
+| ----- | ------------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 1     | `flext-infra` | P-04, P-06 and P-07 in its own facade; synthetic route fixtures           | -                                                     |
+| 2     | `flext-api`   | P-05 through the form chosen in question 1                                | decision 1                                            |
 | 3     | `flext-infra` | P-03: rewrite to the root                                                 | phases 1 and 2; slice 3 of the hierarchical reuse PRD |
-| 4     | consumers     | `make upg`; `make mod`; local protocol deleted (P-08); one service per PR | phase 3                                           |
+| 4     | consumers     | `make upg`; `make mod`; local protocol deleted (P-08); one service per PR | phase 3                                               |
 
 ## Acceptance criteria
 
@@ -208,35 +211,35 @@ integrated into `0.12.0-dev` and proven on the real command before the next
 
 ## Success metrics
 
-| Metric                                              | Today                              | Target | How to measure          | Review         |
-| --------------------------------------------------- | ---------------------------------- | -----: | ----------------------- | -------------- |
-| `flext_*` subpackage imports in consumer A          | 4 imports, 5 names, on 2026-12-24  |      0 | codemod in check mode   | end of phase 4 |
-| Class accesses through a module object in `FlextInfra` | 10 (`workspace.` and `check.`)  |      0 | search in `api.py`      | end of phase 1 |
+| Metric                                                 | Today                             | Target | How to measure        | Review         |
+| ------------------------------------------------------ | --------------------------------- | -----: | --------------------- | -------------- |
+| `flext_*` subpackage imports in consumer A             | 4 imports, 5 names, on 2026-12-24 |      0 | codemod in check mode | end of phase 4 |
+| Class accesses through a module object in `FlextInfra` | 10 (`workspace.` and `check.`)    |      0 | search in `api.py`    | end of phase 1 |
 
 ## Risks
 
-| Risk                                                                                  | Response                                                                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| The exact `make gen` failure of the anchor case was not reproduced here               | The AC-03 fixture reproduces the class of the case; the integration session attaches the real log |
-| Reading the code, `flext_api.services` is a public package and could be elected       | P-01 still requires the root; the "nearest" branch is left to question 2               |
-| Switching imports before the new loading makes opening heavier                        | Phase 3 depends on slice 3 of the hierarchical reuse PRD                               |
-| Consumers pin different `flext-infra` revisions                                       | Fixes arrive only through `make upg`; phase 4 starts with it                           |
+| Risk                                                                            | Response                                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| The exact `make gen` failure of the anchor case was not reproduced here         | The AC-03 fixture reproduces the class of the case; the integration session attaches the real log |
+| Reading the code, `flext_api.services` is a public package and could be elected | P-01 still requires the root; the "nearest" branch is left to question 2                          |
+| Switching imports before the new loading makes opening heavier                  | Phase 3 depends on slice 3 of the hierarchical reuse PRD                                          |
+| Consumers pin different `flext-infra` revisions                                 | Fixes arrive only through `make upg`; phase 4 starts with it                                      |
 
 ## Resolved contradictions
 
 The four studies of 2026-12-24 (see References) were examples; where they diverged from
 the evidence, the evidence wins.
 
-| Topic                        | What the studies said                     | Evidence                                                                                   | Decision                                        |
-| ---------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| ADR numbers                  | Four different decisions numbered 040     | ADR-040 is the HTTP one, accepted (flext #1000); ADR-041 is the operation transports one   | No new number here                              |
-| `flext-api` without `flext-web` | One study gave the switch as done     | The tip still depends on `flext-web` (`flext-api/pyproject.toml:25`)                       | Pending; hierarchical reuse PRD, slice 5        |
-| gRPC and plugin              | "Archive" and "freeze"                    | Capability retirement PRD: census on the day and approval per library                      | Owner: that PRD                                 |
-| `make gen`                   | "Retired" (12-19) and "public" (12-22)    | Note of 2026-12-22 at the top of ADR-028                                                   | Public                                          |
-| `flext-infra` size           | 212,730 and 293,464 lines                 | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                             | Different methods; each census cites its own    |
-| Copied code                  | "Almost none" and "60 copies"             | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities     |
-| Lazy form                    | "Only the ADR-018 engine"                 | The hierarchical reuse PRD measures a second form and leaves the choice to the operator    | Outside this PRD; decision 1 there              |
-| `UNIVERSAL_CORE.md`          | Cited as owner of the P0 set              | The file exists neither in `flext` nor in the `agents` catalog                             | Fix whoever cites it (question 4)               |
+| Topic                           | What the studies said                  | Evidence                                                                                         | Decision                                     |
+| ------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------- |
+| ADR numbers                     | Four different decisions numbered 040  | ADR-040 is the HTTP one, accepted (flext #1000); ADR-041 is the operation transports one         | No new number here                           |
+| `flext-api` without `flext-web` | One study gave the switch as done      | The tip still depends on `flext-web` (`flext-api/pyproject.toml:25`)                             | Pending; hierarchical reuse PRD, slice 5     |
+| gRPC and plugin                 | "Archive" and "freeze"                 | Capability retirement PRD: census on the day and approval per library                            | Owner: that PRD                              |
+| `make gen`                      | "Retired" (12-19) and "public" (12-22) | Note of 2026-12-22 at the top of ADR-028                                                         | Public                                       |
+| `flext-infra` size              | 212,730 and 293,464 lines              | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                                   | Different methods; each census cites its own |
+| Copied code                     | "Almost none" and "60 copies"          | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities        |
+| Lazy form                       | "Only the ADR-018 engine"              | The hierarchical reuse PRD measures a second form and leaves the choice to the operator          | Outside this PRD; decision 1 there           |
+| `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the `agents` catalog                                   | Fix whoever cites it (question 4)            |
 
 ## Open questions for the operator
 
