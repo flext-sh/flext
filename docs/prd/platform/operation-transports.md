@@ -48,8 +48,8 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 - NAT traversal, WebRTC, "ETL bytecode", native plugins loaded at run time. The June 2025
   "FLX" study proposed them; ADR-041 records why the evidence does not support them.
 - A gRPC projection, a `flext-mcp` package, a data catalog or a governance engine.
-- A decorator that builds the request model from a loose signature, `validate_call` over an
-  operation, or a runtime type checker. ADR-041 records why.
+- A decorator that builds the request model from a loose signature, `validate_call`
+  over an operation, or a runtime type checker. ADR-041 records why.
 - Idempotency keys, job handles and multi-tenancy in the core. They wait for a second
   consumer with the same rule.
 

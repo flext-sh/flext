@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09; R-10 to R-12 follow
+- **Target phase:** MVP
 - **Domain:** platform
 - **Related ADRs:** [ADR-018](../../architecture/adr/018-generator-declarations.md) (loading
   on use), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -89,7 +89,7 @@ than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
 | `flext-api`  |       14 | 285 | 262 | 377 | 668 | 1,076 |
 | `flext-auth` |       14 | 294 | 303 | 414 | 722 | 1,162 |
 
-Five findings change the plan:
+Three findings change the plan:
 
 1. **The weight is ours.** Of the 863 modules behind `u` of `flext-cli`, 453 are FLEXT
    modules, 177 are the standard library, 59 are Pydantic and its types, and 174 are
@@ -97,30 +97,31 @@ Five findings change the plan:
    cannot reach the budget alone.
 2. **One part is already too heavy.** `flext_cli._utilities.json`, imported alone, loads
    367 modules, because its own imports open whole letters of `flext-core`.
-3. **One namespace is one block.** `u.Cli` inherits 35 parts. It is the most used
-   namespace of the fleet, with 2,648 reads, so loading by namespace loads the block.
-4. **Most letters already nest their domain.** Of the 155 letters, 143 declare one nested
-   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u`
-   of `flext-ldif`. For the others, loading by namespace renames nothing.
-5. **One hook is written 60 times.** The function that publishes `settings` and `config`
+3. **One hook is written 60 times.** The function that publishes `settings` and `config`
    has 60 copies in the members, 789 lines.
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                                  | Phase  |
-| ---- | -------- | ------------------------------------------------------------------------------------------------------------ | ------ |
-| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers              | MVP    |
-| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                    | MVP    |
-| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                 | MVP    |
-| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                       | MVP    |
-| R-05 | Must     | `import <package>` loads no part of any letter                                                               | MVP    |
-| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                  | MVP    |
-| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()` | MVP    |
-| R-08 | Must     | The answer does not depend on which name was used first                                                      | MVP    |
-| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                      | MVP    |
-| R-10 | Should   | The module of a part imports only the owners it uses, never a whole letter for one name                      | Future |
-| R-11 | Should   | One inherited hook publishes `settings` and `config`                                                         | Future |
-| R-12 | Should   | Code with no consumer leaves the fleet, after the census is repeated and the operator approves               | Future |
+The loading form is not a choice of this document. The engine that reads the code of the
+classes on first use is the only authorized one
+([ADR-018](../../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)),
+and no other form is proposed, prototyped or kept. R-06 to R-09 are its acceptance: until
+they pass, the generator writes no facade for it.
+
+| ID   | Priority | Requirement                                                                                                  | Phase |
+| ---- | -------- | ------------------------------------------------------------------------------------------------------------ | ----- |
+| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers              | MVP   |
+| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                    | MVP   |
+| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                 | MVP   |
+| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                       | MVP   |
+| R-05 | Must     | `import <package>` loads no part of any letter                                                               | MVP   |
+| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                  | MVP   |
+| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()` | MVP   |
+| R-08 | Must     | The answer does not depend on which name was used first                                                      | MVP   |
+| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                      | MVP   |
+| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                      | MVP   |
+| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                         | MVP   |
+| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](capability-retirement.md)                 | MVP   |
 
 ## What each library owns
 
@@ -149,11 +150,6 @@ found no second implementation, not that a review closed the question.
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
 parent first and the system parent second in all five letters. `flext-tap-oracle-oic`
 inverts that order in `u`.
-
-Loading by namespace was tried with two parents, on a copy of `flext-tap-ldap`: its six
-tests gave the same result, and the letter kept both namespaces. Its `m` fell from 1,179
-to 397 modules. Its `u` fell only from 1,314 to 909, because `flext-ldif` lists flat
-parts.
 
 ## What every library contains
 
@@ -229,106 +225,34 @@ flowchart LR
 
 One slice completes its cycle in every affected repository before the next starts.
 
-| Slice | Delivers                                                                              | Requirements | Depends on             |
-| ----- | ------------------------------------------------------------------------------------- | ------------ | ---------------------- |
-| 1     | The edge check in the generator; the inverted `u` of `flext-tap-oracle-oic` corrected | R-02, R-03   | none                   |
-| 2     | Parts of `flext-core`, then of `flext-cli`, import only the owners they use           | R-10         | slice 1                |
-| 3     | The loading form chosen in [open decisions](#open-decisions), in `flext-core`         | R-05 to R-09 | decision 1             |
-| 4     | The inherited hook, then its 60 readers                                               | R-11         | decision 2             |
-| 5     | Each row of "rebuilds today", from the lowest library up                              | R-01, R-04   | slice 1                |
-| 6     | Retirement of what has no consumer                                                    | R-12         | decision 3             |
+| Slice | Delivers                                                                                       | Requirements | Depends on             |
+| ----- | ---------------------------------------------------------------------------------------------- | ------------ | ---------------------- |
+| 1     | The edge check in the generator; the inverted `u` of `flext-tap-oracle-oic` corrected          | R-02, R-03   | none                   |
+| 2     | Parts of `flext-core`, then of `flext-cli`, import only the owners they use                    | R-10         | slice 1                |
+| 3     | The engine of [ADR-018](../../architecture/adr/018-generator-declarations.md), in `flext-core` | R-05 to R-09 | slice 2                |
+| 4     | The inherited hook, then its 60 readers                                                        | R-11         | the decision below     |
+| 5     | Each row of "rebuilds today", from the lowest library up                                       | R-01, R-04   | slice 1                |
+| 6     | Retirement of what has no consumer                                                             | R-12         | the census of that day |
 
-With the engine of ADR-018, slice 2 comes before slice 3: any name would still open 341
-or more modules of `flext-core`. With lazy namespaces, slice 3 comes first, because it
-alone takes the weight of the lower libraries out of every letter; slice 2 then has to
-reach the budget in `flext-core` and inside `u.Cli`, not in 31 repositories.
+Slice 2 comes before slice 3: with the engine, any name would still open 341 or more
+modules of `flext-core`.
 
 ## Assumptions and risks
 
-| Assumption or risk                                 | Validation or response                                                                    |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second |
-| The value is cached on the class that owns the map | Reproduced with a shared map. It does not happen with one descriptor in each class (R-08) |
-| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                       |
-| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                      |
+| Assumption or risk                                 | Validation or response                                                                                            |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second                         |
+| The value is cached on the class that owns the map | Reproduced with a shared map: the answer then depends on the order of use. AC-07 proves the engine does not do it |
+| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                                               |
+| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                                              |
 
 ## Open decisions
 
-**1. Which loading form meets R-06 to R-09?** ADR-018 records the operator order of
-2026-12-23: reading the code of the classes on first use is the only authorized form. A
-later review recommends another form, now measured. Both are recorded here; ADR-018
-stands until the operator changes it.
-
-| Criterion                              | Engine that finds the owner on use (ADR-018)                                      | One lazy namespace per domain (measured prototype)                                               |
-| -------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Names in the callers                   | Unchanged                                                                         | Unchanged in 143 of 155 letters; a flat part would need a new name                               |
-| Loads for one name                     | Only the owner                                                                    | The whole namespace; `u.Cli` is 35 parts                                                         |
-| `super()`, `__init__`, special methods | Failed with a part not loaded; its owner reports a correction, not yet accepted   | Correct: each namespace is an ordinary class. The calls of AC-06 pass on a small model           |
-| Same answer in any order               | Must be proven                                                                    | Proven parent first and child first, with a child that redefines the namespace                   |
-| Class that joins a letter and a model  | Needs one metaclass shared with Pydantic                                          | No metaclass: `FlextCliServiceBase` works as written                                             |
-| Size of the mechanism                  | 1,231 lines in [flext-core #922](https://github.com/flext-sh/flext-core/pull/922) | 11 lines, and one line per nested letter                                                         |
-| Conflict with standing law             | None                                                                              | ADR-018 authorizes only the engine, and forbids a namespace import and any object that stands in |
-| Evidence                               | 112 to 116 modules per letter, in a copy, by its owner                            | The table below, in a copy                                                                       |
-
-The prototype converted the letters of `flext-cli`, `flext-web`, `flext-api` and
-`flext-auth` and left `flext-core` as it is. New modules in a fresh process, with the
-packages locked by `flext-auth`, so the first column differs slightly from the table
-above:
-
-| First use                        | Native letters | Lazy namespaces |
-| -------------------------------- | -------------: | --------------: |
-| `c` of `flext-auth`              |            296 |             111 |
-| `t` of `flext-auth`              |            305 |             184 |
-| `p` of `flext-auth`              |            416 |             241 |
-| `m` of `flext-auth`              |            724 |             367 |
-| `u` of `flext-auth`              |          1,011 |             352 |
-| `u.Auth` of `flext-auth`         |          1,011 |             544 |
-| `u` of `flext-cli`               |            863 |             346 |
-| `u.Cli` of `flext-cli`           |            863 |             758 |
-| the `auth` object                |          1,175 |             716 |
-| time to read `u` of `flext-auth` |         463 ms |          143 ms |
-
-The unit suite of `flext-auth` gives the same result with both forms: 218 passed, 2
-skipped. In `flext-cli` the same 5 tests fail with both forms, and 2 test files were not
-run with the prototype, because its converter drops a part that the letter re-exports.
-
-A second prototype, built separately the same day, repeated the result and added the two
-connector libraries and `flext-web`. In every one of the six libraries above `flext-core`,
-`u` falls to between 345 and 351 modules. It used a base of `flext-api` without
-`flext-web`. Suites with their tests unchanged: `flext-cli` 1,614 passed, with the same
-2 failures as without it; `flext-api` 86; `flext-auth` 218; `flext-oracle-oic` 166;
-`flext-oracle-wms` 325; `flext-web` 155 passed and 1 failed. It also settled three points:
-
-- **The re-exported part has a cure.** The new `flext-web` failure and seven new Pyrefly
-  findings share one cause: a letter lists in `__all__` a part that its namespace took
-  over. The generator must map that name to the package that declares it. Done by hand for
-  `flext-cli`, it restored the complete suite.
-- **Threads are safe.** Sixteen threads on the first read receive one object, `dir()`
-  loads nothing, and a missing module keeps its own import error.
-- **No caller changes.** `u` is read 6,346 times through a namespace and 2,405 times by
-  a flat name; `p`, 24,389 and 8,967. The flat names belong to `flext-core`, whose letters
-  stay inherited.
-
-What the numbers say:
-
-- Adding a layer costs 2 to 4 modules instead of tens or hundreds.
-- **The budget is still not met.** What remains is `flext-core`: 343 modules for `u`,
-  102 for `c`. Its parts are flat, so namespaces do not help there. Slice 2 stays
-  necessary with either form.
-- A namespace as wide as `u.Cli` still loads almost everything it holds.
-
-Recommendation: use lazy namespaces for the 143 nested letters, and keep the engine
-question only for the six flat ones, after slice 2 is measured. The proposed form is in
-[ADR-018](../../architecture/adr/018-generator-declarations.md#proposed-lazy-namespace-for-nested-letters-2026-12-24).
-ADR-018 stands until the operator accepts it.
-
-**2.** Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
+Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
 Each of the 60 copies becomes `__getattr__ = FlextApiConfig.lazy_global("config")`, with
 one owner of about 17 lines in `FlextSettings`. On a copy of `flext-core` and `flext-api`
 it returned the same instance as `fetch_global()`, 86 of 86 tests passed and Pyrefly had
 no error. AC-10 then reads: no module defines `__getattr__` as a function.
-
-**3.** Confirm the libraries without a consumer, and whether they are archived or frozen.
 
 ## Approval
 
