@@ -1,10 +1,10 @@
 # flext_tap_ldif.cli
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_tap_ldif.cli
 

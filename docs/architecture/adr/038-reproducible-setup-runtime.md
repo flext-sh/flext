@@ -6,15 +6,15 @@
 - [Operator orders (2026-11-26, translated from Portuguese)](#operator-orders-2026-11-26-translated-from-portuguese)
 - [Context (measured 2026-11-26)](#context-measured-2026-11-26)
 - [Decision](#decision)
-    - [1. make setup installs; make upg updates](#1-make-setup-installs-make-upg-updates)
-    - [2. Runtime root and PATH](#2-runtime-root-and-path)
-    - [3. mise bootstrap](#3-mise-bootstrap)
-    - [4. One uv command](#4-one-uv-command)
-    - [5. FLEXT=<path>](#5-flextpath)
-    - [6. Sibling identity](#6-sibling-identity)
-    - [7. One gate for the hook and CI (amends ADR-037)](#7-one-gate-for-the-hook-and-ci-amends-adr-037)
-    - [8. make mod and project extension](#8-make-mod-and-project-extension)
-    - [9. The projection does not depend on the checkout](#9-the-projection-does-not-depend-on-the-checkout)
+  - [1. make setup installs; make upg updates](#1-make-setup-installs-make-upg-updates)
+  - [2. Runtime root and PATH](#2-runtime-root-and-path)
+  - [3. mise bootstrap](#3-mise-bootstrap)
+  - [4. One uv command](#4-one-uv-command)
+  - [5. FLEXT=<path>](#5-flextpath)
+  - [6. Sibling identity](#6-sibling-identity)
+  - [7. One gate for the hook and CI (amends ADR-037)](#7-one-gate-for-the-hook-and-ci-amends-adr-037)
+  - [8. make mod and project extension](#8-make-mod-and-project-extension)
+  - [9. The projection does not depend on the checkout](#9-the-projection-does-not-depend-on-the-checkout)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [Open points](#open-points)
@@ -239,12 +239,12 @@ take.
   and the generator's version only. Generating from the rig, a linked worktree,
   a standalone clone or CI yields the same bytes.
 - Two facts are kept apart:
-    - **Repository role:** whether the repository governs members (its own
-      `.gitmodules` declares governed members). It is read from the repository and
-      selects the workspace-governance entries.
-    - **Execution mode:** whether a checkout runs as an attached member or
-      standalone (decision 2). Make decides it at execution from the containing
-      checkout. It never selects what is generated.
+  - **Repository role:** whether the repository governs members (its own
+    `.gitmodules` declares governed members). It is read from the repository and
+    selects the workspace-governance entries.
+  - **Execution mode:** whether a checkout runs as an attached member or
+    standalone (decision 2). Make decides it at execution from the containing
+    checkout. It never selects what is generated.
 - A repository without governed members that can run attached to a workspace
   receives the entries both execution modes need. Neither mode's rule is
   dropped.

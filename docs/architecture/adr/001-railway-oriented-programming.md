@@ -7,8 +7,8 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-    - [Positive](#positive)
-    - [Negative](#negative)
+  - [Positive](#positive)
+  - [Negative](#negative)
 - [Related Documents](#related-documents)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 

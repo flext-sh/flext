@@ -100,10 +100,10 @@ contract was not true:
   singletons, contradicting flext-law ("dependencies … are provided explicitly by
   `api`");
 
-    *(Operator singleton decision of 2026-12-09, epic `flext-v4rtx` (the operator
-    singleton decision of 2026-12-09, distinct from this ADR's own D1 = A):
-    `fetch_global` on services is removed; only `FlextSettings`/`FlextConfig` keep it,
-    per [ADR-016 item 6](016-settings-config-singleton-contract.md#decision).)*
+  *(Operator singleton decision of 2026-12-09, epic `flext-v4rtx` (the operator
+  singleton decision of 2026-12-09, distinct from this ADR's own D1 = A):
+  `fetch_global` on services is removed; only `FlextSettings`/`FlextConfig` keep it,
+  per [ADR-016 item 6](016-settings-config-singleton-contract.md#decision).)*
 
 - the per-project settings hook `runtime_bootstrap_options` is implemented by about 40
   bases but declared nowhere and read through `getattr` probes;
@@ -207,14 +207,14 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
 
-    **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
-    `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
-    subcommand from the same service handler the API uses. Callers supply request data and
-    receive the operation's result. Only the service that owns the operation
-    binds concrete adapters to typed ports through `flext-core` (Decision 2). Keep
-    service construction and adapter selection private. Move all consumers, preserve
-    behavior and delete the replaced path in the same phase. Do not introduce
-    fallbacks, placeholders, compatibility wrappers or a deprecation window.
+   **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
+   `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
+   subcommand from the same service handler the API uses. Callers supply request data and
+   receive the operation's result. Only the service that owns the operation
+   binds concrete adapters to typed ports through `flext-core` (Decision 2). Keep
+   service construction and adapter selection private. Move all consumers, preserve
+   behavior and delete the replaced path in the same phase. Do not introduce
+   fallbacks, placeholders, compatibility wrappers or a deprecation window.
 
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT

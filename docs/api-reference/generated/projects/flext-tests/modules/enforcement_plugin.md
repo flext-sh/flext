@@ -1,10 +1,10 @@
 # flext_tests.enforcement_plugin
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_tests.enforcement_plugin
 

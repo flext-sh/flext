@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# @flext-generated: full
 # Owner-Skill: .agents/skills/scripts-validation/SKILL.md
 # check-cqrs-compliance.sh — Enforce strict CQRS/FlextModels patterns across the ecosystem.
 #
