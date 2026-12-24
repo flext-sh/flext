@@ -4,20 +4,20 @@
 - **Owner:** FLEXT operator
 - **Decision date:** pending
 - **Target phase:** MVP is P-01 to P-07; P-08 and P-09 follow
-- **Domain:** platform foundation
+- **Domain:** platform
 - **Owning documents this PRD uses and does not repeat:**
-  - [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md): single owner of each
+  - [hierarchical reuse](hierarchical-reuse.md): single owner of each
     capability, what each library owns, the mechanism that carries each thing upward,
     loading on use, import budget and the inherited `settings` and `config` hook;
-  - [operation transports](../2026-12-24-operation-transports/plan.md): CLI, HTTP and
+  - [operation transports](operation-transports.md): CLI, HTTP and
     MCP over one operation;
-  - [service composition](../2026-12-24-service-composition/plan.md): ports declared in
+  - [service composition](service-composition.md): ports declared in
     the service, end of the global facade instance, settings received;
-  - [outbound HTTP](../2026-12-24-outbound-http/plan.md) and
+  - [outbound HTTP](outbound-http.md) and
     [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), accepted
     on 2026-12-24 (flext #1000);
-  - [flext-infra with less code](../2026-12-24-infra-least-code/plan.md) and
-    [capability retirement](../2026-12-24-capability-retirement/plan.md).
+  - [flext-infra with less code](../infra/infra-least-code.md) and
+    [capability retirement](capability-retirement.md).
 - **Related ADRs:** [ADR-015 R1](../../architecture/adr/015-consumer-consumption-law.md#r1--facade-only-import-grammar),
   [ADR-019 Decision 2](../../architecture/adr/019-service-contract-ports-operations.md#decision),
   [ADR-028 Decisions 10 and 21](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -50,7 +50,7 @@
 
 ## Problem
 
-The [hierarchical reuse PRD](../2026-12-24-hierarchical-reuse/plan.md) defines who owns
+The [hierarchical reuse PRD](hierarchical-reuse.md) defines who owns
 each capability and how it moves upward. The other end is missing: the route by which
 the consumer reaches that capability. Today each library decides alone what its root
 publishes, and a stateful service (a client, a detector) often exists only in a
@@ -127,7 +127,7 @@ Known consumers, anonymized (the library PRDs do not name them):
 
 | ID   | Priority | Requirement                                                                                                                                                                                                                                                                                                         | Owner        |
 | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| P-01 | Must     | A package's public surface is the root: letters, the facade class `Flext<Package>` (no global instance, R-02 of [service composition](../2026-12-24-service-composition/plan.md)), the `settings` and `config` singletons and the exports the owner declares at the root. A subpackage is an owner detail.          | each library |
+| P-01 | Must     | A package's public surface is the root: letters, the facade class `Flext<Package>` (no global instance, R-02 of [service composition](service-composition.md)), the `settings` and `config` singletons and the exports the owner declares at the root. A subpackage is an owner detail.                             | each library |
 | P-02 | Must     | A stateful capability reaches the root through one of three forms, in this order: (a) a facade operation, composed by MRO from the parts; (b) a class declared in a root module, when the parts do not compose; (c) a port `p.<Package>.<Capability>` whose implementation the owning service chooses (ADR-019 D2). | each library |
 | P-03 | Must     | When the root publishes the same object, the codemod rewrites the consumer import to the root.                                                                                                                                                                                                                      | flext-infra  |
 | P-04 | Must     | Without a route, the failure names, per location, the owning package, the name and the P-02 forms.                                                                                                                                                                                                                  | flext-infra  |
@@ -256,8 +256,8 @@ the evidence, the evidence wins.
 
 ## References
 
-- [Hierarchical reuse PRD](../2026-12-24-hierarchical-reuse/plan.md) and
-  [operation transports PRD](../2026-12-24-operation-transports/plan.md), integrated
+- [Hierarchical reuse PRD](hierarchical-reuse.md) and
+  [operation transports PRD](operation-transports.md), integrated
   through flext #1003 and #1005.
 - ADRs: [ADR-015](../../architecture/adr/015-consumer-consumption-law.md),
   [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md),
