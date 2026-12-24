@@ -75,11 +75,11 @@ settings.
   Readiness And Connectivity Tests"; they never prove the omitted service works.
 
 Private attribute usage is covered by Ruff's `private-member-access` (`SLF001`)
-according to the typed path policy and by the existing `ban-test-private-access`
-ast-grep rule within its declared scope. That ast-grep rule also detects dynamic
-private-module imports through `import_module`. Direct private-module imports
-from the package under test belong to `ban-test-own-private-import`; cross-package
-private imports belong to `ban-private-import`. Preserve those owners and scopes.
+according to the typed path policy. Dynamic private-module imports through
+`import_module`, direct private imports from the package under test and cross-package
+private imports are forbidden too; the rules that detected them left with the ast-grep
+catalog and are listed in the
+[law ledger item](../plano/01-flext-infra.md#without-an-owning-bead-yet).
 Correct the public consumer path and preserve its behavioral scenarios instead
 of making a private implementation part of the test contract. Catalog changes
 and consumer scans require their own proof.

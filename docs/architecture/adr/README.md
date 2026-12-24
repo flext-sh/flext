@@ -140,7 +140,9 @@ candidate; acceptance never proves fleet stability.
   `p.Infra` surfaces, per-repository isolation, deprecated-signature window for
   superseded routes, BLOCKED-ON-ROPE-CAPABILITY reporting, LibCST carve-out
   superseded; campaign engine map is the living census; cutover tracked on
-  `flext-u9h2i` under campaign `flext-pipol`). Decision 18 was amended 2026-10-28 with
+  `flext-u9h2i` under campaign `flext-pipol`) and on 2026-12-24 (the projection exception
+  is withdrawn: one Rope cycle with callbacks, no direct `ast`, no `libcst`).
+  Decision 18 was amended 2026-10-28 with
   the fix-form mandate (every declarative rule carries its generalized fix; a
   detection-only rule is a defect when a fix is expressible). The external deprecation
   census `flext-1engx.11` applies to the Decision 7 compatibility window. Decisions 7
