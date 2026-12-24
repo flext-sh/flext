@@ -108,20 +108,20 @@ classes on first use is the only authorized one
 and no other form is proposed, prototyped or kept. R-06 to R-09 are its acceptance: until
 they pass, the generator writes no facade for it.
 
-| ID   | Priority | Requirement                                                                                                  | Phase |
-| ---- | -------- | ------------------------------------------------------------------------------------------------------------ | ----- |
-| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers              | MVP   |
-| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                    | MVP   |
-| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                 | MVP   |
-| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                       | MVP   |
-| R-05 | Must     | `import <package>` loads no part of any letter                                                               | MVP   |
-| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                  | MVP   |
-| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()` | MVP   |
-| R-08 | Must     | The answer does not depend on which name was used first                                                      | MVP   |
-| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                      | MVP   |
-| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                      | MVP   |
-| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                         | MVP   |
-| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](capability-retirement.md)                 | MVP   |
+| ID   | Priority | Requirement                                                                                                                          | Phase |
+| ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers                                      | MVP   |
+| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                                            | MVP   |
+| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                                         | MVP   |
+| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                                               | MVP   |
+| R-05 | Must     | `import <package>` loads no part of any letter                                                                                       | MVP   |
+| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                                          | MVP   |
+| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()`                         | MVP   |
+| R-08 | Must     | The answer does not depend on which name was used first                                                                              | MVP   |
+| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                                              | MVP   |
+| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                                              | MVP   |
+| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                                                 | MVP   |
+| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](capability-retirement.md), except what an operator decision keeps | MVP   |
 
 ## What each library owns
 
@@ -136,7 +136,7 @@ found no second implementation, not that a review closed the question.
 | `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                |
 | `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client  |
 | `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
-| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | no operation consumer (R-12)                                 |
+| `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | frozen until a consumer exists (ADR-040)                     |
 | `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
 | `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                |
 | `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                |
