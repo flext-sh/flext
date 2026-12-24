@@ -35,7 +35,7 @@ to a reader that FLEXT offers something that no program has exercised.
 
 ## Goals
 
-- Every maintained library has a known user.
+- Every maintained library has a known user, except the two that the operator froze.
 - Removing one is reversible, announced and proven not to break a consumer.
 
 ## Non-goals
@@ -63,19 +63,20 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                                                                                |
-| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | frozen until a consumer exists: the operator decided it in [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) item 3 |
-| `flext-plugin`        | the aggregator only             | frozen until a consumer exists: the operator decided it in [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) item 3 |
-| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                                |
-| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                              |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                                   |
-| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                       |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                                                  |
+| Library               | Who imports it                  | Proposed state                                                                                                                                      |
+| --------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | frozen until a consumer exists: [ADR-040, operator decision 3](../../architecture/adr/040-outbound-http-capability-ownership.md#operator-decisions) |
+| `flext-plugin`        | the aggregator only             | frozen until a consumer exists: [ADR-040, operator decision 3](../../architecture/adr/040-outbound-http-capability-ownership.md#operator-decisions) |
+| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                                      |
+| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                                    |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                                         |
+| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                             |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                                                        |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
 The universal law deletes production code without a consumer. The only frozen state is the
 one the operator decided for `flext-grpc` and `flext-plugin`; no other library enters it.
+Frozen means corrections and upgrades only, with no new capability.
 
 ## Requirements
 
@@ -100,10 +101,10 @@ one the operator decided for `flext-grpc` and `flext-plugin`; no other library e
 
 ## Success metrics
 
-| Metric                                            | Today | Target | Measurement method | Review point               |
-| ------------------------------------------------- | ----: | -----: | ------------------ | -------------------------- |
-| Libraries imported by nobody but the aggregator   |     4 |      0 | the census of R-01 | after the last retirement  |
-| dbt packages without a model                      |     4 |      0 | search for models  | after the last retirement  |
+| Metric                                                    | Today | Target | Measurement method | Review point              |
+| --------------------------------------------------------- | ----: | -----: | ------------------ | ------------------------- |
+| Libraries without a user and without an operator decision |     2 |      0 | the census of R-01 | after the last retirement |
+| dbt packages without a model                              |     4 |      0 | search for models  | after the last retirement |
 
 ## User journey
 
