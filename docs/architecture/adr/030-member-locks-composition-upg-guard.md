@@ -31,7 +31,7 @@
   (verification contract), in the root `AGENTS.md` `flext-0029c` target paragraph,
   in `.agents/skills/flext-law/SKILL.md`, in `flext-infra/AGENTS.md` and in
   `flext-infra/docs/guides/execution-context.md` ("Dependency locks")
-- **Complements:** ADR-003 (root workspace metadata), ADR-024 (DI config contract:
+- **Relates to:** ADR-003 (root workspace metadata), ADR-024 (DI config contract:
   a repository declares only its own deltas), ADR-025 (fleet toolchain), ADR-029
   (one complete cycle per slice)
 

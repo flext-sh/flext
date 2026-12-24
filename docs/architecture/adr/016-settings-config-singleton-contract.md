@@ -12,9 +12,12 @@
 
 <!-- TOC END -->
 
+- **Status:** PROPOSED (2026-09-15) — accepted for planning
+- **Date:** 2026-09-15
+
 ## Status
 
-PROPOSED (2026-09-15) — accepted for planning; execution assigned to a dedicated session
+Execution is assigned to a dedicated session
 via epic bead and
 [epic plan](../../plans/2026-09-15-flext-settings-config-ssot-epic.md). This ADR becomes
 `Accepted` only when that session lands the full contract with runtime evidence.

@@ -40,7 +40,7 @@ external projects
   Historical boundary references (`mro-ib6t` and its children) remain traceability
   pointers; their current status, labels and canonical-store mapping are not revalidated
   by this edit. No tracker records are changed here.
-- **Complements:** ADR-002 (v0.13.0 baseline), ADR-003 (topology), ADR-004
+- **Relates to:** ADR-002 (v0.13.0 baseline), ADR-003 (topology), ADR-004
   (Make/codegen), ADR-005 (config/settings SSOT), ADR-008 (neutral consumer boundaries).
 
 This ADR is the single FLEXT-side coordination contract. The owner-local decisions live
