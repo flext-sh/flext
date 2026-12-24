@@ -1,33 +1,30 @@
-# ADR-040: Outbound HTTP Has One Owner and Rises Through One Reuse Hierarchy
+# ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers
 
 <!-- TOC START -->
 
 - [Status](#status)
 - [Context (measured 2026-12-24)](#context-measured-2026-12-24)
 - [Decision](#decision)
-- [Reuse hierarchy](#reuse-hierarchy)
-  - [Layers](#layers)
-  - [Which mechanism carries what](#which-mechanism-carries-what)
-  - [Gap: letters rise, services do not](#gap-letters-rise-services-do-not)
-  - [Lazy cost of the hierarchy](#lazy-cost-of-the-hierarchy)
+- [Reuse in the HTTP lineage](#reuse-in-the-http-lineage)
 - [Options and why the others fail](#options-and-why-the-others-fail)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [State of implementation](#state-of-implementation)
-- [Open operator decisions](#open-operator-decisions)
+- [Operator decisions](#operator-decisions)
 
 <!-- TOC END -->
 
 ## Status
 
-**PROPOSED**, 2026-12-24.
+**ACCEPTED**, 2026-12-24, by the operator, items 1 to 12.
 
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
-- **PRD:** [outbound HTTP requirements](../../plans/2026-12-24-outbound-http/plan.md).
+- **PRD:** [outbound HTTP](../../plans/2026-12-24-outbound-http/plan.md), a slice of
+  [hierarchical reuse](../../plans/2026-12-24-hierarchical-reuse/plan.md).
 - **Relates to:** [ADR-019](019-service-contract-ports-operations.md) (ports and
   composition), [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md)
   (library names stay inside the facades), [ADR-018](018-generator-declarations.md)
-  (projected protocols and lazy imports),
+  (projected protocols),
   [ADR-006](006-thin-domain-drivers-over-meltano-bases.md) (thin connectors),
   [ADR-009](009-ecosystem-coordination-and-library-evaluation.md) (extraction gate).
 
@@ -89,56 +86,17 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     on `flext-web` is removed, with the FastAPI and Uvicorn installation it brings. No
     module of `flext-api` reads a `Web` name.
 12. **A capability is implemented once, at the lowest package that owns it.** Every
-    package above reuses it through the mechanisms of the [hierarchy](#reuse-hierarchy).
+    package above reuses it, as the [PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#which-mechanism-carries-what)
+    says.
     A second implementation above the owner is a defect, not a specialization.
 
-## Reuse hierarchy
+## Reuse in the HTTP lineage
 
-### Layers
-
-A package lists only its direct parents. Everything below arrives through them.
-
-```mermaid
-flowchart BT
-    core[flext-core] --> cli[flext-cli]
-    cli --> api[flext-api: HTTP client]
-    cli --> web[flext-web: HTTP server]
-    cli --> meltano[flext-meltano: Singer and dbt bases]
-    api --> auth[flext-auth: credentials]
-    api --> wms[flext-oracle-wms]
-    auth --> oic[flext-oracle-oic]
-    oic --> tapoic[tap and target oracle-oic]
-    wms --> tapwms[tap and target oracle-wms]
-    meltano --> tapoic
-    meltano --> tapwms
-```
-
-| Layer | Package                                  | Adds                                                     | Must not repeat                     |
-| ----- | ---------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
-| 0     | `flext-core`                             | results, settings, ports, service base                   | -                                   |
-| 1     | `flext-cli`                              | process, files, formats, command line                    | results, settings                   |
-| 2     | `flext-api`                              | request, response, origin rule, pool, response decoding  | JSON and type adapters of the CLI   |
-| 3     | `flext-auth`                             | token issue, reuse and renewal                           | HTTP                                |
-| 4     | `flext-oracle-oic`, `flext-oracle-wms`   | endpoints, pagination and models of the product          | token, headers, status check        |
-| 5     | `flext-tap-*`, `flext-target-*`          | streams and the mapping of the record                    | client, credential, pagination      |
-
-### Which mechanism carries what
-
-| What rises                               | Mechanism                                                                                        | Rule owner                                                                                              |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Constant, type, protocol, model, helper  | Native MRO: the facade letter inherits the letters of its direct parents, by class name          | [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)         |
-| Fixed protocol with a varying step       | Subclass of the base, for example the Singer bases of `flext-meltano`                            | [ADR-006](006-thin-domain-drivers-over-meltano-bases.md#decision)                                       |
-| Operation with state or I/O              | `t.Port[p.X]` on the service that uses it, with the lower service as its default factory         | [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision)                                 |
-| Several services of one package          | MRO of the services in the package facade                                                        | [ADR-019 Decision 2](019-service-contract-ports-operations.md#decision)                                 |
-| External library                         | Enters once, in the lowest package that needs it                                                 | [ADR-028 Decision 15](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15)         |
-
-A service of a higher package does not inherit a stateful service of a lower one: it would
-publish every operation of that service as its own. It holds a port.
-
-### Gap: letters rise, services do not
-
-The declarations already follow the hierarchy: 30 packages compose their letters from
-their parents. The services of the HTTP lineage do not:
+The layers, the mechanism that carries each kind of reuse and the way a letter loads
+belong to the [hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md)
+and to [ADR-018](018-generator-declarations.md). This record adds what is specific to
+HTTP. The declarations already rise by MRO; these services are still copied above their
+owner:
 
 | Capability          | Owner in the hierarchy | Repeated in                                                  | Lines   |
 | ------------------- | ---------------------- | ------------------------------------------------------------ | ------- |
@@ -153,30 +111,11 @@ subtracted at each migration. The precedent is `flext-tap-ldap`, which went from
 914 lines when it became a thin driver
 ([ADR-006](006-thin-domain-drivers-over-meltano-bases.md#status)).
 
-The two OIC token requests are not identical: the library sends `scope` with the Basic
-header, and the tap sends `audience` with the secret in the form. The migration proves
-one request against a real identity service before it deletes the other.
-
-### Lazy cost of the hierarchy
-
-Measured on 2026-12-24 in the locked environment of `flext-api`, as modules loaded:
-
-| Statement                         | With `flext-web` | Without it |
-| --------------------------------- | ---------------: | ---------: |
-| `import flext_api`                |               65 |          - |
-| `from flext_api import c`         |              338 |          - |
-| `from flext_api import m`         |              726 |        684 |
-| `from flext_api import FlextApi`  |              738 |        696 |
-
-- Importing the package costs almost nothing. The first use of a letter loads every real
-  parent of that letter, so each unneeded parent is paid by all packages above it.
-- A parent is added only when the package reads a name it brings.
-- The default factory of a port names the lower service in the service module, never in a
-  letter. The HTTP library and the token issuer load with the first call that needs them.
-- A heavy library stays in its own lazy entry, outside the MRO of a letter
-  ([ADR-018](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
-- The `lazy` statement of Python 3.15 (PEP 810) is not adopted: the packages support
-  Python 3.13 only, and the generated initializers already give the effect.
+The two OIC token requests are not identical. The library sends `scope` with the Basic
+header; the tap sends `audience` with the secret in the form. The
+[token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
+requires `scope` and defines no `audience`, so the form of the library stays. One request
+against a real identity service confirms it before the tap loses its own.
 
 ## Options and why the others fail
 
@@ -214,23 +153,22 @@ Measured on 2026-12-24 in the locked environment of `flext-api`, as modules load
 - Token contracts read the exact request sent to an in-process issuer.
 - Each consumer suite passes unchanged against the candidate before its migration, and
   its real entry point is exercised after it.
-- `make check` and `make tests` in each repository, on the merged revision, before this
-  ADR becomes ACCEPTED.
+- `make check` and `make tests` in each repository, on the merged revision.
 
 ## State of implementation
 
 | Decision item | Status    | Durable evidence                                                    |
 | ------------- | --------- | ------------------------------------------------------------------- |
-| 1 to 10       | Candidate | pull requests of `flext-api`, `flext-auth`, `flext-grpc`, `flext-plugin` |
+| 1 to 10       | Merged in `flext-api`; candidates in `flext-auth`, `flext-grpc`, `flext-plugin` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review |
 | 11            | Direction | a prototype passes 79 of 81 tests; the other two assert the removed base, and the four packages above pass unchanged |
 | 12            | Direction | the gap table above; no service migrated                            |
 | Consumers     | Direction | none migrated; order in the requirements                            |
 
-## Open operator decisions
+## Operator decisions
+
+The operator approved the recommendations on 2026-12-24:
 
 1. `settings.Api.max_retries`, `log_requests`, `log_responses` and `headers` have no
-   effect. Delete them, or name the consumer that needs the behavior.
-2. Multipart upload has one internal consumer. Add it with that migration, or keep the
-   exception recorded there.
-3. Items 11 and 12 change a public base and the direction of new code. Accept or reject
-   them separately from items 1 to 10.
+   effect and are deleted, with their readers named in the change.
+2. Multipart upload waits: one internal consumer does not justify a shared capability.
+3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.

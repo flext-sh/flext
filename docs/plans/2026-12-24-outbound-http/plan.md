@@ -1,9 +1,10 @@
 # Outbound HTTP requirements
 
-- **Status:** Draft
+- **Status:** Approved
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Domain:** platform capabilities
+- **Domain:** platform capabilities, one slice of the
+  [hierarchical reuse requirements](../2026-12-24-hierarchical-reuse/plan.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
 
 <!-- TOC START -->
@@ -50,12 +51,12 @@ their packages.
 | R-07 | Must     | Accept a time budget above 300 s                             | an internal consumer                                           |
 | R-08 | Must     | Ignore environment proxies                                   | an internal consumer                                           |
 | R-09 | Must     | Apply the declared TLS policy                                | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer   |
-| R-10 | Could    | Upload a file as multipart                                   | one internal consumer; open decision in ADR-040                |
+| R-10 | Could    | Upload a file as multipart                                   | waits for a second consumer (ADR-040)                        |
 | R-11 | Must     | The HTTP client installs and inherits no HTTP server         | every consumer of `flext-api`                                  |
 | R-12 | Must     | A package reuses the service of the layer below, not a copy  | the OIC and WMS lineages                                       |
 
-The candidate implements R-01 to R-09. R-11 and R-12 follow the
-[reuse hierarchy](../../architecture/adr/040-outbound-http-capability-ownership.md#reuse-hierarchy)
+`flext-api` implements R-01, R-02 and R-04 to R-09; R-03 is the `flext-auth` candidate. R-11 and R-12 follow
+[ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md#reuse-in-the-http-lineage)
 and have no code yet.
 
 ## Consumers in FLEXT
@@ -104,7 +105,6 @@ Locks move only through `make upg`, after each owner merges.
 
 | Item                                                                       | Response                                                                              |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| The library and the tap ask OIC for a token in two different ways          | Prove one request against a real identity service before deleting the other            |
+| The library and the tap ask OIC for a token in two different ways          | The issuer documents `scope` and no `audience`: keep the library's, after one real request |
 | A consumer set `verify_ssl=False` while the setting had no effect          | Read each value before the upgrade; the setting now disables verification             |
 | An older consumer lock cannot import the current `flext-api`               | Move that lock first; the failure exists on the tip, without this change               |
-| The candidate was verified with each repository's locked tools, not `make` | Run the Make verbs on the host before the merge                                       |
