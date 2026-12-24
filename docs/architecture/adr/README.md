@@ -187,6 +187,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
   — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
   implementation pending in `flext-cli`)
+- [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
+  — **PROPOSED** (2026-12-24)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance
