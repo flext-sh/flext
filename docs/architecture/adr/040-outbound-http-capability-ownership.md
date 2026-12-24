@@ -168,6 +168,7 @@ against a real identity service confirms it before the tap loses its own.
 The operator approved the recommendations on 2026-12-24:
 
 1. `settings.Api.max_retries`, `log_requests`, `log_responses` and `headers` have no
-   effect and are deleted, with their readers named in the change.
+   effect and are deleted, with their readers named in the change. Done in
+   [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.
