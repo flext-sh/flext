@@ -32,7 +32,7 @@
   `operator-order-2026-10-24-no-incomplete-pushes`,
   `operator-order-2026-10-26-global-ruff-pyrefly-strict-lazy-exports`,
   `operator-ruling-2026-10-28-tests-testmon-full-native`
-- **Complements:** root `AGENTS.md` contract item 9, the global
+- **Complements:** `docs/standards/workspace-contract.md` contract item 9, the global
   `phase-admission-protocol` rule, ADR-028
 
 ## Context
@@ -249,7 +249,8 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 
 ## Enforcement
 
-- Root `AGENTS.md` contract item 9 and the global `phase-admission-protocol` rule
+- `docs/standards/workspace-contract.md` contract item 9 and the global
+  `phase-admission-protocol` rule
   declare the law for every agent.
 - `make tests` and the native workspace test owner require the typed initial
   global source-admission phase. Full-check evidence remains mandatory for

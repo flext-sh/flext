@@ -19,7 +19,8 @@ the ADR set that records formal platform decisions.
 - [Governance and engineering conformance](../GOVERNANCE.md) — universal/FLEXT
   authority, domain ownership, namespaces, DI, and inward dependency review.
 - [Baseline v0.13.0](baseline-v0.13.0.md)
-- [ADR Index](adr/README.md) — `ADR-001` through `ADR-030`
+- [Architecture overview](overview.md) — the layers and how to add to them
+- [ADR Index](adr/README.md)
 - [Ecosystem coordination (internal + external projects, `0.13.0`)](ecosystem-coordination.md)
 - [Migration Guide](../guides/migration-to-v0.13.0.md)
 
