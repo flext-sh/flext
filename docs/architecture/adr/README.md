@@ -192,6 +192,8 @@ candidate; acceptance never proves fleet stability.
   — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
 - [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
   — **PROPOSED** (2026-12-24)
+- [ADR-042: Least-Code Owner Ladder for a Law](042-least-code-owner-ladder.md)
+  — **PROPOSED** (2026-12-24)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance
