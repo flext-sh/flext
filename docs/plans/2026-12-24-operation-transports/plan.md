@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-13; R-10 to R-12 follow
+- **Target phase:** MVP is R-01 to R-09 and R-13; the others follow
 - **Domain:** platform capabilities
 - **Related ADRs:** [ADR-041](../../architecture/adr/041-one-operation-every-transport.md)
   (decision), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
