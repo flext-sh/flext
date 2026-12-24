@@ -66,7 +66,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-009: Ecosystem coordination and reusable-library evaluation](009-ecosystem-coordination-and-library-evaluation.md)
   — **ACCEPTED TARGET** (future `0.13.x` line;
   accepted-to-build, rejected and deferred feature verdicts preserved; no implementation
-  receipt)
+  receipt; [§9](009-ecosystem-coordination-and-library-evaluation.md#9-consumer-census-and-reuse-verdicts-proposed-2026-12-24),
+  the consumer census and reuse verdicts of 2026-12-24, is **PROPOSED**)
 - [ADR-010: Unified project standardization (Make, scripts, tests, structure) via codegen](010-unified-project-standardization-via-codegen.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-014: Family Part Shape, Rope, Codemod Rules](014-family-part-shape-rope-codemod-rules.md)
@@ -240,3 +241,8 @@ In particular, `docs/architecture/ecosystem-coordination.md` and the ecosystem r
 those references before claiming documentation-wide consistency. Existing dated notes
 and implementation classifications elsewhere remain subject to candidate-specific
 runtime and gate evidence.
+
+- [ADR-041: Layered Reuse — One Inheritance Spine, One Owner per Capability](041-layered-reuse-inheritance-spine.md)
+  — **PROPOSED** (2026-12-24; ADR-040 is proposed in pull request 1000; ADR-042 and
+  ADR-043 are reserved in the
+  [layered reuse PRD](../../prd/layered-reuse.md#related-decisions))

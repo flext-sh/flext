@@ -25,6 +25,9 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 
 ## Without an owning bead yet
 
+- Layered reuse: slices, repositories and state in the
+  [PRD](../prd/layered-reuse.md#delivery). Slice 1 corrects `flext-auth`,
+  `flext-meltano` and `flext-api` (requirements R-005 to R-007) (P1).
 - Lane `cli-lazy-singletons` has no PR: open one or retire it (P1).
 - Stranded single commits: flext-api `5b2c049b` and flext-tests `d8c78b9c` ("absorb tip;
   converge projections"); check the content and open a PR if the net diff is real (P1).
