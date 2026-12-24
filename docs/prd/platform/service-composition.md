@@ -151,8 +151,8 @@ evidence. R-08 waits for the first service that needs it.
 ## Open decisions
 
 Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
-Recommendation: now, beside 3.13. The only version the fleet accepts no longer gets bug
-fixes, and one more column in the matrix changes no consumer.
+The support dates above set the price of waiting. A 3.14 job needs the upper limit moved
+in the branch that runs it: `uv` refuses an interpreter outside `requires-python`.
 The removal of the global facades is not open: ADR-016 already decided it.
 
 ## Approval
