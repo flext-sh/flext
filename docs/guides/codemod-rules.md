@@ -304,9 +304,10 @@ inherits the parts. No source is moved or rewired by hand.
   comments, and in every other text file that Git tracks or would track.
 - **Followers.** A generated contract in `_protocols/` follows its model, and the private
   package of a moved module goes with it.
-- **Refusal.** The callback names every refused domain with its reason and moves nothing
-  until the owner settles all of them. Two domains that would import each other are
-  refused too.
+- **Refusal.** The callback names every domain without one canonical layout, with its
+  reason, and moves nothing until the owner settles all of them. Two domains that would
+  import each other are refused too, but they are found only while the moves are planned:
+  when another refusal is open, a later run reports them.
 
 ### One rule per law
 

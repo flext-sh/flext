@@ -266,9 +266,12 @@ only while the pytester plugin is active.
      path, or a marked path past its week, is a defect. The 2026-12-05 order also
      gave this window to a newly enforced standard; since 2026-12-22
      [Decision 21](#decision-21) prevails and a standard has no window: every
-     violation aborts. Current state (2026-12-24): the rule that reported the marker
-     was deleted with the ast-grep catalog and no other detector was found
-     ([Enforcement](#enforcement)); bead `flext-xws5d` holds its correction.
+     violation aborts. Current state (2026-12-24): Pyrefly's `deprecated` error
+     reports every use of a marked function, method or class. It does not read the
+     marker of a constant, so a use of a marked constant passes. Nothing detects a
+     marked declaration past its week: the rule that reported the declaration was
+     deleted on 2026-10-25 (flext-infra `bb7000e50d`). [Enforcement](#enforcement)
+     lists both gaps; bead `flext-xws5d` holds the correction.
 
 ### Decision 8
 
@@ -1522,7 +1525,7 @@ catalog that carried their rules no longer exists: flext-infra commit `6d922fea`
 (2026-12-14) deleted its rule files and commit `fd4a47e389` (2026-12-20) removed the
 engine. A rule id cited elsewhere in this ADR that `src/flext_infra/config/` does not
 declare names a deleted rule, not an active detector. Each entry below names a detector
-only where one was read in the flext-infra tip on 2026-12-24 (`6c2f4b98c9`). Which
+only where one was read in the flext-infra tip on 2026-12-24 (`2dd43a4a47`). Which
 prohibition each deleted rule held, and what holds it now, is the ledger that the
 [flext-infra PRD](../../prd/infra/infra-least-code.md) requires (R-01 and R-02), listed in the
 [flext-infra plan](../../plano/01-flext-infra.md#without-an-owning-bead-yet).
@@ -1561,10 +1564,21 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
 - **Pydantic completeness** (Decision 14; enclosing-family field references, arbitrary
   types and `model_rebuild`): the `fresh-import` gate (`validate/fresh_import.py`, commit
   stage) builds the package's own Pydantic classes that its exports reach. It fails on an
-  annotation that does not resolve and on a field type without its own schema. It does not
-  judge the text of a `model_rebuild` call or of an `arbitrary_types_allowed` setting; no
-  detector was found for those. The `pydantic-census` gate (`gates/pydantic_census.py`,
-  push stage) judges only the parity of protocol projections.
+  annotation that does not resolve and on a field type without its own schema. The
+  deferred-model pass (`codemod/semantic_apply.py`) refuses a `model_rebuild` call in
+  every handwritten `models.py` and module under `_models/`. It belongs to a `make mod`
+  without `RULES`, and so to the `codemod` gate. No detector was found for a
+  `model_rebuild` call in another module or for the text of an `arbitrary_types_allowed`
+  setting. The `pydantic-census` gate (`gates/pydantic_census.py`, push stage) judges only
+  the parity of protocol projections.
+- **Pydantic v1 API** (deleted rules `ban-pydantic-v1-api` and
+  `ban-pydantic-v1-model-api`): Pyrefly's `deprecated` error (`config/tooling.yaml`)
+  reports the import and use of `validator` and `root_validator` from `pydantic`, and the
+  v1 methods of a Pydantic v2 model, such as `dict`, `json`, `copy`, `parse_obj`,
+  `parse_raw`, `from_orm` and `schema_json`. It does not report a nested `class Config:`.
+  Pydantic warns when it builds such a class, and the `fresh-import` gate and the tests
+  turn that warning into an error when they import it. An import from `pydantic.v1`
+  passes all of them on Python 3.13; no detector was found for it.
 - **Library-prefixed exports** (operator ruling 2026-10-25: "bibliotecas externas só
   em C,T,P,M,U e a exportação tem que ser prefixada pela funcionalidade e não pela
   biblioteca"): no detector found. The law bans a facade member whose name starts with an
@@ -1574,7 +1588,19 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
 - **Railway results** (Decision 16): the Rope contract `result-failure-rebind`
   (`config/rules/rope/contracts.yaml`) judges its own form. No detector was found for the
   other normalizations.
-- **Deprecated markers** (Decision 7 item 1): no detector found.
+- **Deprecated markers** (Decision 7 item 1): Pyrefly's `deprecated` error
+  (`config/tooling.yaml`) reports every use of a function, method or class marked with
+  `warnings.deprecated`, tests included, and prints the marker's message. No detector was
+  found for a use of a constant whose `Annotated` type carries the marker, nor for a
+  marked declaration past its week.
+- **Tests that can fail** (deleted rule `ban-test-tautology`): part of the law. Ruff
+  reports a value compared with itself (`comparison-with-itself`, `PLR0124`), a string
+  literal as the assertion (`assert-string-literal`, `PLW0129`) and two constants compared
+  (`comparison-of-constant`, `PLR0133`). Pyrefly's `redundant-condition` error reports a
+  string or integer literal as the assertion. No detector was found for `assert True`,
+  `assert not False`, `assert not None`, a `tm` call that compares a value with itself, a
+  Result asserted as success or failure, the `isinstance` of an object just constructed,
+  or a project-owned constant compared with a literal.
 - **Deep and private imports** (Decision 10): the `import-normalization` phase
   (`_utilities/_import_law/normalization.py`) rewrites a name imported from a module path
   to the package that publishes it, or to the root facade that composes it, and aborts
@@ -1584,7 +1610,8 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
   `private-member-access` (`SLF001`) judges private attribute access. Both are active
   because the generated Ruff policy selects every rule in preview and ignores neither.
   Three forms pass both, measured by running them on 2026-12-24:
-  - a plain `import package._module`;
+  - a plain `import package._module` statement; a runtime read through it, such as
+    `package._module.Name`, is reported by `SLF001`;
   - a dynamic `import_module("package._module")`;
   - a private name read only in annotations, which `PLC2701` ignores, when Rope cannot
     resolve the imported name, which the phase leaves as it is.
@@ -1598,11 +1625,9 @@ ledger above.
   `assert` (`S101`) exception in `tests/` does not lift this law.
 - Test doubles: `ban-test-doubles`, `ban-test-fakes`, `ban-test-double-infix-name`,
   `ban-test-recorder-assertions`.
-- Tests that prove no behavior: `ban-test-tautology`,
-  `ban-test-source-introspection-assertion`, `ban-test-source-text-assertion`,
-  `ban-test-production-ast`.
-- Other laws: `ban-embedded-source-literal` (Decision 9), `ban-pragma-no-cover`,
-  `ban-pydantic-v1-api`, `ban-pydantic-v1-model-api`.
+- Tests that prove no behavior: `ban-test-source-introspection-assertion`,
+  `ban-test-source-text-assertion`, `ban-test-production-ast`.
+- Other laws: `ban-embedded-source-literal` (Decision 9), `ban-pragma-no-cover`.
 
 **Declared, not implemented.** The project overlay of flext-infra (`config/infra.yaml` at
 its root) declares `callback:namespace-relocations`, `semantic:test-namespace-import` and
