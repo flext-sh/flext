@@ -23,23 +23,23 @@ Apply the operator's specification-preservation requirement in root `AGENTS.md`:
 present evidence and impacts and obtain an explicit operator decision before any
 simplification, reduction or deviation. For declaration projection and `make mod`, compose
 [ADR-018](../../docs/architecture/adr/018-generator-declarations.md), including its
-2026-10-29 error-handling and 2026-11-01 pure-projection amendments, with
+2026-10-29 error-handling and 2026-12-24 projection amendments, with
 `~/agents/rules/runtime/atomic-effects.md` for the current cooperative publication,
 receipt and fix-forward recovery contracts. The active Bead records implementation
 and verification separately.
 Source validation, generated publication and installed consumption remain separate
 receipts under the existing verification owner.
 
-The declaration-projection phase within local `make check` uses the existing
-typed AST inventory without Rope, source moves, consumer rewrites or semantic
-convergence. That phase must finish below twenty seconds; typed stage budgets
+The declaration-projection phase within local `make check` is a callback of the single
+Rope cycle (operator order 2026-12-24, ADR-028 Decision 17): no direct `ast`, no
+`libcst`, no source moves and no consumer rewrites. That phase must finish below twenty seconds; typed stage budgets
 remain configuration-owned. Under [ADR-037](../../docs/architecture/adr/037-single-check-gate.md),
 local check converges generation, repair and formatting before running the gates;
 CI check is verify-only. The projection-phase budget does not bound the whole check.
 `make mod` retains native Rope for semantic discovery and refactoring and reuses
 the same projection contracts and publisher. Preserve functionality and existing
 class/member shapes while reducing coupling and the execution chain through
-existing CA/DI owners. Historical Rope-only generation text is superseded.
+existing CA/DI owners.
 
 For Pydantic, configuration, settings or facade composition, first read
 [ADR-005's domain boundaries](../../docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#domain-boundaries-and-value-flow-amended-2026-10-28)
@@ -75,8 +75,7 @@ For structural cleanup, also compose the canonical global `search-first`, `yagni
 root `make mod`; native Rope owns Python hierarchy, bindings, references and
 refactorings under ADR-028 Decision 17. Declarative rules retain their declared
 owner; they do not authorize FLEXT-authored AST, LibCST or textual semantic
-refactoring engines. The bounded AST declaration projection above does not grant
-such a semantic transformation route.
+refactoring engines.
 Public ai-hub commands, hooks, MCP routes, and `ai-hub-*` daemons may
 enrich that discovery when available, but FLEXT never imports ai-hub or CRG libraries
 and their absence is not an error. Git stays owned by `flext-infra`; GitHub and CRG stay

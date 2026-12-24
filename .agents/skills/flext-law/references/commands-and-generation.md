@@ -26,11 +26,11 @@ is the bind stage and always runs. The work cycle is:
    import and model-construction behavior required by the active acceptance.
 5. Commit by explicit paths and record the bead evidence.
 
-The 2026-11-01 operator correction in
-ADR-018 (`docs/architecture/adr/018-generator-declarations.md#nested-facade-projection`)
-supersedes earlier Rope-only generation requirements. The declaration-projection
-phase within local `make check` uses the existing typed AST inventory, with no Rope
-project, source movement, consumer rewrite or semantic convergence loop. That phase
+The operator order of 2026-12-24 (ADR-028 Decision 17) ends direct use of `ast` and
+`libcst`. The declaration-projection phase within local `make check` is a callback of the
+single Rope cycle, with no source movement and no consumer rewrite. The code does not
+comply yet; the flext-infra PRD
+(`docs/plans/2026-12-24-infra-least-code/plan.md`) holds the order of the work. That phase
 must finish below twenty seconds; stage budgets and counters belong to typed
 configuration. The whole check also owns convergence and gates under ADR-037; its
 total duration is not the projection-phase budget. `make mod` retains native Rope

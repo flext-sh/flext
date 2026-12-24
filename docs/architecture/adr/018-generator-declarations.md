@@ -174,6 +174,13 @@ Exported data classes retain their nominal identity. In particular, a subclass o
 native data type is a published member, not a namespace composition base; exporting
 two such classes never combines their instance layouts in the facade's MRO.
 
+**Withdrawn in part, 2026-12-24.** The operator ended direct use of the standard-library
+AST. The projection reads its declarations from the one Rope project of the cycle, as a
+callback
+([ADR-028 Decision 17, amendment 2026-12-24](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)).
+The other limits of the next paragraph stay: no moves, no consumer rewrites, identical
+bytes on the second run and less than 20 seconds. Implementation pending.
+
 **Projection-engine correction, approved 2026-11-01.** The incident mandate
 supersedes the 2026-10-29 requirement to use native semantic machinery during
 generation. The projection phase of `make gen` projects declarations through one
