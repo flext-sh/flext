@@ -165,11 +165,9 @@ candidate; acceptance never proves fleet stability.
   re-export the class object; closes `UP040` at class-body re-export sites with the
   plain-assignment form)
 - [ADR-032: Host-Wide Admission for Heavy Gates](032-host-wide-heavy-gate-admission.md)
-  — **ACCEPTED** (operator plan 2026-11-12, ai-hub `aihub-pxu63.6`; generated
-  `check`/`tests`/`tests-full`/`gen`/`gen-scope`/`mod` share one per-host FIFO queue
-  owned by flext-infra: 2 slots, 1 under high host pressure published by the
-  host-budget owner; liveness lock plus heartbeat TTL; admission sits outside the
-  verb's wall-time budget; nothing retried or skipped)
+  — **ACCEPTED** (2026-11-12; heavy routes share one per-host FIFO queue owned by
+  flext-infra, one batch and one interactive slot; no wait deadline; the run budget
+  is armed at admission; nothing retried or skipped)
 - [ADR-033: AI Hub MCP Project Environment Activation](033-ai-hub-mcp-project-environment.md)
   — **SUPERSEDED** by ADR-036
 - [ADR-034: Kilo LSP Configuration Parity with OpenCode](034-kilo-lsp-opencode-parity.md)

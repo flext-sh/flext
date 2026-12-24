@@ -110,8 +110,9 @@ is introduced. Tracker memory
 
 The operator amended it on 2026-11-19: `tests-full` executes the complete
 applicable population once, records it in Testmon under the incremental
-environment so one run warms a cold checkout; it keeps
-host admission (load5 ≤ 20), idle priority and at most two workers. `tests` keeps
+environment so one run warms a cold checkout; it keeps idle priority and the
+[host admission and run limits of ADR-032](032-host-wide-heavy-gate-admission.md#run-limits-and-consumers).
+`tests` keeps
 native incremental Testmon selection and its 240 s budget. (Operator, 2026-11-19,
 superseding the 2026-10-28 'tests-full without Testmon' order.) Neither operation
 adds a preliminary incremental execution, and both retain original source
