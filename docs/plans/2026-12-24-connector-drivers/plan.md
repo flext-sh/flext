@@ -108,16 +108,16 @@ sent again what was already sent, because the shared base ignored the saved posi
 
 ## Acceptance criteria
 
-| ID    | Requirement | Pass condition                                                               |
-| ----- | ----------- | ---------------------------------------------------------------------------- |
-| AC-01 | R-01        | A second run on unchanged data sends no record older than the saved position |
-| AC-02 | R-02        | A converted driver defines no command, state handling or exit status         |
-| AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target       |
-| AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs    |
-| AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent              |
-| AC-08 | R-09        | The connector and the library of its system, together, lose lines            |
-| AC-05 | R-06        | The query sent to the source contains the saved position                     |
-| AC-06 | all         | `make check` and `make tests` pass on the merged revision                    |
+| ID    | Requirement | Pass condition                                                                                                |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| AC-01 | R-01        | With a date-time or numeric key, a second run on unchanged data sends no record older than the saved position |
+| AC-02 | R-02        | A converted driver defines no command, state handling or exit status                                          |
+| AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target                                        |
+| AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs                                     |
+| AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent                                               |
+| AC-08 | R-09        | The connector and the library of its system, together, lose lines                                             |
+| AC-05 | R-06        | The query sent to the source contains the saved position                                                      |
+| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                     |
 
 ## Success metrics
 
