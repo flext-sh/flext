@@ -52,7 +52,8 @@ and CI could not tell a forgotten local step from a real defect.
    `import-normalization` law on Rope, and then every generation (operator,
    2026-12-22); it verifies nothing and replaces no gate.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
-   gen (this same verb) → fix → fmt to a fixed point: passes repeat until the working tree stops
+   gen (this same verb) → fix → fmt to a fixed point:
+   passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run. Target contract: `ai-hub wip save` runs this
    local `make check` once and records a receipt bound to the exact tree it

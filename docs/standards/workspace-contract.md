@@ -14,15 +14,22 @@ order; a paragraph an ADR already owns is deleted here, never edited in both.
 - [Architectural Change Admission](#architectural-change-admission)
 - [Engineering And Phase Completion Contract](#engineering-and-phase-completion-contract)
 - [Canonical Governance Composition](#canonical-governance-composition)
-- [Lint-Rule Change Freeze (inviolable — operator order 2026-10-28)](#lint-rule-change-freeze-inviolable--operator-order-2026-10-28)
+- [Lint-Rule Change Freeze (inviolable — operator order 2026-10-28)](#lint-rule-change-freeze-inviolable-operator-order-2026-10-28)
 - [Overview](#overview)
 - [Structure](#structure)
+  - [How each submodule references this root (two working modes)](#how-each-submodule-references-this-root-two-working-modes)
 - [Where to Look](#where-to-look)
 - [AI Hub Feature Routing](#ai-hub-feature-routing)
-- [Build & Test](#build--test)
+- [Build & Test](#build-test)
+  - [Production Readiness And Connectivity Tests](#production-readiness-and-connectivity-tests)
 - [Architecture Overview](#architecture-overview)
-- [Conventions & Patterns](#conventions--patterns)
+- [Conventions & Patterns](#conventions-patterns)
+  - [ADR-028 Decision 15](#adr-028-decision-15)
 - [MCP Tools: code-review-graph](#mcp-tools-code-review-graph)
+  - [When to use graph tools FIRST](#when-to-use-graph-tools-first)
+  - [Verify in the source](#verify-in-the-source)
+  - [Key Tools](#key-tools)
+  - [Workflow](#workflow)
 - [Learned User Preferences](#learned-user-preferences)
 - [Learned Workspace Facts](#learned-workspace-facts)
 
@@ -785,7 +792,7 @@ CLI + pytest plugin, **never imported at runtime**.
     methods, model fields, `t` aliases, CLI options) carries a capability name
     prefixed by functionality (`git_`, `refactor_`, `workspace_`; for example
     `p.Infra.WorkspaceSnapshot`), never `rope_*`, `Rope*`, `griffe_*` or another
-    library name. The mass rename runs by rule through sed, ast-grep and rope via
+    library name. The mass rename runs by rule through sed and rope via
     `make mod`, with the deprecated-signature window below, and then reaches ai-hub
     and every other consumer of flext-infra (ADR-028 Decision 15).
 
@@ -883,7 +890,7 @@ CLI + pytest plugin, **never imported at runtime**.
     generalized, automatic form, making maximum use of their underlying tools'
     standard capabilities and minimizing the number of executed rules").
     One generalized rule per law through the tool's native features
-    (ast-grep constraints, utils, transforms and rewriters; rope refactorings), no
+    (rope refactorings and `contracts.yaml` rows; ast-grep is retired), no
     per-package or per-library clones, zero-finding one-shot migrations deleted after
     a fleet census (a rule that forbids a form is never one of them), and the
     executed-rule count tracked against a typed budget
@@ -1154,16 +1161,14 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Tools are used natively and fully** (operator order 2026-10-24): not using a
   tool's own capability the correct way because of a local defect is an extremely
   grave violation, equivalent to a bypass or fallback. The fix is to our wrapper,
-  never a reduced use of the tool: for example, the codemod catalog applies through
-  ast-grep's own `scan --update-all`, and rule semantics are expressed with
-  ast-grep's native features (utils, constraints, transforms), so a native scan and
-  `make mod` agree (ADR-028 Decision 8).
+  never a reduced use of the tool: for example, a move, a rename or an import change
+  uses Rope's own refactoring, never a transformer of ours (ADR-028 Decision 17).
 - **Exterminate without fear** (global `zero-residue` rule, operator order 2026-10-24):
   Git history is the recovery for tracked code, so delete superseded, excessive, wrong
   or duplicated code and executions wherever found — for example a `setup` that
   re-runs verifications `check` already owns. Keep only real functionality a current
-  consumer exercises; measure consumers (code graph, ast-grep) instead of keeping a
-  path "just in case".
+  consumer exercises; measure consumers (code graph, Rope occurrences) instead of
+  keeping a path "just in case".
 - **English-only** in all code, comments, docstrings, log strings, and `.j2` templates.
 - **Tests** (`flext-tests`): evidence, never SSOT; authored tests import only the
   generated `tests` namespace (`from tests import ...`), never `flext_*` or
@@ -1284,12 +1289,12 @@ you structural context (callers, dependents, test coverage) that file search can
   gambiarras, undeclared fallbacks, unauthorized hooks, non-standard code, bad UX
   and latency above a few seconds block Done. Classify diagnostic impact and prove
   recovery under ADR-001; a WARNING label alone does not block completion.
-- **The declaration-projection phase within local `make check` uses typed AST,
-  never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
-  (no second parse/scan); stage budgets are typed configuration. The
-  `import-normalization` codemod runs on Rope before this phase, outside its budget
-  (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
-  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037
+- **The declaration-projection phase within local `make check` is a callback of the
+  single Rope cycle and stays below twenty seconds** (operator order 2026-12-24, ADR-028
+  Decision 17; implementation pending). It reads the project that the cycle already
+  opened; a second project, a direct `ast` parse or `libcst` violates that contract.
+  Stage budgets are typed configuration. The `import-normalization` codemod runs before
+  this phase, outside its budget (ADR-037). ADR-037
   separately requires local check to converge generation, repair and formatting before
   gates; CI check is verify-only. The whole check is not limited to declaration
   projection.

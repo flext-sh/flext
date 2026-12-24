@@ -104,7 +104,7 @@ change telemetry settings or claim that a configured remote exporter is healthy.
   execution metrics through the same monitor service used directly.
 - **Local only**: signals stay in the memory of the process. The package has no exporter,
   and no other library imports it. The
-  [runtime capabilities PRD](../plans/2026-12-24-runtime-capabilities/plan.md) requires
+  [runtime capabilities PRD](../prd/platform/runtime-capabilities.md) requires
   how telemetry returns over OpenTelemetry with its first consumer.
 
 ## Testing & quality

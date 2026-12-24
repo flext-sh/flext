@@ -928,7 +928,24 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
     ser o máximo desacoplado com as regras ca/di de flext-core, exemplo, rope nao tem
     referencia de todos os objetos em memória da workspace ? e ele tem metodos de
     refatoração, isso tem que ser usado ao inves de custom".
-     - **Projection exception approved 2026-11-01.** [ADR-018's pure-projection
+     - **Amendment 2026-12-24 — one Rope cycle, no exception.** Operator order of
+       2026-12-24, verbatim: "o remoção de todo o libcst tem que ser finalizado e
+       biblioteca ast direta sem rope, e use sempre o rope de ciclo único com callback".
+       It withdraws the projection exception below.
+       - `libcst` leaves the source, the declared dependencies and the lock.
+       - No module of the engine parses or rewrites Python by calling the `ast` module.
+         This includes the projection phase of `make check` and `make gen`.
+       - Discovery, projection, repair and verification are callbacks of the one cycle of
+         [Decision 18](#decision-18) over one Rope project per repository. A new phase
+         implements the callback port of
+         [ADR-023](023-repair-phases-mod-loop-callbacks.md); it is never a separate
+         driver.
+       - The projection keeps its budget below twenty seconds and still moves no module
+         and rewrites no consumer.
+       - Accepted contract, implementation pending. Requirements, census and order are in
+         the [flext-infra PRD](../../prd/infra/infra-least-code.md).
+     - **Projection exception approved 2026-11-01, withdrawn 2026-12-24.**
+       [ADR-018's pure-projection
        correction](018-generator-declarations.md#nested-facade-projection)
        supersedes this decision's Rope-only parsing and project requirements for
        the projection phase of `make gen` alone. That phase uses the existing typed
