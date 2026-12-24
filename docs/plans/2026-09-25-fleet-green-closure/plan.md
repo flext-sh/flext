@@ -9,9 +9,9 @@ status: active
 <!-- TOC START -->
 
 - [Execution plan](#execution-plan)
-    - [Objective](#objective)
-    - [Accepted operator decisions](#accepted-operator-decisions)
-    - [Ordered phases](#ordered-phases)
+  - [Objective](#objective)
+  - [Accepted operator decisions](#accepted-operator-decisions)
+  - [Ordered phases](#ordered-phases)
 
 <!-- TOC END -->
 

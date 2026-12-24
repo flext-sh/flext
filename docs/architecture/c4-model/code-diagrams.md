@@ -17,9 +17,9 @@
 - [9. Configuration Management Class Diagram](#9-configuration-management-class-diagram)
 - [10. Event Sourcing Architecture](#10-event-sourcing-architecture)
 - [Code Quality Metrics](#code-quality-metrics)
-    - [Test Coverage by Component](#test-coverage-by-component)
-    - [Performance Benchmarks](#performance-benchmarks)
-    - [Memory Usage](#memory-usage)
+  - [Test Coverage by Component](#test-coverage-by-component)
+  - [Performance Benchmarks](#performance-benchmarks)
+  - [Memory Usage](#memory-usage)
 
 <!-- TOC END -->
 

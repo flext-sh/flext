@@ -1,10 +1,10 @@
 # flext-target-oracle-oic Public API
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_target_oracle_oic
 
