@@ -188,6 +188,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
   — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
   implementation pending in `flext-cli`)
+- [ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers](040-outbound-http-capability-ownership.md)
+  — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
 - [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
   — **PROPOSED** (2026-12-24)
 
