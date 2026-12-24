@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-05; R-06 to R-08 follow
+- **Target phase:** MVP is R-01 to R-06; R-07 and R-08 follow
 - **Domain:** platform
 - **Related ADRs:** [ADR-001](../../architecture/adr/001-railway-oriented-programming.md)
   (results), [ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md)
@@ -80,28 +80,29 @@ test has to change global state to replace a collaborator.
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                           | Phase  |
-| ---- | -------- | ------------------------------------------------------------------------------------- | ------ |
-| R-01 | Must     | A service declares each collaborator as a port, and the owner of the port selects it  | MVP    |
-| R-02 | Must     | No facade publishes a global instance of itself                                       | MVP    |
-| R-03 | Must     | A service uses the settings it received; only their owner reads the environment       | MVP    |
-| R-04 | Must     | A public operation returns `p.Result`; an expected failure carries an error code      | MVP    |
-| R-05 | Must     | Invalid settings stop the program before the first effect                             | MVP    |
-| R-06 | Should   | New settings arrive as a new validated and immutable value, never as a changed object | Future |
-| R-07 | Should   | The fleet is tested on Python 3.14 before the limit in `requires-python` moves        | Future |
-| R-08 | Could    | Telemetry leaves through OpenTelemetry, with the first service that needs it          | Future |
+| ID   | Priority | Requirement                                                                            | Phase  |
+| ---- | -------- | -------------------------------------------------------------------------------------- | ------ |
+| R-01 | Must     | A service declares each collaborator as a port, and the owner of the port selects it   | MVP    |
+| R-02 | Must     | No facade publishes a global instance of itself                                        | MVP    |
+| R-03 | Must     | A service uses the settings it received; only their owner reads the environment        | MVP    |
+| R-04 | Must     | A public operation returns `p.Result`; an expected failure carries an error code       | MVP    |
+| R-05 | Must     | Invalid settings stop the program before the first effect                              | MVP    |
+| R-06 | Must     | A service never sees its settings change: new settings arrive as a new validated value | MVP    |
+| R-07 | Should   | The fleet is tested on Python 3.14 before the limit in `requires-python` moves         | Future |
+| R-08 | Could    | Telemetry leaves through OpenTelemetry, with the first service that needs it           | Future |
 
 ## Acceptance criteria
 
-| ID    | Requirement | Pass condition                                                                          |
-| ----- | ----------- | --------------------------------------------------------------------------------------- |
-| AC-01 | R-01        | The collaborator passed in the constructor is the object that the service calls         |
-| AC-02 | R-02        | `fetch_global` appears only in the owners of settings and config                        |
-| AC-03 | R-03        | Two instances with different settings give different answers in one process             |
-| AC-04 | R-04        | Every public operation of the catalog returns a result and raises for no expected input |
-| AC-05 | R-05        | An invalid value ends the command with its name in the message, and nothing was written |
-| AC-06 | R-07        | The same suite passes on 3.13 and 3.14                                                  |
-| AC-07 | all         | `make check` and `make tests` pass on the merged revision                               |
+| ID    | Requirement | Pass condition                                                                                            |
+| ----- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| AC-01 | R-01        | The collaborator passed in the constructor is the object that the service calls                           |
+| AC-02 | R-02        | `fetch_global` appears only in the owners of settings and config                                          |
+| AC-03 | R-03        | Two instances with different settings give different answers in one process                               |
+| AC-04 | R-04        | Every public operation of the catalog returns a result and raises for no expected input                   |
+| AC-05 | R-05        | An invalid value ends the command with its name in the message, and nothing was written                   |
+| AC-06 | R-07        | The same suite passes on 3.13 and 3.14                                                                    |
+| AC-08 | R-06        | After a reload, a running service answers with the settings it received, and a new one uses the new value |
+| AC-07 | all         | `make check` and `make tests` pass on the merged revision                                                 |
 
 ## Success metrics
 
@@ -135,8 +136,8 @@ flowchart LR
 | 3     | Result and early failure checked over the operation catalog             | R-04, R-05   | ADR-001               |
 | 4     | Python 3.14 beside 3.13                                                 | R-07         | ADR-030               |
 
-R-06 and R-08 wait for the first long-running service that needs them. Their requirements
-and evidence are in [runtime capabilities](runtime-capabilities.md).
+R-06 is delivered with R-03 of [runtime capabilities](runtime-capabilities.md), which holds the
+evidence. R-08 waits for the first service that needs it.
 
 ## Assumptions and risks
 
@@ -147,8 +148,8 @@ and evidence are in [runtime capabilities](runtime-capabilities.md).
 
 ## Open decisions
 
-1. Confirm the removal of the global facades across the fleet, under `flext-4jtcb.6`.
-2. Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
+Decide whether Python 3.14 enters the CI matrix now or with the next upgrade cycle.
+The removal of the global facades is not open: ADR-016 already decided it.
 
 ## Approval
 
