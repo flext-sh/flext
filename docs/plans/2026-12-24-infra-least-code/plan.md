@@ -156,7 +156,7 @@ the owners above join it, instead of opening their own reader.
 | AC-02 | R-02        | Each prohibition test fails when its rule is removed                                      |
 | AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                        |
 | AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported               |
-| AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base         |
+| AC-05 | R-04, R-06  | The tests of the reduced phase and of its consumers pass                                  |
 | AC-06 | all         | `make check` and `make tests` pass on the merged revision                                 |
 | AC-07 | R-09        | No `libcst` in `src`, `tests`, `pyproject.toml` or `uv.lock`                              |
 | AC-08 | R-10        | A `banned-api` row or a `contracts.yaml` row makes a new `ast.parse` abort the commit     |
@@ -221,10 +221,10 @@ same operation.
 | Shrinking before the ledger would repeat the loss of 2026-12-20              | Slice 4 waits for slice 1                                                                                                                 |
 | Turning a rule on makes existing code fail                                   | The row lands with its repair, as ADR-028 Decision 21 requires                                                                            |
 | `make check` stopped on a clean clone with a `NameError` on a protocol alias | Corrected in [flext-infra #3483](https://github.com/flext-sh/flext-infra/pull/3483): the import of a `type` alias value stays at run time |
-| `make check` rewrites 643 files of `flext-infra` itself                      | The tip has not converged; publish that pass alone, with its tests, before slice 6                                                        |
+| `make check` rewrites 643 files of `flext-infra` itself                      | A defect of the tip: converged and published alone, with its tests, before any slice                                                      |
 | A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
 | The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
-| Several tests of the transformers already fail on the tip                    | Record the failing set before each migration and compare the same tests                                                                   |
+| Several tests of the transformers already fail on the tip                    | A defect of the tip: each one is corrected before any slice; no failure is accepted as already there                                      |
 
 ## Open decisions
 
@@ -235,9 +235,9 @@ same operation.
    `argparse`, `click`, `rich`, `tabulate`, `typer`. New value: the same five plus each
    name that the ledger assigns to it. Reason: laws that lost their rule. No agent may
    change the key before that.
-3. Amend ADR-018, which says that a missing consumer does not limit the projection. The
-   universal law admits nothing without a consumer and ranks above the ADR, so the 854
-   protocols leave; the text of the ADR changes only by the operator's word.
+3. Amend ADR-018, which says that a missing consumer does not limit the projection.
+   The operator's accepted target sets that rule, and the universal law admits nothing
+   without a consumer. The operator decides whether the 854 protocols without one leave.
 4. Name the runtime owner of the Git capability. That it leaves `flext-infra` is not open:
    the tool is never imported at run time.
 5. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be

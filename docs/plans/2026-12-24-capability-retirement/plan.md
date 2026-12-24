@@ -46,11 +46,11 @@ to a reader that FLEXT offers something that no program has exercised.
 
 ## Users and use cases
 
-| User               | Need                               | Use case                                       |
-| ------------------ | ---------------------------------- | ---------------------------------------------- |
-| Platform operator  | To pay only for what is used       | Decides one row of the table below             |
-| Maintainer         | Fewer packages in each change      | Upgrades the fleet without the retired ones    |
-| Unknown consumer   | Notice and a way back              | Reads the notice and pins the last version     |
+| User              | Need                          | Use case                                    |
+| ----------------- | ----------------------------- | ------------------------------------------- |
+| Platform operator | To pay only for what is used  | Authorizes the archiving of a repository    |
+| Maintainer        | Fewer packages in each change | Upgrades the fleet without the retired ones |
+| Unknown consumer  | Notice and a way back         | Reads the notice and pins the last version  |
 
 ## User stories
 
@@ -63,19 +63,19 @@ to a reader that FLEXT offers something that no program has exercised.
 Imports in the source of the 31 members, the aggregator and five applications, on
 2026-12-24, tests left out:
 
-| Library               | Who imports it                  | Proposed state                                                                                     |
-| --------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `flext-grpc`          | the aggregator only             | retire; see the open decision                                                                      |
-| `flext-plugin`        | the aggregator only             | retire; see the open decision                                                                      |
-| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                     |
-| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                   |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                        |
-| `flext-web`           | `flext-api` and `flext-quality` | stays while [operation transports](../2026-12-24-operation-transports/plan.md) gives it a consumer |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                            |
+| Library               | Who imports it                  | Proposed state                                                                                                                     |
+| --------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `flext-grpc`          | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                            |
+| `flext-plugin`        | the aggregator only             | retire, after ADR-040 item 3 is amended                                                                                            |
+| `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                     |
+| `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                   |
+| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                        |
+| `flext-web`           | `flext-api` and `flext-quality` | retire, unless the HTTP transport of [operation transports](../2026-12-24-operation-transports/plan.md) lands with a real consumer |
+| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                                                            |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
-There is no state in between: the universal law deletes production code without a
-consumer, and a library kept only for corrections and upgrades is that code.
+The universal law deletes production code without a consumer, so this document proposes no
+state in between.
 
 ## Requirements
 
@@ -109,7 +109,7 @@ consumer, and a library kept only for corrections and upgrades is that code.
 
 ```mermaid
 flowchart LR
-    A[Census finds no user] --> B[Operator approves]
+    A[Census finds no user] --> B[Operator authorizes the archive]
     B --> C[Last version and notice]
     C --> D[Out of the workspace]
     D -. real consumer .-> E[Extraction gate]
@@ -132,9 +132,9 @@ flowchart LR
 ## Open decisions
 
 [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) froze
-`flext-grpc` and `flext-plugin` until a consumer exists. That keeps code that the universal
-law deletes. The operator says which one holds: retire the two, as the table does, or keep
-the item of the ADR as a declared exception.
+`flext-grpc` and `flext-plugin` until a consumer exists. The universal law
+deletes production code without a consumer. Item 3 is accepted and stands until the
+operator amends it; this document asks for the amendment, and retires the two only then.
 
 ## Approval
 

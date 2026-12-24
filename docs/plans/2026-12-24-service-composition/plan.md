@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-05; R-06 to R-08 follow
+- **Target phase:** MVP is R-01 to R-06; R-07 and R-08 follow
 - **Domain:** platform foundation
 - **Related ADRs:** [ADR-001](../../architecture/adr/001-railway-oriented-programming.md)
   (results), [ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md)
@@ -87,7 +87,7 @@ test has to change global state to replace a collaborator.
 | R-03 | Must     | A service uses the settings it received; only their owner reads the environment       | MVP    |
 | R-04 | Must     | A public operation returns `p.Result`; an expected failure carries an error code      | MVP    |
 | R-05 | Must     | Invalid settings stop the program before the first effect                             | MVP    |
-| R-06 | Should   | New settings arrive as a new validated and immutable value, never as a changed object | Future |
+| R-06 | Must     | New settings arrive as a new validated and immutable value, never as a changed object | MVP    |
 | R-07 | Should   | The fleet is tested on Python 3.14 before the limit in `requires-python` moves        | Future |
 | R-08 | Could    | Telemetry leaves through OpenTelemetry, with the first service that needs it          | Future |
 
@@ -135,8 +135,9 @@ flowchart LR
 | 3     | Result and early failure checked over the operation catalog             | R-04, R-05   | ADR-001               |
 | 4     | Python 3.14 beside 3.13                                                 | R-07         | ADR-030               |
 
-R-06 and R-08 wait for the first long-running service that needs them. Their requirements
-and evidence are in [runtime capabilities](../2026-12-24-runtime-capabilities/plan.md).
+R-06 is delivered by
+[runtime capabilities](../2026-12-24-runtime-capabilities/plan.md), which holds its
+requirements and evidence. R-08 waits for the first service that needs it.
 
 ## Assumptions and risks
 

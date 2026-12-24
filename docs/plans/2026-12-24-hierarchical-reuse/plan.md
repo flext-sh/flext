@@ -89,7 +89,7 @@ than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
 | `flext-api`  |       14 | 285 | 262 | 377 | 668 | 1,076 |
 | `flext-auth` |       14 | 294 | 303 | 414 | 722 | 1,162 |
 
-Five findings change the plan:
+Three findings change the plan:
 
 1. **The weight is ours.** Of the 863 modules behind `u` of `flext-cli`, 453 are FLEXT
    modules, 177 are the standard library, 59 are Pydantic and its types, and 174 are
@@ -108,20 +108,20 @@ classes on first use is the only authorized one
 and no other form is proposed, prototyped or kept. R-06 to R-09 are its acceptance: until
 they pass, the generator writes no facade for it.
 
-| ID   | Priority | Requirement                                                                                                  | Phase  |
-| ---- | -------- | ------------------------------------------------------------------------------------------------------------ | ------ |
-| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers              | MVP    |
-| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                    | MVP    |
-| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                 | MVP    |
-| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                       | MVP    |
-| R-05 | Must     | `import <package>` loads no part of any letter                                                               | MVP    |
-| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                  | MVP    |
-| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()` | MVP    |
-| R-08 | Must     | The answer does not depend on which name was used first                                                      | MVP    |
-| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                      | MVP    |
-| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                      | MVP    |
-| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                         | MVP    |
-| R-12 | Must     | Code with no consumer leaves the fleet, after the census is repeated on the day                              | MVP    |
+| ID   | Priority | Requirement                                                                                                     | Phase |
+| ---- | -------- | --------------------------------------------------------------------------------------------------------------- | ----- |
+| R-01 | Must     | A capability has one owner: the lowest library that is an ancestor of all its current consumers                 | MVP   |
+| R-02 | Must     | A declared dependency, an import and a base of a letter are the same edge                                       | MVP   |
+| R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                    | MVP   |
+| R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                          | MVP   |
+| R-05 | Must     | `import <package>` loads no part of any letter                                                                  | MVP   |
+| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                     | MVP   |
+| R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()`    | MVP   |
+| R-08 | Must     | The answer does not depend on which name was used first                                                         | MVP   |
+| R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                         | MVP   |
+| R-10 | Must     | The module of a part imports only the owners it uses, never a whole letter for one name                         | MVP   |
+| R-11 | Must     | One inherited hook publishes `settings` and `config`                                                            | MVP   |
+| R-12 | Must     | Code with no consumer leaves the fleet, by [capability retirement](../2026-12-24-capability-retirement/plan.md) | MVP   |
 
 ## What each library owns
 
