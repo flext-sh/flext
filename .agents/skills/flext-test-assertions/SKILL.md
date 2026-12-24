@@ -1,6 +1,6 @@
 ---
 name: flext-test-assertions
-description: >
+description: >-
   Convert or write FLEXT test assertions through the canonical tm matchers and the
   flext-infra rewire-test-assert catalog, with the fewest statements. USE FOR: tm. DO NOT USE FOR: ad-hoc matchers.
 license: MIT
