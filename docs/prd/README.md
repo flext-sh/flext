@@ -1,5 +1,9 @@
 # Product Requirements Index
 
+<!-- TOC START -->
+
+<!-- TOC END -->
+
 This index is the single list of the workspace PRDs: each lives in
 `docs/prd/<domain>/`, its `Domain` header names that folder, and it gets one row here.
 
