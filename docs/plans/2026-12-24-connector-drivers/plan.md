@@ -71,7 +71,7 @@ sent again what was already sent, because the shared base ignored the saved posi
   10,952 in the five targets and 9,485 in the four dbt packages.
 - `flext-tap-ldap` is the pilot: 3,276 lines became 914 (ADR-006).
 - `flext-tap-oracle` reads the whole table. `flext-target-oracle` alone has 4,010 lines
-  and its own loader. Neither uses the base.
+  and its own loader. Both inherit the base and bypass it.
 - `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
 - No package calls the standard tests of `singer_sdk`.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
@@ -114,7 +114,7 @@ sent again what was already sent, because the shared base ignored the saved posi
 | AC-02 | R-02        | A converted driver defines no command, state handling or exit status         |
 | AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target       |
 | AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs    |
-| AC-07 | R-01        | A null key, or one that has no order with the saved position, is sent        |
+| AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent              |
 | AC-08 | R-09        | The connector and the library of its system, together, lose lines            |
 | AC-05 | R-06        | The query sent to the source contains the saved position                     |
 | AC-06 | all         | `make check` and `make tests` pass on the merged revision                    |
