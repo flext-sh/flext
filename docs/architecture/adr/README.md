@@ -189,6 +189,8 @@ candidate; acceptance never proves fleet stability.
   implementation pending in `flext-cli`)
 - [ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers](040-outbound-http-capability-ownership.md)
   — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
+- [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
+  — **PROPOSED** (2026-12-24)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

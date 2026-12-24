@@ -33,14 +33,14 @@
 Census by syntax tree over the integration tips of the 31 FLEXT members and of the
 internal consumers:
 
-| Fact                                                                          | Evidence in FLEXT                                                                                         |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Five members call HTTP through `flext-api`                                    | `flext-auth`, `-oracle-oic`, `-oracle-wms`, `-quality`, `-tap-oracle-oic`                                 |
-| Two members and two internal consumers call an HTTP library directly          | `flext-quality` in four modules, `flext-auth` in two                                                      |
-| Four repositories rebuild the Basic header by hand                            | `flext_oracle_wms/_utilities/auth.py`, `flext_oracle_oic/ext_client.py`                                   |
-| Two implement OAuth 2.0 client credentials                                    | `flext_oracle_oic/ext_client.py`, `flext_tap_oracle_oic/authenticator.py`                                 |
-| `settings.Api.verify_ssl` never reached the wire                              | a self-signed server is refused with `verify_ssl=False` on the tip and answers on the candidate           |
-| No repository calls a gRPC or plugin operation of these packages, or reads an OpenAPI document | same census                                                                              |
+| Fact                                                                                           | Evidence in FLEXT                                                                               |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Five members call HTTP through `flext-api`                                                     | `flext-auth`, `-oracle-oic`, `-oracle-wms`, `-quality`, `-tap-oracle-oic`                       |
+| Two members and two internal consumers call an HTTP library directly                           | `flext-quality` in four modules, `flext-auth` in two                                            |
+| Four repositories rebuild the Basic header by hand                                             | `flext_oracle_wms/_utilities/auth.py`, `flext_oracle_oic/ext_client.py`                         |
+| Two implement OAuth 2.0 client credentials                                                     | `flext_oracle_oic/ext_client.py`, `flext_tap_oracle_oic/authenticator.py`                       |
+| `settings.Api.verify_ssl` never reached the wire                                               | a self-signed server is refused with `verify_ssl=False` on the tip and answers on the candidate |
+| No repository calls a gRPC or plugin operation of these packages, or reads an OpenAPI document | same census                                                                                     |
 
 Internal consumers bypass `flext-api` for three causes that belong to it:
 
@@ -81,7 +81,6 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
    the engineering core.
 10. **Unused surface leaves.** Webhook, storage, plugin manager, gRPC, serializer and
     transport-plugin contracts are deleted from `flext-api`.
-
 11. **The client does not inherit the server.** `flext-api` extends `flext-cli`; its base
     on `flext-web` is removed, with the FastAPI and Uvicorn installation it brings. No
     module of `flext-api` reads a `Web` name.
@@ -98,13 +97,13 @@ and to [ADR-018](018-generator-declarations.md). This record adds what is specif
 HTTP. The declarations already rise by MRO; these services are still copied above their
 owner:
 
-| Capability          | Owner in the hierarchy | Repeated in                                                  | Lines   |
-| ------------------- | ---------------------- | ------------------------------------------------------------ | ------- |
-| Client credentials  | `flext-auth`           | `flext-oracle-oic`, nine methods of `ext_client.py`           | 169     |
-| Client credentials  | `flext-auth`           | `flext-tap-oracle-oic/authenticator.py`                       | 132     |
-| Client and dispatch | `flext-oracle-oic`     | `flext-tap-oracle-oic/client.py`                              | 171     |
-| Pagination          | `flext-oracle-oic`     | `flext-tap-oracle-oic`, paginator of `tap_streams.py`         | 148     |
-| HTTP client         | `flext-api`            | `flext-oracle-wms`, `http_client.py` and `auth.py`            | 500     |
+| Capability          | Owner in the hierarchy | Repeated in                                           | Lines |
+| ------------------- | ---------------------- | ----------------------------------------------------- | ----- |
+| Client credentials  | `flext-auth`           | `flext-oracle-oic`, nine methods of `ext_client.py`   | 169   |
+| Client credentials  | `flext-auth`           | `flext-tap-oracle-oic/authenticator.py`               | 132   |
+| Client and dispatch | `flext-oracle-oic`     | `flext-tap-oracle-oic/client.py`                      | 171   |
+| Pagination          | `flext-oracle-oic`     | `flext-tap-oracle-oic`, paginator of `tap_streams.py` | 148   |
+| HTTP client         | `flext-api`            | `flext-oracle-wms`, `http_client.py` and `auth.py`    | 500   |
 
 These 1,120 lines are candidates, not a promised balance: the replacement code is
 subtracted at each migration. The precedent is `flext-tap-ldap`, which went from 3,276 to
@@ -119,18 +118,18 @@ against a real identity service confirms it before the tap loses its own.
 
 ## Options and why the others fail
 
-| Option                                           | Why it is rejected                                                                                          |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Universal client (retry, breaker, cache, GraphQL, discovery) | No consumer; retry and fallback contradict the engineering core                                 |
-| Runtime OpenAPI discovery                        | A draft worked and was deleted: about 650 lines with no caller                                              |
-| Declarative client library (`uplink`)            | Second HTTP model beside `m.Api`; last release on 2025-06-14                                                |
-| Stay on `httpx`                                  | One stable release between 2024-12-06 and 2026-11-26; the fleet would keep two HTTP libraries               |
-| `niquests` or `aiohttp`                          | Different API for every caller, with no measured need for HTTP/3 or an async-only client                    |
-| Credential registry selected by name             | [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md) forbids name-keyed implementations  |
-| Connector services inherit the domain service    | The connector would publish every operation of the domain as its own; a port exposes only what it needs     |
-| One shared connector client in `flext-meltano`   | [ADR-006](006-thin-domain-drivers-over-meltano-bases.md#decision) rule 4: that package never gains domain knowledge |
-| A new package for shared HTTP mechanics          | Fails the extraction gate of [ADR-009](009-ecosystem-coordination-and-library-evaluation.md): the owners already exist |
-| Put the ports in `flext-core`                    | Core would name an HTTP concern; structural protocols already let `flext-auth` satisfy a `flext-api` port   |
+| Option                                                       | Why it is rejected                                                                                                     |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Universal client (retry, breaker, cache, GraphQL, discovery) | No consumer; retry and fallback contradict the engineering core                                                        |
+| Runtime OpenAPI discovery                                    | A draft worked and was deleted: about 650 lines with no caller                                                         |
+| Declarative client library (`uplink`)                        | Second HTTP model beside `m.Api`; last release on 2025-06-14                                                           |
+| Stay on `httpx`                                              | One stable release between 2024-12-06 and 2026-11-26; the fleet would keep two HTTP libraries                          |
+| `niquests` or `aiohttp`                                      | Different API for every caller, with no measured need for HTTP/3 or an async-only client                               |
+| Credential registry selected by name                         | [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md) forbids name-keyed implementations             |
+| Connector services inherit the domain service                | The connector would publish every operation of the domain as its own; a port exposes only what it needs                |
+| One shared connector client in `flext-meltano`               | [ADR-006](006-thin-domain-drivers-over-meltano-bases.md#decision) rule 4: that package never gains domain knowledge    |
+| A new package for shared HTTP mechanics                      | Fails the extraction gate of [ADR-009](009-ecosystem-coordination-and-library-evaluation.md): the owners already exist |
+| Put the ports in `flext-core`                                | Core would name an HTTP concern; structural protocols already let `flext-auth` satisfy a `flext-api` port              |
 
 ## Consequences
 
@@ -157,12 +156,12 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status    | Durable evidence                                                    |
-| ------------- | --------- | ------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api`; candidates in `flext-auth`, `flext-grpc`, `flext-plugin` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review |
-| 11            | Direction | a prototype passes 79 of 81 tests; the other two assert the removed base, and the four packages above pass unchanged |
-| 12            | Direction | the gap table above; no service migrated                            |
-| Consumers     | Direction | none migrated; order in the requirements                            |
+| Decision item | Status                                                                          | Durable evidence                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`; candidates in `flext-auth`, `flext-grpc`, `flext-plugin` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
+| 11            | Direction                                                                       | a prototype passes 79 of 81 tests; the other two assert the removed base, and the four packages above pass unchanged |
+| 12            | Direction                                                                       | the gap table above; no service migrated                                                                             |
+| Consumers     | Direction                                                                       | none migrated; order in the requirements                                                                             |
 
 ## Operator decisions
 

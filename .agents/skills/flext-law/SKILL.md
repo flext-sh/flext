@@ -229,7 +229,8 @@ authorize any additional frozen rule, severity or scope change.
   runtime to that already-validated candidate. These stages are distinct and may not
   rebuild one another's input.
 - `settings` reads deployment inputs, `config` validates and derives runtime
-  configuration, `services` execute use cases, `api` wires dependencies, and `cli` only
+  configuration, `services` execute use cases and compose their ports, `api` is their
+  MRO facade, and `cli` only
   translates command input and propagates the first failure.
 - Staging validates the exact artifact with the shipped public surface before
   activation. Runtime evidence must prove artifact digest, environment association,
