@@ -102,8 +102,6 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 
 ## Without an owning bead yet
 
-- [Codemod law coverage](../plans/2026-12-24-codemod-law-coverage/plan.md): PRD. Next: the
-  inventory of the 366 retired rules, before any further removal in the generator (P1).
 - PR #3136 is conflicting: merge the tip, regenerate the initializers, port the
   `cst_surface` work to its successor (#848) and resolve the three files (P1).
 - `make mod` in ai-hub stops at 900 s in import normalization; the FLEXT-owned side is

@@ -85,7 +85,7 @@ members and by running the installed packages on Python 3.13.
 | ---- | -------- | --------------------------------------------------------------------------------------------------------- | ------ |
 | R-01 | Must     | `FlextSettings` offers one public operation that reads the sources again and returns `r[Self]`            | MVP    |
 | R-02 | Must     | A reload is valid as a whole or changes nothing, and the failure names the field, never the value         | MVP    |
-| R-03 | Must     | Work that reads more than one setting takes one `clone()` at its start and passes it on                   | MVP    |
+| R-03 | Must     | The composition root holds the live object; a service receives one `clone()` and never sees it change     | MVP    |
 | R-04 | Must     | Only the composition root decides when to reload; a library never installs a signal handler               | MVP    |
 | R-05 | Must     | A field that cannot change live is declared so, and a reload that changes it fails                        | MVP    |
 | R-06 | Must     | A public method that is not implemented is removed, with its page, instead of returning success or a stub | MVP    |
@@ -95,7 +95,9 @@ members and by running the installed packages on Python 3.13.
 | R-10 | Could    | A job that outgrows one host is the same operation, started by an external scheduler                      | Future |
 
 R-01 is the body of `reset_for_testing` under a public name, with the exception turned
-into a result. The test helper then calls it, so there is still one implementation.
+into a result. The test helper then calls it, so there is still one implementation. R-03
+keeps one rule for services in every plan: settings arrive as a value, and new settings
+arrive as a new value.
 
 ## Who owns each capability
 
@@ -183,9 +185,9 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 1. Accept the public reload as an amendment of ADR-016, which records lifecycle and
    reload as open. Recommendation: accept; it renames behavior that already exists.
-2. Remove the reload pair and the file loader of `flext-plugin`, or archive the package.
-   The [reuse PRD](../2026-12-24-hierarchical-reuse/plan.md) owns the question of packages
-   without a consumer (R-12); this one asks only that no method announces a false result.
+2. Remove the reload pair and the file loader of `flext-plugin`. Whether the package is
+   archived belongs to the [reuse PRD](../2026-12-24-hierarchical-reuse/plan.md) (R-12);
+   this one asks only that no method announces a false result.
 3. When the first consumer needs telemetry, delete the registry of `flext-observability`
    and rebuild the package over OpenTelemetry. Recommendation: accept the principle now.
 
