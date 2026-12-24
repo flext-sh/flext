@@ -88,7 +88,7 @@ than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
 | `flext-api`  |       14 | 285 | 262 | 377 | 668 | 1,076 |
 | `flext-auth` |       14 | 294 | 303 | 414 | 722 | 1,162 |
 
-Four findings change the plan:
+Five findings change the plan:
 
 1. **The weight is ours.** Of the 863 modules behind `u` of `flext-cli`, 453 are FLEXT
    modules, 177 are the standard library, 59 are Pydantic and its types, and 174 are
@@ -98,7 +98,10 @@ Four findings change the plan:
    367 modules, because its own imports open whole letters of `flext-core`.
 3. **One namespace is one block.** `u.Cli` inherits 35 parts. It is the most used
    namespace of the fleet, with 2,648 reads, so loading by namespace loads the block.
-4. **One hook is written 60 times.** The function that publishes `settings` and `config`
+4. **Most letters already nest their domain.** Of the 155 letters, 143 declare one nested
+   class (`u.Cli`, `m.Api`). Only six list flat parts: the five of `flext-core` and `u` of
+   `flext-ldif`. For the others, loading by namespace renames nothing.
+5. **One hook is written 60 times.** The function that publishes `settings` and `config`
    has 60 copies in the members, 789 lines.
 
 ## Requirements
@@ -218,31 +221,65 @@ more modules for one name.
 
 ## Assumptions and risks
 
-| Assumption or risk                                 | Validation or response                                                                      |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second   |
-| The value is cached on the class that owns the map | Reproduced: the child then receives the value of the parent, or not, by order of use (R-08) |
-| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                         |
-| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                        |
+| Assumption or risk                                 | Validation or response                                                                    |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second |
+| The value is cached on the class that owns the map | Reproduced with a shared map. It does not happen with one descriptor in each class (R-08) |
+| A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                       |
+| The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                      |
 
 ## Open decisions
 
 **1. Which loading form meets R-06 to R-09?** ADR-018 records the operator order of
 2026-12-23: reading the code of the classes on first use is the only authorized form. A
-later review recommends another form. Both are recorded here; ADR-018 stands until the
-operator changes it.
+later review recommends another form, now measured. Both are recorded here; ADR-018
+stands until the operator changes it.
 
-| Criterion                                | Engine that finds the owner on use (ADR-018)                                       | One lazy namespace per domain (review)                                   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Names in the callers                     | Unchanged                                                                          | Change where a letter is flat, and where `u.Cli` is split                |
-| Loads for one name                       | Only the owner                                                                     | The whole namespace; `u.Cli` is 35 parts                                 |
-| `super()`, `__init__`, special methods   | Failed with a part not loaded; its owner reports a correction, not yet accepted    | Correct, because each namespace is an ordinary class                     |
-| Same answer in any order                 | Must be proven                                                                     | Only if a child never redefines a parent's namespace                     |
-| Conflict with standing law               | None                                                                               | ADR-018 forbids a namespace import and a list written by hand            |
-| Evidence                                 | 112 to 116 modules per letter, in a copy, by its owner                             | None on FLEXT code at this date                                          |
+| Criterion                              | Engine that finds the owner on use (ADR-018)                                      | One lazy namespace per domain (measured prototype)                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Names in the callers                   | Unchanged                                                                         | Unchanged in 143 of 155 letters; a flat part would need a new name                               |
+| Loads for one name                     | Only the owner                                                                    | The whole namespace; `u.Cli` is 35 parts                                                         |
+| `super()`, `__init__`, special methods | Failed with a part not loaded; its owner reports a correction, not yet accepted   | Correct: each namespace is an ordinary class. The calls of AC-06 pass on a small model           |
+| Same answer in any order               | Must be proven                                                                    | Proven parent first and child first, with a child that redefines the namespace                   |
+| Class that joins a letter and a model  | Needs one metaclass shared with Pydantic                                          | No metaclass: `FlextCliServiceBase` works as written                                             |
+| Size of the mechanism                  | 1,231 lines in [flext-core #922](https://github.com/flext-sh/flext-core/pull/922) | 11 lines, and one line per nested letter                                                         |
+| Conflict with standing law             | None                                                                              | ADR-018 authorizes only the engine, and forbids a namespace import and any object that stands in |
+| Evidence                               | 112 to 116 modules per letter, in a copy, by its owner                            | The table below, in a copy                                                                       |
 
-Recommendation: keep ADR-018. Give the corrected engine one acceptance run of AC-05 to
-AC-08. If it fails, bring the namespace form to the operator with a measured prototype.
+The prototype converted the letters of `flext-cli`, `flext-web`, `flext-api` and
+`flext-auth` and left `flext-core` as it is. New modules in a fresh process, with the
+packages locked by `flext-auth`, so the first column differs slightly from the table
+above:
+
+| First use                        | Native letters | Lazy namespaces |
+| -------------------------------- | -------------: | --------------: |
+| `c` of `flext-auth`              |            296 |             111 |
+| `t` of `flext-auth`              |            305 |             184 |
+| `p` of `flext-auth`              |            416 |             241 |
+| `m` of `flext-auth`              |            724 |             367 |
+| `u` of `flext-auth`              |          1,011 |             352 |
+| `u.Auth` of `flext-auth`         |          1,011 |             544 |
+| `u` of `flext-cli`               |            863 |             346 |
+| `u.Cli` of `flext-cli`           |            863 |             758 |
+| the `auth` object                |          1,175 |             716 |
+| time to read `u` of `flext-auth` |         463 ms |          143 ms |
+
+The unit suite of `flext-auth` gives the same result with both forms: 218 passed, 2
+skipped. In `flext-cli` the same 5 tests fail with both forms, and 2 test files were not
+run with the prototype, because its converter drops a part that the letter re-exports.
+
+What the numbers say:
+
+- Adding a layer costs 2 to 4 modules instead of tens or hundreds.
+- **The budget is still not met.** What remains is `flext-core`: 343 modules for `u`,
+  102 for `c`. Its parts are flat, so namespaces do not help there. Slice 2 stays
+  necessary with either form.
+- A namespace as wide as `u.Cli` still loads almost everything it holds.
+
+Recommendation: use lazy namespaces for the 143 nested letters, and keep the engine
+question only for the six flat ones, after slice 2 is measured. The proposed form is in
+[ADR-018](../../architecture/adr/018-generator-declarations.md#proposed-lazy-namespace-for-nested-letters-2026-12-24).
+ADR-018 stands until the operator accepts it.
 
 **2.** Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
 
