@@ -24,6 +24,7 @@
 - [Scope boundary](#scope-boundary)
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
+- [Direction of the standards](#direction-of-the-standards)
 - [Open decisions](#open-decisions)
 - [Approval](#approval)
 
@@ -68,20 +69,21 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                          | Phase  |
-| ---- | -------- | ---------------------------------------------------------------------------------------------------- | ------ |
-| R-01 | Must     | A transport publishes only the names it lists; an unknown name fails                                 | MVP    |
-| R-02 | Must     | HTTP has no default list                                                                             | MVP    |
-| R-03 | Must     | Every transport validates and runs an operation through one entry point                              | MVP    |
-| R-04 | Must     | A command that declares no scope needs `write`; a query needs `read`                                 | MVP    |
-| R-05 | Must     | The caller is admitted before the input is read                                                      | MVP    |
-| R-06 | Must     | The authorizer is injected and has no default                                                        | MVP    |
-| R-07 | Must     | Failures map to one table; the cause of an internal failure is logged and never sent                 | MVP    |
-| R-08 | Must     | A strict model accepts the text that a transport carries: date, enum, decimal, path                  | MVP    |
-| R-09 | Must     | A command can be wrapped (audit, precondition) without rebuilding its route                          | MVP    |
-| R-10 | Must     | MCP exposes a chosen subset, and each user keeps their own identity                                  | Future |
-| R-11 | Should   | Pipeline run, state and test are operations of `flext-meltano`                                       | Future |
-| R-12 | Could    | A remote executor opens the connection outwards and holds no state                                   | Future |
+| ID   | Priority | Requirement                                                                                           | Phase  |
+| ---- | -------- | ----------------------------------------------------------------------------------------------------- | ------ |
+| R-01 | Must     | A transport publishes only the names it lists; an unknown name fails                                  | MVP    |
+| R-02 | Must     | HTTP has no default list                                                                              | MVP    |
+| R-03 | Must     | Every transport validates and runs an operation through one entry point                               | MVP    |
+| R-04 | Must     | A command that declares no scope needs `write`; a query needs `read`                                  | MVP    |
+| R-05 | Must     | The caller is admitted before the input is read                                                       | MVP    |
+| R-06 | Must     | The authorizer is injected and has no default                                                         | MVP    |
+| R-07 | Must     | Failures map to one table; the cause of an internal failure is logged and never sent                  | MVP    |
+| R-08 | Must     | A strict model accepts the text that a transport carries: date, enum, decimal, path                   | MVP    |
+| R-09 | Must     | A command can be wrapped (audit, precondition) without rebuilding its route                           | MVP    |
+| R-10 | Must     | MCP exposes a chosen subset, and each user keeps their own identity                                   | Future |
+| R-11 | Should   | Pipeline run, state and test are operations of `flext-meltano`                                        | Future |
+| R-12 | Could    | A remote executor opens the connection outwards and holds no state                                    | Future |
+| R-13 | Should   | MCP follows revision 2026-07-28: no session, and a long operation answers through the tasks extension | Future |
 
 ## What each layer contributes
 
@@ -110,6 +112,7 @@ in [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md).
 | AC-07 | R-09        | The consumer that audits each command deletes its route builder and its own suite passes unchanged |
 | AC-08 | R-10        | Two users with different scopes get different answers through the same MCP server                  |
 | AC-09 | all         | `make check` and `make tests` pass on the merged revision of each repository                       |
+| AC-10 | R-13        | Two requests of one user reach two replicas of the server, and both answer                         |
 
 ## Success metrics
 
@@ -167,6 +170,23 @@ changes; the patch applies over it. Each consumer keeps its own migration record
 | A read declared as a command would ask for `write`                        | Slice 5 and 6 mark reads as queries before HTTP is published                      |
 | MCP was proven with one fixed credential for the whole server             | AC-08 must pass before a shared server is exposed                                 |
 | The candidates were checked by their own suites, Ruff and Pyrefly         | Run the Make verbs on the host before each merge                                  |
+
+## Direction of the standards
+
+Read on 2026-12-24. New work follows the right column, so that it does not adopt what is
+already leaving.
+
+| Topic                  | Leaving                                    | Entering                                             |
+| ---------------------- | ------------------------------------------ | ---------------------------------------------------- |
+| MCP transport          | sessions, HTTP with SSE                    | stateless requests over Streamable HTTP [1]          |
+| Long operation in MCP  | experimental tasks in the core protocol    | the tasks extension, read by polling [1]             |
+| Client registration    | OAuth dynamic registration                 | client ID metadata documents [1]                     |
+| Log and trace in MCP   | the logging feature of the protocol        | OpenTelemetry, with trace context in the request [1] |
+
+The realm must accept client ID metadata documents before MCP leaves the internal
+network; that support is not verified here.
+
+1. [MCP specification, changes of revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 
 ## Open decisions
 
