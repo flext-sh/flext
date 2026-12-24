@@ -246,9 +246,9 @@ only recomposes the letters, is not one.
      Starlette's `BaseHTTPMiddleware` does not propagate context variables upwards;
    - an operation that requires a tenant fails when none is bound.
 
-5. **Where shared code goes.** [ADR-041](041-layered-reuse-inheritance-spine.md) places a
-   capability at the lowest common ancestor of its consumers. The
-   [layered reuse PRD](../../prd/layered-reuse.md#delivery) owns the order of work.
+5. **Where shared code goes.** The
+   [hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md) places a
+   capability at the lowest common ancestor of its consumers and owns the order of work.
 
 ## Consequences
 

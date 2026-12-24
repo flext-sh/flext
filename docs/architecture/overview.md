@@ -59,10 +59,9 @@ no logic.
    and `flext-core`.
 3. You never import `flext_cli` to use what `flext_auth.u` already inherits.
 
-Today step 2 loads the parts of every layer: 342 to 1,295 modules for `u`. The proposal
-in [ADR-041 §4](adr/041-layered-reuse-inheritance-spine.md#4-loading-by-namespace) loads
-one namespace at its first use and keeps every library within ten modules of
-`flext-core`.
+Today step 2 loads the parts of every layer. The
+[hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions)
+compares the two forms that would load only what is used.
 
 ## Add something: where it goes
 
@@ -98,12 +97,13 @@ The generator writes the package map, the `c` and `u` aliases and the re-exports
 
 ## Owners
 
-| Topic                                  | Owner                                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Layers and placement                   | [ADR-041](adr/041-layered-reuse-inheritance-spine.md) (proposed)                                                         |
-| Facades, imports and module budget     | [ADR-028](adr/028-facade-boundary-orchestrators-declarative-enforcement.md)                                              |
-| Generated maps and loading on use      | [ADR-018](adr/018-generator-declarations.md)                                                                             |
-| Ports, services and operations         | [ADR-019](adr/019-service-contract-ports-operations.md)                                                                  |
-| Settings and config                    | [ADR-016](adr/016-settings-config-singleton-contract.md)                                                                 |
-| New shared packages, external projects | [ADR-009](adr/009-ecosystem-coordination-and-library-evaluation.md), [ecosystem coordination](ecosystem-coordination.md) |
-| One library in detail                  | that repository's `docs/`                                                                                                |
+| Topic                                        | Owner                                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Layers, placement and what each library owns | [Hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md)                                                 |
+| CLI, HTTP and MCP from one operation         | [Operation transports PRD](../plans/2026-12-24-operation-transports/plan.md)                                             |
+| Facades, imports and module budget           | [ADR-028](adr/028-facade-boundary-orchestrators-declarative-enforcement.md)                                              |
+| Generated maps and loading on use            | [ADR-018](adr/018-generator-declarations.md)                                                                             |
+| Ports, services and operations               | [ADR-019](adr/019-service-contract-ports-operations.md)                                                                  |
+| Settings and config                          | [ADR-016](adr/016-settings-config-singleton-contract.md)                                                                 |
+| New shared packages, external projects       | [ADR-009](adr/009-ecosystem-coordination-and-library-evaluation.md), [ecosystem coordination](ecosystem-coordination.md) |
+| One library in detail                        | that repository's `docs/`                                                                                                |

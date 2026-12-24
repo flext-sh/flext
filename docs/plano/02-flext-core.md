@@ -45,12 +45,10 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 ## Without an owning bead yet
 
-- One inherited hook for the settings and config singletons, instead of 60 copies in the
-  members ([ADR-041](../architecture/adr/041-layered-reuse-inheritance-spine.md#5-one-owner-of-the-settings-and-config-hook)):
-  proven on a copy, waits for approval (P2).
-- Loading by namespace instead of by base
-  ([ADR-041 §4](../architecture/adr/041-layered-reuse-inheritance-spine.md#4-loading-by-namespace)):
-  proven on a copy of seven libraries; it would replace the engine of `flext-sfy14.19` and
-  waits for an operator amendment of ADR-018 (P0 with that bead).
+- Two decisions of the
+  [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions)
+  now have a measured prototype: loading by namespace, which would replace the engine of
+  `flext-sfy14.19`, and one inherited hook for settings and config. Next: the operator
+  answers both (P0 and P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).

@@ -188,6 +188,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
   — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
   implementation pending in `flext-cli`)
+- [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
+  — **PROPOSED** (2026-12-24)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance
@@ -241,8 +243,3 @@ In particular, `docs/architecture/ecosystem-coordination.md` and the ecosystem r
 those references before claiming documentation-wide consistency. Existing dated notes
 and implementation classifications elsewhere remain subject to candidate-specific
 runtime and gate evidence.
-
-- [ADR-041: Layered Reuse — One Inheritance Spine, One Owner per Capability](041-layered-reuse-inheritance-spine.md)
-  — **PROPOSED** (2026-12-24; ADR-040 is proposed in pull request 1000; ADR-042 and
-  ADR-043 are reserved in the
-  [layered reuse PRD](../../prd/layered-reuse.md#related-decisions))
