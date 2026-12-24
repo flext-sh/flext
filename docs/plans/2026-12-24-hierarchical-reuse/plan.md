@@ -51,8 +51,8 @@ everything below it, so each new layer makes every program above slower to start
 - Replacing the five letters by plain modules.
 - `lazy import` of Python 3.15 (PEP 810): the packages support Python 3.13 only, and a
   lazy base is loaded anyway when the class that inherits it is created.
-- Outbound HTTP and its credentials, required in their own document
-  ([outbound HTTP](../2026-12-24-outbound-http/plan.md)).
+- Outbound HTTP and its credentials, required in
+  [outbound HTTP](../2026-12-24-outbound-http/plan.md).
 - CLI, HTTP and MCP over one operation, required in
   [operation transports](../2026-12-24-operation-transports/plan.md).
 

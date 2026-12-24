@@ -55,7 +55,8 @@ their packages.
 | R-11 | Must     | The HTTP client installs and inherits no HTTP server         | every consumer of `flext-api`                                  |
 | R-12 | Must     | A package reuses the service of the layer below, not a copy  | the OIC and WMS lineages                                       |
 
-`flext-api` implements R-01, R-02 and R-04 to R-09; R-03 is the `flext-auth` candidate. R-11 and R-12 follow
+`flext-api` implements R-01, R-02 and R-04 to R-09; R-03 is the `flext-auth` candidate.
+R-11 and R-12 follow
 [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md#reuse-in-the-http-lineage)
 and have no code yet.
 

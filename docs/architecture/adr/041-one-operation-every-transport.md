@@ -18,7 +18,7 @@
 [operation transports PRD](../../plans/2026-12-24-operation-transports/plan.md).
 [ADR-019](019-service-contract-ports-operations.md) stays the owner of the service
 contract. Decisions 1 to 6 exist as candidate patches; nothing is integrated. Number 040
-belongs to [pull request 1000](https://github.com/flext-sh/flext/pull/1000).
+belongs to [ADR-040](040-outbound-http-capability-ownership.md).
 
 ## Context
 
