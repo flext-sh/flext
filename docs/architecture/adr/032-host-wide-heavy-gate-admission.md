@@ -74,7 +74,7 @@
 - **Scope:** every generated FLEXT Make surface (`flext-infra` template
   `templates/project/base/Makefile.j2`) and every external consumer that starts a
   heavy gate tool directly (ai-hub post-edit hooks)
-- **Complements:** ADR-025 (fleet toolchain), ADR-029 (one complete cycle per
+- **Relates to:** ADR-025 (fleet toolchain), ADR-029 (one complete cycle per
   slice)
 
 ## Context

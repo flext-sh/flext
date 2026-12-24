@@ -10,9 +10,13 @@
 
 <!-- TOC END -->
 
+- **Status:** PROPOSED
+- **Date:** 2026-12-24
+- **Relates to:** ADR-028
+
 ## Status
 
-**PROPOSED**, 2026-12-24. Requirements and measurements are in the
+Requirements and measurements are in the
 [flext-infra PRD](../../plans/2026-12-24-infra-least-code/plan.md). It serves
 [ADR-028 Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 and changes no accepted decision.

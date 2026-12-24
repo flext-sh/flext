@@ -5,6 +5,7 @@
 <!-- TOC START -->
 
 - [Ownership order](#ownership-order)
+- [Configuration layers](#configuration-layers)
 - [Connect configuration to domain models](#connect-configuration-to-domain-models)
 - [Public exports manifest](#public-exports-manifest)
 - [Documentation configuration](#documentation-configuration)
@@ -52,6 +53,25 @@ layer-zero applicability require an explicit architectural decision first. Nativ
 JSON validation remains distinct from strict Python validation when YAML sequences
 must populate tuple fields. Config singleton allocation, identity equality and
 hashing remain with the config owner when schemas move to a pure helper.
+
+## Configuration layers
+
+`FlextConfig` merges the files of four places, from the lowest layer to the highest:
+
+1. the packaged `config/` directory;
+2. the system directories of `XDG_CONFIG_DIRS`, the first one last;
+3. the user directory, under `XDG_CONFIG_HOME`;
+4. the directory that `<PACKAGE>_CONFIG_DIR` names. It adds a layer and does not replace
+   the packaged defaults.
+
+Mappings merge key by key, and the highest layer wins every other value. Files with the
+same path in two layers are one document, so the higher layer replaces a list. Files with
+different paths concatenate their lists.
+
+`config` is reviewed policy and is frozen. `settings` holds runtime inputs and the
+directories derived from them. An import builds neither. The
+[flext-core settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers)
+owns the full reference.
 
 ## Connect configuration to domain models
 

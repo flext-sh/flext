@@ -2,7 +2,6 @@
 
 <!-- TOC START -->
 
-- [Status](#status)
 - [Context (measured 2026-12-24)](#context-measured-2026-12-24)
 - [Decision](#decision)
 - [Reuse in the HTTP lineage](#reuse-in-the-http-lineage)
@@ -14,10 +13,8 @@
 
 <!-- TOC END -->
 
-## Status
-
-**ACCEPTED**, 2026-12-24, by the operator, items 1 to 12.
-
+- **Status:** ACCEPTED, 2026-12-24, by the operator, items 1 to 12
+- **Date:** 2026-12-24
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
 - **PRD:** [outbound HTTP](../../plans/2026-12-24-outbound-http/plan.md), a slice of
   [hierarchical reuse](../../plans/2026-12-24-hierarchical-reuse/plan.md).

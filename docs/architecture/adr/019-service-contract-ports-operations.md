@@ -45,7 +45,7 @@
 - **Scope:** `flext-core` (service base, container, operations), `flext-cli` (derived
   CLI), `flext-tests` (service test base), `flext-infra` (scaffold templates, detection
   rules, NS-LAYOUT), and every member and consumer that adopts the contract.
-- **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
+- **Relates to:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
   `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
   at import, see

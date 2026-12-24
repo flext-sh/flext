@@ -12,9 +12,12 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-22
+- **Date:** 2026-11-25
+
 ## Status
 
-Accepted (operator, 2026-11-25). Implemented by flext-infra #2791 (`4bf12d062d`)
+Implemented by flext-infra #2791 (`4bf12d062d`)
 and the fixed-point convergence of `feat/check-converges`.
 
 Amended 2026-11-29 (operator): expose the existing complete check phase through

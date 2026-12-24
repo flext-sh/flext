@@ -63,7 +63,7 @@ Wiki generation never creates or closes Beads by itself.
   `make fix`, the namespace validator and its gates) and every consumer of them: the
   `flext` workspace and its 31 members, and every external consumer workspace and its
   FLEXT subprojects.
-- **Complements:** ADR-010 (standardization via codegen), ADR-014 (family shape +
+- **Relates to:** ADR-010 (standardization via codegen), ADR-014 (family shape +
   codemod rules), ADR-017 (parametrized rule surfaces). Supersedes every filename→letter
   table, closed folder list and advisory-gate list those ADRs tolerated.
 - **Rule owner (routing reconciled 2026-10-26):** this branch-matched ADR and the
