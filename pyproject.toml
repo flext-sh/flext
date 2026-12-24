@@ -1,4 +1,4 @@
-# @flext-generated: continuous
+# @flext-generated: merge
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
@@ -39,7 +39,7 @@ license = "MIT"
 name = "flext"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-version = "0.12.10"
+version = "0.12.11"
 
 [[project.authors]]
 email = "team@flext.sh"
@@ -257,7 +257,6 @@ project-excludes = [
   "**/.omo/**",
   "**/.opencode/**",
   "**/.pylance_cache/**",
-  "**/.pyrefly_cache/**",
   "**/.pytest_cache/**",
   "**/.reports/**",
   "**/.ruff_cache/**",
@@ -453,7 +452,6 @@ extend-exclude = [
   "**/.omo/**",
   "**/.opencode/**",
   "**/.pylance_cache/**",
-  "**/.pyrefly_cache/**",
   "**/.pytest_cache/**",
   "**/.reports/**",
   "**/.ruff_cache/**",

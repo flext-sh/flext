@@ -45,10 +45,10 @@ Wiki generation never creates or closes Beads by itself.
 - [Offline dependency and architecture references (amended 2026-10-28)](#offline-dependency-and-architecture-references-amended-2026-10-28)
 - [Context](#context)
 - [Decision](#decision)
-    - [Nested facade projection](#nested-facade-projection)
+  - [Nested facade projection](#nested-facade-projection)
 - [Status. Decided; generator change and consumer rewiring pending.](#status-decided-generator-change-and-consumer-rewiring-pending)
-    - [Model and service protocol projection](#model-and-service-protocol-projection)
-    - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
+  - [Model and service protocol projection](#model-and-service-protocol-projection)
+  - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
@@ -177,8 +177,9 @@ two such classes never combines their instance layouts in the facade's MRO.
 **Projection-engine correction, approved 2026-11-01.** The incident mandate
 supersedes the 2026-10-29 requirement to use native semantic machinery during
 generation. The projection phase of `make gen` projects declarations through one
-typed, invocation-local source inventory parsed with the standard-library AST. It opens no Rope projects,
-moves no modules, rewrites no consumers and runs no semantic convergence loop.
+typed, invocation-local source inventory parsed with the standard-library AST. It
+opens no Rope projects, moves no modules, rewrites no consumers and runs no semantic
+convergence loop.
 Family composition and direct exports retain all declared module correspondence,
 types and identities. Missing or ambiguous declarations fail explicitly; generated
 initializers and existing generated filenames never become declaration authorities.
@@ -445,6 +446,10 @@ open. Where it differs from a bullet above, this subsection prevails.
 
 ##### Lazy discovery on use (amended 2026-12-04)
 
+**In force again since 2026-12-22** by
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22),
+without stand-ins. The strikes and "superseded on 2026-12-10" notes below are history.
+
 The operator approved this amendment on 2026-12-04 (epic `flext-v4rtx`, bead
 `flext-6fekf`). It retires the stand-in. Where it differs
 from the [deferred heavy capabilities](#deferred-heavy-capabilities-amended-2026-11-05-2026-11-12-2026-11-13)
@@ -509,14 +514,14 @@ anything.*
     5. Stand-ins, `FlextLazyMember` and eager member and base decoding are
      retired.
 - **Binding rules.**
-    - A class is consumed only through its package's generated lazy
-      `__init__`. Authored code never imports from a module file and never calls
-      `importlib` or `__import__`. The sole exception is the generated
-      initializers and the flext-core lazy modules. A data-driven load by name,
-      such as a plugin or the generator, goes through the flext-core lazy public
-      loader.
-    - `__init__.py`, the `TYPE_CHECKING` view and every flext-core lazy wiring
-      are generator output, with one template and no exception.
+  - A class is consumed only through its package's generated lazy
+    `__init__`. Authored code never imports from a module file and never calls
+    `importlib` or `__import__`. The sole exception is the generated
+    initializers and the flext-core lazy modules. A data-driven load by name,
+    such as a plugin or the generator, goes through the flext-core lazy public
+    loader.
+  - `__init__.py`, the `TYPE_CHECKING` view and every flext-core lazy wiring
+    are generator output, with one template and no exception.
 - ~~**Diamond.** Depth-first discovery differs from C3 only when two branches of
   a diamond bind the same member. Generation rejects that case by name.~~
   **Superseded on 2026-12-10** by
@@ -534,10 +539,13 @@ anything.*
   into the blocking runtime counter test of
   [no pre-discovery](#no-pre-discovery-amended-2026-12-10).)* Counters that do
   not vary with host load, not wall time:
-  stand-ins built = 0; parts imported = parts used; ~~parts decoded never
+  stand-ins built = 0; ~~parts imported = parts used~~; ~~parts decoded never
   exceed the parts in the C3 chain up to and including the owner (measured
   reference: 226 of 725 for `flext-infra --help`, 511 of 1,128 for
-  `ai-hub --help`)~~; parts imported equal the owners of the names actually used.
+  `ai-hub --help`)~~; ~~parts imported equal the owners of the names actually
+  used~~. The parts imported are the ones the acceptance of
+  [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22) allows
+  (2026-12-23).
   ~~A test asserts that bound. The baseline is
   flext-core `lazy.discovery_stats`, recorded by
   `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
@@ -626,6 +634,12 @@ anything.*
 
 ##### No pre-discovery (amended 2026-12-10)
 
+**Narrowed on 2026-12-22** by
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22):
+resolving a member at its first use, with a cache, is the required form, and reading
+the code of the classes to do it is authorized (operator, 2026-12-23). The ban on
+stand-ins, tables and any work at import or startup stands.
+
 The operator ordered this on 2026-12-10 (decision D3; epic `flext-v4rtx`, bead
 `flext-6fekf`; acceptance under `flext-qhekj`), translated from Portuguese:
 stand-ins and any other pre-discovery are absolutely forbidden, statically (in
@@ -638,19 +652,28 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 
 - **Forbidden, statically and dynamically.** Stand-ins, `FlextLazyMember`,
   `FlextLazyInstance`; member, base or class-linearization tables, caches or
-  metadata; any reading of bytecode, source or AST at runtime (`dis`, `get_code`,
-  `co_consts`, `ast`); `deferred_members`, `defer_lazy_bases`,
-  `defer_lazy_instances`, `eager_dunders`; `id()`-keyed caches; pydantic inside the
-  lazy machinery; any `try`/`except` fallback.
+  metadata in generated output or built at import or startup (the cache that keeps
+  the answer of a first use is required, not forbidden); ~~any reading of bytecode,
+  source or AST at runtime (`dis`, `get_code`, `co_consts`, `ast`)~~ **superseded on
+  2026-12-23 (operator)** by [dynamic resolution on
+  use](#dynamic-resolution-on-use-restored-2026-12-22); `deferred_members`,
+  `defer_lazy_bases`, `defer_lazy_instances`, `eager_dunders`; `id()`-keyed caches;
+  pydantic inside the lazy machinery; any `try`/`except` fallback.
 - **Generated initializer.** It carries only `_LAZY_IMPORTS: {name:
-  "module[:attr]"}`, `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports`.
+  "module[:attr]"}`, `__all__` as a literal tuple of the same names and
+  `install_lazy_exports`.
   No eager dunder exists: `__version__` is a lazy entry like any other name.
-- **Runtime.** It uses the standard library only (`importlib`, `sys`, `types`).
-  Resolution is PEP 562 `__getattr__`, then `import_module`, then `getattr`, then
-  one cache write in the module globals. A name the code does not bind raises
-  `AttributeError`; a part that fails to import raises its own error with its
-  cause. There is no fallback.
-- **Facades.** A facade is composed by the native MRO when it is accessed. ~~A heavy
+- **Runtime.** It uses the standard library only. A package export resolves by
+  PEP 562 `__getattr__`, then `import_module`, then `getattr`, then one cache write
+  in the module globals. A name the code does not bind raises `AttributeError`; a
+  part that fails to import raises its own error with its cause. There is no
+  fallback. The members of a facade letter resolve as
+  [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22) states.
+- **Facades.** ~~A facade is composed by the native MRO when it is accessed.~~
+  **Superseded on 2026-12-22 (operator)** for the letters of `src/` by
+  [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22):
+  touching a letter loads no part. Facades in `tests/`, `examples/` and `scripts/`
+  keep the composed form. ~~A heavy
   capability is a separate lazy export that never sits in an eager MRO.~~
   **Superseded in `u` on 2026-12-22 (operator)** by the domain facade form of the
   `u` rule in [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12);
@@ -667,11 +690,15 @@ the native MRO. Where it differs from any text above, this subsection prevails.
      [ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
     4. The runtime counter test, run in every project through the flext-tests
      pytest plugin, fails unless stand-ins built = 0 and parts imported = the
-     owners actually used.
+     parts that [the acceptance of dynamic resolution](#dynamic-resolution-on-use-restored-2026-12-22)
+     allows.
 - **Counters.** Of the three acceptance counters of the 2026-12-04 amendment,
-  stand-ins built = 0 and parts imported = owners used are carried into blocker 4.
-  The third, parts decoded, is dead: decoding is pre-discovery, so the counter
-  has nothing to measure and no budget replaces it.
+  stand-ins built = 0 and parts imported are carried into blocker 4, the second as
+  that acceptance now states it.
+  ~~The third, parts decoded, is dead: decoding is pre-discovery, so the counter
+  has nothing to measure and no budget replaces it.~~ **Superseded on 2026-12-22**
+  by [dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22):
+  the first use of a name reads the code of the classes.
 - **Status.** Decided; implementation pending under epic `flext-v4rtx` (slices S1
   to S6). The blockers above replace the acceptance counters of the
   2026-12-04 amendment. This documentation update does not report their execution.
@@ -682,6 +709,11 @@ the native MRO. Where it differs from any text above, this subsection prevails.
   decision D1).
 
 ###### Import the real parts (operator decision 2026-12-10)
+
+**Superseded on 2026-12-22** by
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22)
+in "Facade access", "Owner defect" and "Accepted cost", kept as history. The other
+items stand.
 
 Operator decision of 2026-12-10, "Import the real parts". It completes and, where
 they differ, prevails over the member-level resolution described above (item 3 of
@@ -707,13 +739,109 @@ marked superseded).
   (operator, 2026-12-22; `u` rule in
   [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
 - **Owner defect.** A facade that cannot compose this way (an import cycle or,
-  outside `u`, a heavy part) is an owner defect, repaired at the owner; it is never worked around
-  with member-level laziness.
+  outside `u`, a heavy part) is an owner defect, repaired at the owner; it is never
+  worked around with member-level laziness.
 - **Accepted cost.** Touching a facade loads all of its parts. *Amended
   2026-12-22 (operator):* that cost is bounded by the module budget of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
   No part delegates to an adapter to escape it: the parts are composed by MRO and
   imported by name (`from <pkg> import <Name>`).
+
+###### Dynamic resolution on use restored (2026-12-22)
+
+Operator orders of 2026-12-22 (`operator-order-2026-12-22-dynamic-lazy-restored`),
+verbatim: "a forma correta de lazy imports é o dynamico e em hipótese alguma os
+stand-ins pré-gerados ou carregados no startup, o válido é o carregado dinamicamente
+com cache"; "não invente soluções malucas, a que tinhamos estava funcionando de forma
+perfeita e extremamente rápida e dentro dos padrões flext 100% STRICT COMPLETO E
+TOTAL"; "quero otimização real de código".
+
+Operator order of 2026-12-23. Question: "você autoriza o motor a ler o código das
+classes no primeiro uso, com cache, mudando o ADR-018?" Answer, verbatim: "e a única
+forma autorizada". The engine reads the code of the classes on first use, with a
+cache, and no other lazy form is authorized.
+
+This subsection prevails over every text above it, in two places:
+
+- [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10): "Facade
+  access", "Owner defect" and "Accepted cost" end. "Package map", "Instances" and
+  "Heavy capabilities" stand.
+- [No pre-discovery](#no-pre-discovery-amended-2026-12-10): the ban on stand-ins, on
+  tables and on any work at import or startup stands whole. The ban on resolving a
+  member at run time ends, the ban on reading the code of the classes ends for the
+  flext-core lazy modules, and blocker 1 does not fail them for the reads listed below.
+
+The form in force is:
+
+- **Decision.** The first use of a name on a facade letter finds the part that owns
+  it, imports only the module of that part and the ones "Acceptance" below allows,
+  and caches the answer. Touching a letter loads no part. The design is the one of
+  [lazy discovery on use](#lazy-discovery-on-use-amended-2026-12-04), items 1, 3 and
+  4, its binding rules and its "refusal, never fallback" rule: they are in force
+  again and their strikes are history. It returns as new code on the integration tip,
+  never as a rollback, and no other engine is designed.
+- **When the runtime may read a part.** At the first use of a name, to find its owner;
+  when the package root publishes a part, so that `issubclass` answers right for it;
+  and when a class joins a facade with another base, so that the search order does not
+  change. Each part is read once, the answer is cached, and only the module that is
+  needed is imported. The read uses the compiled code of the class bodies. The import
+  of a letter, startup and the generator read no part.
+- **Forbidden, with no exception.** A stand-in in any form, generated or built at run
+  time; a member or linearization table in generated output, where a letter names only
+  its direct parts; a namespace or module-path import; importing every part to resolve
+  one name; a pre-generated help page or any shortcut before the real CLI.
+- **Authored form.** It does not change. A facade is a class whose bases are its
+  parts, imported by name from the lazy package that publishes them. A domain facade
+  `<domain>.py` inherits the classes of `_<domain>/*.py` and repeats no call. No
+  author defers anything by hand.
+- **Generated form of a letter.** In `src/` the generator writes two views of that one
+  list of bases. Under `if not TYPE_CHECKING:`, the class with the metaclass
+  `FlextLazyNamespaceMeta` and one `lazy_namespace` call that names its direct parts,
+  each as (package root, exported name). Under `else:`, the same class inheriting the
+  same parts, which type checkers and Rope read; it comes last because Rope reads the
+  last definition. A parent facade is a part like any other, and a member written in
+  the facade itself is refused. Facades in `tests/`, `examples/` and `scripts/` keep
+  the composed form.
+- **Identity.** The owner of a name is the one the native inheritance order (C3) of the
+  parts gives, diamonds included, never a depth-first search. An order that the code
+  does not let the engine read is an `ImportError` with its cause. A loaded part is a
+  real base of the facade, so `issubclass` and `isinstance` answer for it as the native
+  composition does, and `__mro__` lists the parts loaded so far in the declared C3
+  order. It does not list the others, because that would load them. One exception:
+  while its own package is still being imported, a part whose name is hidden by a part
+  not yet loaded waits for the next export.
+- **Whole law.** The gain exists only when every import of the chain follows
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  one module outside it loads the chain again.
+- **Acceptance.** Measured in a new process, through the real path: the parts
+  imported are the owners of the names used; the parts that come earlier in the C3
+  order and define any name of a part already loaded, repeated until none is left;
+  the parts that define a name of another base, when a class joins a facade with that
+  base; the module of a facade that is itself a part, which loads none of its own
+  parts; and what each of them imports. Stand-ins built equal 0; the modules loaded by
+  each letter, by the CLI and by a real verb stay within the budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16),
+  which only goes down; `ai-hub --help` answers in a few milliseconds. The commit
+  aborts when a budget is exceeded. Running a facade equals running the native
+  inheritance while any of its parts is not loaded yet, whatever name is used first:
+  `super()`, `__init__`, the special methods Python looks up on the class,
+  `__init_subclass__` and `dir()`. Comparing only the owner of each name does not
+  prove it: the test calls the methods.
+
+*Evidence (2026-12-23), measured by the owner of the engine in a copy with the facades
+connected.* Opening any of `c`, `t`, `p`, `m`, `u` loads 112 to 116 modules, none of
+them from pydantic. `import ai_hub.cli` goes from 3,301 modules to 974. The owner and
+the order of 16,823 names equal those of the native inheritance.
+
+*Defect found in that engine (2026-12-23).* The evidence above compared owners and ran no
+method. With a part not loaded yet, `super()`, `__init__`, `len()` and calling an
+instance failed, and `__init_subclass__` was ignored without an error. Its owner reports
+a corrected engine, not yet integrated nor independently reviewed. No engine is adopted,
+and the generator writes no facade for it, until the acceptance above passes.
+
+*Decided, not yet active.* The integration tip still imports the real parts. The root
+class `AiHub`, a Pydantic model that composes the services, stays eager and is not
+proven with the engine. Implementation and acceptance stay under epic `flext-v4rtx`.
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
@@ -822,13 +950,13 @@ rule of the facade letter structure is completed as follows.
   renamed with `make mod`, under the deprecated-signature window of
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   for every external reader:
-    - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
-      classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
-      `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
-      `DEFINITION_TYPES`.
-    - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
-    - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
-      test-runner capability (`TestRunner`).
+  - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
+    classes read as `FlextInfraSyntaxTree.nodes.<Name>`), and its
+    `CST_IMPORT_TYPES`/`CST_DEFINITION_TYPES` become `IMPORT_TYPES`/
+    `DEFINITION_TYPES`.
+  - `t.Infra.Cst` becomes `t.Infra.SyntaxTree`.
+  - `c.Infra.Pytest`, `t.Infra.Pytest` and `u.Infra.Pytest` become the
+    test-runner capability (`TestRunner`).
 - **Cross-package holders (2026-12-14).** The generated root export
   `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
   decorators and constants there. Its type holder inherits

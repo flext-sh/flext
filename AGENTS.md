@@ -1,6 +1,6 @@
 # Project Instructions for AI Agents
 
-<!-- Revision 2026-12-22.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- BEGIN AI-HUB MANAGED UNIVERSAL CORE -->
 <!-- UNIVERSAL-GOVERNANCE v4 -->
@@ -17,8 +17,8 @@ Tests, golden files, and executable documentation (including markdown examples a
 docstring snippets) must remain valid when config or settings change. They are never
 allowed to hardcode, freeze, or implicitly assume the values that exist today.
 
-- The canonical owner of every configurable fact is `config/*.yaml`, `settings`, or the
-  generator that derives from them. Tests only validate that owner.
+- The canonical owner of every configurable fact is a `config/` file (YAML or TOML),
+  `settings`, or the generator that derives from them. Tests only validate that owner.
 - Expected values owned by config/settings must be read from the same typed SSOT
   production reads, or proven through a generator/consumer round-trip.
 - A test that breaks on a legitimate config/settings change is a test defect. Fix the
@@ -200,7 +200,7 @@ allowed to hardcode, freeze, or implicitly assume the values that exist today.
     what fits THIS session.
 
 24. **Canonical-source-first, minimal-surgical, validate-before-claim.** Before changing
-    configuration or behavior, READ the canonical source of truth (config/\*.yaml,
+    configuration or behavior, READ the canonical source of truth (config/ YAML or TOML,
     models catalog, generator, schema) — never guess by grep or pattern-match. Make the
     MINIMAL change the operator asked for; do not generalize a targeted request into a
     broad rewrite. Never claim a change works from the fact that you wrote it: a config
@@ -260,7 +260,7 @@ long-running WIP in the rig checkout.
   shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](.agents/skills/wip/SKILL.md) owns local candidate selection and
   reporting missing operations to AI Hub. Use the documented worktree placement
-  in the global Gas City rule (`~/agents/rules/coordination/gascity.md`).
+  in the lane rule (`~/agents/rules/coordination/lane-collision.md`).
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
@@ -881,8 +881,8 @@ from <namespace> import config, settings   # e.g. from flext_core import config,
 config.<Namespace>.*      settings.<Namespace>.*
 ```
 
-Config = business rules (`config/*.yaml`, validated); settings = env/CLI-tunable knobs.
-Facades never hardcode values the SSOT holds. Config/settings modules import only
+Config = business rules (`config/` YAML or TOML, validated); settings = env/CLI-tunable
+knobs. Facades never hardcode values the SSOT holds. Config/settings modules import only
 stdlib, their authenticated upstream foundation, or source-proven, acyclic layer-zero
 helpers of their own package
 ([ADR-005 §2](docs/architecture/adr/005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict)) —
@@ -1067,7 +1067,8 @@ CLI + pytest plugin, **never imported at runtime**.
     One generalized rule per law through the tool's native features
     (ast-grep constraints, utils, transforms and rewriters; rope refactorings), no
     per-package or per-library clones, zero-finding one-shot migrations deleted after
-    a fleet census, and the executed-rule count tracked against a typed budget
+    a fleet census (a rule that forbids a form is never one of them), and the
+    executed-rule count tracked against a typed budget
     ([codemod rules, One rule per law](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/codemod-rules.md#one-rule-per-law)).
     **One pipeline** (ADR-028 Decision 18 item 2, operator orders 2026-11-02,
     translated from Portuguese: "it has to be a processing pipeline"; "check, gen and
@@ -1089,7 +1090,8 @@ CLI + pytest plugin, **never imported at runtime**.
       The bounded public-CLI exception and standard cycle are owned by
       [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
-      generator and engine owners plus their fixtures.
+      generator and engine owners plus their fixtures. The one exception is a site no
+      rule can express (ADR-028 Decision 8 item 1).
     - Lint and type verdicts come from the canonical check. Repair a broken Make
       route at its owner; do not substitute direct `ruff` or `pyrefly` commands.
     - The operator and the approved plan rank above superseded ADR text.
@@ -1116,12 +1118,13 @@ CLI + pytest plugin, **never imported at runtime**.
     Constants carry the equivalent PEP 593 marker (bead `flext-1engx.12`). The marked
     declaration never fails CI. Every use of it is reported and fails, and that report
     is the census. Owner: [ADR-028 Decision 7 item 1](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
-    (operator order 2026-12-05): the pass-through, or any replaced interface or newly
-    enforced standard, may emit a `DeprecationWarning` for at most one week after it
-    lands; every warning or reported use, external projects included, is fixed
-    immediately, and the old path is deleted when the week ends. Exceptions exist only
-    when the operator documents and authorizes them. An unmarked old path, or a marked
-    path past its week, is a defect.
+    (operator order 2026-12-05): the pass-through, or any replaced interface, may emit
+    a `DeprecationWarning` for at most one week after it lands (an enforced standard
+    has no window: under ADR-028 Decision 21 it aborts); every
+    warning or reported use, external projects included, is fixed immediately, and the
+    old path is deleted when the week ends. Exceptions exist only when the operator
+    documents and authorizes them. An unmarked old path, or a marked path past its
+    week, is a defect.
 
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
@@ -1171,24 +1174,29 @@ CLI + pytest plugin, **never imported at runtime**.
     `operator-ruling-2026-10-08-lazy-init-direct-imports`, and
     `operator-order-2026-10-25-lazy-imports-max`.
     - Every package exposes its declarations only through its generated lazy
-      `__init__.py` (`_LAZY_IMPORTS`, `__all__ = tuple(_LAZY_IMPORTS)`,
+      `__init__.py` (`_LAZY_IMPORTS`, `__all__` as a literal tuple of the same names,
       `install_lazy_exports` last). That init re-exports exactly what its folder's
       modules declare and is never empty while its members have consumers.
-    - **No pre-discovery** (operator orders D2 2026-12-09 and D3 2026-12-10;
-      [ADR-018 no pre-discovery](docs/architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
-      `import pkg` loads nothing; accessing a facade (`pkg.m`) loads its real parts
-      through the native MRO; a heavy capability is its own lazy entry outside any
-      eager MRO, except in `u`, whose domain facades are composed by MRO within the
-      module budget (operator, 2026-12-22). The generated init carries only `_LAZY_IMPORTS`,
-      `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports` (no eager dunder:
-      `__version__` is a lazy entry). The lazy runtime is stdlib-only and resolves
-      only on an actual attribute access; a name the code does not bind is an
-      `AttributeError`, with no fallback (decided, implementation pending in
-      `flext-qhekj.1`; the pinned flext-core still ships the stand-in modules).
-      Stand-ins, member/base tables, bytecode or
-      AST reading at runtime and any other pre-discovery are forbidden statically
-      and dynamically; rule `ban-lazy-prediscovery`, a generator test and the
-      import-weight gate block their return.
+    - **Resolution on use, never pre-discovery** (operator orders D2 2026-12-09, D3
+      2026-12-10 and 2026-12-22, `operator-order-2026-12-22-dynamic-lazy-restored`:
+      "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
+      pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
+      cache"; [ADR-018](docs/architecture/adr/018-generator-declarations.md) owns the
+      form). `import pkg` loads nothing. The first use of a name on a facade letter
+      finds the part that owns it, imports only that part's module (and the ones
+      ADR-018 allows) and caches the answer; a name the code does not bind is an
+      `AttributeError`, with no fallback.
+      The generated init carries only `_LAZY_IMPORTS`, that literal `__all__` and
+      `install_lazy_exports` (no eager dunder: `__version__` is a lazy entry). The lazy
+      runtime is stdlib-only. Stand-ins, member or base tables and any read or work at
+      import or startup are forbidden statically and dynamically. A heavy capability is
+      its own lazy entry outside any eager MRO, except in `u`, whose domain facades are
+      composed by MRO within the module budget (operator, 2026-12-22).
+      *Decided, not yet active:* flext-core has no stand-in, but accessing a letter
+      still loads all its real parts through the native MRO until the engine returns
+      (epic `flext-v4rtx`). A generator test and the fresh-import gate already refuse
+      the removed lazy names and any export bound at import; rule
+      `ban-lazy-prediscovery` does not exist yet.
     - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
       builds every model so annotation errors still fail `make check`.
     - The lazy-init generator derives exports from source (AST over each module's
@@ -1282,6 +1290,15 @@ CLI + pytest plugin, **never imported at runtime**.
   or suppression (`# type: ignore`/`# noqa`) without documented justification. A
   public signature follows the scope of [ADR-028 Decision 7](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
   Remove everything else superseded in the same cycle.
+- **Absolute codemod law** (operator order 2026-12-22): every correction in mass, in
+  every form of the flext-infra codemod, is automated, applies the whole law in one
+  atomic change per project, uses one verdict to detect and to repair, aborts the
+  commit on every violation and never goes back. No list, baseline, switch or manual
+  edit replaces it; no change stops halfway. The text and its rank are
+  in [ADR-028 Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+  The law binds now. The import-form rule, its repair and its gate are not yet active
+  (`flext-c8mf3`); the four gates of ADR-028 Decision 8 item 1 reach a project when
+  its locked flext-infra carries them (`flext-sfy14.1`).
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
@@ -1513,9 +1530,10 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   (no second parse/scan); stage budgets are typed configuration. The
   `import-normalization` codemod runs on Rope before this phase, outside its budget
   (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
-  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037 separately requires local
-  check to converge generation, repair and formatting before gates; CI check is
-  verify-only. The whole check is not limited to declaration projection.
+  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037
+  separately requires local check to converge generation, repair and formatting before
+  gates; CI check is verify-only. The whole check is not limited to declaration
+  projection.
 - Before changing code, search libraries, the project, worktrees, local and remote
   branches, and pull requests. Adopt compatible work through the declared Git route,
   keep the rig on its integration tip, and develop in lanes under the Rig and Lane
@@ -1562,7 +1580,8 @@ Comandos de economia de tokens: ver [docs/agents/rtk.md](docs/agents/rtk.md).
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner and `~/agents/rules/coordination/gascity.md`. A historical sweep
+  runtime owner (the `ai-hub gascity-*` verbs) and
+  `~/agents/rules/coordination/lane-collision.md`. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

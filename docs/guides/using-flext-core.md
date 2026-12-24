@@ -5,7 +5,7 @@
 - [Aliases](#aliases)
 - [Public capabilities](#public-capabilities)
 - [Imports and family composition](#imports-and-family-composition)
-    - [Strict composition standard](#strict-composition-standard)
+  - [Strict composition standard](#strict-composition-standard)
 - [Result flow](#result-flow)
 - [Settings](#settings)
 - [Configuration sources](#configuration-sources)
@@ -59,7 +59,7 @@ named capabilities and singletons with distinct responsibilities:
 | `FlextCore`, `core`           | Compose the foundation's registry and dispatcher services                   | Use the composed public facade; inject application dependencies at the application root |
 | `FlextSettings`, `settings`   | Read and validate external inputs                                           | Reuse the process singleton or an explicitly constructed isolated settings class        |
 | `FlextConfig`, `config`       | Load and derive typed configuration                                         | Consume the validated owner rather than parsing the same configuration again            |
-| `FlextStrictYamlConfigSource` | Supply strict YAML settings input                                           | Configure at the settings owner; do not create a competing YAML loader                  |
+| `FlextStrictYamlConfigSource` | Supply strict YAML or TOML config input                                     | Configure at the settings owner; do not create a competing config loader                |
 | `FlextContainer`              | Manage explicitly named infrastructure registrations                        | Restrict construction and lookup to composition                                         |
 | `FlextContext`                | Carry execution context and metadata                                        | Pass the context explicitly to the consuming boundary                                   |
 | `FlextRegistry`               | Register services, plugins and handler bindings against an explicit runtime | Preserve payload identity and registry ownership                                        |
@@ -205,14 +205,14 @@ classes, singleton identity and the current loading-performance contract.
 
 ## Configuration sources
 
-Repository YAML declarations live in the root `config/` tree and ship through the
-declared distribution mechanism. Read them through `FlextConfig` and the standard
-distribution-tree resolver so the same contract works from an editable workspace,
-wheel or source distribution. Do not join package-relative paths or reconstruct a
+Repository YAML or TOML declarations live in the root `config/` tree and ship through
+the declared distribution mechanism. Read them through `FlextConfig` and the standard
+distribution-tree resolver so the same contract works from an editable workspace, wheel
+or source distribution. Do not join package-relative paths or reconstruct a
 configuration parser in the consumer.
 
-`FlextStrictYamlConfigSource` is the settings-source boundary for YAML input. Its
-strict parsing and failure behavior belong to that owner. Typed settings/config
+`FlextStrictYamlConfigSource` is the settings-source boundary for YAML and TOML input.
+Its strict parsing and failure behavior belong to that owner. Typed settings/config
 values remain the source of expected configurable values in tests and executable
 documentation; examples and golden files must not freeze today's project defaults.
 
@@ -239,8 +239,8 @@ if not resolved.success or resolved.value != expected_service:
 ## Context, registry and dispatcher
 
 `core` currently exposes registry and dispatcher services through cooperative MRO.
-Applications compose their own adapters and services in their own `api.py`; they do
-not use the foundation singleton as an application service locator.
+Each application service selects the implementations of its own ports, and the
+application's `api.py` is the MRO facade over its services; applications do not use the foundation singleton as an application service locator.
 
 An execution context carries metadata without selecting implementations. Inject a
 registry's runtime explicitly and retain its dispatcher for that runtime. A handler
@@ -315,8 +315,7 @@ if not result.success or result.value != expected_greeting:
 
 ## Ports and composition
 
-An application composition root constructs adapters and passes them to its
-services. A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
+The owning service declares its ports and selects their implementations. A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
 excluded field declaration, so service construction validates the supplied
 collaborator without serializing it into the request or response.
 

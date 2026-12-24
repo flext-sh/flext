@@ -1,6 +1,6 @@
 # FLEXT Governance Router
 
-<!-- Revision 2026-12-14.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -8,7 +8,7 @@
 - [Authority](#authority)
 - [Owner Routing](#owner-routing)
 - [Declaration invariants (apply to every slice)](#declaration-invariants-apply-to-every-slice)
-    - [ADR-028 Decision Map](#adr-028-decision-map)
+  - [ADR-028 Decision Map](#adr-028-decision-map)
 - [Engineering Conformance Review](#engineering-conformance-review)
 - [Execution Contract](#execution-contract)
 - [Universal test contract (P0)](#universal-test-contract-p0)
@@ -124,6 +124,7 @@ through `make mod` and regenerate projections through `make check`.
 | [Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)           | [Owner Routing, enforcement catalog](#owner-routing)                       |
 | [Decisions 15 and 16](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Declaration invariants, DI](#declaration-invariants-apply-to-every-slice) |
 | [Decisions 17 and 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Owner Routing, structural codemods](#owner-routing)                       |
+| [Decision 21](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)         | [Owner Routing, structural codemods](#owner-routing)                       |
 
 ## Engineering Conformance Review
 

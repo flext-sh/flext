@@ -13,9 +13,17 @@
 
 ## Status
 
-Accepted (operator, 2026-12-12). Implementation pending in `flext-cli` (`u.Cli`
-runtime spawn and process cleanup); this record is the decision, not a claim that the
-code already follows it.
+Accepted (operator, 2026-12-12). Partially implemented in `flext-cli` (`u.Cli` runtime
+spawn and process cleanup), read on its `0.12.0-dev` tip on 2026-12-23:
+
+- Done: the process-group rung on Linux. A member in state `Z` counts as gone and a live
+  member at the deadline fails loud. Since
+  [flext-cli#590](https://github.com/flext-sh/flext-cli/pull/590) the kernel is asked
+  first (`killpg` with signal 0), so `/proc` is read only while the group still exists.
+- Pending: rungs 1 (cgroup v2) and 2 (user and PID namespaces), the single capability
+  probe in preflight, its typed configuration and the report of the selected mechanism.
+
+The verification contract below has not been run in the cloud container.
 
 ## Operator decision (2026-12-12)
 
@@ -67,8 +75,8 @@ order; it has to work in every environment, with and without support."
       outside state `Z`; on Darwin the existing `killpg`/`proc_pidinfo` path; on
       Windows the existing kill-on-close Job Object.
 
-    Every supported environment has at least the third rung, so the boundary works with
-    and without kernel support.
+   Every supported environment has at least the third rung, so the boundary works with
+   and without kernel support.
 
 3. **No fallback.** The capability probe is read-only and runs before any effect. Once a
    mechanism is selected, its failure (spawn, signal, probe) terminates the invocation

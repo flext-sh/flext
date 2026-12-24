@@ -9,19 +9,19 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-13.4; supersedes 2026-12-13.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-23.1; supersedes 2026-12-13.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
 - [Context](#context)
 - [Decision](#decision)
-    - [1. Semantic facade ownership](#1-semantic-facade-ownership)
-    - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
-    - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
-    - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
-    - [4. Centralized backup cycle](#4-centralized-backup-cycle)
-    - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
-    - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
+  - [1. Semantic facade ownership](#1-semantic-facade-ownership)
+  - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
+  - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
+  - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
+  - [4. Centralized backup cycle](#4-centralized-backup-cycle)
+  - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
+  - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
@@ -111,7 +111,10 @@ has already passed its runtime and native validation gates.
    direction and use explicit protocol injection where a runtime back-import
    would otherwise create a cycle.
    The operator's 2026-10-29 clarification limits lazy dispatch to generated
-   `__init__.py` exports. Consumers import the public namespace statically at module
+   `__init__.py` exports. Since 2026-12-22 (operator) the generated form of a facade
+   letter in `src/` also resolves on use, as
+   [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22) states.
+   Consumers import the public namespace statically at module
    scope; method-local, deferred or ad hoc dynamic imports cannot repair a cycle.
    Resolve the responsibility and injected dependency before regenerating those
    exports. Type-only annotations retain their declaring layer's import contract.

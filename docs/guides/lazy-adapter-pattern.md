@@ -45,9 +45,9 @@ violates the rule because `m` is composed by the facade MRO.
         # ...the other pydantic-settings constructors
     ```
 
-    The generated package `__init__.py` maps `FlextSettingsConfig` to that
-    module, so `pydantic_settings` loads only on the first access to
-    `FlextSettingsConfig`. No facade composes it.
+   The generated package `__init__.py` maps `FlextSettingsConfig` to that
+   module, so `pydantic_settings` loads only on the first access to
+   `FlextSettingsConfig`. No facade composes it.
 
 2. **Consumers import the public root export** — never the module path:
 
@@ -59,8 +59,8 @@ violates the rule because `m` is composed by the facade MRO.
         model_config = FlextSettingsConfig.SettingsConfigDict(env_prefix="DEMO_")
     ```
 
-    The annotation stays `ClassVar[t.SettingsConfigDict]` (a `TYPE_CHECKING`-only
-    alias in `t`).
+   The annotation stays `ClassVar[t.SettingsConfigDict]` (a `TYPE_CHECKING`-only
+   alias in `t`).
 
 3. **`m` no longer owns the library types** — a removed `m` name with real
    consumers keeps a marked one-week pass-through to its new owner (ADR-028
