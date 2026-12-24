@@ -85,7 +85,7 @@ long-running WIP in the rig checkout.
   ([lane commands](../../.agents/skills/wip/references/commands.md)). Every gitlink at
   its member tip is the open work of `flext-izg0x`
   ([root plan](../plano/03-workspace-raiz.md)), and
-  [ADR-030](../architecture/adr/030-one-lock-per-repository-no-release-lock.md#the-upgrade-guard)
+  [ADR-030](../architecture/adr/030-member-locks-composition-upg-guard.md#the-upgrade-guard)
   owns the comparison that `make upg` needs before a lock. It applies hotfixes through
   the validated gitflow route and is the base local consumers use. `upload-20261007` is
   a lane, promoted into `0.12.0-dev` once green.
@@ -435,7 +435,7 @@ imports as a separate runtime guard after provision. This is the approved target
 not a claim that implementation, generated consumers or runtime are accepted.
 
 Coordinate the wider generated Make/direnv installer cutover with
-`flext-itpd1.4.13`. The [execution-context contract](../../flext-infra/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c)
+`flext-itpd1.4.13`. The [execution-context contract](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c)
 owns existing typed post-install verification and repeated bounded native QA;
 tests change only after real subsystem and cold-bootstrap proof.
 
