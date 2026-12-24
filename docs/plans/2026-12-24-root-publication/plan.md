@@ -11,6 +11,8 @@
     carregamento no uso, orçamento de import e o hook herdado de `settings` e `config`;
   - [transportes de operação](../2026-12-24-operation-transports/plan.md): CLI, HTTP e
     MCP sobre uma operação;
+  - [composição de serviços](../2026-12-24-service-composition/plan.md): portas
+    declaradas no serviço, fim da instância global de fachada, settings recebidos;
   - HTTP de saída: ADR-040 e PRD proposto na [flext #1000](https://github.com/flext-sh/flext/pull/1000).
 - **ADRs relacionadas:** [ADR-015 R1](../../architecture/adr/015-consumer-consumption-law.md#r1--facade-only-import-grammar),
   [ADR-019 Decisão 2](../../architecture/adr/019-service-contract-ports-operations.md#decision),
@@ -112,7 +114,7 @@ Consumidores conhecidos, anonimizados (os PRDs das bibliotecas não os nomeiam):
 
 | ID   | Prioridade | Requisito                                                                                                                                                                                                  | Dono            |
 | ---- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| P-01 | Must       | A superfície pública de um pacote é a raiz: letras, a fachada `Flext<Pacote>`, seus singletons e as exportações que o dono declara na raiz. Subpacote é detalhe do dono.                                    | cada biblioteca |
+| P-01 | Must       | A superfície pública de um pacote é a raiz: letras, a classe da fachada `Flext<Pacote>` (sem instância global, R-02 da [composição de serviços](../2026-12-24-service-composition/plan.md)), os singletons de `settings` e `config` e as exportações que o dono declara na raiz. Subpacote é detalhe do dono. | cada biblioteca |
 | P-02 | Must       | Uma capacidade com estado chega à raiz por uma de três formas, nesta ordem: (a) operação da fachada, composta por MRO das partes; (b) classe declarada num módulo raiz, quando as partes não compõem; (c) porta `p.<Pacote>.<Capacidade>` cuja implementação o serviço dono escolhe (ADR-019 D2). | cada biblioteca |
 | P-03 | Must       | Quando a raiz publica o mesmo objeto, o codemod reescreve o import do consumidor para a raiz.                                                                                                              | flext-infra     |
 | P-04 | Must       | Sem rota, a falha cita, por local, o pacote dono, o nome e as formas de P-02.                                                                                                                              | flext-infra     |
