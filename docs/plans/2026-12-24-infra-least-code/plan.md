@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-04; R-05 to R-08 follow
+- **Target phase:** MVP is R-01 to R-04, R-09 and R-10; R-05 to R-08 follow
 - **Domain:** tooling
 - **Related ADRs:** [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md)
   (decision), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -42,6 +42,7 @@ another tool. Shrinking the engine now could remove a law without anybody notici
 - Every law has a known owner and a test.
 - A new law costs one line of data whenever a tool already in use can hold it.
 - The engine shrinks only where no law depends on it.
+- A check reads each input once per written state and reports where its time goes.
 
 ## Non-goals
 
@@ -79,6 +80,11 @@ come from the study of the same day at `8678dcf` and were not measured again.
 | Generated protocols without a consumer*                     |     854 |
 | Definitions with no reference anywhere*                     |     355 |
 
+One run of the codemod loop over a test project of five modules reads the list of source
+files 192 times, the Git scope 178 times and the project configuration 57 times. The
+source is a cProfile of `test_batch_loop_runs_callback_phases_to_the_fixed_point`, taken
+on 2026-12-24 on an unpublished candidate; slice 5 repeats it at the tip first.
+
 To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
 `banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
 17 of `typing.cast`, 7 of `ldap3`, 4 of `yaml`, 4 of `requests` and 9 of five other names.
@@ -99,25 +105,30 @@ another name.
 | R-06 | Should   | Code reached only by tests leaves with those tests                                            | Future |
 | R-07 | Should   | Large fixtures are generated during the test                                                  | Future |
 | R-08 | Could    | The Git capability has a runtime owner that does not load the whole tool                      | Future |
+| R-09 | Must     | One pass reads the source list, the Git scope and the configuration once per written state    | MVP    |
+| R-10 | Should   | The report of a check states the time of each phase                                           | MVP    |
 
 ## Acceptance criteria
 
-| ID    | Requirement | Pass condition                                                                             |
-| ----- | ----------- | ------------------------------------------------------------------------------------------ |
-| AC-01 | R-01        | The ledger lists 366 ids and none is open                                                  |
-| AC-02 | R-02        | Each prohibition test fails when its rule is removed                                       |
-| AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                         |
-| AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported                |
-| AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base          |
-| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                  |
+| ID    | Requirement | Pass condition                                                                                                                                                                  |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC-01 | R-01        | The ledger lists 366 ids and none is open                                                                                                                                       |
+| AC-02 | R-02        | Each prohibition test fails when its rule is removed                                                                                                                            |
+| AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                                                                                                              |
+| AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported                                                                                                     |
+| AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base                                                                                               |
+| AC-07 | R-09        | In the codemod loop test, the source list, the Git scope and each configuration file are read at most once between two writes, and a read after a write returns the new content |
+| AC-08 | R-10        | The report of a check lists every phase with its time                                                                                                                           |
+| AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                                                                                       |
 
 ## Success metrics
 
-| Metric                                | Today | Target | Measurement method          | Review point        |
-| ------------------------------------- | ----: | -----: | --------------------------- | ------------------- |
-| Rule ids without a disposition        |   346 |      0 | the ledger                  | delivery of slice 1 |
-| Entries in `banned-api`               |     5 |     23 | `tooling.yaml`              | delivery of slice 2 |
-| Unreferenced definitions              |   355 |      0 | the corrected phase         | delivery of slice 3 |
+| Metric                                                                 |  Today | Target | Measurement method                       | Review point        |
+| ---------------------------------------------------------------------- | -----: | -----: | ---------------------------------------- | ------------------- |
+| Rule ids without a disposition                                         |    346 |      0 | the ledger                               | delivery of slice 1 |
+| Entries in `banned-api`                                                |      5 |     23 | `tooling.yaml`                           | delivery of slice 2 |
+| Unreferenced definitions                                               |    355 |      0 | the corrected phase                      | delivery of slice 3 |
+| Source list reads between two writes in the codemod loop test, at most | [TODO] |      1 | cProfile and the write count of the test | delivery of slice 5 |
 
 ## User journey
 
@@ -134,25 +145,27 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    I[Laws, their owners, unused code] -. excluded .-> O[Line gate, second engine, suppression policy]
+    I[Laws, their owners, unused code, repeated reads, phase times] -. excluded .-> O[Line gate, second engine, suppression policy]
 ```
 
 ## Delivery order
 
-| Slice | Delivers                                                                | Requirements |
-| ----- | ----------------------------------------------------------------------- | ------------ |
-| 1     | The ledger of the 366 ids                                               | R-01, R-02   |
-| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time | R-03         |
-| 3     | The corrected `production-usage` phase, then the removal it reports     | R-05, R-06   |
-| 4     | Reduction of the Rope engine, phase by phase                            | R-04         |
+| Slice | Delivers                                                                                 | Requirements |
+| ----- | ---------------------------------------------------------------------------------------- | ------------ |
+| 1     | The ledger of the 366 ids                                                                | R-01, R-02   |
+| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time                  | R-03         |
+| 3     | The corrected `production-usage` phase, then the removal it reports                      | R-05, R-06   |
+| 4     | Reduction of the Rope engine, phase by phase                                             | R-04         |
+| 5     | One read per state in the loop, and the time of each phase; independent of slices 1 to 4 | R-09, R-10   |
 
 ## Assumptions and risks
 
-| Assumption or risk                                                              | Validation or response                                                       |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Shrinking before the ledger would repeat the loss of 2026-12-20                 | Slice 4 waits for slice 1                                                    |
-| Turning a rule on makes existing code fail                                      | The row lands with its repair, as ADR-028 Decision 21 requires               |
-| `make check` may stop on a clean clone with a `NameError` on a protocol alias   | Reported at `8678dcf`; reproduce at the tip before slice 1                   |
+| Assumption or risk                                                            | Validation or response                                         |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Shrinking before the ledger would repeat the loss of 2026-12-20               | Slice 4 waits for slice 1                                      |
+| Turning a rule on makes existing code fail                                    | The row lands with its repair, as ADR-028 Decision 21 requires |
+| A cache can serve an old state after a write                                  | The test of R-09 writes between two reads                      |
+| `make check` may stop on a clean clone with a `NameError` on a protocol alias | Reported at `8678dcf`; reproduce at the tip before slice 1     |
 
 ## Open decisions
 
