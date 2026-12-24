@@ -47,6 +47,8 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 - NAT traversal, WebRTC, "ETL bytecode", native plugins loaded at run time. The June 2025
   "FLX" study proposed them; ADR-041 records why the evidence does not support them.
 - A gRPC projection, a `flext-mcp` package, a data catalog or a governance engine.
+- A decorator that builds the request model from a loose signature, `validate_call` over an
+  operation, or a runtime type checker. ADR-041 records why.
 - Idempotency keys, job handles and multi-tenancy in the core. They wait for a second
   consumer with the same rule.
 
@@ -146,16 +148,16 @@ flowchart LR
 
 The order rises through the layers, so no consumer waits for a parent that is not merged.
 
-| Slice | Owner              | Delivers                                                                 | State                           |
-| ----- | ------------------ | ------------------------------------------------------------------------ | ------------------------------- |
-| 1     | `flext-core`       | selection, invocation, scope default                                     | candidate patch, not integrated |
-| 2     | `flext-cli`        | one route per operation, with wrapper                                    | candidate patch, not integrated |
-| 3     | `flext-auth`       | codes on failures                                                        | candidate patch, not integrated |
-| 4     | `flext-web`        | the application; repair of `/openapi.json`, broken for every application | candidate patch, not integrated |
-| 5     | first consumer     | route builder deleted; what only reads is marked as a query              | candidate patch, not integrated |
-| 6     | other consumers    | adoption, one consumer per delivery                                      | not started                     |
-| 7     | first MCP consumer | published subset with identity per user                                  | not started                     |
-| 8     | `flext-meltano`    | pipeline operations                                                      | not started                     |
+| Slice | Owner              | Delivers                                                                 | State                                                                                                             |
+| ----- | ------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| 1     | `flext-core`       | selection, invocation, scope default                                     | invocation in [#928](https://github.com/flext-sh/flext-core/pull/928); the rest is a candidate patch              |
+| 2     | `flext-cli`        | one route per operation, with wrapper                                    | single entry in [#593](https://github.com/flext-sh/flext-cli/pull/593), after #928; the rest is a candidate patch |
+| 3     | `flext-auth`       | codes on failures                                                        | candidate patch, not integrated                                                                                   |
+| 4     | `flext-web`        | the application; repair of `/openapi.json`, broken for every application | candidate patch, not integrated                                                                                   |
+| 5     | first consumer     | route builder deleted; what only reads is marked as a query              | candidate patch, not integrated                                                                                   |
+| 6     | other consumers    | adoption, one consumer per delivery                                      | not started                                                                                                       |
+| 7     | first MCP consumer | published subset with identity per user                                  | not started                                                                                                       |
+| 8     | `flext-meltano`    | pipeline operations                                                      | not started                                                                                                       |
 
 Slice 3 touches the module that
 [flext-auth pull request 215](https://github.com/flext-sh/flext-auth/pull/215) also
@@ -175,7 +177,12 @@ changes; the patch applies over it. Each consumer keeps its own migration record
 
 1. Accept [ADR-041](../../architecture/adr/041-one-operation-every-transport.md).
 2. For each consumer, name the operations that only read.
-3. Decide whether R-12 deserves a measured spike. It has no user today.
+3. Choose how MCP derives (R-10). ADR-041 Decision 7 converts the HTTP application. The
+   other form is one FastMCP tool per operation, which publishes the schema of the request
+   model and calls the single entry point. It needs no web server and turns a failure into
+   a tool error; it adds a small adapter to maintain. Neither is proven with one identity
+   per user, so AC-08 decides.
+4. Decide whether R-12 deserves a measured spike. It has no user today.
 
 ## Approval
 
