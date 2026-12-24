@@ -420,10 +420,11 @@ Use the policy selected for that context. Keep normal and explicitly full
 requests distinct. A full phase requested through the existing check path
 must receive the same admission as its corresponding full operation.
 
-Apply the December amendments to ADR-032. Measure queue wait separately
+Apply ADR-032 decisions 2–4 and 7–10. Measure queue wait separately
 from execution. Keep the execution budget independent of heartbeats. Test
 a stalled holder, cancellation, saturation and an interactive hook queued
-behind background work. Confirm bounded waiting, accurate timeout reporting
+behind background work. Confirm a queue wait with no deadline, accurate
+reporting when the run budget expires
 and release of the slot without exceeding the host budget. Verify the
 execution deadline even if the holder cannot cooperate with cancellation.
 

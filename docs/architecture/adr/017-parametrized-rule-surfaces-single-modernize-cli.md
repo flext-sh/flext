@@ -42,7 +42,7 @@ mechanical and the single rope index per repository where semantic.
   current Make owner. The infra-owned `config/rules/mod/` exists; the workspace-root
   `config/rules/` and infra `config/rules/ast/` trees are absent in this source
   snapshot.
-- **Complements:** ADR-005 (config SSOT), ADR-014 (family shape + codemod rules)
+- **Relates to:** ADR-005 (config SSOT), ADR-014 (family shape + codemod rules)
 - **Tracking:** `flext-itpd1.3` coordinates recovery under `flext-itpd1`;
   `flext-itpd1.2` owns documentation and `flext-itpd1.4` owns Make machinery. The
   historical AST/migration reference `flext-oquk7` is retained for owner reconciliation,

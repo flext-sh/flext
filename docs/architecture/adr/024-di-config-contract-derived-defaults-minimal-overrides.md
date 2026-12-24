@@ -39,7 +39,7 @@
 - **Supersedes:** ADR-022 in full; ADR-003 §1 ("a typed manifest owns repository
   topology"). Absorbs the operator decision of 2026-10-02 recorded on `flext-a0cjp`
   (`.gitmodules` is the sole composition owner).
-- **Complements:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
+- **Relates to:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
   ADR-005 never declared), ADR-010 (standardization via codegen), ADR-018 (derive >
   list; a generator propagates, never compensates).
 - **Tracking:** `flext-itpd1.11` (epic), `flext-a0cjp`, `flext-bvswv`, `flext-rg5ns`,

@@ -12,9 +12,13 @@
 
 <!-- TOC END -->
 
+- **Status:** PROPOSED
+- **Date:** 2026-12-24
+- **Relates to:** ADR-019
+
 ## Status
 
-**PROPOSED**, 2026-12-24. Requirements, order and acceptance are in the
+Requirements, order and acceptance are in the
 [operation transports PRD](../../prd/platform/operation-transports.md).
 [ADR-019](019-service-contract-ports-operations.md) stays the owner of the service
 contract. Decisions 1 to 6 exist as candidate patches; nothing is integrated. Number 040

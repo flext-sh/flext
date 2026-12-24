@@ -25,7 +25,7 @@
   batch apply and loop phases, `refactor/` relocation cascade and accessor rewrite),
   the generated `fix-namespace` / `fix-accessors` verbs, the `make mod` loop in every
   member, and the external-consumer propagation lanes (ADR-022).
-- **Complements:** ADR-004 (generated Make — the standalone verbs are projections over
+- **Relates to:** ADR-004 (generated Make — the standalone verbs are projections over
   the declared engines), ADR-017 (parametrized rule surfaces — repairs are declared
   data driving shared engines), ADR-022 (propagation invokes the same engines in
   consumer lanes), ADR-019 (service ports — the same typed-port composition style).
