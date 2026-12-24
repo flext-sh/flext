@@ -218,7 +218,7 @@ and `examples/`, in the members and six applications, on 2026-12-24.
    - an operation that requires a tenant fails when none is bound.
 
 Where shared code goes, and in which order, belongs to the
-[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md).
+[hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md).
 
 ## Consequences
 

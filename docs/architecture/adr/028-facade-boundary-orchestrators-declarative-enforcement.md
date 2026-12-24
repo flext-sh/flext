@@ -943,7 +943,7 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        - The projection keeps its budget below twenty seconds and still moves no module
          and rewrites no consumer.
        - Accepted contract, implementation pending. Requirements, census and order are in
-         the [flext-infra PRD](../../plans/2026-12-24-infra-least-code/plan.md).
+         the [flext-infra PRD](../../prd/infra/infra-least-code.md).
      - **Projection exception approved 2026-11-01, withdrawn 2026-12-24.**
        [ADR-018's pure-projection
        correction](018-generator-declarations.md#nested-facade-projection)

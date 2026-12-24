@@ -4,8 +4,8 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer
-- **Domain:** platform capabilities, one slice of the
-  [hierarchical reuse requirements](../2026-12-24-hierarchical-reuse/plan.md)
+- **Domain:** platform, one slice of the
+  [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
   (decision), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (ports), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
@@ -86,7 +86,7 @@ members and in fresh Python 3.13 processes.
 | Asynchronous port of the client                                   | none; `FlextApiAsyncClient` exists as a class only                                     |
 
 `flext-observability` also imports the client library, to instrument it. That import
-belongs to the [runtime capabilities](../2026-12-24-runtime-capabilities/plan.md), not
+belongs to the [runtime capabilities](runtime-capabilities.md), not
 to a call.
 
 ## Requirements
@@ -115,7 +115,7 @@ thing. R-12 and R-13 have no code. The settings that no code read (`max_retries`
 ## What each library contributes
 
 Each library adds one subject and inherits the rest. The mechanism of each kind of reuse
-is in the [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md#which-mechanism-carries-what)
+is in the [hierarchical reuse](hierarchical-reuse.md#which-mechanism-carries-what)
 requirements.
 
 | Library          | Publishes                                                                       | Reuses                              | Never contains                      |
@@ -231,9 +231,11 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Open decisions
 
-1. Confirm R-13: publish `p.Api.AsyncRequester` beside `p.Api.Requester`, together with
-   the first consumer that deletes its own. Recommendation: accept; without it that
-   consumer keeps a copy of both ports.
+1. Confirm R-13: publish an asynchronous port beside `p.Api.Requester`, together with the
+   first consumer that deletes its own. Recommendation: accept; without it that consumer
+   keeps a copy of both ports. The name and the form belong to the PRD of `flext-api`
+   about its root ([flext-api #268](https://github.com/flext-sh/flext-api/pull/268)): one
+   answer there closes this item too.
 
 ## Approval
 

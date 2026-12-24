@@ -17,7 +17,7 @@
 ## Status
 
 Requirements and measurements are in the
-[flext-infra PRD](../../plans/2026-12-24-infra-least-code/plan.md). It serves
+[flext-infra PRD](../../prd/infra/infra-least-code.md). It serves
 [ADR-028 Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 and changes no accepted decision.
 

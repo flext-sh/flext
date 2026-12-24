@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-05 and R-09; R-06 to R-08 follow
-- **Domain:** data integration
+- **Domain:** data
 - **Related ADRs:** [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md)
   (thin drivers), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (operations)
@@ -167,7 +167,7 @@ flowchart LR
 ## Open decisions
 
 1. Where do the connectors run today? The answer sets the order; no user at all moves
-   them to [capability retirement](../2026-12-24-capability-retirement/plan.md).
+   them to [capability retirement](../platform/capability-retirement.md).
 2. Accept the filter at the source as an amendment of ADR-006.
 3. Accept two rules in ADR-006. They apply only after the operator accepts the text:
    - "The declarative tap base honors state: it leaves out only the records that surely

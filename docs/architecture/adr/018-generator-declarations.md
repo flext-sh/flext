@@ -854,7 +854,7 @@ proven with the engine. Implementation and acceptance stay under epic `flext-v4r
 
 **PROPOSED, not in force.** The form above stays the only authorized one until the
 operator accepts this text. The requirements and the measurements belong to the
-[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions).
+[hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md#open-decisions).
 
 - **Scope.** The letters whose domain is one nested class, such as `u.Cli`: 143 of 155.
   Flat parts, in `flext-core` and in `u` of `flext-ldif`, are outside it.
