@@ -79,15 +79,17 @@ The operator ordered on 2026-12-24 that the second and the third end.
 Measured at `flext-infra` `db11171` on 2026-12-24, except the rows marked with *, which
 come from the study of the same day at `8678dcf` and were not measured again.
 
-| Fact                                                        |   Value |
-| ----------------------------------------------------------- | ------: |
-| Lines in `src`                                              | 293,947 |
-| Rules in the packaged `contracts.yaml`                      |      31 |
-| Entries in the Ruff `banned-api` table                      |       5 |
-| Retired rule ids absent from `src` and `config`             |     346 |
-| Prohibitions among them*                                    |     160 |
-| Generated protocols without a consumer*                     |     854 |
-| Definitions with no reference anywhere*                     |     355 |
+| Fact                                                 |   Value |
+| ---------------------------------------------------- | ------: |
+| Lines in `src`                                       | 293,947 |
+| Rules in the packaged `contracts.yaml`               |      31 |
+| Entries in the Ruff `banned-api` table               |       5 |
+| Retired rule ids absent from `src` and `config`      |     346 |
+| Prohibitions among them*                             |     160 |
+| Generated protocols without a consumer*              |     854 |
+| Definitions with no reference anywhere, before #3490 |     355 |
+| Definitions that only tests reach                    |     196 |
+| Lines of those definitions                           |   5,197 |
 
 To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
 `banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
@@ -168,14 +170,14 @@ the owners above join it, instead of opening their own reader.
 
 ## Success metrics
 
-| Metric                                | Today | Target | Measurement method          | Review point        |
-| ------------------------------------- | ----: | -----: | --------------------------- | ------------------- |
-| Rule ids without a disposition        |   346 |      0 | the ledger                  | delivery of slice 1 |
-| Entries in `banned-api`               |     5 |     23 | `tooling.yaml`              | delivery of slice 2 |
-| Unreferenced definitions              |   355 |      0 | the corrected phase         | delivery of slice 3 |
-| Files that reach `libcst`             |    11 |      0 | syntax tree of `src`        | delivery of slice 6 |
-| Calls to `ast.parse`                  |   182 |      0 | syntax tree of `src`        | delivery of slice 8 |
-| Revisions of the Rope fork            |     5 |      1 | the locks                   | delivery of slice 5 |
+| Metric                         |                                                                               Today | Target | Measurement method   | Review point        |
+| ------------------------------ | ----------------------------------------------------------------------------------: | -----: | -------------------- | ------------------- |
+| Rule ids without a disposition |                                                                                 346 |      0 | the ledger           | delivery of slice 1 |
+| Entries in `banned-api`        |                                                                                   5 |     23 | `tooling.yaml`       | delivery of slice 2 |
+| Unreferenced definitions       | 355; 0 since [flext-infra #3490](https://github.com/flext-sh/flext-infra/pull/3490) |      0 | the corrected phase  | delivery of slice 3 |
+| Files that reach `libcst`      |                                                                                  11 |      0 | syntax tree of `src` | delivery of slice 6 |
+| Calls to `ast.parse`           |                                                                                 182 |      0 | syntax tree of `src` | delivery of slice 8 |
+| Revisions of the Rope fork     |                                                                                   5 |      1 | the locks            | delivery of slice 5 |
 
 ## User journey
 
@@ -197,21 +199,25 @@ flowchart LR
 
 ## Delivery order
 
-| Slice | Delivers                                                                | Requirements |
-| ----- | ----------------------------------------------------------------------- | ------------ |
-| 1     | The ledger of the 366 ids                                               | R-01, R-02   |
-| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time | R-03         |
-| 3     | The corrected `production-usage` phase, then the removal it reports     | R-05, R-06   |
-| 4     | Reduction of the Rope engine, phase by phase                            | R-04         |
-| 5     | One Rope revision in every lock, through `make upg`                     | R-13         |
-| 6     | `libcst` out: helpers, then facade bases, behavior references, nesting  | R-09, R-12   |
-| 7     | The projection as a callback, with its budget proven                    | R-10, R-11   |
-| 8     | The remaining `ast.parse` calls, one owner at a time, then the ban      | R-10         |
+| Slice | Delivers                                                                                          | Requirements |
+| ----- | ------------------------------------------------------------------------------------------------- | ------------ |
+| 1     | The ledger of the 366 ids                                                                         | R-01, R-02   |
+| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time                           | R-03         |
+| 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
+| 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
+| 5     | One Rope revision in every lock, through `make upg`                                               | R-13         |
+| 6     | `libcst` out: imported names, facade bases, behavior references, nesting, then the shared helpers | R-09, R-12   |
+| 7     | The projection as a callback, with its budget proven                                              | R-10, R-11   |
+| 8     | The remaining `ast.parse` calls, one owner at a time, then the ban                                | R-10         |
 
 Slices 5 to 8 do not wait for slices 1 to 4, except where a file of slice 6 sustains a law
 with an open disposition. In slice 6 each transformer leaves in one change: the callback
 enters, the consumers move and the old file is deleted. Two readers never coexist for the
 same operation.
+
+`imported_names.py` comes first because production calls it in one place,
+`codemod/_rename/symbols.py`. `qualified_names.py`, `syntax_tree.py` and
+`_typings/cst_surface.py` serve the transformers, so they leave last.
 
 ## Assumptions and risks
 
@@ -223,7 +229,7 @@ same operation.
 | `make check` rewrites 643 files of `flext-infra` itself                      | The tip has not converged; publish that pass alone, with its tests, before slice 6                                                        |
 | A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
 | The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
-| Several tests of the transformers already fail on the tip                    | Record the failing set before each migration and compare the same tests                                                                   |
+| 99 tests of 16 modules around the transformers already fail on the tip       | Record the failing set before each migration and compare the same tests; repair the set with the transformer it covers                    |
 
 ## Open decisions
 
