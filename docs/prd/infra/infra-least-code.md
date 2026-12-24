@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-04 and R-09 to R-12; the others follow
-- **Domain:** tooling
+- **Domain:** infra
 - **Related ADRs:** [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md)
   (decision), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
   (rules, codemod and the engine), [ADR-018](../../architecture/adr/018-generator-declarations.md)
@@ -237,7 +237,7 @@ same operation.
 3. Generate a protocol only when something reads it. ADR-018 says today that a missing
    consumer does not limit the projection.
 4. Move the Git capability to a light runtime package, or wait for the loading form of
-   [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md) and measure again.
+   [hierarchical reuse](../platform/hierarchical-reuse.md) and measure again.
 5. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
    imported. Either it runs after the locked environment exists and uses Rope, or it is
    deleted with the state it repairs. The order of 2026-12-24 leaves no third option.

@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-09 and R-13; the others follow
-- **Domain:** platform capabilities
+- **Domain:** platform
 - **Related ADRs:** [ADR-041](../../architecture/adr/041-one-operation-every-transport.md)
   (decision), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (service contract)
@@ -91,7 +91,7 @@ is this wiring. A second channel, such as a web page or an agent, would repeat i
 ## What each layer contributes
 
 Each library adds one step and reuses the step below it. The hierarchy itself is required
-in [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md).
+in [hierarchical reuse](hierarchical-reuse.md).
 
 | Library       | Reuses                                       | Adds                                                |
 | ------------- | -------------------------------------------- | --------------------------------------------------- |

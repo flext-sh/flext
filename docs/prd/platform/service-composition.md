@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-05; R-06 to R-08 follow
-- **Domain:** platform foundation
+- **Domain:** platform
 - **Related ADRs:** [ADR-001](../../architecture/adr/001-railway-oriented-programming.md)
   (results), [ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md)
   (settings and config), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -136,7 +136,7 @@ flowchart LR
 | 4     | Python 3.14 beside 3.13                                                 | R-07         | ADR-030               |
 
 R-06 and R-08 wait for the first long-running service that needs them. Their requirements
-and evidence are in [runtime capabilities](../2026-12-24-runtime-capabilities/plan.md).
+and evidence are in [runtime capabilities](runtime-capabilities.md).
 
 ## Assumptions and risks
 

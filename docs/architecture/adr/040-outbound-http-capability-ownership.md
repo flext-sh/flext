@@ -19,8 +19,8 @@
 **ACCEPTED**, 2026-12-24, by the operator, items 1 to 12.
 
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
-- **PRD:** [outbound HTTP](../../plans/2026-12-24-outbound-http/plan.md), a slice of
-  [hierarchical reuse](../../plans/2026-12-24-hierarchical-reuse/plan.md).
+- **PRD:** [outbound HTTP](../../prd/platform/outbound-http.md), a slice of
+  [hierarchical reuse](../../prd/platform/hierarchical-reuse.md).
 - **Relates to:** [ADR-019](019-service-contract-ports-operations.md) (ports and
   composition), [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md)
   (library names stay inside the facades), [ADR-018](018-generator-declarations.md)
@@ -85,14 +85,14 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     on `flext-web` is removed, with the FastAPI and Uvicorn installation it brings. No
     module of `flext-api` reads a `Web` name.
 12. **A capability is implemented once, at the lowest package that owns it.** Every
-    package above reuses it, as the [PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#which-mechanism-carries-what)
+    package above reuses it, as the [PRD](../../prd/platform/hierarchical-reuse.md#which-mechanism-carries-what)
     says.
     A second implementation above the owner is a defect, not a specialization.
 
 ## Reuse in the HTTP lineage
 
 The layers, the mechanism that carries each kind of reuse and the way a letter loads
-belong to the [hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md)
+belong to the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md)
 and to [ADR-018](018-generator-declarations.md). This record adds what is specific to
 HTTP. The declarations already rise by MRO; these services are still copied above their
 owner:
