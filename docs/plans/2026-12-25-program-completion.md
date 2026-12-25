@@ -142,8 +142,10 @@ name, with `make tests TESTS=<file>`.
 
 ## Step A: one credential and one HTTP client
 
-Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. Lanes of
-bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. The steps
+with their beads, the published contract of the Oracle service and what the reviews found
+are in the [outbound HTTP plan](2026-12-25-outbound-http-completion.md). Every slice below
+is written: read its bead under `flext-0kmbr` before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
 | ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |

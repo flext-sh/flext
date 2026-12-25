@@ -3,7 +3,7 @@
 - **Status:** Approved; R-14 is withdrawn
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer
+- **Target phase:** MVP is R-01 to R-09, R-11 to R-13 and R-15; R-10 waits for a consumer
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
@@ -92,25 +92,27 @@ to a call.
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                                | Origin                                                                          |
-| ---- | -------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| R-01 | Must     | Depend on "execute one request" without naming a library                                                   | an internal consumer duplicates the port                                        |
-| R-02 | Must     | Inject the credential; send it only to the configured origin                                               | `flext-oracle-oic`, `flext-oracle-wms`, `flext-tap-oracle-oic`                  |
-| R-03 | Must     | Issue, reuse and renew a client-credentials token                                                          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
-| R-04 | Must     | Build the Basic header once                                                                                | `flext-oracle-oic`, `flext-oracle-wms`, two internal consumers                  |
-| R-05 | Must     | Require success and parse into the declared model                                                          | every consumer                                                                  |
-| R-06 | Must     | Reuse connections inside an explicit scope                                                                 | `flext-oracle-oic`, an internal consumer                                        |
-| R-07 | Must     | Accept a time budget above 300 s                                                                           | an internal consumer                                                            |
-| R-08 | Must     | Ignore environment proxies                                                                                 | an internal consumer                                                            |
-| R-09 | Must     | Apply the declared TLS policy                                                                              | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer                    |
-| R-10 | Could    | Upload a file as multipart                                                                                 | waits for a second consumer (ADR-040)                                           |
-| R-11 | Must     | The HTTP client installs and inherits no HTTP server                                                       | every consumer of `flext-api`                                                   |
-| R-12 | Must     | A package reuses the service of the layer below, not a copy                                                | the OIC and WMS lineages                                                        |
-| R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
-| R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
+| ID   | Priority | Requirement                                                                                       | Origin                                                         |
+| ---- | -------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| R-01 | Must     | Depend on "execute one request" without naming a library                                          | an internal consumer duplicates the port                       |
+| R-02 | Must     | Inject the credential; send it only to the configured origin                                      | `flext-oracle-oic`, `flext-oracle-wms`, `flext-tap-oracle-oic` |
+| R-03 | Must     | Issue, reuse and renew a client-credentials token                                                 | `flext-oracle-oic`, `flext-tap-oracle-oic`                     |
+| R-04 | Must     | Build the Basic header once                                                                       | `flext-oracle-oic`, `flext-oracle-wms`, two internal consumers |
+| R-05 | Must     | Require success and parse into the declared model                                                 | every consumer                                                 |
+| R-06 | Must     | Reuse connections inside an explicit scope                                                        | `flext-oracle-oic`, an internal consumer                       |
+| R-07 | Must     | Accept a time budget above 300 s                                                                  | an internal consumer                                           |
+| R-08 | Must     | Ignore environment proxies                                                                        | an internal consumer                                           |
+| R-09 | Must     | Apply the declared TLS policy                                                                     | `flext-oracle-oic`, `flext-oracle-wms`, an internal consumer   |
+| R-10 | Could    | Upload a file as multipart                                                                        | waits for a second consumer (ADR-040)                          |
+| R-11 | Must     | The HTTP client installs and inherits no HTTP server                                              | every consumer of `flext-api`                                  |
+| R-12 | Must     | A package reuses the service of the layer below, not a copy                                       | the OIC and WMS lineages                                       |
+| R-13 | Must     | Depend on "execute one request" in asynchronous code too                                          | an internal consumer injects both forms                        |
+| R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                  | its only consumer, `flext-quality`, leaves the workspace       |
+| R-15 | Must     | Read a collection whole, or fail: an answer without its declared field is not an empty collection | `flext-oracle-oic`, `flext-tap-oracle-oic`                     |
 
-State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13. R-03 is
-ready in `flext-auth` and waits for its lock. R-12 has no code.
+State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13, and
+`flext-auth` implements R-03. R-12 and R-15 arrive with the three Oracle packages, by the
+steps of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps).
 
 ## What each library contributes
 
@@ -147,16 +149,17 @@ migration record with its owner.
 
 ## Acceptance criteria
 
-| ID   | Requirement | Pass condition                                                            |
-| ---- | ----------- | ------------------------------------------------------------------------- |
-| AC-1 | all         | the consumer's own suite passes before and after, with no test weakened   |
-| AC-2 | all         | the real entry point answers against its real or loopback peer            |
-| AC-3 | all         | the removed names have zero references in the repository                  |
-| AC-4 | goals       | the diff removes more lines than it adds                                  |
-| AC-5 | all         | `make check` and `make tests` are green on the merged revision            |
-| AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api` |
-| AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each |
-| AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client |
+| ID   | Requirement | Pass condition                                                                                                  |
+| ---- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| AC-1 | all         | the consumer's own suite passes before and after, with no test weakened                                         |
+| AC-2 | all         | the real entry point answers against its real or loopback peer                                                  |
+| AC-3 | all         | the removed names have zero references in the repository                                                        |
+| AC-4 | goals       | the diff removes more lines than it adds                                                                        |
+| AC-5 | all         | `make check` and `make tests` are green on the merged revision                                                  |
+| AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api`                                       |
+| AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each                                       |
+| AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client                                       |
+| AC-9 | R-15        | a sign-in page, a missing `items` and an empty page that announces more all fail; zero records end with success |
 
 ## Success metrics
 
@@ -206,8 +209,11 @@ step before it has moved through `make upg`.
 | 7     | `flext-quality`        | Notifications over `FlextApi`: done, 2026-12-24. Nothing else          | R-01                     | nothing: the package leaves                              |
 | 8     | internal consumers     | Their own migration record                                             | all                      | the slice that they consume                              |
 
-Until slice 5, the tap keeps a live defect: a client secret with `&`, `%` or `+` is
-corrupted.
+Until slice 5, the tap keeps live defects: it refuses every page that carries `hasMore`
+or `totalResults`, it corrupts a client secret with `&`, `%` or `+`, and an answer `{}`
+ends as an empty extraction. The published contract of the service, the steps and their
+beads are in the
+[completion plan](../../plans/2026-12-25-outbound-http-completion.md).
 
 ## Direction
 
@@ -222,19 +228,18 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Assumptions and risks
 
-| Item                                                                                                                                 | Response                                                                                                                               |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: keep the library's, after one real request                                             |
-| A consumer set `verify_ssl=False` while the setting had no effect                                                                    | Read each value before the upgrade; the setting now disables verification                                                              |
-| An older consumer lock cannot import the current `flext-api`                                                                         | Move that lock first; the failure exists on the tip, without this change                                                               |
-| The asynchronous port has the same shape as the synchronous one                                                                      | One contract test runs both clients against the same loopback server                                                                   |
-| `httpx` up to 0.29.0 has no bound on decompression ([CVE-2026-142228](https://security-tracker.debian.org/tracker/CVE-2026-142228))  | Seven locks still carry it, through a `flext-api` older than slice 1. `make upg` in each removes it; there is no fixed `httpx`         |
-| `httpx2` before 2.18.0 buffers a line without limit ([CVE-2026-142020](https://security-tracker.debian.org/tracker/CVE-2026-142020)) | Every lock has 2.18.0 or later, and the client never reads by line. The declared floor, 2.16.0, still admits it: raise it with slice 6 |
-| The client keeps the whole body in memory                                                                                            | No consumer reads an untrusted or large body today; a declared limit enters with the first that does                                   |
+| Item                                                                                                                                 | Response                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: the form of the library stays, and the published reference decides until a real instance answers |
+| A consumer set `verify_ssl=False` while the setting had no effect                                                                    | Read each value before the upgrade; the setting now disables verification                                                                        |
+| An older consumer lock cannot import the current `flext-api`                                                                         | Move that lock first; the failure exists on the tip, without this change                                                                         |
+| The asynchronous port has the same shape as the synchronous one                                                                      | One contract test runs both clients against the same loopback server                                                                             |
+| `httpx` up to 0.29.0 has no bound on decompression ([CVE-2026-142228](https://security-tracker.debian.org/tracker/CVE-2026-142228))  | Three locks still carry it, through a `flext-api` older than slice 1. `make upg` in each removes it; there is no fixed `httpx`                   |
+| `httpx2` before 2.18.0 buffers a line without limit ([CVE-2026-142020](https://security-tracker.debian.org/tracker/CVE-2026-142020)) | Every lock has 2.18.0 or later, and the client never reads by line. The declared floor, 2.16.0, still admits it: raise it with slice 6           |
+| The client keeps the whole body in memory                                                                                            | No consumer reads an untrusted or large body today; a declared limit enters with the first that does                                             |
 
-The seven locks are `flext-auth`, `flext-dbt-oracle-wms`, `flext-tap-oracle-oic`,
-`flext-tap-oracle-wms`, `flext-target-oracle-oic`, `flext-target-oracle-wms` and the
-workspace.
+On 2026-12-25 the three locks are `flext-dbt-oracle-wms`, which leaves the workspace,
+`flext-tap-oracle-wms` and the workspace.
 
 ## Open decisions
 
@@ -243,10 +248,11 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 
 ## Approval
 
-| Stakeholder    | Decision               | Date       |
-| -------------- | ---------------------- | ---------- |
-| FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
-| FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
+| Stakeholder    | Decision                                                                           | Date       |
+| -------------- | ---------------------------------------------------------------------------------- | ---------- |
+| FLEXT operator | Approved: R-01 to R-13                                                             | 2026-12-24 |
+| FLEXT operator | Withdrawn: R-14                                                                    | 2026-12-25 |
+| -              | R-15 is recorded under the order to finish the plan; it has no decision of its own | 2026-12-25 |
 
 ## History
 
@@ -257,3 +263,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order | operator order to finish the plan |
 | 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |
 | 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
+| 2026-12-25 | R-15 and the published Oracle contract; locks counted again                    | requirements, order | operator order to finish the plan |

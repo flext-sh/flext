@@ -15,7 +15,7 @@
 
 FLEXT Oracle OIC (`flext-oracle-oic`) is the Oracle Integration Cloud (OIC) extension
 library of the FLEXT platform. It provides a typed, `r[T]`-based API facade for OIC
-integration lifecycle management (create, activate, run, monitor), OAuth2
+integrations (read, activate, run a schedule now, delete), OAuth2
 client-credentials authentication, and paginated REST access to integrations,
 connections, lookups, and packages.
 
@@ -52,7 +52,7 @@ if result.is_success:
 ```
 
 The `settings.OracleOic.*` group carries `base_url`, `api_version`, `request_timeout`,
-`max_retries`, SSL toggles, and the OAuth2 fields (`oauth_client_id`,
+`integration_instance`, SSL toggles, and the OAuth2 fields (`oauth_client_id`,
 `oauth_client_secret`, `oauth_token_url`, `oauth_scope`, `oauth_client_aud`).
 
 ## Architecture & modules
@@ -61,20 +61,16 @@ Source lives under `flext-oracle-oic/src/flext_oracle_oic/`:
 
 - `api.py` — `FlextOracleOicApi`, the public MRO facade over the composed service;
   exported as the operational alias `oracle_oic`. Operations include `test_connection`,
-  integration CRUD and lifecycle (`create_integration`, `activate_integration`,
-  `deactivate_integration`, `update_integration`, `delete_integration`,
-  `list_integrations`, `fetch_integration`), execution entry points
-  (`execute_app_driven_orchestration`, `execute_scheduled_orchestration`,
-  `execute_file_transfer`), monitoring (`fetch_health_status`,
-  `fetch_performance_metrics`), and auth helpers (`fetch_auth_context`,
-  `refresh_auth_token`, `validate_auth_token`).
-- `service.py` / `services/` — the composed service class assembled from focused mixins:
-  `auth`, `integration_crud`, `integration_lifecycle`, `monitoring`, `orchestration`,
-  over a shared `base`.
-- `ext_client.py` — `FlextOracleOicClient`, the lower-level OIC REST client: OAuth
-  client-credentials flow, connections, lookups, packages, and paginated request
-  handling built on the FLEXT API abstraction.
-- `main.py` / `__main__.py` — CLI entry point (`FlextOracleOicCli`, `main`).
+  the reads and the lifecycle of an integration (`list_integrations`,
+  `fetch_integration`, `activate_integration`, `deactivate_integration`,
+  `execute_scheduled_orchestration`, `delete_integration`), and `list_connections`. An
+  operation exists only with an endpoint in the REST reference of Oracle.
+- `services/` — the composed service assembled from `integration_crud` and
+  `integration_lifecycle` over the shared `base.py`.
+- `ext_client.py` — `FlextOracleOicClient`, the lower-level OIC REST client: connections,
+  integrations, lookups, packages, and the paginated read, over the client of
+  `flext-api` and the credential of `flext-auth`.
+- `cli.py` / `__main__.py` — CLI entry point (`FlextOracleOicCli`, `main`).
 - `config/oracle-oic.yaml` — execution parametrization (SSOT per ADR-005).
 - Canonical facet facades: `c`, `m`, `p`, `t`, `u`, `s`, plus `settings`/`config`
   singletons; operational aliases `d`, `e`, `h`, `r`, `x` come from the parent chain
@@ -88,7 +84,7 @@ Source lives under `flext-oracle-oic/src/flext_oracle_oic/`:
   validated once at singleton construction; facets never re-read the environment.
 - Private implementation modules (`_settings`, `_config`, `_utilities`) stay
   declaration-only; behavior lives in `services/`, `utilities.py`, `api.py`, and
-  `main.py`.
+  `cli.py`.
 
 ## Testing & quality
 

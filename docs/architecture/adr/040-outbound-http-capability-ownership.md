@@ -70,6 +70,10 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
    ends the scope. A call outside it opens and closes its own connection.
 7. **Shared response rule.** `u.Api.decode_response(response, Model)` requires a 2xx
    status and parses the wire bytes once. Its failure names the status, never the body.
+   Only HTTP says that an answer has no content: `HEAD`, 204 and 304
+   ([RFC 9110, section 6.4.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-6.4.2)).
+   Any other answer that declares JSON and is empty is a failure. An operation whose
+   published answer is only a status asks `request_wire` and reads the status.
 8. **Library.** The client uses `httpx2`. The name stays inside `transport.py` and the
    `t` aliases.
 9. **Sized by consumers.** A capability enters with the consumer that needs it. Retry,
@@ -110,8 +114,18 @@ subtracted at each migration. The precedent is `flext-tap-ldap`, which went from
 The two OIC token requests are not identical. The library sends `scope` with the Basic
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
-requires `scope` and defines no `audience`, so the form of the library stays. One request
-against a real identity service confirms it before the tap loses its own.
+requires `scope` and defines no `audience`, so the form of the library stays.
+
+Amended on 2026-12-25: the published reference decides the request, because no real
+instance is available. The library itself disagreed with it in the address, in the scope
+and in the instance name. The
+[contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
+records each point. The merge does not wait for a real instance. The exit of slice 5
+does: one run against it, which confirms the table.
+
+A read of a collection has three outcomes: a page, the end, or a failure. An answer
+outside 2xx, a page without its declared field and a read that cannot advance are
+failures. None of them is an empty collection.
 
 ## Options and why the others fail
 
@@ -153,12 +167,11 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status                                                                             | Durable evidence                                                                                               |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api` and `flext-plugin`; candidates in `flext-auth`, `flext-grpc` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
-| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
-| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
+| Decision item | Status                                                               | Durable evidence                                                                                                                                                                              |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-grpc` and `flext-auth` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265) and [flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)                                                       |
+| 11            | Merged in `flext-api`                                                | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock                                                                                |
+| 12, consumers | One bead for each package                                            | the steps of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps)                                                                                                  |
 
 ## Operator decisions
 
@@ -169,3 +182,7 @@ The operator approved the recommendations on 2026-12-24:
    [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.
+
+On 2026-12-25 the operator accepted that the operations of `flext-oracle-oic` without a
+published endpoint leave without the transition of
+[ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
