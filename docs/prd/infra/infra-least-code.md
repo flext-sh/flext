@@ -50,6 +50,7 @@ The operator ordered on 2026-12-24 that the second and the third end.
 - A new law costs one line of data whenever a tool already in use can hold it.
 - The engine shrinks only where no law depends on it.
 - One Rope project per repository reads Python, and every phase is a callback of one cycle.
+- A run reads each input once between two writes, and its report states where its time goes.
 
 ## Non-goals
 
@@ -90,6 +91,11 @@ come from the study of the same day at `8678dcf` and were not measured again.
 | Definitions with no reference anywhere, before #3490 |     355 |
 | Definitions that only tests reach                    |     196 |
 | Lines of those definitions                           |   5,197 |
+
+One run of the codemod loop over a test project of five modules reads the list of source
+files 192 times, the Git scope 178 times and the project configuration 57 times. The
+source is a cProfile of `test_batch_loop_runs_callback_phases_to_the_fixed_point`, taken
+on 2026-12-24 on an unpublished candidate; slice 9 repeats it at the tip first.
 
 To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
 `banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
@@ -152,6 +158,13 @@ the owners above join it, instead of opening their own reader.
 | R-12 | Must     | An operation uses the native Rope refactoring before any code of ours                         | MVP    |
 | R-13 | Must     | Every member locks the same revision of the Rope fork                                         | MVP    |
 | R-14 | Must     | A validator of YAML or TOML comes from the Pydantic model, never written by hand              | MVP    |
+| R-15 | Must     | A run reads the source list, the Git scope and the configuration once between two writes      | MVP    |
+| R-16 | Should   | The report of a check states the time of each phase                                           | MVP    |
+
+R-15 applies [ADR-028 Decision 16](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16):
+the run passes the typed result of each read to its phases and caches nothing that can
+change. It still reads the proof of current state that another law requires before or
+after a write.
 
 ## Acceptance criteria
 
@@ -171,6 +184,12 @@ the owners above join it, instead of opening their own reader.
 | AC-12 | R-12        | Fixtures with `type X = ...` and `class C[T]` pass through each migrated operation        |
 | AC-13 | R-13        | The locks of the 32 repositories name one revision                                        |
 | AC-14 | R-08        | No `src` of a program imports `flext_infra`                                               |
+| AC-15 | R-15        | In the loop test, each R-15 input is read at most once between two writes, except proofs  |
+| AC-16 | R-15        | In the same test, a read after a write returns the new content                            |
+| AC-17 | R-16        | The report of a check lists every phase with its time                                     |
+
+The loop test of AC-15 and AC-16 is the codemod loop test measured above. Each
+configuration file counts as one input.
 
 ## Success metrics
 
@@ -182,6 +201,9 @@ the owners above join it, instead of opening their own reader.
 | Files that reach `libcst`      |                                                                                  11 |      0 | syntax tree of `src` | delivery of slice 6 |
 | Calls to `ast.parse`           |                                                                                 182 |      0 | syntax tree of `src` | delivery of slice 8 |
 | Revisions of the Rope fork     |                                                                                   5 |      1 | the locks            | delivery of slice 5 |
+| Source list reads per state    |                                    192 in one loop run; its writes were not counted |      1 | cProfile, loop test  | delivery of slice 9 |
+
+The reads per state are the reads of one loop run divided by its writes plus one.
 
 ## User journey
 
@@ -198,7 +220,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    I[Laws, their owners, unused code] -. excluded .-> O[Line gate, second engine, suppression policy]
+    I[Laws, their owners, unused code, repeated reads, phase times] -. excluded .-> O[Line gate, second engine, suppression policy]
 ```
 
 ## Delivery order
@@ -213,8 +235,9 @@ flowchart LR
 | 6     | `libcst` out: imported names, facade bases, behavior references, nesting, then the shared helpers | R-09, R-12   |
 | 7     | The projection as a callback, with its budget proven                                              | R-10, R-11   |
 | 8     | The remaining `ast.parse` calls, one owner at a time, then the ban                                | R-10         |
+| 9     | One read between two writes in the loop, and the time of each phase                               | R-15, R-16   |
 
-Slices 5 to 8 do not wait for slices 1 to 4, except where a file of slice 6 sustains a law
+Slices 5 to 9 do not wait for slices 1 to 4, except where a file of slice 6 sustains a law
 with an open disposition. In slice 6 each transformer leaves in one change: the callback
 enters, the consumers move and the old file is deleted. Two readers never coexist for the
 same operation.
@@ -234,6 +257,7 @@ same operation.
 | A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
 | The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
 | 99 tests of 16 modules around the transformers fail on the tip               | A defect of the tip: each one is corrected before any slice; no failure is accepted as already there                                      |
+| A result passed inward can be stale after a write                            | AC-16 reads after a write in the same run                                                                                                 |
 
 ## Open decisions
 
