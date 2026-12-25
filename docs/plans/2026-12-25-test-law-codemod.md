@@ -8,6 +8,7 @@
 
 <!-- TOC START -->
 
+- [Handoff](#handoff)
 - [Goal prompt](#goal-prompt)
 - [Global constraints](#global-constraints)
 - [Evidence](#evidence)
@@ -51,7 +52,80 @@ R-17 to R-20 of the [PRD](../prd/infra/infra-least-code.md#requirements), the
 [retired rule ledger](../prd/infra/retired-rule-ledger.md) and the
 [testing standard](../standards/testing.md).
 
-**State:** documented, not started. This change wrote text only.
+**State:** stopped by the operator on 2026-12-25 at 17:21 (Brasilia). No task is merged.
+The [handoff](#handoff) says where each one stands.
+
+## Handoff
+
+Snapshot of 2026-12-25, 17:23 (Brasilia). The beads, the branches and the checkboxes are
+the live state: read them first, and delete this section when tasks 1 and 12 are merged.
+
+### What is written and not merged
+
+| Work                                                        | Bead          | Where the code is                                                                                          | Proved                                                                                                                                                       | Missing                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tm.that` names the expected value                          | `flext-6y2n7` | `flext-tests`, lane `wip/flext-6y2n7`; copy in the branch `transfer/matcher-failure-messages` (`ab9692ba`) | `make lints` with zero errors                                                                                                                                | The commit hook was still waiting in the host queue. Affected test: `tests/unit/_matchers/test_that_collections.py`. Then the pull request, the review and the merge |
+| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | `flext-infra`, lane `wip/flext-lksgb`; copy in the branch `transfer/mod-owner-vocabulary` (`90132470`)     | Ruff clean; the loader admits the two owners with code and refuses five wrong forms, on temporary configurations; the 10 owners of the repository still load | `make gen` for the protocol projection, which was admitted at 17:21; `make lints`; the test `tests/unit/codemod/test_rename_campaign_mod.py`; the commit             |
+
+The jobs already in the host queue were left to finish. They can write in these two
+lanes and open a draft pull request for the first one. Nothing else starts by itself.
+
+### Next steps, in order
+
+1. **The tip of `flext-infra` must import again.** `u` stopped importing after two
+   repairs of the same defect were merged. The repair is
+   [flext-infra #3604](https://github.com/flext-sh/flext-infra/pull/3604), of another
+   session. Until it is merged, run `make upg` nowhere, and expect the gate of task 1 to
+   be red for that reason after the tip is merged into its lane.
+2. Finish the two rows above. `ai-hub wip claim` replaces the whole scope of a bead: pass
+   every path each time, or the save is refused.
+3. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
+   [#3598 and #3605](#what-moved-around-this-plan) first.
+4. Task 4, then tasks 5 to 9 in order.
+5. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+   merged. It does not wait for tasks 5 to 9.
+6. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
+
+### What was learned, so that nobody measures it again
+
+- Ruff applies its `pytest` rules only to the native name. The other two names hide 67
+  findings in six members: 47 in `flext-infra`, 8 in `flext-cli`, 6 in `flext-core`, 3 in
+  `flext-tests`, 2 in `flext-quality` and 1 in `flext-api`.
+- The row of task 12 needs no engine change: 264 of 264 uses in `flext-cli`.
+- One guard form for every `assert` creates findings. The [three forms](#task-5-the-assert-row)
+  are the rule, and the prototype that measured them read text: it is not code to reuse.
+- `tm.that(..., truth=True)` fails without text on purpose. `test_validation.py` of
+  `flext-tests` pins it, so that a failure never formats the subject. Do not "repair" it.
+- The two hand-written tables had diverged in both directions: three owners without code,
+  and `census-inline`, which has code and was refused.
+- `t.DocumentInput` accepts an enum or a tuple, not a union: write
+  `t.DocumentInput[Enum] | None`.
+- A pattern `${a}.${b}` matches nothing in a common row, without an error.
+- A cloud session without Mise cannot run `make`. It can edit, run Ruff and Pyrefly from
+  the environment of `flext-infra`, and run a Rope row on a disposable copy. The gates
+  need the host, through `ai-hub`, and its queue can take more than an hour.
+
+### Not checked
+
+- No test of the two changes above ran to its end.
+- `make check` and `make tests` were not run in any consumer: the zero before the
+  batches is still to be proved in each project.
+- The counts of 7,788 and 5 uses are text counts of the tips of the afternoon.
+
+### What moved around this plan
+
+| Pull request or branch of `flext-infra`                                                                                           | Effect here                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [#3598](https://github.com/flext-sh/flext-infra/pull/3598) and [#3605](https://github.com/flext-sh/flext-infra/pull/3605), open   | They move the pytest plugin out of `u` and change `test_runner.py`. Task 12 deletes `nodes` after them, from the new place |
+| [#3496](https://github.com/flext-sh/flext-infra/pull/3496), closed without merge                                                  | It no longer blocks task 3                                                                                                 |
+| [#3525](https://github.com/flext-sh/flext-infra/pull/3525) and [#3568](https://github.com/flext-sh/flext-infra/pull/3568), merged | They changed `_semantic_cutover/`, `batch_apply.py` and the owner routes: read them before tasks 3 and 10                  |
+
+### Operator decisions
+
+All those of [this plan](#operator-decisions) are answered. Do not ask again: `tm` in every
+project; native `import pytest`; no access through `flext-infra`; the Ruff exception leaves
+last. The consumers, their order and their own open decision are in the operator's
+governance catalog.
 
 ## Goal prompt
 
@@ -61,7 +135,7 @@ Copy this block to any agent that has Git access to the repositories.
 GOAL: finish docs/plans/2026-12-25-test-law-codemod.md of github.com/flext-sh/flext,
 branch 0.12.0-dev, from the first unchecked step to the last.
 
-READ FIRST, at the current tip: that plan; AGENTS.md of flext and of flext-infra;
+READ FIRST, at the current tip: that plan, starting with its Handoff; AGENTS.md of flext and of flext-infra;
 ADR-028 Decisions 8, 18 and 21; docs/guides/codemod-rules.md;
 src/flext_infra/config/rules/rope/README.md of flext-infra. The code wins over the plan
 when they differ: correct the plan in the same pull request.
@@ -169,15 +243,8 @@ Each step uses a tool that exists. Nothing here needs a new script or service.
 5. Merge by task. A small merged pull request costs less than a long branch, because many
    sessions change `flext-infra` on the same day.
 
-On 2026-12-25 these branches of `flext-infra` were open on files this plan also changes.
-Read their state again before you start:
-
-| Branch or pull request                                                       | Shared file                             | Effect on this plan                                       |
-| ---------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
-| [#3496](https://github.com/flext-sh/flext-infra/pull/3496)                   | `_semantic_cutover/`, codemod tests     | Task 3 starts after it is merged or closed                |
-| `claude/unread-source-captures`                                              | `_semantic_cutover/`, `batch_apply.py`  | Task 3 merges with it                                     |
-| [#3568](https://github.com/flext-sh/flext-infra/pull/3568)                   | The import law and `workspace/`         | The batch Facades reads its rule about owner routes first |
-| `wip/bootstrap-on-rope`                                                      | `_protocol_models/`                     | It removes plain `ast`; the batch Engine counts after it  |
+The [handoff](#what-moved-around-this-plan) lists the pull requests on the same files. Read
+their state again before you start.
 
 ## Reuse, correct and move
 
@@ -288,6 +355,10 @@ others to it. A law of
 the ledger that is not in this table keeps its state there. Task 9 updates the ledger.
 
 ## Task 1: an owner without code fails when it loads
+
+**In progress:** bead `flext-lksgb`, see the [handoff](#handoff). The fields of the model use
+the enums, so Pydantic refuses an unknown name and the tables leave. The cases went into
+`tests/unit/codemod/test_rename_campaign_mod.py`, beside the ones that load the same file.
 
 **Files:** modify `src/flext_infra/_models/_config/refactor_campaigns.py`,
 `src/flext_infra/services/mod.py`, `config/infra.yaml` of `flext-infra`; test
