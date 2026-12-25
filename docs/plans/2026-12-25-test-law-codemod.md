@@ -29,6 +29,7 @@
 - [Task 9: delete what the group replaces](#task-9-delete-what-the-group-replaces)
 - [Task 10: the other batches](#task-10-the-other-batches)
 - [Task 11: consumers outside this organization](#task-11-consumers-outside-this-organization)
+- [Task 12: one access to pytest](#task-12-one-access-to-pytest)
 - [Review focus](#review-focus)
 - [Operator decisions](#operator-decisions)
 
@@ -142,15 +143,16 @@ and 16 tests of `flext-tests` because they test the matcher itself.
 
 ## Do not generalize here
 
-| Tempting rule                                         | Why it is wrong                                                                             | Correct domain                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `tm.that(x, eq=x)` is always a tautology              | It is the behavior under test in `flext-tests`, and it can test an authored `__eq__`        | No automatic verdict                                             |
-| Every use of `monkeypatch` is a double                | `setenv`, `delenv` and `chdir` are the sandbox the law requires                             | `setattr`, `delattr`, `setitem`, `delitem`                       |
-| `c.X` compared with a literal freezes configuration   | A local variable called `settings` or `config` is not the facade                            | The native identity of the facade, or no match                   |
-| Convert `==` and `in` to `tm.that(a, eq=b)`           | `in` reverses the order of evaluation, and `isinstance` loses the type narrowing            | One guard form for every predicate                               |
-| `f() is f()` is a self comparison                     | Two calls are two observations                                                              | Not a match                                                      |
-| Attributes that end in `_calls` are recorders         | It is spelling: the name proves nothing about the object                                    | Resolved by hand                                                 |
-| A test without a visible matcher proves nothing       | It can prove that a call does not raise, or observe through a helper                        | Resolved by hand                                                 |
+| Tempting rule                                       | Why it is wrong                                                                                  | Correct domain                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `tm.that(x, eq=x)` is always a tautology            | It is the behavior under test in `flext-tests`, and it can test an authored `__eq__`             | No automatic verdict                           |
+| Every use of `monkeypatch` is a double              | `setenv`, `delenv` and `chdir` are the sandbox the law requires                                  | `setattr`, `delattr`, `setitem`, `delitem`     |
+| `c.X` compared with a literal freezes configuration | A local variable called `settings` or `config` is not the facade                                 | The native identity of the facade, or no match |
+| Write every predicate as `if not (…): tm.reject()`  | In a governance consumer it added 355 Ruff findings for 574 asserts, and the failure has no text | [The three forms](#task-5-the-assert-row)      |
+| Convert `in` to `tm.that(b, has=a)`                 | It reverses the order of evaluation, and `(1, 2) in [(1, 2)]` fails                              | The whole predicate with `truth=True`          |
+| `f() is f()` is a self comparison                   | Two calls are two observations                                                                   | Not a match                                    |
+| Attributes that end in `_calls` are recorders       | It is spelling: the name proves nothing about the object                                         | Resolved by hand                               |
+| A test without a visible matcher proves nothing     | It can prove that a call does not raise, or observe through a helper                             | Resolved by hand                               |
 
 ## Shortest path
 
@@ -274,14 +276,15 @@ upper bound of the work.
 Rows go to `src/flext_infra/config/rules/rope/contracts.yaml` of `flext-infra`, all with
 `group: tests` and `scope.files: ["tests/**/*.py", "**/tests/**/*.py", "**/conftest.py"]`.
 
-| Id                        | Matches                                                                                                                      | Verdict                                                                        | Replaces in the ledger                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| `test-assert-to-matcher`  | `assert ${predicate}`; variant `assert ${predicate}, ${message}`                                                             | Repair: `if not (${predicate}):` then `tm.reject()` or `tm.reject(${message})` | `ban-test-assert` and the `rewire-test-assert-*` ids          |
-| `test-declaration-exists` | `${matcher}(${subject}, none=False)`, `matcher: name=flext_tests.tm.that`, `subject` resolved to a class, function or module | Retire                                                                         | part of `ban-test-implementation-shape`                       |
-| `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                                         | part of `ban-test-tautology`                                  |
-| `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                                         | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
+| Id                        | Matches                                                                                                                      | Verdict                                                | Replaces in the ledger                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------- |
+| `test-assert-to-matcher`  | `assert ${predicate}`; variant `assert ${predicate}, ${message}`                                                             | Repair in one of [three forms](#task-5-the-assert-row) | `ban-test-assert` and the `rewire-test-assert-*` ids          |
+| `test-declaration-exists` | `${matcher}(${subject}, none=False)`, `matcher: name=flext_tests.tm.that`, `subject` resolved to a class, function or module | Retire                                                 | part of `ban-test-implementation-shape`                       |
+| `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                 | part of `ban-test-tautology`                                  |
+| `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                 | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
 
-`import pytest` is admitted in tests (operator, 2026-12-25); no row converts it. A law of
+`import pytest` is the form in tests; [task 12](#task-12-one-access-to-pytest) converts the
+others to it. A law of
 the ledger that is not in this table keeps its state there. Task 9 updates the ledger.
 
 ## Task 1: an owner without code fails when it loads
@@ -380,6 +383,25 @@ sources in `tests/fixtures/test-laws/`.
 is added only to a module that pytest collects or that already imports `tests`; any
 other module is refused.
 
+**The three forms.** The [guide](../guides/using-flext-tests.md#workspace-assertion-standard)
+owns them. The row picks the first that applies:
+
+1. A condition that narrows a type or short-circuits (`is None`, `isinstance`, a bare name
+   or attribute, `and`, `or`, a conditional expression), or a message that is not a string
+   literal: one negated branch that calls `tm.reject()`. Write the negation in its direct
+   form, `if x is None:` and not `if not (x is not None):`, or Ruff reports it.
+2. One `==` or `!=`: `tm.that(a, eq=b)` or `ne=b`. It keeps the order of evaluation and
+   names both operands in the failure. Sixteen pairs, among them NaN, tuple with list,
+   model with dict and an authored `__eq__`, gave the same verdict as the native operator.
+3. Every other condition, whole: `tm.that(condition, truth=True)`.
+
+Measured on 2026-12-25 in a governance consumer, 574 asserts of one line, with its own Ruff
+policy: form 1 for all of them adds 355 findings, 20 of them of complexity; form 3 for all
+adds none and loses the narrowing; the three forms, chosen by a prototype that reads text,
+add 10. The row must add none.
+
+- [ ] Test `test_the_repair_adds_no_lint_finding`: the project's Ruff policy reports the
+  same findings before and after the group, on one source per form.
 - [ ] Test each row of [Evidence](#evidence) that task 5 names, on real sources: message,
   walrus, f-string, inner comment, multiline, PEP 695, PEP 696 defaults, `match`,
   `except*`, `except AssertionError`.
@@ -489,6 +511,47 @@ operator's governance catalog, in its PRD
   prove zero again, and merge by the consumer's own delivery rules.
 - [ ] Bring each case that the rule treated wrongly back as a fixture in `flext-infra`.
 
+## Task 12: one access to pytest
+
+Tests use `import pytest`. `FlextInfraTestRunner.nodes` and `c.Tests.MARK` leave them. The
+reason is a silent miss: Ruff reports the `pytest` rules only for the native name.
+
+**Evidence, 2026-12-25.** The same wrong test gives five findings with `pytest` and none
+through either of the other names. In the 31 members the tests use the first name 7,788
+times and the second 5; with the native name 67 findings appear in six members, 47 of
+them in `flext-infra`. On a disposable copy of `flext-cli`, one common row of the
+catalog, with no change to the engine, matched 264 uses, the number of the independent
+count, removed the import that was left without use, and changed nothing in the second
+run. The declared Ruff fixes then sorted the imports, and eight findings that the old
+name had hidden were left.
+
+```yaml
+- id: test-runner-nodes-to-pytest
+  group: tests
+  pattern: '${runner}.nodes'
+  goal: 'pytest'
+  arguments:
+    runner: name=flext_infra.test_runner.FlextInfraTestRunner
+  imports:
+    pytest: import pytest
+```
+
+**Before it starts:** step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+merged. Until then `ban-noncanonical-import` reports `import pytest`, and the conversion
+would add warnings.
+
+- [ ] Add the row and its twin for `c.Tests.MARK`, with a shadowed `pytest` as a refused
+  case.
+- [ ] Run it member by member, `flext-infra` last. Correct the findings that appear in the
+  same pull request, at the test: a `match=`, one statement in the block, a raw pattern.
+- [ ] Change the template `tests/test_api.py.j2` of `flext-infra` in the same release.
+- [ ] Let the pytest plugin modules of `flext-infra` import `pytest`, which
+  [ADR-028](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)
+  admits for them, and delete `FlextInfraTestRunner.nodes`.
+- [ ] Keep the annotation types in one owner: `t.Tests` of `flext-tests` repeats
+  `t.Infra.TestRunner`, and both say that they are the only one.
+- [ ] Delete `c.Tests.MARK` when its last use leaves.
+
 ## Review focus
 
 Most likely to hurt a user of the codemod, each with the task that tests it:
@@ -509,8 +572,10 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
-   **Answered on 2026-12-25:** tests may import `pytest` directly. `flext-tests` publishes
-   neither name, the current uses stay valid, and no row converts one form to the other.
+   **Answered on 2026-12-25:** tests import `pytest` directly, and the access through
+   `flext-infra` leaves. `flext-tests` publishes neither name: with the native import nobody
+   needs them, and a second name hides the Ruff rules.
+   [Task 12](#task-12-one-access-to-pytest) converts the uses.
 3. **Which test laws bind a consumer.** ADR-028 covers the FLEXT projects. A consumer can
    have an accepted law that says the opposite, for example on how a
    test asserts. The operator decides per consumer before task 11. Native `pytest` is no

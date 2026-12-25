@@ -92,8 +92,8 @@ as the consumer pattern.
 
 1. Identify the real public operation, accepted inputs, outputs, errors and effects.
    List the existing scenarios before collapsing duplicate bodies.
-2. Put same-behavior cases in `c.Tests.MARK.parametrize`, with
-   `FlextInfraTestRunner.nodes.param(..., id=...)` or the native `pytest.param`. Keep
+2. Put same-behavior cases in `pytest.mark.parametrize`, with
+   `pytest.param(..., id=...)`. Keep
    setup, one public call and `tm` observations visible. Do not add a
    generic dispatcher or duplicate the implementation.
 3. Keep config-owned expectations tied to typed config. Keep independently

@@ -92,15 +92,16 @@ different lifecycles or failure semantics.
 
 ## Declarative cases and generated inputs
 
-Use the existing native pytest exports: `c.Tests.MARK.parametrize` for case
-selection and `FlextInfraTestRunner.nodes.param(..., id=...)` for a named row. These
-expose pytest's objects; they are not a new test language. `u.Tests` publishes neither
-`param` nor `raises` (measured 2026-12-25). A test may also import `pytest` directly
-(operator, 2026-12-25); `src` may not. Until step 3 of the
-[import-law plan](../plans/2026-12-25-import-law-codemod.md) lands,
-`ban-noncanonical-import` still warns about that import; do not rewrite it.
-Assertions remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers.
-Use `pytest.raises` for a documented exception contract.
+Use `pytest` in its native form: `import pytest`, then `pytest.mark.parametrize` for
+case selection and `pytest.param(..., id=...)` for a named row (operator, 2026-12-25).
+`src` does not import it. No facade publishes these names a second time: Ruff knows the
+`pytest` rules by the native name, and through another name it reports nothing. The uses
+of `FlextInfraTestRunner.nodes` and `c.Tests.MARK` in tests leave, by the codemod
+([plan, task 12](../plans/2026-12-25-test-law-codemod.md#task-12-one-access-to-pytest)).
+Until step 3 of the [import-law plan](../plans/2026-12-25-import-law-codemod.md) lands,
+`ban-noncanonical-import` still warns about that import; do not rewrite it. Assertions
+remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers. Use
+`pytest.raises` for a documented exception contract.
 
 - Give each row a stable behavior ID. A failing ID must identify the violated
   contract without opening a generic dispatcher or decoding positional flags.
