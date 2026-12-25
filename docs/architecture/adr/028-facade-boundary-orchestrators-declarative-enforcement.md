@@ -408,6 +408,12 @@ stale embedded code is incomplete, never a follow-up item.
     whose generated lazy `__init__` publishes its direct declaring module: the
     declared facade surface at the package root, or the owning family package
     (`_models`, `_utilities`, …) for family declarations and composition.
+    Operator decision 2026-12-25 (`flext-4rjo3.1`): the owning family package and every
+    other package below the root are routes only for the project that owns them. A
+    reader of another project enters through the root alone; when only a subpackage
+    publishes the name, that subpackage is diagnosis, and the owner publishes the name
+    in one of the forms of
+    [P-02](../../prd/platform/root-publication.md#requirements).
     Descendant exports are not automatically lifted into ancestor initializers.
     A child's `__all__` describes that child's surface; it does not authorize an
     ancestor to publish every internal subclass. Preserve declared facade letters
