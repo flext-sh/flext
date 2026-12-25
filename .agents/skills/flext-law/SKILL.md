@@ -112,7 +112,9 @@ missing projections authorize a concrete-model typing exception or protocol shim
   ADR-014's 2026-10-23 amendment supersedes the flat, one-level numbered-part and
   mixin prescription. The five private families retain `base.py`; meaningful domain
   facades compose their owned subclasses or subfacades recursively by MRO, not by
-  forwarding bodies or arbitrary namespace wrappers. Ordinary module names have no
+  forwarding bodies or arbitrary namespace wrappers. The classes of a generated domain
+  facade's private folder are the exception: they are not its bases, and its methods
+  import them by name from the folder's lazy package (ADR-018, `u` rule). Ordinary module names have no
   leading `_`; facade directories do. Only the owning facade imports its internal
   modules, and callers access methods through the nearest composed facade at every
   stage. Structural repair and dependent lazy exports share one authenticated

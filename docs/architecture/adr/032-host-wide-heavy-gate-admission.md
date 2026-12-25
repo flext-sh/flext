@@ -135,7 +135,7 @@ busy all day.
 9. **Load and host pressure.** A queued verb above the load limit does not
    refuse: it waits in the queue, measures the load, polls with a message naming
    the load, the limit and the holders, and proceeds when the load drops or the
-   idle rule below applies. The load is read directly from the kernel. The limit
+   batch start rule below applies. The load is read directly from the kernel. The limit
    is `load_per_cpu_ceiling`, 2.0 per host CPU. Light work continues while a
    heavy verb waits.
    - The pressure level is produced by the host-budget owner, not measured again
@@ -148,9 +148,9 @@ busy all day.
      and names its path.
    - High and critical pressure hold batch work. The host-budget owner's
      critical-pressure spawn block applies before the queue is reached.
-   - Above the load limit, the first eligible batch ticket can start if all
-     admission classes are idle and the snapshot reports `normal` with an age
-     between zero and `valid_seconds`, inclusive. An absent, expired or future
+   - Above the load limit, the first eligible batch ticket can start if no batch run
+     is admitted and the snapshot reports `normal` with an age between zero and
+     `valid_seconds`, inclusive. A commit-hook run does not hold it. An absent, expired or future
      reading cannot authorize this start. Under the queue lock, the first grant
      creates a holder before the next decision. FIFO order, class capacity and
      workspace conflicts still apply.
@@ -379,3 +379,4 @@ table.
 | 2026-12-20 | One CPU per admitted run (two CPUs proposed 2026-12-17, not adopted)                                                                 | Decision 16       | 2026-12-20, flext #946       |
 | —          | Local commands through the command runner                                                                                            | Decision 19       | flext #876                   |
 | 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                            |
+| 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33   |

@@ -288,9 +288,11 @@ make mod RULES=callback:domain-modules
 ```
 
 A module named `<domain>_<part>.py` moves to `_<domain>/<part>.py`, and `<domain>.py`
-inherits the parts. No source is moved or rewired by hand.
+owns the parts. No source is moved or rewired by hand.
 
-- **Facade.** The class of `<domain>.py` composes the parts by MRO. A missing facade is
+- **Facade.** The decided form imports each part inside the method that uses it
+  ([ADR-018](../architecture/adr/018-generator-declarations.md#structure-of-every-facade-letter-amended-2026-11-12)).
+  The current executor still composes the parts by MRO. A missing facade is
   generated inside the five families and keeps the public surface; outside them the
   project declares it. When a part already has the class name of the facade, the facade
   takes that name and the part adds the name of its own module. A module that has both its
