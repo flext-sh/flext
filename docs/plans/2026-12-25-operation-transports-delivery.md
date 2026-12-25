@@ -52,10 +52,12 @@ LOOP, one step per pull request:
    it now, take another step. Repeat this reading before the merge.
 2. Look at the reference the State table names before you write code: the change may
    exist.
-3. Prove the zero state: a hook or a CI run shows make check green for the exact tip, and
-   make lints and make tests end without error or warning on it. No record means not
-   proven, and a green scanner is not a record. A red tip is corrected first, in its own
-   pull request.
+3. Prove the zero state: make lints and make tests end without error or warning on the
+   untouched tip, and make check has a green record for the content of the tip. The record
+   is a commit hook or a CI run on a commit with the same tree. A merge on GitHub runs
+   neither: when no commit has that tree, dispatch the CI workflow on the integration
+   branch. A green scanner is not a record. A red tip is corrected first, in its own pull
+   request.
 4. Write the failing test, then the smallest change. Reuse the owner the plan names.
 5. Prove it at the real entry point: run a command of the application, or call the HTTP
    route, and compare with the behavior before the change.
