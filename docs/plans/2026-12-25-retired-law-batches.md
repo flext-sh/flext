@@ -1190,47 +1190,47 @@ Most likely to hurt a project, in this order:
 One row for each [delivery](#deliveries). The test-law and the import-law plans keep the
 detail of their own lines.
 
-| Delivery | Batch                                             | State                           | Pull request | Evidence |
-| -------- | ------------------------------------------------- | ------------------------------- | ------------ | -------- |
-| 1        | Foundation, tasks 1 to 4 of the test-law plan     | Ready to start                  |              |          |
-| 2c       | Native options                                    | Ready to start                  |              |          |
-| 3a       | Reduction                                         | Ready to start                  |              |          |
-| 3b       | Reduction                                         | Not started                     |              |          |
-| 3c       | Reduction                                         | Ready to start                  |              |          |
-| 3d       | Engine gaps                                       | Ready to start                  |              |          |
-| 4a       | Owners in the wrong domain                        | Ready to start                  |              |          |
-| 4b       | Owners in the wrong domain                        | Not started                     |              |          |
-| 5        | Tests, in the test-law plan                       | Not started                     |              |          |
-| 6        | Imports, in the import-law plan                   | Not started                     |              |          |
-| 7a       | Engine gaps                                       | Not started                     |              |          |
-| 7b       | *Errors*                                          | Not started                     |              |          |
-| 7c       | *Errors*                                          | Not started                     |              |          |
-| 7d       | *Errors*                                          | Not started                     |              |          |
-| 7e       | *Errors*, *Constants*                             | Not started                     |              |          |
-| 7f       | *Constants*                                       | Not started                     |              |          |
-| 7g       | *Constants*                                       | Not started                     |              |          |
-| 7h       | *Descriptions*                                    | Not started                     |              |          |
-| 8a       | *Pydantic*                                        | Not started                     |              |          |
-| 8b       | *Pydantic*                                        | Not started                     |              |          |
-| 8c       | *Pydantic*                                        | Not started                     |              |          |
-| 8d       | *Pydantic*                                        | Not started                     |              |          |
-| 8e       | *Pydantic*, *Annotations*                         | Not started                     |              |          |
-| 8f       | *Annotations*                                     | Not started                     |              |          |
-| 8g       | *Annotations*                                     | Not started                     |              |          |
-| 8h       | *Annotations*                                     | Not started                     |              |          |
-| 8i       | *Annotations*, *Pydantic*                         | Not started                     |              |          |
-| 8j       | *Runtime*                                         | Not started                     |              |          |
-| 8k       | *Runtime*                                         | Not started                     |              |          |
-| 8l       | *Runtime*                                         | Not started                     |              |          |
-| 8m       | *Annotations*                                     | Not started                     |              |          |
-| 9a       | *Engine*                                          | Not started                     |              |          |
-| 9b       | *Engine*                                          | Not started                     |              |          |
-| 10a      | *Modules*                                         | Not started                     |              |          |
-| 10b      | *Modules*                                         | Not started                     |              |          |
-| 10c      | *Modules*                                         | Not started                     |              |          |
-| 11a      | *Facades*                                         | Not started                     |              |          |
-| 11b      | *Facades*                                         | Not started                     |              |          |
-| 11c      | *Facades*                                         | Not started                     |              |          |
-| 11d      | *Facades*                                         | Not started                     |              |          |
-| 12       | Consumers, one row for each batch                 | Not started                     |              |          |
-| 13       | The import verdict aborts, in the import-law plan | Not started                     |              |          |
+| Delivery | Batch                                             | State                                                                         | Pull request | Evidence |
+| -------- | ------------------------------------------------- | ----------------------------------------------------------------------------- | ------------ | -------- |
+| 1        | Foundation, tasks 1 to 4 of the test-law plan     | Task 1 written, not merged; [handoff](2026-12-25-test-law-codemod.md#handoff) |              |          |
+| 2c       | Native options                                    | Ready to start                                                                |              |          |
+| 3a       | Reduction                                         | Ready to start                                                                |              |          |
+| 3b       | Reduction                                         | Not started                                                                   |              |          |
+| 3c       | Reduction                                         | Ready to start                                                                |              |          |
+| 3d       | Engine gaps                                       | Ready to start                                                                |              |          |
+| 4a       | Owners in the wrong domain                        | Ready to start                                                                |              |          |
+| 4b       | Owners in the wrong domain                        | Not started                                                                   |              |          |
+| 5        | Tests, in the test-law plan                       | Not started                                                                   |              |          |
+| 6        | Imports, in the import-law plan                   | Not started                                                                   |              |          |
+| 7a       | Engine gaps                                       | Not started                                                                   |              |          |
+| 7b       | *Errors*                                          | Not started                                                                   |              |          |
+| 7c       | *Errors*                                          | Not started                                                                   |              |          |
+| 7d       | *Errors*                                          | Not started                                                                   |              |          |
+| 7e       | *Errors*, *Constants*                             | Not started                                                                   |              |          |
+| 7f       | *Constants*                                       | Not started                                                                   |              |          |
+| 7g       | *Constants*                                       | Not started                                                                   |              |          |
+| 7h       | *Descriptions*                                    | Not started                                                                   |              |          |
+| 8a       | *Pydantic*                                        | Not started                                                                   |              |          |
+| 8b       | *Pydantic*                                        | Not started                                                                   |              |          |
+| 8c       | *Pydantic*                                        | Not started                                                                   |              |          |
+| 8d       | *Pydantic*                                        | Not started                                                                   |              |          |
+| 8e       | *Pydantic*, *Annotations*                         | Not started                                                                   |              |          |
+| 8f       | *Annotations*                                     | Not started                                                                   |              |          |
+| 8g       | *Annotations*                                     | Not started                                                                   |              |          |
+| 8h       | *Annotations*                                     | Not started                                                                   |              |          |
+| 8i       | *Annotations*, *Pydantic*                         | Not started                                                                   |              |          |
+| 8j       | *Runtime*                                         | Not started                                                                   |              |          |
+| 8k       | *Runtime*                                         | Not started                                                                   |              |          |
+| 8l       | *Runtime*                                         | Not started                                                                   |              |          |
+| 8m       | *Annotations*                                     | Not started                                                                   |              |          |
+| 9a       | *Engine*                                          | Not started                                                                   |              |          |
+| 9b       | *Engine*                                          | Not started                                                                   |              |          |
+| 10a      | *Modules*                                         | Not started                                                                   |              |          |
+| 10b      | *Modules*                                         | Not started                                                                   |              |          |
+| 10c      | *Modules*                                         | Not started                                                                   |              |          |
+| 11a      | *Facades*                                         | Not started                                                                   |              |          |
+| 11b      | *Facades*                                         | Not started                                                                   |              |          |
+| 11c      | *Facades*                                         | Not started                                                                   |              |          |
+| 11d      | *Facades*                                         | Not started                                                                   |              |          |
+| 12       | Consumers, one row for each batch                 | Not started                                                                   |              |          |
+| 13       | The import verdict aborts, in the import-law plan | Not started                                                                   |              |          |
