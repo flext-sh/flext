@@ -91,20 +91,20 @@ failed, and the next command.
 
 ## Order of the program
 
-| Line | Work                                                                                                                                                      | Waits for                        |
-| ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-|    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                                |
-|    2 | [Native options](#native-options-first) of this plan                                                                                                      | PRD decisions 7 and 8            |
-|    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                                |
-|    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                                |
-|    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                           |
-|    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                           |
-|    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                    |
-|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4, decisions 9 and 10 |
-|    9 | Batch *Engine*                                                                                                                                            | Slices 6 to 8 of the PRD         |
-|   10 | Batch *Modules*                                                                                                                                           | Line 6                           |
-|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades, decision 11     |
-|   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch            |
+| Line | Work                                                                                                                                                      | Waits for                       |
+| ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+|    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                               |
+|    2 | [Native options](#native-options-first) of this plan                                                                                                      | PRD decisions 6 and 7           |
+|    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                               |
+|    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                               |
+|    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                          |
+|    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                          |
+|    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                   |
+|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4, decisions 8 and 9 |
+|    9 | Batch *Engine*                                                                                                                                            | Slice 8 of the PRD              |
+|   10 | Batch *Modules*                                                                                                                                           | Line 6                          |
+|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades, decision 10    |
+|   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch           |
 
 Lines 1 to 4 can run at the same time: they have different owners. Line 12 repeats after
 each batch and does not wait for the last one.
@@ -132,7 +132,7 @@ These four hold laws of the ledger:
 | Pyrefly `method-assign`                    | `process-state`, for the method of another owner |                                2 |                                0 |
 
 These five match no old id. They are new checks that cost nothing today, and PRD
-decision 7 asks for them apart:
+decision 6 asks for them apart:
 
 | Pyrefly diagnostic          | What it reports                         | Members | Six projects outside |
 | --------------------------- | --------------------------------------- | ------: | -------------------: |
@@ -156,7 +156,7 @@ Two results correct the old map:
   `runtime-abc-needs-runtime-import` were counted as lost because their examples are
   fragments. In a module with its imports, Ruff `debugger`, `print` and `undefined-name`
   report them. The ledger now says so.
-- [ ] After PRD decisions 7 and 8: correct the findings of one key in every member, then
+- [ ] After PRD decisions 6 and 7: correct the findings of one key in every member, then
   add the key to `tooling.yaml` in one pull request of `flext-infra`. One key at a time.
 - [ ] Prove each key with one forbidden and one allowed example through `make check`.
 
@@ -220,7 +220,7 @@ maintain, so each one needs a decision, not a new row.
   inferred `TypeAdapter[Unknown]`. Pyrefly infers `TypeAdapter[Mapping[str, JsonValue]]`
   with and without the conversion, measured on `u.type_adapter(t.JsonMapping)`. The members
   have 80 calls. The other two `TypeForm` rules fix where the name is imported from: that
-  ruling stands, and `type-form-import` holds it. PRD decision 9.
+  ruling stands, and `type-form-import` holds it. PRD decision 8.
 - **`recursive-type-alias`.** Its reason is that Mypy expanded the alias without end.
   Measure Pyrefly on one recursive alias before the decision.
 
@@ -528,7 +528,7 @@ A model states its contract once, with native Pydantic 2 forms. Families: 14. Ol
 - **Old ids:** `pydantic-adapter-typeform`, `pydantic-adapter-typeform-annotated-none`,
   `recursive-type-alias`.
 - **Tool:** None: [the reason ended](#laws-whose-reason-ended).
-- **Result:** PRD decision 9.
+- **Result:** PRD decision 8.
 
 #### type-form-import
 
@@ -577,7 +577,7 @@ ids: 31. Uses in the ledger: 2,404.
 - **Tool:** `banned-api` `typing.cast`, `typing.TypeGuard` and `typing.TypeIs`, after
   the repairs.
 - **Result:** Refuse; the declaration is corrected.
-- **Near miss that must pass:** PRD decision 10: the two old rules disagree about
+- **Near miss that must pass:** PRD decision 9: the two old rules disagree about
   `flext-core`. A plain `isinstance` stays legal.
 
 #### field-contract
@@ -728,14 +728,14 @@ ids: 19. Uses in the ledger: 194.
 
 ### Engine
 
-Only `flext-infra`. It waits for slices 6 to 8 of the PRD, which empty it first.
+Only `flext-infra`. It waits for slice 8 of the PRD, which empties it first.
 Families: 5. Old ids: 6. Uses in the ledger: 148.
 
 #### engine-reader
 
 - **Law:** In the engine, only Rope reads and changes Python.
 - **Old ids:** `ban-engine-python-ast`, `ban-engine-regex-code-rewrite`.
-- **Tool:** Refuse row with the scope of `flext-infra`, after slices 6 to 8 of the PRD.
+- **Tool:** Refuse row with the scope of `flext-infra`, after slice 8 of the PRD.
 - **Result:** Refuse.
 - **Near miss that must pass:** `_utilities/_rope/`, and a regular expression over text
   that is not Python.
@@ -922,8 +922,8 @@ Uses in the ledger: 18,611.
 - **Law:** A package has the layers that it uses.
 - **Old ids:** `require-canonical-facade-family`, `require-service-facade-layers`,
   `require-family-base-module`.
-- **Tool:** None before PRD decision 11.
-- **Result:** PRD decision 11.
+- **Tool:** None before PRD decision 10.
+- **Result:** PRD decision 10.
 - **Near miss that must pass:** A small package: an empty layer has no consumer.
 
 ## Held in part by the other plans
@@ -959,7 +959,7 @@ the import-law plans keep the detail of their own lines.
 | Line | Work                       | Laws | State                           | Pull request | Evidence |
 | ---: | -------------------------- | ---: | ------------------------------- | ------------ | -------- |
 |    1 | Foundation, test-law plan  |    - | Not started                     |              |          |
-|    2 | Native options             |    - | Waits for PRD decisions 7 and 8 |              |          |
+|    2 | Native options             |    - | Waits for PRD decisions 6 and 7 |              |          |
 |    3 | Reduction                  |    - | Not started                     |              |          |
 |    4 | Owners in the wrong domain |    - | Not started                     |              |          |
 |    5 | Tests, test-law plan       |    - | Not started                     |              |          |

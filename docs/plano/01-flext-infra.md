@@ -155,7 +155,7 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   the whole program, one goal prompt for any agent with Git access, and 63 laws that take
   184 old ids. Two unused Pyrefly diagnostics and two Ruff options hold lost laws with
   no code. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, 3 or 4 of
-  the order, and PRD decisions 7 to 11.
+  the order, and PRD decisions 6 to 10.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead
