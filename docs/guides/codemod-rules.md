@@ -84,7 +84,7 @@ Packaged rules compose first, then the project overlay; a duplicate id fails lou
 rule may name the projects it targets in `distributions`; an empty list means every
 project (`codemod/text_gates.py`, `_selected_rules`). Put a rule at the highest layer
 where its law holds, and first check whether a native tool already holds it
-([ADR-042](../architecture/adr/042-least-code-owner-ladder.md), proposed).
+([ADR-042](../architecture/adr/042-least-code-owner-ladder.md)).
 
 ## Make verbs
 
