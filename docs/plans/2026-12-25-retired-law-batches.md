@@ -1,6 +1,6 @@
 # Retired Laws by Batch: Implementation Plan
 
-<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.2; supersedes 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -12,6 +12,7 @@
 - [What the engine proved](#what-the-engine-proved)
   - [Gaps that several laws share](#gaps-that-several-laws-share)
   - [Cases that every row needs](#cases-that-every-row-needs)
+  - [What each old form becomes](#what-each-old-form-becomes)
 - [Native options first](#native-options-first)
 - [Reduce before adding](#reduce-before-adding)
 - [Owners in the wrong domain](#owners-in-the-wrong-domain)
@@ -35,11 +36,11 @@
 The ast-grep catalog left with 366 rules. Three plans bring its laws back, each id in
 exactly one of them:
 
-| Plan                                                 | What it owns                                                       | Ids |
-| ---------------------------------------------------- | ------------------------------------------------------------------ | --: |
-| [Test laws](2026-12-25-test-law-codemod.md)          | The engine foundation (tasks 1 to 4) and the batch *Tests*         |  50 |
-| [Import laws](2026-12-25-import-law-codemod.md)      | Import form, loaders, places, names, composition and the mark      |   7 |
-| This plan                                            | The other nine batches, the native options and the first reduction | 184 |
+| Plan                                            | What it owns                                                       | Ids |
+| ----------------------------------------------- | ------------------------------------------------------------------ | --: |
+| [Test laws](2026-12-25-test-law-codemod.md)     | The engine foundation (tasks 1 to 4) and the batch *Tests*         |  50 |
+| [Import laws](2026-12-25-import-law-codemod.md) | Import form, loaders, places, names, composition and the mark      |   7 |
+| This plan                                       | The other nine batches, the native options and the first reduction | 184 |
 
 The count covers the ids that are lost or held in part in the
 [ledger](../prd/infra/retired-rule-ledger.md), 241 in all. The import-law plan also covers
@@ -266,6 +267,19 @@ open.
    `make mod RULES=<id>`, then items 7 and 8. The delivery ends when no member has a
    finding. Line 12 then takes it to the consumers.
 
+#### When `make upg` or the commit stops
+
+Measured on 2026-12-25 in two members and one consumer with old locks.
+
+| What you see                                                                         | Cause                                                            | Do                                                                                                    |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| A `SyntaxError` or an import error inside `flext_infra`                              | The tip of `flext-infra` is broken, and `make upg` takes the tip | Do not go on and do not pin an old revision. Look for the bead of the repair, or repair the tip first |
+| `uv.lock does not match the declared requirements`, after the first `make upg`       | The new generator wrote new requirements in `pyproject.toml`     | Run `make upg` a second time, then `make gen`                                                         |
+| `installed rope ... differs from the rope dc-use`                                    | An old `override-dependencies` pins one Rope commit              | Run the `uv pip install --reinstall-package rope` command that the message gives, then `make upg`     |
+| `make gen` does not exist                                                            | The `Makefile` is older than the verb                            | The local `make check` generates, this one time. The new `Makefile` has the verb                      |
+| Mise refuses a configuration that is not trusted                                     | A new clone or worktree; each submodule has its own file         | `mise trust .mise.toml` and `direnv allow` in the project and in each submodule                       |
+| `make upg` cannot reach `mise-versions.jdx.dev`, `nodejs.org` or the GitHub releases | A cloud machine with a closed network                            | Run it on a machine that reaches them, and bring only the locks                                       |
+
 A case that no tool holds is not a reason to stop: record it in the family, with the
 proof, and take the next step of [ADR-042](../architecture/adr/042-least-code-owner-ladder.md).
 
@@ -321,6 +335,24 @@ Besides the examples of the law: a comment inside the replaced text; the same ca
 one more argument; the name imported by an alias and by its module; another object with
 the same name; the site already correct; two sites in one function; and a file with
 syntax of PEP 695, PEP 696 and PEP 701. A repair also needs a receiver that is a call.
+
+### What each old form becomes
+
+Counted in the 366 rules at `db5f69f82a`; one rule can use several forms. ast-grep matched
+the shape of the text. Rope matches the object, so a form with no object behind it does not
+become a repair.
+
+| Old form              |         Rules |   With a fix | In Rope                                                                                                         |
+| --------------------- | ------------: | -----------: | --------------------------------------------------------------------------------------------------------------- |
+| `pattern`             |           288 |          181 | The `pattern` and `goal` of a row                                                                               |
+| `regex`               |           204 |           87 | `name=` or `type=` on the capture. A name that only looks alike is a near miss, with its own case               |
+| `constraints`         |           116 |           85 | A typed argument of the row                                                                                     |
+| `any`, `matches`      |      165, 138 |       67, 81 | `variants` of one row, or alternatives of one argument                                                          |
+| `inside`              |           201 |          109 | `scope_kinds`, `annotation_only` or `implementation_owner`, when the scope is a fact and not a file name        |
+| `kind`, `has`, `not`  | 269, 239, 156 | 128, 119, 87 | A fact read from the object, in the phase that already owns it                                                  |
+| `transform`           |            39 |           35 | `Rename`, with the new name computed from the definition                                                        |
+| `follows`, `precedes` |        17, 14 |        9, 12 | No equal: order in the text proves nothing about the object. The law finds another fact, or the site is refused |
+| `nthChild`            |            36 |           21 | The same: the position is not the argument. Use the parameter name of the callee                                |
 
 ## Native options first
 
