@@ -245,7 +245,7 @@ flowchart LR
 | Slice | Delivers                                                                                          | Requirements |
 | ----- | ------------------------------------------------------------------------------------------------- | ------------ |
 | 1     | The [ledger of the 366 ids](retired-rule-ledger.md), delivered on 2026-12-25                      | R-01         |
-| 2     | The native options, then the [lost laws by batch](../../plans/2026-12-25-retired-law-batches.md)  | R-02, R-03   |
+| 2     | The assigned names, then the [lost laws by batch](../../plans/2026-12-25-retired-law-batches.md)  | R-02, R-03   |
 | 2a    | The batch of [test laws](../../plans/2026-12-25-test-law-codemod.md)                              | R-17 to R-20 |
 | 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
 | 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
