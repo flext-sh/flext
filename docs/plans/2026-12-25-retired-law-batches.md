@@ -79,8 +79,9 @@ DO
   in "Order of the program", are all met. Do only that.
 - Before you start and again before you merge: fetch the tips, list the open pull
   requests of flext and flext-infra, and build on the ones that touch the same owner.
-- Record the zero state: make setup, make check and make tests on the untouched tip. If
-  something is red or warns, correct its cause first, in its own pull request.
+- Start from zero: run make setup, confirm that .git/hooks/pre-commit exists, read the
+  receipt of the tip, and run make lints. If something is red or warns, correct its cause
+  first, in its own pull request.
 - For a family: read all its old rules and their examples in Git (flext-infra, commit
   db5f69f82a, src/flext_infra/config/rules/ast-grep). Write the failing cases first,
   with the near miss of the family. Carry every old example over.
@@ -88,7 +89,9 @@ DO
   next step of the ADR-042 ladder.
 - Prove it on a disposable copy of a pilot: independent count = repaired + refused; the
   second run changes nothing; the affected tests pass before and after.
-- Run make check and make tests again: the same zeros and no test lost.
+- Run make lints and the affected tests through make tests, then commit: the hook runs make
+  check once. The same zeros and no test lost. Never run make check by hand, never run a
+  *-full verb, and put no shell timeout around a verb.
 - Merge the tip with --no-ff, open the pull request, get it reviewed by someone who did
   not write it, and merge it with a merge commit. In the same change, update the ledger
   and the Progress table of this plan. If you can write to the Notion of the project,
@@ -111,23 +114,26 @@ failed, and the next command.
 
 ## Order of the program
 
-| Line | Work                                                                                                                                                      | Waits for                       |
-| ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-|    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                               |
-|    2 | [Native options](#native-options-first) of this plan                                                                                                      | PRD decisions 6 and 7           |
-|    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                               |
-|    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                               |
-|    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                          |
-|    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                          |
-|    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                   |
-|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4, decisions 8 and 9 |
-|    9 | Batch *Engine*                                                                                                                                            | Slice 8 of the PRD              |
-|   10 | Batch *Modules*                                                                                                                                           | Line 6                          |
-|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades, decision 10    |
-|   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch           |
+| Line | Work                                                                                                                                                      | Waits for                                     |
+| ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+|    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                                             |
+|    2 | [Native options](#native-options-first) of this plan                                                                                                      | PRD decisions 6 and 7                         |
+|    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                                             |
+|    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                                             |
+|    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                                        |
+|    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                                        |
+|    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                                 |
+|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4, decisions 8 and 9               |
+|    9 | Batch *Engine*                                                                                                                                            | Slice 8 of the PRD                            |
+|   10 | Batch *Modules*                                                                                                                                           | Line 6                                        |
+|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades, decision 10                  |
+|   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch                         |
+|   13 | The import verdict aborts the commit: [step 11](2026-12-25-import-law-codemod.md#step-11-abort-the-commit) of the import-law plan                         | Line 12, for the import laws in every project |
 
 Lines 1 to 4 can run at the same time: they have different owners. Line 12 repeats after
-each batch and does not wait for the last one.
+each batch and does not wait for the last one. The moves of modules, step 7 of the
+import-law plan, change the path of files that lines 7 to 11 edit: read its Progress table
+before you open a branch.
 
 Each batch follows
 [the five steps that derive a law](2026-12-25-test-law-codemod.md#derive-the-laws-from-the-retired-catalog)
@@ -178,7 +184,7 @@ Two results correct the old map:
   report them. The ledger now says so.
 - [ ] After PRD decisions 6 and 7: correct the findings of one key in every member, then
   add the key to `tooling.yaml` in one pull request of `flext-infra`. One key at a time.
-- [ ] Prove each key with one forbidden and one allowed example through `make check`.
+- [ ] Prove each key with one forbidden and one allowed example through `make lints`.
 
 **The `banned-api` names.** `banned-api` forbids a name to everyone, also to its owner.
 It therefore serves only a name that nobody may use. Uses on 2026-12-25:
@@ -1002,3 +1008,4 @@ the import-law plans keep the detail of their own lines.
 |   10 | Batch *Modules*            |    5 | Not started                     |              |          |
 |   11 | Batch *Facades*            |    9 | Not started                     |              |          |
 |   12 | Consumers                  |    - | Not started                     |              |          |
+|   13 | The import verdict aborts  |    - | Not started                     |              |          |
