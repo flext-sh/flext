@@ -116,8 +116,8 @@ Census of the syntax tree at the `0.12.0-dev` tips: `db11171` on 2026-12-24 and
 | Fact in `flext-infra/src`                      | 2026-12-24 | 2026-12-25 |
 | ---------------------------------------------- | ---------: | ---------: |
 | Files that reach `libcst`                      |         11 |          0 |
-| Files that import `ast`                        |         91 |         95 |
-| Calls to `ast.parse`                           |        182 |        153 |
+| Files that import `ast`                        |         92 |         95 |
+| Calls to `ast.parse`                           |        189 |        153 |
 | Files with those calls                         |         59 |         56 |
 | Revisions of the Rope fork locked in the fleet |          5 |          5 |
 
@@ -133,7 +133,8 @@ repair the state it was kept for. The part in use, the normalization of a protoc
 module, now parses and edits through Rope.
 
 The `libcst` code was three transformers and their helpers. The table keeps the Rope
-operation chosen for each one:
+operation that this PRD proposed to try first for each one; the code of slice 6 shows
+the one in use:
 
 | Before                                                           | What it did                                       | Rope operation to try first                     |
 | ---------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
@@ -158,7 +159,7 @@ the owners above join it, instead of opening their own reader.
 | R-05 | Must     | `production-usage` sees nested classes and generated modules, and ignores look-alike text     | MVP    |
 | R-06 | Must     | Code reached only by tests leaves with those tests                                            | MVP    |
 | R-07 | Should   | Large fixtures are generated during the test                                                  | Future |
-| R-08 | Must     | No program imports `flext-infra` at run time; the Git capability moves to a runtime owner     | MVP    |
+| R-08 | Must     | No program imports `flext-infra` at run time; the Git capability moves to `flext-cli`         | MVP    |
 | R-09 | Must     | `libcst` leaves the source, `pyproject.toml` and the lock                                     | MVP    |
 | R-10 | Must     | No module reads or rewrites Python by calling `ast` directly                                  | MVP    |
 | R-11 | Must     | Discovery, projection, repair and verification are callbacks over one Rope project            | MVP    |
@@ -211,7 +212,7 @@ configuration file counts as one input.
 | Metric                         |                                                                               Today | Target | Measurement method   | Review point        |
 | ------------------------------ | ----------------------------------------------------------------------------------: | -----: | -------------------- | ------------------- |
 | Rule ids without a disposition |                                                                                   0 |      0 | the ledger           | delivered           |
-| Lost rule ids                  |                                                                                 194 |      0 | the ledger           | each batch          |
+| Lost rule ids                  |                                                                                 188 |      0 | the ledger           | each batch          |
 | Entries in `banned-api`        |                                                                                   6 |      7 | `tooling.yaml`       | delivery of slice 2 |
 | Unreferenced definitions       | 355; 0 since [flext-infra #3490](https://github.com/flext-sh/flext-infra/pull/3490) |      0 | the corrected phase  | delivery of slice 3 |
 | Files that reach `libcst`      |                                                                                   0 |      0 | syntax tree of `src` | delivered           |
@@ -244,7 +245,7 @@ flowchart LR
 | Slice | Delivers                                                                                          | Requirements |
 | ----- | ------------------------------------------------------------------------------------------------- | ------------ |
 | 1     | The [ledger of the 366 ids](retired-rule-ledger.md), delivered on 2026-12-25                      | R-01         |
-| 2     | The native options, then the [lost laws by batch](../../plans/2026-12-25-retired-law-batches.md)  | R-02, R-03   |
+| 2     | The assigned names, then the [lost laws by batch](../../plans/2026-12-25-retired-law-batches.md)  | R-02, R-03   |
 | 2a    | The batch of [test laws](../../plans/2026-12-25-test-law-codemod.md)                              | R-17 to R-20 |
 | 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
 | 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
@@ -253,6 +254,7 @@ flowchart LR
 | 7     | The projection as a callback, with its budget proven                                              | R-10, R-11   |
 | 8     | The remaining `ast.parse` calls, one owner at a time, then the ban                                | R-10         |
 | 9     | One read between two writes in the loop, and the time of each phase                               | R-15, R-16   |
+| 10    | A plan, then the Git operations in `flext-cli` and the other run-time imports removed             | R-08         |
 
 Slices 5 to 9 do not wait for slices 1 to 4, except where a file of slice 6 sustains a law
 with an open disposition. In slice 6 each transformer leaves in one change: the callback
@@ -283,7 +285,7 @@ longer declares it.
 
 ## Open decisions
 
-1. Accept ADR-042.
+1. ADR-042: accepted by the operator on 2026-12-25.
 2. Authorize slice 2 under the lint-rule freeze of the
    [workspace contract](../../standards/workspace-contract.md). Key:
    `lint.flake8-tidy-imports.banned-api` in `flext-infra/config/tooling.yaml`. Old value:
@@ -293,44 +295,62 @@ longer declares it.
    time, each with its repair. No agent may add a name that the ledger does not assign.
    The [ledger](retired-rule-ledger.md#what-the-banned-api-key-receives) assigns
    `sys.dont_write_bytecode` and, with its repair, `unittest.mock`.
-3. Amend ADR-018, which says that a missing consumer does not limit the projection.
-   The operator's accepted target sets that rule, and the universal law admits nothing
-   without a consumer. The operator decides whether the 854 protocols without one leave.
-4. Name the runtime owner of the Git capability. That it leaves `flext-infra` is not open:
-   the tool is never imported at run time.
-5. Remove the Ruff exception that lets tests use `assert`. Key:
-   `ruff.lint.per-file-ignores` in `flext-infra/src/flext_infra/config/tooling.yaml`. Old
-   value: `tests/**/*.py: [assert]`. New value: the row leaves. Reason: its comment says
-   that the testing contract uses `assert`, and the contract requires `tm`. Ruff then
-   detects the form with no engine code, and the Rope row is only its repair.
-6. Add diagnostics to `pyrefly.errors` in
-   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: absent. New value, as
-   `error`: `explicit-any` and `method-assign`, because they hold lost laws with no code
-   and the members have
-   [seven findings](../../plans/2026-12-25-retired-law-batches.md#native-options-first).
-   Apart from them, as new checks that no old rule had and with no finding in the members:
-   `protected-access`, `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match`
-   and `unreachable-except-clause`. Default until the answer: no key changes.
-7. Set two options of Ruff rules that are already active, in the same file. Keys:
-   `ruff.lint.flake8-bandit.check-typed-exception` and `ruff.lint.isort.required-imports`.
-   Old value: absent. New value: `true`, and `from __future__ import annotations`. Reason:
-   the first reports every `except` whose body is `pass` or `continue`, which is most of
-   `ban-silent-except-swallow`, and the second holds `require-future-annotations`. Default
-   until the answer: no option changes.
-8. Retire `pydantic-adapter-typeform`, `pydantic-adapter-typeform-annotated-none` and,
-   after a measure, `recursive-type-alias`. They answered to Pyright and Mypy, which are
-   retired; Pyrefly infers the same type without the conversion. The ruling of 2026-10-31
-   in [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
-   on where `TypeForm` is imported from does not change. Default until the answer: the
-   conversion stays, and nobody adds a rule for it.
-9. Choose the law of `typing.cast`. `ban-type-cast` forbids it everywhere, and
-   `ban-cast-outside-core` admits it in `flext-core`, which has 24 of the 75 uses.
-   Default until the answer: the law without exception, repaired from the outermost
-   project to `flext-core`.
-10. Choose whether a package must have every facade layer. `require-canonical-facade-family`,
-    `require-service-facade-layers` and `require-family-base-module` demand layers that
-    a small package does not use, and YAGNI refuses an empty layer. Default until the answer:
-    a layer exists when the package declares something in it.
+3. Accepted by the operator on 2026-12-25: a protocol is generated only when something
+   reads it. [ADR-018](../../architecture/adr/018-generator-declarations.md#model-and-service-protocol-projection)
+   has the amended rule. The 854 above is a count of 2026-12-24 and authorizes no
+   removal: slice 3 counts again, with nested classes (R-05) and with the projects outside
+   this repository, before any protocol leaves.
+4. Accepted by the operator on 2026-12-25: `flext-cli` is the runtime owner of the Git
+   capability. It is the lowest library that its consumers share, and it already owns
+   processes and files. Only an operation that a program calls at run time moves;
+   receipts and attestation stay in `flext-infra`, which then calls `flext-cli`. The
+   size on that day: about 12,800 lines in `_utilities/_git` and `git.py`, and 155 `src`
+   files of the host runner that import `flext_infra`, many only for its models. The Git
+   move alone therefore does not meet R-08: slice 10 needs its own plan first.
+5. Authorized by the operator on 2026-12-25: the Ruff exception that lets tests use
+   `assert` leaves. Key: `ruff.lint.per-file-ignores` in
+   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: `tests/**/*.py: [assert]`.
+   New value: the row leaves. Reason: its comment says that the testing contract uses
+   `assert`, and the contract requires `tm`. It lands only when no plain `assert` is left
+   in the tests, after task 8 of the
+   [test-law plan](../../plans/2026-12-25-test-law-codemod.md). Ruff then detects the form
+   with no engine code, and the Rope row is only its repair.
+
+   The security gate has a second exception with the same ended reason, and it leaves in
+   the same change. Key: `tools.bandit.skips` in the same file. Old value:
+   `[B101, B404, B603]`. New value: `[B404, B603]`. Both keys are packaged, so a project
+   outside this organization receives them with its next lock. Before that lock, its own
+   plain `assert` statements are repaired, or the operator answers which test laws bind it
+   (task 11 of the same plan).
+6. Refused by the operator on 2026-12-25: no diagnostic enters `pyrefly.errors`. The
+   proposal was `explicit-any`, `method-assign`, `protected-access`,
+   `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match` and
+   `unreachable-except-clause`. The two that hold lost laws have another tool in the
+   [plan](../../plans/2026-12-25-retired-law-batches.md#native-options-first).
+7. Refused by the operator on 2026-12-25: `ruff.lint.flake8-bandit.check-typed-exception`
+   and `ruff.lint.isort.required-imports` stay absent. Their laws have another tool in the
+   same place.
+8. Accepted by the operator on 2026-12-25: `pydantic-adapter-typeform`,
+   `pydantic-adapter-typeform-annotated-none` and `recursive-type-alias` are withdrawn.
+   They answered to Pyright and Mypy, which are retired. Measured with Pyrefly 1.5.3 on
+   `t.JsonMapping` of `flext-core`: `u.type_adapter` and a direct `TypeAdapter` both infer
+   `TypeAdapter[Mapping[str, JsonValue]]`, with and without the conversion. An alias still
+   goes through `u.type_adapter`, because that is the owner of the adapter, not because of
+   the checker. The ruling of 2026-10-31 in
+   [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
+   on where `TypeForm` is imported from does not change.
+9. Accepted by the operator on 2026-12-25: `typing.cast` is forbidden everywhere, also in
+   `flext-core`. A cast asserts a type and proves nothing. The repair goes from the
+   outermost project to `flext-core`, and the `banned-api` row lands last. Calls bound to
+   `typing.cast` on that day: 185, of which 118 in `src`, 65 in tests and 2 in examples;
+   `flext-core` has 14 in `src` and 49 in tests. The 75 of the ledger counts another way.
+10. Accepted by the operator on 2026-12-25: a layer exists when the package declares
+    something in it or composes two or more parents in it. `require-canonical-facade-family`, `require-service-facade-layers` and
+    `require-family-base-module` are withdrawn. All 31 members already have the five
+    letters, so nothing changes today. A letter without its own module still resolves from
+    the package root, but only to one parent. The `t` of `flext-tap-ldif` declares nothing
+    and joins `FlextMeltanoTypes` and `FlextLdifTypes`; the `t` of `flext-meltano` alone has
+    no `Ldif`. Eight facades in six members have this form, and they stay.
 
 ## Research evidence
 
@@ -351,6 +371,6 @@ the Rope cycle.
 
 ## Approval
 
-| Stakeholder    | Decision                                | Date       |
-| -------------- | --------------------------------------- | ---------- |
-| FLEXT operator | Decision 2 accepted; the others pending | 2026-12-25 |
+| Stakeholder    | Decision                                                                                  | Date       |
+| -------------- | ----------------------------------------------------------------------------------------- | ---------- |
+| FLEXT operator | Decisions 1 to 5 and 8 to 10 accepted; decisions 6 and 7 refused; none is open            | 2026-12-25 |

@@ -799,8 +799,9 @@ flext-core tip in [#922](https://github.com/flext-sh/flext-core/pull/922) and it
 generator the flext-infra tip in
 [#3452](https://github.com/flext-sh/flext-infra/pull/3452). No project facade used it.
 
-*Decided, not yet active.* The removal of the engine and of its generator is pending
-under epic `flext-v4rtx`.
+*Active.* The engine left the flext-core tip in
+[#951](https://github.com/flext-sh/flext-core/pull/951), and flext-infra has no generator
+for it. `LAZY_REMOVED_NAMES` lists its names, and no initializer may publish them.
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
@@ -1115,8 +1116,21 @@ existing flext-infra projection owner. Its input is the complete authenticated
 AST source inventory of the elected repository/workspace, including `src`,
 `tests`, `examples`, `scripts` and every other discovered Python module. These
 examples are not a closed tier list. Projection follows declared source identities,
-inheritance, nested facade ownership and specialization;
-neither filename spelling nor an existing consumer reference limits coverage.
+inheritance, nested facade ownership and specialization; filename spelling never
+limits coverage.
+
+**Amended on 2026-12-25 by the operator:** a protocol is projected only when something
+reads it. Until then this record said that a missing consumer reference does not limit
+coverage, and the universal law admits nothing without a consumer. A reference in the
+source to a protocol that does not exist yet is a consumer, so new code still gets its
+protocol from one `make gen`. "No consumer" is an accounted disposition, not an omission.
+A public protocol may be read only by another repository, and
+[ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md) forbids a list of
+consumers here. Until slice 3 of the
+[PRD](../../prd/infra/infra-least-code.md#delivery-order) counts those readers and says how
+the generator learns of them, the projection keeps its present coverage and no published
+protocol leaves.
+
 Every discovered model and service receives an accounted classification and
 projection disposition. Unresolved identities fail with their original cause;
 they are not omitted or normalized into an empty successful projection.

@@ -1497,7 +1497,9 @@ them.
 - Folders outside the closed list of places, such as `codegen/` and `gates/`: they are
   moved into the list, by the codemod.
 - `pytest` imported directly in tests: admitted. `src` keeps the limit of
-  [Decision 10](#decision-10).
+  [Decision 10](#decision-10). The operator also ordered that access through
+  `FlextInfraTestRunner` leaves ("o acesso da infra tem que ser exterminado"), so the
+  native import is the one form in tests: no facade publishes a second one.
 
 *State on 2026-12-25.* `ban-noncanonical-import` judges the import form and only warns
 until every project is converted. It is not yet item 4: it walks the syntax tree beside
@@ -1703,7 +1705,9 @@ flext-core or flext-tests. The ids name the deleted rules. Restoration belongs t
 ledger above.
 
 - Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
-  `assert` (`S101`) exception in `tests/` does not lift this law. The contract planner
+  `assert` (`S101`) exception in `tests/` does not lift this law, and the operator
+  authorized its removal on 2026-12-25, when no plain `assert` is left
+  ([PRD, decision 5](../../prd/infra/infra-least-code.md#open-decisions)). The contract planner
   already lowers the statement; no row asks it to (measured 2026-12-25,
   [plan](../../plans/2026-12-25-test-law-codemod.md#evidence)).
 - Test doubles: `ban-test-doubles`, `ban-test-fakes`, `ban-test-double-infix-name`,

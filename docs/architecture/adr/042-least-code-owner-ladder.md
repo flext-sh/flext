@@ -10,7 +10,7 @@
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED
+- **Status:** ACCEPTED, 2026-12-25, by the operator
 - **Date:** 2026-12-24
 - **Relates to:** ADR-028
 
@@ -56,6 +56,7 @@ entries. The engine kept growing for laws that the table could hold.
 | ------------------------------ | ----------------------------------------------------------------------- |
 | Every law in the Rope engine   | It is what made the package grow; most prohibitions need no refactoring |
 | Restore the ast-grep catalog   | Retired by operator order                                               |
+| `import-linter` for the layers | A second engine for a law that `import-layer-order` already holds       |
 | A maximum size for the package | It rewards hiding code and does not protect a law                       |
 
 ## Consequences

@@ -76,7 +76,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-015: Consumer Consumption Law (R1-R6)](015-consumer-consumption-law.md) —
   **CURRENT IMPLEMENTATION**
 - [ADR-016: Settings/Config Singleton Contract](016-settings-config-singleton-contract.md)
-  — **PROPOSED**
+  — **PROPOSED**; the amendments of 2026-12-25 (public reload, one inherited hook) are
+  **ACCEPTED**
 - [ADR-017: Parametrized Rule Surfaces and the Single Modernize CLI](017-parametrized-rule-surfaces-single-modernize-cli.md)
   — **ACCEPTED TARGET** (`make mod` wired; `flext-infra/config/rules/mod/` exists;
   distribution/migration acceptance remains unproved; Python rewrite-engine scope
@@ -194,7 +195,7 @@ candidate; acceptance never proves fleet stability.
 - [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
   — **ACCEPTED** (2026-12-25; the single entry is merged, the other decisions are not)
 - [ADR-042: Least-Code Owner Ladder for a Law](042-least-code-owner-ladder.md)
-  — **PROPOSED** (2026-12-24)
+  — **ACCEPTED** (2026-12-25, operator)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

@@ -474,8 +474,10 @@ step; no question of this PRD is open.
    the native form `import pytest`. `src` still never imports it, except `flext-tests`
    and the plugin that pytest opens
    ([ADR-028 Decision 10](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)).
-   `FlextInfraTestRunner.nodes` stays valid: the answer permits a form and orders no
-   conversion.
+   The operator ordered on the same day that access through `FlextInfraTestRunner.nodes`
+   leaves the tests. The
+   [test-law plan](../../plans/2026-12-25-test-law-codemod.md#task-12-one-access-to-pytest)
+   owns that conversion. It starts after this law stops reporting `import pytest`.
 
 ## Approval
 
