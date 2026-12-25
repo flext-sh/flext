@@ -10,6 +10,7 @@
   - [Uniform connection seam](#uniform-connection-seam)
 - [Consequences](#consequences)
 - [Realized mechanism — Declarative tap (flext-tap-ldap pilot, 2026-07-17)](#realized-mechanism-declarative-tap-flext-tap-ldap-pilot-2026-07-17)
+- [Proposed amendment (2026-12-24): a target returns the position it loaded](#proposed-amendment-2026-12-24-a-target-returns-the-position-it-loaded)
 - [Evidence](#evidence)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -323,6 +324,35 @@ production crash); e2e runs the real console via the flext-cli SSOT runner
 flext-meltano `71ddd336`/`1ed51f5c`/`0eb11578`, flext-tap-ldap
 
 `6cf7a75`/`714abc3`/`38829ba`/`0a47dac`/`9d68444`/`e2f8887`/`ebb47f3`.
+
+## Proposed amendment (2026-12-24): a target returns the position it loaded
+
+**Maturity: PROPOSED.** It binds nothing until the operator accepts it. Requirements and
+acceptance are R-10 and R-11 of the
+[connector driver PRD](../../prd/data/connector-drivers.md).
+
+**Context.** Meltano saves the position that a target writes to standard output. The base
+`FlextMeltanoTargetServiceBase.handle_state` flushes the sinks and drops the message, so
+an incremental pipeline has no position to resume from, although each command exits 0.
+
+**Decision.**
+
+1. The base writes the value of a STATE message, and only the value, to standard output
+   after every sink stored the records received before it.
+2. A store that fails writes no later position and ends the command with a failure.
+3. Standard output carries positions only; logs go to standard error.
+4. A driver never reads, writes or logs state. The state handling of
+   `flext-target-oracle-wms` and `flext-target-oracle` leaves with their conversion.
+
+**Options.**
+
+| Option                                             | Why it is rejected                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Each driver writes its own state                   | Five copies of one rule, two of them already wrong                     |
+| Write the position before the flush                | A failed store would skip records in the next run                      |
+| State and data in one transaction ("exactly once") | Only some systems allow it; storing by key already makes repeats safe  |
+
+**Consequence.** Delivery is at least once, and it is documented as such.
 
 ## Evidence
 

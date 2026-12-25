@@ -158,7 +158,8 @@ A domain is refused whole, with the reason, when it has no single canonical layo
 ([flext-infra PR #3444](https://github.com/flext-sh/flext-infra/pull/3444)). It runs only
 when selected. One refused domain stops the whole selection before any module moves. All
 the reasons above except the last are reported together. Domains that would import each
-other are found only while the moves are planned: when another refusal is open, a later run
+other are found only while the moves are planned: when another refusal is open, a
+later run
 reports them. [Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 item 5 asks instead that a refused site does not stop the repair of the others, which is
 not built. [ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)
