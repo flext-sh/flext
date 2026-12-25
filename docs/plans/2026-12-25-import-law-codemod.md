@@ -12,6 +12,17 @@
 - [Stay aligned with the other sessions](#stay-aligned-with-the-other-sessions)
 - [How to run a step](#how-to-run-a-step)
 - [Steps](#steps)
+  - [Step 1. Cases and decisions](#step-1-cases-and-decisions)
+  - [Step 2. Reduction without loss](#step-2-reduction-without-loss)
+  - [Step 3. One verdict for the import form](#step-3-one-verdict-for-the-import-form)
+  - [Step 4. Loaders and stand-ins as one row](#step-4-loaders-and-stand-ins-as-one-row)
+  - [Step 5. The mark in the code](#step-5-the-mark-in-the-code)
+  - [Step 6. Names](#step-6-names)
+  - [Step 7. Places](#step-7-places)
+  - [Step 8. Composition by MRO](#step-8-composition-by-mro)
+  - [Step 9. Every FLEXT repository](#step-9-every-flext-repository)
+  - [Step 10. Every project that uses FLEXT](#step-10-every-project-that-uses-flext)
+  - [Step 11. Abort the commit](#step-11-abort-the-commit)
 - [Rule groups](#rule-groups)
 - [Case matrix](#case-matrix)
 - [Stop conditions](#stop-conditions)
@@ -285,9 +296,9 @@ Each project pulls the correction with its own verbs, in two pull requests:
   the operator decided on 2026-12-25.
 - **Do:** correct the ledger, ADR-028 *Enforcement* and the codemod guide to the new
   state, and delete this file: the finished plan has no reader.
-- **Do:** leave the other lost laws to the batches of the
-  [test-law plan](2026-12-25-test-law-codemod.md#task-10-the-other-batches), which reuse
-  the facts built here.
+- **Do:** leave the other lost laws to the
+  [plan of the retired laws](2026-12-25-retired-law-batches.md#order-of-the-program),
+  which reuses the facts built here and orders the whole program.
 - **Exit:** one forbidden form of each group makes `make check` fail at the commit
   stage.
 

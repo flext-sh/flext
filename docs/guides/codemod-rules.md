@@ -16,6 +16,7 @@
   - [One domain layout: private parts behind one facade](#one-domain-layout-private-parts-behind-one-facade)
   - [One rule per law](#one-rule-per-law)
   - [Test rules run as one group](#test-rules-run-as-one-group)
+  - [One law is one row](#one-law-is-one-row)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -440,6 +441,20 @@ Which forms Rope matches, and which it silently does not, is stated once in the
 [Rope rules README](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/rules/rope/README.md#patterns-that-never-match).
 Read it before writing a pattern: a zero is evidence only when the same pattern matched
 a known site.
+
+### One law is one row
+
+Before you add a row, look for the row that already states the law and widen it:
+
+- Another shape with the same captures is one entry of `variants`.
+- Another object under the same law is one more alternative of the same argument.
+- The binding that a repair needs is the `imports` key, never a second rule named
+  "missing import".
+- A site that no repair can prove is refused by the same row, never by a second one.
+
+On 2026-12-25 six packaged rows became three this way in a trial, with the same output.
+Which law each retired id belongs to, and what to use for it, is in the
+[plan of the retired laws](../plans/2026-12-25-retired-law-batches.md#the-laws).
 
 ## Text rules
 

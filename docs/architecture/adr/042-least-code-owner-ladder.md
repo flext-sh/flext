@@ -34,7 +34,7 @@ entries. The engine kept growing for laws that the table could hold.
 
    | Rung | Owner                                  | Cost of one more law     |
    | ---- | -------------------------------------- | ------------------------ |
-   | 1    | A Ruff rule already selected           | none                     |
+   | 1    | A Ruff rule already selected           | none, or one option      |
    | 2    | A `banned-api` row in `tooling.yaml`   | one row                  |
    | 3    | A Pyrefly diagnostic                   | none or one setting      |
    | 4    | A row in `contracts.yaml`              | one row                  |
@@ -60,6 +60,10 @@ entries. The engine kept growing for laws that the table could hold.
 
 ## Consequences
 
+- Rung 1 has no unused rule: Ruff selects all of them, and the old examples of 2026-12-25
+  found none that holds a lost law. What is left there are options. Rung 3 has eight
+  unused diagnostics, with seven findings in the 31 members
+  ([measure](../../plans/2026-12-25-retired-law-batches.md#native-options-first)).
 - Most lost prohibitions can return as data.
 - Each new `banned-api` row makes present code fail, so it lands with its repair.
 - The engine shrinks later than it could, because the ledger comes first.
