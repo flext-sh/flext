@@ -145,7 +145,7 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   `flext-wjozx`. Next: task 1 of the plan.
 - Imports, places, names and composition by codemod (P0, operator order 2026-12-25): the
   [PRD](../prd/infra/import-law-codemod.md) measured 23 wrong verdicts in 25 probes and
-  708 admitted sites reported among 2,343. The
+  905 admitted sites reported among 2,343. The
   [plan and goal prompt](../plans/2026-12-25-import-law-codemod.md) has eleven
   steps that any agent with Git access can start; the last ones reach every project that
   uses FLEXT, with zero errors and warnings before and after. The operator
