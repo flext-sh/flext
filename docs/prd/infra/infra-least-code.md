@@ -116,8 +116,8 @@ Census of the syntax tree at the `0.12.0-dev` tips: `db11171` on 2026-12-24 and
 | Fact in `flext-infra/src`                      | 2026-12-24 | 2026-12-25 |
 | ---------------------------------------------- | ---------: | ---------: |
 | Files that reach `libcst`                      |         11 |          0 |
-| Files that import `ast`                        |         91 |         95 |
-| Calls to `ast.parse`                           |        182 |        153 |
+| Files that import `ast`                        |         92 |         95 |
+| Calls to `ast.parse`                           |        189 |        153 |
 | Files with those calls                         |         59 |         56 |
 | Revisions of the Rope fork locked in the fleet |          5 |          5 |
 
@@ -133,7 +133,8 @@ repair the state it was kept for. The part in use, the normalization of a protoc
 module, now parses and edits through Rope.
 
 The `libcst` code was three transformers and their helpers. The table keeps the Rope
-operation chosen for each one:
+operation that this PRD proposed to try first for each one; the code of slice 6 shows
+the one in use:
 
 | Before                                                           | What it did                                       | Rope operation to try first                     |
 | ---------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
