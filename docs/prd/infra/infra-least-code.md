@@ -266,8 +266,9 @@ same operation.
    [workspace contract](../../standards/workspace-contract.md). Key:
    `lint.flake8-tidy-imports.banned-api` in `flext-infra/config/tooling.yaml`. Old value:
    `argparse`, `click`, `rich`, `tabulate`, `typer`. New value: the same five plus each
-   name that the ledger assigns to it. Reason: laws that lost their rule. No agent may
-   change the key before that.
+   name that the ledger assigns to it. Reason: laws that lost their rule. Authorized by
+   the operator on 2026-12-25 in these terms: the ledger first, then one library at a
+   time, each with its repair. No agent may add a name that the ledger does not assign.
 3. Amend ADR-018, which says that a missing consumer does not limit the projection.
    The operator's accepted target sets that rule, and the universal law admits nothing
    without a consumer. The operator decides whether the 854 protocols without one leave.
@@ -295,6 +296,6 @@ the Rope cycle.
 
 ## Approval
 
-| Stakeholder    | Decision | Date       |
-| -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-24 |
+| Stakeholder    | Decision                                | Date       |
+| -------------- | --------------------------------------- | ---------- |
+| FLEXT operator | Decision 2 accepted; the others pending | 2026-12-25 |
