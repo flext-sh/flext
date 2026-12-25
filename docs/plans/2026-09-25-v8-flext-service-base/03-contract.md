@@ -176,8 +176,9 @@ print(service.execute().unwrap().model_dump(mode="json"))
   `def name(self, request: p.<Ns>.Request) -> p.Result[X]`, with the concrete model
   declared once as `@h.handler(command=m.<Ns>.Request)`; a docstring; not async, not
   generic; no `*args`/`**kwargs`, keyword-only parameters or defaults.
-- **Scope, publication and invocation:** proposed in
-  [ADR-041](../../architecture/adr/041-one-operation-every-transport.md), not integrated.
+- **Scope, publication and invocation:** decided in
+  [ADR-041](../../architecture/adr/041-one-operation-every-transport.md), whose status
+  table names what is integrated.
 - **Discovery:** `u.service_operations(ServiceType)` is **lazy** (called by a transport,
   never at class creation) and returns frozen `m.ServiceOperation` values. It raises
   `TypeError` naming the operation, annotation, module and fix on a wrong shape, a
