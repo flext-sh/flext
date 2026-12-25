@@ -453,11 +453,16 @@ is computed from facts the sources already declare:
 - Placement is calculated. An executed read needs a runtime binding: a class
   base, a decorator, a class keyword, a default value, a `type` statement value,
   or a construction that evaluates its annotations at runtime, such as a Pydantic
-  model. An annotation-only binding keeps its placement. A binding that would
-  close an import cycle is deferred into the single, last `if TYPE_CHECKING:`
-  block. In the example, `t` and `FlextProtocolsResult` (read by `type` values)
-  and `FlextProtocolsBase` (class bases) are runtime bindings, while `c`,
-  `FlextProtocolsContainer` and `Callable` stay deferred.
+  model. An annotation-only binding is deferred into the single, last
+  `if TYPE_CHECKING:` block when its module postpones annotations, no
+  construction or reader evaluates them, no other module reads the name through
+  it, and the bound target's own import graph reaches a module that the importing
+  surface's fresh-import contract forbids at first access; any other
+  annotation-only binding keeps its placement. A binding that would close an
+  import cycle is deferred into the same block. In the example, `t` and
+  `FlextProtocolsResult` (read by `type` values) and `FlextProtocolsBase` (class
+  bases) are runtime bindings, while `c`, `FlextProtocolsContainer` and
+  `Callable` stay deferred.
 - A FLEXT family facade lists only the upstream facades it composes as bases,
   by the class name each parent declares, imported from the parent's package
   root (`from flext_meltano import FlextMeltanoUtilities` and `class
