@@ -38,9 +38,9 @@ mechanics from `flext-meltano`. One of them does. The others still carry their o
 command line, reading or loading. Until the correction of slice 1, an incremental run also
 sent again what was already sent, because the shared base ignored the saved position.
 
-The other half of that cycle closes target by target: `flext-target-ldif` returns the
-position it loaded. The targets of LDAP, Oracle and WMS do not yet, so their next run has
-nothing to start from.
+The other half of that cycle closes target by target. The targets of LDIF and LDAP return
+the position they loaded. The Oracle one does after its lock takes the corrected base. The
+targets of OIC and WMS have no store, so they refuse the record.
 
 ## Goals
 
@@ -93,15 +93,17 @@ nothing to start from.
 - The target base flushed at each STATE message and then dropped it, while `singer_sdk`
   0.54.9 wrote the bookmark for an equivalent stream.
   [Pull request 235](https://github.com/flext-sh/flext-meltano/pull/235) corrected the
-  base; a target returns the position when its lock moves to it. The WMS target still logs
-  the message, and the Oracle library keeps it in memory.
-- Three targets exited 0 without storing what they received. All three were corrected on
+  base; a target returns the position when its lock moves to it. The Oracle library still
+  keeps it in memory.
+- Four targets exited 0 without storing what they received. All four were corrected on
   2026-12-25:
   - `target-ldif` left an empty file. It now writes one file per run or fails
     ([pull request 181](https://github.com/flext-sh/flext-target-ldif/pull/181)).
-  - `target-oracle-oic` logged the field names of each record. It has no store and no
-    known consumer, so it now refuses the record and fails
-    ([pull request 196](https://github.com/flext-sh/flext-target-oracle-oic/pull/196)).
+  - `target-oracle-oic` logged the field names of each record, and `target-oracle-wms`
+    transformed the record and dropped it. They have no store and no known consumer, so
+    they now refuse the record and fail (pull requests
+    [196](https://github.com/flext-sh/flext-target-oracle-oic/pull/196) and
+    [189](https://github.com/flext-sh/flext-target-oracle-wms/pull/189)).
   - `target-oracle load` did not read its input. It now stores the records or fails
     ([pull request 208](https://github.com/flext-sh/flext-target-oracle/pull/208)); it was
     not run against a real Oracle.
@@ -156,7 +158,7 @@ nothing to start from.
 | ------------------------------------------ | ------------------: | -----: | ------------------- | ------------------- |
 | Connectors that run the SDK standard tests |                   1 |     10 | census of the tests | delivery of slice 4 |
 | Repeated records in the five-record trial  | 0; 3 before slice 1 |      0 | the regression test | delivery of slice 1 |
-| Targets that return the loaded position    |                   1 |      5 | AC-09, per target   | delivery of slice 4 |
+| Targets that return the loaded position    |                   2 |      5 | AC-09, per target   | delivery of slice 4 |
 
 The provider may resend the record at the saved position, because the comparison is
 inclusive; that one is not counted as repeated.
