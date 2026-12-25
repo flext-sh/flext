@@ -1021,9 +1021,9 @@ CLI + pytest plugin, **never imported at runtime**.
       "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
       pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
       cache"; [ADR-018](../architecture/adr/018-generator-declarations.md) owns the
-      form). `import pkg` loads nothing. The first use of a name on a facade letter
-      finds the part that owns it, imports only that part's module (and the ones
-      ADR-018 allows) and caches the answer; a name the code does not bind is an
+      form). `import pkg` loads nothing. The first use of a letter imports its module and
+      its real parts, and the package caches it (operator, 2026-12-24); a name the code
+      does not bind is an
       `AttributeError`, with no fallback.
       The generated init carries only `_LAZY_IMPORTS`, that literal `__all__` and
       `install_lazy_exports` (no eager dunder: `__version__` is a lazy entry). The lazy
@@ -1031,9 +1031,10 @@ CLI + pytest plugin, **never imported at runtime**.
       import or startup are forbidden statically and dynamically. A heavy capability is
       its own lazy entry outside any eager MRO, except in `u`, whose domain facades are
       composed by MRO within the module budget (operator, 2026-12-22).
-      *Decided, not yet active:* flext-core has no stand-in, but accessing a letter
-      still loads all its real parts through the native MRO until the engine returns
-      (epic `flext-v4rtx`). A generator test and the fresh-import gate already refuse
+      *Decided, not yet active:* the engine that read the code of the classes is still
+      in the flext-core tip, where the model metaclass and `FlextLazy` inherit from it,
+      until its removal lands (epic `flext-v4rtx`); no project facade uses it.
+      A generator test and the fresh-import gate already refuse
       the removed lazy names and any export bound at import; rule
       `ban-lazy-prediscovery` does not exist yet.
     - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
@@ -1141,7 +1142,7 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
-  a `fix:`, a generator or a fixer — applied to every
+  its fix form, a generator or a fixer — applied to every
   occurrence in every project. A manual edit is the exception of the exception, only
   for a genuinely unique case that no rule, generator or fixer can express, and the
   reason is stated in the commit. A recurring shape fixed by hand is a defect: write

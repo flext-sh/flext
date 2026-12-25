@@ -69,8 +69,8 @@ Imports in the source of the 31 members, the aggregator and five applications, o
 | `flext-plugin`        | the aggregator only             | frozen until a consumer exists: [ADR-040, operator decision 3](../../architecture/adr/040-outbound-http-capability-ownership.md#operator-decisions) |
 | `flext-observability` | the aggregator only             | retire; a real case returns over OpenTelemetry                                                                                                      |
 | `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                                    |
-| `flext-dbt-*` (four)  | nobody; no dbt model inside     | retire; a real case starts as a dbt project                                                                                                         |
-| `flext-web`           | `flext-api` and `flext-quality` | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                             |
+| `flext-dbt-*` (four)  | nobody; no dbt model, no `dbt`  | retire; a real case starts as a dbt project                                                                                                         |
+| `flext-web`           | `flext-quality`                 | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                             |
 | Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                                                        |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.

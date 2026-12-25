@@ -138,6 +138,8 @@ with a separately maintained command-line list.
 - Facades import their owned concrete subclasses or subfacades and publish them
   only through the canonical base-class namespace. Compose meaningful facades by
   MRO, not fragments with hidden sibling-state or cooperative-mixin requirements.
+  A generated domain facade is the exception: its methods import the classes of its
+  private folder, and it does not inherit them.
   Keep implementation bodies in their owners, not duplicated in facade wrappers.
 - Only the owning facade imports its implementation modules. Consumers, including
   tests, use the facade rather than private module paths. Cross-domain dependencies

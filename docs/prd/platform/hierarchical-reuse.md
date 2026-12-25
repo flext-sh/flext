@@ -78,8 +78,7 @@ everything below it, so each new layer makes every program above slower to start
 
 Measured on 2026-12-24 at the `0.12.0-dev` tips, in fresh Python 3.13 processes.
 
-New modules loaded by the first use of each letter; the budget of ADR-028 R6 is fewer
-than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
+New modules loaded by the first use of each letter, every library included:
 
 | Library      | `import` |   c |   t |   p |   m |     u |
 | ------------ | -------: | --: | --: | --: | --: | ----: |
@@ -89,12 +88,24 @@ than 100. That budget leaves Pydantic out of `m`, so `m` is shown whole here:
 | `flext-api`  |       14 | 285 | 262 | 377 | 668 | 1,076 |
 | `flext-auth` |       14 | 294 | 303 | 414 | 722 | 1,162 |
 
+The budget of ADR-028 R6 counts the modules of each FLEXT library on its own, fewer than
+200. Measured on the same day in a workspace checkout a few commits behind the tips:
+
+| First use of     | `flext-core` | `flext-cli` | `flext-infra` |
+| ---------------- | -----------: | ----------: | ------------: |
+| `flext_core.p`   |           78 |             |               |
+| `flext_core.m`   |          122 |             |               |
+| `flext_core.u`   |          148 |             |               |
+| `flext_cli.m`    |          190 |         136 |               |
+| `flext_cli.u`    |          201 |         254 |               |
+| `flext_infra.u`  |          210 |         281 |           474 |
+
 Three findings change the plan:
 
 1. **The weight is ours.** Of the 863 modules behind `u` of `flext-cli`, 453 are FLEXT
    modules, 177 are the standard library, 59 are Pydantic and its types, and 174 are
-   every other library together. Moving Typer, Jinja2 and YAML out of the path helps, and
-   cannot reach the budget alone.
+   every other library together. Moving Typer, Jinja2 and YAML out of the path does not
+   change the budget, which counts FLEXT modules only.
 2. **One part is already too heavy.** `flext_cli._utilities.json`, imported alone, loads
    367 modules, because its own imports open whole letters of `flext-core`.
 3. **One hook is written 60 times.** The function that publishes `settings` and `config`
@@ -102,11 +113,12 @@ Three findings change the plan:
 
 ## Requirements
 
-The loading form is not a choice of this document. The engine that reads the code of the
-classes on first use is the only authorized one
+The loading form is not a choice of this document. The package map with its cache is the
+only authorized one
 ([ADR-018](../../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)),
-and no other form is proposed, prototyped or kept. R-06 to R-09 are its acceptance: until
-they pass, the generator writes no facade for it.
+and no other form is proposed, prototyped or kept. Opening a letter loads its parts, so
+every module of every library imports through a lazy `__init__`, and a letter still above
+the budget has its facade divided.
 
 | ID   | Priority | Requirement                                                                                                                          | Phase |
 | ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----- |
@@ -115,7 +127,7 @@ they pass, the generator writes no facade for it.
 | R-03 | Must     | A library reads an inherited name from its own letter, never from a grandparent or a sibling                                         | MVP   |
 | R-04 | Must     | A higher package holds a lower stateful service through a port; it does not inherit it                                               | MVP   |
 | R-05 | Must     | `import <package>` loads no part of any letter                                                                                       | MVP   |
-| R-06 | Must     | The first use of a name loads its owner and what that owner uses, within the ADR-028 budget                                          | MVP   |
+| R-06 | Must     | The first use of a letter loads its parts and what they use, within the ADR-028 budget                                               | MVP   |
 | R-07 | Must     | A letter behaves as native inheritance: `super()`, `__init__`, special methods, `__init_subclass__`, `dir()`                         | MVP   |
 | R-08 | Must     | The answer does not depend on which name was used first                                                                              | MVP   |
 | R-09 | Must     | Pyrefly sees the same names as the runtime; a mistyped name is an error                                                              | MVP   |
@@ -134,7 +146,7 @@ found no second implementation, not that a review closed the question.
 | `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)        |
 | `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                |
 | `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                |
-| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client  |
+| `flext-api`                                    | cli                                     | outbound HTTP                                     | nothing found; it left `flext-web` on 2026-12-24             |
 | `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
 | `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | frozen until a consumer exists (ADR-040)                     |
 | `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
@@ -186,7 +198,7 @@ leaves the library.
 | AC-03 | R-04        | No service class lists a stateful service of another package among its bases                                          |
 | AC-04 | R-05        | A fresh process shows no letter part in `sys.modules` after `import <package>`                                        |
 | AC-05 | R-06        | A fresh process stays under the ADR-028 budget for each letter and for one real command, and the count only goes down |
-| AC-06 | R-07        | With a part not loaded yet, a test **calls** `super()`, `__init__`, `len()`, an instance and `__init_subclass__`      |
+| AC-06 | R-07        | A test **calls** `super()`, `__init__`, `len()`, an instance and `__init_subclass__` on a letter                      |
 | AC-07 | R-08        | The same names read in two different orders, parent first and child first, give the same objects                      |
 | AC-08 | R-09        | `reveal_type` names the real class, and an invented name fails Pyrefly                                                |
 | AC-09 | R-10        | Each part imported alone loads only the owners its source names                                                       |
@@ -197,8 +209,9 @@ leaves the library.
 
 | Metric                                  |  Today | Target | Measurement method                      | Review point        |
 | --------------------------------------- | -----: | -----: | --------------------------------------- | ------------------- |
-| Modules behind `u` of `flext-cli`       |    863 |  < 100 | `sys.modules` in a fresh process        | delivery of slice 3 |
-| Modules of `flext_cli._utilities.json`  |    367 |  < 100 | same                                    | delivery of slice 2 |
+| Own modules behind `u` of `flext-cli`   |    254 |  < 200 | `sys.modules` in a fresh process        | delivery of slice 3 |
+| `flext-core` modules behind that `u`    |    201 |  < 200 | same                                    | delivery of slice 3 |
+| `flext-core` modules behind that part   |    144 |  falls | same                                    | delivery of slice 2 |
 | Copies of the settings and config hook  |     60 |      0 | syntax tree of `_config`, `_settings`   | delivery of slice 4 |
 | Lines of the hook in the members        |    789 | <= 120 | same                                    | delivery of slice 4 |
 
@@ -229,20 +242,20 @@ One slice completes its cycle in every affected repository before the next start
 | ----- | ---------------------------------------------------------------------------------------------- | ------------ | ---------------------- |
 | 1     | The edge check in the generator; the inverted `u` of `flext-tap-oracle-oic` corrected          | R-02, R-03   | none                   |
 | 2     | Parts of `flext-core`, then of `flext-cli`, import only the owners they use                    | R-10         | slice 1                |
-| 3     | The engine of [ADR-018](../../architecture/adr/018-generator-declarations.md), in `flext-core` | R-05 to R-09 | slice 2                |
+| 3     | Facades of `flext-core`, then of `flext-cli`, divided until each letter fits the budget        | R-05 to R-09 | slice 2                |
 | 4     | The inherited hook, then its 60 readers                                                        | R-11         | the decision below     |
 | 5     | Each row of "rebuilds today", from the lowest library up                                       | R-01, R-04   | slice 1                |
 | 6     | Retirement of what has no consumer                                                             | R-12         | the census of that day |
 
-Slice 2 comes before slice 3: with the engine, any name would still open 341 or more
-modules of `flext-core`.
+Slice 2 comes before slice 3: while a part opens whole letters, dividing a facade does
+not reduce what it loads.
 
 ## Assumptions and risks
 
 | Assumption or risk                                 | Validation or response                                                                                            |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. An engine passed the first test and failed the second                         |
-| The value is cached on the class that owns the map | Reproduced with a shared map: the answer then depends on the order of use. AC-07 proves the engine does not do it |
+| Comparing the owner of each name is taken as proof | It is not: AC-06 calls the methods. The retired engine passed the first test and failed the second                |
+| The value is cached on the class that owns the map | Reproduced with a shared map: the answer then depends on the order of use. AC-07 must prove it does not happen    |
 | A migration changes names that consumers read      | The generator rewrites callers in the same delivery; no alias stays                                               |
 | The table measures five of the 31 members          | Repeat it for all of them in slice 1                                                                              |
 

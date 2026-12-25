@@ -59,9 +59,9 @@ no logic.
    and `flext-core`.
 3. You never import `flext_cli` to use what `flext_auth.u` already inherits.
 
-Today step 2 loads the parts of every layer. The engine of
-[ADR-018](adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
-will load only what is used; its acceptance is in the
+Step 2 loads the parts of the letter
+([ADR-018](adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)),
+so facades are divided until each letter fits its module budget; the measures are in the
 [hierarchical reuse PRD](../prd/platform/hierarchical-reuse.md).
 
 ## Add something: where it goes

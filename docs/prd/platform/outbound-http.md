@@ -48,7 +48,8 @@ declared setting.
 
 ## Non-goals
 
-Retry, circuit breaker, response cache, HTTP/3, GraphQL, WebSocket, runtime OpenAPI
+Retry, circuit breaker, response cache, HTTP/3, GraphQL, WebSocket, streaming, request
+hooks, metrics inside the client, ready-made clients per vendor, runtime OpenAPI
 discovery and a generic paginator. Only the OIC lineage paginates, by offset, so its loop
 has one owner: `flext-oracle-oic`. gRPC and plugin operations have no caller outside
 their packages.
@@ -221,12 +222,19 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Assumptions and risks
 
-| Item                                                              | Response                                                                                   |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| The library and the tap ask OIC for a token in two different ways | The issuer documents `scope` and no `audience`: keep the library's, after one real request |
-| A consumer set `verify_ssl=False` while the setting had no effect | Read each value before the upgrade; the setting now disables verification                  |
-| An older consumer lock cannot import the current `flext-api`      | Move that lock first; the failure exists on the tip, without this change                   |
-| The asynchronous port has the same shape as the synchronous one   | One contract test runs both clients against the same loopback server                       |
+| Item                                                                                                                                 | Response                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: keep the library's, after one real request                                             |
+| A consumer set `verify_ssl=False` while the setting had no effect                                                                    | Read each value before the upgrade; the setting now disables verification                                                              |
+| An older consumer lock cannot import the current `flext-api`                                                                         | Move that lock first; the failure exists on the tip, without this change                                                               |
+| The asynchronous port has the same shape as the synchronous one                                                                      | One contract test runs both clients against the same loopback server                                                                   |
+| `httpx` up to 0.29.0 has no bound on decompression ([CVE-2026-142228](https://security-tracker.debian.org/tracker/CVE-2026-142228))  | Seven locks still carry it, through a `flext-api` older than slice 1. `make upg` in each removes it; there is no fixed `httpx`         |
+| `httpx2` before 2.18.0 buffers a line without limit ([CVE-2026-142020](https://security-tracker.debian.org/tracker/CVE-2026-142020)) | Every lock has 2.18.0 or later, and the client never reads by line. The declared floor, 2.16.0, still admits it: raise it with slice 7 |
+| The client keeps the whole body in memory                                                                                            | No consumer reads an untrusted or large body today; a declared limit enters with the first that does                                   |
+
+The seven locks are `flext-auth`, `flext-dbt-oracle-wms`, `flext-tap-oracle-oic`,
+`flext-tap-oracle-wms`, `flext-target-oracle-oic`, `flext-target-oracle-wms` and the
+workspace.
 
 ## Open decisions
 

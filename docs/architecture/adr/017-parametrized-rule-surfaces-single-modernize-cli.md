@@ -8,6 +8,12 @@
 > **Amended by ADR-018** (generator declarations): its filename-to-letter tables, closed
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
+>
+> **Note (2026-12-23):** flext-infra removed the ast-grep engine on 2026-12-20. Where this
+> record assigns ast-grep a role, its rewrite role moved to Rope and the text rules; the
+> detection still missing is listed in
+> [ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+
 <!-- TOC START -->
 
 - [ADR-028 Supersession](#adr-028-supersession)

@@ -66,12 +66,14 @@ package route`
 without saying who must publish what.
 
 Anchor case, reported by a consumer's integration session on 2026-12-24 (the failure
-was not reproduced at this revision): a consumer imports
+was not reproduced at this revision; the HTTP half was closed the same day by P-05, in
+[flext-api #271](https://github.com/flext-sh/flext-api/pull/271)): a consumer imports
 `flext_api.services.FlextApiClient` in three modules,
 `flext_api.services.FlextApiAsyncClient` in one, and
 `flext_infra.workspace.FlextInfraWorkspaceDetector` in the tests. Reading the code:
 
-- the `flext_api` root publishes neither of the two clients; they exist only in
+- at the revision read, the `flext_api` root published neither of the two clients; they
+  existed only in
   [`flext_api.services`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/__init__.py);
 - the `FlextApi` facade covers synchronous HTTP, and one module of the same consumer
   already uses it;
@@ -100,8 +102,8 @@ pair, because the root offers no contract.
 
 - Owner, placement and mechanism of each capability: they belong to the hierarchical
   reuse PRD.
-- The lazy loading form (engine or per-domain namespace): decision 1 of the
-  hierarchical reuse PRD.
+- The lazy loading form: decided in
+  [ADR-018](../../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22).
 - Publishing every class of every subpackage at the root: ADR-028, Decision 10, item 1,
   forbids lifting descendant exports; the root publishes what the owner declares.
 - An exception list, a hand-written route or a compatibility alias (ADR-028 D21).
@@ -233,19 +235,19 @@ the evidence, the evidence wins.
 | Topic                           | What the studies said                  | Evidence                                                                                         | Decision                                     |
 | ------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------- |
 | ADR numbers                     | Four different decisions numbered 040  | ADR-040 is the HTTP one, accepted (flext #1000); ADR-041 is the operation transports one         | No new number here                           |
-| `flext-api` without `flext-web` | One study gave the switch as done      | The tip still depends on `flext-web` (`flext-api/pyproject.toml:25`)                             | Pending; hierarchical reuse PRD, slice 5     |
+| `flext-api` without `flext-web` | One study gave the switch as done      | Done later the same day, in [flext-api #270](https://github.com/flext-sh/flext-api/pull/270)     | Closed                                       |
 | gRPC and plugin                 | "Archive" and "freeze"                 | Capability retirement PRD: census on the day and approval per library                            | Owner: that PRD                              |
 | `make gen`                      | "Retired" (12-19) and "public" (12-22) | Note of 2026-12-22 at the top of ADR-028                                                         | Public                                       |
 | `flext-infra` size              | 212,730 and 293,464 lines              | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                                   | Different methods; each census cites its own |
 | Copied code                     | "Almost none" and "60 copies"          | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities        |
-| Lazy form                       | "Only the ADR-018 engine"              | The hierarchical reuse PRD measures a second form and leaves the choice to the operator          | Outside this PRD; decision 1 there           |
+| Lazy form                       | "Only the ADR-018 engine"              | The operator retired the engine on 2026-12-24                                                    | Package map with cache (ADR-018)             |
 | `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the governance catalog                                 | Fix whoever cites it (question 4)            |
 
 ## Open questions for the operator
 
-1. **Asynchronous HTTP at the root.** A class declared in a root module (b), a port in
-   `p.Api` (c), or both? Recommendation: both; the port lets the consumer delete its
-   local protocol and the class is its factory.
+1. **Asynchronous HTTP at the root.** Closed: both forms, in
+   [flext-api #271](https://github.com/flext-sh/flext-api/pull/271). The port lets the
+   consumer delete its local protocol and the class is its factory.
 2. **"Nearest public package" branch.** Does it stay accepted as a consumer route from
    outside the owning package (current text of ADR-028, Decision 10, item 1), or does it
    become diagnosis only? The answer changes ADR-028; this PRD does not change it alone.

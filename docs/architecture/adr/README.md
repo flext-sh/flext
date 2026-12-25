@@ -58,7 +58,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-005: Config, settings, constants, templates, and schemas SSOT](005-config-settings-constants-templates-schemas-ssot.md)
   — **CURRENT IMPLEMENTATION** (§§1–5); **ACCEPTED TARGET** (§6 enforcement migration)
 - [ADR-006: Thin Domain Drivers over flext-meltano Bases + Action Libraries](006-thin-domain-drivers-over-meltano-bases.md)
-  — **ACCEPTED TARGET** (pilot realized; rollout in progress)
+  — **ACCEPTED TARGET** (pilot realized; rollout in progress; the amendment of 2026-12-24
+  on the position that a target returns is **PROPOSED**)
 - [ADR-007: Performance optimization of worktree transactions and mutating CLI commands](007-worktree-transaction-performance.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-008: Neutral consumer boundaries for docs, Office bytes, and artifact metadata](008-neutral-consumer-boundaries.md)
@@ -113,7 +114,7 @@ candidate; acceptance never proves fleet stability.
   bead `flext-0shvv`)
 - [ADR-026: Engine Federation — Unified Loop and Parametrized Rule Registry](026-engine-federation-unified-loop-kernel.md)
   — **PROPOSED** (campaign D1–D7, 2026-10-13; orchestration, registry, extraction and
-  retirement proposals, not implementation receipts; preserves ast-grep mechanical fixes,
+  retirement proposals, not implementation receipts; preserves declarative mechanical fixes,
   Rope semantic refactors and LSP validation under current law; constrained by ADR-028
   Decision 17's rope-only interpreter amendment, 2026-10-28: the registry may not route
   FLEXT-authored Python through any parser but rope; proposed supersession and
