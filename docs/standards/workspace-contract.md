@@ -288,6 +288,14 @@ Enforcement: the lint-config freeze gate digests this SSOT and fails on any drif
 from the catalog. Restoring, regenerating, or correcting the projection to match the
 catalog is not a rule change; altering the catalog without the operator is.
 
+**Authorization of 2026-12-25 (operator).** Key: `lint.flake8-tidy-imports.banned-api` in
+`flext-infra/src/flext_infra/config/tooling.yaml`. Old value: `argparse`, `click`,
+`rich`, `tabulate`, `typer`. New value: these five plus each name that the
+[ledger of the retired rules](../prd/infra/infra-least-code.md#requirements) assigns to
+the key. Reason: laws that lost their rule on 2026-12-20. Terms: the ledger lands first;
+then one library at a time, with its repair in the same change, starting in the
+outermost projects. It covers no other key.
+
 **Exceptions are axioms or they do not exist** (operator orders 2026-11-02, tracker
 keys `operator-order-2026-11-02-exceptions-martial-law` and
 `operator-order-2026-11-02-exceptions-axioms-only`, translated from Portuguese:
