@@ -194,6 +194,10 @@ coverage.
    coverage reconciliation on the Bead and pull request.
 5. Never prune to make CI green, and never remove connectivity, security, or regression
    coverage without an equal or stronger replacement.
+6. The codemod retires a test only under the proof of
+   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+   A site it refuses comes here: rewrite the scenario or delete the test under the
+   two steps above that allow each. No refused site stays in the tree.
 
 ### 4.2 Implementation-detail protocol
 
