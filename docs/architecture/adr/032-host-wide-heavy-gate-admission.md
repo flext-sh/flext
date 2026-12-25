@@ -141,25 +141,30 @@ busy all day.
 9. **Load and host pressure.** A queued verb above the load limit does not
    refuse: it waits in the queue, measures the load, polls with a message naming
    the load, the limit and the holders, and proceeds when the load drops or the
-   batch start rule below applies. The load is read directly from the kernel. The limit
-   is `load_per_cpu_ceiling`, 2.0 per host CPU. Light work continues while a
-   heavy verb waits.
-   - The pressure level is produced by the host-budget owner, not measured again
-     by `flext-infra`. That owner publishes an atomic JSON snapshot
+   batch start rule below applies. The load is the kernel's own pressure, the
+   percentage of the last ten seconds in which some task waited for a resource
+   (`some avg10`). The host is above the load limit when either value is above its
+   ceiling: `cpu_pressure_ceiling`, 40, for `/proc/pressure/cpu`, or
+   `io_pressure_ceiling`, 30, for `/proc/pressure/io`. A kernel that does not
+   publish these files fails loud: an unreadable measure is never taken for an idle
+   host. Light work continues while a heavy verb waits.
+   - Memory has its own limit, carried by the pressure level. That level is produced
+     by the host-budget owner, not measured again by `flext-infra`. The owner
+     publishes an atomic JSON snapshot
      `{"level", "observed_at", "valid_seconds"}` at the path declared in
      `make.admission.pressure_file` under the state home;
      `FLEXT_GATE_ADMISSION_PRESSURE_FILE` overrides it.
    - A missing or expired snapshot never blocks by itself and logs one WARNING
      per snapshot, without an exception traceback. A malformed snapshot fails loud
      and names its path.
-   - High and critical pressure hold batch work, except as the next point says. The
+   - High and critical pressure levels hold batch work, except as the next point says. The
      host-budget owner's critical-pressure spawn block applies before the queue is
      reached.
    - The first batch ticket, once it has waited `overdue_seconds` (900 s), starts
-     between two commits even above the load limit and under high pressure. While a run
+     between two commits even above the load limit and at the high level. While a run
      holds a slot it reserves the next gap, and the commit after that one waits for
      it. It reserves only in every other `overdue_seconds` period, so commits are
-     never held for good. Critical pressure still holds it, and so does a load
+     never held for good. The critical level still holds it, and so does a load
      above the limit without a current snapshot.
    - Above the load limit, the first eligible batch ticket can start if no batch run
      is admitted and the snapshot reports `normal` with an age between zero and
@@ -318,7 +323,8 @@ busy all day.
 | Heavy routes                   | admit in process before work                    | `flext-infra` (`u.Infra` gate admission)     | no wrapper and no consumer queue                   |
 | Generated Make and commit hook | no `timeout` prefix; class marker and pool size | `flext-infra` templates and `make.admission` | public verbs ([ADR-037](037-single-check-gate.md)) |
 | Process runtime                | lock-free signal handlers                       | `flext-cli`                                  | route budgets                                      |
-| Host pressure                  | read from a published snapshot                  | the host-budget owner                        | `flext-infra` does not measure it                  |
+| Host memory pressure           | read from a published snapshot                  | the host-budget owner                        | `flext-infra` does not measure it                  |
+| Host CPU and disk pressure     | read from the kernel when a waiter can start    | `flext-infra` (`execution_budget`)           | the memory limit                                   |
 
 ## Consequences
 
@@ -339,8 +345,8 @@ busy all day.
   repeat behavior.
 - `flext-infra/tests/unit/codemod/test_mod_selection_preflight.py` and
   `tests/unit/check/gate_acceptance_tests.py`: preflight and phase stop.
-- A test of the load rule enables admission, puts the load above the limit and
-  sees the verb poll and proceed once the load drops.
+- A test of the load rule enables admission, puts CPU or disk pressure above its
+  ceiling and sees the verb poll and proceed once the pressure drops.
 
 ## State of implementation
 
@@ -360,7 +366,7 @@ table.
 | 13            | Direction: only the CI changed-path filter exists (`docs_only_globs`); the hook has none, no `c.Infra` suffix constant exists, and no public `docs` verb exists (`PUBLIC_VERBS`; [ADR-037](037-single-check-gate.md) lists none)                  | `templates/project/base/.github/workflows/ci.yml.j2`                                          |
 | 14            | Implemented                                                                                                                                                                                                                                       | `config/infra.yaml`, `_utilities/gate_admission.py`                                           |
 | 15            | Phase order implemented; preflight implemented in part (toolchain, repeat limit, `mod` selection)                                                                                                                                                 | flext-infra #2426, `check/workspace_check.py`                                                 |
-| 16            | Implemented. [ADR-029](029-always-working-one-complete-cycle.md) still states a load average of 20 and two workers for `tests-full`; items 9 and 16, later dated, govern                                                                          | flext-infra #3054, `config/codegen.yaml`                                                      |
+| 16            | Implemented                                                                                                                                                                                                                                       | flext-infra #3054, `config/codegen.yaml`                                                      |
 | 17            | Implemented, not re-checked                                                                                                                                                                                                                       | flext-cli #550                                                                                |
 | 18            | Consumer side not checked                                                                                                                                                                                                                         | none                                                                                          |
 | 19            | Implemented                                                                                                                                                                                                                                       | flext-infra #3248, `services/run_platform.py`                                                 |
@@ -394,3 +400,4 @@ table.
 | 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                            |
 | 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33   |
 | 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34   |
+| 2026-12-25 | CPU (40%) and disk (30%) pressure replace the load per CPU; the memory limit is unchanged                                            | Decision 9        | 2026-12-25, flext-giyik      |
