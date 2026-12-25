@@ -153,8 +153,8 @@ The order rises through the layers, so no consumer waits for a parent that is no
 
 | Slice | Owner              | Delivers                                                                 | State                                                                                                             |
 | ----- | ------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 1     | `flext-core`       | selection, invocation, scope default                                     | invocation merged in [#928](https://github.com/flext-sh/flext-core/pull/928); the rest in delivery                |
-| 2     | `flext-cli`        | one route per operation, with wrapper                                    | single entry merged in [#593](https://github.com/flext-sh/flext-cli/pull/593); the rest follows slice 1           |
+| 1     | `flext-core`       | selection, invocation, scope default                                     | invocation merged in [#928](https://github.com/flext-sh/flext-core/pull/928); the rest is not integrated          |
+| 2     | `flext-cli`        | one route per operation, with wrapper                                    | single entry merged in [#593](https://github.com/flext-sh/flext-cli/pull/593); the rest is not integrated         |
 | 3     | `flext-auth`       | codes on failures                                                        | not integrated                                                                                                    |
 | 4     | `flext-web`        | the application; repair of `/openapi.json`, broken for every application | not integrated                                                                                                    |
 | 5     | first consumer     | route builder deleted; what only reads is marked as a query              | not integrated                                                                                                    |
