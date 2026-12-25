@@ -838,22 +838,20 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        fact. The result lives for that run only, as R1 requires. The order forbids
        the unnecessary repeat: a proof of current state that another law requires
        before or after an effect is still read.
-     - **Import weight (R6, operator decision 2026-12-10; amended 2026-12-22).**
-       `import pkg` loads nothing; touching a letter loads no part, and the first use
-       of a name loads only the part that owns it and the ones the acceptance of
-       [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
-       allows (ADR-018 owns the form; not yet active, epic
-       `flext-v4rtx`). The existing fresh-import gate checks the package import
-       alone: it refuses an export bound at import and holds the import to a typed
-       module budget declared in configuration, which is still higher than the one
-       decided below. It does not yet measure a letter or an entry point. Rule
-       `ban-lazy-prediscovery`, decided and not yet written, deletes pre-discovery
+     - **Import weight (R6, operator decisions 2026-12-10, 2026-12-22 and
+       2026-12-24).** `import pkg` loads nothing; touching a letter loads its
+       real parts, once, through the package map
+       ([ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
+       owns the form). The fresh-import gate refuses an export bound at import and
+       holds each measured import to a typed module budget declared in configuration.
+       Rule `ban-lazy-prediscovery`, decided and not yet written, deletes pre-discovery
        ([ADR-018 no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)).
        No new verb.
-       *Amended 2026-12-22 (operator).* The budget is fewer than 100 new modules,
-       standard library included, for the package, for each letter and for each
-       entry point, measured in a fresh process. `m` owns Pydantic, so Pydantic's
-       own modules do not count there; `import u` never loads Pydantic. `pytest` is
+       The budget is fewer than 200 new modules of each FLEXT library (operator,
+       2026-12-24), for the package, for each letter and for each entry point,
+       measured in a fresh process. Each library in the chain is counted on its own;
+       the standard library and external libraries do not count. A project above it receives no commit
+       until its facades are redone and fit the budget. `m` owns Pydantic; `import u` never loads it. `pytest` is
        loaded by `tests` and never by `src`: only a project's `tests/`,
        `flext-tests` and the plugin pytest itself opens import it. The gate runs at
        the commit stage, which CI repeats. An excess is repaired by the flext-infra
@@ -1431,12 +1429,13 @@ that finds it in conflict with another text corrects the other text.
 *Why (2026-12-22).* Dynamic lazy import was lost because its parts were removed one
 at a time and no commit refused it: the engine left flext-core on 2026-12-10, and
 the import form was judged only at the push stage. That engine was not
-the stand-ins: it resolved each name at its first use, with a cache. It returns as it
-worked; no other engine is designed. The operator
+the stand-ins: it resolved each name at its first use, with a cache. The operator
 ordered its return on 2026-12-22 (`operator-order-2026-12-22-dynamic-lazy-restored`:
 "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
 pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
-cache"). [ADR-018](018-generator-declarations.md) owns the form. A first census
+cache"). On 2026-12-24 the operator retired that engine and
+kept only the package map with its cache.
+[ADR-018](018-generator-declarations.md) owns the form. A first census
 on 2026-12-22, made with the rule still in draft, counted 5,915 imports outside the
 canonical form in 32 projects.
 
@@ -1465,7 +1464,7 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declarative catalog `Infra.codegen.ast_grep`, rendered in memory by the `make mod` cascade (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                         |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (narrowed 2026-12-22); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                               | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (in force whole since 2026-12-24); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                               | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
 | [21 — absolute codemod law](#decision-21)                          | Root `AGENTS.md`, Conventions and Patterns — absolute codemod law; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [engine guide](../../guides/engine.md)                                                                                                                                                                                               | Import-form rule and its gate: `flext-c8mf3`; commit-stage gates: `flext-sfy14.1`                                                                                                                                                                                                                                                                       |
 | [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |

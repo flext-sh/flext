@@ -100,8 +100,8 @@ pair, because the root offers no contract.
 
 - Owner, placement and mechanism of each capability: they belong to the hierarchical
   reuse PRD.
-- The lazy loading form (engine or per-domain namespace): decision 1 of the
-  hierarchical reuse PRD.
+- The lazy loading form: decided in
+  [ADR-018](../../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22).
 - Publishing every class of every subpackage at the root: ADR-028, Decision 10, item 1,
   forbids lifting descendant exports; the root publishes what the owner declares.
 - An exception list, a hand-written route or a compatibility alias (ADR-028 D21).
@@ -238,7 +238,7 @@ the evidence, the evidence wins.
 | `make gen`                      | "Retired" (12-19) and "public" (12-22) | Note of 2026-12-22 at the top of ADR-028                                                         | Public                                       |
 | `flext-infra` size              | 212,730 and 293,464 lines              | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                                   | Different methods; each census cites its own |
 | Copied code                     | "Almost none" and "60 copies"          | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities        |
-| Lazy form                       | "Only the ADR-018 engine"              | The hierarchical reuse PRD measures a second form and leaves the choice to the operator          | Outside this PRD; decision 1 there           |
+| Lazy form                       | "Only the ADR-018 engine"              | The operator retired the engine on 2026-12-24                                                    | Package map with cache (ADR-018)             |
 | `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the governance catalog                                 | Fix whoever cites it (question 4)            |
 
 ## Open questions for the operator

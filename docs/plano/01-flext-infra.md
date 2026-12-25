@@ -27,14 +27,16 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   measured cases and never slow-mark a module with a real red (`flext-btkf2`).
 - `flext-sfy14` (P0, bug) - Lazy import campaign for flext-core, flext-cli, flext-infra,
   flext-tests and the host runner (operator, 2026-12-22). Measured at the tip on
-  2026-12-22: `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, against a
-  budget of fewer than 100. Measured on 2026-12-23 with core, cli and infra at their tips:
+  2026-12-22: `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, every library
+  included. The budget is fewer than 200 of each FLEXT library: on 2026-12-24
+  `flext_infra.u` loads 474 of its own, 281 of flext-cli and 210 of flext-core. Measured on 2026-12-23 with core, cli and infra at their tips:
   the host runner's `--help` loads 3,875 modules and takes 11 s of CPU. Order: (1) the
-  codemod no longer stops on the host runner (`flext-qq72t`); (2) the engine of
+  codemod no longer stops on the host runner (`flext-qq72t`); (2) the retired
+  engine leaves flext-core (`flext-sfy14.19`) and its generator leaves flext-infra
+  (`flext-sfy14.26`), as
   [ADR-018](../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
-  passes its acceptance (`flext-sfy14.19`) and the generator writes the facades for it
-  (`flext-sfy14.10`); (3) flext-core, flext-cli and flext-infra receive facades and
-  strict imports in one change each, the import gate with flext-infra
+  states; (3) flext-core, flext-cli and flext-infra receive divided facades
+  and strict imports in one change each, the import gate with flext-infra
   (`flext-sfy14.20`); (4) the host runner loads each service on use; (5) every other
   project.
   Changing only the import form makes a facade heavier (`flext_cli.u`: 1,030 to 1,888

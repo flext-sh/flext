@@ -111,8 +111,7 @@ has already passed its runtime and native validation gates.
    direction and use explicit protocol injection where a runtime back-import
    would otherwise create a cycle.
    The operator's 2026-10-29 clarification limits lazy dispatch to generated
-   `__init__.py` exports. Since 2026-12-22 (operator) the generated form of a facade
-   letter in `src/` also resolves on use, as
+   `__init__.py` exports, as
    [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22) states.
    Consumers import the public namespace statically at module
    scope; method-local, deferred or ad hoc dynamic imports cannot repair a cycle.
