@@ -11,6 +11,7 @@
 - [Consequences](#consequences)
 - [Realized mechanism — Declarative tap (flext-tap-ldap pilot, 2026-07-17)](#realized-mechanism-declarative-tap-flext-tap-ldap-pilot-2026-07-17)
 - [Amendment (2026-12-25): a target returns the position it loaded](#amendment-2026-12-25-a-target-returns-the-position-it-loaded)
+- [Amendment (2026-12-25): the base honors state and one declaration certifies a connector](#amendment-2026-12-25-the-base-honors-state-and-one-declaration-certifies-a-connector)
 - [Evidence](#evidence)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -359,6 +360,36 @@ this base it would also move the position past that record, and no later run wou
 it. So a driver stores its records, or fails, before its lock takes the new base. On
 2026-12-25 `flext-target-ldif` and `flext-target-oracle-oic` do not: the first leaves an
 empty file, the second only logs the names of the fields.
+
+## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25. Rule 1 is active in
+`flext-meltano`; rule 2 is not active in any connector yet. Requirements and acceptance
+are R-01 and R-04 of the [connector driver PRD](../../prd/data/connector-drivers.md).
+
+**Context.** The base ignored the saved position, so every incremental run sent all the
+records again. No test noticed it, because no connector runs the standard tests of the
+SDK and each package only tests its own parts.
+
+**Decision.**
+
+1. The declarative tap base honors state: it leaves out only the records that surely
+   precede the saved position. A driver declares its replication key and never reads or
+   writes state.
+2. Every tap and target runs the standard tests of `singer_sdk` through one shared
+   declaration, plus one incremental case: run, save the state, run again.
+
+**Options.**
+
+| Option                                          | Why it is rejected                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------- |
+| Compare every replication key, text included    | Text has no sure order; a wrong comparison loses a record        |
+| Each package calls the SDK tests by itself      | Ten copies of one configuration, and only the base may import it |
+| Keep the tests of each package as they are      | They passed while the repeated records were sent                 |
+
+**Consequence.** A record whose key has no sure order is sent again in each run; that is
+safe for a target that stores by key. A connector that fails a standard test is
+corrected at its owner.
 
 ## Evidence
 
