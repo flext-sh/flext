@@ -263,8 +263,9 @@ calls that reference undefined models.
 - Reuse `t` aliases, `p` protocols, and `m` presets at their intended boundaries.
 - Read configurable facts from the same typed SSOT production consumes. Never
   assert today's configured values in a test or executable document.
-- Keep declaration layers free of business behavior and inject service
-  dependencies explicitly at the API composition root.
+- Keep declaration layers free of business behavior. The owning service declares its
+  ports and selects their implementations
+  ([ADR-019 Decision 2](architecture/adr/019-service-contract-ports-operations.md#decision)).
 - Remove superseded definitions and examples instead of preserving a parallel
   compatibility surface.
 

@@ -2,7 +2,6 @@
 
 <!-- TOC START -->
 
-- [Status](#status)
 - [Context (measured 2026-12-24)](#context-measured-2026-12-24)
 - [Decision](#decision)
 - [Reuse in the HTTP lineage](#reuse-in-the-http-lineage)
@@ -14,13 +13,11 @@
 
 <!-- TOC END -->
 
-## Status
-
-**ACCEPTED**, 2026-12-24, by the operator, items 1 to 12.
-
+- **Status:** ACCEPTED, 2026-12-24, by the operator, items 1 to 12
+- **Date:** 2026-12-24
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
-- **PRD:** [outbound HTTP](../../plans/2026-12-24-outbound-http/plan.md), a slice of
-  [hierarchical reuse](../../plans/2026-12-24-hierarchical-reuse/plan.md).
+- **PRD:** [outbound HTTP](../../prd/platform/outbound-http.md), a slice of
+  [hierarchical reuse](../../prd/platform/hierarchical-reuse.md).
 - **Relates to:** [ADR-019](019-service-contract-ports-operations.md) (ports and
   composition), [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md)
   (library names stay inside the facades), [ADR-018](018-generator-declarations.md)
@@ -85,14 +82,14 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     on `flext-web` is removed, with the FastAPI and Uvicorn installation it brings. No
     module of `flext-api` reads a `Web` name.
 12. **A capability is implemented once, at the lowest package that owns it.** Every
-    package above reuses it, as the [PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#which-mechanism-carries-what)
+    package above reuses it, as the [PRD](../../prd/platform/hierarchical-reuse.md#which-mechanism-carries-what)
     says.
     A second implementation above the owner is a defect, not a specialization.
 
 ## Reuse in the HTTP lineage
 
 The layers, the mechanism that carries each kind of reuse and the way a letter loads
-belong to the [hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md)
+belong to the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md)
 and to [ADR-018](018-generator-declarations.md). This record adds what is specific to
 HTTP. The declarations already rise by MRO; these services are still copied above their
 owner:
@@ -156,18 +153,19 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status                                                                          | Durable evidence                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api`; candidates in `flext-auth`, `flext-grpc`, `flext-plugin` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
-| 11            | Direction                                                                       | a prototype passes 79 of 81 tests; the other two assert the removed base, and the four packages above pass unchanged |
-| 12            | Direction                                                                       | the gap table above; no service migrated                                                                             |
-| Consumers     | Direction                                                                       | none migrated; order in the requirements                                                                             |
+| Decision item | Status                                                                             | Durable evidence                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`               | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
+| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
+| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
+| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
 
 ## Operator decisions
 
 The operator approved the recommendations on 2026-12-24:
 
 1. `settings.Api.max_retries`, `log_requests`, `log_responses` and `headers` have no
-   effect and are deleted, with their readers named in the change.
+   effect and are deleted, with their readers named in the change. Done in
+   [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.

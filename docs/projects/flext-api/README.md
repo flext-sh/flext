@@ -16,7 +16,7 @@
 FLEXT API is the outbound HTTP owner of the FLEXT platform: a typed client facade with
 `r[T]` result contracts and Pydantic-validated settings. It serves no request; inbound
 HTTP belongs to `flext-web`
-([ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), proposed).
+([ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), accepted).
 
 ## Status & health
 
@@ -41,7 +41,7 @@ HTTP belongs to `flext-web`
 ```bash
 cd flext-api
 make setup
-ai-hub run -- make check
+make check
 ```
 
 Programmatic use via the public facade:
@@ -49,7 +49,9 @@ Programmatic use via the public facade:
 ```python
 from flext_api import FlextApi
 
-with FlextApi(settings_overrides={"Api": {"base_url": "https://api.example.com"}}) as client:
+with FlextApi(
+    settings_overrides={"Api": {"base_url": "https://api.example.com"}}
+) as client:
     result = client.get("/users").map(lambda response: response.status_code)
 ```
 

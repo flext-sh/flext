@@ -19,7 +19,6 @@ from examples import (
     FlextRootCompleteWorkflowExample,
 )
 from flext_cli import cli
-from flext_ldif import FlextLdif
 from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
 from tests import c, m, p, tm, u
 from tests.infra import TestsFlextRootTypes
@@ -238,9 +237,11 @@ class TestsFlextRootExamplesRuntime:
             tm.that(result.error, eq="Unknown stage: missing")
 
         @staticmethod
-        def test_acl_pipeline_grants_matching_read_permission() -> None:
+        def test_acl_pipeline_grants_matching_read_permission(
+            ldif_client: p.Ldif.LdifClient,
+        ) -> None:
             """A real ACL granting read to anyone evaluates as granted."""
-            processor = FlextRootAclProcessingExample(service=FlextLdif())
+            processor = FlextRootAclProcessingExample(service=ldif_client)
             entry = m.Ldif.Entry(
                 domain_events=[],
                 dn=m.Ldif.DN(value="cn=sample,dc=example"),
@@ -270,9 +271,11 @@ class TestsFlextRootExamplesRuntime:
             tm.ok(evaluation.granted)
 
         @staticmethod
-        def test_acl_pipeline_denies_without_acl_attributes() -> None:
+        def test_acl_pipeline_denies_without_acl_attributes(
+            ldif_client: p.Ldif.LdifClient,
+        ) -> None:
             """An entry without ACL attributes denies a read requirement."""
-            processor = FlextRootAclProcessingExample(service=FlextLdif())
+            processor = FlextRootAclProcessingExample(service=ldif_client)
             entry = m.Ldif.Entry(
                 domain_events=[],
                 dn=m.Ldif.DN(value="cn=plain,dc=example"),

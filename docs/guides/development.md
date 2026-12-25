@@ -24,7 +24,7 @@ Discover and prepare the declared command surface before changing code:
 
 ```bash
 make setup
-ai-hub run -- make help
+make help
 ```
 
 Use only verbs printed by `make help`. Do not add undeclared project, file,
@@ -53,8 +53,9 @@ retains and uses Testmon; a direct test-runner invocation is invalid evidence.
   Use canonical Pydantic presets and typed ports, not model-local algorithms.
 - Search and reuse domain-owned public helpers first. SSOT, YAGNI, DRY, and SOLID
   prohibit speculative abstractions and parallel/divergent implementations.
-- Declare `p` ports on the owning service, which selects their implementations; keep Clean Architecture dependencies
-  inward and config/settings at layer zero, with no runtime import of build tooling.
+- Declare `p` ports on the owning service, which selects their implementations;
+  keep Clean Architecture dependencies inward and config/settings at layer zero,
+  with no runtime import of build tooling.
 - Tests use public facades, `tm`, the unified `conftest.py`, and typed shared fixtures.
 - Mocks, fakes, stubs, patching, private construction, duplicated setup, and hardcoded
   project-owned values are prohibited.

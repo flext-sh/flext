@@ -21,12 +21,17 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-11-26), amended 2026-12-10; implementation
+  pending
+- **Date:** 2026-11-26
+- **Relates to:** ADR-003, ADR-024, ADR-030, ADR-037
+
 ## Status
 
-Accepted (operator, 2026-11-26). Implementation pending, tracked by
-`flext-itpd1.4.17` and its children; this record is the decision, not a claim
-that the code, projections or runtime already follow it. Amends ADR-003, ADR-024,
-ADR-030 and ADR-037 where stated below; those records carry a pointer here.
+Implementation is tracked by `flext-itpd1.4.17` and its children; this record is the
+decision, not a claim that the code, projections or runtime already follow it. Amends
+ADR-003, ADR-024, ADR-030 and ADR-037 where stated below; those records carry a pointer
+here.
 
 Amended 2026-11-26 (decision 9): projections are independent of the checkout.
 Amended 2026-12-05 (decision 7): the hook's setup row is conditional (order 13).
@@ -198,7 +203,10 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   the project's `custom.mk` (included by the Makefile; its setup pre/post hooks
   run inside setup). Other
   files are omitted because setup never reads them. Every other commit runs
-  `make check` and `make tests` against the environment already installed.
+  `make check` and `make tests` against the environment already installed, except that
+  a commit changing only `docs_only_globs` paths skips the tests row
+  ([ADR-032](032-host-wide-heavy-gate-admission.md), item 13, operator decision of
+  2026-12-12).
   `make upg` writes gitlinks and locks together; the target contract is that the
   sibling identity gate (decision 6, implementation pending) refuses a gitlink
   bump without its lock change.

@@ -173,8 +173,8 @@ decision: native TOML in `FlextConfig`; accepted contract, implementation tracke
    rule above, and it exists because a strict model rejects the ISO text of the same
    value. YAML documents keep the JSON-compatible contract unchanged.
 3. A file inside a subdirectory whose name is a declared field of the class
-   contributes to the section named by its path: `config/DcFinan/layouts/nibo.toml`
-   feeds `DcFinan.layouts.nibo`. The directory carries the exact field name; below it,
+   contributes to the section named by its path: `config/<Domain>/layouts/<name>.toml`
+   feeds `<Domain>.layouts.<name>`. The directory carries the exact field name; below it,
    a hyphen in a path segment reads as an underscore. A subdirectory that names no
    declared field, such as `config/rules/`, is not a configuration source.
 4. A file at the top of `config/` keeps its explicit envelope. `CONFIG_FILENAMES` still
@@ -298,10 +298,10 @@ Across packages:
 - `flext-infra` consumes those public primitives for generation and enforcement, and
   owns ALL static enforcement rules as config data (§6).
 
-Consumers use only `u.Cli.config_load`, `u.Cli.config_load_dir`,
-`u.Cli.yaml_validate_schema`, and `u.Cli.render_template` for the corresponding
-operations. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or Click implementations in
-`flext-infra` are invalid.
+Consumers use only `u.Cli.config_load`, `u.Cli.schema_validate`, and
+`u.Cli.template_render` for the corresponding operations; `FlextConfig` reads a
+directory of configuration files. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or
+Click implementations in `flext-infra` are invalid.
 
 ### 3. Repository conformance is data-driven
 

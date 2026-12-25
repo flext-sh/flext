@@ -22,7 +22,7 @@
 ## Authority
 
 The canonical, source-cited law is the `pydantic-development` skill
-(`~/agents/skills/technology/pydantic-development/`, distributed to every agent home)
+(in the operator's governance catalog, distributed to every agent home)
 and the `rules/python/pydantic.md` rule. This guide maps that law onto the FLEXT
 facades. The declared dependency floor governs which APIs a project may use;
 the selected lock and the runtime actually loaded must agree with that contract.
@@ -344,9 +344,8 @@ second model for a shape an existing model already expresses, or call
 ## Enforcement
 
 Infra's existing typed rule catalogs own detection and migration. Python semantic
-refactors use the native Rope workspace/candidate/publisher; native ast-grep
-catalogs retain their declared independent mechanical and verification roles.
-Neither role permits another Python parser or a handwritten fleet rewrite.
+refactors use the native Rope workspace, candidate and publisher. No other Python parser
+and no handwritten fleet rewrite is permitted.
 The presence of a rule does not prove that every forbidden form is covered:
 retain positive, negative and fixed-point fixtures and real consumer evidence.
 `make mod` owns migration and `make check` owns residual findings. Tests exercise

@@ -45,7 +45,7 @@
 - **Scope:** `flext-core` (service base, container, operations), `flext-cli` (derived
   CLI), `flext-tests` (service test base), `flext-infra` (scaffold templates, detection
   rules, NS-LAYOUT), and every member and consumer that adopts the contract.
-- **Complements:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
+- **Relates to:** ADR-005 (config/settings SSOT), ADR-006 (Singer thin drivers keep
   `Service().cli_main`), ADR-010 (facade roles), ADR-014 (canonical `cli.py main` and
   `api.py` composition-root singleton, superseded 2026-12-10: nothing is instantiated
   at import, see
@@ -78,7 +78,7 @@
     4. Acceptance measures the real entry point: help resolves no service, config
      domain or route model; a command resolves exactly its owner, its ports and the
      config domains its owner reads.
-- **Clarification, 2026-12-22 (operator decision: one `config.DcFinan` in dc-finan).**
+- **Clarification, 2026-12-22 (operator decision: one config domain in an external consumer).**
   Items 1 and 4 of the 2026-11-19 amendment bound which config domains a route loads,
   not how many a package declares. A package may declare a single config domain; a
   command that reads config then loads and validates that whole domain, so one invalid
@@ -222,7 +222,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
-   (its services need one public MRO facade) and `cli.py` (it declares a console script and operations).
+   (its services need one public MRO facade)
+   and `cli.py` (it declares a console script and operations).
    Amendment 2026-10-24 supersedes the earlier blanket removal of kernel `api.py`:
    core retains its real consumed facade without a locator (bead
    `flext-itpd1.11.3`); a transport receives the composed facade, never resolves
@@ -280,8 +281,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     operations plus sub-service groups, which are model fields with `exclude=True`, so
     there is no registry or list of groups. `u.provide_service` provides the `api.py`
     facade; each service brings the ports it declares (Decision 2). Consumers never
-    import a transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk); a
-    flext-infra catalog rule reports every such import. Work is tracked in epic
+    import a transport library (Typer, Click, FastAPI, Starlette, uvicorn, singer_sdk);
+    a flext-infra catalog rule reports every such import. Work is tracked in epic
     `flext-itpd1.11.8`.
 
 ## Consequences

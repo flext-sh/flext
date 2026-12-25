@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-24.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-24.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Read on demand
 
@@ -17,6 +17,8 @@ description: >-
 | a generator, a template, a Make verb or a generated file             | [commands and generation](references/commands-and-generation.md)  |
 | the Python floor, a release, a deployment or a lane's environment    | [runtime and release](references/runtime-and-release.md)          |
 | lanes, merges, Beads, plan reconciliation or resuming earlier work   | [integration and tracker](references/integration-and-tracker.md)  |
+| a Singer tap or target, or a dbt package                             | `docs/prd/data/connector-drivers.md` and ADR-006                  |
+| a study, or a proposal of a library or capability                    | `docs/plano/04-membros.md#proposals-without-their-own-document`   |
 
 ## Lint-rule change freeze (inviolable)
 
@@ -110,7 +112,9 @@ missing projections authorize a concrete-model typing exception or protocol shim
   ADR-014's 2026-10-23 amendment supersedes the flat, one-level numbered-part and
   mixin prescription. The five private families retain `base.py`; meaningful domain
   facades compose their owned subclasses or subfacades recursively by MRO, not by
-  forwarding bodies or arbitrary namespace wrappers. Ordinary module names have no
+  forwarding bodies or arbitrary namespace wrappers. The classes of a generated domain
+  facade's private folder are the exception: they are not its bases, and its methods
+  import them by name from the folder's lazy package (ADR-018, `u` rule). Ordinary module names have no
   leading `_`; facade directories do. Only the owning facade imports its internal
   modules, and callers access methods through the nearest composed facade at every
   stage. Structural repair and dependent lazy exports share one authenticated
@@ -211,8 +215,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
 
 ## Rewires and external tools
 
-- Structural rewires run through `make mod`. Its canonical FLEXT engine composes
-  `ast-grep` rewrites and Rope semantic refactors. Native symbol resolution and
+- Structural rewires run through `make mod`. Its canonical FLEXT engine is one Rope
+  cycle with callback phases; no `libcst`, no direct `ast`. Native symbol resolution and
   publication integrity belong to that transformation; independent quality and
   fresh-import diagnostics belong to explicit verification. Repetitive manual
   call-site editing is prohibited; change the codemod or its typed automation owner
@@ -220,9 +224,11 @@ missing projections authorize a concrete-model typing exception or protocol shim
   (`.map`, `.flat_map`, `.map_or`, `.unwrap_or`, `r.traverse`, `r.from_validation`,
   `r.create_from_callable`) and covariant `p.Result[Never]` failure constructors
   (`r.fail`, `r.fail_op`, `r.from_failure`) replace imperative `if res.failure: return ...`
-  ladders and local `outcome = r[T]` aliases through `railroad-result.yml` only when
-  callback exceptions, failure metadata and effects remain equivalent under
-  ADR-001. Neither unconditional `unwrap()` nor a default may erase that contract.
+  ladders and local `outcome = r[T]` aliases only when callback exceptions, failure
+  metadata and effects remain equivalent under ADR-001. The Rope contract
+  `result-failure-rebind` executes its own form; no detector was found for the other
+  forms (`flext-brr3y`). Neither unconditional `unwrap()` nor a default may erase that
+  contract.
 - Git repositories and local Git operations belong to `flext-infra`. GitHub and CRG
   belong to ai-hub. When ai-hub publishes commands, hooks, MCP routes, or `ai-hub-*`
   daemons, FLEXT may consume those public runtime protocols as optional enrichment; it

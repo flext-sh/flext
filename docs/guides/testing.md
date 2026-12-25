@@ -17,9 +17,9 @@
 FLEXT tests prove observable runtime behavior through public package facades. The
 workspace root `AGENTS.md` and the nearest package scope remain authoritative.
 
-Whether Beads is selected is decided by
-`~/agents/rules/workflow/beads-traceability.md`. Tracker operations go through
-`ai-hub wip`; the `ai-hub gascity-*` verbs own Gas City runtime state. The active
+Whether Beads is selected is decided by the Beads traceability rule of the
+operator's governance catalog. Tracker operations go through
+the host runner's WIP verbs; its Gas City verbs own Gas City runtime state. The active
 Bead owns the declared scope and evidence. A running supervisor or session is not
 project runtime or test acceptance, and orchestration is not a workaround for a
 missing native environment. Do not assume another city's activation or connection
@@ -53,10 +53,12 @@ settings.
   existing `fixture_tree` fixture to materialize scenario data under `tmp_path`.
 - For tests of generated Make recipes, the test fabric declares
   `make.admission.host_load_gate: false` in the fixture's untracked
-  `config/codegen.local.yaml`. For tests of host load refusal, keep admission
-  enabled and exercise the refusal. *(Superseded 2026-12-10: admission waits in a
-  queue and never refuses; see the
-  [ADR-032 amendment](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse).)* Both cases retain the [CPU and memory limits](../architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb).
+  `config/codegen.local.yaml`. For tests of the host load rule, keep admission
+  enabled and exercise the wait: admission queues and never refuses on load
+  ([ADR-032, decision 9](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load)).
+  Both cases retain the
+  [CPU and memory limits](../architecture/adr/032-host-wide-heavy-gate-admission.md#run-limits-and-consumers)
+  (decision 16).
 - Generated project bootstrap calls the shared `install_local_packages` owner
   directly at collection time. A per-project class that only forwards that call
   adds no behavior and duplicates the same implementation across the fleet.
@@ -73,11 +75,11 @@ settings.
   Readiness And Connectivity Tests"; they never prove the omitted service works.
 
 Private attribute usage is covered by Ruff's `private-member-access` (`SLF001`)
-according to the typed path policy and by the existing `ban-test-private-access`
-ast-grep rule within its declared scope. That ast-grep rule also detects dynamic
-private-module imports through `import_module`. Direct private-module imports
-from the package under test belong to `ban-test-own-private-import`; cross-package
-private imports belong to `ban-private-import`. Preserve those owners and scopes.
+according to the typed path policy. Dynamic private-module imports through
+`import_module`, direct private imports from the package under test and cross-package
+private imports are forbidden too; the rules that detected them left with the ast-grep
+catalog and are listed in the
+[law ledger item](../plano/01-flext-infra.md#without-an-owning-bead-yet).
 Correct the public consumer path and preserve its behavioral scenarios instead
 of making a private implementation part of the test contract. Catalog changes
 and consumer scans require their own proof.
@@ -161,12 +163,12 @@ requires pytest 9.1.1 or newer. Regenerate the managed pytest table with
 - Record collected, selected, passed, skipped and deselected counts separately.
   Verify the intended regression appears in the receipt. An incremental pass
   covers only the selected tests.
-  Use `ai-hub run -- make tests-full` for full qualification.
+  Use `make tests-full` for full qualification.
 
 Run tests only through the selected repository's Make dispatcher:
 
 ```bash
-ai-hub run -- make tests
+make tests
 ```
 
 `make tests` discovers the complete applicable inventory and executes native
@@ -196,7 +198,7 @@ explains how those reads affect incremental selection.
 For an explicitly requested complete execution, use:
 
 ```bash
-ai-hub run -- make tests-full
+make tests-full
 ```
 
 `make tests-full` executes the complete applicable population once without a
@@ -213,8 +215,8 @@ exist only under the harness that provides them. That harness runs them through
 the same runner:
 
 ```bash
-ai-hub run -- make tests-harness
-ai-hub run -- make tests-harness MARKER=docker
+make tests-harness
+make tests-harness MARKER=docker
 ```
 
 `make tests-harness` selects only the harness gate markers, through the
@@ -301,7 +303,7 @@ lint, type, coverage, or post-merge proof.
 Run the complete verification phase through the same dispatcher:
 
 ```bash
-ai-hub run -- make check CHECK_PHASE=complete
+make check CHECK_PHASE=complete
 ```
 
 Bare `make check` selects the primary prerequisites. The complete phase retains
@@ -336,7 +338,7 @@ Member copies of this guide are generated projections. Change this root source a
 regenerate from the workspace root:
 
 ```bash
-ai-hub run -- make check
+make check
 ```
 
 Do not edit a member projection by hand.

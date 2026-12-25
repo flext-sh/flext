@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-04, with the first pipeline that has a user
-- **Domain:** data integration
+- **Domain:** data
 - **Related ADRs:** [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md)
   (connectors), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (operations)
@@ -67,18 +67,18 @@ where the data came from, whether it passed the checks, and who may read it.
 
 ## Areas and what the platform does
 
-| DMBOK area                      | Role of FLEXT                               | Owner in the platform                                                            |
-| ------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
-| Governance, ethics, stewardship | records decisions; does not make them       | none                                                                             |
-| Architecture, modeling          | the schema that the pipeline really uses    | models of the library of the system                                              |
-| Storage and operations          | none; belongs to the database in use        | none                                                                             |
-| Security                        | field classification and scope of operation | `flext-auth`, [operation transports](../2026-12-24-operation-transports/plan.md) |
-| Integration                     | extraction, loading, state                  | `flext-meltano` and connectors                                                   |
-| Documents and content           | none until a consumer exists                | none                                                                             |
-| Reference and master data       | none; belongs to the business system        | none                                                                             |
-| Warehousing and analytics       | dbt models and their tests                  | the dbt project                                                                  |
-| Metadata                        | export of contract and lineage              | `flext-meltano`                                                                  |
-| Quality                         | checks tied to the contract                 | SDK tests, dbt tests                                                             |
+| DMBOK area                      | Role of FLEXT                               | Owner in the platform                                                     |
+| ------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------- |
+| Governance, ethics, stewardship | records decisions; does not make them       | none                                                                      |
+| Architecture, modeling          | the schema that the pipeline really uses    | models of the library of the system                                       |
+| Storage and operations          | none; belongs to the database in use        | none                                                                      |
+| Security                        | field classification and scope of operation | `flext-auth`, [operation transports](../platform/operation-transports.md) |
+| Integration                     | extraction, loading, state                  | `flext-meltano` and connectors                                            |
+| Documents and content           | none until a consumer exists                | none                                                                      |
+| Reference and master data       | none; belongs to the business system        | none                                                                      |
+| Warehousing and analytics       | dbt models and their tests                  | the dbt project                                                           |
+| Metadata                        | export of contract and lineage              | `flext-meltano`                                                           |
+| Quality                         | checks tied to the contract                 | SDK tests, dbt tests                                                      |
 
 ## Requirements
 
@@ -138,10 +138,10 @@ flowchart LR
 
 ## Assumptions and risks
 
-| Assumption or risk                                       | Validation or response                                                                                |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| No pipeline has a user today                             | Nothing here starts before the answer in [connector drivers](../2026-12-24-connector-drivers/plan.md) |
-| A client already uses another contract or lineage format | The export is the last step; the internal schema does not change                                      |
+| Assumption or risk                                       | Validation or response                                                             |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| No pipeline has a user today                             | Nothing here starts before the answer in [connector drivers](connector-drivers.md) |
+| A client already uses another contract or lineage format | The export is the last step; the internal schema does not change                   |
 
 ## Open decisions
 

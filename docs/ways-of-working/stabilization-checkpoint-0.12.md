@@ -62,9 +62,9 @@ the reconciliation delivery.
 | [ADR-028 Decisions 15–16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Current authoritative decisions](#current-authoritative-decisions): Inject generic capabilities and isolate dialects                |
 | [ADR-028 Decisions 17–18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Current authoritative decisions](#current-authoritative-decisions): Reuse native analysis and refactoring through existing adapters |
 
-Provider-neutral skills, roles, rules and evaluations are authored in `~/agents/`
-and projected through the existing publisher. FLEXT contributes its local delta;
-its 60-second verb deadline and subsecond loading contract are not global defaults.
+Provider-neutral skills, roles, rules and evaluations are authored in the operator's
+governance catalog and projected through the existing publisher. FLEXT contributes its
+local delta; its 60-second verb deadline and subsecond loading contract are not global defaults.
 The stabilization owner supplies the integrated runtime/toolchain/CI matrix before the
 long refactor is admitted. Consumer evidence supplements that matrix; it cannot replace
 the producer handoff or close the neutral ACL epic `flext-ejsdr`.
@@ -233,8 +233,8 @@ State verified after the dedicated agent cycle (evidence: bead `flext-v4fmn`,
   fixed-point/`fix`/`fmt` green across the fleet; the flext-tests payload accepts
   `GenericAlias`/`UnionType`/`TypeAliasType` as textual atoms.
 - **Pending (tracked)**: namespace/census structural wave (ast-grep rules through
-  `make mod`, post-integration — bead `flext-1tcsp`); ai-hub ghost daemon
-  (`aihub-yr5ft`); ai-hub services package split (`aihub-30jaq`).
+  `make mod`, post-integration — bead `flext-1tcsp`); the host runner's ghost daemon
+  and services package split (private tracker items).
 
 ## (f) Checkpoint 2026-09-21 — SSOT budget extermination, tracker audit, integration campaign
 

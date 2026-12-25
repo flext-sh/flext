@@ -73,7 +73,7 @@ abstraction in the pull request; without one, the abstraction does not land.
 ## Build & Test
 
 Run every command from the workspace or worktree root through `make`; `make help` lists
-the verbs. On the shared host, prefix local work with `ai-hub run --`.
+the verbs. On the shared host, run local work through the host runner.
 
 | Verb         | Use                                                             |
 | ------------ | --------------------------------------------------------------- |
@@ -84,9 +84,10 @@ the verbs. On the shared host, prefix local work with `ai-hub run --`.
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
-The cycle of one slice is setup, edit, `ai-hub wip save` (which runs `make check` once),
-proof at the real entry point, `make tests`, merge of the integration tip with
-`git merge --no-ff`, and a merged pull request. Order, budgets and gotchas:
+The cycle of one slice is setup, edit, the host runner's WIP save (which runs
+`make check` once), proof at the real entry point, `make tests`, merge of the
+integration tip with `git merge --no-ff`, and a merged pull request. Order, budgets
+and gotchas:
 [workspace contract](docs/standards/workspace-contract.md#build--test).
 
 ### Production Readiness And Connectivity Tests
@@ -101,5 +102,5 @@ connectivity ([detail](docs/standards/workspace-contract.md#production-readiness
   request. The rig checkout only receives merges.
 - Never push to `0.12.0-dev`, `upload-*` or `main`; never rebase, force-push, stash or
   reset shared work.
-- Lane lifecycle belongs to `ai-hub wip` ([WIP skill](.agents/skills/wip/SKILL.md)).
-  Detail: [workspace contract](docs/standards/workspace-contract.md#rig-and-lane-contract).
+- Lane lifecycle belongs to the host runner's WIP verbs
+  ([WIP skill](.agents/skills/wip/SKILL.md)). Detail: [workspace contract](docs/standards/workspace-contract.md#rig-and-lane-contract).

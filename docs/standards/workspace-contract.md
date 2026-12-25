@@ -14,15 +14,22 @@ order; a paragraph an ADR already owns is deleted here, never edited in both.
 - [Architectural Change Admission](#architectural-change-admission)
 - [Engineering And Phase Completion Contract](#engineering-and-phase-completion-contract)
 - [Canonical Governance Composition](#canonical-governance-composition)
-- [Lint-Rule Change Freeze (inviolable — operator order 2026-10-28)](#lint-rule-change-freeze-inviolable--operator-order-2026-10-28)
+- [Lint-Rule Change Freeze (inviolable — operator order 2026-10-28)](#lint-rule-change-freeze-inviolable-operator-order-2026-10-28)
 - [Overview](#overview)
 - [Structure](#structure)
+  - [How each submodule references this root (two working modes)](#how-each-submodule-references-this-root-two-working-modes)
 - [Where to Look](#where-to-look)
-- [AI Hub Feature Routing](#ai-hub-feature-routing)
-- [Build & Test](#build--test)
+- [Host Runner Feature Routing](#host-runner-feature-routing)
+- [Build & Test](#build-test)
+  - [Production Readiness And Connectivity Tests](#production-readiness-and-connectivity-tests)
 - [Architecture Overview](#architecture-overview)
-- [Conventions & Patterns](#conventions--patterns)
+- [Conventions & Patterns](#conventions-patterns)
+  - [ADR-028 Decision 15](#adr-028-decision-15)
 - [MCP Tools: code-review-graph](#mcp-tools-code-review-graph)
+  - [When to use graph tools FIRST](#when-to-use-graph-tools-first)
+  - [Verify in the source](#verify-in-the-source)
+  - [Key Tools](#key-tools)
+  - [Workflow](#workflow)
 - [Learned User Preferences](#learned-user-preferences)
 - [Learned Workspace Facts](#learned-workspace-facts)
 
@@ -42,7 +49,7 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   tip.
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
-  pin updates. Under AI Hub ADR-0038, the coordinator uses an ordinary merge
+  pin updates. Under the host runner's ADR-0038, the coordinator uses an ordinary merge
   commit. Only the operator performs an administrative merge.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
@@ -59,26 +66,34 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   of rewritten.
 
 Operator ruling 2026-11-02 (tracker memory `operator-order-2026-11-02-rigs-on-integration`,
-translated from Portuguese: "~/flext and ~/ai-hub and the other rigs must be the
-official worktrees/rigs of the projects, always on the integration branches and used to
-apply hotfixes and bugfixes (fast validation and propagation through gitflow) and used to
-develop local projects with the integration tip with their CI green; ai-hub has a
-worktree management that must be finished to be used to manage the worktrees, their
-links with the workspace and these aspects, and to block the creation and maintenance of
-manual worktrees, PRs, and to interconnect the gc, agents, projects, beads and GitHub
-tools in a unified way"). It supersedes the former shared-worktree contract, which kept
-long-running WIP in the rig checkout.
+translated from Portuguese: "~/flext and [the host runner's checkout] and the other
+rigs must be the official worktrees/rigs of the projects, always on the integration
+branches and used to apply hotfixes and bugfixes (fast validation and propagation
+through gitflow) and used to develop local projects with the integration tip with their
+CI green; [the host runner] has a worktree management that must be finished to be used
+to manage the worktrees, their links with the workspace and these aspects, and to block
+the creation and maintenance of manual worktrees, PRs, and to interconnect the gc,
+agents, projects, beads and GitHub tools in a unified way"). It supersedes the former
+shared-worktree contract, which kept long-running WIP in the rig checkout.
 
 - The rig checkout (this workspace root and every attached member) sits on the
   integration branch `0.12.0-dev` at its tip (operator answer of the same day, "0.12.0-dev"),
-  every member HEAD equal to its recorded gitlink; a behind gitlink is synced, never
-  committed. It applies hotfixes through the validated gitflow route and is the base
-  local consumers use. `upload-20261007` is a lane, promoted into `0.12.0-dev` once green.
-- Operate Git, GitHub and Beads through `ai-hub wip` in the target checkout's
-  shell. The coordinator resumes and closes one existing lane at a time. The
+  every member HEAD equal to its recorded gitlink. A checkout behind its recorded
+  gitlink is synced to it, and that difference is never committed. A recorded gitlink
+  behind the member's integration tip is a different case: it is advanced on purpose,
+  through a lane, with `pin --member PATH`
+  ([lane commands](../../.agents/skills/wip/references/commands.md)). Every gitlink at
+  its member tip is the open work of `flext-izg0x`
+  ([root plan](../plano/03-workspace-raiz.md)), and
+  [ADR-030](../architecture/adr/030-member-locks-composition-upg-guard.md#the-upgrade-guard)
+  owns the comparison that `make upg` needs before a lock. It applies hotfixes through
+  the validated gitflow route and is the base local consumers use. `upload-20261007` is
+  a lane, promoted into `0.12.0-dev` once green.
+- Operate Git, GitHub and Beads through the host runner's WIP verbs in the target
+  checkout's shell. The coordinator resumes and closes one existing lane at a time. The
   [WIP skill](../../.agents/skills/wip/SKILL.md) owns local candidate selection and
-  reporting missing operations to AI Hub. Use the documented worktree placement
-  in the lane rule (`~/agents/rules/coordination/lane-collision.md`).
+  reporting missing operations to the host runner. Use the documented worktree placement
+  in the lane-collision rule of the operator's governance catalog.
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
@@ -125,8 +140,8 @@ This applies equally to source, generators, lazy exports, tests and documentatio
 ## Architectural Change Admission
 
 Every architectural change or claim in FLEXT, and every statement of what a rule, a
-check result or a check configuration is, first passes the global
-`~/agents/rules/architecture/change-admission.md` (operator order 2026-11-14, tracker
+check result or a check configuration is, first passes the global change-admission
+rule of the operator's governance catalog (operator order 2026-11-14, tracker
 memory `operator-order-2026-11-14-architecture-change-admission`). Its FLEXT facts:
 
 - The tools whose behaviour is measured are Pydantic, pyrefly and ruff at the
@@ -221,21 +236,22 @@ non-competing layers. Within technical architecture, the accepted ADR that owns 
 is its precise decision source; root and member instructions route and enforce that
 decision rather than establishing a competing rationale.
 
-`~/agents/` is the single writable source of truth for provider-neutral project and
-agent governance. Installed skills and generated instruction surfaces, including
-those under `~/.agents/`, consume that authority; they are not independent writable
-owners. Project law contributes only its documented scope-specific delta.
+The operator's governance catalog is the single writable source of truth for
+provider-neutral project and agent governance. Installed skills and generated
+instruction surfaces, including those under `~/.agents/`, consume that authority; they
+are not independent writable owners. Project law contributes only its documented
+scope-specific delta.
 
 | Layer        | Canonical owner                                                                                 | Permitted content                                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Global       | `~/agents/AGENTS.md` and its canonical rules and skills, consumed through installed projections | universal conduct, execution safety, command selection, evidence, and completion                                   |
+| Global       | the operator's governance catalog's rules and skills, consumed through installed projections    | universal conduct, execution safety, command selection, evidence, and completion                                   |
 | Architecture | the accepted, topic-owning record in `docs/architecture/adr/`                                   | precise technical decisions, their scope, consequences, and supersession links                                     |
 | FLEXT        | this root file and `.agents/skills/flext-law/SKILL.md`                                          | workspace routing, FLEXT-wide application and enforcement of accepted decisions, Make control plane, and fleet law |
 | Scope        | the nearest member or standalone `AGENTS.md`                                                    | only narrower domain facts, public surfaces, and explicit exclusions                                               |
 | Execution    | the active Bead                                                                                 | current intent, ownership, dependencies, phase, evidence, and stop condition; never a conflicting design decision  |
 
-AI Hub distributes and validates managed projections; it does not become the authority
-for global or FLEXT law. The local provider exposes the exact branch-matched
+The host runner distributes and validates managed projections; it does not become the
+authority for global or FLEXT law. The local provider exposes the exact branch-matched
 `.agents/skills/flext-law/SKILL.md`. A scoped file may strengthen its parents but may
 not copy, weaken, rename, or replace them.
 
@@ -340,8 +356,8 @@ versioned with the code.
 Composition is identical in both modes: global authority → applicable accepted ADR for
 technical decisions → this branch-matched root and its local `flext-law` for application
 and enforcement → the member's scope-only delta → the active Bead for execution state.
-AI Hub only projects the managed sections. A member file adds domain specifics and
-exclusions; it never copies or replaces either parent or ADR.
+The host runner only projects the managed sections. A member file adds domain specifics
+and exclusions; it never copies or replaces either parent or ADR.
 
 ## Where to Look
 
@@ -354,19 +370,20 @@ exclusions; it never copies or replaces either parent or ADR.
 | Workspace composition            | `.gitmodules`                      | sole member-list owner (ADR-024); each repository's `config/codegen.yaml` holds its own declarations and deltas                                                                                                                                                                                                                                                                                                 |
 | A Singer connector               | `flext-{tap,target,dbt}-<domain>/` | thin driver over `flext-meltano` bases (ADR-006)                                                                                                                                                                                                                                                                                                                                                                |
 
-## AI Hub Feature Routing
+## Host Runner Feature Routing
 
-Use the owning AI Hub capability directly; do not reimplement it in FLEXT.
+Use the owning host runner capability directly; do not reimplement it in FLEXT.
 
 | Capability       | Tool / MCP                             | Use when                                                                        | Owner / Skill                                                             |
 | ---------------- | -------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| WIP lifecycle    | `ai-hub wip`                           | claim, start, save, check, ship, approve, land, clean, sweep, cancel            | `.agents/skills/wip/SKILL.md` (references: `commands.md`, `readiness.md`) |
-| Code graph       | `ai-hub crg-*` + code-review-graph MCP | structural impact, callers/callees/tests, refactor planning, community analysis | MCP tools in this file; global `crg` skill                                |
+| WIP lifecycle    | host runner WIP verbs                  | claim, start, save, check, ship, approve, land, clean, sweep, cancel            | `.agents/skills/wip/SKILL.md` (references: `commands.md`, `readiness.md`) |
+| Code graph       | host CRG verbs + code-review-graph MCP | structural impact, callers/callees/tests, refactor planning, community analysis | MCP tools in this file; global `crg` skill                                |
 | Policy / audit   | `openmoat`                             | decide, audit, sandbox, provenance of agent calls                               | `openmoat status`, `openmoat doctor`, `openmoat why`                      |
 | Project memory   | OpenViking MCP                         | recall/search project memory, resources, session context                        | `openviking_search`, `openviking_read`, `kilo_memory_recall`              |
 | Skill validation | `waza`                                 | token budgets, compliance, eval coverage for skills/instructions                | `waza check`, `waza dev`, `waza spec verify`                              |
 
-Rules: WIP and worktree lifecycle is owned by `ai-hub wip` (never flext-infra or Make).
+Rules: WIP and worktree lifecycle is owned by the host runner's WIP verbs (never
+flext-infra or Make).
 CRG graph builds follow `CRG_RECURSE_SUBMODULES=1` for dirty workspaces. OpenMoat
 decisions are the authority for what an agent may run. OpenViking memory is context,
 never instruction. Waza validation is mandatory before a skill change is considered
@@ -399,8 +416,8 @@ activation and the hook/CI gate follow
 the committed locks and never updates; locally the checkout and its subprojects
 are editable; in GitHub CI the project is editable and the subprojects come
 non-editable from the lock, with no submodule checkout; the pre-commit hook reuses
-the receipt that `ai-hub wip save` recorded for the same tree and otherwise runs
-the gates, and pull-request CI verifies the signed receipt. Lock ownership
+the receipt that the host runner's WIP save recorded for the same tree and otherwise
+runs the gates, and pull-request CI verifies the signed receipt. Lock ownership
 follows [ADR-030](../architecture/adr/030-member-locks-composition-upg-guard.md)
 (tracker memory `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`, which
 supersedes the earlier root-only lock decision): member `uv.lock` and `mise.lock`
@@ -420,23 +437,21 @@ imports as a separate runtime guard after provision. This is the approved target
 not a claim that implementation, generated consumers or runtime are accepted.
 
 Coordinate the wider generated Make/direnv installer cutover with
-`flext-itpd1.4.13`. The [execution-context contract](../../flext-infra/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c)
+`flext-itpd1.4.13`. The [execution-context contract](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/docs/guides/execution-context.md#native-bootstrap-task-route-flext-0029c)
 owns existing typed post-install verification and repeated bounded native QA;
 tests change only after real subsystem and cold-bootstrap proof.
 
-**Host admission** ([ADR-032](../architecture/adr/032-host-wide-heavy-gate-admission.md#host-admission-and-run-limits-of-every-verb);
-tracker key `operator-order-2026-11-13-make-admission-limits`): on the shared
-host agents use `ai-hub run -- COMMAND [ARG...]` for local work, including
-`ai-hub run -- make lints`. FLEXT Infra selects the resource backend. Make
-recipes run directly inside this boundary and keep their admission queue. Per the
-2026-12-10 operator decision "Wait in a queue"
-([ADR-032 amendment](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-10-wait-in-a-queue-never-refuse),
-which owns the keys; implemented in `flext-bz6n1`, flext-infra #3100), a heavy
-verb never refuses: it waits in the per-host queue and fails with a typed
-`TimeoutError` after its class's admission wait. Light work continues meanwhile.
+**Host admission** ([ADR-032, decision 16](../architecture/adr/032-host-wide-heavy-gate-admission.md#run-limits-and-consumers)):
+on the shared host agents run local work through the host's command runner
+(decision 19), for example `make lints`. FLEXT Infra selects the resource backend.
+Make recipes run directly inside this boundary and keep their admission queue. Per
+the 2026-12-10 operator decision "Wait in a queue"
+([ADR-032, decision 9](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load);
+flext-infra #3100), a heavy verb never refuses: it waits in the per-host queue,
+and a waiter has no wait deadline (decision 2). Light work continues meanwhile.
 The pre-commit hook projected by flext-infra never waits for host load (operator
-2026-12-12, [ADR-032
-amendment](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load));
+2026-12-12, [ADR-032, decision
+10](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load));
 capacity and holders still apply.
 Execution stays within 2 vCPU and 8 GB with parallelism at most 4; the wall-time
 budget is armed only after admission. Every heavy verb queues, including the
@@ -446,16 +461,15 @@ commands must always be queued by flext-infra / make / pre-commit; the strict
 FLEXT maximum execution times must always be respected"). The commit hook's
 check and tests admit in the short interactive
 class
-([ADR-032 amendment 2026-12-11](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-11-the-holder-budget-is-enforced-independently-of-cooperation),
-item 3; flext-infra #3151), with their own capacity and FIFO, so they never wait
+([ADR-032, decision 7](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load);
+flext-infra #3151), with their own capacity and FIFO, so they never wait
 behind batch convergence or full forms, and they keep their strict budgets; the
 projected pre-commit hook gates also skip the host-load wait
-([ADR-032 amendment](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-the-projected-pre-commit-hook-does-not-wait-for-host-load))
-(decided; implementation pending, `flext-zsa6b`). A
-`make tests TESTS=<selection>` is light: it takes no slot ticket and no load
+([ADR-032, decision 10](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load)).
+A `make tests TESTS=<selection>` is light: it takes no slot ticket and no load
 wait
-([ADR-032 amendment 2026-12-12](../architecture/adr/032-host-wide-heavy-gate-admission.md#amendment-2026-12-12-light-verbs-never-wait-on-host-load))
-(decided; implementation pending, `flext-zsa6b`).
+([ADR-032, decision 12](../architecture/adr/032-host-wide-heavy-gate-admission.md#which-runs-queue))
+(decided; implementation pending).
 Run one heavy verb at a time and `make tests` rather than `tests-full` while
 iterating.
 
@@ -472,8 +486,9 @@ operator 2026-11-25, amended 2026-11-29 and 2026-12-22). `make gen` is public: i
 the lazy import codemod and then every generation. There is no public `fix`, `fmt` or
 `lock`: `make check` is the only gate. Locally it converges gen → fix → fmt to a
 fixed point and then verifies; in CI it is verify-only and fails when any byte
-would change. The attestation target (receipt per tree recorded by `ai-hub wip save`;
-implementation tracked in flext-7a8hs; until it lands CI keeps executing the gates)
+would change. The attestation target (receipt per tree recorded by the host runner's
+WIP save; implementation tracked in flext-7a8hs; until it lands CI keeps executing the
+gates)
 makes pull-request CI run only `make verify-attestation` against the signed tag
 `attest/gates/v4/<tree>/<gate>/<sha256>`. Dependency upgrades in locks happen only
 through `make upg` (ADR-030; the release stamp re-records only the root version).
@@ -489,8 +504,8 @@ inside the managed block above.
 **Operator-approved validation cycle (2026-11-28):**
 
 1. Run `make setup` from the active worktree root.
-2. `ai-hub wip save` runs `make check` once and records a receipt bound to the
-   exact tree it commits (operator order 2026-12-10,
+2. The host runner's WIP save runs `make check` once and records a receipt bound to
+   the exact tree it commits (operator order 2026-12-10,
    `operator-order-2026-12-10-receipt-per-tree`; ADR-037, ADR-038 §7). The
    pre-commit hook reuses a valid receipt for the same tree and reruns the gates for
    a different tree; never run `make check` by hand before save. Repair failures at
@@ -526,16 +541,18 @@ standalone checkouts and member worktrees without a containing superproject own
 their runtime environment.
 
 **Editable FLEXT for consumers** (operator ruling 2026-10-24, tracker memory
-`operator-ruling-2026-10-24-setup-flext-editable-param`): external projects (ai-hub and
-others) and standalone FLEXT checkouts develop against a local FLEXT tree only through
-`make setup FLEXT=<path>`, generated by flext-infra. It installs every locked FLEXT
-distribution that `<path>` provides as editable into the consumer's own `.venv`
+`operator-ruling-2026-10-24-setup-flext-editable-param`): external projects (the host
+runner and others) and standalone FLEXT checkouts develop against a local FLEXT tree
+only through `make setup FLEXT=<path>`, generated by flext-infra. It installs every
+locked FLEXT distribution that `<path>` provides as editable into the consumer's own `.venv`
 (fast development; local only, refused in CI, and reported by `make check` as a
 non-locked environment). Without it, external FLEXT distributions come from the
-lock; a workspace's own subprojects are always editable locally. The environment selector
-`FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT`, persisted selections and the `.flext/uv/*`
-resolver views are retired in the same flext-infra cutover (`flext-1engx` P2); until
-that lands, the parameter is the declared target, not yet the running behavior.
+lock; a workspace's own subprojects are always editable locally. This is the running
+behavior of flext-infra. `.venv/flext-editable-selection.json` is the receipt of the last
+setup: a setup with `FLEXT=<path>` writes it and a plain setup removes it, so no setup
+reads an earlier selection. The environment selector
+`FLEXT_INFRA_EDITABLE_SUPPLIER_ROOT` no longer exists, and generation deletes the retired
+`.flext/uv/*` resolver views.
 
 The verb order of a slice, of the generated pre-commit hook and of CI is owned by
 [ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md);
@@ -578,8 +595,9 @@ runs exactly the given paths or node ids.
 `tests-full` executes the complete applicable population once, records it in
 Testmon under the incremental environment so one run warms a cold checkout. The
 2026-11-22 decision in `flext-bga5y` applies the same configured suite deadline;
-it keeps host admission (load5 ≤ 20), idle priority and
-at most two workers. `tests` keeps native incremental Testmon selection and its
+it keeps idle priority and the host admission and run limits of
+[ADR-032](../architecture/adr/032-host-wide-heavy-gate-admission.md#run-limits-and-consumers).
+`tests` keeps native incremental Testmon selection and its
 240 s budget. (Operator, 2026-11-19, superseding the 2026-10-28 'tests-full
 without Testmon' order.)
 ([ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md)). The operator
@@ -785,9 +803,9 @@ CLI + pytest plugin, **never imported at runtime**.
     methods, model fields, `t` aliases, CLI options) carries a capability name
     prefixed by functionality (`git_`, `refactor_`, `workspace_`; for example
     `p.Infra.WorkspaceSnapshot`), never `rope_*`, `Rope*`, `griffe_*` or another
-    library name. The mass rename runs by rule through sed, ast-grep and rope via
-    `make mod`, with the deprecated-signature window below, and then reaches ai-hub
-    and every other consumer of flext-infra (ADR-028 Decision 15).
+    library name. The mass rename runs by rule through sed and rope via
+    `make mod`, with the deprecated-signature window below, and then reaches the host
+    runner and every other consumer of flext-infra (ADR-028 Decision 15).
 
   - #### ADR-028 Decision 16
 
@@ -796,19 +814,20 @@ CLI + pytest plugin, **never imported at runtime**.
     tracker key `operator-order-2026-10-25-max-decoupling-ca-di`, translated from Portuguese:
     "Remember that everything must be maximally decoupled under flext-core's CA/DI
     rules, and always fix jscpd duplicates and qlty smells under FLEXT's strict
-    rules"). Dependencies are `p` protocols injected at composition
-    roots; caches, `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16;
-    dependencies point inward. Every change leaves jscpd duplication and qlty
-    smells at zero, fixed by extraction to the canonical owner, never by ignores or
-    thresholds (the only
+    rules"). Dependencies are `p` protocols injected at composition roots; caches,
+    `ClassVar` and `ContextVar` follow R1–R3 of ADR-028 Decision 16; dependencies point
+    inward. Every change leaves jscpd duplication and qlty smells at zero, fixed by
+    extraction to the canonical owner, never by ignores or thresholds (the only
     authorized jscpd exception is the license header) (ADR-028 Decision 16).
     `FlextResult` (`r`) railway combinators (`.map`, `.flat_map`, `.map_or`,
     `.unwrap_or`, `r.traverse`, `r.from_validation`, `r.create_from_callable`) and
     covariant `p.Result[Never]` failure constructors (`r.fail`, `r.fail_op`,
-    `r.from_failure`) replace imperative `if res.failure: return ...` ladders and
-    local `outcome = r[T]` type aliases via `railroad-result.yml` in `make mod`
-    only when callback exceptions, failure metadata and effects remain equivalent
-    under ADR-001. A failed Result never implies unconditional `unwrap()`.
+    `r.from_failure`) replace imperative `if res.failure: return ...` ladders and local
+    `outcome = r[T]` type aliases. In `make mod` the Rope contract
+    `result-failure-rebind` executes its own form of this law; no detector was found for
+    the other forms (`flext-brr3y`). A rewrite is valid only when callback exceptions,
+    failure metadata and effects remain equivalent under ADR-001. A failed Result never
+    implies unconditional `unwrap()`.
 
   - **Single singleton axiom** (operator decision 2026-12-09; ADR-016 item 6,
     ADR-028 Decision 16): `FlextSettings`/`FlextConfig.fetch_global` is the one
@@ -883,7 +902,7 @@ CLI + pytest plugin, **never imported at runtime**.
     generalized, automatic form, making maximum use of their underlying tools'
     standard capabilities and minimizing the number of executed rules").
     One generalized rule per law through the tool's native features
-    (ast-grep constraints, utils, transforms and rewriters; rope refactorings), no
+    (rope refactorings and `contracts.yaml` rows; ast-grep is retired), no
     per-package or per-library clones, zero-finding one-shot migrations deleted after
     a fleet census (a rule that forbids a form is never one of them), and the
     executed-rule count tracked against a typed budget
@@ -903,8 +922,9 @@ CLI + pytest plugin, **never imported at runtime**.
     - Each law is owned by exactly one stage or generalized rule, perfected with
       fixtures and the native test; duplicates, fallbacks and compatibility paths are
       exterminated without a remaining reference.
-    - Admitted semantic refactoring uses `make mod` with the current native
-      `LAWS` or `RULES` selection; the import law remains part of its pipeline.
+    - Admitted semantic refactoring uses `make mod` with a `RULES` selection of
+      declared rule ids. The import law is part of every selection (ADR-028 Decision 18
+      item 2); at the flext-infra tip a selected run executes only its selection.
       The bounded public-CLI exception and standard cycle are owned by
       [Build & Test](#build--test).
     - Hand edits of violating sources are prohibited; workers change only stage, rule,
@@ -981,7 +1001,8 @@ CLI + pytest plugin, **never imported at runtime**.
       (`config/rules/**`; no rule is generated) over facts the engine computes, and
       executed by check, its declaration-projection phase and admitted mod; it claims
       ENFORCE-003, ENFORCE-051 and
-      ENFORCE-080, and ai-hub's hooks consume the same catalog ([ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
+      ENFORCE-080, and the host runner's hooks consume the same catalog
+      ([ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10);
       epic `flext-lqfqo`).
 
   - **Imports are lazy, maximally and without exception: nothing loads until it is
@@ -1000,9 +1021,9 @@ CLI + pytest plugin, **never imported at runtime**.
       "a forma correta de lazy imports é o dynamico e em hipótese alguma os stand-ins
       pré-gerados ou carregados no startup, o válido é o carregado dinamicamente com
       cache"; [ADR-018](../architecture/adr/018-generator-declarations.md) owns the
-      form). `import pkg` loads nothing. The first use of a name on a facade letter
-      finds the part that owns it, imports only that part's module (and the ones
-      ADR-018 allows) and caches the answer; a name the code does not bind is an
+      form). `import pkg` loads nothing. The first use of a letter imports its module and
+      its real parts, and the package caches it (operator, 2026-12-24); a name the code
+      does not bind is an
       `AttributeError`, with no fallback.
       The generated init carries only `_LAZY_IMPORTS`, that literal `__all__` and
       `install_lazy_exports` (no eager dunder: `__version__` is a lazy entry). The lazy
@@ -1010,9 +1031,10 @@ CLI + pytest plugin, **never imported at runtime**.
       import or startup are forbidden statically and dynamically. A heavy capability is
       its own lazy entry outside any eager MRO, except in `u`, whose domain facades are
       composed by MRO within the module budget (operator, 2026-12-22).
-      *Decided, not yet active:* flext-core has no stand-in, but accessing a letter
-      still loads all its real parts through the native MRO until the engine returns
-      (epic `flext-v4rtx`). A generator test and the fresh-import gate already refuse
+      *Decided, not yet active:* the engine that read the code of the classes is still
+      in the flext-core tip, where the model metaclass and `FlextLazy` inherit from it,
+      until its removal lands (epic `flext-v4rtx`); no project facade uses it.
+      A generator test and the fresh-import gate already refuse
       the removed lazy names and any export bound at import; rule
       `ban-lazy-prediscovery` does not exist yet.
     - The `m.*` presets carry `defer_build=True` as a literal, and a check gate
@@ -1120,7 +1142,7 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
-  a `fix:`, a generator or a fixer — applied to every
+  its fix form, a generator or a fixer — applied to every
   occurrence in every project. A manual edit is the exception of the exception, only
   for a genuinely unique case that no rule, generator or fixer can express, and the
   reason is stated in the commit. A recurring shape fixed by hand is a defect: write
@@ -1154,16 +1176,14 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Tools are used natively and fully** (operator order 2026-10-24): not using a
   tool's own capability the correct way because of a local defect is an extremely
   grave violation, equivalent to a bypass or fallback. The fix is to our wrapper,
-  never a reduced use of the tool: for example, the codemod catalog applies through
-  ast-grep's own `scan --update-all`, and rule semantics are expressed with
-  ast-grep's native features (utils, constraints, transforms), so a native scan and
-  `make mod` agree (ADR-028 Decision 8).
+  never a reduced use of the tool: for example, a move, a rename or an import change
+  uses Rope's own refactoring, never a transformer of ours (ADR-028 Decision 17).
 - **Exterminate without fear** (global `zero-residue` rule, operator order 2026-10-24):
   Git history is the recovery for tracked code, so delete superseded, excessive, wrong
   or duplicated code and executions wherever found — for example a `setup` that
   re-runs verifications `check` already owns. Keep only real functionality a current
-  consumer exercises; measure consumers (code graph, ast-grep) instead of keeping a
-  path "just in case".
+  consumer exercises; measure consumers (code graph, Rope occurrences) instead of
+  keeping a path "just in case".
 - **English-only** in all code, comments, docstrings, log strings, and `.j2` templates.
 - **Tests** (`flext-tests`): evidence, never SSOT; authored tests import only the
   generated `tests` namespace (`from tests import ...`), never `flext_*` or
@@ -1284,12 +1304,12 @@ you structural context (callers, dependents, test coverage) that file search can
   gambiarras, undeclared fallbacks, unauthorized hooks, non-standard code, bad UX
   and latency above a few seconds block Done. Classify diagnostic impact and prove
   recovery under ADR-001; a WARNING label alone does not block completion.
-- **The declaration-projection phase within local `make check` uses typed AST,
-  never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
-  (no second parse/scan); stage budgets are typed configuration. The
-  `import-normalization` codemod runs on Rope before this phase, outside its budget
-  (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
-  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037
+- **The declaration-projection phase within local `make check` is a callback of the
+  single Rope cycle and stays below twenty seconds** (operator order 2026-12-24, ADR-028
+  Decision 17; implementation pending). It reads the project that the cycle already
+  opened; a second project, a direct `ast` parse or `libcst` violates that contract.
+  Stage budgets are typed configuration. The `import-normalization` codemod runs before
+  this phase, outside its budget (ADR-037). ADR-037
   separately requires local check to converge generation, repair and formatting before
   gates; CI check is verify-only. The whole check is not limited to declaration
   projection.
@@ -1339,8 +1359,8 @@ you structural context (callers, dependents, test coverage) that file search can
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner (the `ai-hub gascity-*` verbs) and
-  `~/agents/rules/coordination/lane-collision.md`. A historical sweep
+  runtime owner (the host runner's Gas City verbs) and the lane-collision rule of
+  the operator's governance catalog. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

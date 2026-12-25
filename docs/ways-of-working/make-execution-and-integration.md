@@ -420,10 +420,11 @@ Use the policy selected for that context. Keep normal and explicitly full
 requests distinct. A full phase requested through the existing check path
 must receive the same admission as its corresponding full operation.
 
-Apply the December amendments to ADR-032. Measure queue wait separately
+Apply ADR-032 decisions 2–4 and 7–10. Measure queue wait separately
 from execution. Keep the execution budget independent of heartbeats. Test
 a stalled holder, cancellation, saturation and an interactive hook queued
-behind background work. Confirm bounded waiting, accurate timeout reporting
+behind background work. Confirm a queue wait with no deadline, accurate
+reporting when the run budget expires
 and release of the slot without exceeding the host budget. Verify the
 execution deadline even if the holder cannot cooperate with cancellation.
 
@@ -817,7 +818,7 @@ unvisited member. Keep the documented primary restrictions on partial inputs.
 The target in ADR-038 binds the save operation, commit hook and verifier
 to the same tree. The sampled CI still executes its gates. Keep FLEXT coupled
 to the external signer and verifier through their public contract. Avoid
-importing AI Hub code or adding another signer in the Makefile.
+importing host runner code or adding another signer in the Makefile.
 
 1. Establish the tree after local convergence. Compare the actual index tree
    that will be committed. A later edit, changed gitlink or different staged
