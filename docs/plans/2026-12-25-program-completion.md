@@ -190,10 +190,14 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
   hides `str(error)`; `error.errors()` still has the input.
 - [ ] Keep a credential out of the text form of the model that holds it, in each library.
   A received or stored secret is a `t.SecretStr`. An issued token stays text for its
-  consumer and declares `repr=False`. `flext-auth` does since
-  [pull request 221](https://github.com/flext-sh/flext-auth/pull/221). Decide each field
-  by what it holds: a rule by name would also catch `token_type` and `token_endpoint`.
-  A JSON dump of a model with a secret gives the mask, so never build a request from it.
+  consumer and declares `repr=False`. `flext-auth` does since pull requests
+  [221](https://github.com/flext-sh/flext-auth/pull/221) and
+  [222](https://github.com/flext-sh/flext-auth/pull/222). Decide each field by what it
+  holds: a rule by name would also catch `token_type` and `token_endpoint`,
+  and would miss a password in a field called `credential`. List every text field.
+  A JSON dump of a model with a secret holds the mask. The reader of that dump must
+  refuse it: until the second of those requests, `update_config` of `flext-auth`
+  accepted the mask, which anybody knows, as the signing key. Test the refusal.
 
 ## Step C: connectors become declarations
 
