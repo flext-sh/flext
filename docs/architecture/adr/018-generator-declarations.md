@@ -326,7 +326,10 @@ section is history and governs nothing.*
   decision D1.)*
 - These two are the only deferral forms outside `__init__.py` and `flext.lazy`.
   Method-local imports, operation registries, module-object attribute access and
-  `TYPE_CHECKING` class splits remain prohibited.
+  `TYPE_CHECKING` class splits remain prohibited. The one exception for a method-local
+  import is the generated subfacade, as stated in the `u` rule of
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)
+  (operator, 2026-12-24).
 
 ##### Stand-in composition law (amended 2026-11-14)
 
@@ -736,7 +739,11 @@ marked superseded).
   2026-12-22 (operator):* that cost is bounded by the module budget of
   [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
   No part delegates to an adapter to escape it: the parts are composed by MRO and
-  imported by name (`from <pkg> import <Name>`).
+  imported by name (`from <pkg> import <Name>`). The private folder of a generated
+  domain facade is not one of these parts: the methods of the facade import its
+  classes, as stated in the `u` rule of
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)
+  (operator, 2026-12-24).
 
 ###### Dynamic resolution on use restored (2026-12-22)
 
@@ -969,10 +976,11 @@ imports each of the five letters and loads none of them.
   `from flext_cli._utilities._xlsx import <Name>`. Opening `u` loads
   `_utilities/xlsx.py` and nothing under `_xlsx/`. A heavy third-party library
   (openpyxl, git, rope) is imported only by the classes of the private folder. The
-  codemod writes this form. The same form holds in every facade family: an import
-  inside a method is allowed only in the generated subfacades of the facade families,
-  and stays prohibited everywhere else. The module budget of `u` does not change
-  (operator, 2026-12-24).
+  same form holds in every facade family: an import inside a method is allowed only in
+  the generated subfacades of the facade families, and stays prohibited everywhere
+  else. The module budget of `u` does not change (operator, 2026-12-24). *Decided, not
+  yet active:* the codemod is to write this form; its current executor still composes
+  the classes of the private folder by MRO (bead `flext-aa018`).
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
