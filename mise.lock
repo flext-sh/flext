@@ -2,35 +2,6 @@
 
 lockfile_version = 5
 
-[[tools."aqua:ast-grep/ast-grep"]]
-version = "0.51.3"
-backend = "aqua:ast-grep/ast-grep"
-specifiers = ["latest"]
-
-[tools."aqua:ast-grep/ast-grep"."platforms.linux-x64"]
-checksum = "sha256:22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47"
-checksum_source = "mise-versions"
-url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip"
-url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396224"
-
-[tools."aqua:ast-grep/ast-grep"."platforms.linux-x64-musl"]
-checksum = "sha256:22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47"
-checksum_source = "mise-versions"
-url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip"
-url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396224"
-
-[tools."aqua:ast-grep/ast-grep"."platforms.macos-arm64"]
-checksum = "sha256:7954eab1e2803d1485f263377be7f359db6d3915312b5d773cd575eb009330b1"
-checksum_source = "mise-versions"
-url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396910"
-
-[tools."aqua:ast-grep/ast-grep"."platforms.windows-x64"]
-checksum = "sha256:1f27ff60ee033bdfe5d7ea781a869e410b2d882d6c84a6afea8280fc4bbf0716"
-checksum_source = "mise-versions"
-url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753401129"
-
 [[tools."aqua:boyter/scc"]]
 version = "4.1.0"
 backend = "aqua:boyter/scc"
@@ -57,61 +28,61 @@ url = "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Windows_x86_64
 url_api = "https://api.github.com/repos/boyter/scc/releases/assets/549478880"
 
 [[tools."aqua:j178/prek"]]
-version = "0.5.11"
+version = "0.6.1"
 backend = "aqua:j178/prek"
 specifiers = ["latest"]
 
 [tools."aqua:j178/prek"."platforms.linux-x64"]
-checksum = "sha256:a4ff4c70aef6f21925aa52b82d0746095fbd66893ac3b053e859f6d3454c16ae"
-url = "https://github.com/j178/prek/releases/download/v0.5.11/prek-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/753780154"
+checksum = "sha256:4b227c3b6c6d0cba663971b1e0ad5a9c10eae0cc40bf5690778201e08be5c9b5"
+url = "https://github.com/j178/prek/releases/download/v0.6.1/prek-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591903"
 provenance = "github-attestations"
 
 [tools."aqua:j178/prek"."platforms.linux-x64-musl"]
-checksum = "sha256:e9e283683dae28716652a4c172bc4fb053eecd28b8938132d576af266f8dfecb"
-url = "https://github.com/j178/prek/releases/download/v0.5.11/prek-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/753780176"
+checksum = "sha256:438cfd5f6d9eb0e9159c62132e45bd988d352858ee60a0dc2d5edb47729d512e"
+url = "https://github.com/j178/prek/releases/download/v0.6.1/prek-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591934"
 provenance = "github-attestations"
 
 [tools."aqua:j178/prek"."platforms.macos-arm64"]
-checksum = "sha256:9c5ddc45402468a7e29b0e8b01453285f0bcd89e6e2eb02cbbb18bd54d13ed7d"
-url = "https://github.com/j178/prek/releases/download/v0.5.11/prek-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/753780046"
+checksum = "sha256:eb5fbb30a3e66f0c574dc2aa2459151809a47c5263f9979f20a9a991036441e8"
+url = "https://github.com/j178/prek/releases/download/v0.6.1/prek-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591673"
 provenance = "github-attestations"
 
 [tools."aqua:j178/prek"."platforms.windows-x64"]
-checksum = "sha256:6b396f6e369832b2458ac95e2e169536d64be4941b48fe116af21df7e1e9aea6"
-url = "https://github.com/j178/prek/releases/download/v0.5.11/prek-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/753780141"
+checksum = "sha256:7dffc5584ae903ea91263cc9c4f79cd74a0bc1b7e568fad863991773a2f35aaf"
+url = "https://github.com/j178/prek/releases/download/v0.6.1/prek-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591871"
 provenance = "github-attestations"
 
 [[tools.gh]]
-version = "2.105.0"
+version = "2.107.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188566"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl"]
-checksum = "sha256:79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188566"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:2a5d03103ae444927383b93d9ffd65579a26e2eb900ce1cf11f55258d5319ded"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188673"
+checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64"]
-checksum = "sha256:8813a72c899900afaa10e3fec8fbc64b908c89dbfe837e95ed2fa500fc140627"
-url = "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/761188741"
+checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
 provenance = "github-attestations"
 
 [[tools."github:direnv/direnv"]]
@@ -201,37 +172,8 @@ url = "https://github.com/kucherenko/jscpd/releases/download/v5.4.3/jscpd-window
 url_api = "https://api.github.com/repos/kucherenko/jscpd/releases/assets/723169167"
 provenance = "github-attestations"
 
-[[tools."github:marlon-costa-dc/beads"]]
-version = "1.3.4-dc.1"
-backend = "github:marlon-costa-dc/beads"
-specifiers = ["1.3.4-dc.1"]
-
-[tools."github:marlon-costa-dc/beads"."platforms.linux-x64"]
-checksum = "sha256:61c0d78e7b6912eb3dd3940f0df888a9433998c7fa75b2ea06dbe8191add15da"
-url = "https://github.com/marlon-costa-dc/beads/releases/download/v1.3.4-dc.1/beads_1.3.4-dc.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/marlon-costa-dc/beads/releases/assets/813211947"
-provenance = "github-attestations"
-
-[tools."github:marlon-costa-dc/beads"."platforms.linux-x64-musl"]
-checksum = "sha256:61c0d78e7b6912eb3dd3940f0df888a9433998c7fa75b2ea06dbe8191add15da"
-url = "https://github.com/marlon-costa-dc/beads/releases/download/v1.3.4-dc.1/beads_1.3.4-dc.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/marlon-costa-dc/beads/releases/assets/813211947"
-provenance = "github-attestations"
-
-[tools."github:marlon-costa-dc/beads"."platforms.macos-arm64"]
-checksum = "sha256:c84edd807298af0df5b9d470198ed8e5677bcb1dfc0cec3337f5ceac45e771dd"
-url = "https://github.com/marlon-costa-dc/beads/releases/download/v1.3.4-dc.1/beads_1.3.4-dc.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/marlon-costa-dc/beads/releases/assets/813254370"
-provenance = "github-attestations"
-
-[tools."github:marlon-costa-dc/beads"."platforms.windows-x64"]
-checksum = "sha256:476acfaef34773147933afc05dff06d98508d71227f052453736e9f5738bfe3a"
-url = "https://github.com/marlon-costa-dc/beads/releases/download/v1.3.4-dc.1/beads_1.3.4-dc.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/marlon-costa-dc/beads/releases/assets/813211980"
-provenance = "github-attestations"
-
 [[tools."github:microsoft/waza"]]
-version = "0.42.0"
+version = "0.42.5"
 backend = "github:microsoft/waza"
 specifiers = ["latest"]
 
@@ -239,57 +181,89 @@ specifiers = ["latest"]
 version_prefix = "v"
 
 [tools."github:microsoft/waza"."platforms.linux-x64"]
-checksum = "sha256:9865ce51080d005e34db343bda2d63280de864a30f9a95d6c986bf026935b40f"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.0/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/777879788"
+checksum = "sha256:4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784935"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.linux-x64-musl"]
-checksum = "sha256:9865ce51080d005e34db343bda2d63280de864a30f9a95d6c986bf026935b40f"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.0/waza-linux-amd64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/777879788"
+checksum = "sha256:4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-linux-amd64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784935"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.macos-arm64"]
-checksum = "sha256:4bf97aff186753b945ac16f7101ae22be791e5b4cd040dad69a3b88211c1cfe9"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.0/waza-darwin-arm64"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/777879739"
+checksum = "sha256:05e304ebcb5d345c4734f806ab0b6aac23103df334d410ca38140abd6703d401"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-darwin-arm64"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865784741"
 provenance = "github-attestations"
 
 [tools."github:microsoft/waza"."platforms.windows-x64"]
-checksum = "sha256:33bba90738e82fd7bfdc707ee8cfbf1f078b861c4d9488f8e972a6f4de4d9844"
-url = "https://github.com/microsoft/waza/releases/download/v0.42.0/waza-windows-amd64.exe"
-url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/777879975"
+checksum = "sha256:612c6894cf542447a414fb4585ee6c3565168d6cc96ea077954868ff5f08934a"
+url = "https://github.com/microsoft/waza/releases/download/v0.42.5/waza-windows-amd64.exe"
+url_api = "https://api.github.com/repos/microsoft/waza/releases/assets/865785430"
 provenance = "github-attestations"
 
 [[tools."github:qltysh/qlty"]]
-version = "0.673.0"
+version = "0.681.0"
 backend = "github:qltysh/qlty"
 specifiers = ["latest"]
 
 [tools."github:qltysh/qlty"."platforms.linux-x64"]
-checksum = "sha256:28aa78cf99dba7cc2e85980606a26cb616c13259b00469deafca60d67c4213f9"
-url = "https://github.com/qltysh/qlty/releases/download/v0.673.0/qlty-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/783611450"
+checksum = "sha256:dbd80e214451c35273008220d2de7d4bc9f52422e19cb622895308d66b8f0f67"
+url = "https://github.com/qltysh/qlty/releases/download/v0.681.0/qlty-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/880492762"
 provenance = "github-attestations"
 
 [tools."github:qltysh/qlty"."platforms.linux-x64-musl"]
-checksum = "sha256:b23e8be8ad0ced098398146194dee489566788018b5cd713b8ab877faec73c52"
-url = "https://github.com/qltysh/qlty/releases/download/v0.673.0/qlty-x86_64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/783611462"
+checksum = "sha256:1735c57274a298f0aaf7b0fe6be7d6692a7973e19ae1eb0994881ab188b659fb"
+url = "https://github.com/qltysh/qlty/releases/download/v0.681.0/qlty-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/880492768"
 provenance = "github-attestations"
 
 [tools."github:qltysh/qlty"."platforms.macos-arm64"]
-checksum = "sha256:a350943570a5b39033069749d6ff3cc19731187e7537679603f53861ac9bb21b"
-url = "https://github.com/qltysh/qlty/releases/download/v0.673.0/qlty-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/783611334"
+checksum = "sha256:11e47f15eaf1b4e0c569da61099457bb8e08d06a4cc52a2cf8f0b4381e861946"
+url = "https://github.com/qltysh/qlty/releases/download/v0.681.0/qlty-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/880492627"
 provenance = "github-attestations"
 
 [tools."github:qltysh/qlty"."platforms.windows-x64"]
-checksum = "sha256:297d1da48991a801e30bae9daf47e66ea1f26ed2c57a4409795629c8ca9353eb"
-url = "https://github.com/qltysh/qlty/releases/download/v0.673.0/qlty-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/783611417"
+checksum = "sha256:2725123cd0110283443b842b6d550aae277052503f6b6d10fa6f03b992d46fcb"
+url = "https://github.com/qltysh/qlty/releases/download/v0.681.0/qlty-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/880492723"
 provenance = "github-attestations"
+
+[[tools."github:rtk-ai/rtk"]]
+version = "1.3.0"
+backend = "github:rtk-ai/rtk"
+specifiers = ["latest"]
+
+[tools."github:rtk-ai/rtk".options]
+version_prefix = "v"
+
+[tools."github:rtk-ai/rtk"."platforms.linux-x64"]
+checksum = "sha256:cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/811764110"
+
+[tools."github:rtk-ai/rtk"."platforms.linux-x64-musl"]
+checksum = "sha256:cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/811764110"
+
+[tools."github:rtk-ai/rtk"."platforms.macos-arm64"]
+checksum = "sha256:f815ede4d19294150fb4d5cd6be337a2007ac621b8d3f669f5c9dce7996ef134"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/811764136"
+
+[tools."github:rtk-ai/rtk"."platforms.windows-x64"]
+checksum = "sha256:350863b6a2ad31f6a359b4ce63a644e3fe859be6fd070dd0ea971b2bd4c0b971"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/811764106"
 
 [[tools.gitleaks]]
 version = "8.30.1"
@@ -367,30 +341,30 @@ url = "https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-windows-x
 url_api = "https://api.github.com/repos/tamasfe/taplo/releases/assets/257323062"
 
 [[tools.uv]]
-version = "0.13.9"
+version = "0.13.15"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513954"
+checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]
-checksum = "sha256:58ccf5f1792b8a5a88d01bc910ea131a8b3db4a319a17ad5fad75e0845a3e271"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513984"
+checksum = "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648617"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:5aeca67f2283f75235de40d0bd9c0a5bbc5fce23b6d48b3bf9fa1b2db08382ca"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513631"
+checksum = "sha256:fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648064"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513940"
+checksum = "sha256:acd56d3aa1f34368c52f7f5d3230abdf3e17f43247c396c0096821f5219b5c6c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648563"
 provenance = "github-attestations"

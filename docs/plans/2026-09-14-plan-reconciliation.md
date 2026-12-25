@@ -53,8 +53,8 @@ state. No historical pass or merged earlier PR validates later WIP.
 ### Approved outcome
 
 Publish one reusable workflow, invoked by “Reconcilie os planos do FLEXT até terminar”,
-through canonical agents governance and AI Hub distribution. Collect FLEXT plans and
-their research into versioned `docs/plans/`, project them into the configured
+through the operator's governance catalog and host runner distribution. Collect FLEXT
+plans and their research into versioned `docs/plans/`, project them into the configured
 `~/docs/plans/` destination, then reconcile documentation, architecture decisions, and
 every open and closed FLEXT Bead against evidence.
 
@@ -66,7 +66,7 @@ collector and workflow is explicitly in scope.
 ### Sequential delivery
 
 1. Deliver the usable automation increment: fixed Make effects, the governance workflow
-   distributed through AI Hub, and the incremental collector integrated with the
+   distributed through the host runner, and the incremental collector integrated with the
    workspace `make docs` lifecycle.
 2. Prove collection, projection, reconciliation, and interrupted-cycle resumption with
    one real plan and its annexes through reviewed integration.
@@ -96,12 +96,13 @@ generated Makefiles.
 
 ### Governance ownership and distribution
 
-`agents` owns generic rules, skills, commands, their supporting resources, and semantic
-evaluations. Reconcile the existing documentation, architecture, Beads, Make, handoff,
-and plan-ownership procedures before adding the workflow composition
-`plan-reconciliation` and command `/reconcile-plans`.
+The operator's governance catalog owns generic rules, skills, commands, their
+supporting resources, and semantic evaluations. Reconcile the existing documentation,
+architecture, Beads, Make, handoff, and plan-ownership procedures before adding the
+workflow composition `plan-reconciliation` and command `/reconcile-plans`.
 
-AI Hub consumes the published governance bundle, selects capabilities, and reconciles
+The host runner consumes the published governance bundle, selects capabilities, and
+reconciles
 managed provider projections. Creation, renaming, and removal must reach FLEXT consumers
 through that owner. Preserve independent local material; remove obsolete managed
 identities with ownership evidence. Prove a second generation has no further changes.

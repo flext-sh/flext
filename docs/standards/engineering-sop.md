@@ -1,6 +1,6 @@
 # Engineering SOP — Pre-PR Readiness, Test Performance, and Test Quality
 
-<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-17.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -24,7 +24,8 @@ This SOP is the operational checklist a change passes before it becomes a pull r
 and again before it merges. It binds every lane in this workspace. It adds no rule that
 contradicts the root `AGENTS.md`, the owning ADR, or the operator's newest instruction;
 where they differ, those win. Normative terms: MUST and MUST NOT are mandatory; SHOULD
-is expected and a deviation needs a recorded reason on the active Bead.
+is expected and a deviation needs a recorded reason on the active Bead, or on the pull
+request when no tracker is available.
 
 ## Scope and authority
 
@@ -34,7 +35,11 @@ is expected and a deviation needs a recorded reason on the active Bead.
   topic-owning ADR, then root and member law, then the active Bead as execution state.
 - Execution authority: the canonical Make/CLI surface only. A broken verb is repaired at
   its owner and rerun through the same surface.
-- Beads is execution truth. A report, a commit, or a green local run is not delivery.
+- Beads is execution truth where the tracker is selected and available. Without one,
+  every Bead step in this SOP is carried by the pull request and nothing waits, blocks,
+  or fails for lack of a Bead
+  (the Beads traceability rule of the operator's governance catalog).
+  A report, a commit, or a green local run is not delivery.
 - One owner per rule. This SOP is the only pre-PR SOP; a second document restating it
   is a duplicate owner and is removed in favor of this one.
 
@@ -47,8 +52,8 @@ FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, and YAGNI. Before a
 any symbol, prove the capability does not already exist in the project or in an earlier
 layer; the first attempt to add is refused until that proof is recorded, and the
 existing owner is extended instead of a second one beside it. A change that grows the
-code is redesigned before it lands. The universal owner is law 2 in
-`~/agents/rules/law.md`; this paragraph applies it to every FLEXT lane.
+code is redesigned before it lands. The universal owner is law 2 of the operator's
+governance catalog; this paragraph applies it to every FLEXT lane.
 
 1. **Fix at the cause.** Reproduce through the canonical entry point, bind the failing
    artifact to its revision, and prove the mechanism (debug, trace, profile) before
@@ -65,12 +70,17 @@ code is redesigned before it lands. The universal owner is law 2 in
    affected participants. One active integration candidate per lane.
 6. **One slice at a time.** `make check`/`make upg` when sources, dependencies, or generated
    surfaces change; commit through the hook, which runs the gates; `merge --no-ff` the
-   integration tip; push; pull request. The required integration CI checks are the gate:
-   a red is fixed at its cause in the same lane; then merge and runtime proof. Gates are
-   not rerun as a separate pre-commit or pre-push step. Long waits (gate queues, CI,
-   landings) run in the background or in a subagent.
+   integration tip; push; pull request. For internal repositories, verify that the
+   active ruleset for the target integration or production branch requires the declared
+   CI checks and that their workflows report success on the exact PR head. Repair
+   missing or failing checks at their owner before merging. Prove the merged runtime.
+   Run long waits in the background without duplicating local gates.
 7. **RCA gate.** A red gate found mid-slice is fixed in the same slice at its owner. No
-   new feature starts on a known-defective base.
+   new feature starts on a known-defective base. For an import budget failure, apply
+   the applicable `flext-infra` codemods through `make mod` in the affected project,
+   including lazy export fixes where indicated. If a repair is missing, fix the
+   codemod at its owner. Rerun the same measurement against the unchanged budget.
+   Never patch imports or generated exports by hand or relax the limit.
 8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. The
    worker implements and reports; the coordinator merges, closes, and retires.
 
@@ -96,8 +106,9 @@ change stays on its lane.
 | Remote             | Lane merged forward from integration tip, conflicts resolved, no conflict block |
 | CI                 | Required checks green on the exact head that will merge                         |
 
-Merge discipline: merge commit only, on the exact green head, one subject per PR. A
-merge needing elevated privileges runs only with explicit operator authorization.
+WIP uses a merge commit on the exact green head, one subject per PR, even when
+the repository offers squash. A merge needing elevated privileges runs only with
+explicit operator authorization.
 
 A change is not ready when any of these is true:
 
@@ -113,7 +124,7 @@ A lane that cannot merge green within its session is split, not extended.
 ## 3. Test performance
 
 The timeout ladder, per-item slow bound, and run deadline are policy-owned by the shared
-[canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+canonical commands rule of the operator's governance catalog
 and applied by the typed `flext-infra` tooling SSOT and its runner. Read them from that
 owner; never restate, duplicate, or raise a limit to make a test fit. Remove the latency
 or split the case.
@@ -219,7 +230,8 @@ Repair protocol:
 Run in order from the workspace or worktree root. A lane never starts two heavy verbs at
 once; cross-lane concurrency is owned by the host admission queue.
 
-1. **Scope and lane.** One Bead claimed, lane declared, integration tip absorbed.
+1. **Scope and lane.** One Bead claimed where a tracker is available, lane declared,
+   integration tip absorbed.
 
     ```bash
     git fetch origin 0.12.0-dev

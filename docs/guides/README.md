@@ -1,5 +1,7 @@
 # Guides Index
 
+<!-- Revision 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Canonical Guides](#canonical-guides)
@@ -33,9 +35,11 @@ shared owner rather than copying engineering law into each package.
 - [Make Commands](make-commands.md) — selector-free public Make verbs, operation
   ownership, single-pass contracts, and lane verification (`ADR-003`, `ADR-004`,
   `ADR-025`, `ADR-029`, `ADR-030`).
+- [Make execution and integration](../ways-of-working/make-execution-and-integration.md)
+  covers the root performance review, reusable services and rollout criteria.
 - [Development](development.md) — day-to-day coding workflow, facade MRO
   (`c -> t -> p -> m -> u`), and code generation.
-- [Configuration](configuration.md) — layer-0 `FlextSettings`, YAML configuration
+- [Configuration](configuration.md) — layer-0 `FlextSettings`, YAML/TOML configuration
   layers, and environment precedence (`ADR-024`).
 - [Testing](testing.md) — incremental and full Testmon suite execution,
   `flext-tests` factories, and real-consumer validation (`ADR-029`).

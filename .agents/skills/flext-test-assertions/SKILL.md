@@ -1,8 +1,8 @@
 ---
 name: flext-test-assertions
-description: >
-  Convert or write FLEXT test assertions through the canonical tm matchers and the
-  flext-infra rewire-test-assert catalog, with the fewest statements. USE FOR: tm. DO NOT USE FOR: ad-hoc matchers.
+description: >-
+  Write FLEXT test assertions through the canonical tm matchers, with the fewest
+  statements. USE FOR: tm. DO NOT USE FOR: ad-hoc matchers.
 license: MIT
 metadata:
   version: "1.0"
@@ -13,7 +13,7 @@ metadata:
 Use when a FLEXT test asserts anything. The
 `docs/guides/using-flext-tests.md#workspace-assertion-standard`
 owns the patterns and the
-`docs/guides/codemod-rules.md` owns the catalog; this skill
+`docs/guides/codemod-rules.md` owns mass conversion; this skill
 holds only the procedure.
 
 1. Bind `tm` through the project's tests facade (`from tests import tm`), never a local
@@ -25,11 +25,9 @@ holds only the procedure.
 3. Keep a branch only when the condition needs it (None or isinstance narrowing, a bare
    name or attribute, `and`/`or`/conditional): one negated branch,
    `if not (condition): tm.reject(...)`. Never an empty `if condition: pass` branch.
-4. Convert existing code with the owner, never by hand: `make mod RULES=<id>` for each
-   `rewire-test-assert-*` id, `make mod RULES=import-header--tests` when `tm` is left
-   unbound, and `rewire-test-reject-pass-branch*` for empty branches an older rewrite
-   left. Measure the selection with code-review-graph (`impact --files`) before and
-   the gate after.
+4. Use `tm` in every test you write or change. Existing asserts are converted in mass by
+   the flext-infra codemod, never by hand; that conversion does not exist today and no
+   gate detects a bare `assert` in a test (`flext-brr3y`). Report the need to that bead.
 
 ## Examples
 
@@ -37,4 +35,4 @@ holds only the procedure.
 
 ## Troubleshooting
 
-- `tm` unbound: run `make mod RULES=import-header--tests`.
+- `tm` unbound: import it from the project's tests facade (`from tests import tm`).

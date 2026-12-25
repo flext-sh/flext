@@ -94,8 +94,8 @@ artesanais. Sem aumento de erro de lint; testes 100% verdes.
   183/200). Textos FLEXT-law por tipo:
   - `smell_function_parameters`: fix CONTEXTUAL — single caller → inline; option bag
     verdadeiro → UM `m.<Domain>Spec` via `model_validate(kwargs)`; API pública
-    fixed-shape → mantém params tipados explícitos. "Criar params model só para calar a
-    regra é ABOMINABLE."
+    fixed-shape → mantém params tipados explícitos. "Criar params model só para
+    calar a regra é ABOMINABLE."
   - `smell_function_complexity`: decomposição OO — extrair passos coesos em métodos de
     mixin MRO/facade aninhada; `match-case` + dispatch `MappingProxyType`; combinadores
     `r[T]`.

@@ -21,6 +21,11 @@ typed slot content, preserving authored code and native identity. See
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | This page; the living census and wave status (beads `flext-pipol`, `flext-u9h2i`). | [ADR-028 Decision 17, amendment 2026-10-28](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) |
 
+Operator order, 2026-12-24: the removal of `libcst` is finished, no code calls `ast`
+without Rope, and **every phase is a callback of one Rope cycle**. The order has no
+exception for the projection. The open sites, their order and the acceptance criteria are
+in the [flext-infra PRD](../prd/infra/infra-least-code.md#one-rope-cycle).
+
 Operator law, 2026-10-28: **rope is the only accepted Python interpreter in
 FLEXT's own code.** The flext-infra engine never parses, analyzes or rewrites
 Python source with the `ast` module, `libcst`, or `re` applied to code — every
@@ -146,7 +151,6 @@ through its normal owner.
 | Engine                   | Domain                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rope                     | Python analysis and refactoring: one loop and native session/index per repository per invocation, shared by DI; small dependency-closed cohorts use the same publisher within the five-second transaction budget (ADR-028 [Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17); ADR-018 [transaction contract](../architecture/adr/018-generator-declarations.md#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)). This does not mean one physical transaction for the whole invocation. Native refactorings first (rename, move, restructure, ImportOrganizer); custom transforms operate on the indexed PyModules through rope's public API. |
-| ast-grep                 | Declarative rules (detection AND fix), one generalized rule per law (ADR-028 [Decision 11](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-11), [Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)); the rules catalog is SSOT data.                                                                                                                                                                                                                                                                                                                                                                                             |
 | sed                      | Non-Python text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Generator (`make check`) | Projections from declared templates.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
@@ -169,7 +173,7 @@ a typed warning marks the route (`compat: <route> -> <new owner>; fix:
 Consumer waves organize the `make mod` corrections; they do not postpone a
 reported use, which is fixed immediately. The route is deleted within the
 one-week window defined by
-[ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+[ADR-028 Decision 7 item 1](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
 An exception exists only when the operator documents and authorizes it.
 Detection without a fix form is a rule defect.
 
@@ -185,5 +189,7 @@ in the commit.
 A site with no rope-expressible equivalent (for example, runtime-object
 semantics: `is`-identity, `__mro__` of live classes, protocol checks) is
 reported as `BLOCKED-ON-ROPE-CAPABILITY` with the rope API evaluated, and
-stays untouched until the operator rules; an alternative parser is never
-silently kept.
+keeps its source; an alternative parser is never silently kept. The site stays
+a violation and the rule is completed at its owner
+([ADR-028 Decision 21](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21),
+item 5).

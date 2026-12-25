@@ -54,16 +54,18 @@ settings = FlextCliSettings.fetch_global()
 ```
 
 If you need a project-specific subclass, extend `FlextSettings` (or `FlextCliSettings`)
-with `m.SettingsConfigDict`:
+with `FlextSettingsConfig.SettingsConfigDict` (its own lazy entry):
 
 ```python
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, FlextSettingsConfig
 
 
 class FlextApiSettings(FlextSettings):
     """API settings read from ``FLEXT_API_*`` environment variables."""
 
-    model_config = m.SettingsConfigDict(env_prefix="FLEXT_API_", extra="ignore")
+    model_config = FlextSettingsConfig.SettingsConfigDict(
+        env_prefix="FLEXT_API_", extra="ignore"
+    )
 ```
 
 ## Model-driven command
@@ -166,7 +168,7 @@ returns a failure before dependent work. Native I/O failures retain their origin
 exception and the number of bytes already sent. `stdout_read_until` reads the reply
 on that same handle, and the caller still owns termination and reaping.
 
-This communication contract supports the AI Hub JSONC document session: one SDK
+This communication contract supports the host runner's JSONC document session: one SDK
 parse retains its tree while Python composes the declared changes, then the same
 child applies the complete batch. It does not authorize another process runner,
 parser, hidden retry or unverified success. Qualification requires real request/reply

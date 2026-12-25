@@ -1,5 +1,7 @@
 # Using flext-tests
 
+<!-- Revision 2026-12-13.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+
 <!-- TOC START -->
 
 - [Reuse surface and ownership](#reuse-surface-and-ownership)
@@ -8,6 +10,8 @@
 - [Essential fixtures](#essential-fixtures)
 - [Resetting singletons manually](#resetting-singletons-manually)
 - [Testing result flows](#testing-result-flows)
+- [Declarative public contracts](#declarative-public-contracts)
+- [Owned files and cleanup](#owned-files-and-cleanup)
 - [Workspace Assertion Standard](#workspace-assertion-standard)
 - [Good practices](#good-practices)
 - [Make/codegen boundary](#makecodegen-boundary)
@@ -37,23 +41,39 @@ submodule.
 | fixtures           | pytest11 plugin (`conftest_plugin`)           | settings, session runtime, scratch storage, project metadata, connectivity                                       |
 | scenario templates | `tests/fixtures/**` + `u.Cli.template_render` | long or embedded scenario sources                                                                                |
 
+Scenario templates are artifact bytes, not imported fixture implementations.
+`fixture_tree` materializes them into an owned temporary destination. Executable
+builders stay in the test facade families and pytest wiring stays in `conftest.py`.
+See [ADR-028 Decision 6](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-6).
+
 ## Execution budgets
 
 Budgets are configuration-owned by `flext-infra/src/flext_infra/config/tooling.yaml`:
 `ordinary-timeout-seconds` (2 s) measures the test call, `slow-timeout-seconds`
 (20 s) applies to `slow` and the heavy capability markers, and
-`run-timeout-seconds` (240 s) is the fleet-wide suite clock — one invocation owns one
-budget across every member suite. Collection, session setup, fixture teardown and
-plugin bookkeeping belong to the suite deadline. A test that starts a child process is
+`run-timeout-seconds` (240 s in the inspected shared defaults) is the per-member
+suite clock. Each dispatched member receives its own budget; later members do
+not inherit only the time left by predecessors. Collection, session setup,
+fixture teardown and plugin bookkeeping belong to the suite deadline. A test that
+starts a child process is
 a process-boundary test and carries the `slow` marker instead of straining the ordinary
 budget.
 
+These numbers describe inspected defaults, not constants for tests to copy.
+Consume the elected typed policy, including any declared member overlay.
+`harness-run-timeout-seconds` owns the separate harness suite budget. See
+[execution budgets](testing.md#execution-budgets-and-the-shared-runner).
+
 ## Aliases
 
-Import the aliases each test consumes from the public `flext_tests` package root.
+Import the aliases each test consumes from its generated `tests` namespace.
+The declaration owners compose the production facade and `flext_tests`; a
+behavioral consumer does not repeat those upstream imports.
 
-`flext_tests` reexports `d`, `e`, `h`, `r`, `x` from `flext_infra` and exposes domain
-helpers (`tk`, `td`, `tf`, `tv`, `tm`).
+The toolkit publishes operational exports such as `d`, `e`, `h`, `r`, `x` and
+domain helpers such as `tk`, `td`, `tf`, `tm`. The generated namespace determines
+the actual available exports. Do not assume that a historical alias such as `tv`
+or an upstream class is present in every consumer.
 
 | Alias | Purpose                                          |
 | ----- | ------------------------------------------------ |
@@ -67,51 +87,47 @@ helpers (`tk`, `td`, `tf`, `tv`, `tm`).
 | `u`   | utilities                                        |
 
 **Important:** `s` is the service/test-runtime alias. Test settings are accessed via
-`FlextTestsSettings` (no short alias).
+their declared public type, `FlextTestsSettings` in the toolkit owner, or the
+shared settings fixtures. There is no newly introduced short settings alias.
+An import header supplies only the names used by that module; it is not a reason
+to add unused `c/m/p/t/tm/u` imports.
 
 ## Essential fixtures
 
 Add `flext_tests` to your project test dependencies and use these fixtures in
 `conftest.py` or directly in tests:
 
-| Fixture                  | Purpose                                                                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `reset_settings`         | Explicit fixture resetting `FlextSettings`, `FlextTestsSettings`, and `FlextContainer` before and after its consumer.       |
-| `test_runtime`           | Explicit fixture binding `c`, `e`, `m`, `p`, `r`, `t`, `u` and `service`/`settings`/`logger` on `FlextTestsCase` instances. |
-| `settings`               | Clean `FlextTestsSettings(debug=True, trace=False)`.                                                                        |
-| `settings_factory`       | Factory for creating project-specific settings instances.                                                                   |
-| `temp_dir` / `temp_file` | Temporary paths isolated per test.                                                                                          |
+| Fixture                  | Purpose                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `reset_settings`         | Explicit fixture resetting `FlextSettings`, `FlextTestsSettings`, and `FlextContainer` before and after its consumer. |
+| `test_runtime`           | Explicit lease of the shared reset lifecycle; it does not construct consumer dependencies or bind instance fields.    |
+| `settings`               | Clean `FlextTestsSettings(debug=True, trace=False)`.                                                                  |
+| `settings_factory`       | Factory for creating project-specific settings instances.                                                             |
+| `temp_dir` / `temp_file` | Temporary paths isolated per test.                                                                                    |
 
 With the settings plugin loaded, its `pytest_runtest_setup` and
 `pytest_runtest_teardown` hooks perform automatic isolation. The two explicit fixtures
 above are not declared with `autouse=True`.
 
-```python
-from __future__ import annotations
-
-from flext_core import FlextSettings
-from flext_tests import FlextTestsSettings, tm
-
-
-def test_settings_isolation(settings: FlextTestsSettings) -> None:
-    """The fixture settings stay distinct from the global singleton."""
-    settings.debug = True
-    # The settings plugin resets runtime singletons between test functions.
-    tm.fail(FlextSettings.fetch_global() is settings)
-```
+When testing settings isolation, consume the fixture's public settings contract
+through `p`/`t` and the concrete public settings factory through its generated
+export. Verify the actual promised isolation between the global and test settings
+owners. Do not assume every project's `tests` namespace exports the upstream
+`FlextSettings` class, or create a direct upstream import to bypass that namespace.
+The plugin resets runtime singletons between test functions; it does not create
+fresh state for every generated Hypothesis example.
 
 ## Resetting singletons manually
 
-When a fixture is not enough:
+The shared settings plugin already owns the paired calls to
+`FlextSettings.reset_for_testing()`, `FlextTestsSettings.reset_for_testing()` and
+`FlextContainer.reset_for_testing()`. Prefer `reset_settings` or `test_runtime`
+over copying that sequence into each consumer.
 
-```python
-from flext_core import FlextContainer, FlextSettings
-from flext_tests import FlextTestsSettings
-
-FlextSettings.reset_for_testing()
-FlextTestsSettings.reset_for_testing()
-FlextContainer.reset_for_testing()
-```
+When a standalone consumer has no plugin, its declared public settings/container
+owner must provide the same before/after lifecycle. Invoke that exported owner,
+restore state in `finally`, and test the public state after exceptional exit.
+Never clear a private singleton cache or reach into a private plugin method.
 
 ## Testing result flows
 
@@ -136,41 +152,109 @@ Inspect a container through `FlextTestsDocker.fetch_container_info(name)`; it is
 single owner of container status and fails `NOT_PROVISIONED` for an absent
 container.
 
-Use the `r` alias instead of importing from `returns` directly:
+Use the generated `r` alias instead of importing from `returns` directly.
+A domain scenario such as successful division or division-by-zero rejection
+belongs to the real public domain operation. Do not define a replacement
+`safe_divide` implementation in a test just to demonstrate a passing result.
+The following example tests the toolkit's actual public payload contract:
 
 ```python
 from __future__ import annotations
 
-from math import isclose
-
-from flext_tests import p, r, tm
+from tests import c, r, tm, u
 
 
-def safe_divide(a: float, b: float) -> p.Result[float]:
-    """Divide ``a`` by ``b`` and fail explicitly on a zero divisor.
+class TestsPublicResultContract:
+    """Results preserve caller-supplied payloads and failure diagnostics."""
 
-    Returns:
-        The quotient, or a ``division_by_zero`` failure.
+    class Tests:
+        """Public result contract cases."""
 
-    """
-    if b == 0:
-        return r[float].fail("division_by_zero")
-    return r[float].ok(a / b)
+    @staticmethod
+    @c.Tests.MARK.parametrize(
+        "payload",
+        [
+            u.Tests.param("", id="empty-payload-is-success"),
+            u.Tests.param("ação", id="unicode-payload-is-preserved"),
+        ],
+    )
+    def test_success_preserves_payload(payload: str) -> None:
+        """A successful result preserves even an empty payload."""
+        tm.that(tm.ok(r[str].ok(payload)), eq=payload)
 
-
-def test_safe_divide() -> None:
-    """Division succeeds for a nonzero divisor and fails for zero."""
-    quotient = tm.ok(safe_divide(10, 2))
-    tm.ok(isclose(quotient, 5.0))
-    tm.fail(safe_divide(10, 0))
+    @staticmethod
+    def test_failure_preserves_diagnostic() -> None:
+        """The failure matcher returns the caller's diagnostic."""
+        diagnostic = "invalid caller input"
+        tm.that(tm.fail(r[str].fail(diagnostic)), eq=diagnostic)
 ```
+
+## Declarative public contracts
+
+The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
+generator; `u.Tests.param` and `pytest.raises` expose native pytest functions
+through their shared owner. There is no per-project wrapper, dispatch table or
+new declarative language. `tm` remains the assertion owner.
+
+For a project operation, replace only the operation-specific data and public
+call, then compare its observed result with an independent expectation. Use the
+[contract table](../standards/testing.md#behavior-contract-and-case-design) to
+include accepted inputs, errors, effects and teardown. Keep same-behavior rows
+together and different lifecycle conditions in separate tests.
+
+| Need                                       | Existing public surface                         | Design constraint                                                              |
+| ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
+| Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
+| Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
+| Exceptions                                 | `pytest.raises`                                 | Assert the documented category and public detail; do not catch every exception |
+| Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |
+| Filesystem scenarios                       | `fixture_tree`, `tf`, `tmp_path`                | Real isolated files; no private state injection                                |
+| CLI observation                            | `u.Tests.cli_in_process`                        | Observe exit/result, stdout/stderr and documented effects                      |
+| Property domains                           | Existing admitted library/facade integration    | Supported invariants, fresh state per example and independent oracle           |
+| General call skeleton (proposed extension) | Existing source-derived protocol/scaffold owner | Preserve signature; unimplemented expectations cannot become green tests       |
+
+The current implementation already projects protocol contracts and supplies a
+typed [`test_api.py.j2` seed](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/tests/test_api.py.j2).
+The [protocol projection owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/protocol_models.py)
+retains that existing responsibility. General generation of call skeletons for
+arbitrary public operations remains a proposed extension to those owners; this
+guide does not claim that capability is implemented.
+
+Parameter values are not copied by pytest. Avoid shared mutable objects created
+at collection time. Native stacked parametrization also multiplies cases; use an
+explicit list when only a subset of combinations has behavioral meaning.
+Hypothesis integration and signature generation require the
+[typed ownership and PEP contract](../standards/testing.md#pep-contracts-and-generated-signatures);
+this guide does not introduce unimplemented facade names.
+
+## Owned files and cleanup
+
+Use `tf.files(...)` for a context-owned group of files, or a public `tf` manager
+when the test must observe `created_files`, `created_dirs` and `cleanup()`.
+Creation options must validate before filesystem effects. Cleanup must run after
+normal and exceptional exit, remove only owned artifacts and preserve failures.
+
+Test link replacement through a real symlink in `tmp_path`: the owned link is
+removed while the target remains unchanged. Test failed removal through a real
+filesystem precondition. Observe the propagated error and remaining public
+tracking, repair the precondition and invoke public cleanup again. A repeat after
+successful cleanup is safe. Never patch `unlink`, replace a private list or use
+`ignore_errors=True` to manufacture those outcomes.
+
+The [strict teardown standard](../standards/testing.md#resource-ownership-and-strict-teardown)
+owns the full acceptance matrix. The call result alone does not establish a
+passing test if teardown failed.
 
 ## Workspace Assertion Standard
 
 This contract applies to first-party workspace roots, attached members, and
-standalone packages. `flext-tests` owns matcher behavior; the universal
-`rewire-test-assert-*` catalog in `flext-infra` owns automated migration. Project
-facades may reexport the canonical `tm`, but never implement a competing matcher
+standalone packages. `flext-tests` owns matcher behavior and `flext-infra` owns the
+automated migration. The duty to use `tm` binds, but today nothing in flext-infra detects
+a bare `assert` in a test or converts it: the `rewire-test-assert-*` rules were deleted
+on 2026-12-14, and `semantic:test-assert-to-matcher` is declared without an implementation.
+Its return is tracked in `flext-brr3y`; the gaps are listed in
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+Project facades may reexport the canonical `tm`, but never implement a competing matcher
 or a project-specific assertion rewrite.
 
 | Intent                                    | Public pattern                                                                   | Required invariant                                                                                                                 |
@@ -222,11 +306,8 @@ unresolved or unadmitted findings remain open rather than being classified green
   `or`, conditional expression) in one negated branch that calls `tm.reject()`.
   It must not introduce assignments that change the election of global,
   nonlocal, or local names.
-- Convert existing asserts with the owner catalog, never by hand:
-  `make mod RULES=<rewire-test-assert-* id>`; the generated import header binds
-  `tm` (`make mod RULES=import-header--tests` when a selection leaves it
-  unbound), and `rewire-test-reject-pass-branch*` folds an empty-branch shape
-  written by an older rewrite.
+- Write new tests with `tm`. Convert existing asserts in mass with the owner's
+  automation, never by hand; that automation is not active today (`flext-brr3y`).
 - Use `settings_factory` when a project-specific settings subclass is required.
 - Use `tm.ok(result)` and `tm.fail(result)` for result assertions; inspect state
   properties directly only when that state query is the behavior under test.
@@ -252,27 +333,28 @@ Do not mutate a global singleton without the settings plugin or explicit reset f
 providing isolation. Do not import a separate result implementation from `returns`;
 exercise the public `r` facade used by the production consumer.
 
-For a standalone test without the settings plugin, keep the reset on both sides of the
-mutation, including assertion failure:
+For a standalone test without the settings plugin, keep the public reset on both
+sides of the mutation, including assertion failure. `try/finally` preserves that
+lifecycle; a reset only after a successful assertion does not. Keep the concrete
+settings type at its existing owner and consume the generated export instead of
+copying upstream imports. Do not use a handwritten sample operation, a private
+cache reset or a broad exception handler as evidence of production behavior.
 
-```python
-from flext_core import FlextSettings
-from flext_tests import tm
-
-
-def test_settings_override() -> None:
-    """A debug override is visible and reset on both sides of the test."""
-    FlextSettings.reset_for_testing()
-    try:
-        settings = FlextSettings.fetch_global()
-        settings.debug = True
-        tm.ok(settings.debug)
-    finally:
-        FlextSettings.reset_for_testing()
-```
+Do not report an incremental selection or cached receipt as complete new coverage.
+Do not increase worker counts, suppress warnings or remove cleanup observations
+to obtain shorter runs. Compare the same scope and installed policy using the
+[coverage and efficiency requirements](../standards/testing.md#coverage-and-efficiency-evidence).
 
 ## Related
 
 - `flext-tests/src/flext_tests/_fixtures/settings.py`
 - [Architecture ADR 004](../architecture/adr/004-generated-make-codegen-ssot-flext-infra.md)
 - [Testing standards](../standards/testing.md)
+- [Testing execution guide](testing.md)
+- [pytest parametrization](https://docs.pytest.org/en/stable/how-to/parametrize.html)
+- [Hypothesis health checks](https://hypothesis.readthedocs.io/en/latest/healthchecks.html)
+
+Revision 2026-12-13.1 · Marlon Costa · <marlon.costa@datacosmos.com.br>. Corrected
+generated-namespace imports, fixture lifecycle and per-member budgets. Added
+declarative public-contract and cleanup guidance. Runtime acceptance belongs to
+each repository's recorded canonical validation, not to this documentation edit.
