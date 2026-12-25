@@ -10,7 +10,7 @@
 
 <!-- TOC END -->
 
-<!-- Revision 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 The single versioned FLEXT plan. It absorbs the old FLEXT plans, handoffs and roadmap
 prose; [docs/roadmap/index.md](roadmap/index.md) now points here. Beads is the execution
@@ -59,12 +59,37 @@ Priorities below are the plan's proposal; the tracker applies them.
 
 ## Current execution order
 
-1. Finish, review, save, PR and merge this plan (`flext-xc2n6.1`).
-2. Land the in-flight P0 hotfix: `flext-rgvon` after `flext-0eqr6`.
-3. Fix the P0 toolchain bootstrap (`flext-zb2bm`) before the next relock.
-4. Align the tracker (epics labeled `plano`, parent links, types and priorities) once
-   the host runner's WIP verbs are installed; blocked.
-5. Sweep the workspace lanes, preserve, annotate and retire them.
-6. Drain the member lanes that own open beads.
-7. External entries stay with their owner sessions; align the external notes, Drive,
-   Jira and Gmail when those sources are available.
+Three written plans carry the open work on code laws and reuse. Each one has a goal
+prompt, its steps and its own progress table; this page only orders them. Read a plan at
+the current tip, because several sessions change them on the same day.
+
+| Order | Plan                                                                               | Owns                                                                                                           | Starts when                                                                                   |
+| ----- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1     | [Outbound HTTP](plans/2026-12-25-outbound-http-completion.md)                      | The HTTP lineage: credentials, the Oracle connectors, link checking                                            | now: its steps 1 to 5 are written. It deletes code that the other two would otherwise convert |
+| 2     | [Test laws](plans/2026-12-25-test-law-codemod.md)                                  | The Rope engine tasks 1 to 4, the test rows, and the batches of the [ledger](prd/infra/retired-rule-ledger.md) | now, in `flext-infra`: it shares no file with order 1, except step 1 of that plan             |
+| 3     | [Import, place, name and composition laws](plans/2026-12-25-import-law-codemod.md) | `import-normalization`, `domain-modules`, forwarding classes                                                   | after the engine tasks of order 2                                                             |
+
+The [least-code requirements](prd/infra/infra-least-code.md) order the reduction of the
+engine itself. No step of these plans removes a law without a holder.
+
+One rule joins them: a correction reaches a consumer only after every member is at zero
+with it, by the batches and the order that the operator's governance catalog records. A
+new defect found in a consumer returns to `flext-infra` as a test case.
+
+To run the whole program, give an agent this prompt:
+
+```text
+Read docs/plano.md of github.com/flext-sh/flext at the tip of 0.12.0-dev, section
+"Current execution order". Take the first plan of the table with a step that is not
+merged and that no other session is doing: look at its progress table, at the open pull
+requests and at the tracker. Then follow the goal prompt of that plan, one step per pull
+request, until the step is merged and recorded. Return to this table and repeat. Stop
+only at an entry of "Operator decisions", and say which one.
+```
+
+Open besides these plans:
+
+1. Fix the toolchain bootstrap (`flext-zb2bm`) before the next relock.
+2. Sweep the workspace lanes, preserve, annotate and retire them.
+3. Drain the member lanes that own open beads.
+4. External entries stay with their owner sessions.
