@@ -1,8 +1,6 @@
 # Codemod Rules
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
-
-<!-- Revision 2026-12-23.2; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-24.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -10,7 +8,7 @@
 - [Make verbs](#make-verbs)
   - [Production usage and method visibility](#production-usage-and-method-visibility)
   - [Derivation caches](#derivation-caches)
-- [Structural rules](#structural-rules)
+- [Authored rules](#authored-rules)
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
   - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
   - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
@@ -69,16 +67,21 @@ family imports remain forbidden. Family declarations composing upstream same-let
 facades follow ADR-028 Decision 10; they are not layer-zero self-imports.
 Generation and codemod agreement require runtime validation after source changes.
 
-| Layer                             | ast-grep rules                                                                                                                                                                                                                                                                                                  | Text rules                                              |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Universal (every project)         | ~~`flext-infra/src/flext_infra/config/rules/ast-grep/` (`sgconfig.yml` with `scope: universal`)~~ **superseded**: the ast-grep codemod catalog was exterminated ([flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890)); the law lives in the Rope import law and the governance catalog | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
-| Runtime (consumers of a provider) | ~~an installed package's `sgconfig.yml` with `scope: runtime`~~ **superseded** (same extermination)                                                                                                                                                                                                             | none                                                    |
-| Project overlay                   | ~~`<repo>/config/rules/ast-grep/sgconfig.yml`~~ **superseded** (same extermination)                                                                                                                                                                                                                             | `<repo>/config/rules/mod/sed.yaml`                      |
+| Layer                     | Python rules (Rope)                                                 | Text rules                                              |
+| ------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
+| Universal (every project) | `flext-infra/src/flext_infra/config/rules/rope/contracts.yaml`      | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
+| Project overlay           | `<repo>/config/rules/rope/contracts.yaml`, only its own symbols     | `<repo>/config/rules/mod/sed.yaml`                      |
 
-`flext_infra/codemod/text_gates.py` (`load_rules`) loads the text rules. Rule ids are
-unique across every loaded provider. A text rule may also name the projects it targets
-in `distributions`; an empty list means every project (`codemod/text_gates.py`,
-`_selected_rules`). Put a rule at the highest layer where its law holds.
+The ast-grep catalog and its runtime were retired on 2026-12-20. A rule id written in
+this guide in the past tense belongs to that catalog; which of its laws are covered today
+is tracked in the
+[flext-infra plan](../plano/01-flext-infra.md#without-an-owning-bead-yet).
+
+Packaged rules compose first, then the project overlay; a duplicate id fails loud. A text
+rule may name the projects it targets in `distributions`; an empty list means every
+project (`codemod/text_gates.py`, `_selected_rules`). Put a rule at the highest layer
+where its law holds, and first check whether a native tool already holds it
+([ADR-042](../architecture/adr/042-least-code-owner-ladder.md), proposed).
 
 ## Make verbs
 
@@ -93,30 +96,19 @@ Calls with other arguments, including `validate=True`, retain their contracts an
 require their own evidence before migration.
 
 Common verbs are declared in
-`flext-infra/src/flext_infra/config/codegen.yaml` (`make.verbs`). Infra declares
-its owned snapshot operation in `flext-infra/config/codegen.yaml`
-(`repository.extra_verbs`), with the native handler in `flext-infra/custom.mk`.
+`flext-infra/src/flext_infra/config/codegen.yaml` (`make.verbs`).
 
 | Surface      | Effect                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `make mod`   | Apply the Rope phases and the declared text rules to one joint fixed point.                                         |
+| `make mod`   | Apply the semantic, callback and text owners declared in `config/infra.yaml` to a proven fixed point.               |
 | `make check` | Converge locally before verification; CI verifies only. Preserve original native findings.                          |
 | `make tests` | Exercise the public transformation and consumer contracts through the persistent incremental test owner.            |
 
-Every rule is authored and carries fixtures; no rule is rendered
-([ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)).
-The pipeline order, native tool use and validation in the real tree are ADR-028
-Decisions 11-13. Real consumer behavior and the completed root cycle prove the
-transformation.
-
-`make mod` runs the Rope semantic cutover phases, the loop phase callbacks and the
-declared text rules as one joint fixed point, until no byte changes. Rendering emits
-the final import order; no Ruff stage decides or repairs imports.
-
-The `make check` codemod gate (`gates/codemod.py`, commit stage) runs `refactor mod
---check`, the route `make mod` rewrites from (ADR-028 Decision 18): every source the
-unpublished candidate would write is a finding, beside the runtime import cycles and the
-service isolation law. The judge of each law is listed in [ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+The owners of a run, and their order, are the `owners` list of
+`flext-infra/config/infra.yaml` and `flext-infra/src/flext_infra/config/infra.yaml`. They
+repeat over one staged candidate until no byte changes. The pipeline order and the
+validation in the real tree are ADR-028 Decisions 12, 13 and 18; Ruff neither decides nor
+repairs imports.
 
 ### Production usage and method visibility
 
@@ -153,15 +145,20 @@ unsafe edit. Zero changes on the verification pass proves convergence for
 that selection. Review unresolved locations separately and exercise the
 affected public entry points before publishing.
 
+Known gaps (measured 2026-12-24): the callback does not collect classes nested in a
+facade part, skips generated modules, and keeps a name that any hyphenated string
+spells. Zero removals is therefore not proof that no unused code exists.
+
 ### Derivation caches
 
 The Infra work directory (`settings.work_dir`) holds only the content-addressed
-derivation caches admitted by [ADR-028 Decision 16 R1, amendment 2026-12-12](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
-`c.Infra.DerivationCache` names them (`protocol-projection`) and
+derivation caches admitted by
+[ADR-028 Decision 16 R1, amendment 2026-12-12](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+`c.Infra.DerivationCache` names them (today only `protocol-projection`) and
 `u.Infra.derivation_cache_*` is their one owner: it locates, reads and atomically
-publishes entries and reports `<cache>: cache hit=<n> miss=<n>`. No other engine module
-names `settings.work_dir` (no detector found on 2026-12-23; coverage is being mapped in
-`flext-brr3y`); a scratch file belongs in a temporary directory.
+publishes entries and reports
+`<cache>: cache hit=<n> miss=<n>`. No other engine module names `settings.work_dir`; a
+scratch file belongs in a temporary directory.
 
 Every key starts with `u.Infra.derivation_release_identity()`: the interpreter and,
 for flext-infra and its requirement closure, each distribution's version,
@@ -176,48 +173,30 @@ lookup authenticates the inputs again before serving:
 Any difference, or an unreadable or invalid entry, is a miss that recomputes and
 replaces the entry. A projection hit replays the warnings the projection recorded.
 
-[ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)
-requires one snapshot and planner per repository, and [Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
-owns one generalized source rule per law.
+| Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Workspace snapshot owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/workspace_snapshot.py)                |
+| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | `contracts.yaml` is the single rule owner; its arguments bind native Rope identities.                                                               |
 
-The `import-normalization` phase (`_utilities/_import_law/normalization.py`) judges
-and repairs deep imports: an own name enters through the package that publishes it,
-and another distribution is entered only through its root. It covers these forms in
-part; the ADR-028 Enforcement section lists what passes today.
+## Authored rules
 
-## Structural rules
+A `contracts.yaml` row has an `id`, the `enforce` law it serves, its `phase`, a Rope
+`pattern`, a `goal`, typed `arguments` that constrain each capture by native identity, and
+optional `variants`. Its
+[README](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/rules/rope/README.md)
+owns the phases and their preconditions. Extend a row or a parameter before writing engine
+code.
 
-Protocol field compatibility belongs to the existing canonical Pyrefly check,
-not a syntax-only rewrite. The Python typing specification permits readable,
-writable protocol attributes with compatible invariant types; a concrete field
-of the same type can satisfy that contract. A read-only property remains valid
-when the actual API requires read-only access or covariant return typing.
+Protocol field compatibility belongs to the existing canonical Pyrefly check, not to a
+syntax-only rewrite. A concrete field of the same type satisfies a writable protocol
+attribute; a read-only property stays valid when the API requires read-only access or
+covariant return typing. See the
+[typing specification](https://typing.python.org/en/latest/spec/protocol.html#protocol-members).
 
-The `settings-protocol-branch-property` rule is retired with its fixtures and
-snapshots: PascalCase namespace spelling and a `Settings(Protocol)` declaration
-do not establish a variance error or a read-only API requirement. Its universal
-claim that no concrete settings class satisfies a writable field was false.
-Neither a replacement name exclusion nor an N802 exemption repairs that claim.
-Ruff continues to validate getter names, including protocol properties, without
-the retired rule's N802 identity exemption. UP040 publication policy is separate
-and unchanged. This preserves ADR-028 Decision 8: transformations must not create
-new lint or type violations. See the [typing specification](https://typing.python.org/en/latest/spec/protocol.html#protocol-members).
-
-The universal `rewire-test-assert-*` family is to implement the
-[workspace assertion standard](using-flext-tests.md#workspace-assertion-standard)
-(not active: the family and `ban-test-assert` were deleted with the ast-grep catalog,
-and their return is tracked in `flext-brr3y`; the duty to use `tm` stays).
-Its matcher owner is `flext-tests`; its patterns, native fixtures, and generated
-snapshots must have one writable owner in `flext-infra`. Consumers reexport the same
-`tm` binding rather than copying matcher or transformation implementations.
-Its rules must preserve Python's evaluation and scope semantics, not merely remove
-the `assert` token. A plain condition must become one `tm.that(..., truth=...)`
-expression, with `assertion_message` when the assert carried one; a condition
-that needs its branch (the `branch-condition` util: narrowing or short-circuit)
-must keep one negated branch with the terminating `tm.reject`, without rebinding a
-referenced name or changing the exception category. Runtime comparisons
-against the original snippets must validate these properties; snapshot text alone
-does not prove them.
+Test assertions follow the
+[workspace assertion standard](using-flext-tests.md#workspace-assertion-standard). A
+rewrite keeps Python's evaluation and scope semantics; it does not merely remove the
+`assert` token.
 
 ### Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)
 
@@ -251,46 +230,14 @@ canonical cure, applied at the origin and never by suppression or rule change
   are `int | None`; guard with an explicit `if ... is None: continue` before
   arithmetic instead of asserting or casting.
 
-Neither the railway-result nor the rewire-test-assert family exists in the catalog
-today. They remain the model for turning each cure into one generalized, budgeted
-rule with `expected` receipts; detection, repair and commit gate are delivered
-together
-([ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
-items 4 and 6).
-
-Current state of the family below: the Rope contract `result-failure-rebind`
-(`config/rules/rope/contracts.yaml`) judges its own form. For the rest:
-no detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`.
-
-The universal railway-result rule family is to implement Railway-Oriented
-Programming (ROP) normalization over `FlextResult` (`r`): terminal `if res.failure:
-return ...` passthrough guards must collapse to `return res`, single-argument
-transform and chain tails to `.map(...)` and `.flat_map(...)`, ternary/branch
-unwraps to `.unwrap_or(...)` and `.map_or(...)`, and manual `model_validate`
-`try`/`except` blocks to `r[M].from_validation(...)`. Consecutive failure guards at
-the end of a function must collapse bottom-up, and unused local
-`outcome = r[...]` aliases and their orphaned imports must be pruned.
-
 ### One relocation law: every declaration lives in its family
 
 ADR-028 Decisions 3-4 give each kind of declaration one owner family: type
 aliases, `TypeVar`s and other typing declarations in `t`, constants in `c`,
 `Protocol` classes in `p`, models in `m`, reusable behavior in `u`. The
-`family-declaration` relocation is the single executor of that law
-(`refactor/namespace_relocations.py`); a rule only declares the kind, its
-`$NAME`, and the owning letter as `$FAMILY`. The rules that name it are
-`ban-manual-typing-alias-outside-typings` (`t`),
-`ban-manual-protocol-outside-protocols` (`p`),
-`ban-class-wrong-facade-layer` (`c`, `m`, `u` by the class kind) and
-`ban-behavior-in-declaration-layer` (`u`).
-
-*Not active since 2026-12-20.* flext-infra `fd4a47e389` removed
-`refactor/namespace_relocations.py` and its loop phase together with the ast-grep
-engine they read from. The tip has no executor for this law; the declaration
-`callback:namespace-relocations` in flext-infra `config/infra.yaml` is what is left of
-it. [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
-items 4 and 7 require the repair back, on Rope. The text below is the contract it
-must meet again, not a description of the current tip.
+rules that enforced this law left with the ast-grep catalog, and their repair has no
+owner at the tip. The law binds; restore it on Rope over the `facade_member_*` facts,
+which already classify a member and its owner. The restored repair keeps this contract:
 
 - **Destination.** The module of the owning family named after the declaring
   module, inside the namespace root that hosts the family directories:
@@ -318,61 +265,22 @@ must meet again, not a description of the current tip.
 ### One construction owner: the model, never the protocol
 
 A `p` member is a structural Protocol: it describes a contract and never builds
-or validates data. `ban-protocol-constructor` is the single rule of this law and
-covers every form at any namespace depth: `p.X(...)`, `p.NS.X(...)` and the
-model classmethods `.model_validate`, `.model_validate_json`,
-`.model_validate_strings` and `.model_construct` on a `p` path. A protocol
-read in an annotation, `isinstance` check or `match` class pattern is the
-intended use and never fires; only a call whose callee is the `p` path does,
-and only in a module that binds `p` from a FLEXT package. The runtime failure
-this prevents is real: a protocol class has no `model_validate`.
-
-The rewrite is exact and derived, never listed. The computed fact utility
-`protocol-model-path` (producer `codemod_requested_utilities`, the same
-request mechanism as `generic-specialization`) holds the dotted `p` paths that
-a reached facade package publishes as a model (`FacadeMemberKind.MODEL`) at the
-same path in `m`, read from the native source of both letters. A path that any
-reached package publishes without a model twin is excluded. The rule's
-rewriter retargets only that path from `p` to `m`, so a protocol without a model
-at its path keeps its text and stays a finding for its owner: the rule reports
-it and never guesses. The unbound `m` the rewrite introduces is bound by the
-generated `import-header` stage of the same `make mod` fixed point. The
-fixture value of the utility is `fixture-utils/protocol-model-path.yml`; the
-rule test covers the constructor, validation, nested-path, no-model, annotation,
-`isinstance` and unbound-facade cases.
+or validates data. The law covers every form at any namespace depth: `p.X(...)`,
+`p.NS.X(...)` and the model classmethods `.model_validate`, `.model_validate_json`,
+`.model_validate_strings` and `.model_construct` on a `p` path. A protocol read in an
+annotation, an `isinstance` check or a `match` class pattern is the intended use. The
+repair retargets a path from `p` to `m` only where a model is published at the same path;
+otherwise the finding stays with its owner. The rule left with the ast-grep catalog and
+waits for its restoration.
 
 See [using-pydantic](using-pydantic.md#source-derived-protocol-contracts) for the
 protocol contract this rule enforces.
 
 ### One domain layout: `_<domain>/<part>.py` behind `<domain>.py`
 
-[ADR-014 §1](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
-owns the layout. *Decided, not yet active:* `callback:domain-modules` is its
-single executor and enters flext-infra in the same change that converts flext-infra
-itself. A project converts in the commit that takes that flext-infra version, because
-the commit-stage codemod gate refuses a pending move.
-
-A module named `<domain>_<part>.py` moves to `_<domain>/<part>.py`, and `<domain>.py`
-inherits the parts. No source is moved or rewired by hand.
-
-- **Election.** Two or more prefixed modules in one directory, or one beside an
-  existing `<domain>.py` or `_<domain>/`, form a domain. Nested domains settle in the
-  same plan. ADR-014 owns the
-  [criteria](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#how-a-module-elects-its-domain).
-- **Facade.** The class of `<domain>.py` inherits every part, imported from the
-  private package: `from flext_sample._utilities._docx import ...`. A missing facade
-  is generated. A class that already is the facade of one domain never becomes the facade of another
-  domain it reads.
-- **Consumers.** Every reader imports the facade from the package that publishes it.
-  A module named as text in a docstring, `import_module` or a `.json`, `.toml`,
-  `.yaml` or `.yml` file follows the move.
-- **Followers.** A generated contract in `_protocols` follows its model, and the
-  private package of a moved module goes with it.
-- **Refusal.** The callback names every site it cannot prove, with its reason: an
-  occupied or numbered destination, a module that reads its own location, a family
-  read as an object, or two domains that need each other. ADR-014 lists every
-  reason. A refusal stops the run before any module moves, and the site stays a
-  violation.
+[ADR-014 §1](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#how-a-module-elects-its-domain)
+owns this layout, its criteria and its refusals. *Decided, not yet active:* bead
+`flext-pse94` lands its implementation.
 
 ### One rule per law
 
@@ -381,18 +289,17 @@ inherits the parts. No source is moved or rewired by hand.
 | This section, One rule per law; the generated Infra copy links back here. | [FLEXT ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) |
 
 For semantic discovery and refactoring, [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)
-uses Rope's native workspace and refactorings. The later
-[ADR-018 projection correction](../architecture/adr/018-generator-declarations.md)
-assigns declaration-only generation to one typed AST inventory; generation does
-not perform semantic moves or consumer rewrites. Text operations
-and generated projections retain their declared owners.
+uses Rope's native workspace and refactorings. Since the operator order of 2026-12-24
+the declaration projection is a callback of the same Rope cycle; it still performs no
+semantic moves and no consumer rewrites. Text operations and
+generated projections retain their declared owners.
 
 Operator order of 2026-10-25, verbatim (tracker memory
 `operator-order-2026-10-25-rules-generalized-min-count`; ADR-028 Decision 18):
 "o sed, rope e ast-grep rules tem que estar sempre alinhados com as regras
 corretas de forma generalizada e automaticas usando sempre máximo de
 funcionalidades padrões das ferrametnas que as embasam e reduzir ao máximo ao
-número de rules que são executadas". Text and Rope rules stay aligned
+número de rules que são executadas". sed and Rope rules (ast-grep is retired) stay aligned
 with the governing rules. They are generalized and automatic, use as much of each
 tool's standard functionality as possible, and keep the number of executed rules
 as small as possible. Renames and moves that Rope's refactorings express run
@@ -405,20 +312,18 @@ library-named exports to capability names follows ADR-028 Decision 15.
 (operator orders 2026-11-02; epic `flext-lqfqo`) makes `check`, `gen` and `mod` one
 pipeline with one rule set. Each law is owned by exactly one stage or generalized rule,
 perfected with fixtures and the native test, and applied through the pipeline;
-duplicates are exterminated. One `RULES` id of `make mod` diagnoses or repairs one
-concrete owner, and several select declared text rules; the import law always runs. Violating
-sources are never edited by hand, except a site no rule can express
-([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
-The law sets below are tracked under bead `flext-brr3y`, which also maps the coverage of
-each prohibition: the ast-grep catalog no longer exists, so a rule id in this guide that
-`flext-infra/src/flext_infra/config/rules/` does not declare names a deleted rule,
-not an active detector.
+duplicates are exterminated. The `RULES` selection of `make mod` diagnoses or repairs
+one law; the import law always runs. Violating sources are never edited by hand,
+except a site no rule can
+express ([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+The law sets below are tracked under bead `flext-brr3y`; their rule ids are those of the
+retired catalog and name the laws to restore:
 
 | Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | T0 law selector                   | superseded: `--laws` no longer exists; use `RULES`                                                                                                                                       | `flext-brr3y.4`  |
 | TH1 protocol construction         | `ban-protocol-constructor`                                                                                                                                                               | `flext-brr3y.5`  |
-| TH2 letter binding, import header | the letter-binding law (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions              | `flext-brr3y.6`  |
+| TH2 letter binding, import header | the authored letter-binding rule (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions | `flext-brr3y.6`  |
 | TH3 protocol projection           | model-to-protocol generator; holder composition; duplicate retirement                                                                                                                    | `flext-brr3y.7`  |
 | TH4 Pydantic ConfigDict           | `config-dict-type-from-typings`, `rewire-relaxed-*`                                                                                                                                      | `flext-brr3y.8`  |
 | TH5 deep import                   | `rewire-deep-import-to-package`, `ban-consumer-submodule-import`, `ban-test-deep-module-import`                                                                                          | `flext-brr3y.9`  |
@@ -432,8 +337,8 @@ not an active detector.
   are bound as fact utilities and parameters of one authored rule, never rendered
   into rule documents. A per-namespace variation is an `any` branch or a
   `rewriter` of that one rule, selected through the bound fact.
-- **File scope by facts only.** A law is stated from the code itself; no rule is
-  split per package or file group.
+- **Scope by identity.** A rule is constrained by native Rope identities, never split per
+  package or file group.
 - **One law, one rule, every library.** A law that applies to many libraries,
   packages or letters derives the set from its facts (installed distributions,
   facade exports, the import law). It never ships one clone per member.
@@ -443,11 +348,8 @@ not an active detector.
   stays whatever the census
   ([ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)
   item 1).
-- **Executed rules are a gate metric.** The number of rules a `make mod` run
-  executes per project is reported
-  (no reporter found on 2026-12-23).
-  Its budget is a typed configuration key, never a number in code
-  (no budget key found on 2026-12-24; tracked in `flext-brr3y`).
+- **Executed rules are a gate metric.** Its budget is a typed configuration key, never a
+  number in code.
 
 These laws bind. No catalog rule in `config/rules/` states them today; what exists
 is named under each, and their return as rules is tracked in `flext-brr3y` (epic
@@ -471,55 +373,6 @@ is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 A package initializer never publishes a child package object. Consumers import a
 child's names from the child package (ADR-028).
 
-`concrete-mixin-runtime-ellipsis`
-(no detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`) also
-rejects concrete class-local typing shells whose bodies contain only ellipsis or
-discarded parameters, including the `del`/`NotImplementedError` variant. Recompose the
-real implementation and state owners instead of moving signatures into another
-typing-support class. Its `protocol-declaration` and `resolved-symbol` predicates retain
-real Protocols and resolve the typing guard; `declaration-decorator` compares the
-captured native function's decorators with its configured module/symbol pair, preserving
-aliased ABC and implemented overload declarations without a spelling-based exemption.
-Ordinary type-only imports, type aliases and productive method bodies are not shells.
-Generated headers do not exempt candidates.
-
-The single-nested-class family
-(no detector found on 2026-12-23; coverage is being mapped in `flext-brr3y`;
-`ban-loose-module-object`, `require-module-class`,
-`declare-single-class-export`, `ban-pytest-hook-outside-conftest`) binds every
-Python file of the repository: src, tests, scripts, examples and docs code. A
-module holds one top-level class, its canonical published bindings, `__all__` and
-imports. The exception data is closed and each entry has a fixture: an
-executable module's guarded `main()` entry point and generator-emitted dunders
-(generator law p.11), plus the tests-tier delta of ADR-028 p.6 — pytest
-fixtures, `pytest_*` hooks and `pytest_plugins` at module level, admitted only in
-`conftest.py` and `tests/fixtures/**`. Ordinary test modules are not exempt.
-Test-suite modules follow the same publication law as `src`: one `Tests<Stem>`
-class plus its `__all__`, enforced by `declare-single-class-export` with no path
-exemption. Any further exception needs the operator.
-
-`ban-stub-file` is also admitted by owned path, independently of any syntax match.
-Both `mod` and the codemod `check` gate consume `discover_python_files` through the
-same source inventory and common admission. Empty, invalid, generated-header and
-outside-`src` stubs remain findings.
-Hidden or analysis-ignored descendants of declared source roots remain owned
-stub-policy inputs without widening ordinary `.py` analysis. Stub leaf links keep
-their own path spelling and do not grant permission to follow foreign targets.
-
-Artifact declarations marked `retired_typing_root` elect retired first-party typing
-trees even when ordinary source scans ignore them; environment, installed dependency,
-foreign Git and unmanaged submodule boundaries remain excluded. Reports retain
-authenticated source states.
-
-The typed tooling document rejects stub options and producers in native pairs and
-derived declarations. Its canonical loader checks rooted native/topology search paths
-once against the elected project and actual installed interpreter roots, without
-banning source import paths or installed third-party typing. `CodegenFilePlan` rejects
-non-absent `.pyi` output, and authenticated
-publication revalidates the same model law before effects, including unchecked copied
-plans. Retirement uses `CodegenFilePlan` with absent desired bytes and mode;
-`SemanticFilePlan` with no desired content remains a no-op, not a deletion.
-
 ## Text rules
 
 `sed.yaml` holds `rules:`, a list of entries. The keys are the `CODEMOD_TEXT_KEY_*`
@@ -536,15 +389,15 @@ constants in `_constants/refactor.py`; any other key fails:
 | `capture_equals`     | Required equality between captures.                                      |
 
 The engine refuses findings in generated files (fix the generator instead), and a
-rewritten Python file must still parse (`codemod/text_gates.py`). Select native Rope
-bindings, references and refactorings when a transformation depends on identity, scope,
-inheritance or coordinated consumer changes. FLEXT-owned CPython AST and LibCST
-interpretation are being retired separately.
+rewritten Python file must still parse (`codemod/text_gates.py`). Select native
+Rope bindings, references and refactorings when a transformation depends on
+identity, scope, inheritance or coordinated consumer changes. FLEXT-owned CPython AST and
+LibCST interpretation are being retired separately.
 
 ## Tests and snapshots
 
-- Every rule has valid and invalid cases, exercised by the native tests. The rule
-  snapshots and their refresh route no longer exist.
+- Every rule has valid and invalid cases that run through its real phase, one per form it
+  forbids. Losing the rule or its test fails the gate (ADR-028 Decision 21 item 7).
 - Invalid fixtures retain the rejected input, not its corrected output. For
   adapter construction, `m.TypeAdapter(...)` and `t.TypeAdapter(...)` exercise the
   rewrite, while `u.type_adapter(...)` is a valid fixed point.
@@ -582,11 +435,8 @@ shadowed `issubclass` and operand expressions with observable effects:
 whereas rewriting `A in B.__mro__` as `issubclass(B, A)` reverses the operand order.
 Without a proved admissible domain, preserve the original expression.
 
-**Additional counterexample, Infra `a5ac14bf` (2026-12-13).** The
-membership rewrite at `a5ac14bf` (`rewire-test-assert-compare.yml`)
-(at that historical revision; the ast-grep catalog was later exterminated,
-[flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
-maps `assert A in B` to `tm.that(B, has=A)`. The first form evaluates A before B;
+**Additional counterexample (2026-12-13).** A membership rewrite maps `assert A in B`
+to `tm.that(B, has=A)`. The first form evaluates A before B;
 the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
@@ -618,10 +468,9 @@ pending, with the missing command/environment, rather than as a pass.
 1. Reconcile the owning ADR, existing Bead, plan and catalog before code.
 2. Extend the existing native owner and public-boundary fixtures, preserving
    positive, negative, metadata and consumer cases.
-3. Refresh owned snapshots through the verified root Make route and review the
-   diff. Repair that route first if it is unavailable; preserve the same owner.
+3. Review the diff the rule produces on its fixtures and on the pilot.
 4. Qualify the pattern on its admitted pilot and consumer closure before a
    mutating workspace rollout.
 5. Complete the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test),
    including applicable runtime and build proof, in the coordinated writer windows.
-6. Integrate the rule, fixtures, snapshots, rewrites and evidence together.
+6. Integrate the rule, fixtures, rewrites and evidence together.

@@ -45,5 +45,13 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 
 ## Without an owning bead yet
 
+- Two decisions of the
+  [hierarchical reuse PRD](../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions)
+  now have a measured prototype: lazy namespaces for the nested letters, which would leave
+  the engine of `flext-sfy14.19` only the six flat ones, and one inherited hook for
+  settings and config. Next: the operator
+  answers both (P0 and P2).
+- [Runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md): PRD. Next: the
+  public settings reload, slice 1, once the operator accepts it in ADR-016 (P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level
   refusals in the service-operation catalogue) need a bead (P2).

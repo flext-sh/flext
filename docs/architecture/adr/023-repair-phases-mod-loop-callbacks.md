@@ -80,13 +80,13 @@ standalone verbs.
 5. **Phase engines obey the rope-only interpreter law** (reconciled 2026-10-28;
    operator order referenced in
    [ADR-028 Decision 17](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)).
-   A phase never introduces its own Python parser: mechanical phases drive
-   declarative Rope rules and text rules that carry their fix forms (ADR-028
-   [Decision 11](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-11)
-   and [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18));
+   A phase never introduces its own Python parser: mechanical phases are Rope rows of
+   `contracts.yaml` that carry their fix form (ADR-028
+   [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18));
    semantic phases operate on the single rope index per repository through `p.Infra`
    surfaces; text phases stay with sed for non-Python files. stdlib `ast`, `libcst`
-   and `re`-on-code rewrite engines are banned from the loop.
+   and `re`-on-code rewrite engines are banned from the loop. Since 2026-12-24 the
+   declaration projection is a callback of the same cycle too (ADR-028 Decision 17).
 
 ## Consequences
 

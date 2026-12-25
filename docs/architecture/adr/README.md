@@ -66,7 +66,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-009: Ecosystem coordination and reusable-library evaluation](009-ecosystem-coordination-and-library-evaluation.md)
   — **ACCEPTED TARGET** (future `0.13.x` line;
   accepted-to-build, rejected and deferred feature verdicts preserved; no implementation
-  receipt)
+  receipt; [§9](009-ecosystem-coordination-and-library-evaluation.md#9-capabilities-evaluated-and-not-extracted-proposed-2026-12-24),
+  what was evaluated and not extracted, is **PROPOSED**)
 - [ADR-010: Unified project standardization (Make, scripts, tests, structure) via codegen](010-unified-project-standardization-via-codegen.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-014: Family Part Shape, Rope, Codemod Rules](014-family-part-shape-rope-codemod-rules.md)
@@ -139,7 +140,9 @@ candidate; acceptance never proves fleet stability.
   `p.Infra` surfaces, per-repository isolation, deprecated-signature window for
   superseded routes, BLOCKED-ON-ROPE-CAPABILITY reporting, LibCST carve-out
   superseded; campaign engine map is the living census; cutover tracked on
-  `flext-u9h2i` under campaign `flext-pipol`). Decision 18 was amended 2026-10-28 with
+  `flext-u9h2i` under campaign `flext-pipol`) and on 2026-12-24 (the projection exception
+  is withdrawn: one Rope cycle with callbacks, no direct `ast`, no `libcst`).
+  Decision 18 was amended 2026-10-28 with
   the fix-form mandate (every declarative rule carries its generalized fix; a
   detection-only rule is a defect when a fix is expressible). The external deprecation
   census `flext-1engx.11` applies to the Decision 7 compatibility window. Decisions 7
@@ -187,6 +190,12 @@ candidate; acceptance never proves fleet stability.
 - [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
   — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
   implementation pending in `flext-cli`)
+- [ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers](040-outbound-http-capability-ownership.md)
+  — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
+- [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
+  — **PROPOSED** (2026-12-24)
+- [ADR-042: Least-Code Owner Ladder for a Law](042-least-code-owner-ladder.md)
+  — **PROPOSED** (2026-12-24)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

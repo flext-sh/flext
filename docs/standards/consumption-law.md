@@ -50,11 +50,8 @@ through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-f
 
 The Rope import law owns the fixture proof
 (`flext-infra/tests/unit/refactor/test_infra_refactor_import_normalization*.py`).
-The rules `ban-consumer-submodule-import` and `ban-private-import` were deleted with the
-ast-grep catalog; the Rope law and Ruff's `PLC2701` cover them in part;
-[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
-lists what passes today. Check the real consumer separately. A valid case means only
-that the law under test should stay silent.
+Check the real consumer separately: a valid case means only that this particular rule
+should stay silent.
 
 ### R1a — Lazy-Init Re-Export Derivation (how `pkg.__all__` is built)
 

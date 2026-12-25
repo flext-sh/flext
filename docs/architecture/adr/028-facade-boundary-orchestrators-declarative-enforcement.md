@@ -927,7 +927,24 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
     ser o máximo desacoplado com as regras ca/di de flext-core, exemplo, rope nao tem
     referencia de todos os objetos em memória da workspace ? e ele tem metodos de
     refatoração, isso tem que ser usado ao inves de custom".
-     - **Projection exception approved 2026-11-01.** [ADR-018's pure-projection
+     - **Amendment 2026-12-24 — one Rope cycle, no exception.** Operator order of
+       2026-12-24, verbatim: "o remoção de todo o libcst tem que ser finalizado e
+       biblioteca ast direta sem rope, e use sempre o rope de ciclo único com callback".
+       It withdraws the projection exception below.
+       - `libcst` leaves the source, the declared dependencies and the lock.
+       - No module of the engine parses or rewrites Python by calling the `ast` module.
+         This includes the projection phase of `make check` and `make gen`.
+       - Discovery, projection, repair and verification are callbacks of the one cycle of
+         [Decision 18](#decision-18) over one Rope project per repository. A new phase
+         implements the callback port of
+         [ADR-023](023-repair-phases-mod-loop-callbacks.md); it is never a separate
+         driver.
+       - The projection keeps its budget below twenty seconds and still moves no module
+         and rewrites no consumer.
+       - Accepted contract, implementation pending. Requirements, census and order are in
+         the [flext-infra PRD](../../plans/2026-12-24-infra-least-code/plan.md).
+     - **Projection exception approved 2026-11-01, withdrawn 2026-12-24.**
+       [ADR-018's pure-projection
        correction](018-generator-declarations.md#nested-facade-projection)
        supersedes this decision's Rope-only parsing and project requirements for
        the projection phase of `make gen` alone. That phase uses the existing typed
@@ -1531,10 +1548,12 @@ service isolation of `_utilities/_codemod/import_law_rules.py`. Paths are relati
   types and `model_rebuild`): the `fresh-import` gate (`validate/fresh_import.py`; its
   stage is stated in [Decision 8](#decision-8)) builds the package's own Pydantic classes
   reachable from its exports. It fails on an annotation that does not resolve and on a
-  field type without its own schema. It does not judge the text of a `model_rebuild`
-  call or of an `arbitrary_types_allowed` setting: for those, no detector found on
-  2026-12-23; coverage is being mapped in `flext-brr3y`. The `pydantic-census` gate
-  (`gates/pydantic_census.py`) fails only on protocol projection parity.
+  field type without its own schema. The `deferred-models` pass of `refactor mod`
+  (`_utilities/deferred_self_reference_rewrite.py`) rejects a `model_rebuild` call in a
+  handwritten models-family module. For `model_rebuild` elsewhere and for the text of an
+  `arbitrary_types_allowed` setting: no detector found on 2026-12-23; coverage is being
+  mapped in `flext-brr3y`. The `pydantic-census` gate (`gates/pydantic_census.py`) fails
+  only on protocol projection parity.
 - **Library-prefixed exports** (operator ruling 2026-10-25: "bibliotecas externas só em
   C,T,P,M,U e a exportação tem que ser prefixada pela funcionalidade e não pela
   biblioteca"): no detector found on 2026-12-23; coverage is being mapped in
@@ -1566,15 +1585,13 @@ were deleted on 2026-12-14, and no detector was found on 2026-12-23 at the tips 
 flext-infra, flext-core and flext-tests. Coverage of the other prohibitions is being
 mapped in `flext-brr3y`.
 
-- Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
-  `S101` exception in `tests/` does not lift this law.
+- Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`.
 - Test doubles in tests: `ban-test-doubles`, `ban-test-fakes`,
   `ban-test-double-infix-name`, `ban-test-recorder-assertions`.
 - Tests that prove no behavior: `ban-test-tautology`,
   `ban-test-source-introspection-assertion`, `ban-test-source-text-assertion`,
   `ban-test-production-ast`.
-- Other laws: `ban-embedded-source-literal` (Decision 9), `ban-pragma-no-cover`,
-  `ban-pydantic-v1-api`, `ban-pydantic-v1-model-api`.
+- Other laws: `ban-pragma-no-cover`, `ban-pydantic-v1-api`, `ban-pydantic-v1-model-api`.
 
 `library-facade-boundary` (Decision 1) and `railroad-result` (Decision 16) were deleted
 too; the partial detectors listed above cover only part of what they judged.

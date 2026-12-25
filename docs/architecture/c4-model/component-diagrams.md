@@ -200,9 +200,14 @@ graph TB
 
 ## 3. API Gateway Components
 
+> **Target view, not a running system (2026-12-24).** No repository deploys an API
+> gateway, and `flext-api` is an outbound HTTP client library with no port or router
+> ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed). The gateway
+> below is a role without an owner.
+
 ```mermaid
 graph TB
-    subgraph APIGateway["API Gateway (flext-api)"]
+    subgraph APIGateway["API Gateway (no owner)"]
         %% HTTP Layer
         FastAPIRouter[FastAPI Router<br/>Request Routing]
         MiddlewareStack[Middleware Stack<br/>CORS, Auth, Rate Limiting]
