@@ -1,11 +1,12 @@
 # FLEXT Program Completion: One Plan over the Open Requirements
 
-<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
 
 - [Goal prompt](#goal-prompt)
+- [Resume here](#resume-here)
 - [Order of work](#order-of-work)
 - [Step 0: finish what is open](#step-0-finish-what-is-open)
   - [Locks](#locks)
@@ -74,6 +75,61 @@ DONE: every row is merged, every success metric of the PRDs has its target, and 
 repository has zero errors and zero warnings in make check and make tests.
 ```
 
+## Resume here
+
+Read at the tips on 2026-12-25, 20:25 UTC. It ages in hours: repeat each reading before
+you trust it, and replace this section instead of adding to it.
+
+**Delivered that day.** The operator accepted ADR-041 and ADR-042 and answered PRD
+decisions 1 to 10 of [least code](../prd/infra/infra-least-code.md#open-decisions). The
+retired lazy engine left `flext-core`. The lossy targets and the saved position of the
+taps are corrected. Rename keeps payload strings. **No law of row 1 is applied yet**: every
+delivery of its [progress table](2026-12-25-retired-law-batches.md#progress) is open.
+
+**The tip of `flext-infra` broke three times that day.** Superseded branches and crossing
+repairs merged without a textual conflict and left code that did not import. It imports
+again since [flext-infra #3606](https://github.com/flext-sh/flext-infra/pull/3606). Before you use it, import the package and run
+`make lints`. Before you merge, read the pull requests that touch the same files.
+
+| Open pull request                                                                                                                                                                                    | State                         | What to do                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [flext-auth #222](https://github.com/flext-sh/flext-auth/pull/222)                                                                                                                                   | Draft, no conflict            | **First: security.** Since #221 a JSON dump holds the mask of the secret, and `update_config` accepts that mask as a signing key. Finish the review and merge |
+| [flext #1080](https://github.com/flext-sh/flext/pull/1080)                                                                                                                                           | Draft                         | The rule that #222 teaches the other libraries. Merge after it                                                                                                |
+| [flext #1081](https://github.com/flext-sh/flext/pull/1081)                                                                                                                                           | Ready                         | ADR-018 text and PRD decision 11, below                                                                                                                       |
+| [flext #1079](https://github.com/flext-sh/flext/pull/1079)                                                                                                                                           | Draft, conflicts              | Corrected facts of the reuse PRDs, bead `flext-0kmbr`. Merge the tip into it                                                                                  |
+| [flext-infra #3605](https://github.com/flext-sh/flext-infra/pull/3605)                                                                                                                               | Draft, conflicts              | Keeps pytest out of production imports. It replaces [flext-infra #3598](https://github.com/flext-sh/flext-infra/pull/3598): retire that one                   |
+| [flext-infra #3603](https://github.com/flext-sh/flext-infra/pull/3603)                                                                                                                               | Draft, no conflict            | Counts an empty repair as a success in the summary                                                                                                            |
+| [flext-infra #3604](https://github.com/flext-sh/flext-infra/pull/3604)                                                                                                                               | Draft                         | #3606 carries it: confirm, then close                                                                                                                         |
+| [flext-meltano #241](https://github.com/flext-sh/flext-meltano/pull/241)                                                                                                                             | Draft, no conflict            | Returns the failure code of a refused configuration, bead `flext-0kmbr.8`                                                                                     |
+| [flext-core #956](https://github.com/flext-sh/flext-core/pull/956)                                                                                                                                   | Draft, conflicts in 284 files | `flext-core` #951 and #955 removed the same engine. Carry only what the tip lacks, then close                                                                 |
+| [flext-cli #607](https://github.com/flext-sh/flext-cli/pull/607), [flext-cli #608](https://github.com/flext-sh/flext-cli/pull/608), [flext-cli #609](https://github.com/flext-sh/flext-cli/pull/609) | Conflicts                     | Old lanes kept as a record. Never merge whole: #609 says that it is superseded, #608 changes 303 files                                                        |
+
+The list covers `flext`, `flext-auth`, `flext-cli`, `flext-core`, `flext-infra` and
+`flext-meltano`. The session that wrote it could not list the pull requests of about twenty
+other members: list them first.
+
+**Next actions, in this order**
+
+1. Merge `flext-auth` #222, then clear the table above.
+2. Take the operator's answer to decision 11. Without it, a project whose `u` publishes a
+   class cannot reach the current `flext-infra`, and step 3b of the
+   [operations plan](2026-12-25-operation-transports-delivery.md#steps) and the locks wait.
+3. Move the [locks](#locks), `flext-cli` first, then `flext-web` (`flext-bgi9a`), which
+   releases step 5 of the operations.
+4. Start deliveries 1, 2c, 3a, 3c, 3d and 4a of the laws: they wait for nothing. Take 3d
+   first, because `production-usage` can change what a program does: it makes a method
+   private without a look at the subclasses.
+5. Take row 7 when a session is free.
+
+**Not proven, and nobody may report it as done**
+
+- `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
+- No pipeline of the connectors has a proven run.
+- The complete suite of `flext-infra` did not run. Two slow files were red:
+  `test_codegen_candidate_bootstrap.py` (case `root-source`) and
+  `test_gen_respects_invocation_scope.py`. They provision tools from the network.
+- GitHub Actions did not run the main CI. The evidence is the commit hook of each clone.
+
 ## Order of work
 
 | Row | Work                                                                           | Steps are in                                                                                                | Waits for                            |
@@ -123,8 +179,8 @@ works.
 
 ### Locks
 
-On 2026-12-25 the 31 locks named five revisions of the Rope fork and fourteen of
-`flext-infra`. A repository behind the tip is judged by old laws, so its zero proves
+On 2026-12-25 at 20:25 UTC the 31 locks named six revisions of the Rope fork and
+nineteen of `flext-infra`; nine locks have the newest Rope, `064cc93e`. A repository behind the tip is judged by old laws, so its zero proves
 little.
 
 - [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
@@ -314,10 +370,15 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open, and no row waits for them:
+Still open, and the locks wait for the first one:
 
-1. **Archive each repository that left.** Ask at step E, one by one.
-2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
+1. **Where a public class of `u` goes** (PRD decision 11, in flext #1081). `u` publishes
+   only operations, so the generator refuses a domain that publishes a class. Publish only
+   operations and move the classes that hold state to `m` or to their service, or let the
+   generator publish classes. Recommended: the first, because one letter keeps one role.
+   Default until the answer: the domain stays refused.
+2. **Archive each repository that left.** Ask at step E, one by one.
+3. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
    locked packages with a wheel for 3.13, only `pyyaml-ft` has none for 3.14; it comes from
    `libcst`, which is leaving. No suite ran on 3.14 yet.
 
