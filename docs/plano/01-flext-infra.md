@@ -138,6 +138,11 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
     `r[M].from_validation`; consecutive guards collapse from the last one up; unused
     `outcome = r[...]` aliases go with their imports. `result-failure-rebind` executes
     only its own form.
+- Test laws in the codemod (P0, operator order 2026-12-25): one group of rows, one call,
+  every site repaired, retired or refused. Owner of the order of work:
+  [plan](../plans/2026-12-25-test-law-codemod.md), slice 2a of the
+  [PRD](../prd/infra/infra-least-code.md#delivery-order); parents `flext-brr3y.11` and
+  `flext-wjozx`. Next: task 1 of the plan.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead

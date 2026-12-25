@@ -14,6 +14,7 @@
   - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
   - [One domain layout: private parts behind one facade](#one-domain-layout-private-parts-behind-one-facade)
   - [One rule per law](#one-rule-per-law)
+  - [Test rules run as one group](#test-rules-run-as-one-group)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -405,6 +406,20 @@ is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 A package initializer never publishes a child package object. Consumers import a
 child's names from the child package (ADR-028).
 
+### Test rules run as one group
+
+*Decided on 2026-12-25, not built.* The test laws are rows of `contracts.yaml`, marked with
+one group and executed by one `make mod` call inside the existing Rope cycle: one
+workspace, one plan, one publication, one second pass that must change nothing. They add
+no catalog file, engine or callback class. Law, verdicts and proof of retirement:
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Work: [execution plan](../plans/2026-12-25-test-law-codemod.md).
+
+Which forms Rope matches, and which it silently does not, is stated once in the
+[Rope rules README](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/rules/rope/README.md#patterns-that-never-match).
+Read it before writing a pattern: a zero is evidence only when the same pattern matched
+a known site.
+
 ## Text rules
 
 `sed.yaml` holds `rules:`, a list of entries. The keys are the `CODEMOD_TEXT_KEY_*`
@@ -455,6 +470,7 @@ and failure behavior; explain why edit-only rows do not apply.
 | Public behavior     | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
 | Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
 | Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
+| Independent count   | Before the rule runs, count the sites by a means that is not the rule. The matches, the refusals and that count must reconcile; a difference is a false negative or a false positive until it is explained.                                                                                                                                        |
 | Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
 
 For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in

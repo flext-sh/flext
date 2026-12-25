@@ -64,6 +64,9 @@ abstraction in the pull request; without one, the abstraction does not land.
 - Annotate with `t` aliases and `p` protocols; never `Any`, never a model as a type.
 - A recurring correction is a flext-infra rule with its fix, not a hand edit
   ([ADR-028 Decision 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+  It matches by Rope identity, never by `ast`, `libcst` or spelling, and names each site
+  it refuses
+  ([Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)).
 - Generated files and managed regions change only at their source.
 - Lint and type rules are frozen: each change needs the operator's authorization naming
   the key, the old value, the new value and the reason

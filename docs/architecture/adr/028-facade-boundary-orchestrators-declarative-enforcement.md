@@ -1466,6 +1466,34 @@ gates already run at the commit stage. This decision binds now. Until each law h
 its rule, its repair and its gate at the commit stage, items 4 to 7 remain an
 obligation, not a delivered protection.
 
+**Application to tests (operator, 2026-12-25).** Spelling corrected: "é necessário
+remover todos os falsos positivos e falsos negativos, isso nunca pode acontecer, por ser
+falhas gravíssimas de codemod e não toleráveis, além de fixes gerar erros, use sempre o
+máximo de rope e suas especializações [...] e nunca permita manter ou usar regras
+simples de ast ou libcst nos codemod"; "agrupe elas que rodem em apenas um chamada de
+grupo de regras para tests". Translated: no false positive, no false negative and no
+repair that creates an error is tolerated; Rope decides, never plain `ast` or `libcst`;
+the test rules run as one group in one call. The items above already require most of it.
+For tests they mean:
+
+- **A law is a list of closed forms.** Whether a test "proves nothing" is not decidable
+  in general. A rule therefore names forms that a Rope match and native identities
+  decide. Every match ends in one of three verdicts: repaired, retired or refused. None
+  is silent.
+- **Identity, never spelling.** A same-named object is not a match. A pattern that can
+  never match fails when the catalog loads, because its zero looks like a clean tree.
+- **Retirement needs proof.** The codemod deletes a test only when every statement of
+  its body is a forbidden form whose row allows retirement. A test with any other
+  statement is refused, stays a violation and is resolved by the
+  [pruning procedure](../../standards/engineering-sop.md#41-shallow-test-pruning-procedure).
+- **A rule keeps to its domain.** A form that is wrong for a consumer can be the subject
+  of its owner's tests: `tm.that(x, eq=x)` is a tautology in a member and the behavior
+  under test in `flext-tests`. The row excludes the distribution that declares the
+  matched identity.
+
+The [execution plan](../../plans/2026-12-25-test-law-codemod.md) owns the order of work and
+the measured evidence.
+
 ## Bidirectional Traceability
 
 Each accepted decision links to its nearest workspace declaration and subproject
@@ -1485,7 +1513,7 @@ architecture link.
 | [17 amendment — rope-only interpreter law](#decision-17)           | Root `AGENTS.md`, Decision 17; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map)                                                                                                                                                                                                                                                                           | Rope-only cutover epic `flext-u9h2i` under campaign `flext-pipol`; the Beads record execution truth, not acceptance                                                                                                                                                                                                                                     |
 | [18 fix-form mandate](#decision-18)                                | Root `AGENTS.md`, Decision 18; [codemod guide, One rule per law](../../guides/codemod-rules.md#one-rule-per-law)                                                                                                                                                                                                                                                             | Declared Rope and text rules in `src/flext_infra/config/rules/`, run by `make mod` (Decision 11); flext-ldap fix-form gap evidence and closure tracked on `flext-u9h2i`                                                                                                                                                                                 |
 | [9 — governed embedded examples](#decision-9)                      | Root `AGENTS.md`, embedded-code rule; [documentation standard](../../standards/documentation.md#command-and-test-examples)                                                                                                                                                                                                                                                   | The docs Bead `flext-0exhi` records authoring and executable-doc validation.                                                                                                                                                                                                                                                                            |
-| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (in force whole since 2026-12-24); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                               | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
+| [20 — strict listing, 2026-12-05 amendment](#decision-20)          | [ADR-018, no pre-discovery](018-generator-declarations.md#no-pre-discovery-amended-2026-12-10) (in force whole since 2026-12-24); [dynamic resolution on use](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22); [public core guide, Strict composition standard](../../guides/using-flext-core.md#strict-composition-standard)                   | Epic `flext-v4rtx`; amendment beads `flext-6fekf`, `flext-8ljsv`                                                                                                                                                                                                                                                                                        |
 | [21 — absolute codemod law](#decision-21)                          | Root `AGENTS.md`, Conventions and Patterns — absolute codemod law; [Governance decision map](../../GOVERNANCE.md#adr-028-decision-map); [engine guide](../../guides/engine.md)                                                                                                                                                                                               | Import-form rule and its gate: `flext-c8mf3`; commit-stage gates: `flext-sfy14.1`                                                                                                                                                                                                                                                                       |
 | [7 amendment 2026-12-05 — one-week rule](#decision-7)              | Root `AGENTS.md`, Decision 7; [version policy](../../version-policy.md)                                                                                                                                                                                                                                                                                                      | Bead `flext-e5neh`                                                                                                                                                                                                                                                                                                                                      |
 | Prior codemod ADR sections                                         | [ADR-014 §5, Gate alignment](014-family-part-shape-rope-codemod-rules.md#5-gate-alignment-one-law-shared-consumers); [ADR-014 §6, Native tool responsibilities](014-family-part-shape-rope-codemod-rules.md#6-native-tool-responsibilities-amended-by-adr-028); [ADR-017, ADR-028 Supersession](017-parametrized-rule-surfaces-single-modernize-cli.md#adr-028-supersession) | These sections link back to the superseding decisions above.                                                                                                                                                                                                                                                                                            |
@@ -1630,18 +1658,22 @@ flext-core or flext-tests. The ids name the deleted rules. Restoration belongs t
 ledger above.
 
 - Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
-  `assert` (`S101`) exception in `tests/` does not lift this law.
+  `assert` (`S101`) exception in `tests/` does not lift this law. The contract planner
+  already lowers the statement; no row asks it to (measured 2026-12-25,
+  [plan](../../plans/2026-12-25-test-law-codemod.md#evidence)).
 - Test doubles: `ban-test-doubles`, `ban-test-fakes`, `ban-test-double-infix-name`,
   `ban-test-recorder-assertions`.
 - Tests that prove no behavior: `ban-test-source-introspection-assertion`,
   `ban-test-source-text-assertion`, `ban-test-production-ast`.
 - Other laws: `ban-embedded-source-literal` (Decision 9), `ban-pragma-no-cover`.
 
-**Declared, not implemented.** The project overlay of flext-infra (`config/infra.yaml` at
-its root) declares `callback:namespace-relocations`, `semantic:test-namespace-import` and
-`semantic:test-assert-to-matcher`, and no code implements them since 2026-12-20. Their
-laws bind (Decisions 3 and 4, the root test imports and the `tm` assertions) and are not
-detected today; [Decision 21](#decision-21) requires each repair back, on Rope.
+**Declared, not implemented.** The project overlay of flext-infra (`config/infra.yaml`
+at its root) declares `callback:namespace-relocations`, `semantic:test-namespace-import`
+and `semantic:test-assert-to-matcher`, and no code implements them since 2026-12-20: the
+`SemanticCutoverPhase` enum rejects both phase values and the callback map has no such
+callback, while the configuration model still accepts the ids. Their laws bind
+(Decisions 3 and 4, the root test imports and the `tm` assertions) and are not detected
+today; [Decision 21](#decision-21) requires each repair back, on Rope.
 
 The catalog follows one rule per law (operator order 2026-10-25). Facts that vary per
 package, letter or library become the values of one rule, never one rule per value.
