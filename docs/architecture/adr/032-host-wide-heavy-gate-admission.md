@@ -128,8 +128,8 @@ busy all day.
    instead of taking an interactive slot. **One commit takes one turn:** when the
    check passes, its slot stays reserved for the tests of the same commit, which
    enter ahead of the FIFO. The reservation ends when the tests are admitted, when
-   the commit's process ends, or after `turn_seconds`. A failed check reserves
-   nothing. A reservation never raises capacity, and neither the check nor the
+   the commit's process ends, or after `turn_seconds` (120 s). A failed check
+   reserves nothing. A reservation never raises capacity, and neither the check nor the
    tests are skipped. A reservation does not hold its owner's own descendants.
 8. **Capacity.** `capacity` and `interactive.capacity` are declared in
    `Infra.gate_admission`, both 1. Capacity is checked again at every admission
@@ -155,8 +155,8 @@ busy all day.
    - High and critical pressure hold batch work, except as the next point says. The
      host-budget owner's critical-pressure spawn block applies before the queue is
      reached.
-   - The first batch ticket, once it has waited `overdue_seconds`, starts between
-     two commits even above the load limit and under high pressure. While a run
+   - The first batch ticket, once it has waited `overdue_seconds` (900 s), starts
+     between two commits even above the load limit and under high pressure. While a run
      holds a slot it reserves the next gap, and the commit after that one waits for
      it. It reserves only in every other `overdue_seconds` period, so commits are
      never held for good. Critical pressure still holds it, and so does a load
