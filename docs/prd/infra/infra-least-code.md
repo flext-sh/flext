@@ -245,6 +245,11 @@ with an open disposition. In slice 6 each transformer leaves in one change: the 
 enters, the consumers move and the old file is deleted. Two readers never coexist for the
 same operation.
 
+The laws on imports, places, names and composition have their own
+[PRD](import-law-codemod.md). It adds no engine: its rows run in the cycle of slices 7
+and 8, and its [reduction list](import-law-codemod.md#code-to-reduce-first) counts for
+slice 4.
+
 `imported_names.py` comes first because production calls it in one place,
 `codemod/_rename/symbols.py`. `qualified_names.py`, `syntax_tree.py` and
 `_typings/cst_surface.py` serve the transformers, so they leave last.

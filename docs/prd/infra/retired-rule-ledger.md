@@ -9,6 +9,7 @@
 - [What this ledger answers](#what-this-ledger-answers)
 - [How it was measured](#how-it-was-measured)
 - [What the banned-api key receives](#what-the-banned-api-key-receives)
+- [General laws](#general-laws)
 - [Held](#held)
 - [Held in part](#held-in-part)
 - [Closed](#closed)
@@ -47,9 +48,12 @@ one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
 
 Limits. The examples did not run through the phases of `make mod`, so a phase may hold a
 rule listed as lost. Some retired rules read names that the generator filled in; their
-count of uses is an upper bound. `ban-noncanonical-import` is a warning until the codemod
-has converted every project (operator, 2026-12-25), so what it holds does not abort a
-commit yet.
+count of uses is an upper bound. `ban-noncanonical-import` is a warning until the
+codemod has converted every project (operator, 2026-12-25), so what it holds does not
+abort a commit yet. "Held" means that the old examples are reported, not that no other
+form escapes: `ban-dynamic-import` reports its three examples and misses a loader read
+through another name, `getattr`, `exec`, `runpy` or `sys.modules`
+([probes](import-law-codemod.md#current-state-measured)).
 
 ## What the banned-api key receives
 
@@ -62,6 +66,200 @@ to `lint.flake8-tidy-imports.banned-api`.
 | `sys.dont_write_bytecode`                              | `ban-bytecode-disable`                                                                             | Assigned. No use in the 31 members or in six consumers                                                  |
 | `unittest.mock`                                        | `ban-test-doubles`                                                                                 | Assigned; lands with its repair. No use in the members, 16 test files in one consumer                   |
 | `typing.cast`, `tomllib`, `contextlib.suppress`, `csv` | `ban-type-cast`, `ban-toml-library-import`, `ban-silent-suppress`, `ban-direct-serialization-call` | Not assigned yet: 75, 10, 8 and 4 uses, some inside the owner of the capability. The repair comes first |
+
+## General laws
+
+The 292 rules that are not closed migrations, under the ten laws that a Rope catalog
+needs. The facts are defined in the
+[import-law PRD](import-law-codemod.md#general-laws-from-the-retired-catalog). The
+grouping comes from the names of the rules, corrected by hand; read the old rule and its
+cases at `flext-infra` commit `db5f69f82a` before writing the row that replaces it. A
+rule may move to another law then, and none may disappear.
+
+| Law                                   | States                                                                          | Rope facts           | Held | In part | Lost | Total |
+| ------------------------------------- | ------------------------------------------------------------------------------- | -------------------- | ---: | ------: | ---: | ----: |
+| Import form                           | A name comes from the package that publishes it, by its own name, in the header | Import               |   15 |       4 |    2 |    21 |
+| Library boundary                      | Only the owner of a capability names its library or its process call            | Import, identity     |   16 |       5 |   15 |    36 |
+| Loaders and import state              | Only the lazy runtime loads a module by name or changes the import path         | Identity, expression |    1 |       1 |    2 |     4 |
+| Facade letters and composition        | A facade composes its direct parts by MRO and binds its letter once             | Class, import        |    0 |       5 |   34 |    39 |
+| Places and module shape               | A declaration lives in its family, one class per module, in a declared place    | Module               |    0 |       7 |   20 |    27 |
+| Types and protocols                   | A type position names a protocol or an alias, precise and resolvable            | Annotation, class    |    1 |       3 |   31 |    35 |
+| Pydantic models and fields            | A model states its contract once, with native Pydantic 2 forms                  | Field, expression    |    6 |      10 |   31 |    47 |
+| Results and errors                    | A failure keeps its cause and travels in `r`                                    | Expression, identity |    1 |       2 |   20 |    23 |
+| Tests                                 | A test proves public behavior through the facade of `flext-tests`               | Expression, import   |    2 |       5 |   38 |    45 |
+| Suppressions, encoding and docstrings | No suppression; explicit encoding; the declared docstring form                  | Text, expression     |    6 |       5 |    4 |    15 |
+| Total                                 |                                                                                 |                      |   48 |      47 |  197 |   292 |
+
+### Import form
+
+`ban-concrete-family-class-import`, `ban-concrete-flext-cli-import`,
+`ban-consumer-submodule-import`, `ban-family-base-own-import`,
+`ban-import-error-fallback`, `ban-local-import-alias`, `ban-long-facade-name-import`,
+`ban-noncanonical-alias-import`, `ban-own-family-internal-import`, `ban-private-import`,
+`ban-star-import-src`, `ban-test-deep-module-import`, `ban-test-direct-tests-submodule`,
+`ban-test-import-outside-test-namespace`, `ban-test-own-private-import`,
+`ban-test-relative-import`, `rewire-deep-import-to-package`,
+`rewire-pytest-class-constant-to-tests-constants`,
+`rewire-pytest-constant-to-tests-constants`,
+`rewire-pytest-function-to-tests-utilities`, `rewire-pytest-type-to-tests-typings`.
+
+### Library boundary
+
+`ban-artifact-execution`, `ban-bytecode-disable`, `ban-cli-domain-library-import`,
+`ban-direct-gitpython`, `ban-direct-ldap3-import`, `ban-direct-pydantic-import`,
+`ban-direct-serialization-call`, `ban-direct-structlog-import`, `ban-engine-libcst`,
+`ban-engine-python-ast`, `ban-engine-regex-code-rewrite`,
+`ban-flext-api-library-import`, `ban-flext-cli-library-import`,
+`ban-flext-core-library-import`, `ban-flext-db-oracle-library-import`,
+`ban-flext-grpc-library-import`, `ban-flext-infra-library-import`,
+`ban-flext-meltano-library-import`, `ban-flext-web-library-import`,
+`ban-git-ancestry-scope-walk`, `ban-infra-runtime-flext-tests-import`,
+`ban-json-loads-paired-validate`, `ban-make-serialization`,
+`ban-manual-ast-walk-beside-library`, `ban-subprocess-outside-run-owner`,
+`ban-sys-exit-call`, `ban-sys-exit-call-without-cli-binding`, `ban-toml-library-import`,
+`ban-unbounded-pool`, `ban-work-dir-outside-cache-owner`,
+`remove-breakpoint-debugger-statement`, `remove-pdb-set-trace-statement`,
+`rewire-cli-json-list-adapter`, `rewire-libcst-annotation-to-typings`,
+`rewire-libcst-runtime-operand-to-constants`, `rewire-print-to-cli-display-text`.
+
+### Loaders and import state
+
+`ban-dead-init-module`, `ban-dynamic-import`, `ban-import-module-cycle-escape`,
+`ban-sys-path-mutation`.
+
+### Facade letters and composition
+
+`add-facade-module-constants-alias`, `add-facade-module-models-alias`,
+`add-facade-module-protocols-alias`, `add-facade-module-typings-alias`,
+`add-facade-module-utilities-alias`, `ban-class-namespace-mutation`,
+`ban-class-wrong-facade-layer`, `ban-compat-alias`, `ban-concrete-service-dependency`,
+`ban-core-tests-namespace-declaration`, `ban-core-tests-namespace-declaration-bare`,
+`ban-core-tests-namespace-declaration-mixed`, `ban-core-tests-namespace-reference`,
+`ban-deep-namespace-nesting`, `ban-facade-letter-local-binding`,
+`ban-facade-second-namespace`, `ban-init-name-assignment`,
+`ban-model-facade-family-root`, `ban-pass-through-wrapper`, `ban-runtime-alias-rebind`,
+`ban-service-locator-call`, `ban-subdirectory-short-alias`,
+`ban-subdirectory-short-alias-export`, `ban-subdirectory-short-alias-export-last`,
+`ban-test-namespace-alias`, `facade-alias-first-base`, `facade-base-by-class-name`,
+`facade-first-base-alias-or-peer`, `protocol-namespace-part-plain`,
+`remove-redundant-inner-namespace`, `require-canonical-facade-family`,
+`require-facade-base`, `require-facade-mro-completeness`, `require-family-base-module`,
+`require-project-class-stem`, `require-service-facade-layers`, `require-settings-base`,
+`rewire-mro-membership-to-issubclass`, `test-utilities-tier-facade`.
+
+### Places and module shape
+
+`ban-api-local-methods`, `ban-behavior-in-declaration-layer`,
+`ban-embedded-source-literal`, `ban-empty-all-with-public-classes`,
+`ban-hardcoded-config`, `ban-hardcoded-dunder-version`,
+`ban-hardcoded-error-code-literal`, `ban-inline-type-set-outside-constants`,
+`ban-loose-module-object`, `ban-loose-test-function`,
+`ban-manual-protocol-outside-protocols`, `ban-manual-typing-alias-outside-typings`,
+`ban-nested-payload-outside-models`, `ban-octal-mode-literal`,
+`ban-parallel-contract-decl`, `ban-ssot-registry-literal`, `ban-stub-file`,
+`ban-testing-ops-in-production-protocol`, `concrete-mixin-runtime-ellipsis`,
+`declare-empty-all-single-class`, `declare-empty-all-single-class-alias`,
+`declare-single-class-export`, `require-all-last`, `require-future-annotations`,
+`require-module-class`, `require-notice-last`, `require-uppercase-constant-name`.
+
+### Types and protocols
+
+`ban-any-type`, `ban-bare-collection-field-annotation`, `ban-broad-annotation`,
+`ban-cast-outside-core`, `ban-deferred-self-reference`,
+`ban-enclosing-family-field-reference`, `ban-inline-union-field-annotation`,
+`ban-model-typing-in-protocol-projection`, `ban-object-type`,
+`ban-protocol-constructor`, `ban-protocol-validation-target`, `ban-recursive-model`,
+`ban-str-none-empty-default`, `ban-type-cast`, `ban-type-narrowing-guard`,
+`ban-typeform-alias-call`, `consumer-annotation-names-protocol`,
+`dict-annotation-field-contract`, `hoist-optional-out-of-port`,
+`model-annotation-to-protocol`, `model-signature-names-protocol`,
+`model-type-not-protocol`, `namespace-constant-annotation-to-classvar`,
+`namespace-constant-classvar-import`, `namespace-constant-classvar-import-new`,
+`namespace-constant-final-to-classvar`, `pydantic-adapter-typeform`,
+`pydantic-adapter-typeform-annotated-none`, `pydantic-typeform-import`,
+`recursive-type-alias`, `require-protocol-inner-kind`,
+`require-runtime-checkable-protocol`,
+`require-runtime-checkable-protocol-missing-import`,
+`rewire-model-protocol-field-to-port`, `runtime-abc-needs-runtime-import`.
+
+### Pydantic models and fields
+
+`ban-arbitrary-types-allowed`, `ban-frozen-dataclass-contract`, `ban-local-typeadapter`,
+`ban-model-construct`, `ban-mutable-constant-value`, `ban-mutable-field-default`,
+`ban-pydantic-v1-api`, `ban-pydantic-v1-config-class`, `ban-pydantic-v1-model-methods`,
+`ban-raw-collection-default-factory`, `ban-relaxed-model-extra`,
+`ban-serialize-as-any-flag`, `ban-skip-validation`, `collapse-empty-annotated`,
+`field-default-keyword`, `fix-forbid-config-to-enforced-model`,
+`fix-frozen-dataclass-to-model`, `fix-frozen-dataclass-with-bases-to-model`,
+`fix-frozen-forbid-config-to-immutable-value-model`, `model-field-schema-owner`,
+`pydantic-annotated-field-assignment-metadata`,
+`pydantic-annotated-field-default-assignment`,
+`pydantic-annotated-field-default-factory-assignment`,
+`pydantic-annotated-field-sole-default-assignment`,
+`pydantic-annotated-field-sole-default-factory-assignment`,
+`pydantic-field-positional-default`, `pydantic-mappingproxy-default-factory`,
+`pydantic-model-config-configdict-classvar`,
+`pydantic-model-config-m-configdict-classvar`, `pydantic-unset-private-attribute`,
+`remove-model-config-restated-by-preset`, `require-field-description`,
+`require-field-description-annotated`, `require-field-description-annotated-default`,
+`require-field-description-bare`, `require-field-description-default`,
+`require-field-description-field-call`, `require-frozen-value-object`,
+`require-model-extra-forbid`, `rewire-getattr-model-fields-to-direct-access`,
+`rewire-raw-model-config-dict`, `rewire-raw-model-config-dict-in-foundation`,
+`rewire-relaxed-configured-contract-to-external-contract`,
+`rewire-relaxed-contract-to-external-contract`,
+`rewire-relaxed-frozen-contract-to-external-contract`,
+`rewire-subscripted-default-factory`,
+`rewire-type-adapter-construction-missing-u-import`.
+
+### Results and errors
+
+`ban-cli-command-output-exit-code-constructor`,
+`ban-cli-command-output-exit-code-reader`, `ban-silent-except-swallow`,
+`ban-silent-failure-sentinel`, `ban-silent-suppress`, `ban-validation-error-catch`,
+`caught-exception-string-failure`, `fix-except-sentinel-return`,
+`fix-result-guard-sentinel-return`, `fstring-fail-missing-exception`,
+`fstring-fail-missing-exception-positional-review`,
+`fstring-fail-missing-exception-review`, `pure-propagation-ladder`,
+`railroad-guard-identity-passthrough`, `railroad-guard-to-flat-map-callable`,
+`railroad-guard-to-map-callable`, `railroad-ifelse-flat-map-callable`,
+`railroad-ifelse-identity-passthrough`, `railroad-ifelse-map-callable`,
+`railroad-ternary-unwrap-or`, `railroad-try-model-validate`, `result-failure-rebind`,
+`rewrite-bare-except-to-exception`.
+
+### Tests
+
+`ban-pytest-hook-outside-conftest`, `ban-runtime-environment-skip`, `ban-test-assert`,
+`ban-test-double-infix-name`, `ban-test-doubles`, `ban-test-fakes`,
+`ban-test-implementation-shape`, `ban-test-private-access`, `ban-test-production-ast`,
+`ban-test-recorder-assertions`, `ban-test-source-introspection-assertion`,
+`ban-test-source-text-assertion`, `ban-test-tautology`,
+`remove-test-own-literal-tautology`,
+`rewire-cli-command-output-success-assertion-message`, `rewire-facade-matcher-to-tm`,
+`rewire-test-assert-contains`, `rewire-test-assert-contains-sequence`,
+`rewire-test-assert-equal`, `rewire-test-assert-excludes`,
+`rewire-test-assert-excludes-sequence`, `rewire-test-assert-falsity`,
+`rewire-test-assert-falsity-branch`, `rewire-test-assert-guard`,
+`rewire-test-assert-instance`, `rewire-test-assert-instance-message`,
+`rewire-test-assert-message`, `rewire-test-assert-message-observation`,
+`rewire-test-assert-message-observation-branch`, `rewire-test-assert-not-none`,
+`rewire-test-assert-not-none-message`, `rewire-test-assert-truth`,
+`rewire-test-assert-truth-branch`, `rewire-test-assert-type-guard`,
+`rewire-test-assert-unequal`, `rewire-test-reject-pass-branch`,
+`rewire-test-reject-pass-branch-message`, `rewire-test-reject-pass-branch-truth`,
+`test-secret-literal`, `test-secret-literal-bind`, `test-secret-literal-import`,
+`test-secret-literal-reuse`, `tests-fixture-method-missing-staticmethod`,
+`tests-method-without-self-is-static`, `tests-staticmethod-decorator-order`.
+
+### Suppressions, encoding and docstrings
+
+`add-open-builtin-default-mode-encoding`, `add-open-builtin-text-mode-encoding`,
+`add-path-open-default-mode-encoding`, `add-path-open-text-mode-encoding`,
+`ban-accessor-method-name`, `ban-getattr-private-probe`, `ban-noqa-comment`,
+`ban-pragma-no-cover`, `ban-pragma-no-cover-mixed-comment`, `ban-type-ignore-comment`,
+`ban-type-ignore-hint`, `property-docstring-check-to-whether`,
+`property-docstring-imperative-to-noun`, `remove-orphan-keyword-separator`,
+`require-static-utility-method`.
 
 ## Held
 
