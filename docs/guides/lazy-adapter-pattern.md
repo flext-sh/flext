@@ -20,10 +20,10 @@ facade letter") states:
 - **`m` — no library type in a field.** Pydantic evaluates every field when the
   model class is created, so a field typed with a library class or with an alias
   of a deferred holder loads the library at import.
-- **`u` — domain facade composed by MRO** (operator, 2026-12-22). A domain facade
-  module (`_utilities/xlsx.py`) is the facade of the classes in
-  `_utilities/_xlsx/*.py` and stays composed in `u`. It has no delegating boundary,
-  and the pattern below does not apply to it.
+- **`u`: domain facade and its private folder** (operator, 2026-12-24). A domain facade
+  module (`_utilities/xlsx.py`) stays composed in `u`. Its methods import the classes of
+  `_utilities/_xlsx/*.py` when they run; it does not inherit them. The pattern below does
+  not apply to it.
 
 When a settings or config module needs a type from a heavy library (e.g.
 `pydantic_settings.SettingsConfigDict`), importing it at module level in `m`
