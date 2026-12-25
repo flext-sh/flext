@@ -110,8 +110,18 @@ subtracted at each migration. The precedent is `flext-tap-ldap`, which went from
 The two OIC token requests are not identical. The library sends `scope` with the Basic
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
-requires `scope` and defines no `audience`, so the form of the library stays. One request
-against a real identity service confirms it before the tap loses its own.
+requires `scope` and defines no `audience`, so the form of the library stays.
+
+Amended on 2026-12-25: the published reference decides the request, because no real
+instance is available. The library itself disagreed with it in the address, in the scope
+and in the instance name. The
+[contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
+records each point. The first request against a real instance confirms the table; it does
+not hold the correction.
+
+A read of a collection has three outcomes: a page, the end, or a failure. An answer
+outside 2xx, a page without its declared field and a read that cannot advance are
+failures. None of them is an empty collection.
 
 ## Options and why the others fail
 
@@ -153,12 +163,12 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status                                                                             | Durable evidence                                                                                               |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api` and `flext-plugin`; candidates in `flext-auth`, `flext-grpc` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
-| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
-| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
+| Decision item | Status                                                               | Durable evidence                                                                                                                                                                        |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-grpc` and `flext-auth` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265) and [flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215); the corrections of the review of #215 are open |
+| 11            | Merged in `flext-api`                                                | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock                                                                          |
+| 12            | Candidates written and reviewed for the three Oracle packages        | the progress table of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#progress)                                                                                |
+| Consumers     | Direction                                                            | order in the same plan                                                                                                                                                                  |
 
 ## Operator decisions
 
