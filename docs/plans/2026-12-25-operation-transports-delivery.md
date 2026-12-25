@@ -23,8 +23,8 @@
 builds a route or looks up its own operations by hand.
 
 **Law:** [ADR-041](../architecture/adr/041-one-operation-every-transport.md), accepted
-by the operator on 2026-12-25. **Requirements:** [operation
-transports](../prd/platform/operation-transports.md).
+by the operator on 2026-12-25. **Requirements:**
+[operation transports](../prd/platform/operation-transports.md).
 
 ## Goal prompt
 
@@ -33,41 +33,48 @@ context.
 
 ```text
 GOAL: finish docs/plans/2026-12-25-operation-transports-delivery.md of
-github.com/flext-sh/flext, branch 0.12.0-dev: merge what is ready, then do the open steps
-in order.
+github.com/flext-sh/flext, branch 0.12.0-dev: merge what is ready, then do the open
+steps in order.
 
 READ FIRST, at the current tip: that plan; AGENTS.md of flext and of the repository you
-change; ADR-041; docs/prd/platform/operation-transports.md. For an application, read its
-own AGENTS.md and the adoption PRD of the governance repository
-(docs/prd/plataforma/adocao-flext-consumidores.md). The code wins over the plan when
-they differ: correct the plan in the same pull request.
+change; ADR-041; docs/prd/platform/operation-transports.md. While step 1 is open, ADR-041
+still reads as proposed on the tip: the operator accepted it on 2026-12-25 and #1043
+carries that text. For an application, read its own AGENTS.md and
+docs/prd/plataforma/adocao-flext-consumidores.md of datacosmos-br/agents, branch dev. The
+code wins over the plan when they differ: correct the plan in the same pull request.
 
 PRIORITY, in this order: lose no business rule; do not generalize outside the domain;
 delete code; remove duplicates; correct logic. An adoption that adds more lines than it
 removes is redesigned.
 
-LOOP, one step per pull request: 1. Fetch the tips. Read the open pull requests, the
-unmerged branches and the FLEXT pages in Notion that touch the step. If another session
-did a part, reuse it. If it is doing it now, take another step. Repeat this reading
-before the merge. 2. Look at the branch the State table names before you write code: the
-change may exist. 3. Prove the zero state on the untouched tip: lint, check and tests
-without error or warning. A red tip is corrected first, in its own pull request. 4.
-Write the failing test, then the smallest change. Reuse the owner the plan names. 5.
-Prove it at the real entry point: run a command of the application, or call the HTTP
-route, and compare with the behavior before the change. 6. Run the repository's own
-verbs once: make upg when a supplier moved, make gen, make lints, make tests. The commit
-hook and CI run the check. Never run the *-full verbs to prove a step. 7. Ask for an
-independent review of the exact head. Merge the moved tip with --no-ff, merge the pull
-request by merge commit with its required checks green, close its bead with the
-evidence, and update the State table in the same or the next pull request.
+LOOP, one step per pull request:
+1. Fetch the tips. Read the open pull requests, the unmerged branches and the FLEXT pages
+   in Notion that touch the step. If another session did a part, reuse it. If it is doing
+   it now, take another step. Repeat this reading before the merge.
+2. Look at the reference the State table names before you write code: the change may
+   exist.
+3. Prove the zero state: the last commit of the tip passed its hook or its CI, and make
+   lints and make tests end without error or warning on the untouched tip. A red tip is
+   corrected first, in its own pull request.
+4. Write the failing test, then the smallest change. Reuse the owner the plan names.
+5. Prove it at the real entry point: run a command of the application, or call the HTTP
+   route, and compare with the behavior before the change.
+6. Run the verbs of the repository once: make upg when a supplier moved, make gen, make
+   lints, make tests. The commit hook and CI run make check; do not run it by hand, and
+   never run the *-full verbs to prove a step.
+7. Ask for an independent review of the exact head. Merge the moved tip with --no-ff,
+   merge the pull request by merge commit with its required checks green, close its bead
+   with the evidence, and update the State table in the same or the next pull request.
 
-NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress
-a finding; edit a generated file; add a fallback, a shim or a second path; promote or
+NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
+finding; edit a generated file; add a fallback, a shim or a second path; promote or
 deploy anything.
 
-STOP AND ASK only for the entries of "Operator decisions". DONE: every row of State is
-merged, every step is checked, no application of the adoption PRD builds a route of a
-declared operation by hand, and each repository has zero errors and zero warnings. ```
+STOP AND ASK only for the entries of "Operator decisions".
+DONE: every row of State is merged, every step is checked, no application of the adoption
+PRD builds a route of a declared operation by hand, and each repository has zero errors
+and zero warnings.
+```
 
 ## What this plan owns
 
@@ -95,9 +102,17 @@ content.
 | 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | lane, review corrected                               | Step 5 below                  |
 | 6    | governance PRD        | applications | Adoption, one application per pull request | two branches ready, named there                      | Steps 2 and 3 on the tips     |
 
-A lane branch is `wip/<bead>`. Until its commit exists, its content is on the origin of
-the repository as `transfer/<bead>` or under `refs/wip/checkpoint/sweep/`, where the
-newest reference is the current one.
+A lane branch is `wip/<bead>`. It has no commit until its hook ends. Until then, the exact
+content is a checkpoint on the origin of the repository. Read it with
+`git fetch origin <reference>`; the `transfer/*` branches are older and must not be used.
+
+| Step | Commit     | Reference                                                               |
+| ---- | ---------- | ----------------------------------------------------------------------- |
+| 1    | `dd903f5d` | `refs/wip/checkpoint/sweep/flext-wip-flext-itpd1.11.8.18-6b3452e8`      |
+| 2    | `e69e3dd6` | `refs/wip/checkpoint/sweep/flext-core-wip-flext-itpd1.11.8.16-719d3e92` |
+| 3    | `5e01ce0f` | `refs/wip/checkpoint/sweep/flext-cli-wip-flext-itpd1.11.8.17-24210a81`  |
+| 4    | `c6926d46` | `refs/wip/checkpoint/sweep/flext-auth-wip-flext-itpd1.11.8.19-273f9002` |
+| 5    | `f77a3426` | `refs/wip/checkpoint/sweep/flext-web-wip-flext-itpd1.11.8.20-620ab7a9`  |
 
 ## Shortest path
 
@@ -118,7 +133,7 @@ repaired:
 
 | Form                                                                | Sites               | Verdict                                                 | Owner           |
 | ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- | --------------- |
-| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes | 7 in 4 applications | **Row.** It stopped the import of the application tried | Step 7          |
+| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes | 6 in 4 applications | **Row.** It stopped the import of the application tried | Step 7          |
 | `h.handler` or `h.query` on a `staticmethod`                        | 3 in 2 applications | **Library.** The catalog drops it without a message     | Step 8          |
 | A route built by hand around a declared operation                   | 4 of the 11         | **By hand.** `getattr` or `partial` hides the operation | Step 6          |
 | A route around a service method that declares nothing               | 4 of the 11         | **By hand.** Declare the operation first                | Step 6          |
@@ -177,7 +192,7 @@ skill or script.
   `FlextSettingsConfig.SettingsConfigDict`, `facade` by identity (`name=` of the
   published `m` letters), import from `flext_core`. Cases: a facade under another alias;
   an own class with the same attribute name, unchanged; an annotation. Merge it before
-  the applications update their locks, or correct their seven sites with step 6 and
+  the applications update their locks, or correct their six sites with step 6 and
   close this step as not needed: with no site left, the row has no reader.
 - [ ] **8. Refuse a declared `staticmethod`** in `u.service_operations`, with the
   message that names the method and the fix. First correct the three sites, because the
@@ -188,17 +203,16 @@ skill or script.
 
 ## Zero before and after
 
-The procedure is the one of the
-[test-law plan](2026-12-25-test-law-codemod.md#zero-before-and-after). For an operation,
-add two comparisons: the list of commands with their help is the same text, and one real
-command that reads gives the same answer.
+Items 3 and 6 of the goal prompt say which verbs prove it. For an operation, add two
+comparisons: the list of commands with their help is the same text, and one real command
+that reads gives the same answer.
 
 ## Facts checked on 2026-12-25
 
 Each corrects or completes the research of the day. Check it again before you use it.
 
-- PyPI publishes Rope 1.16.0. The lock uses the fork `1.15.2+dc.14`. Merging 1.16.0 into
-  the fork belongs to the owner of the engine
+- PyPI publishes Rope 1.16.0. The lock of `flext-infra` uses the fork `1.15.2+dc.14`.
+  Merging 1.16.0 into the fork belongs to the owner of the engine
   ([least-code PRD](../prd/infra/infra-least-code.md)), before new rows depend on a
   behavior that changed.
 - Pydantic 2.14.4 is stable.
@@ -217,4 +231,3 @@ Each corrects or completes the research of the day. Check it again before you us
    one stays a command and needs `write`, the safe side.
 2. **The form of MCP** (R-10 of the PRD) waits for the proof of one identity per user. No
    step here depends on it.
-```
