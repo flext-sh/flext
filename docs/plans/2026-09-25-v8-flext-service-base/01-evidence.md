@@ -178,8 +178,9 @@ direct `runtime_settings=` sites (OIC/WMS); 3 bases redeclare `__init__` for set
 
 ## 10. Sibling plans that need the same base
 
-- ai-hub plan v3, operator decision 4: ports as validated Pydantic fields, container
-  resolution by Protocol, duplicate registration fails (phase 1.1, epic `aihub-5j4cw`).
+- host runner plan v3, operator decision 4: ports as validated Pydantic fields,
+  container resolution by Protocol, duplicate registration fails (phase 1.1, a private
+  epic).
 - external consumer plan v13, step A0.5: `t.Port[P]`, a composition constructor,
   `CredentialsDirectorySource`, a DI guide. S1–S3 deliver the common part; the
   credentials source stays a candidate for a later base slice.

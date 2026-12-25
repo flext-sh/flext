@@ -39,7 +39,7 @@
 - **Supersedes:** ADR-022 in full; ADR-003 §1 ("a typed manifest owns repository
   topology"). Absorbs the operator decision of 2026-10-02 recorded on `flext-a0cjp`
   (`.gitmodules` is the sole composition owner).
-- **Complements:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
+- **Relates to:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
   ADR-005 never declared), ADR-010 (standardization via codegen), ADR-018 (derive >
   list; a generator propagates, never compensates).
 - **Tracking:** `flext-itpd1.11` (epic), `flext-a0cjp`, `flext-bvswv`, `flext-rg5ns`,
@@ -52,7 +52,10 @@ owner already derives — distribution, provider, URL, path, role, package, edit
 the whole project identity block, homepage, year, upstream — plus keys nothing reads
 (`state`, `checkout: root`). Because `config/` is the package data directory, that
 repository manifest shipped inside the `flext-infra` wheel and was merged, untyped, into
-every consumer's config singleton.
+every consumer's config singleton. *(2026-12-10: the config singleton is the
+inherited `FlextConfig.fetch_global` instance, built on first access and never at
+import; see [ADR-016 item 6](016-settings-config-singleton-contract.md#decision),
+per-subclass reading pending operator confirmation.)*
 
 The pattern repeated fleet-wide. The root manifest carried 31 member entries in which
 only the name was data, and an `external_consumers` section naming private repositories
@@ -109,7 +112,9 @@ for each owned file `F` is, in this explicit order:
 3. the target repository's gitignored `config/F.local.yaml` (per-clone deltas).
 
 Scalars of a later layer win, mapping keys add, lists concatenate. No current-directory
-lookup and no ordering by file name. A config singleton reads only its own namespace
+lookup and no ordering by file name. A config singleton (the inherited
+`fetch_global` instance, [ADR-016 item 6](016-settings-config-singleton-contract.md#decision))
+reads only its own namespace
 section (the flext-core `YAML_CONFIG_SECTION` hook, derived per subclass), so files of
 other owners in the same directory never enter it.
 
@@ -120,7 +125,8 @@ The three layers above apply identically to typed lists and maps. An entry is
 configuration data, not a new model field or protocol property. Reuse the
 same domain record contract across consumers without adding an accessor,
 helper, orchestrator branch or second catalog per entry. Preserve the
-existing singleton identity and validation boundary. This changes neither
+existing singleton identity (ADR-016 item 6 axiom) and validation boundary. This changes
+neither
 merge precedence nor the requirement to implement a genuinely new semantic
 capability at its canonical owner.
 
@@ -170,11 +176,11 @@ The accepted target lists these fields for retirement: `checkout`, `state`,
 evidence that every field has no live consumer. The workspace currently pins
 `flext-infra` at `86d1dd78abb041843b793e708fef768b58de05a8`. At that revision,
 `Infra.codegen.repository.docs_audit` remains consumed: the
-[workspace detector](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/workspace/detector.py)
+[workspace detector](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/workspace/detector.py)
 passes it to the render context, the
-[documentation policy template](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
+[documentation policy template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
 renders `docs/docs_config.json`, and the
-[auditor checks](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/docs/_auditor/checks.py)
+[auditor checks](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/docs/_auditor/checks.py)
 read that policy through `docs_audit_policy`. The
 [troubleshooting guide](../../guides/troubleshooting.md#documentation-failures)
 documents this current path. Its retirement still requires consumer migration and

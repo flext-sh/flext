@@ -135,8 +135,8 @@ read title+body
     `github.com/` at any position. New `slug_from_remote_url` parses with `urlparse`,
     requiring hostname `github.com`/`www.github.com` and scheme `{https,ssh,git}`; scp
     `git@github.com:` keeps its explicit prefix. Regression test
-    `tests/unit/dependabot_merge_slug_tests.py` (3 forged-host vectors) passes. Alert #6
-    was the only OPEN CodeQL alert (5/2/1 already fixed).
+    `tests/unit/dependabot_merge_slug_tests.py` (3 forged-host vectors) passes.
+    Alert #6 was the only OPEN CodeQL alert (5/2/1 already fixed).
   - **Pending recommendations (owner flext-infra)**: enable CodeQL on the 31 members
     ("no analysis found"); reconcile the p57t semgrep family (`~/semgrep-violations`
     ledger absent; local `p/security-audit`/`p/default` runs 0 findings).
@@ -182,7 +182,8 @@ read title+body
   - **flext-meltano@deb6a138 runtime-census 0** (was 4): `FlextMeltanoConfig` MRO,
     `singer_tap.py` split into `singer_tap.py` + `tap_source_mixin.py` (ENFORCE-067),
     sqlalchemy import outside its owner removed (ENFORCE-070).
-  - **flext-core unblocked**: the WIP left runtime `from flext_core import t` imports in
+  - **flext-core unblocked**: the WIP left runtime `from flext_core import t`
+    imports in
     `__version__.py`, `constants.py` and `_constants/**` that created an import cycle
     (`_typings.base → _constants → flext_core.lazy → _lazy_parts → _typings.lazy → _typings.base`)
     and an unresolved pydantic `t` annotation in `_enforcement_data`. Deferred them to

@@ -2,7 +2,6 @@
 
 <!-- TOC START -->
 
-- [Status](#status)
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
@@ -13,9 +12,9 @@
 
 <!-- TOC END -->
 
-## Status
-
-Accepted (2026-11-24). Supersedes ADR-033, ADR-034 and ADR-035.
+- **Status:** Accepted (2026-11-24)
+- **Date:** 2026-11-24
+- **Supersedes:** ADR-033, ADR-034 and ADR-035
 
 ## Context
 

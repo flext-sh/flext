@@ -35,7 +35,7 @@
 Reorganize the FLEXT Beads graph into one precise, resumable, multi-session control
 plane whose issues alone tell any agent:
 
-- what FLEXT owns and what AI Hub merely distributes;
+- what FLEXT owns and what the host runner merely distributes;
 - which canonical owner must change;
 - which internal and external projects consume the change;
 - which divergence or overlay each consumer needs;
@@ -58,9 +58,9 @@ The root program must remain in the FLEXT ledger. `flext-infra` owns generic FLE
 and delivery behavior: Make, conform, generated project roots, Mise, direnv, `.envrc`,
 workspace/standalone classification, Beads provisioning, developer tools, formatting,
 linting, type gates, CI generation, and release propagation. `flext-core` and
-`flext-cli` remain the SSOT for their respective runtime and CLI domains. AI Hub owns
-only universal agent law, skills, orchestration, discovery, and distribution; it must
-never duplicate a FLEXT implementation.
+`flext-cli` remain the SSOT for their respective runtime and CLI domains. The host
+runner owns only universal agent law, skills, orchestration, discovery, and distribution;
+it must never duplicate a FLEXT implementation.
 
 Use `mro-z89e` as the candidate surviving FLEXT control-program epic and `mro-z89e.2` as
 the candidate `flext-infra` engine lane. Confirm both against the live `bd 1.1.2` ledger
@@ -149,9 +149,9 @@ children, dependencies, and notes with `bd 1.1.2` first.
 | `rysa`, `ek42`, `47r7` | Consolidate competing conform/generation epics into the surviving FLEXT engine epic          | Move unique children and evidence first; supersede only after no unique scope remains                          |
 | `m8xq.8`               | Split the portion that invades generic conform ownership from its project-specific remainder | Keep domain-specific work under its original owner; link generic work to the engine                            |
 | `zl4a.5`, `zl4a.5.1`   | Re-parent Make/resolver defects out of the AWX/Teleport program                              | Preserve discovery provenance and link the consumer impact back to AWX/Teleport                                |
-| `ai-hub-67xi`          | Already reported superseded by `ai-hub-raur.7.4`                                             | Verify only; do not repeat the mutation                                                                        |
-| timeout duplicates     | Already reported consolidated into `ai-hub-7lyn.3.1.7.6`                                     | Verify survivor contains every unique acceptance condition                                                     |
-| `ai-hub-t449.10`       | Reported owner of universal governance contract                                              | Keep universal law there; link FLEXT, do not copy FLEXT implementation details into it                         |
+| private item           | Already reported superseded by another private item                                          | Verify only; do not repeat the mutation                                                                        |
+| timeout duplicates     | Already reported consolidated into a private tracker item                                    | Verify survivor contains every unique acceptance condition                                                     |
+| private item           | Reported owner of universal governance contract                                              | Keep universal law there; link FLEXT, do not copy FLEXT implementation details into it                         |
 | `raur.1`               | Candidate surviving workspace-state execution slice                                          | Absorb valid intent from `tael`, `mb90`, and `o13c` only after confirming they are truly duplicate or obsolete |
 | `tael`, `mb90`, `o13c` | Candidate superseded workspace contracts                                                     | Preserve any unique consumer/evidence; remove obsolete “same branch for every submodule” assumptions           |
 | `5u5z`                 | Candidate owner for external dependencies                                                    | Verify authority, then move only external-consumer relationships                                               |
@@ -204,8 +204,8 @@ generated-at-a-point-in-time execution register for:
 - `flext-core`, `flext-cli`, `flext-infra`, and `flext-tests`;
 - every first-party platform, domain, Singer tap/target, and dbt member declared by the
   workspace SSOT;
-- every independent first-party FLEXT project discovered by AI Hub that is not attached
-  to the workspace.
+- every independent first-party FLEXT project discovered by the host runner that is not
+  attached to the workspace.
 
 Each row records classification, repository namespace, owning Bead, development branch,
 GitFlow branch/PR, current SHA, conformity/setup status, manual divergence, config
@@ -249,7 +249,7 @@ reproducible.
 
 Enrich the surviving root and engine epics with authority, topology, exclusions,
 GitFlow, fleet registers, evidence, resume token, and closure contract. Link—not
-copy—the universal AI Hub governance Bead and the canonical `flext-core`/`flext-cli`
+copy—the universal host runner governance Bead and the canonical `flext-core`/`flext-cli`
 domain owners.
 
 ### Wave 2 — Consolidate and Re-parent
@@ -268,7 +268,8 @@ blockers, not by arbitrary repository order.
 
 ### Wave 4 — Build Reciprocal External Controls
 
-Discover independent consumers through AI Hub. Create or enrich their local Beads, add
+Discover independent consumers through the host runner. Create or enrich their local
+Beads, add
 reciprocal references, classify legitimate overlays, and create one FLEXT
 orchestration/control row for each. Explicitly exclude third-party repositories.
 

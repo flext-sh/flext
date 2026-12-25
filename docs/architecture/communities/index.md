@@ -93,8 +93,8 @@ appear in the full CRG wiki at `$CODE_REVIEW_GRAPH_DATA_DIR/wiki/` (defaulting t
 From the workspace root:
 
 ```bash
-code-review-graph update && code-review-graph wiki
-make check
+ai-hub run -- code-review-graph update && ai-hub run -- code-review-graph wiki
+ai-hub run -- make check
 ```
 
 The CRG graph is built by `code-review-graph build` and kept in sync incrementally by

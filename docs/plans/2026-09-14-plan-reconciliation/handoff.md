@@ -44,11 +44,11 @@ source changes awaiting regenerated runtime proof. Beads service publication exi
 failure is activation selecting embedded mode, not evidence that the canonical service
 is unavailable.
 
-Agents producer `cfd84f8` passed native check, full tests and installed artifact
-runtime, and was integrated externally. AI Hub's current installed producer and lock
-both identify descendant `f3001e5`; consumer functional validation remains pending. The
-execution Bead remains `flext-ro6mj.1`, in progress. No collector round trip or corpus
-completion is claimed.
+The governance catalog producer `cfd84f8` passed native check, full tests and installed
+artifact runtime, and was integrated externally. The host runner's installed producer
+and lock both identify descendant `f3001e5`; consumer functional validation remains
+pending. The execution Bead remains `flext-ro6mj.1`, in progress. No collector round
+trip or corpus completion is claimed.
 
 ### Current handoff — 2026-09-14T22:57:00Z
 
@@ -75,9 +75,9 @@ navigation entrypoints. No substitute tracker is created here.
   [PR 475](https://github.com/flext-sh/flext-core/pull/475), and Tests
   [PR 111](https://github.com/flext-sh/flext-tests/pull/111) are WIP publication
   references, not runtime acceptance receipts.
-- Agents PR 148 was observed merged
-  by another execution. Its integration does not validate subsequent dirty changes. AI
-  Hub has a newer published WIP cut `77823582f` in
+- Governance catalog PR 148 was observed merged
+  by another execution. Its integration does not validate subsequent dirty changes. The
+  host runner has a newer published WIP cut `77823582f` in
   PR 776.
 
 #### Latest bounded evidence and first failures
@@ -87,10 +87,10 @@ navigation entrypoints. No substitute tracker is created here.
 | FLEXT separate worktree `~/flext-worktrees/plan-reconciliation` | `direnv exec . make status`, exit 0                                                          | Environment/status only; not functional acceptance                                                                                                    |
 | Same FLEXT worktree                                             | Two `make test` runs interrupted with exit 130 after repeated import failures                | First `types.TypeAliasType` imports corrected in authored Tests modules; next failure importing `m` remains to revalidate after generator composition |
 | Same FLEXT worktree                                             | `direnv exec . make gen`, session 88479, still running at this cut                           | Conform/publication progressed; Rope indexed 4,179 modules. Wait for final exit before any claim or concurrent write                                  |
-| `~/agents`                                                      | `make check`, session 3023, worker reports exit 0                                            | Ruff, 132 semantic suites, fixed point and 242 packaged resources passed for that snapshot; later test changes invalidate freshness                   |
-| `~/agents`                                                      | `make test-full` then native test rerun, worker reports exit 2; 14 passed before MCP timeout | Real stdio consumer times out after 10 seconds. Cold-cache hypothesis disproved; locate lifecycle failure without suppressing it                      |
-| `~/ai-hub`                                                      | External native test report: 188 passed, 2 failed; session exit not owned here               | Installed older producer lacks `SkillRecord.resources`; refreshed lock alone is not an installed-runtime proof                                        |
-| `~/ai-hub`                                                      | `direnv exec . make setup`, session 87449, running                                           | Installs the already refreshed producer lock; then repeat native consumer tests                                                                       |
+| Governance catalog checkout                                     | `make check`, session 3023, worker reports exit 0                                            | Ruff, 132 semantic suites, fixed point and 242 packaged resources passed for that snapshot; later test changes invalidate freshness                   |
+| Governance catalog checkout                                     | `make test-full` then native test rerun, worker reports exit 2; 14 passed before MCP timeout | Real stdio consumer times out after 10 seconds. Cold-cache hypothesis disproved; locate lifecycle failure without suppressing it                      |
+| Host runner checkout                                            | External native test report: 188 passed, 2 failed; session exit not owned here               | Installed older producer lacks `SkillRecord.resources`; refreshed lock alone is not an installed-runtime proof                                        |
+| Host runner checkout                                            | `direnv exec . make setup`, session 87449, running                                           | Installs the already refreshed producer lock; then repeat native consumer tests                                                                       |
 
 The operator clarified that Ruff and Pyrefly remain mandatory; the
 exception concerns other Infra custom Make checks. No functional collection, generation,
@@ -99,7 +99,8 @@ transaction or publication failure is hidden under that exception.
 #### Resume at the actual causal boundary
 
 Finish the active producer test failure, checkpoint its exact green source and
-publish/review it. Then validate the installed AI Hub consumer against that producer.
+publish/review it. Then validate the installed host runner consumer against that
+producer.
 Finish the active FLEXT generation and cold runtime test before continuing collector
 ingress/configuration. Do not hand-edit generated facades. The collector still lacks a
 demonstrated configured, real-plan round trip and complete provider/annex coverage; no
@@ -110,9 +111,9 @@ eligible commits with merge commits, validate the merge SHAs through native runt
 commands, roll up published member gitlinks, and record those receipts on the Bead. An
 open PR or a green producer test is not that proof.
 
-The handoff/context skills were amended at their canonical `agents` owner; AI Hub
-remains their publisher. These changes improve evidence freshness and navigation, but
-their existence does not demonstrate propagation to FLEXT.
+The handoff/context skills were amended at their canonical governance catalog owner;
+the host runner remains their publisher. These changes improve evidence freshness and navigation,
+but their existence does not demonstrate propagation to FLEXT.
 
 ### Earlier audit, retained with corrections
 
@@ -132,9 +133,9 @@ reading during this audit.
 
 The [approved plan](../2026-09-14-plan-reconciliation.md) remains the product contract.
 Success is a simple prompt, “Reconcilie os planos do FLEXT até terminar”, invoking a
-reusable workflow distributed through AI Hub. Its source is `agents`; FLEXT owns project
-configuration; `flext-infra` owns the collector, generation and existing
-transaction/refactoring engines.
+reusable workflow distributed through the host runner. Its source is the operator's
+governance catalog; FLEXT owns project configuration; `flext-infra` owns the
+collector, generation and existing transaction/refactoring engines.
 
 The operator progressively made these constraints explicit:
 
@@ -147,7 +148,7 @@ The operator progressively made these constraints explicit:
    inplace and annotate changes immediately below affected passages. Newer duplicate
    text becomes consultation links, not a competing authority.
 4. Automate collection through `custom.mk` and `make docs`; update skills, commands and
-   rules at their owners, distributed through AI Hub.
+   rules at their owners, distributed through the host runner.
 5. Fixed Make effects, no operator-supplied APPLY switch or replacement selector.
    Integrity validation remains mandatory; deleting the editing tool named `apply_patch`
    or blindly renaming domain vocabulary is not this requirement.
@@ -184,7 +185,7 @@ remains in progress.
 | Temporal ordering                 | Original timestamp and UTC separated; unresolved precision explicit     | Real corpus ordering and conflict adjudication; no invented timestamp allowed                     |
 | Safe home projection              | External participants, leases, exact snapshots, absent-parent witnesses | Real first import, edits, interruption recovery, second-run convergence                           |
 | Usable `make docs`                | Root pre-docs hook and thin script committed                            | Configuration, generated launcher, CLI/template contract and all native gates                     |
-| AI Hub propagation                | Typed resource policy and binary/mode publication changes               | Producer integration before consumer refresh; installed wheel/sdist fidelity and live propagation |
+| Host runner propagation           | Typed resource policy and binary/mode publication changes               | Producer integration before consumer refresh; installed wheel/sdist fidelity and live propagation |
 | One-prompt sequential workflow    | `plan-reconciliation` skill and `/reconcile-plans` command sources      | Real activation, one-plan integration and interrupted resumption                                  |
 | All Beads reconciled              | Active epic/task updated, all-status revalidation procedure             | Exhaustive open/closed sweep and four independent sources per adjudication                        |
 | Plans/ADRs consolidated           | Approved semantics and limited owner documentation amendments           | No completed corpus-wide semantic deduplication or linked-plan retirement proof                   |
@@ -225,8 +226,9 @@ already adjudicated plan.
 
 #### Blocker: cross-repository contracts were changed out of landing order
 
-At the preservation snapshot, AI Hub consumed `SkillRecord.resources`, while its
-dependency was still `agents-governance` from `agents@dev`; the corresponding producer
+At the preservation snapshot, the host runner consumed `SkillRecord.resources`, while its
+dependency was still the governance catalog package from its `dev` branch; the
+corresponding producer
 is on a WIP branch. Source agreement across two checkouts is not installed
 compatibility. The initial audit also suspected a docs-generation flag mismatch from the
 template alone. Correction, 2026-09-14T22:11:00Z: reading the actual owner
@@ -258,11 +260,11 @@ operator's home corpus to an unproven transaction.
 
 #### Major: historical gate and PR evidence became stale
 
-Earlier `agents` checks passed before parser/resource-policy changes. AI Hub's 67
-passing tests did not reach the new publisher tests. A merged old PR does not mean later
-commits on the same branch were merged. Fresh inspection found both Infra PR728 and AI
-Hub PR773 merged while subsequent work still needed new PRs. Root gitlinks also differ
-from member checkouts after integration absorption.
+Earlier governance catalog checks passed before parser/resource-policy changes. The host
+runner's 67 passing tests did not reach the new publisher tests. A merged old PR does
+not mean later commits on the same branch were merged. Fresh inspection found both
+Infra PR728 and the host runner's PR773 merged while subsequent work still needed new
+PRs. Root gitlinks also differ from member checkouts after integration absorption.
 
 Correction: bind every claim to SHA, cwd, exact command, exit and scope. Fetch before
 ancestry proof, preserve all member work, and never blindly commit older member gitlinks
@@ -327,14 +329,14 @@ Canonical owners and exact investigation entrypoints:
   `codemod/{semantic_apply,batch_apply,batch_gates, batch_replacements}.py`. Last mod
   failure preceded Rope; do not claim cutover.
 - Infra `_utilities/docs_contract.py`: `docs_workspace_contract` hardcodes
-  `FLEXT Workspace`; root artifacts use it for standalone AI Hub. Reuse the metadata
+  `FLEXT Workspace`; root artifacts use it for the standalone host runner. Reuse the metadata
   owner rather than modifying the consumer's expected title.
-- `agents/skills/tool/plan-reconciliation/` and its procedure/input-contract; `commands`
-  reconciliation entry; `skills/tool/beads-reval/`; Claude/Poolside parser resources and
-  session-resume callers.
-- `agents/config/skills.json`, `src/agents_governance/{catalog,skill_resources}.py`,
-  `tools/python_resources_gate.py`; `tools/artifact_gate.py` is still unchanged.
-- AI Hub governance mapper/bundle/projection planner and accepted-artifact publisher;
+- In the governance catalog: the plan-reconciliation skill with its
+  procedure/input-contract, the reconciliation command entry, the Beads revalidation
+  skill, Claude/Poolside parser resources and session-resume callers.
+- In the governance catalog: its skill configuration, catalog and skill-resource
+  modules and Python resources gate; its artifact gate is still unchanged.
+- Host runner governance mapper/bundle/projection planner and accepted-artifact publisher;
   ADR-0008 amendment. New resource tests lack a completed native run.
 - Paused migration: flext-tests native Payload model/protocols/consumers and
   `docs/guides/native-payload.md`; core TOML aliases; CLI atomic file helper; earlier
@@ -352,20 +354,20 @@ remains in `flext-ro6mj.1` notes and native reports.
 | FLEXT worktree | `direnv exec . make check`     | 2; 32 completed, 0 passed, 32 failed, earlier snapshot                                |
 | FLEXT worktree | `direnv exec . make audit`     | 2; latest session68939 reached 32 repositories, generated differences                 |
 | FLEXT worktree | `direnv exec . make mod`       | 2; session69763 expected 3 ast-grep errors, receipt contained 4; before Rope          |
-| agents         | `direnv exec . make check`     | Earlier 0 invalidated by later changes; latest47706 exit2, 13 resource type errors    |
-| agents         | `direnv exec . make test-full` | Earlier 0, 10 passed; not rerun after final parser/resource changes                   |
-| agents         | `direnv exec . make setup`     | 0; not overall gate proof                                                             |
-| agents         | `direnv exec . make fmt`       | 0; formatting only                                                                    |
-| AI Hub         | `direnv exec . make test`      | 2; session35894, 1456 collected, 67 passed, 2 failed before new publisher tests       |
+| Catalog        | `direnv exec . make check`     | Earlier 0 invalidated by later changes; latest47706 exit2, 13 resource type errors    |
+| Catalog        | `direnv exec . make test-full` | Earlier 0, 10 passed; not rerun after final parser/resource changes                   |
+| Catalog        | `direnv exec . make setup`     | 0; not overall gate proof                                                             |
+| Catalog        | `direnv exec . make fmt`       | 0; formatting only                                                                    |
+| Host runner    | `direnv exec . make test`      | 2; session35894, 1456 collected, 67 passed, 2 failed before new publisher tests       |
 
-AI Hub report: `.reports/tests/20260914T212449.338947Z-3105774/junit.xml`. Failures were
-textual import-purity policy and metadata-derived docs title. Review the existing
+Host runner report: `.reports/tests/20260914T212449.338947Z-3105774/junit.xml`.
+Failures were textual import-purity policy and metadata-derived docs title. Review the existing
 AST/cold-import architecture test before changing a textual test; do not simply
 allowlist a forbidden dependency. The attempted purity/doc patch was not applied.
 Current source may have changed since the failed run.
 
 Latest ast-grep repair preserves generated findings and forwards documented UTF-8
-replacements through the guarded publisher; tests are written but unrun. Latest agents
+replacements through the guarded publisher; tests are written but unrun. Latest catalog
 failures include missing MCP/Anthropic/Playwright development dependencies and
 lifecycle/message typing; no suppression was introduced. Artifact packaging does not yet
 prove binary/mode fidelity. The resource policy also needs scrutiny for duplicate
@@ -375,15 +377,16 @@ identities and mutable override exposure.
 
 1. Read this package and Beads, inspect current Git/PR state, and preserve all WIP. No
    new lane or tracker. Confirm the active task remains `flext-ro6mj.1`.
-2. Audit the exact producer/consumer dependency graph. Stabilize `agents` resources:
+2. Audit the exact producer/consumer dependency graph. Stabilize governance catalog resources:
    declared development requirements, actual SDK types, CLI parser tests and installed
    wheel/sdist bytes/mode proof. Run native checks and full tests; integrate only after
    independent review. Do not add production skills solely to carry artificial test
    fixtures.
-3. Refresh AI Hub through its native dependency path; validate resource create, rename,
-   removal, foreign-file preservation, two concurrency windows and installed execution.
-   Correct standalone docs at Infra's metadata owner and preserve the existing
-   import-boundary architecture tests. No deploy before staged real-consumer proof.
+3. Refresh the host runner through its native dependency path; validate resource
+   create, rename, removal, foreign-file preservation, two concurrency windows and
+   installed execution. Correct standalone docs at Infra's metadata owner and preserve
+   the existing import-boundary architecture tests. No deploy before staged
+   real-consumer proof.
 4. Stabilize Infra's transaction and docs contract. Resolve the pending codemod receipt
    repair through `direnv exec . make mod`; generated findings are blockers at their
    generator, never permission for direct facet edits. Prove every necessary Rope
@@ -412,8 +415,8 @@ source search, package build, or another actor's merge.
 ### Publication receipts
 
 WIP preservation is authorized even with red functional gates; it is not merge approval.
-Root PR242 and agents PR148 are Draft/WIP. AI Hub's new PR774 preserves commits not
-included by old PR773. Infra's old PR728 was already merged; subsequent checkpoint
+Root PR242 and catalog PR148 are Draft/WIP. The host runner's new PR774 preserves commits
+not included by old PR773. Infra's old PR728 was already merged; subsequent checkpoint
 requires its own Draft PR. Final SHAs, PRs and remaining Git state are recorded in the
 publication amendment below and the active Bead, after pushes complete. No private
 provider data was collected or published by this handoff.
@@ -427,8 +430,8 @@ Publication amendment (2026-09-14):
 | flext-cli   | `9336a7cd20be2672fda7bc31fab88dacb9b9af89`                                                  | [169](https://github.com/flext-sh/flext-cli/pull/169), `0.12.0-dev`   |
 | flext-core  | `9c08b68b1b36d2f952bbbc14c4b401e7b94635c0`                                                  | [475](https://github.com/flext-sh/flext-core/pull/475), `0.12.0-dev`  |
 | flext-tests | `a0a0ddb532f3fcca085fc6c1aa274f00bd9bf683`                                                  | [111](https://github.com/flext-sh/flext-tests/pull/111), `0.12.0-dev` |
-| agents      | `db4cdaa55c5a91d03f399ddd8da8fdc40db9a767`, then `14210a111013568502dbe307ff1eb413fed7d3e7` | 148, `dev`                                                            |
-| AI Hub      | `4d34b263e783e957c73d96bdc5936de486992a1f`, includes resource cut `8068298d1`               | 774, `dev`                                                            |
+| Catalog     | `db4cdaa55c5a91d03f399ddd8da8fdc40db9a767`, then `14210a111013568502dbe307ff1eb413fed7d3e7` | 148, `dev`                                                            |
+| Host runner | `4d34b263e783e957c73d96bdc5936de486992a1f`, includes resource cut `8068298d1`               | 774, `dev`                                                            |
 
 The root gitlink checkpoint is an explicit as-is preservation of the separate worktree,
 not a claim that its member tips contain the newest integration tips. Before eventual
@@ -437,12 +440,12 @@ resulting published gitlinks. Never promote this snapshot by blindly replacing n
 integration pointers. The original checkout and broad unrelated consumer superproject WIP
 were not staged or modified by this handoff.
 
-All listed PRs were observed Draft/WIP; none was merged by this handoff. Agents
+All listed PRs were observed Draft/WIP; none was merged by this handoff. Catalog
 checkpoint `14210a111` separately preserves previously shared `wip-beads.sh` changes
-without attributing their authorship or correctness to this task. AI Hub PR773's merge
-did not contain the later resource cut: fresh ancestry returned1; therefore PR774 was
-necessary. Infra PR728 likewise does not replace PR733. The consumer GitOps repository
-was already
+without attributing their authorship or correctness to this task. The host
+runner's PR773 merge did not contain the later resource cut: fresh ancestry returned1;
+therefore PR774 was necessary. Infra PR728 likewise does not replace PR733. The
+consumer GitOps repository was already
 published and clean; no new write was necessary. Its checks included skipped native
 CI/merge-guard, not full acceptance.
 

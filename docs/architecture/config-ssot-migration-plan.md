@@ -111,7 +111,7 @@ repositories are marked explicitly instead of being treated as package members.
 
 ## Phase 5 — Conform standalone repositories
 
-Conform `.ai-hub` and every other standalone consumer as
+Conform the host runner and every other standalone consumer as
 explicit standalone manifests. Classify each real capability under the canonical Make
 responsibility, delete competing automation surfaces, and test from temporary clones
 with no sibling directories.

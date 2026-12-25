@@ -14,17 +14,17 @@
 <!-- TOC END -->
 
 FLEXT Plugin is the plugin system of the FLEXT platform. It provides discovery,
-registration, lifecycle management, execution, and hot-reload monitoring of plugins
-through a single railway-oriented service facade, so every FLEXT service loads and
-manages extensions the same way.
+registration, lifecycle management and execution of plugins through a single
+railway-oriented service facade. Hot reload is declared but not implemented:
+`start_hot_reload` returns a failure.
 
 ## Status & health
 
 - **Version**: 0.12.0-dev
 - **Python**: 3.13+ only
 - **Project class**: platform (consumes `flext-core` and `flext-cli`)
-- **Facade**: `from flext_plugin import plugin` — the `FlextPluginApi` service facade
-  class
+- **Facade**: `from flext_plugin import plugin` — an instance of `FlextPluginApi`,
+  composed when it is first read
 - **Short aliases**: `c`, `m`, `p`, `r`, `t`, `u` plus operational `s`, `d`, `e`, `h`,
   `x`, and `settings`
 
@@ -43,20 +43,18 @@ pip install flext-plugin
 ```python
 from flext_plugin import plugin, u
 
-api = plugin()
-result = api.discover_plugins(["./plugins"])
+result = plugin.discover_plugins(["./plugins"])
 if result.success:
     u.Cli.print(f"{len(result.value)} plugins discovered")
 
-loaded = api.load_plugin("./plugins/my_plugin.py")
+loaded = plugin.load_plugin("./plugins/my_plugin.py")
 ```
 
-`FlextPluginApi` follows the FLEXT service facade pattern: no constructor arguments,
-state via private attributes, and every public method returning `r[T]`. The same
+`FlextPluginApi()` owns its registry; pass `registry=` to share one. Every public
+operation returns `r[T]`. The same
 instance covers the full lifecycle — `discover_plugins`, `register_plugin`,
 `load_plugin`, `execute_plugin`, `fetch_plugin`, `fetch_plugin_status`,
-`resolve_plugin_active`, `list_plugins`, `unregister_plugin`, and the `start_hot_reload`
-/ `stop_hot_reload` watchers.
+`resolve_plugin_active`, `list_plugins` and `unregister_plugin`.
 
 ## Architecture & modules
 
