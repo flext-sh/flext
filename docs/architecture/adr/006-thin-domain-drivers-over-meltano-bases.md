@@ -334,8 +334,8 @@ locks of the five targets. Requirements and acceptance are R-10 and R-11 of the
 [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** Meltano saves the position that a target writes to standard output. The base
-`FlextMeltanoTargetServiceBase.handle_state` flushed the sinks and dropped the message, so
-an incremental pipeline had no position to resume from, although each command exited 0.
+`FlextMeltanoTargetServiceBase.handle_state` flushed the sinks and dropped the message.
+An incremental pipeline had no position to resume from, although each command exited 0.
 
 **Decision.**
 
