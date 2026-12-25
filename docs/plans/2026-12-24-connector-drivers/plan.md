@@ -78,7 +78,10 @@ sent, because the shared base does not start from the saved position.
   the start value of the SDK in the fetch request; five without a saved position.
 - `m.Meltano.FetchRequest` has no field for that start value, and `get_records` discards
   the context that the SDK gives it.
-- No application of the census of 2026-12-24 imports one of these connectors.
+- One internal application uses them, found by a second census on 2026-12-24. It imports
+  `flext-tap-oracle`, `flext-tap-oracle-wms` and `flext-target-oracle-wms`, and declares
+  `flext-target-oracle` and `flext-meltano`. The first census did not read it. Whether it
+  runs today was not measured.
 
 ## Requirements
 
@@ -160,8 +163,9 @@ flowchart LR
 
 ## Open decisions
 
-1. Where do the connectors run today? The answer sets the order; no user at all moves
-   them to [capability retirement](../2026-12-24-capability-retirement/plan.md).
+1. Which connector converts first? The Oracle database and WMS ones have a known user,
+   so the recommendation is to start with them. A connector without a user moves to
+   [capability retirement](../2026-12-24-capability-retirement/plan.md).
 2. Accept the filter at the source as an amendment of ADR-006.
 
 ## Approval

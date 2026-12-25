@@ -61,7 +61,8 @@ to a reader that FLEXT offers something that no program has exercised.
 ## Current state, measured
 
 Imports in the source of the 31 members, the aggregator and five applications, on
-2026-12-24, tests left out:
+2026-12-24, tests left out. A second census of the same day read more applications and
+corrected the last row:
 
 | Library               | Who imports it                  | Proposed state                                                                          |
 | --------------------- | ------------------------------- | --------------------------------------------------------------------------------------- |
@@ -71,7 +72,7 @@ Imports in the source of the 31 members, the aggregator and five applications, o
 | `flext-quality`       | the aggregator only             | freeze; its documentation engine repeats another                                        |
 | `flext-dbt-*` (four)  | nobody; no dbt model inside     | archive; a real case starts as a dbt project                                            |
 | `flext-web`           | `flext-api` and `flext-quality` | keep: [operation transports](../2026-12-24-operation-transports/plan.md) gives it a use |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                 |
+| Taps and targets      | one application, some of them   | not candidates as a group; each is decided in [connector drivers](../2026-12-24-connector-drivers/plan.md)                 |
 
 Frozen means corrections and upgrades only, with no new capability. Archived means that
 the package leaves the workspace and its repository becomes read-only.

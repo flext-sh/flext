@@ -16,7 +16,7 @@
 FLEXT API is the outbound HTTP owner of the FLEXT platform: a typed client facade with
 `r[T]` result contracts and Pydantic-validated settings. It serves no request; inbound
 HTTP belongs to `flext-web`
-([ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), proposed).
+([ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md), accepted).
 
 ## Status & health
 

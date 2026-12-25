@@ -34,9 +34,9 @@ declared setting.
 ## Non-goals
 
 Retry, circuit breaker, response cache, HTTP/3, GraphQL, WebSocket, runtime OpenAPI
-discovery and a generic paginator. Only the OIC lineage paginates, by offset, so its loop
-has one owner: `flext-oracle-oic`. gRPC and plugin operations have no caller outside
-their packages.
+discovery and a generic paginator. Two lineages paginate, each in its own way: OIC by
+offset, owned by `flext-oracle-oic`, and WMS by page number, in the streams of
+`flext-tap-oracle-wms`. gRPC and plugin operations have no caller outside their packages.
 
 ## Requirements
 
@@ -66,7 +66,7 @@ and have no code yet.
 | ------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks            | Hold a port of the `flext-oracle-oic` record service; keep only streams and mapping                                | `authenticator.py` (132 lines), `client.py` (171), the paginator (148) |
 | `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found          | `FlextAuthClientCredentials`; `with FlextApi(...)`; `decode_response`; publish the paginated read as one operation | Nine token and client methods of `ext_client.py` (169 lines)           |
-| `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`, `auth.py` (110 lines)                                |
+| `flext-oracle-wms`        | Two HTTP clients (`client.py`, 430 lines, and `http_client.py`, 390) and an authenticator | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`, `auth.py` (110 lines)                                |
 | `flext-quality`           | `requests` in four modules and `aiohttp` in one                                     | `FlextApi` and `flext_api.services.FlextApiAsyncClient`                                                            | Two HTTP libraries                                                     |
 | `flext-target-oracle-oic` | Declares `flext-api` and imports nothing from it                                    | Remove the dependency                                                                                              | One dependency                                                         |
 | `flext-infra`             | `urllib` and `http.client` for bootstrap provenance                                 | None: tooling runs before the package environment exists                                                           | Nothing                                                                |

@@ -92,7 +92,9 @@ implement the provider mixin/protocol and are registered through `FlextAuthRegis
   `register_user`, `create_token`), `identity_service.py`, `provider_service.py`,
   `session_service.py`.
 - **Outbound credentials**: `client_credentials.py` — `FlextAuthClientCredentials`
-  issues and reuses an OAuth 2.0 client-credentials token for `flext-api` calls.
+  issues and reuses an OAuth 2.0 client-credentials token for `flext-api` calls. Accepted
+  in [ADR-040](../architecture/adr/040-outbound-http-capability-ownership.md) and not yet
+  integrated: [flext-auth pull request 215](https://github.com/flext-sh/flext-auth/pull/215).
 - **Registry & entry point**: `registry.py` (`_registry/`) holds `FlextAuthRegistry`;
   `api.py` defines `FlextAuth` as the MRO facade over the application service;
   `__init__.py` exports the facade, providers, services, and the standard aliases plus
