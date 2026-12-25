@@ -327,9 +327,15 @@ longer declares it.
    `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match` and
    `unreachable-except-clause`. The two that hold lost laws have another tool in the
    [plan](../../plans/2026-12-25-retired-law-batches.md#native-options-first).
-7. Refused by the operator on 2026-12-25: `ruff.lint.flake8-bandit.check-typed-exception`
-   and `ruff.lint.isort.required-imports` stay absent. Their laws have another tool in the
-   same place.
+7. Authorized by the operator on 2026-12-25 for one key, after a refusal on the same day:
+   `ruff.lint.isort.required-imports` in
+   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: absent. New value:
+   `["from __future__ import annotations"]`. Reason: it holds the whole law of
+   `require-future-annotations`, repairs it, and needs no code in the codemod. It lands
+   after the repair of the members. `ruff.lint.flake8-bandit.check-typed-exception` stays
+   refused: it holds a part of its law, and the
+   [plan](../../plans/2026-12-25-retired-law-batches.md#native-options-first) names the tool
+   that holds all of it.
 8. Accepted by the operator on 2026-12-25: `pydantic-adapter-typeform`,
    `pydantic-adapter-typeform-annotated-none` and `recursive-type-alias` are withdrawn.
    They answered to Pyright and Mypy, which are retired. Measured with Pyrefly 1.5.3 on
@@ -373,4 +379,4 @@ the Rope cycle.
 
 | Stakeholder    | Decision                                                                                  | Date       |
 | -------------- | ----------------------------------------------------------------------------------------- | ---------- |
-| FLEXT operator | Decisions 1 to 5 and 8 to 10 accepted; decisions 6 and 7 refused; none is open            | 2026-12-25 |
+| FLEXT operator | Decisions 1 to 5 and 8 to 10 accepted; 6 refused; 7 accepted for one key; none is open    | 2026-12-25 |

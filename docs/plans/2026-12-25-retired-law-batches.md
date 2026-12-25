@@ -186,7 +186,7 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 8j       | `capability-owner`, `injected-dependency`, `process-outcome`                                     | the owner table, Catalog                                           | `codemod/test_import_forms.py`, Catalog                                          | 4b                  |
 | 8k       | `bounded-pool`                                                                                   | Catalog                                                            | Catalog                                                                          | 4a, 7a              |
 | 8l       | `process-state`, `bytecode`, `no-suppression`, `make-owner`                                      | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | Test-law task 7     |
-| 8m       | `future-import`                                                                                  | `codemod/loop/import_normalization.py`                             | `codemod/test_import_forms.py`                                                   | Import delivery 3   |
+| 8m       | `future-import`                                                                                  | `config/tooling.yaml`, after the repair of each member             | one forbidden and one allowed file for the option                                | -                   |
 | 9a       | `engine-reader`, `work-dir-owner`, `git-scope-owner`                                             | Catalog, with the scope of `flext-infra`                           | Catalog                                                                          | Slice 8 of the PRD  |
 | 9b       | `library-reader`, `artifact-data`                                                                | Catalog                                                            | Catalog                                                                          | Import delivery 4   |
 | 10a      | `publication`                                                                                    | `nesting.py` in phases, the generator of initializers              | `codemod/test_nesting_output_is_clean.py`                                        | Import delivery 9   |
@@ -362,20 +362,38 @@ whose exception leaves by PRD decision 5, no unused rule holds a lost law. What 
 are options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that the
 policy does not list.
 
-**The operator refused them on 2026-12-25**
-([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). No key of
-`tooling.yaml` changes, and no agent proposes them again. The laws remain, and another
-tool holds each one:
+**The operator authorized one of them on 2026-12-25 and refused the others**
+([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). The one is
+Ruff `isort.required-imports`: it holds its whole law and repairs it, so
+[ADR-042](../architecture/adr/042-least-code-owner-ladder.md) leaves no reason for engine
+code. Each refused key that serves a lost law holds only a part of it. The tool that
+holds the whole law is needed anyway, and one law has one owner. No agent proposes a
+refused key again.
 
-| Refused key                                | Law it would hold                                | Members | Six projects outside | What holds the law                                                      |
+Measured on 2026-12-25 with the locked Ruff 0.17.7, Pyrefly 1.5.3 and Rope
+`1.15.2+dc.14`, over short authored cases:
+
+| Key                                        | Holds                                                 | Misses                                                                  |
+| ------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| Ruff `isort.required-imports`              | A module with code and without the import; repairs it | Nothing; it leaves an empty module and one with only a docstring        |
+| Ruff `flake8-bandit.check-typed-exception` | A typed `except` with `pass` or `continue`            | A body of `...`, `contextlib.suppress`, and a sentinel that is returned |
+| Pyrefly `explicit-any`                     | `Any`, also renamed, nested or quoted                 | `object`                                                                |
+| Pyrefly `method-assign`                    | A method replaced by assignment                       | An attribute of a class, and `setattr`                                  |
+
+The identity `name=typing.Any` in Rope found the same declarations as Pyrefly, except the
+quoted one, which the active Ruff rules already report.
+
+| Key                                        | Law                                              | Members | Six projects outside | What holds the law                                                      |
 | ------------------------------------------ | ------------------------------------------------ | ------: | -------------------: | ----------------------------------------------------------------------- |
 | Ruff `flake8-bandit.check-typed-exception` | `silent-suppress`, for `pass` and `continue`     |      14 |                   29 | The operation of delivery 7d, which reads the body of every `except`    |
-| Ruff `isort.required-imports`              | `future-import`                                  |      82 |                   49 | `callback:import-normalization`, delivery 8m                            |
+| Ruff `isort.required-imports`              | `future-import`                                  |      82 |                   49 | The key itself, authorized, delivery 8m                                 |
 | Pyrefly `explicit-any`                     | `untyped`, for `Any` in every position           |       5 |                   63 | A row by the identity of `typing.Any`, delivery 8g                      |
 | Pyrefly `method-assign`                    | `process-state`, for the method of another owner |       2 |                    0 | The operation of delivery 8l, which reads the target of each assignment |
 
-The counts say how many sites each delivery finds. The five other diagnostics of decision
-6 matched no old law, so they leave without a replacement.
+The counts say how many sites each delivery finds. The 82 modules without the future
+import are almost all test data, which the Ruff configuration excludes: outside
+`tests/fixtures/`, only one module of `flext-ldif` lacks it. The five other diagnostics
+of decision 6 matched no old law, so they leave without a replacement.
 
 Two results correct the old map:
 
@@ -844,10 +862,10 @@ ids: 31. Uses in the ledger: 2,404.
 
 - **Law:** Each module starts with `from __future__ import annotations`.
 - **Old ids:** `require-future-annotations`.
-- **Tool:** `callback:import-normalization`, which already repairs the imports of a
-  module. Today it does not add this one: make it call `ensure_future_annotations`, in
-  `_utilities/transformer_header.py`, which already writes the line; no second writer is
-  added. To prove: that the callback reaches a module without other findings.
+- **Tool:** Ruff `isort.required-imports`, authorized as decision 7 of the PRD. Repair the
+  members first, then add the key. A consumer repairs its modules with `make lints` in
+  the change that takes the new revision of `flext-infra`. The import callback does not
+  change.
 - **Result:** Repair.
 - **Near miss that must pass:** Test data and generated modules.
 

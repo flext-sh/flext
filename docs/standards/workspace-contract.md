@@ -296,6 +296,11 @@ the key. Reason: laws that lost their rule on 2026-12-20. Terms: the ledger land
 then one library at a time, with its repair in the same change, starting in the
 outermost projects. It covers no other key.
 
+**Second authorization of 2026-12-25 (operator).** Key: `ruff.lint.isort.required-imports`
+in the same file. Old value: absent. New value: `["from __future__ import annotations"]`.
+Reason: it holds the whole law and repairs it, so the codemod needs no code for it. Terms:
+the members are repaired first. It covers no other key.
+
 **Exceptions are axioms or they do not exist** (operator orders 2026-11-02, tracker
 keys `operator-order-2026-11-02-exceptions-martial-law` and
 `operator-order-2026-11-02-exceptions-axioms-only`, translated from Portuguese:
