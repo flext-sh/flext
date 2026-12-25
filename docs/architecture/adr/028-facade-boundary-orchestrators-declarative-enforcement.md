@@ -1600,7 +1600,8 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
   literal as the assertion (`assert-string-literal`, `PLW0129`) and two constants compared
   (`comparison-of-constant`, `PLR0133`). Pyrefly's `redundant-condition` error reports a
   string or integer literal as the assertion. No detector was found for `assert True`,
-  `assert not False`, `assert not None`, a `tm` call that compares a value with itself, a
+  `assert not False`, `assert not None`, a `tm` call that compares a value with
+  itself, a
   Result asserted as success or failure, the `isinstance` of an object just constructed,
   or a project-owned constant compared with a literal.
 - **Deep and private imports** (Decision 10): the `import-normalization` phase

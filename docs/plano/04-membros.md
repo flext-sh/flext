@@ -64,3 +64,10 @@ column instead of opening another document.
 | import-linter, pluggy, `dependency-injector`                | Rejected                                                | ADR-028, runtime capabilities                                            |
 | New skills to create a service, an operation or a plugin    | Not created: the recipe has an owner                    | `flext-law`, V8 sessions guide                                           |
 | Broader Ruff `banned-api` table                             | Waits for the operator: the lint freeze covers this key | [Workspace contract](../standards/workspace-contract.md)                 |
+| Bytecode, Go agent, `.so` plugins, NAT traversal            | Rejected: no evidence and no user                       | [ADR-041](../architecture/adr/041-one-operation-every-transport.md)      |
+| Signed plan and connector sandbox for a remote agent        | Deferred to the first isolated site                     | [Operation transports](../prd/platform/operation-transports.md), R-12    |
+| Samples of real records sent to a control plane             | Rejected: a classified field never leaves the run       | [Data governance](../prd/data/data-governance.md), R-04                  |
+| One `flext-dbt` package in place of the four                | Not opened: none of them has a model                    | [Capability retirement](../prd/platform/capability-retirement.md)        |
+| State returned by targets; SDK tests in every connector     | Accepted as requirements                                | [Connector drivers](../prd/data/connector-drivers.md)                    |
+| "Universal" API client: breaker, cache, hooks, GraphQL      | Rejected: no consumer                                   | [Outbound HTTP](../prd/platform/outbound-http.md), ADR-040               |
+| Tenant context, row-level security, organizations claim     | Not built: one realm and one database per customer      | ADR-009 section 9                                                        |

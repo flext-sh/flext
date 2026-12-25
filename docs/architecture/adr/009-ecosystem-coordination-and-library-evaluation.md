@@ -215,7 +215,15 @@ and `examples/`, in the members and six applications, on 2026-12-24.
      `u`, with no second `ContextVar`;
    - the HTTP boundary is plain ASGI middleware with an injected `p` resolver, because
      Starlette's `BaseHTTPMiddleware` does not propagate context variables upwards;
-   - an operation that requires a tenant fails when none is bound.
+   - an operation that requires a tenant fails when none is bound;
+   - tenants that share a PostgreSQL database are separated by the database: row-level
+     security enabled and forced, a role without `BYPASSRLS`, and the tenant set for the
+     transaction only, because a session setting leaks through a transaction pool.
+
+   A December 2026 study proposed the opposite default: one `TenantContext` in
+   `flext-core`, one realm with organizations and shared tables. It did not read the
+   consumers. With one realm and one database per customer, the organization claim adds
+   nothing and shared tables would weaken the isolation that already exists.
 
 Where shared code goes, and in which order, belongs to the
 [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md).
