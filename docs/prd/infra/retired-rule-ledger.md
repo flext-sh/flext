@@ -40,8 +40,8 @@ one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
    through `ban-noncanonical-import`. The column "Reported" counts the forbidden examples
    that a check reported.
 3. "read" in that column means that no example was run: the check comes from the source
-   and from the map in the notes of bead `flext-brr3y`, or from the Enforcement section of
-   [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+   and from the map in the notes of bead `flext-brr3y`, or from the Enforcement section
+   of [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
 4. The column "Uses" is a run of the retired rules over `src`, `tests`, `examples` and
    `scripts` of the 31 members. It measures; ast-grep does not return.
 
