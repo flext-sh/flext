@@ -107,7 +107,7 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
   the [ledger of retired rules](../prd/infra/retired-rule-ledger.md) comes before any
-  reduction of the engine (P0); it lists 194 lost rules, restored by `flext-brr3y.16`.
+  reduction of the engine (P0); it lists 188 lost rules, restored by `flext-brr3y.16`.
   These entries had lost their text in the docs; the laws bind, and the ids name
   rules deleted on 2026-12-14. Each entry says which part something still judges, as
   read and run on 2026-12-24; where it names nothing, no detector was found. The mapping
@@ -154,10 +154,10 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   the reduction, before any new rule.
 - Every other retired law by codemod (P0, operator order 2026-12-25): the [plan of the
   retired laws](../plans/2026-12-25-retired-law-batches.md) has the order of the whole
-  program, one goal prompt for any agent with Git access, and 63 laws that take 184 old
+  program, one goal prompt for any agent with Git access, and 61 laws that take 178 old
   ids. The operator refused new lint keys on 2026-12-25, so each law has its row or its
   phase. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, or delivery
-  2c, 3a, 3c or 4a, and PRD decisions 8 to 10.
+  2c, 3a, 3c or 4a. No operator decision of the PRD is open.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead

@@ -76,7 +76,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-015: Consumer Consumption Law (R1-R6)](015-consumer-consumption-law.md) —
   **CURRENT IMPLEMENTATION**
 - [ADR-016: Settings/Config Singleton Contract](016-settings-config-singleton-contract.md)
-  — **PROPOSED**
+  — **PROPOSED**; the amendments of 2026-12-25 (public reload, one inherited hook) are
+  **ACCEPTED**
 - [ADR-017: Parametrized Rule Surfaces and the Single Modernize CLI](017-parametrized-rule-surfaces-single-modernize-cli.md)
   — **ACCEPTED TARGET** (`make mod` wired; `flext-infra/config/rules/mod/` exists;
   distribution/migration acceptance remains unproved; Python rewrite-engine scope
