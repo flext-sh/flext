@@ -214,9 +214,9 @@ fixture teardown and plugin bookkeeping belong to the suite deadline, which rese
 its own shutdown time; charging them to an item budget fails healthy runs.
 
 1. `make gen` twice in every touched repository; the second run produces no change.
-2. `make fmt`, then `make fix`, with every finding cleared.
-3. `make mod`, clean.
-4. `make check`: lint, format, types (ruff, pyrefly), rule catalog and
+2. `make mod`, clean, only when the slice admits a semantic refactoring.
+3. `make setup`, when a lock or another setup input changed.
+4. `make check`, which converges generation, repair and formatting by itself: lint, format, types (ruff, pyrefly), rule catalog and
    every configured gate at zero findings.
 5. `make tests`: native incremental Testmon selection
    over the complete applicable population, with zero failures, errors and
@@ -260,11 +260,14 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 - The existing runner, execution-mode contract and generated Make owner implement
   Testmon selection and cache accounting. This accepted contract is not evidence
   that generation, global execution or integration has completed.
-- The generated pre-commit hook runs `setup`, `upg`, `gen`, `fmt`, `fix`, the
-  primary check (Ruff and Pyrefly) and the fast tests (slow markers excluded), in
-  that order, stages what those verbs changed, and never accepts a red tree. CI
-  runs the same rows without `upg` and fails on any difference they produce
-  (tracker key `operator-order-2026-11-15-commit-ci-sequence`).
+- The generated pre-commit hook and CI run one cycle, once and in this order:
+  `make setup`, `make check`, `make tests`. The check is the primary phase (Ruff and
+  Pyrefly) and the tests are the fast ones (slow markers excluded). Neither changes
+  the tree nor accepts a red one. The hook leaves out setup when no setup input
+  changed, and leaves out the tests when only documentation changed
+  ([ADR-038 decision 7](038-reproducible-setup-runtime.md)). The operator confirmed
+  this order on 2026-12-25; it replaces the longer sequence of
+  `operator-order-2026-11-15-commit-ci-sequence`.
 - Pull requests merge only on green CI that verified the attestation of their
   merge tree; no gate runs on the integration branch after the merge.
 
