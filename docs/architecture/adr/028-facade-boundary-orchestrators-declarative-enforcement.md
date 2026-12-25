@@ -1703,7 +1703,9 @@ flext-core or flext-tests. The ids name the deleted rules. Restoration belongs t
 ledger above.
 
 - Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
-  `assert` (`S101`) exception in `tests/` does not lift this law. The contract planner
+  `assert` (`S101`) exception in `tests/` does not lift this law, and the operator
+  authorized its removal on 2026-12-25, when no plain `assert` is left
+  ([PRD, decision 5](../../prd/infra/infra-least-code.md#open-decisions)). The contract planner
   already lowers the statement; no row asks it to (measured 2026-12-25,
   [plan](../../plans/2026-12-25-test-law-codemod.md#evidence)).
 - Test doubles: `ban-test-doubles`, `ban-test-fakes`, `ban-test-double-infix-name`,
