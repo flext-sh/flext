@@ -82,6 +82,9 @@ destination. The targets of OIC and WMS have no store, so they refuse the record
 - `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
 - `flext-tap-ldif` runs the standard tests of `singer_sdk` and the incremental case
   through the declaration of `flext-meltano`; the other nine packages do not yet.
+- The 16 standard target tests of `singer_sdk` 0.54.9 prove that a target does not fail.
+  They do not prove that it stores: a target that discards every record passes all of
+  them. The storage contract of `flext-tests` is the proof of AC-09 and AC-11.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
 - In a trial with five records and the saved position on the fourth, the base sent five
   again, also through the real command line. With
@@ -159,7 +162,7 @@ destination. The targets of OIC and WMS have no store, so they refuse the record
 | ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
 | AC-01 | R-01        | With a date-time or numeric key, a second run on unchanged data sends no record older than the saved position |
 | AC-02 | R-02        | A converted driver defines no command, state handling or exit status                                          |
-| AC-03 | R-04        | One declaration runs the SDK tests of a tap, and one those of a target                                        |
+| AC-03 | R-04, R-10  | One declaration runs the SDK tests of a tap; a target runs its SDK tests and the storage contract             |
 | AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs                                     |
 | AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent                                               |
 | AC-08 | R-09        | The connector and the library of its system, together, lose lines                                             |
