@@ -329,13 +329,13 @@ flext-meltano `71ddd336`/`1ed51f5c`/`0eb11578`, flext-tap-ldap
 
 ## Amendment (2026-12-25): a target returns the position it loaded
 
-**Maturity: ACCEPTED** by the operator on 2026-12-25; not active in the drivers yet.
-Requirements and acceptance are R-10 and R-11 of the
+**Maturity: ACCEPTED** by the operator on 2026-12-25, and active in the base and in the
+locks of the five targets. Requirements and acceptance are R-10 and R-11 of the
 [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** Meltano saves the position that a target writes to standard output. The base
-`FlextMeltanoTargetServiceBase.handle_state` flushes the sinks and drops the message, so
-an incremental pipeline has no position to resume from, although each command exits 0.
+`FlextMeltanoTargetServiceBase.handle_state` flushed the sinks and dropped the message.
+An incremental pipeline had no position to resume from, although each command exited 0.
 
 **Decision.**
 

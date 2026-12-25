@@ -125,8 +125,8 @@ is a count that does not use the rule.
 | Overlay owners `semantic:test-*` and `callback:namespace-relocations`                    | The enum rejects both phases; the callback map has no such entry                          | Task 1      |
 
 Note 1: measured on the Rope restructure alone, version 1.15.2+dc.13 at `94d01ea98`, on
-one short source per form. It does not prove the row, whose planner adds the import and the
-binding, so task 5 repeats these forms.
+one short source per form. It does not prove the row, whose planner adds the import and
+the binding, so task 5 repeats these forms.
 
 Sites in the authored tests of the 31 members at the tips of 13:46, read by syntax only,
 so they size the work and do not authorize an edit: 36 `assert` (32 in `flext-cli`), 11
@@ -243,21 +243,22 @@ For each batch:
    treats in another way is a decision: write the reason beside it.
 4. Name the domain. State one project or tier where the same form is lawful, and the fact
    that separates it. Spelling, such as a file name or a suffix, is not that fact.
-5. Update the state of each id in the [ledger](../prd/infra/retired-rule-ledger.md#lost). No id
-   leaves the ledger without a test that holds its form.
+5. Update the state of each id in the
+   [ledger](../prd/infra/retired-rule-ledger.md#lost). No id leaves the ledger without a
+   test that holds its form.
 
-| Batch        | Lost ids | Uses in the members | Try first                                                        | Limit of the domain                                                                      |
-| ------------ | -------: | ------------------: | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Tests        |       44 |                 339 | Tasks 1 to 9 of this plan                                        | The tests of the matchers, and projects that do not depend on `flext-tests`              |
-| Engine       |        6 |                 148 | `banned-api` for `ast` and `libcst`                              | Only `flext-infra`; slices 6 to 8 of the PRD empty it first                              |
-| Descriptions |        6 |                 545 | One row for the field call                                       | Models of external payloads with a description from their schema                         |
-| Constants    |       10 |                 444 | The phase `constant-consumers`                                   | A value with the same digits and another meaning is not the same constant                |
-| Errors       |       19 |                  79 | `result-failure-rebind` with variants                            | Boundaries that translate a native error on purpose                                      |
-| Pydantic     |       32 |                 470 | The `pydantic-*` rows that exist, without their closed scope     | Settings, external contracts that accept extra fields, and the foundation itself         |
-| Runtime      |       15 |                 141 | `banned-api`                                                     | The one owner of each capability                                                         |
-| Modules      |       10 |               4,357 | The phase `class-nesting`                                        | Generated modules, and source text that is the input of an engine                        |
-| Annotations  |       28 |               2,288 | Pyrefly, then the annotation-member planner                      | Constructors, validators and schema metadata keep the model                              |
-| Facades      |       27 |              16,035 | The generator and `facade-components`                            | External consumers with their own facade root                                            |
+| Batch        | Lost ids | Uses in the members | Try first                                                    | Limit of the domain                                                              |
+| ------------ | -------: | ------------------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Tests        |       44 |                 339 | Tasks 1 to 9 of this plan                                    | The tests of the matchers, and projects that do not depend on `flext-tests`      |
+| Engine       |        6 |                 148 | A refuse row for `ast`                                       | Only `flext-infra`, except one law; slice 8 of the PRD empties it first          |
+| Descriptions |        6 |                 545 | One row for the field call                                   | Models of external payloads with a description from their schema                 |
+| Constants    |       10 |                 444 | The phase `constant-consumers`                               | A value with the same digits and another meaning is not the same constant        |
+| Errors       |       19 |                  79 | `result-failure-rebind` with variants                        | Boundaries that translate a native error on purpose                              |
+| Pydantic     |       32 |                 470 | The `pydantic-*` rows that exist, without their closed scope | Settings, external contracts that accept extra fields, and the foundation itself |
+| Runtime      |       13 |                 141 | `banned-api`                                                 | The one owner of each capability                                                 |
+| Modules      |       10 |               4,357 | The phase `class-nesting`                                    | Generated modules, and source text that is the input of an engine                |
+| Annotations  |       27 |               2,288 | Pyrefly, then the annotation-member planner                  | Constructors, validators and schema metadata keep the model                      |
+| Facades      |       27 |              16,035 | The generator and `facade-components`                        | External consumers with their own facade root                                    |
 
 The batch of each id is a column of the ledger. The uses are the counts of the ledger, an
 upper bound of the work.
@@ -274,7 +275,7 @@ Rows go to `src/flext_infra/config/rules/rope/contracts.yaml` of `flext-infra`, 
 | `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                                         | part of `ban-test-tautology`                                  |
 | `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                                         | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
 
-`pytest` names stay with `ban-noncanonical-import`, which already judges them. A law of
+`import pytest` is admitted in tests (operator, 2026-12-25); no row converts it. A law of
 the ledger that is not in this table keeps its state there. Task 9 updates the ledger.
 
 ## Task 1: an owner without code fails when it loads
@@ -415,8 +416,9 @@ value.
 
 ## Task 7: the rows that refuse
 
-**Files:** `contracts.yaml` (row `test-patched-attribute`), `_models/codemod.py`: `verdict:
-refuse` on a row, exclusive with `goal`; test `tests/unit/codemod/test_test_law_rows.py`.
+**Files:** `contracts.yaml` (row `test-patched-attribute`), `_models/codemod.py`: `goal`
+becomes optional, and a row without it refuses its sites. No second key is added, and an
+empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law_rows.py`.
 
 - [ ] Test `test_annotated_monkeypatch_mutation_is_named`, for the four methods and an alias
   of the parameter.
@@ -447,25 +449,24 @@ refuse` on a row, exclusive with `goal`; test `tests/unit/codemod/test_test_law_
 
 - [ ] Delete the overlay rows of `flext-infra/config/rules/rope/contracts.yaml` whose census
   is zero and that forbid no form (`infra-tests-*`, `infra-cli-*`), each with its test.
-- [ ] Give each ledger id of [The rows](#the-rows) its new state and its test. An id that a
-  row holds only in part stays "held in part", with the missing form named.
+- [ ] Give each ledger id of [The rows](#the-rows) its new state and its test. An id
+  that a row holds only in part stays "held in part", with the missing form named.
+- [ ] Close the missing forms of the test ids that another tool holds in part:
+  `ban-loose-test-function`, `ban-pytest-hook-outside-conftest`, `ban-test-doubles`,
+  `ban-test-private-access`, `ban-test-tautology` and
+  `tests-fixture-method-missing-staticmethod`. Carry the old examples that still pass.
 - [ ] Replace "Decided, not built" and "Not active" in the guide and in ADR-028 Enforcement.
 - [ ] Record the lines removed and added in `src`. More added than removed sends the change
   back to the first step of the ladder.
 
 ## Task 10: the other batches
 
-One batch per group, in the order of the table in
-[Derive the laws](#derive-the-laws-from-the-retired-catalog): small and mechanical first,
-the facades last. Each batch repeats tasks 5 to 9 with its own rows.
+The [plan of the retired laws](2026-12-25-retired-law-batches.md) owns the other nine
+batches: 63 laws with their old ids, tool, result and near miss, the native options and
+the reduction that come first, and the order of the whole program. Each batch repeats
+tasks 5 to 9 with its own rows, and updates the progress table of that plan.
 
-- [ ] Engine, Descriptions and Constants.
-- [ ] Errors, Pydantic and Runtime.
-- [ ] Modules and Annotations.
-- [ ] Facades, after the generated facades reach the target of
-  [ADR-018](../architecture/adr/018-generator-declarations.md).
-- [ ] The 47 ids "held in part": close the forms that still pass, at the tool that holds
-  the rest.
+- [ ] Every batch of that plan is merged.
 
 ## Task 11: consumers outside this organization
 
@@ -501,8 +502,9 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
-   Either `flext-tests` publishes the two names and a row moves the uses, or the current
-   form is the canonical one. This plan assumes the current form and moves nothing.
+   **Answered on 2026-12-25:** tests may import `pytest` directly. `flext-tests` publishes
+   neither name, the current uses stay valid, and no row converts one form to the other.
 3. **Which test laws bind a consumer.** ADR-028 covers the FLEXT projects. A consumer can
-   have an accepted law that says the opposite, for example that its tests use native
-   `pytest`. The operator decides per consumer before task 11.
+   have an accepted law that says the opposite, for example on how a
+   test asserts. The operator decides per consumer before task 11. Native `pytest` is no
+   longer such a case: FLEXT admits it.
