@@ -248,9 +248,13 @@ passing test if teardown failed.
 ## Workspace Assertion Standard
 
 This contract applies to first-party workspace roots, attached members, and
-standalone packages. `flext-tests` owns matcher behavior; the universal
-`rewire-test-assert-*` catalog in `flext-infra` owns automated migration. Project
-facades may reexport the canonical `tm`, but never implement a competing matcher
+standalone packages. `flext-tests` owns matcher behavior and `flext-infra` owns the
+automated migration. The duty to use `tm` binds, but today nothing in flext-infra detects
+a bare `assert` in a test or converts it: the `rewire-test-assert-*` rules were deleted
+on 2026-12-14, and `semantic:test-assert-to-matcher` is declared without an implementation.
+Its return is tracked in `flext-brr3y`; the gaps are listed in
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+Project facades may reexport the canonical `tm`, but never implement a competing matcher
 or a project-specific assertion rewrite.
 
 | Intent                                    | Public pattern                                                                   | Required invariant                                                                                                                 |
@@ -302,11 +306,8 @@ unresolved or unadmitted findings remain open rather than being classified green
   `or`, conditional expression) in one negated branch that calls `tm.reject()`.
   It must not introduce assignments that change the election of global,
   nonlocal, or local names.
-- Convert existing asserts with the owner catalog, never by hand:
-  `make mod RULES=<rewire-test-assert-* id>`; the generated import header binds
-  `tm` (`make mod RULES=import-header--tests` when a selection leaves it
-  unbound), and `rewire-test-reject-pass-branch*` folds an empty-branch shape
-  written by an older rewrite.
+- Write new tests with `tm`. Convert existing asserts in mass with the owner's
+  automation, never by hand; that automation is not active today (`flext-brr3y`).
 - Use `settings_factory` when a project-specific settings subclass is required.
 - Use `tm.ok(result)` and `tm.fail(result)` for result assertions; inspect state
   properties directly only when that state query is the behavior under test.
