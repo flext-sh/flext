@@ -12,6 +12,7 @@
 - [Realized mechanism — Declarative tap (flext-tap-ldap pilot, 2026-07-17)](#realized-mechanism-declarative-tap-flext-tap-ldap-pilot-2026-07-17)
 - [Amendment (2026-12-25): a target returns the position it loaded](#amendment-2026-12-25-a-target-returns-the-position-it-loaded)
 - [Amendment (2026-12-25): the base honors state and one declaration certifies a connector](#amendment-2026-12-25-the-base-honors-state-and-one-declaration-certifies-a-connector)
+- [Amendment (2026-12-25): the fetch request carries the saved position](#amendment-2026-12-25-the-fetch-request-carries-the-saved-position)
 - [Evidence](#evidence)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -390,6 +391,38 @@ SDK and each package only tests its own parts.
 **Consequence.** A record whose key has no sure order is sent again in each run; that is
 safe for a target that stores by key. A connector that fails a standard test is
 corrected at its owner.
+
+## Amendment (2026-12-25): the fetch request carries the saved position
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25; active in `flext-meltano` since
+[pull request 237](https://github.com/flext-sh/flext-meltano/pull/237). It completes the
+request of rule 4. Requirement and acceptance are R-06 and AC-05 of the
+[connector driver PRD](../../prd/data/connector-drivers.md).
+
+**Context.** The base knew the saved position and the driver did not, so a source that
+can filter still sent everything.
+
+**Decision.**
+
+1. `m.Meltano.FetchRequest` carries `start_value`: the saved position, itself included,
+   or `None` on a first run.
+2. A driver uses it when its source can filter, and leaves out only what surely precedes
+   it. The base still leaves older records out, so a driver that ignores the field is
+   correct and only slower.
+3. A driver never assumes a filter or an order that the source does not document.
+
+**First driver.** Oracle Integration documents no filter by date. It documents that
+integrations, connections, packages and lookups are listed by update time, without the
+direction. `flext-tap-oracle-oic` therefore ends the read only when a page itself proves
+newest first and is already older than the position; otherwise it reads all.
+
+**Options.**
+
+| Option                                          | Why it is rejected                                              |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| The driver reads the Singer state               | The base owns the state; five drivers would copy one rule       |
+| An undocumented `q` filter by date              | A service that ignores it, or changes it, loses records quietly |
+| Trust a newest-first order that is not promised | In the opposite order the first page would end the read         |
 
 ## Evidence
 

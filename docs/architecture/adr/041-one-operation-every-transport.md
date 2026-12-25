@@ -26,11 +26,10 @@ contract. Number 040 belongs to [ADR-040](040-outbound-http-capability-ownership
 Acceptance fixes the direction. What runs today is only what this table calls integrated;
 a decision without evidence is not a description of the code.
 
-| Decision | State      | Evidence                                                                                                                                     |
-| -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1        | Integrated | [flext-core #928](https://github.com/flext-sh/flext-core/pull/928), [flext-cli #593](https://github.com/flext-sh/flext-cli/pull/593)          |
-| 2, 3     | In delivery | slice 1 of the PRD                                                                                                                          |
-| 4 to 8   | Direction  | no code on an integration branch                                                                                                             |
+| Decision | State          | Evidence                                                                                                                             |
+| -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1        | Integrated     | [flext-core #928](https://github.com/flext-sh/flext-core/pull/928), [flext-cli #593](https://github.com/flext-sh/flext-cli/pull/593) |
+| 2 to 8   | Not integrated | the [delivery plan](../../plans/2026-12-25-operation-transports-delivery.md) has the order and the state                             |
 
 ## Context
 
@@ -59,7 +58,8 @@ Two facts about the consumers decide the design:
 1. **Operations are the API.** No second contract, registry, job language or bytecode.
    `u.service_operations` is the catalog. `u.invoke_operation` is the only way a
    transport runs an entry: it validates once, converts transport text even for a strict
-   model, and rejects input the operation does not take.
+   model, and rejects what the request model refuses. An operation without a request
+   rejects any field.
 2. **Publication is explicit.** `u.service_operations(service, names=...)` selects what
    a transport publishes, and an unknown name fails. The HTTP application has no default
    for `names`. The names are a selection the owner of the service declares for one
@@ -67,10 +67,10 @@ Two facts about the consumers decide the design:
    input and scope still come from the operation, and a stale name fails.
 3. **A command needs `write` unless it declares otherwise.** A query needs `read`. An
    explicit scope wins. No transport enforces scopes now; a remote one must.
-4. **HTTP belongs to `flext-web`** (ADR-019 Decision 5). FastAPI derives parsing,
-   validation and OpenAPI from the request model, and stays private to `u.Web` and
-   `t.Web`. The entry is `web.application`, as ADR-019 names it. A query is GET and a command is POST.
-   The caller is admitted before the input is validated.
+4. **HTTP belongs to `flext-web`** (ADR-019 Decision 5). The entry is
+   `web.application`, as ADR-019 names it. FastAPI derives the OpenAPI document from the
+   request model and stays private to `u.Web` and `t.Web`. A query is GET and a command
+   is POST. The caller is admitted before the input is read, and Decision 1 parses it.
 5. **Authorization is an injected port** with the signature that the `flext-auth`
    provider already has. There is no default.
 6. **One failure table per transport**, keyed by `c.ErrorCode`. An unknown code is a 500

@@ -58,8 +58,8 @@ candidate; acceptance never proves fleet stability.
 - [ADR-005: Config, settings, constants, templates, and schemas SSOT](005-config-settings-constants-templates-schemas-ssot.md)
   — **CURRENT IMPLEMENTATION** (§§1–5); **ACCEPTED TARGET** (§6 enforcement migration)
 - [ADR-006: Thin Domain Drivers over flext-meltano Bases + Action Libraries](006-thin-domain-drivers-over-meltano-bases.md)
-  — **ACCEPTED TARGET** (pilot realized; rollout in progress; the amendment of 2026-12-24
-  on the position that a target returns is **PROPOSED**)
+  — **ACCEPTED TARGET** (pilot realized; rollout in progress; the amendments of
+  2026-12-25 on state, standard tests and positions are **ACCEPTED**)
 - [ADR-007: Performance optimization of worktree transactions and mutating CLI commands](007-worktree-transaction-performance.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-008: Neutral consumer boundaries for docs, Office bytes, and artifact metadata](008-neutral-consumer-boundaries.md)
@@ -152,8 +152,8 @@ candidate; acceptance never proves fleet stability.
   `flext-8ljsv`). These Beads track work; they do not establish completion.)
 - [ADR-029: Always Working — One Complete Cycle Per Slice](029-always-working-one-complete-cycle.md)
   — **ACCEPTED** (operator orders 2026-10-24; the project and its runtime work 100% of
-  the time; one active slice completes gen → fmt → fix → mod → check → tests, runtime
-  proof and integration merge before anything else starts; nothing skipped or parked)
+  the time; one active slice completes setup → check → tests, runtime proof and
+  integration merge before anything else starts; nothing skipped or parked)
 - [ADR-030: Member Locks, Workspace Lock Composition, and the Upgrade Guard](030-member-locks-composition-upg-guard.md)
   — **ACCEPTED** (operator ruling 2026-10-25, tracker memory
   `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`; member `uv.lock` and
@@ -192,7 +192,7 @@ candidate; acceptance never proves fleet stability.
 - [ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers](040-outbound-http-capability-ownership.md)
   — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
 - [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)
-  — **PROPOSED** (2026-12-24)
+  — **ACCEPTED** (2026-12-25; the single entry is merged, the other decisions are not)
 - [ADR-042: Least-Code Owner Ladder for a Law](042-least-code-owner-ladder.md)
   — **PROPOSED** (2026-12-24)
 

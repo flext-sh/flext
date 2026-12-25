@@ -81,8 +81,8 @@ and CI could not tell a forgotten local step from a real defect.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
-   validation → `make tests` → save (runs `make check` once and records the tree
-   receipt) → PR → merge → release deploy.
+   validation → save (its commit hook runs `make setup`, `make check` and
+   `make tests` once, in this order) → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
 7. FLEXT consumes ai-hub only as the attestation signer and verifier
    executable; FLEXT code never imports it.
