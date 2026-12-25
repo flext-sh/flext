@@ -18,7 +18,7 @@ rewiring.
 
 - Typed configuration owns enforceable policy data.
 - Canonical `c`, `t`, `p`, `m`, and `u` facades own reusable declarations and behavior.
-- flext-infra owns semantic discovery, ast-grep/Rope transformations, local LSP
+- flext-infra owns semantic discovery, Rope transformations, local LSP
   analysis, Git repositories, generation, and enforcement.
 - ai-hub owns GitHub and CRG runtime services. FLEXT may consume its public commands,
   hooks, MCP routes, and daemons as optional enrichment, never as a library dependency;

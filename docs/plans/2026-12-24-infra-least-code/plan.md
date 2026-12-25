@@ -3,12 +3,13 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-04, R-09 and R-10; R-05 to R-08 follow
+- **Target phase:** MVP is R-01 to R-04, R-09 to R-13, R-15 and R-16; the others follow
 - **Domain:** tooling
 - **Related ADRs:** [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md)
   (decision), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
-  (rules and codemod), [ADR-018](../../architecture/adr/018-generator-declarations.md)
-  (projection)
+  (rules, codemod and the engine), [ADR-018](../../architecture/adr/018-generator-declarations.md)
+  (projection), [ADR-023](../../architecture/adr/023-repair-phases-mod-loop-callbacks.md)
+  (callback phases)
 
 <!-- TOC START -->
 
@@ -18,6 +19,7 @@
 - [Users and use cases](#users-and-use-cases)
 - [User stories](#user-stories)
 - [Current state, measured](#current-state-measured)
+- [One Rope cycle](#one-rope-cycle)
 - [Requirements](#requirements)
 - [Acceptance criteria](#acceptance-criteria)
 - [Success metrics](#success-metrics)
@@ -26,6 +28,7 @@
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
 - [Open decisions](#open-decisions)
+- [Research evidence](#research-evidence)
 - [Approval](#approval)
 
 <!-- TOC END -->
@@ -37,11 +40,16 @@
 its 366 rule ids left the code, and no record says which laws are still checked by
 another tool. Shrinking the engine now could remove a law without anybody noticing.
 
+It also reads the same Python in three ways: through Rope, through the `ast` module and
+through `libcst`. Each has its own parse, its own name resolution and its own defects.
+The operator ordered on 2026-12-24 that the second and the third end.
+
 ## Goals
 
 - Every law has a known owner and a test.
 - A new law costs one line of data whenever a tool already in use can hold it.
 - The engine shrinks only where no law depends on it.
+- One Rope project per repository reads Python, and every phase is a callback of one cycle.
 - A check reads each input once per written state and reports where its time goes.
 
 ## Non-goals
@@ -64,6 +72,8 @@ another tool. Shrinking the engine now could remove a law without anybody notici
   code for it.
 - As an engine maintainer, I want each phase tied to its laws, so that I can delete the
   rest.
+- As an engine maintainer, I want one reader of Python, so that a defect in name
+  resolution is fixed once.
 
 ## Current state, measured
 
@@ -83,7 +93,7 @@ come from the study of the same day at `8678dcf` and were not measured again.
 One run of the codemod loop over a test project of five modules reads the list of source
 files 192 times, the Git scope 178 times and the project configuration 57 times. The
 source is a cProfile of `test_batch_loop_runs_callback_phases_to_the_fixed_point`, taken
-on 2026-12-24 on an unpublished candidate; slice 5 repeats it at the tip first.
+on 2026-12-24 on an unpublished candidate; slice 9 repeats it at the tip first.
 
 To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
 `banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
@@ -92,6 +102,38 @@ Some belong to the owner of the library itself, as `pydantic` in `flext-core`.
 
 An absent id does not prove an absent law: Ruff or a Rope phase may cover it under
 another name.
+
+## One Rope cycle
+
+Census of the syntax tree on 2026-12-24, at the `0.12.0-dev` tips. No other member and
+no consumer imports `libcst`: the whole removal is inside `flext-infra`.
+
+| Fact in `flext-infra/src`                      | Value |
+| ---------------------------------------------- | ----: |
+| Files that reach `libcst`                      |    11 |
+| Lines of those files                           | 7,366 |
+| Files that import `ast`                        |    91 |
+| Calls to `ast.parse`                           |   182 |
+| Files with those calls                         |    59 |
+| Revisions of the Rope fork locked in the fleet |     5 |
+
+The calls concentrate in few owners: 49 in `_utilities/protocol_models.py`, 45 in
+`_utilities/_semantic_cutover/`, 20 in `protocols_bootstrap.py` and 15 inside
+`_utilities/_rope/` itself.
+
+The `libcst` code is three transformers and their helpers:
+
+| Today                                                            | What it does                                      | Rope operation to try first                     |
+| ---------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| `nesting.py`, `nesting_cst.py`, `nesting_references.py`          | Moves a declaration into its owner class          | `MoveGlobal`, then `Rename` for the references  |
+| `facade_bases.py` (`_BehaviorReferences`)                        | Points a call at the letter that owns the name    | `Restructure` with a type check on the receiver |
+| `facade_base_cst.py` (`_FacadeBaseTransformer`)                  | Rewrites the bases and the letter import          | `Restructure`; `ImportOrganizer` for the import |
+| `imported_names.py`, `qualified_names.py`                        | Resolves a name to its owner and edits the import | `PyModule` scopes and `ImportTools`             |
+| `syntax_tree.py`, `_typings/cst_surface.py`, `type_set_rules.py` | Publishes and names the node classes              | none: deleted with the last reader              |
+
+The cycle already exists. `codemod/batch_apply.py` advances the callback phases of
+`codemod/loop/`, and `make mod` runs on it. What is missing is that the projection and
+the owners above join it, instead of opening their own reader.
 
 ## Requirements
 
@@ -105,8 +147,14 @@ another name.
 | R-06 | Should   | Code reached only by tests leaves with those tests                                            | Future |
 | R-07 | Should   | Large fixtures are generated during the test                                                  | Future |
 | R-08 | Could    | The Git capability has a runtime owner that does not load the whole tool                      | Future |
-| R-09 | Must     | One pass reads the source list, the Git scope and the configuration once per written state    | MVP    |
-| R-10 | Should   | The report of a check states the time of each phase                                           | MVP    |
+| R-09 | Must     | `libcst` leaves the source, `pyproject.toml` and the lock                                     | MVP    |
+| R-10 | Must     | No module reads or rewrites Python by calling `ast` directly                                  | MVP    |
+| R-11 | Must     | Discovery, projection, repair and verification are callbacks over one Rope project            | MVP    |
+| R-12 | Must     | An operation uses the native Rope refactoring before any code of ours                         | MVP    |
+| R-13 | Should   | Every member locks the same revision of the Rope fork                                         | MVP    |
+| R-14 | Should   | A validator of YAML or TOML comes from the Pydantic model, never written by hand              | Future |
+| R-15 | Must     | One pass reads the source list, the Git scope and the configuration once per written state    | MVP    |
+| R-16 | Should   | The report of a check states the time of each phase                                           | MVP    |
 
 ## Acceptance criteria
 
@@ -117,9 +165,16 @@ another name.
 | AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                                                                                                              |
 | AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported                                                                                                     |
 | AC-05 | R-04, R-06  | The reduction reports no new failure against the same tests on the untouched base                                                                                               |
-| AC-07 | R-09        | In the codemod loop test, the source list, the Git scope and each configuration file are read at most once between two writes, and a read after a write returns the new content |
-| AC-08 | R-10        | The report of a check lists every phase with its time                                                                                                                           |
 | AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                                                                                       |
+| AC-07 | R-09        | No `libcst` in `src`, `tests`, `pyproject.toml` or `uv.lock`                                                                                                                    |
+| AC-08 | R-10        | A `banned-api` row or a `contracts.yaml` row makes a new `ast.parse` abort the commit                                                                                           |
+| AC-09 | R-11        | One run of `make check` opens one Rope project for the repository, counted by its receipt                                                                                       |
+| AC-10 | R-11        | The projection phase stays below 20 seconds and a second run changes no byte                                                                                                    |
+| AC-11 | R-12        | Each transformer that leaves names its Rope operation, or the Rope gap that was fixed                                                                                           |
+| AC-12 | R-12        | Fixtures with `type X = ...` and `class C[T]` pass through each migrated operation                                                                                              |
+| AC-13 | R-13        | The locks of the 32 repositories name one revision                                                                                                                              |
+| AC-14 | R-15        | In the codemod loop test, the source list, the Git scope and each configuration file are read at most once between two writes, and a read after a write returns the new content |
+| AC-15 | R-16        | The report of a check lists every phase with its time                                                                                                                           |
 
 ## Success metrics
 
@@ -128,7 +183,10 @@ another name.
 | Rule ids without a disposition                                         |    346 |      0 | the ledger                               | delivery of slice 1 |
 | Entries in `banned-api`                                                |      5 |     23 | `tooling.yaml`                           | delivery of slice 2 |
 | Unreferenced definitions                                               |    355 |      0 | the corrected phase                      | delivery of slice 3 |
-| Source list reads between two writes in the codemod loop test, at most | [TODO] |      1 | cProfile and the write count of the test | delivery of slice 5 |
+| Files that reach `libcst`                                              |     11 |      0 | syntax tree of `src`                     | delivery of slice 6 |
+| Calls to `ast.parse`                                                   |    182 |      0 | syntax tree of `src`                     | delivery of slice 8 |
+| Revisions of the Rope fork                                             |      5 |      1 | the locks                                | delivery of slice 5 |
+| Source list reads between two writes in the codemod loop test, at most | [TODO] |      1 | cProfile and the write count of the test | delivery of slice 9 |
 
 ## User journey
 
@@ -150,22 +208,35 @@ flowchart LR
 
 ## Delivery order
 
-| Slice | Delivers                                                                                 | Requirements |
-| ----- | ---------------------------------------------------------------------------------------- | ------------ |
-| 1     | The ledger of the 366 ids                                                                | R-01, R-02   |
-| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time                  | R-03         |
-| 3     | The corrected `production-usage` phase, then the removal it reports                      | R-05, R-06   |
-| 4     | Reduction of the Rope engine, phase by phase                                             | R-04         |
-| 5     | One read per state in the loop, and the time of each phase; independent of slices 1 to 4 | R-09, R-10   |
+| Slice | Delivers                                                                | Requirements |
+| ----- | ----------------------------------------------------------------------- | ------------ |
+| 1     | The ledger of the 366 ids                                               | R-01, R-02   |
+| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time | R-03         |
+| 3     | The corrected `production-usage` phase, then the removal it reports     | R-05, R-06   |
+| 4     | Reduction of the Rope engine, phase by phase                            | R-04         |
+| 5     | One Rope revision in every lock, through `make upg`                     | R-13         |
+| 6     | `libcst` out: helpers, then facade bases, behavior references, nesting  | R-09, R-12   |
+| 7     | The projection as a callback, with its budget proven                    | R-10, R-11   |
+| 8     | The remaining `ast.parse` calls, one owner at a time, then the ban      | R-10         |
+| 9     | One read per state in the loop, and the time of each phase              | R-15, R-16   |
+
+Slices 5 to 9 do not wait for slices 1 to 4, except where a file of slice 6 sustains a law
+with an open disposition. In slice 6 each transformer leaves in one change: the callback
+enters, the consumers move and the old file is deleted. Two readers never coexist for the
+same operation.
 
 ## Assumptions and risks
 
-| Assumption or risk                                                            | Validation or response                                         |
-| ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Shrinking before the ledger would repeat the loss of 2026-12-20               | Slice 4 waits for slice 1                                      |
-| Turning a rule on makes existing code fail                                    | The row lands with its repair, as ADR-028 Decision 21 requires |
-| A cache can serve an old state after a write                                  | The test of R-09 writes between two reads                      |
-| `make check` may stop on a clean clone with a `NameError` on a protocol alias | Reported at `8678dcf`; reproduce at the tip before slice 1     |
+| Assumption or risk                                                           | Validation or response                                                                                                                    |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Shrinking before the ledger would repeat the loss of 2026-12-20              | Slice 4 waits for slice 1                                                                                                                 |
+| Turning a rule on makes existing code fail                                   | The row lands with its repair, as ADR-028 Decision 21 requires                                                                            |
+| `make check` stopped on a clean clone with a `NameError` on a protocol alias | Corrected in [flext-infra #3483](https://github.com/flext-sh/flext-infra/pull/3483): the import of a `type` alias value stays at run time |
+| `make check` rewrites 643 files of `flext-infra` itself                      | The tip has not converged; publish that pass alone, with its tests, before slice 6                                                        |
+| A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
+| The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
+| Several tests of the transformers already fail on the tip                    | Record the failing set before each migration and compare the same tests                                                                   |
+| A cache can serve an old state after a write                                 | The test of R-15 writes between two reads                                                                                                 |
 
 ## Open decisions
 
@@ -180,6 +251,25 @@ flowchart LR
    consumer does not limit the projection.
 4. Move the Git capability to a light runtime package, or wait for the loading form of
    [hierarchical reuse](../2026-12-24-hierarchical-reuse/plan.md) and measure again.
+5. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
+   imported. Either it runs after the locked environment exists and uses Rope, or it is
+   deleted with the state it repairs. The order of 2026-12-24 leaves no third option.
+
+## Research evidence
+
+Read on 2026-12-24. These facts support the requirements; the operator orders and the
+ADRs decide.
+
+| Fact                                                                                                     | Serves | Source                                                                                                  |
+| -------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| Ruff accepts no custom or third-party rule                                                               | R-03   | [Ruff FAQ](https://docs.astral.sh/ruff/faq/)                                                            |
+| Pyrefly runs no mypy plugin; its Pydantic support is built in                                            | R-03   | [Pyrefly, migrating plugins](https://pyrefly.org/en/docs/migrate/mypy/plugins/)                         |
+| `isinstance` with a runtime protocol checks names, not types, and can be slow                            | R-05   | [Typing reference, protocols](https://typing.python.org/en/latest/reference/protocols.html)             |
+| Pydantic writes the JSON Schema of a model                                                               | R-14   | [Pydantic, JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)                         |
+
+The Ruff and Pyrefly facts fix the size of what stays ours: a law that needs the facade
+hierarchy or the owner of a capability cannot be a plugin, so it is a row of data read by
+the Rope cycle.
 
 ## Approval
 

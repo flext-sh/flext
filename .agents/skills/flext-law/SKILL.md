@@ -211,8 +211,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
 
 ## Rewires and external tools
 
-- Structural rewires run through `make mod`. Its canonical FLEXT engine composes
-  `ast-grep` rewrites and Rope semantic refactors. Native symbol resolution and
+- Structural rewires run through `make mod`. Its canonical FLEXT engine is one Rope
+  cycle with callback phases; no `libcst`, no direct `ast`. Native symbol resolution and
   publication integrity belong to that transformation; independent quality and
   fresh-import diagnostics belong to explicit verification. Repetitive manual
   call-site editing is prohibited; change the codemod or its typed automation owner
