@@ -1,6 +1,6 @@
 # FLEXT Program Completion: One Plan over the Open Requirements
 
-<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
@@ -84,12 +84,13 @@ repository has zero errors and zero warnings in make check and make tests.
 | 2   | Operations: one declaration, every transport                                   | [Operation transports plan](2026-12-25-operation-transports-delivery.md)                                    | nothing                              |
 | 3   | One credential and one HTTP client                                             | [Step A](#step-a-one-credential-and-one-http-client)                                                        | nothing                              |
 | 4   | Services receive what they use                                                 | [Step B](#step-b-services-receive-what-they-use)                                                            | nothing                              |
-| 5   | Taps and dbt packages become declarations                                      | [Step C](#step-c-connectors-become-declarations)                                                            | row 3, only for the OIC and WMS taps |
-| 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1, decision 1 |
-| 7   | Code without a consumer leaves                                                 | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | decisions 2 and 3                    |
+| 5   | Taps with a consumer become declarations                                       | [Step C](#step-c-connectors-become-declarations)                                                            | slice 6 of row 3, for the WMS tap    |
+| 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1             |
+| 7   | Six libraries without a consumer leave the workspace                           | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | nothing                              |
 
-Rows 1 to 4 have different owners and can run at the same time. Row 6 comes after the
-import laws because both rewrite the same facades. The consumers receive each change by
+Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to 4
+have different owners and can run at the same time. Row 6 comes after the import laws
+because both rewrite the same facades. The consumers receive each change by
 their own delivery rules: the laws by the last line of row 1, the operations by the last
 step of row 2. Governance of data waits for the
 [first pipeline with a user](../prd/data/data-governance.md#open-decisions), and
@@ -141,7 +142,7 @@ name, with `make tests TESTS=<file>`.
 
 ## Step A: one credential and one HTTP client
 
-Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 7. Lanes of
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. Lanes of
 bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
@@ -150,7 +151,9 @@ bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
 | 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
 | 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
 | 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
-| 7     | `flext-quality`        | One link checker over `FlextApi`                                                     | No module outside `flext-api` imports an HTTP library, tooling apart     |
+
+`flext-tap-oracle-oic` is frozen, and slice 5 still applies: it corrects a corrupted secret
+and deletes copies. It adds no capability.
 
 Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
 `integrationInstance` that the tap sends since
@@ -185,18 +188,20 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
 Requirements: [connector drivers](../prd/data/connector-drivers.md), slices 2 to 5. The
 targets are done: each one stores or refuses, and three are proven on a real server.
 
-- [ ] Declare the standard tests in the other taps with
+- [ ] Declare the standard tests in the taps that are not frozen, with
   `FlextMeltanoSingerTesting.tap_tests`, as `flext-tap-ldif` does. A tap that needs a
   server uses the shared container of `flext-tests`.
 - [ ] Declare the standard target tests of the SDK the same way, in `flext-meltano`,
   beside the storage contract `FlextTestsSingerTargetContract`.
-- [ ] Convert `flext-tap-oracle`, which has no consumer that reads data: use the inherited base instead of reading the whole
-  table, take the access from `flext-db-oracle`, and delete its command line. This also
-  closes the `--help` failure of bead `flext-jt87g`.
 - [ ] Convert the WMS tap first, after slice 6 of step A: it is the only one that a
-  pipeline declares to read data. The OIC tap follows slice 5 of the same step.
+  pipeline declares to read data.
+- [ ] Then convert `flext-tap-oracle`, which has no consumer that reads data: use the
+  inherited base instead of reading the whole table, take the access from
+  `flext-db-oracle`, and delete its command line. This also closes the `--help` failure of
+  bead `flext-jt87g`.
 - [ ] Use `FetchRequest.start_value` in each driver whose source documents a filter.
-- [ ] Give the four dbt packages a model or send them to step E: they have none.
+- [ ] Leave the six [frozen connectors](../prd/platform/capability-retirement.md#open-decisions)
+  as they are: corrections and upgrades only.
 
 A driver declares its streams, its key and one function. If a driver needs a new hook in
 the base, prove first that two systems need it. One system keeps it in its own driver.
@@ -209,20 +214,24 @@ Requirements: [hierarchical reuse](../prd/platform/hierarchical-reuse.md), slice
   are the same edge.
 - [ ] Make each part of `flext-core`, then of `flext-cli`, import only the owner it uses.
 - [ ] Measure again, and only then divide the letters still above 200 modules.
-- [ ] Replace the 60 copies of the settings hook with the inherited one. Use one codemod
-  row: the form has one shape.
+- [ ] Replace the copies of the settings hook with the inherited one, declared in the base
+  that the [amendment of ADR-016](../architecture/adr/016-settings-config-singleton-contract.md#amendment-2026-12-25-one-inherited-hook-publishes-the-singletons)
+  names. Deliver `flext-core` first, then one codemod row: the form has one shape.
 - [ ] Remove the two methods of `flext-plugin` that report a reload they do not do
   ([runtime capabilities](../prd/platform/runtime-capabilities.md), R-06).
 
 ## Step E: code without a consumer leaves
 
-Requirements: [capability retirement](../prd/platform/capability-retirement.md).
+Requirements: [capability retirement](../prd/platform/capability-retirement.md). These
+leave: `flext-observability`, `flext-quality`, `flext-dbt-ldap`, `flext-dbt-ldif`,
+`flext-dbt-oracle` and `flext-dbt-oracle-wms`. That page lists where their names remain.
 
 - [ ] Repeat the census on the day, over the members and the outside consumers, including
   use by name and by script.
 - [ ] Publish the last version with its notice, and remove the name from the aggregator,
   the generator and the documents in one delivery.
-- [ ] Ask the operator before each repository is archived.
+- [ ] Ask the operator before each repository is archived. Leaving the workspace is decided;
+  archiving is not.
 
 ## Before you join or share code
 
@@ -283,19 +292,20 @@ Few additions pay for themselves. Each one is a recommendation and none is insta
 
 ## Operator decisions
 
-Each one has a default, so no other row waits.
+Answered on 2026-12-25:
 
-1. **One inherited hook for `settings` and `config`**, an amendment of ADR-016. Default:
-   accept; it removes 60 copies and was proven on two packages.
-2. **Archive each library without a consumer.** Default: do not archive; the package stays
-   frozen until the answer.
-3. **Where the connectors run today.** Answered on 2026-12-25: no run is proven, and one
-   pipeline declares `flext-tap-oracle-wms` and `flext-target-oracle`. That tap is the
-   first conversion; the others wait, and the dbt packages without a model stay frozen.
-   The order is in the
-   [connector PRD](../prd/data/connector-drivers.md#open-decisions).
-4. **The link checker follows redirects**, R-14 of outbound HTTP. Default: accept, with
-   the declared limit.
-5. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle.
+| Question                                | Answer                                                                                                                                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One inherited hook for settings, config | Accepted, with one instance of each per package: [ADR-016](../architecture/adr/016-settings-config-singleton-contract.md#amendment-2026-12-25-one-inherited-hook-publishes-the-singletons) |
+| Libraries without a consumer            | Six leave the workspace and six connectors are frozen: [capability retirement](../prd/platform/capability-retirement.md#open-decisions)                                                    |
+| Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
+| Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
+
+Still open, and no row waits for them:
+
+1. **Archive each repository that left.** Ask at step E, one by one.
+2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
+   locked packages with a wheel for 3.13, only `pyyaml-ft` has none for 3.14; it comes from
+   `libcst`, which is leaving. No suite ran on 3.14 yet.
 
 The decisions of the other plans stay in them.

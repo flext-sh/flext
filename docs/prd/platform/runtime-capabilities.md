@@ -190,9 +190,9 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 2. Remove the reload pair and the file loader of `flext-plugin`. Whether the package is
    archived belongs to [capability retirement](capability-retirement.md);
    this one asks only that no method announces a false result.
-3. Accept that telemetry returns over OpenTelemetry, with its first consumer. The registry
-   of `flext-observability` leaves with the package, by
-   [capability retirement](capability-retirement.md).
+3. Accept that telemetry returns over OpenTelemetry, with its first consumer. That
+   `flext-observability` leaves, with its registry, is decided in
+   [capability retirement](capability-retirement.md#open-decisions).
 
 ## Approval
 
