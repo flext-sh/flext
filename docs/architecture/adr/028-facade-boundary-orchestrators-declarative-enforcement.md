@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-25.1; supersedes 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.2; supersedes 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -1485,9 +1485,19 @@ repair that breaks code is a grave defect. The retired ast-grep catalog is read 
 Git history to derive fewer and more general rules, and the corrections also reach every
 project that uses FLEXT, which pulls them with its own verbs
 ([ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)). The
-[import-law PRD](../../prd/infra/import-law-codemod.md) states the requirements, the
-near misses of each law and the conflicts that wait for the operator; the admitted forms
-of the accepted ADRs stay until an order names them.
+[import-law PRD](../../prd/infra/import-law-codemod.md) states the requirements and the
+near misses of each law; the admitted forms of the accepted ADRs stay until an order names
+them.
+
+*Answers of 2026-12-25.* The operator answered the three conflicts of that order:
+
+- Generated subfacades: "sim, elas tem que importar, mas pelo init e nunca pelo modulo".
+  The import inside a method of a generated subfacade stays, and it names the lazy package,
+  never the module.
+- Folders outside the closed list of places, such as `codegen/` and `gates/`: they are
+  moved into the list, by the codemod.
+- `pytest` imported directly in tests: admitted. `src` keeps the limit of
+  [Decision 10](#decision-10).
 
 *State on 2026-12-25.* `ban-noncanonical-import` judges the import form and only warns
 until every project is converted. It is not yet item 4: it walks the syntax tree beside
