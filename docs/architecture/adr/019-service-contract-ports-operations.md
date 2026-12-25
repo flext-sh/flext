@@ -195,7 +195,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 5. **One transport contract (amended 2026-10-24).** Operations are the only public
    surface a transport serves. Adapters derive everything from
-   `u.service_operations` and never take a hand-kept route, command or option list:
+   `u.service_operations` and never take a hand-kept route, command or option list. A
+   transport that reaches a network also receives the names it may publish
+   ([ADR-041 Decision 2](041-one-operation-every-transport.md#decision)):
     - CLI: `flext-cli` exposes `cli.run(source)` and `cli.entry(source)`; a member's
       console script is `main = cli.entry(<facade>)` in `api.py`. Typer and Click are
       private to `flext-cli`.
