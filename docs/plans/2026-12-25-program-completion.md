@@ -74,26 +74,24 @@ repository has zero errors and zero warnings in make check and make tests.
 
 ## Order of work
 
-| Row | Work                                          | Steps are in                                                                       | Waits for                 |
-| --- | --------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
-| 0   | The branches and pull requests already open   | [Step 0](#step-0-finish-what-is-open)                                              | nothing                   |
-| 1   | Foundation of the codemod, then the test laws | [Test-law plan](2026-12-25-test-law-codemod.md)                                    | nothing                   |
-| 2   | Operations: one declaration, every transport  | [Operation transports plan](2026-12-25-operation-transports-delivery.md)           | nothing                   |
-| 3   | One credential and one HTTP client            | [Step A](#step-a-one-credential-and-one-http-client)                               | nothing                   |
-| 4   | Services receive what they use                | [Step B](#step-b-services-receive-what-they-use)                                   | nothing                   |
-| 5   | Taps and dbt packages become declarations     | [Step C](#step-c-connectors-become-declarations)                                   | row 3 for the OIC lineage |
-| 6   | Import, place, name and composition laws      | [Import-law plan](2026-12-25-import-law-codemod.md)                                | row 1, tasks 1 to 4       |
-| 7   | The other retired laws, family by family      | [Test-law plan, task 10](2026-12-25-test-law-codemod.md#task-10-the-other-batches) | row 1                     |
-| 8   | Smaller letters and one settings hook         | [Step D](#step-d-smaller-letters-and-one-settings-hook)                            | row 6, decision 1         |
-| 9   | Code without a consumer leaves                | [Step E](#step-e-code-without-a-consumer-leaves)                                   | decisions 2 and 3         |
-| 10  | The consumers outside this organization       | the operator's governance catalog                                                  | its batch at zero here    |
+| Row | Work                                                                           | Steps are in                                                                                                | Waits for                            |
+| --- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 0   | The branches and pull requests already open                                    | [Step 0](#step-0-finish-what-is-open)                                                                       | nothing                              |
+| 1   | The retired laws: engine, tests, imports, the other batches, and the consumers | [Plan of the retired laws](2026-12-25-retired-law-batches.md#order-of-the-program), which orders two others | nothing                              |
+| 2   | Operations: one declaration, every transport                                   | [Operation transports plan](2026-12-25-operation-transports-delivery.md)                                    | nothing                              |
+| 3   | One credential and one HTTP client                                             | [Step A](#step-a-one-credential-and-one-http-client)                                                        | nothing                              |
+| 4   | Services receive what they use                                                 | [Step B](#step-b-services-receive-what-they-use)                                                            | nothing                              |
+| 5   | Taps and dbt packages become declarations                                      | [Step C](#step-c-connectors-become-declarations)                                                            | row 3, only for the OIC and WMS taps |
+| 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1, decision 1 |
+| 7   | Code without a consumer leaves                                                 | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | decisions 2 and 3                    |
 
-Rows 1 to 4 touch different repositories and can run at the same time. Row 8 comes after
-row 6 because both rewrite the same facades. Governance of data waits for the
-[first pipeline with a user](../prd/data/data-governance.md#open-decisions).
-
-The [root publication](../prd/platform/root-publication.md) requirements advance with row
-6, in the lane of bead `flext-4rjo3`.
+Rows 1 to 4 have different owners and can run at the same time. Row 6 comes after the
+import laws because both rewrite the same facades. The consumers receive each change by
+their own delivery rules: the laws by the last line of row 1, the operations by the last
+step of row 2. Governance of data waits for the
+[first pipeline with a user](../prd/data/data-governance.md#open-decisions), and
+[root publication](../prd/platform/root-publication.md) advances with the import laws, in
+the lane of bead `flext-4rjo3`.
 
 ## Step 0: finish what is open
 
@@ -141,7 +139,8 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
 - [ ] Check the result and the early failure over `u.service_operations()`, which already
   lists every operation. Write one parametrized contract in `flext-tests` instead of one
   test per service.
-- [ ] Hide the values in every error that can carry input. The settings of `flext-core` already do.
+- [ ] Hide the values in every error that can carry input. The settings of `flext-core`
+  already do.
   `flext-db-oracle` does since
   [pull request 210](https://github.com/flext-sh/flext-db-oracle/pull/210):
   a failed statement printed every row of the batch to the log. Look for the same defect

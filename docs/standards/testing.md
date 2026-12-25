@@ -95,7 +95,10 @@ different lifecycles or failure semantics.
 Use the existing native pytest exports: `c.Tests.MARK.parametrize` for case
 selection and `FlextInfraTestRunner.nodes.param(..., id=...)` for a named row. These
 expose pytest's objects; they are not a new test language. `u.Tests` publishes neither
-`param` nor `raises` (measured 2026-12-25).
+`param` nor `raises` (measured 2026-12-25). A test may also import `pytest` directly
+(operator, 2026-12-25); `src` may not. Until step 3 of the
+[import-law plan](../plans/2026-12-25-import-law-codemod.md) lands,
+`ban-noncanonical-import` still warns about that import; do not rewrite it.
 Assertions remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers.
 Use `pytest.raises` for a documented exception contract.
 
