@@ -77,7 +77,8 @@ busy all day.
    holds at most one live ticket: a second enqueue for the same checkout while a
    live ticket exists, whatever its gate or class, is refused at once, naming
    that ticket (operator order of 2026-12-18). A waiter prints its position and
-   the current holders when it starts waiting and each time either changes. A
+   the current holders when it starts waiting and each time either changes. The
+   tests of a commit whose check passed enter ahead of this order (item 7). A
    failed admission terminates the verb with its cause. Nothing is retried and
    nothing passes as green without running.
 4. **Liveness, TTL and budget reclaim slots.** A dead holder's slot is freed when
@@ -124,7 +125,12 @@ busy all day.
    incremental tests admit as `check-commit` and `tests-commit`, counted against
    `interactive.capacity` and their own FIFO. Batch routes count only batch
    holders against `capacity`, and a batch route run under the marker fails loud
-   instead of taking an interactive slot.
+   instead of taking an interactive slot. **One commit takes one turn:** when the
+   check passes, its slot stays reserved for the tests of the same commit, which
+   enter ahead of the FIFO. The reservation ends when the tests are admitted, when
+   the commit's process ends, or after `turn_seconds` (120 s). A failed check
+   reserves nothing. A reservation never raises capacity, and neither the check nor the
+   tests are skipped. A reservation does not hold its owner's own descendants.
 8. **Capacity.** `capacity` and `interactive.capacity` are declared in
    `Infra.gate_admission`, both 1. Capacity is checked again at every admission
    decision, per class. Running holders are never preempted: when capacity drops,
@@ -146,14 +152,21 @@ busy all day.
    - A missing or expired snapshot never blocks by itself and logs one WARNING
      per snapshot, without an exception traceback. A malformed snapshot fails loud
      and names its path.
-   - High and critical pressure hold batch work. The host-budget owner's
-     critical-pressure spawn block applies before the queue is reached.
+   - High and critical pressure hold batch work, except as the next point says. The
+     host-budget owner's critical-pressure spawn block applies before the queue is
+     reached.
+   - The first batch ticket, once it has waited `overdue_seconds` (900 s), starts
+     between two commits even above the load limit and under high pressure. While a run
+     holds a slot it reserves the next gap, and the commit after that one waits for
+     it. It reserves only in every other `overdue_seconds` period, so commits are
+     never held for good. Critical pressure still holds it, and so does a load
+     above the limit without a current snapshot.
    - Above the load limit, the first eligible batch ticket can start if no batch run
      is admitted and the snapshot reports `normal` with an age between zero and
-     `valid_seconds`, inclusive. A commit-hook run does not hold it. An absent, expired or future
-     reading cannot authorize this start. Under the queue lock, the first grant
-     creates a holder before the next decision. FIFO order, class capacity and
-     workspace conflicts still apply.
+     `valid_seconds`, inclusive. A commit-hook run does not hold it. An absent,
+     expired or future reading cannot authorize this start. Under the queue lock,
+     the first grant creates a holder before the next decision. FIFO order, class
+     capacity and workspace conflicts still apply.
 10. **The projected commit hook does not wait for host load.** Gates run by the
     pre-commit hook that `flext-infra` projects are exempt from the load limit and
     the pressure snapshot. Queue capacity and holders still apply to them. Batch
@@ -380,3 +393,4 @@ table.
 | —          | Local commands through the command runner                                                                                            | Decision 19       | flext #876                   |
 | 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                            |
 | 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33   |
+| 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34   |
