@@ -331,8 +331,9 @@ options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that 
 does not list.
 
 **The operator refused them on 2026-12-25**
-([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). No key of `tooling.yaml` changes, and no agent proposes them again. The
-laws remain, and another tool holds each one:
+([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). No key of
+`tooling.yaml` changes, and no agent proposes them again. The laws remain, and another
+tool holds each one:
 
 | Refused key                                | Law it would hold                                | Members | Six projects outside | What holds the law                                                      |
 | ------------------------------------------ | ------------------------------------------------ | ------: | -------------------: | ----------------------------------------------------------------------- |
