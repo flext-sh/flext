@@ -68,7 +68,7 @@ Pyrefly policy includes the declared generic-facade `bad-override` axiom; a gree
 check and an `@override` decorator therefore do not certify all substitution
 contracts. Preserve those axioms at their typed owner and qualify changes with the
 locked checker, a real rejection case and the affected public consumers. The
-[tooling owner](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/tooling.yaml#L343-L452)
+[tooling owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/tooling.yaml#L343-L452)
 records the policy examined in this review.
 
 A runtime-checkable protocol establishes member presence, not signature or return

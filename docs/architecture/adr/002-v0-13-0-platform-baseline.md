@@ -5,14 +5,14 @@
 - [Status](#status)
 - [Context](#context)
 - [Decision](#decision)
-  - [Public Class Naming](#public-class-naming)
-  - [Dependency Injection](#dependency-injection)
-  - [Extension Storage](#extension-storage)
-  - [Public Runtime Surface](#public-runtime-surface)
-  - [Workspace Taxonomy](#workspace-taxonomy)
+    - [Public Class Naming](#public-class-naming)
+    - [Dependency Injection](#dependency-injection)
+    - [Extension Storage](#extension-storage)
+    - [Public Runtime Surface](#public-runtime-surface)
+    - [Workspace Taxonomy](#workspace-taxonomy)
 - [Consequences](#consequences)
-  - [Positive Consequences](#positive-consequences)
-  - [Negative Consequences](#negative-consequences)
+    - [Positive Consequences](#positive-consequences)
+    - [Negative Consequences](#negative-consequences)
 - [Alternatives Considered](#alternatives-considered)
 - [Implementation Notes](#implementation-notes)
 - [References](#references)
@@ -141,25 +141,25 @@ future FLEXT packages.
 ## Alternatives Considered
 
 - Keep the current hybrid `FlextRegistry`
-  - rejected because it keeps CQRS and extension storage coupled
+    - rejected because it keeps CQRS and extension storage coupled
 - Keep hidden DI and only add more guidelines
-  - rejected because the current hidden bootstrap is the source of repeated ambiguity
+    - rejected because the current hidden bootstrap is the source of repeated ambiguity
 - Keep `x` public and try to prune it incrementally
-  - rejected because the abstraction itself is the source of leakage
+    - rejected because the abstraction itself is the source of leakage
 - Add compatibility aliases and parallel architecture layers
-  - rejected because the workspace already suffers from duplicate narratives and
-    duplicate entry points
+    - rejected because the workspace already suffers from duplicate narratives and
+      duplicate entry points
 
 ## Implementation Notes
 
 - The baseline is implemented through:
-  - `docs/architecture/baseline-v0.13.0.md`
-  - `docs/guides/migration-to-v0.13.0.md`
+    - `docs/architecture/baseline-v0.13.0.md`
+    - `docs/guides/migration-to-v0.13.0.md`
 - Enforcement must follow the doc package:
-  - guards in `flext-infra`
-  - taxonomy checks
-  - public API checks
-  - import direction checks
+    - guards in `flext-infra`
+    - taxonomy checks
+    - public API checks
+    - import direction checks
 - Non-FLEXT directories in the same repository are out of scope for the root portal and
   must be documented locally.
 

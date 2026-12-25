@@ -1,16 +1,8 @@
-# Release v0.12.8
-
-<!-- TOC START -->
-
-- [Scope](#scope)
-- [Projects impacted](#projects-impacted)
-- [Pull requests since last release](#pull-requests-since-last-release)
-
-<!-- TOC END -->
+# Release v0.12.10
 
 ## Scope
 
-- Release version: 0.12.8
+- Release version: 0.12.10
 - Projects packaged: 33
 
 ## Projects impacted
@@ -51,6 +43,25 @@
 
 ## Pull requests since last release
 
+- chore(release): v0.12.9 (#932)
+- docs: converge FLEXT documentation projections to their owners (flext-c5uhy) (#948)
+- docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
+  (#947)
+- docs(adr-032): one CPU per admitted run (#946)
+- chore(wip): flext-v1b8f work-in-progress save (#939)
+- chore(wip): flext-xhagm work-in-progress save (#944)
+- chore(workspace): align lane with integration (no content change) (#942)
+- docs: mark the ast-grep codemod catalog as superseded and amend the admission ADR
+  (#943)
+- chore(wip): flext-juqqx work-in-progress save (#940)
+- chore(wip): flext-udurb merge da tip e pin do membro flext-infra (#937)
+- chore(wip): close flext-f3h4q without changes — PR flext-sh/flext#929 merged into
+  0.12.0-dev; codemod rope-only election delivered and member check green (#936)
+- chore(workspace): pin fleet gitlinks to integration tips (#934)
+- perf(constants): own the pytest exit-code surface without importing pytest (sfy14
+  slice) (#933)
+- docs(sop): require a Bead only where the tracker is available (#931)
+- chore(release): v0.12.8 (#930)
 - chore(wip): close flext-f3h4q without changes — codemod plan tolerates the empty
   ast-grep catalog and authenticates native rope rule ids; member and root checks green
   (#929)
