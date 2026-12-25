@@ -88,14 +88,13 @@ delivery of its [progress table](2026-12-25-retired-law-batches.md#progress) is 
 
 **The tip of `flext-infra` broke three times that day.** Superseded branches and crossing
 repairs merged without a textual conflict and left code that did not import. It imports
-again since [flext-infra #3606](https://github.com/flext-sh/flext-infra/pull/3606). Before you use it, import the package and run
-`make lints`. Before you merge, read the pull requests that touch the same files.
+again since [flext-infra #3606](https://github.com/flext-sh/flext-infra/pull/3606).
+Before you use it, import the package and run `make lints`. Before you merge, read the pull requests that touch the same files.
 
 | Open pull request                                                                                                                                                                                    | State                         | What to do                                                                                                                                                    |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [flext-auth #222](https://github.com/flext-sh/flext-auth/pull/222)                                                                                                                                   | Draft, no conflict            | **First: security.** Since #221 a JSON dump holds the mask of the secret, and `update_config` accepts that mask as a signing key. Finish the review and merge |
 | [flext #1080](https://github.com/flext-sh/flext/pull/1080)                                                                                                                                           | Draft                         | The rule that #222 teaches the other libraries. Merge after it                                                                                                |
-| [flext #1082](https://github.com/flext-sh/flext/pull/1082)                                                                                                                                           | Ready                         | Hand-off of the test-law work of row 1: read it before delivery 1                                                                                             |
 | [flext #1079](https://github.com/flext-sh/flext/pull/1079)                                                                                                                                           | Draft, conflicts              | Corrected facts of the reuse PRDs, bead `flext-0kmbr`. Merge the tip into it                                                                                  |
 | [flext-infra #3605](https://github.com/flext-sh/flext-infra/pull/3605)                                                                                                                               | Draft, conflicts              | Keeps pytest out of production imports. It replaces [flext-infra #3598](https://github.com/flext-sh/flext-infra/pull/3598): retire that one                   |
 | [flext-infra #3603](https://github.com/flext-sh/flext-infra/pull/3603)                                                                                                                               | Draft, no conflict            | Counts an empty repair as a success in the summary                                                                                                            |
@@ -116,7 +115,8 @@ other members: list them first.
    [operations plan](2026-12-25-operation-transports-delivery.md#steps) and the locks wait.
 3. Move the [locks](#locks), `flext-cli` first, then `flext-web` (`flext-bgi9a`), which
    releases step 5 of the operations.
-4. Start deliveries 1, 2c, 3a, 3c, 3d and 4a of the laws: they wait for nothing. Take 3d
+4. Start deliveries 1, 2c, 3a, 3c, 3d and 4a of the laws: they wait for nothing. The
+   [test-law plan](2026-12-25-test-law-codemod.md) has its own hand-off. Take 3d
    first, because `production-usage` can change what a program does: it makes a method
    private without a look at the subclasses.
 5. Take row 7 when a session is free.
@@ -372,8 +372,8 @@ Answered on 2026-12-25:
 
 Still open, and the locks wait for the first one:
 
-1. **Where a public class of `u` goes** ([PRD](../prd/infra/infra-least-code.md#open-decisions) decision 11). `u` publishes
-   only operations, so the generator refuses a domain that publishes a class. Publish only
+1. **Where a public class of `u` goes**, decision 11 of the
+   [PRD](../prd/infra/infra-least-code.md#open-decisions). `u` publishes only operations, so the generator refuses a domain that publishes a class. Publish only
    operations and move the classes that hold state to `m` or to their service, or let the
    generator publish classes. Recommended: the first, because one letter keeps one role.
    Default until the answer: the domain stays refused.
