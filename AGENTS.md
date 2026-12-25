@@ -21,7 +21,8 @@ FLEXT facts every task needs.
 | What a consumer may import               | [consumption law](docs/standards/consumption-law.md)                                                                                     |
 | What to reuse, and what may become FLEXT | [ADR-009 §8–§9](docs/architecture/adr/009-ecosystem-coordination-and-library-evaluation.md#8-extraction-gate-for-any-new-flext--package) |
 | Work on imports, module places or names  | [import-law PRD](docs/prd/infra/import-law-codemod.md) and its [plan](docs/plans/2026-12-25-import-law-codemod.md)                       |
-| Work on any other retired law or codemod | [plan of the retired laws](docs/plans/2026-12-25-retired-law-batches.md), which orders the whole program                                 |
+| Work on any other retired law or codemod | [plan of the retired laws](docs/plans/2026-12-25-retired-law-batches.md), which orders the codemod program                               |
+| Which open requirement to take next      | [program plan](docs/plans/2026-12-25-program-completion.md): it orders the others and has the prompt that starts an agent                |
 | One member's facts                       | that member's `AGENTS.md`                                                                                                                |
 | Work, status and evidence                | the active Bead                                                                                                                          |
 
