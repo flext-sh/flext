@@ -195,8 +195,9 @@ class TestsPublicResultContract:
 
 The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
 generator; `FlextInfraTestRunner.nodes` exposes the native `param` and `raises`
-through their shared owner. There is no per-project wrapper, dispatch table or
-new declarative language. `tm` remains the assertion owner.
+through their shared owner. A test may also import `pytest` directly
+(operator, 2026-12-25). There is no per-project wrapper, dispatch table or new declarative
+language. `tm` remains the assertion owner.
 
 For a project operation, replace only the operation-specific data and public
 call, then compare its observed result with an independent expectation. Use the

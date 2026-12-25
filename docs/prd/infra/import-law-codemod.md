@@ -24,6 +24,7 @@
 - [User stories](#user-stories)
 - [Current state, measured](#current-state-measured)
 - [What each law needs](#what-each-law-needs)
+- [Where code outside the list goes](#where-code-outside-the-list-goes)
 - [Facts that the general laws need](#facts-that-the-general-laws-need)
 - [What to use from Rope](#what-to-use-from-rope)
 - [Principles that bind every step](#principles-that-bind-every-step)
@@ -35,7 +36,7 @@
 - [Scope boundary](#scope-boundary)
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
-- [Open decisions](#open-decisions)
+- [Operator answers](#operator-answers)
 - [Approval](#approval)
 
 <!-- TOC END -->
@@ -46,8 +47,8 @@ The dynamic lazy import works only when every import of the chain uses it. The c
 that judges the form of an import, `ban-noncanonical-import`, exists since 2026-12-23,
 but it walks the syntax tree and compares spellings. It reports code that the law admits
 and misses code that the law forbids. It is separate from the phase that repairs, so the
-two can disagree. No check judges where a module lives by the closed list of places, and
-nothing marks a site that the codemod cannot repair.
+two can disagree. No check judges where a module lives by the closed list of places,
+nothing moves it there, and nothing marks a site that the codemod cannot repair.
 
 The [least-code PRD](infra-least-code.md) and the
 [test-law plan](../../plans/2026-12-25-test-law-codemod.md) own the engine and the
@@ -69,7 +70,7 @@ run in that cycle.
 ## Non-goals
 
 - A second catalog, engine, parser or loop beside `contracts.yaml` and `make mod`.
-- Changing which forms the ADRs admit. The open decisions below list the conflicts.
+- Changing which forms the ADRs admit, beyond the [operator answers](#operator-answers).
 - Converting the projects before the verdict is exact.
 
 ## Users and use cases
@@ -93,16 +94,17 @@ run in that cycle.
 Measured on 2026-12-25 with `flext-infra` `64f544ea`, its locked environment and the
 tips of the 30 other member repositories. The runs only read the sources.
 
-| Fact                                                                  |               Value |
-| --------------------------------------------------------------------- | ------------------: |
-| Findings of `ban-noncanonical-import` in the 31 repositories          |               2,343 |
-| of them, method imports in generated subfacades, which ADR-018 admits |                 650 |
-| of them, `flext_*` packages called an external library                |                  58 |
-| Findings left, by tier: `src` / `tests` / `examples` / `conftest.py`  | 738 / 791 / 75 / 31 |
-| Modules of `src` outside the closed list of places                    |        455 of 2,449 |
-| Modules whose name ends in a number                                   |                  53 |
-| Modules that repeat the name of their directory                       |                 102 |
-| Calls of the detector that parse with `ast`                           |                 all |
+| Fact                                                                                |               Value |
+| ----------------------------------------------------------------------------------- | ------------------: |
+| Findings of `ban-noncanonical-import` in the 31 repositories                        |               2,343 |
+| of them, method imports in generated subfacades, which ADR-018 admits               |                 650 |
+| of them, `flext_*` packages called an external library                              |                  58 |
+| Findings left, by tier: `src` / `tests` / `examples` / `conftest.py`                | 738 / 791 / 75 / 31 |
+| of them, `pytest` in `tests/` and `conftest.py`, admitted since the operator answer |                 197 |
+| Modules of `src` outside the closed list of places                                  |        455 of 2,449 |
+| Modules whose name ends in a number                                                 |                  53 |
+| Modules that repeat the name of their directory                                     |                 102 |
+| Calls of the detector that parse with `ast`                                         |                 all |
 
 The 58 come from the environment: a package that is not installed there is judged as a
 third-party library. The same source gets another verdict on another machine.
@@ -157,7 +159,8 @@ preflight refused. No claim here covers its convergence.
 
 **Producers that emit the forbidden form.** The generated `conftest.py` imports `pytest`
 in 31 projects, and the generated `__version__.py` imports from `flext_core.__version__`
-in 28. The template or the law changes first, never the projection.
+in 28. The operator admitted the first on 2026-12-25. For the second, the template
+changes, never the projection.
 
 **Cost.** On the 1,557 Python files of `flext-infra`, Rope opened the project in 0.07 s
 and parsed it in 9.5 s. One `SimilarFinder` pass of the pattern `${f}(${a})` took 14.3
@@ -169,15 +172,15 @@ when it reads just the files whose text has the name.
 
 The operator listed seven laws on 2026-12-25. The first column keeps that order.
 
-| #   | Law                                                                                             | Today                                                                          | Missing                                                                                    |
-| --- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 1   | A name comes from the package whose lazy `__init__` publishes it                                | Judged by spelling; most forms repaired                                        | Verdict and repair from one fact; star import; packages known by the lock, not the machine |
-| 2   | No lazy or deferred import outside the `__init__` and `flext_core/lazy.py`                      | Five loaders by name                                                           | The missed loaders; one admitted case, the generated subfacade                             |
-| 3   | Libraries compose by MRO, without forwarding or workarounds                                     | `facade-components`, `facade-surface-composition` in one module                | Forwarding class detected by identity; the base when the substitution is proven            |
-| 4   | Only `config`, `settings`, `c t p m u`, `base.py`, `adapters/`, `services/`, `api.py`, `cli.py` | No check; `adapters` is not in `import-layer-order`                            | One row with the places as values; a mark, because the new owner needs a decision          |
-| 5   | PEP 8 names, `_domain/part.py` with a facade, no repeated word, one hop to the name             | `callback:domain-modules`, only when selected                                  | Run in `make mod` and in the gate; one refused domain does not stop the others             |
-| 6   | What cannot be repaired becomes a warning written in the code                                   | A line in the log                                                              | The mark, written and removed by the codemod                                               |
-| 7   | The same for `tests`, `scripts`, `examples` and other directories                               | The four roots are read; 152 tracked files are left out, 149 of them test data | A row states each excluded tree and its reason                                             |
+| #   | Law                                                                                             | Today                                                                          | Missing                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| 1   | A name comes from the package whose lazy `__init__` publishes it                                | Judged by spelling; most forms repaired                                        | Verdict and repair from one fact; star import; packages known by the lock, not the machine          |
+| 2   | No lazy or deferred import outside the `__init__` and `flext_core/lazy.py`                      | Five loaders by name                                                           | The missed loaders; one admitted case, the generated subfacade that imports from the package        |
+| 3   | Libraries compose by MRO, without forwarding or workarounds                                     | `facade-components`, `facade-surface-composition` in one module                | Forwarding class detected by identity; the base when the substitution is proven                     |
+| 4   | Only `config`, `settings`, `c t p m u`, `base.py`, `adapters/`, `services/`, `api.py`, `cli.py` | No check; `adapters` is not in `import-layer-order`                            | One row with the places as values; the move to the elected destination; a mark when none is elected |
+| 5   | PEP 8 names, `_domain/part.py` with a facade, no repeated word, one hop to the name             | `callback:domain-modules`, only when selected                                  | Run in `make mod` and in the gate; one refused domain does not stop the others                      |
+| 6   | What cannot be repaired becomes a warning written in the code                                   | A line in the log                                                              | The mark, written and removed by the codemod                                                        |
+| 7   | The same for `tests`, `scripts`, `examples` and other directories                               | The four roots are read; 152 tracked files are left out, 149 of them test data | A row states each excluded tree and its reason                                                      |
 
 **Where a general rule would be wrong.** Each line is a near miss that a rule must
 admit, with its case in the tests:
@@ -197,6 +200,59 @@ admit, with its case in the tests:
   fixtures.
 - An object that keeps state or is chosen at run time is a port. Turning it into a base
   class changes behavior.
+
+## Where code outside the list goes
+
+The operator ordered the move on 2026-12-25. Counted on that day over `flext-infra`
+`f8ade5ea` and the 30 other members, without the operational facades of `flext-core`:
+
+| Repository                         | Modules to move | Main places                                                                                                                       |
+| ---------------------------------- | --------------: | --------------------------------------------------------------------------------------------------------------------------------- |
+| `flext-infra`                      |             267 | `codegen/` 35, `gates/` 29, `deps/` 28, `codemod/` 27, `refactor/` 27, `validate/` 26, `workspace/` 20, `docs/` 16, `release/` 12 |
+| `flext-ldif`                       |              78 | `servers/` 77                                                                                                                     |
+| `flext-quality`                    |              31 | `docs/` 14, `integrations/` 5, `rules/` 4, `mcp/` 4, `hooks/` 3                                                                   |
+| `flext-auth`                       |              29 | `providers/` 22, `_registry/` 4                                                                                                   |
+| `flext-tests`                      |              22 | `_fixtures/` 10, `_docker/` 2 and ten root modules                                                                                |
+| `flext-core`                       |               8 | five `flextlazy_*.py`, `settings_config.py`, `config_sources.py`, `_settings_directories.py`                                      |
+| Other 19 members, one to five each |              41 | `config_models.py` in eight, `tap.py`, `streams.py`, `target.py`, `client.py`, `errors.py`                                        |
+
+They are 476 modules. The first census, at `64f544ea`, gave 455 with other exclusions,
+so the two numbers do not compare one to one.
+
+The fact that elects the destination is what the class is, read by Rope from its bases
+and members. The name of the old directory elects nothing.
+
+| What the code is                                                        | Destination                                                                                       |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| A model, enumeration, constant, protocol or type alias                  | The private folder of its letter, such as `_models/_config/`                                      |
+| A class with only static or class methods and no state                  | `_utilities/_<domain>/`, behind the domain facade of `u`                                          |
+| A class that derives from the service base, or that orchestrates owners | `services/_<domain>/`, behind `services/<domain>.py`                                              |
+| One of two or more implementations of the same declared port            | `adapters/`, as [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md) admits |
+| A module where these kinds are mixed                                    | Each class goes to its own destination, in one candidate                                          |
+| A class that fits none, or two                                          | Refused with the mark; the project names the owner                                                |
+
+`flext-infra` already has `services/codegen.py` and `services/mod.py`: the code of
+`codegen/` and `codemod/` joins those owners and does not get a second facade.
+
+**What stays.** The operational facades of `flext-core` (`r`, `e`, `x`, `h`, `d`, `s`
+and their private folders), the generated trees such as `protos/`, and vendored code
+such as `vendor/` of `flext-cli`, which is not of the project.
+
+**What a move breaks when nobody looks.** Each line is a case of the step:
+
+- **Names in text.** Rope does not rewrite a module name inside a string. `flext-infra`
+  has two in `_constants/` and nine in its tests, such as `flext_infra._pytest.entry`,
+  and `flext-tests` declares two pytest plugins in `pyproject.toml`. After a move, no
+  tracked file holds the old dotted name.
+- **Paths from `__file__`.** `docs/` of `flext-quality` climbs four parents to find the
+  project root. A new depth gives another directory without an error. The site takes the
+  path from its owner before the move.
+- **Direction.** A class that lands in `_utilities/` cannot read a service. When its
+  imports point outward, the destination is refused.
+- **Readers outside.** Three projects outside the workspace import subpackages of
+  `flext-infra` in four places. They enter through the root first.
+- **Module budget.** A folder behind `u` is not loaded when `u` opens. The fresh-import
+  count of each letter does not grow.
 
 ## Facts that the general laws need
 
@@ -308,6 +364,10 @@ reasons to change stay apart
 | R-18 | Must     | Every project that uses FLEXT receives the repairs through its own `make upg`, `make mod` and `make check`, in its own pull request                                                     | MVP   |
 | R-19 | Must     | A package without a generated lazy initializer is generated first; until then its sites are "not proven", with that reason                                                              | MVP   |
 | R-20 | Must     | The roots of a project come from its layout and configuration, so that its own packages are never external libraries                                                                    | MVP   |
+| R-21 | Must     | Code outside the closed list of places is moved by the codemod to the destination that its kind elects; no kind or two kinds is a refusal                                               | MVP   |
+| R-22 | Must     | A move leaves no old dotted name in any tracked file, and no path that depends on the old depth                                                                                         | MVP   |
+| R-23 | Must     | The method import of a generated subfacade is admitted only from the lazy package, never from a module                                                                                  | MVP   |
+| R-24 | Must     | `import pytest` is admitted in `tests/` and `conftest.py`, and refused in `src` outside its two owners                                                                                  | MVP   |
 
 The mark has this form:
 
@@ -334,20 +394,25 @@ The mark has this form:
 | AC-13 | R-17             | A search for the mark on every integration tip finds nothing                                                          |
 | AC-14 | R-18             | Each registered consumer has a merged pull request whose lock names the converted revision, or a recorded refusal     |
 | AC-15 | R-19, R-20       | The cases of a package without lazy exports and of a package outside `src/` give the expected verdict                 |
+| AC-16 | R-21             | On every FLEXT tip, no module lives outside the closed list, except the declared ones that stay                       |
+| AC-17 | R-22             | After each move, a search for the old dotted name finds nothing, and the commands and plugins of the project start    |
+| AC-18 | R-23             | The 650 subfacade imports leave the report; the same import written from the module is refused                        |
+| AC-19 | R-24             | The 166 `pytest` imports in tests and the generated `conftest.py` leave the report; one in `src` is refused           |
 
 ## Success metrics
 
-| Metric                                          |        Today |     Target | Measurement method      | Review point |
-| ----------------------------------------------- | -----------: | ---------: | ----------------------- | ------------ |
-| Probes with the wrong verdict                   |           23 |          0 | the authored cases      | step 3       |
-| Admitted sites reported in the 31 repositories  |          708 |          0 | the verdict on the tips | step 3       |
-| Forbidden sites left on the FLEXT tips          |        1,635 |          0 | the report of the run   | step 9       |
-| Findings on the 14 projects outside             |        5,404 |          0 | the report of each run  | step 10      |
-| Projects with a proven zero state before        |   not proven |        all | receipts of the tip     | steps 9, 10  |
-| Calculations of the import form                 |            2 |          1 | reading of the owners   | step 3       |
-| Time of the group on `flext-infra`, model ready | not measured | under 20 s | receipt of the run      | step 4       |
+| Metric                                                            |        Today |     Target | Measurement method       | Review point |
+| ----------------------------------------------------------------- | -----------: | ---------: | ------------------------ | ------------ |
+| Probes with the wrong verdict                                     |           23 |          0 | the authored cases       | step 3       |
+| Admitted sites reported in the 31 repositories, `pytest` included |          905 |          0 | the verdict on the tips  | step 3       |
+| Forbidden sites left on the FLEXT tips                            |        1,438 |          0 | the report of the run    | step 9       |
+| Modules to move into the closed list, 31 repositories             |          476 |          0 | the inventory of the row | step 9       |
+| Findings on the 14 projects outside                               |        5,404 |          0 | the report of each run   | step 10      |
+| Projects with a proven zero state before                          |   not proven |        all | receipts of the tip      | steps 9, 10  |
+| Calculations of the import form                                   |            2 |          1 | reading of the owners    | step 3       |
+| Time of the group on `flext-infra`, model ready                   | not measured | under 20 s | receipt of the run       | step 4       |
 
-1,635 and 5,404 count only what today's verdict reports; an exact verdict changes both.
+1,438 and 5,404 count only what today's verdict reports; an exact verdict changes both.
 
 ## User journey
 
@@ -372,8 +437,8 @@ flowchart LR
 ## Delivery order
 
 The [plan](../../plans/2026-12-25-import-law-codemod.md) has the steps, their exits and
-the prompt that starts an agent. In short: decisions and cases, reduction, one verdict,
-loaders, mark, names, places, composition, FLEXT projects, consumers, abort.
+the prompt that starts an agent. In short: cases, reduction, one verdict, loaders, mark,
+names, places with their moves, composition, FLEXT projects, consumers, abort.
 
 It uses slices 6 to 8 of the [least-code PRD](infra-least-code.md#delivery-order) where
 they exist and does not wait for them, because R-13 binds only the code it touches.
@@ -385,33 +450,35 @@ they exist and does not wait for them, because R-13 binds only the code it touch
 | "Zero false results" can be proven only on known cases           | Every new counterexample enters the cases first; "not proven" covers what Rope cannot resolve           |
 | Changing only the import form makes a facade heavier             | `flext-sfy14` lands imports and divided facades together; the fresh-import budget is read in each pilot |
 | A comment between imports can move when Ruff sorts them          | A case formats a marked header and proves that the mark stays above its statement                       |
-| Moving modules out of 87 places touches public names             | Step 7 marks and moves nothing; each move needs its owner                                               |
+| Moving 476 modules touches many files that other sessions edit   | One domain per pull request, merged on the same day; the domain is announced before the move            |
 | A mark is a warning, and the tips must have none                 | R-17: the mark is the work list of the branch, and the merge waits for its correction                   |
 | `make upg` brings other changes to a consumer                    | The consumer first converges on the new revision with zero findings, and only then runs `make mod`      |
 | Other lanes edit the same files (`flext-ogves.2`, `flext-sfy14`) | Merge the tip before each step; one writer for `_import_law/`                                           |
 
-## Open decisions
+## Operator answers
 
-Each has a default that the plan follows until the operator answers. The default keeps
-the accepted ADR, because
-[Decision 21](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
-changes only by an order that names it.
+Given on 2026-12-25 to the three questions that this section asked. They bind every
+step; no question of this PRD is open.
 
-1. **Generated subfacades.** The order of 2026-12-25 admits no deferred import outside
-   the `__init__` and `lazy.py`. The authorization of 2026-12-24 admits the import
-   inside the methods of a generated subfacade, and these classes forward instead of
-   inheriting. They are 10 files and 11,579 lines in `flext-infra`, and 650 findings.
-   Default: they stay admitted, and the verdict stops reporting them.
-2. **Closed list of places.** `flext-infra` has domains outside it, such as `codegen/`,
-   `gates/` and `deps/`. Default: `make mod` reports every place outside the list and
-   moves none. The law enters `make check` only after the answer, because the tips have
-   zero warnings.
-3. **`pytest` in tests.** 166 imports in tests and the generated `conftest.py` name
-   `pytest`. Default: the tests go through the facade of `flext-tests`; `conftest.py` is
-   admitted, because pytest loads it before any facade.
+1. **Generated subfacades import inside the method, always from the package.** The form
+   `from pkg._utilities._git import Name` stays;
+   `from pkg._utilities._git.refs import Name` is forbidden there as everywhere else.
+   Measured on `flext-infra` `f8ade5ea`: the 650 imports of the 10 generated subfacades
+   already use the package, and none names a module. Nothing in them changes; the
+   verdict admits the first form and refuses the second.
+2. **Code outside the closed list of places moves into it.** The codemod moves it; it no
+   longer only reports.
+   [Where code outside the list goes](#where-code-outside-the-list-goes) has the
+   destinations and what a move must not break.
+3. **Tests may import `pytest` directly.** This holds for `tests/` and `conftest.py`, in
+   the native form `import pytest`. `src` still never imports it, except `flext-tests`
+   and the plugin that pytest opens
+   ([ADR-028 Decision 10](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)).
+   `FlextInfraTestRunner.nodes` stays valid: the answer permits a form and orders no
+   conversion.
 
 ## Approval
 
-| Stakeholder    | Decision | Date       |
-| -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-25 |
+| Stakeholder    | Decision                                                  | Date       |
+| -------------- | --------------------------------------------------------- | ---------- |
+| FLEXT operator | Three questions answered; the document waits for approval | 2026-12-25 |
