@@ -7,7 +7,8 @@
 - **Domain:** platform
 - **Related ADRs:** [ADR-018](../../architecture/adr/018-generator-declarations.md) (loading
   on use), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
-  (ports), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
+  (ports), [ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md)
+  (settings and config), [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
   (facades and import budget)
 
 <!-- TOC START -->
@@ -149,14 +150,14 @@ found no second implementation, not that a review closed the question.
 | `flext-api`                                    | cli                                     | outbound HTTP                                     | nothing found; it left `flext-web` on 2026-12-24             |
 | `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
 | `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | frozen until a consumer exists (ADR-040)                     |
-| `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
+| `flext-observability`                          | cli                                     | metrics, traces, health                           | leaves the workspace (R-12)                                  |
 | `flext-db-oracle`                              | cli                                     | Oracle access                                     | nothing found                                                |
 | `flext-ldif`, `flext-ldap`                     | cli; ldif                               | LDIF format; directory protocol                   | nothing found                                                |
 | `flext-oracle-oic`                             | auth                                    | product endpoints and models                      | token flow of `flext-auth`                                   |
 | `flext-oracle-wms`                             | api                                     | product endpoints and models                      | HTTP client of `flext-api`                                   |
 | `flext-meltano`                                | cli                                     | Singer, Meltano and dbt bases                     | nothing found                                                |
 | `flext-tap-*`, `flext-target-*`, `flext-dbt-*` | meltano, then the library of the system | one driver: streams and record mapping            | `flext-tap-oracle-oic` rebuilds token, client and pagination |
-| `flext-infra`, `flext-tests`, `flext-quality`  | cli; `flext-quality` takes web          | generation and gates; test helpers; quality       | tools: never a runtime parent of a library                   |
+| `flext-infra`, `flext-tests`                   | cli                                     | generation and gates; test helpers                | tools: never a runtime parent of a library                   |
 | Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](operation-transports.md)          |
 
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
@@ -211,7 +212,7 @@ leaves the library.
 | AC-07 | R-08        | The same names read in two different orders, parent first and child first, give the same objects                      |
 | AC-08 | R-09        | `reveal_type` names the real class, and an invented name fails Pyrefly                                                |
 | AC-09 | R-10        | Each part imported alone loads only the owners its source names                                                       |
-| AC-10 | R-11        | No `_config.py` or `_settings.py` defines `__getattr__`                                                               |
+| AC-10 | R-11        | No module defines `__getattr__` as a function to publish `settings` or `config`                                       |
 | AC-11 | all         | `make check` and `make tests` pass on the merged revision                                                             |
 
 ## Success metrics
@@ -252,7 +253,7 @@ One slice completes its cycle in every affected repository before the next start
 | 1     | The edge check in the generator; the inverted `u` of `flext-tap-oracle-oic` corrected          | R-02, R-03   | none                   |
 | 2     | Parts of `flext-core`, then of `flext-cli`, import only the owners they use                    | R-10         | slice 1                |
 | 3     | Facades of `flext-core`, then of `flext-cli`, divided until each letter fits the budget        | R-05 to R-09 | slice 2                |
-| 4     | The inherited hook, then its 60 readers                                                        | R-11         | the decision below     |
+| 4     | The inherited hook, then its 60 readers                                                        | R-11         | the import laws        |
 | 5     | Each row of "rebuilds today", from the lowest library up                                       | R-01, R-04   | slice 1                |
 | 6     | Retirement of what has no consumer                                                             | R-12         | the census of that day |
 
@@ -270,14 +271,12 @@ not reduce what it loads.
 
 ## Open decisions
 
-Accept one inherited hook for `settings` and `config` as an amendment of ADR-016.
-Each of the 60 copies becomes `__getattr__ = FlextApiConfig.lazy_global("config")`, with
-one owner of about 17 lines in `FlextSettings`. On a copy of `flext-core` and `flext-api`
-it returned the same instance as `fetch_global()`, 86 of 86 tests passed and Pyrefly had
-no error. AC-10 then reads: no module defines `__getattr__` as a function.
+None. The operator accepted the inherited hook on 2026-12-25, as an
+[amendment of ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md#amendment-2026-12-25-one-inherited-hook-publishes-the-singletons),
+which names its owner and holds the evidence.
 
 ## Approval
 
-| Stakeholder    | Decision | Date       |
-| -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-24 |
+| Stakeholder    | Decision                          | Date       |
+| -------------- | --------------------------------- | ---------- |
+| FLEXT operator | R-11 accepted; the others pending | 2026-12-25 |

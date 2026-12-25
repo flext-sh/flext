@@ -10,7 +10,9 @@
   - [Uniform connection seam](#uniform-connection-seam)
 - [Consequences](#consequences)
 - [Realized mechanism — Declarative tap (flext-tap-ldap pilot, 2026-07-17)](#realized-mechanism-declarative-tap-flext-tap-ldap-pilot-2026-07-17)
-- [Proposed amendment (2026-12-24): a target returns the position it loaded](#proposed-amendment-2026-12-24-a-target-returns-the-position-it-loaded)
+- [Amendment (2026-12-25): a target returns the position it loaded](#amendment-2026-12-25-a-target-returns-the-position-it-loaded)
+- [Amendment (2026-12-25): the base honors state and one declaration certifies a connector](#amendment-2026-12-25-the-base-honors-state-and-one-declaration-certifies-a-connector)
+- [Amendment (2026-12-25): the fetch request carries the saved position](#amendment-2026-12-25-the-fetch-request-carries-the-saved-position)
 - [Evidence](#evidence)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -325,15 +327,15 @@ flext-meltano `71ddd336`/`1ed51f5c`/`0eb11578`, flext-tap-ldap
 
 `6cf7a75`/`714abc3`/`38829ba`/`0a47dac`/`9d68444`/`e2f8887`/`ebb47f3`.
 
-## Proposed amendment (2026-12-24): a target returns the position it loaded
+## Amendment (2026-12-25): a target returns the position it loaded
 
-**Maturity: PROPOSED.** It binds nothing until the operator accepts it. Requirements and
-acceptance are R-10 and R-11 of the
+**Maturity: ACCEPTED** by the operator on 2026-12-25, and active in the base and in the
+locks of the five targets. Requirements and acceptance are R-10 and R-11 of the
 [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** Meltano saves the position that a target writes to standard output. The base
-`FlextMeltanoTargetServiceBase.handle_state` flushes the sinks and drops the message, so
-an incremental pipeline has no position to resume from, although each command exits 0.
+`FlextMeltanoTargetServiceBase.handle_state` flushed the sinks and dropped the message.
+An incremental pipeline had no position to resume from, although each command exited 0.
 
 **Decision.**
 
@@ -342,7 +344,12 @@ an incremental pipeline has no position to resume from, although each command ex
 2. A store that fails writes no later position and ends the command with a failure.
 3. Standard output carries positions only; logs go to standard error.
 4. A driver never reads, writes or logs state. The state handling of
-   `flext-target-oracle-wms` and `flext-target-oracle` leaves with their conversion.
+   `flext-target-oracle-wms` and `flext-target-oracle` is removed.
+5. The base passes the key properties of the stream to `sink_factory`, reads `--config`
+   and fails on what it cannot route: an unknown message, a record without its SCHEMA, or
+   a schema that changes in the run.
+6. A target without a store refuses every record. Its command exits 1 and returns no
+   position.
 
 **Options.**
 
@@ -352,7 +359,86 @@ an incremental pipeline has no position to resume from, although each command ex
 | Write the position before the flush                | A failed store would skip records in the next run                      |
 | State and data in one transaction ("exactly once") | Only some systems allow it; storing by key already makes repeats safe  |
 
-**Consequence.** Delivery is at least once, and it is documented as such.
+**Consequence.** Delivery is at least once, and it is documented as such. The same record
+can therefore arrive twice, so a destination with a key replaces the row of that key. A
+default that refuses the second delivery stops the pipeline for good: on a real Oracle the
+former `INSERT` default of `flext-target-oracle` did exactly that.
+
+**Order of adoption.** A target that hides an unstored record is only wrong today; with
+this base it would also move the position past that record, and no later run would send
+it. So a driver stores its records, or fails, before its lock takes the new base.
+`flext-target-ldif` and `flext-target-oracle-oic` did so on 2026-12-25: the first stores
+its records, the second refuses them, because it has no store.
+
+**Adoption.** A driver takes the base through its lock. `key_properties` is a required
+argument of the factory, so a driver that was not adapted stops with a `TypeError`; it
+cannot return a position for records that it did not store. Every target runs
+`FlextTestsSingerTargetContract` of `flext-tests`: a SCHEMA, a RECORD and a STATE go
+through the console, and exit 0 requires the record in the real destination.
+
+## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25. Rule 1 is active in
+`flext-meltano`. Rule 2 is active for `flext-tap-ldif` through
+`FlextMeltanoSingerTesting.tap_tests`; the declaration lives in `flext-meltano` because
+only that package imports `singer_sdk`. Requirements and acceptance are R-01 and R-04 of
+the [connector driver PRD](../../prd/data/connector-drivers.md).
+
+**Context.** The base ignored the saved position, so every incremental run sent all the
+records again. No test noticed it, because no connector runs the standard tests of the
+SDK and each package only tests its own parts.
+
+**Decision.**
+
+1. The declarative tap base honors state: it leaves out only the records that surely
+   precede the saved position. A driver declares its replication key and never reads or
+   writes state.
+2. Every tap and target runs the standard tests of `singer_sdk` through one shared
+   declaration, plus one incremental case: run, save the state, run again.
+
+**Options.**
+
+| Option                                          | Why it is rejected                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------- |
+| Compare every replication key, text included    | Text has no sure order; a wrong comparison loses a record        |
+| Each package calls the SDK tests by itself      | Ten copies of one configuration, and only the base may import it |
+| Keep the tests of each package as they are      | They passed while the repeated records were sent                 |
+
+**Consequence.** A record whose key has no sure order is sent again in each run; that is
+safe for a target that stores by key. A connector that fails a standard test is
+corrected at its owner.
+
+## Amendment (2026-12-25): the fetch request carries the saved position
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25; active in `flext-meltano` since
+[pull request 237](https://github.com/flext-sh/flext-meltano/pull/237). It completes the
+request of rule 4. Requirement and acceptance are R-06 and AC-05 of the
+[connector driver PRD](../../prd/data/connector-drivers.md).
+
+**Context.** The base knew the saved position and the driver did not, so a source that
+can filter still sent everything.
+
+**Decision.**
+
+1. `m.Meltano.FetchRequest` carries `start_value`: the saved position, itself included,
+   or `None` on a first run.
+2. A driver uses it when its source can filter, and leaves out only what surely precedes
+   it. The base still leaves older records out, so a driver that ignores the field is
+   correct and only slower.
+3. A driver never assumes a filter or an order that the source does not document.
+
+**First driver.** Oracle Integration documents no filter by date. It documents that
+integrations, connections, packages and lookups are listed by update time, without the
+direction. `flext-tap-oracle-oic` therefore ends the read only when a page itself proves
+newest first and is already older than the position; otherwise it reads all.
+
+**Options.**
+
+| Option                                          | Why it is rejected                                              |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| The driver reads the Singer state               | The base owns the state; five drivers would copy one rule       |
+| An undocumented `q` filter by date              | A service that ignores it, or changes it, loses records quietly |
+| Trust a newest-first order that is not promised | In the opposite order the first page would end the read         |
 
 ## Evidence
 

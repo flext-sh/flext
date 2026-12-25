@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owner:** FLEXT operator
-- **Decision date:** pending
+- **Decision date:** pending; the answered questions are dated below
 - **Target phase:** MVP is P-01 to P-07; P-08 and P-09 follow
 - **Domain:** platform
 - **Owning documents this PRD uses and does not repeat:**
@@ -56,39 +56,27 @@ the consumer reaches that capability. Today each library decides alone what its 
 publishes, and a stateful service (a client, a detector) often exists only in a
 subpackage.
 
-When the import rule tightens, the consumer has no route. Election of the published
-route ([flext-infra `normalization.py:776-858`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_import_law/normalization.py#L776-L858),
-`flext-qq72t`) accepts, for an outside package, the root with the same name, the root
-facade whose MRO composes the class, or the nearest public package that publishes the
-same object. Without any of them, `make gen` stops with `forbidden imports have no lazy
-package route`
-([`normalization.py:401`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_import_law/normalization.py#L401)),
-without saying who must publish what.
+When the import rule tightens, such a consumer has no route. Election of the published
+route
+([flext-infra `normalization.py`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_import_law/normalization.py),
+`flext-qq72t`) accepts, for an outside package, the root with the same name or the root
+facade whose MRO composes the class. Anything else is a publication that the owner still
+owes.
 
 Anchor case, reported by a consumer's integration session on 2026-12-24 (the failure
-was not reproduced at this revision; the HTTP half was closed the same day by P-05, in
-[flext-api #271](https://github.com/flext-sh/flext-api/pull/271)): a consumer imports
+was not reproduced at that revision): a consumer imported
 `flext_api.services.FlextApiClient` in three modules,
 `flext_api.services.FlextApiAsyncClient` in one, and
-`flext_infra.workspace.FlextInfraWorkspaceDetector` in the tests. Reading the code:
+`flext_infra.workspace.FlextInfraWorkspaceDetector` in the tests. None of the three names
+had a route at its root:
 
-- at the revision read, the `flext_api` root published neither of the two clients; they
-  existed only in
-  [`flext_api.services`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/__init__.py);
-- the `FlextApi` facade covers synchronous HTTP, and one module of the same consumer
-  already uses it;
-- the asynchronous client cannot enter the facade's MRO: the synchronous and
+- the asynchronous client cannot enter the facade's MRO, because the synchronous and
   asynchronous parts define the same `request` method
-  ([`request.py:26`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/request.py#L26),
-  [`async_request.py:28`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/async_request.py#L28));
-- the workspace detector is a service of the `workspace` subpackage and the
-  `flext_infra` root does not publish it; the `FlextInfra` facade imports it from that
-  subpackage
-  ([flext-infra `api.py`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/api.py)).
-
-The same consumer declares its own HTTP protocol that mirrors the `flext-api` client
-pair. At the revision read, the root offered no contract; flext-api #271 added
-`p.Api.AsyncRequester` beside `p.Api.Requester`.
+  ([`request.py`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/request.py),
+  [`async_request.py`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/async_request.py));
+- the workspace detector was a service of the `workspace` subpackage;
+- the same consumer declared its own HTTP protocol that mirrored the `flext-api` client
+  pair, because the root offered no contract.
 
 ## Goals
 
@@ -169,23 +157,24 @@ flowchart TD
     I[import from another package] --> R{does the root publish the same object?}
     R -- yes --> A[root route: the codemod rewrites]
     R -- no --> F{does a root facade have the class in its MRO?}
-    F -- yes --> B[report: use the facade]
-    F -- no --> N{does a nearest public package publish the same object?}
-    N -- yes --> C[accepted today by ADR-028 D10; question 2]
-    N -- no --> X[failure with owner, name and P-02 forms]
+    F -- yes --> B[the codemod reads the class through the facade]
+    F -- no --> O{does the reader's own project own the package?}
+    O -- yes --> C[nearest public package that publishes the same object]
+    O -- no --> X[failure with owner, name and P-02 forms]
 ```
 
-Rewriting a class use to a facade changes semantics and is not done by the codemod: it
-becomes a report item for the owner or the consumer.
+The facade inherits the class, so reading the class through the facade keeps the
+behavior. A subpackage of another project is never a route (ADR-028, Decision 10,
+item 1).
 
 ### Applying it to the anchor case
 
 | Capability        | Owner         | Form                                   | State at the tip                         |
 | ----------------- | ------------- | -------------------------------------- | ---------------------------------------- |
 | Synchronous HTTP  | `flext-api`   | (a) `FlextApi`                         | exists; the consumer migrates            |
-| Asynchronous HTTP | `flext-api`   | (b) and (c)                            | exists since flext-api #271; question 1  |
+| Asynchronous HTTP | `flext-api`   | (b) and (c)                            | exists since flext-api #271              |
 | HTTP contract     | `flext-api`   | (c) `p.Api.Requester`                  | exists since flext-api #265 (`3db9c909`) |
-| Workspace reading | `flext-infra` | (a) in `u.Infra`, if it is a pure read | does not exist; question 3               |
+| Workspace reading | `flext-infra` | (a) in `u.Infra`                       | exists; read of files and Git, no state  |
 
 ## Migration and rollout
 
@@ -196,7 +185,7 @@ integrated into `0.12.0-dev` and proven on the real command before the next
 | Phase | Library       | Delivery                                                                  | Depends on                                            |
 | ----- | ------------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
 | 1     | `flext-infra` | P-04, P-06 and P-07 in its own facade; synthetic route fixtures           | -                                                     |
-| 2     | `flext-api`   | P-05 through the form chosen in question 1                                | decision 1                                            |
+| 2     | `flext-api`   | P-05, delivered by flext-api #271                                         | -                                                     |
 | 3     | `flext-infra` | P-03: rewrite to the root                                                 | phases 1 and 2; slice 3 of the hierarchical reuse PRD |
 | 4     | consumers     | `make upg`; `make mod`; local protocol deleted (P-08); one service per PR | phase 3                                               |
 
@@ -217,14 +206,14 @@ integrated into `0.12.0-dev` and proven on the real command before the next
 | Metric                                                 | Today                             | Target | How to measure        | Review         |
 | ------------------------------------------------------ | --------------------------------- | -----: | --------------------- | -------------- |
 | `flext_*` subpackage imports in consumer A             | 4 imports, 5 names, on 2026-12-24 |      0 | codemod in check mode | end of phase 4 |
-| Class accesses through a module object in `FlextInfra` | 0; 10 when first read             |      0 | search in `api.py`    | end of phase 1 |
+| Class accesses through a module object in `FlextInfra` | 0 (`workspace.` and `check.`)     |      0 | search in `api.py`    | end of phase 1 |
 
 ## Risks
 
 | Risk                                                                            | Response                                                                                          |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | The exact `make gen` failure of the anchor case was not reproduced here         | The AC-03 fixture reproduces the class of the case; the integration session attaches the real log |
-| Reading the code, `flext_api.services` is a public package and could be elected | P-01 still requires the root; the "nearest" branch is left to question 2                          |
+| A library whose root is incomplete stops its consumers                          | The failure names owner, name and form; the owner publishes first, the consumer upgrades after    |
 | Switching imports before the new loading makes opening heavier                  | Phase 3 depends on slice 3 of the hierarchical reuse PRD                                          |
 | Consumers pin different `flext-infra` revisions                                 | Fixes arrive only through `make upg`; phase 4 starts with it                                      |
 
@@ -242,22 +231,23 @@ the evidence, the evidence wins.
 | `flext-infra` size              | 212,730 and 293,464 lines              | 258,879 non-empty Python lines in `src`, revision `59d3b6e4d5`                                   | Different methods; each census cites its own |
 | Copied code                     | "Almost none" and "60 copies"          | Textual copies are rare; the repetition is of capability and of the `settings` and `config` hook | Both hold, at different granularities        |
 | Lazy form                       | "Only the ADR-018 engine"              | The operator retired the engine on 2026-12-24                                                    | Package map with cache (ADR-018)             |
-| `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the governance catalog                                 | Fix whoever cites it (question 4)            |
+| `UNIVERSAL_CORE.md`             | Cited as owner of the P0 set           | The file exists neither in `flext` nor in the governance catalog                                 | Fix whoever cites it (question 1)            |
 
 ## Open questions for the operator
 
-1. **Asynchronous HTTP at the root.** Delivered: both forms, in
-   [flext-api #271](https://github.com/flext-sh/flext-api/pull/271). The port lets the
-   consumer delete its local protocol and the class is its factory. The operator did not
-   answer this question by name; R-13 of the [outbound HTTP PRD](outbound-http.md),
-   which the operator approved, covers only the port.
-2. **"Nearest public package" branch.** Does it stay accepted as a consumer route from
-   outside the owning package (current text of ADR-028, Decision 10, item 1), or does it
-   become diagnosis only? The answer changes ADR-028; this PRD does not change it alone.
-3. **Workspace reading.** In `u.Infra` (pure read of files and Git) or as an operation
-   of the `FlextInfra` facade?
-4. **Dead reference.** Do projections that cite `UNIVERSAL_CORE.md` start pointing to
+1. **Dead reference.** Do projections that cite `UNIVERSAL_CORE.md` start pointing to
    the global law?
+
+Answered:
+
+- **Asynchronous HTTP at the root.** Both forms were delivered in
+  [flext-api #271](https://github.com/flext-sh/flext-api/pull/271): the port lets the
+  consumer delete its local protocol and the class is its factory. The operator did not
+  answer this question by name; R-13 of the [outbound HTTP PRD](outbound-http.md) covers
+  only the port.
+- **"Nearest public package" branch.** Diagnosis only for a reader outside the owning
+  project (operator, 2026-12-25).
+- **Workspace reading.** In `u.Infra` (operator, 2026-12-25).
 
 ## References
 

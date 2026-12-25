@@ -345,12 +345,18 @@ selected managed output. Handwritten changes are adoption inputs with explicit o
 not permission to overwrite authored regions because a render differs. Every consumed
 source identity and destination preimage is authenticated before publication.
 
-Git repositories and local Git operations are owned by `flext-infra`; GitHub and the CRG
-runtime are owned by ai-hub. FLEXT may consume public ai-hub commands, hooks, MCP
-routes, or `ai-hub-*` daemons as optional discovery enrichment. It never imports ai-hub
-or CRG as a library. Absence of that optional host runtime does not fail the
-deterministic local cutover; if an available integration is selected, its first error
-propagates without normalization.
+Git repositories and local Git operations are owned by `flext-infra`. **Amended on
+2026-12-25 by the operator:** the Git operations that a program calls at run time move to
+`flext-cli`, because no program imports `flext-infra` at run time; receipts and attestation
+stay in `flext-infra`
+([PRD, decision 4](../../prd/infra/infra-least-code.md#open-decisions)). Until that move
+lands, the present code stays the only owner.
+
+GitHub and the CRG runtime are owned by ai-hub. FLEXT may consume public ai-hub commands,
+hooks, MCP routes, or `ai-hub-*` daemons as optional discovery enrichment. It never
+imports ai-hub or CRG as a library. Absence of that optional host runtime does not
+fail the deterministic local cutover; if an available integration is selected, its first
+error propagates without normalization.
 
 ### 4. Three ordered phases (same strategy as ADR-007/008/009)
 

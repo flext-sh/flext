@@ -7,12 +7,15 @@
   - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
   - [Performance and SSOT debt](#performance-and-ssot-debt)
 - [Decision](#decision)
+- [Amendment (2026-12-25): a public reload of the settings](#amendment-2026-12-25-a-public-reload-of-the-settings)
+- [Amendment (2026-12-25): one inherited hook publishes the singletons](#amendment-2026-12-25-one-inherited-hook-publishes-the-singletons)
 - [Consequences](#consequences)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED (2026-09-15) — accepted for planning
+- **Status:** PROPOSED (2026-09-15) — accepted for planning; the two amendments of
+  2026-12-25, on the public reload and on the inherited hook, are **ACCEPTED**
 - **Date:** 2026-09-15
 
 ## Status
@@ -112,8 +115,7 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    duplicates. *(Amendment 2026-12-22: the formats, the section derivation and the
    error provenance of the configuration source belong to
    [ADR-005](005-config-settings-constants-templates-schemas-ssot.md#domain-boundaries-and-value-flow-amended-2026-10-28).
-   They do not change the lifecycle described here, and the interpretation in item 6
-   remains pending operator confirmation.)*
+   They do not change the lifecycle described here.)*
 
 6. **Single declared axiom (operator decision D1, 2026-12-09; epic `flext-v4rtx`).**
    `FlextSettings.fetch_global` and `FlextConfig.fetch_global` are the one declared
@@ -130,7 +132,7 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    singleton, `ClassVar`-held, `ContextVar`-held, auto-discovery or name-keyed
    lookup).
 
-   **Per-package subclasses (interpretation pending operator confirmation).**
+   **Per-package subclasses (confirmed by the operator on 2026-12-25).**
    Member packages declare their own settings and config classes by inheriting
    `FlextSettings`/`FlextConfig` (for example
    `FlextOracleWmsSettings(FlextSettings)`; see
@@ -139,9 +141,75 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    This ADR reads the axiom as the inherited `fetch_global` mechanism: one
    instance per settings or config class, held by the base-class classmethod,
    with no hand-rolled singleton,
-   `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
-   the operator; until it is, no rule or code may depend on it beyond what the
-   inherited mechanism already does today.
+   `_instance` or `__new__` in any subclass. So each package
+   has one `settings` and one `config`.
+
+## Amendment (2026-12-25): a public reload of the settings
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25; active in `flext-core` since
+[pull request 947](https://github.com/flext-sh/flext-core/pull/947). The rest of this
+record stays proposed. Requirements and acceptance are R-01 to R-05 of the
+[runtime capabilities PRD](../../prd/platform/runtime-capabilities.md).
+
+**Context.** A running process had no supported way to read its settings again. Only the
+test helper `reset_for_testing` did it, and it raised.
+
+**Decision.**
+
+1. `FlextSettings.reload_global()` joins the lifecycle methods of item 1. It reads every
+   source into the published instance and returns `r[Self]`.
+2. A reload is valid as a whole or changes nothing. The failure names the field, never
+   its value.
+3. A field that needs a new process is declared with the native `Field(frozen=True)`. A
+   reload that would change it fails and names it. `reset_for_testing` stands for a new
+   process, so it may change one.
+4. Only the composition root decides when to reload. A library never calls it and never
+   installs a signal handler, and the method is not in the `p.Settings` port. A service
+   works on one `clone()`.
+5. `FlextConfig` gains no reload: business rules change with a release.
+
+**Options.**
+
+| Option                                         | Why it is rejected                                             |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| A second loader or a watcher of files          | The loading, the validation and the publication already exist  |
+| `reset_for_testing` in production              | It raises, and it ignores the fields that need a new process   |
+| A list of the fixed fields beside the model    | The declaration of the field already has a native flag for it  |
+
+## Amendment (2026-12-25): one inherited hook publishes the singletons
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25; not implemented. Requirement R-11
+of the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md) has its
+acceptance and its delivery slice.
+
+**Context.** Item 6 asks for lazy `settings` and `config` entries. Each package wrote the
+module function that serves them, so the same function exists 60 times.
+
+**Decision.**
+
+1. One classmethod, `lazy_global(public_name)`, returns the module `__getattr__`. It
+   answers the declared name with `fetch_global()` and raises `AttributeError` for any
+   other.
+2. A layer-zero base that `FlextSettings` and `FlextConfig` both inherit declares it. The
+   two classes stay siblings. `FlextSettings` cannot own it: only five of the 31 config
+   classes inherit from it.
+3. Each `_settings.py` and `_config.py` keeps one line, for example
+   `__getattr__ = FlextApiConfig.lazy_global("config")`. No module defines the function.
+4. The base holds no instance and adds no lifecycle. `fetch_global` stays the one axiom
+   of item 6.
+
+**Evidence.** On copies of the tips of `flext-core`, `flext-cli` and `flext-api` of
+2026-12-25, the six entries returned the instance of `fetch_global()` and refused an
+invented name. In `flext-core` the 194 tests of settings and config passed, and Pyrefly
+reported no error in the three modules once both `fetch_global` methods had `@override`.
+
+**Options.**
+
+| Option                              | Why it is rejected                                               |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| The hook in `FlextSettings` only    | 26 config classes do not inherit it                              |
+| The hook in each of the two classes | Two owners of one rule                                           |
+| Generate the 60 functions           | The copies stay; the generator would only hide them              |
 
 ## Consequences
 

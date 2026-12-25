@@ -10,7 +10,7 @@
 
 <!-- TOC END -->
 
-<!-- Revision 2026-12-12.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 The single versioned FLEXT plan. It absorbs the old FLEXT plans, handoffs and roadmap
 prose; [docs/roadmap/index.md](roadmap/index.md) now points here. Beads is the execution
@@ -59,12 +59,14 @@ Priorities below are the plan's proposal; the tracker applies them.
 
 ## Current execution order
 
-1. Finish, review, save, PR and merge this plan (`flext-xc2n6.1`).
-2. Land the in-flight P0 hotfix: `flext-rgvon` after `flext-0eqr6`.
-3. Fix the P0 toolchain bootstrap (`flext-zb2bm`) before the next relock.
-4. Align the tracker (epics labeled `plano`, parent links, types and priorities) once
+The accepted requirements of 2026-12-24 and 2026-12-25 follow the
+[program plan](plans/2026-12-25-program-completion.md): one order over their plans,
+and one prompt that starts any agent. Beside it:
+
+1. Fix the P0 toolchain bootstrap (`flext-zb2bm`) before the next relock.
+2. Align the tracker (epics labeled `plano`, parent links, types and priorities) once
    the host runner's WIP verbs are installed; blocked.
-5. Sweep the workspace lanes, preserve, annotate and retire them.
-6. Drain the member lanes that own open beads.
-7. External entries stay with their owner sessions; align the external notes, Drive,
+3. Sweep the workspace lanes, preserve, annotate and retire them.
+4. Drain the member lanes that own open beads.
+5. External entries stay with their owner sessions; align the external notes, Drive,
    Jira and Gmail when those sources are available.

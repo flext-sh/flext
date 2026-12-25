@@ -138,12 +138,14 @@ busy all day.
    Configuration load refuses any declaration where
    `(capacity + interactive.capacity) × make.admission.max_processes` exceeds
    `execution_budget.max_parallel`. Capacity is never raised to buy latency.
-9. **Load and host pressure.** A queued verb above the load limit does not
-   refuse: it waits in the queue, measures the load, polls with a message naming
-   the load, the limit and the holders, and proceeds when the load drops or the
-   batch start rule below applies. The load is read directly from the kernel. The limit
-   is `load_per_cpu_ceiling`, 2.0 per host CPU. Light work continues while a
-   heavy verb waits.
+9. **Kernel and host pressure.** A queued verb above a pressure ceiling does not
+   refuse: it waits in the queue, measures the pressure, polls with a message naming
+   the resource, its ceiling and the holders, and proceeds when the pressure drops or the
+   batch start rule below applies. The measure is the kernel's own `some avg10`: the
+   percentage of the last ten seconds in which a task waited for a CPU or for disk. The
+   ceilings are `cpu_pressure_ceiling` (40) and `io_pressure_ceiling` (30). A missing or
+   malformed kernel file fails loud and is never taken for an idle host. Light work
+   continues while a heavy verb waits.
    - The pressure level is produced by the host-budget owner, not measured again
      by `flext-infra`. That owner publishes an atomic JSON snapshot
      `{"level", "observed_at", "valid_seconds"}` at the path declared in
@@ -156,19 +158,19 @@ busy all day.
      host-budget owner's critical-pressure spawn block applies before the queue is
      reached.
    - The first batch ticket, once it has waited `overdue_seconds` (900 s), starts
-     between two commits even above the load limit and under high pressure. While a run
+     between two commits even above a ceiling and under high pressure. While a run
      holds a slot it reserves the next gap, and the commit after that one waits for
      it. It reserves only in every other `overdue_seconds` period, so commits are
-     never held for good. Critical pressure still holds it, and so does a load
-     above the limit without a current snapshot.
-   - Above the load limit, the first eligible batch ticket can start if no batch run
+     never held for good. Critical pressure still holds it, and so does a resource
+     above its ceiling without a current snapshot.
+   - Above a ceiling, the first eligible batch ticket can start if no batch run
      is admitted and the snapshot reports `normal` with an age between zero and
      `valid_seconds`, inclusive. A commit-hook run does not hold it. An absent,
      expired or future reading cannot authorize this start. Under the queue lock,
      the first grant creates a holder before the next decision. FIFO order, class
      capacity and workspace conflicts still apply.
-10. **The projected commit hook does not wait for host load.** Gates run by the
-    pre-commit hook that `flext-infra` projects are exempt from the load limit and
+10. **The projected commit hook does not wait for a hot host.** Gates run by the
+    pre-commit hook that `flext-infra` projects are exempt from the pressure ceilings and
     the pressure snapshot. Queue capacity and holders still apply to them. Batch
     and full-form verbs keep the wait. Operator decision of 2026-12-12: "pode
     liberar do pre-commit projetado por flext-infra". Overload is never the
@@ -177,7 +179,7 @@ busy all day.
     `GITHUB_ACTIONS=true`) is a dedicated host and is not admitted by the Make
     prelude. It has no host-budget owner: without an explicit
     `FLEXT_GATE_ADMISSION_PRESSURE_FILE` the admission does not consult the
-    snapshot there and logs nothing. The load limit still applies to its admitted
+    snapshot there and logs nothing. The ceilings still apply to its admitted
     routes. An explicitly declared snapshot is read on any host.
 
 ### Which runs queue
@@ -374,23 +376,24 @@ table.
 
 ## History
 
-| Date       | Change                                                                                                                               | Section           | Authority                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------- | ---------------------------- |
-| 2026-11-12 | Host-wide queue created                                                                                                              | Decision 1–6      | 2026-11-12, flext #590       |
-| 2026-11-13 | Repeat limit, fail early, run limits of every verb                                                                                   | Decision 14–16    | 2026-11-13, flext #595, #601 |
-| 2026-11-27 | `make gen`, `fix` and `fmt` retired (ADR-037; `gen` public again 2026-12-22)                                                         | Decision 14, 18   | flext #750                   |
-| 2026-11-29 | Full public check is `make check-full`                                                                                               | Decision 14       | —                            |
-| 2026-12-08 | Transient scope wrapper and `MemoryMax`/`CPUQuota` retired                                                                           | Decision 16       | 2026-12-09, flext #810       |
-| 2026-12-10 | Wait in a queue, never refuse; ceiling per CPU replaces the load-average limit; idle start under normal pressure                     | Decision 9        | —                            |
-| 2026-12-10 | Blocked head skipped; duplicate enqueue refused                                                                                      | Decision 3        | 2026-12-10, flext #837       |
-| 2026-12-11 | Budget enforced by the owner; lock-free handlers; interactive class                                                                  | Decision 4, 7, 17 | 2026-12-11, flext #828       |
-| 2026-12-12 | Documentation-only skip                                                                                                              | Decision 13       | —                            |
-| 2026-12-12 | Commit hook skips the load wait                                                                                                      | Decision 10       | 2026-12-12, flext #899       |
-| 2026-12-12 | Light test runs never wait                                                                                                           | Decision 12       | 2026-12-12, flext #847, #921 |
-| 2026-12-12 | CI runner reads no snapshot                                                                                                          | Decision 11       | 2026-12-12, flext #849       |
-| 2026-12-18 | No wait deadline; admission wait keys removed; one ticket per lane whatever the gate (the refusal of 2026-12-10 named the same gate) | Decision 2, 3, 5  | —                            |
-| 2026-12-20 | One CPU per admitted run (two CPUs proposed 2026-12-17, not adopted)                                                                 | Decision 16       | 2026-12-20, flext #946       |
-| —          | Local commands through the command runner                                                                                            | Decision 19       | flext #876                   |
-| 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                            |
-| 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33   |
-| 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34   |
+| Date       | Change                                                                                                                               | Section           | Authority                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------- | -------------------------------- |
+| 2026-11-12 | Host-wide queue created                                                                                                              | Decision 1–6      | 2026-11-12, flext #590           |
+| 2026-11-13 | Repeat limit, fail early, run limits of every verb                                                                                   | Decision 14–16    | 2026-11-13, flext #595, #601     |
+| 2026-11-27 | `make gen`, `fix` and `fmt` retired (ADR-037; `gen` public again 2026-12-22)                                                         | Decision 14, 18   | flext #750                       |
+| 2026-11-29 | Full public check is `make check-full`                                                                                               | Decision 14       | —                                |
+| 2026-12-08 | Transient scope wrapper and `MemoryMax`/`CPUQuota` retired                                                                           | Decision 16       | 2026-12-09, flext #810           |
+| 2026-12-10 | Wait in a queue, never refuse; ceiling per CPU replaces the load-average limit; idle start under normal pressure                     | Decision 9        | —                                |
+| 2026-12-10 | Blocked head skipped; duplicate enqueue refused                                                                                      | Decision 3        | 2026-12-10, flext #837           |
+| 2026-12-11 | Budget enforced by the owner; lock-free handlers; interactive class                                                                  | Decision 4, 7, 17 | 2026-12-11, flext #828           |
+| 2026-12-12 | Documentation-only skip                                                                                                              | Decision 13       | —                                |
+| 2026-12-12 | Commit hook skips the load wait                                                                                                      | Decision 10       | 2026-12-12, flext #899           |
+| 2026-12-12 | Light test runs never wait                                                                                                           | Decision 12       | 2026-12-12, flext #847, #921     |
+| 2026-12-12 | CI runner reads no snapshot                                                                                                          | Decision 11       | 2026-12-12, flext #849           |
+| 2026-12-18 | No wait deadline; admission wait keys removed; one ticket per lane whatever the gate (the refusal of 2026-12-10 named the same gate) | Decision 2, 3, 5  | —                                |
+| 2026-12-20 | One CPU per admitted run (two CPUs proposed 2026-12-17, not adopted)                                                                 | Decision 16       | 2026-12-20, flext #946           |
+| —          | Local commands through the command runner                                                                                            | Decision 19       | flext #876                       |
+| 2026-12-24 | Rewritten to the current rule; item numbers 1–5 kept                                                                                 | all               | —                                |
+| 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33       |
+| 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34       |
+| 2026-12-25 | Kernel pressure for CPU and disk replaces the load per CPU                                                                           | Decision 9        | flext-giyik.1, flext-infra #3560 |

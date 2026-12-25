@@ -57,7 +57,7 @@ from flext_auth import FlextAuth
 password = secrets.token_urlsafe()
 username = uuid4().hex
 
-auth = FlextAuth.quick_start(create_admin_user=False)
+auth = FlextAuth()
 
 created = auth.register_user(
     username=username,
@@ -71,7 +71,7 @@ print(created.unique_id, session.unique_id)
 
 The sample creates a fresh in-memory identity with a generated credential; it
 does not install a reusable password or print a token. Failures propagate from
-`unwrap()`. `FlextAuth.quick_start()` builds the facade with the built-in provider set.
+`unwrap()`. `FlextAuth()` builds the facade with the built-in provider set.
 The package-level `auth` instance is composed when it is first read. Providers
 implement the provider mixin/protocol and are registered through `FlextAuthRegistry`.
 

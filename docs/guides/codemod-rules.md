@@ -1,6 +1,6 @@
 # Codemod Rules
 
-<!-- Revision 2026-12-24.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.2; supersedes 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -9,11 +9,14 @@
   - [Production usage and method visibility](#production-usage-and-method-visibility)
   - [Derivation caches](#derivation-caches)
 - [Authored rules](#authored-rules)
+  - [Rope operations and their limits](#rope-operations-and-their-limits)
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
   - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
   - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
   - [One domain layout: private parts behind one facade](#one-domain-layout-private-parts-behind-one-facade)
   - [One rule per law](#one-rule-per-law)
+  - [Test rules run as one group](#test-rules-run-as-one-group)
+  - [One law is one row](#one-law-is-one-row)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -67,10 +70,10 @@ family imports remain forbidden. Family declarations composing upstream same-let
 facades follow ADR-028 Decision 10; they are not layer-zero self-imports.
 Generation and codemod agreement require runtime validation after source changes.
 
-| Layer                     | Python rules (Rope)                                                 | Text rules                                              |
-| ------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| Universal (every project) | `flext-infra/src/flext_infra/config/rules/rope/contracts.yaml`      | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
-| Project overlay           | `<repo>/config/rules/rope/contracts.yaml`, only its own symbols     | `<repo>/config/rules/mod/sed.yaml`                      |
+| Layer                     | Python rules (Rope)                                             | Text rules                                              |
+| ------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| Universal (every project) | `flext-infra/src/flext_infra/config/rules/rope/contracts.yaml`  | `flext-infra/src/flext_infra/config/rules/mod/sed.yaml` |
+| Project overlay           | `<repo>/config/rules/rope/contracts.yaml`, only its own symbols | `<repo>/config/rules/mod/sed.yaml`                      |
 
 The ast-grep catalog and its runtime were retired on 2026-12-20. A rule id written in
 this guide in the past tense belongs to that catalog; which of its laws are covered today
@@ -81,7 +84,7 @@ Packaged rules compose first, then the project overlay; a duplicate id fails lou
 rule may name the projects it targets in `distributions`; an empty list means every
 project (`codemod/text_gates.py`, `_selected_rules`). Put a rule at the highest layer
 where its law holds, and first check whether a native tool already holds it
-([ADR-042](../architecture/adr/042-least-code-owner-ladder.md), proposed).
+([ADR-042](../architecture/adr/042-least-code-owner-ladder.md)).
 
 ## Make verbs
 
@@ -98,11 +101,11 @@ require their own evidence before migration.
 Common verbs are declared in
 `flext-infra/src/flext_infra/config/codegen.yaml` (`make.verbs`).
 
-| Surface      | Effect                                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `make mod`   | Apply the semantic, callback and text owners declared in `config/infra.yaml` to a proven fixed point.               |
-| `make check` | Converge locally before verification; CI verifies only. Preserve original native findings.                          |
-| `make tests` | Exercise the public transformation and consumer contracts through the persistent incremental test owner.            |
+| Surface      | Effect                                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| `make mod`   | Apply the semantic, callback and text owners declared in `config/infra.yaml` to a proven fixed point.    |
+| `make check` | Converge locally before verification; CI verifies only. Preserve original native findings.               |
+| `make tests` | Exercise the public transformation and consumer contracts through the persistent incremental test owner. |
 
 The owners of a run, and their order, are the `owners` list of
 `flext-infra/config/infra.yaml` and `flext-infra/src/flext_infra/config/infra.yaml`. They
@@ -139,6 +142,14 @@ production use. The callback removes an obsolete test only when it can isolate
 the operation under test. It checks local renames against Rope's changes and
 prunes imports that lose their final consumer.
 
+A method becomes private when only its own class calls it, through `self`, `cls`
+or the name of the class. A method that a test also reads stays public, because a
+test must not read a private member. The run lists each one as `public only for
+tests`, and its author moves the test to the public behavior.
+
+Tracked Python files that the scan leaves out, such as a legacy package, count as
+callers. The callback never rewrites them.
+
 Each planning pass reports removals, privatizations, preserved declarations,
 unresolved locations and elapsed seconds. An unresolved location blocks its
 unsafe edit. Zero changes on the verification pass proves convergence for
@@ -148,6 +159,17 @@ affected public entry points before publishing.
 Known gaps (measured 2026-12-24): the callback does not collect classes nested in a
 facade part, skips generated modules, and keeps a name that any hyphenated string
 spells. Zero removals is therefore not proof that no unused code exists.
+
+Known gap (measured 2026-12-25): untracked files, scripts without a `.py` suffix,
+YAML, notebooks and templates do not count as callers. Search the repository for
+a name with `git grep -w` before you accept its removal.
+
+Known defect (measured 2026-12-25 on `flext-infra` `efa1f99a1b`; the tip has the same
+guard): the new private name is compared only with the names of the class itself. When a
+subclass already has `_compute`, the rename of `compute` in the base makes the subclass
+override it, and the program changes its result without an error. Until delivery 3d of
+the [plan](../plans/2026-12-25-retired-law-batches.md#deliveries) lands, search the
+subclasses, also in the consumer roots, before you accept a privatization.
 
 ### Derivation caches
 
@@ -173,10 +195,10 @@ lookup authenticates the inputs again before serving:
 Any difference, or an unreadable or invalid entry, is a miss that recomputes and
 replaces the entry. A projection hit replays the warnings the projection recorded.
 
-| Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                                |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Workspace snapshot owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/workspace_snapshot.py)                |
-| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | `contracts.yaml` is the single rule owner; its arguments bind native Rope identities.                                                               |
+| Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Workspace snapshot owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/workspace_snapshot.py) |
+| [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | `contracts.yaml` is the single rule owner; its arguments bind native Rope identities.                                                |
 
 ## Authored rules
 
@@ -197,6 +219,37 @@ Test assertions follow the
 [workspace assertion standard](using-flext-tests.md#workspace-assertion-standard). A
 rewrite keeps Python's evaluation and scope semantics; it does not merely remove the
 `assert` token.
+
+### Rope operations and their limits
+
+Prefer the native operation, and know what it does not do. These facts were run on the
+locked fork (`1.15.2+dc.14`) on 2026-12-25:
+
+- **Search by name, not by rule.** One `SimilarFinder` pass of `${f}(${a})` over
+  `flext-infra` takes 14 s. With the project parsed, one `occurrences.create_finder`
+  search takes 0.7 to 6.8 s. Rules that share a name share one search, a search reads
+  only the files whose text has the name, and a group of rules runs in one callback.
+- **An unresolved name is "not proven".** `evaluate.eval_node` returns nothing for it.
+  Report it; never treat it as admitted, and never fall back to the spelling.
+- **`ImportOrganizer.expand_star_imports` is forbidden on a package with lazy exports.**
+  Rope cannot see the published names, so it deletes the import and leaves its uses.
+- **`Rename` and `MoveModule` do not edit `_LAZY_IMPORTS`.** The map holds text. The new
+  initializers join the same staged candidate.
+- **`Rename` updates a literal `__all__`; `MoveGlobal` does not.** After a move the old
+  module still lists the name and the new one does not. `import *` from the old module
+  then fails. The move row corrects both lists in the same staged candidate.
+- **`MoveGlobal` loses an import that only type checking reads.** A function that moves
+  with `x: T`, where `T` comes from an `if TYPE_CHECKING:` block, arrives without that
+  import, and Pyrefly reports the unknown name. The move row carries the import to the
+  same block of the destination.
+- **`MoveGlobal` rewrites a consumer to the module form.** `from pkg.a import Foo` becomes
+  `import pkg.b` with `pkg.b.Foo`. The import phase must run after it, in the same cycle,
+  to give the published route.
+- **`Restructure` leaves the import that it made unused.** A pattern bound by `name=`
+  follows aliases and skips a homonym, but the old import stays: the row prunes it.
+- **`ModuleImports` reads the module header.** An import inside a function comes from
+  the scope of that function.
+- **No operation turns forwarding into inheritance.**
 
 ### Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)
 
@@ -351,19 +404,19 @@ no rule can express
 The law sets below are tracked under bead `flext-brr3y`; their rule ids are those of the
 retired catalog and name the laws to restore:
 
-| Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| T0 law selector                   | selection of one law by its `enforce` id; not built, `RULES` selects by rule id                                                                                                          | `flext-brr3y.4`  |
-| TH1 protocol construction         | `ban-protocol-constructor`                                                                                                                                                               | `flext-brr3y.5`  |
-| TH2 letter binding, import header | the authored letter-binding rule (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions | `flext-brr3y.6`  |
-| TH3 protocol projection           | model-to-protocol generator; holder composition; duplicate retirement                                                                                                                    | `flext-brr3y.7`  |
-| TH4 Pydantic ConfigDict           | `config-dict-type-from-typings`, `rewire-relaxed-*`                                                                                                                                      | `flext-brr3y.8`  |
-| TH5 deep import                   | `rewire-deep-import-to-package`, `ban-consumer-submodule-import`, `ban-test-deep-module-import`                                                                                          | `flext-brr3y.9`  |
-| TH6 private import                | `ban-private-import`, `ban-own-family-internal-import`, `ban-test-own-private-import`                                                                                                    | `flext-brr3y.10` |
-| TH7 pytest to tests facade        | `rewire-pytest-*`, `rewire-test-monkeypatch-*`, `rewire-test-assert-*`                                                                                                                   | `flext-brr3y.11` |
-| TH8 family placement              | `namespace-law`, `namespace-structure`, layer and placement bans, `relocate-facade-*`                                                                                                    | `flext-brr3y.12` |
-| TH9 `m.` in type positions        | `rewire-model-protocol-field-to-port`, `ban-model-typing-in-protocol-projection`                                                                                                         | `flext-brr3y.13` |
-| TH10 exceptions to axioms         | exemption and ignore owners                                                                                                                                                              | `flext-brr3y.14` |
+| Theme                               | Rules (unified into one law)                                                                                                                                                             | Bead             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| T0 law selector                     | selection of one law by its `enforce` id; not built, `RULES` selects by rule id                                                                                                          | `flext-brr3y.4`  |
+| TH1 protocol construction           | `ban-protocol-constructor`                                                                                                                                                               | `flext-brr3y.5`  |
+| TH2 letter binding, import header   | the authored letter-binding rule (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions | `flext-brr3y.6`  |
+| TH3 protocol projection             | model-to-protocol generator; holder composition; duplicate retirement                                                                                                                    | `flext-brr3y.7`  |
+| TH4 Pydantic ConfigDict             | `config-dict-type-from-typings`, `rewire-relaxed-*`                                                                                                                                      | `flext-brr3y.8`  |
+| TH5 deep import                     | `rewire-deep-import-to-package`, `ban-consumer-submodule-import`, `ban-test-deep-module-import`                                                                                          | `flext-brr3y.9`  |
+| TH6 private import                  | `ban-private-import`, `ban-own-family-internal-import`, `ban-test-own-private-import`                                                                                                    | `flext-brr3y.10` |
+| TH7 assertions and doubles in tests | `rewire-test-monkeypatch-*`, `rewire-test-assert-*`; the `rewire-pytest-*` rules were withdrawn (operator, 2026-12-25)                                                                   | `flext-brr3y.11` |
+| TH8 family placement                | `namespace-law`, `namespace-structure`, layer and placement bans, `relocate-facade-*`                                                                                                    | `flext-brr3y.12` |
+| TH9 `m.` in type positions          | `rewire-model-protocol-field-to-port`, `ban-model-typing-in-protocol-projection`                                                                                                         | `flext-brr3y.13` |
+| TH10 exceptions to axioms           | exemption and ignore owners                                                                                                                                                              | `flext-brr3y.14` |
 
 - **One authored rule per law.** Facts that vary per package, letter or namespace
   are bound as fact utilities and parameters of one authored rule, never rendered
@@ -387,12 +440,13 @@ These laws bind. No catalog rule in `config/rules/` states them today; what exis
 is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 `flext-lqfqo`):
 
-- **Letter binding and import header.** A name a module uses but binds nowhere is
-  bound from the package that publishes it, grouped into one statement per package;
-  the own letter, competing and duplicate origins, module-path and module-object
-  reads are rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
-  `import-normalization` (`_utilities/_import_law/`), rewrites import forms; coverage
-  of each case here is not mapped.
+- **Letter binding and import header.** A name a module uses but binds nowhere is bound
+  from the package that publishes it, grouped into one statement per package; the own
+  letter, competing and duplicate origins, module-path and module-object reads are
+  rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
+  `import-normalization` (`_utilities/_import_law/`), rewrites import forms. The
+  [import-law PRD](../prd/infra/import-law-codemod.md#current-state-measured) maps what
+  it repairs, what it leaves and what the check misses.
 - **Constant type sets.** `isinstance(value, <set>)` outside the constants family,
   when the set is exactly a declared tuple-of-classes constant, is replaced by that
   constant. A renderer exists (`_utilities/_codemod/type_set_rules.py`: it elects
@@ -404,6 +458,45 @@ is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 
 A package initializer never publishes a child package object. Consumers import a
 child's names from the child package (ADR-028).
+
+### Test rules run as one group
+
+*Decided on 2026-12-25, not built.* The test laws are rows of `contracts.yaml`, marked with
+one group and executed by one `make mod` call inside the existing Rope cycle: one
+workspace, one plan, one publication, one second pass that must change nothing. They add
+no catalog file, engine or callback class. Law, verdicts and proof of retirement:
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Work: [execution plan](../plans/2026-12-25-test-law-codemod.md).
+
+Which forms Rope matches, and which it silently does not, is stated once in the
+[Rope rules README](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/rules/rope/README.md#patterns-that-never-match).
+Read it before writing a pattern: a zero is evidence only when the same pattern matched
+a known site.
+
+### One law is one row
+
+Before you add a row, look for the row that already states the law and widen it:
+
+- Another shape with the same captures is one entry of `variants`.
+- Another object under the same law is one more alternative of the same argument.
+- The binding that a repair needs is the `imports` key, never a second rule named
+  "missing import".
+- A site that no repair can prove is refused by the same row, never by a second one.
+
+Join two rows, or two copies of code, only when all of these hold. If one fails, keep both:
+[a duplicate costs less than the wrong abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).
+
+| Question                                                      | How to prove it                                                         |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Do both state the same law, for the same reason?              | One sentence describes both, without "or" and without a project name    |
+| Do they resolve to the same objects?                          | The captures bind the same native identities, not the same text         |
+| Do they change together?                                      | `git log` of both sites: a change that touched only one is a warning    |
+| Can every reader already import the owner of the joined code? | The owner is in a layer below all of them; no new dependency appears    |
+| Does the joined form need no flag that says who calls it?     | A boolean parameter that selects a caller means that there are two laws |
+
+On 2026-12-25 six packaged rows became three this way in a trial, with the same output.
+Which law each retired id belongs to, and what to use for it, is in the
+[plan of the retired laws](../plans/2026-12-25-retired-law-batches.md#the-laws).
 
 ## Text rules
 
@@ -444,18 +537,21 @@ Include each applicable row below; explain an inapplicable row in the same recor
 A native analyzer without an automatic fix still proves diagnostic, non-match
 and failure behavior; explain why edit-only rows do not apply.
 
-| Proof               | Required observation                                                                                                                                                                                                                                                                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Intended match      | A valid Python input violates the named law; the expected edit repairs that law. Retain the native rule ID, source location and severity; expected diagnostics come from the law, independently of the detector.                                                                                                                                   |
-| Output syntax       | Every admitted valid input produces valid Python after repair, including commas, comments, multiline forms and multiple edits. Malformed parser-boundary cases remain explicitly separate.                                                                                                                                                         |
-| Native-route parity | The locked fixture/snapshot verifier and the actual scan/apply route agree on edits and replacement ranges. Compare their native outputs before blaming a rule or regenerating its expected result.                                                                                                                                                |
-| Non-match           | A nearby valid form remains unchanged, including alias, shadowing and different binding cases relevant to the rule.                                                                                                                                                                                                                                |
-| Preconditions       | Native identities and the supported Python/tool versions justify the transformation; unresolved semantics do not authorize an edit.                                                                                                                                                                                                                |
-| Publication         | Run the selected rules on disposable tracked inputs. Record the tool revision, native receipts and actual file diff. With temporary storage on a separate device, check that staging and the final report share a filesystem. Execute the written files before rescanning. Report an interrupted Make run separately from the direct scan.         |
-| Public behavior     | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
-| Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
-| Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
-| Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
+| Proof                | Required observation                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intended match       | A valid Python input violates the named law; the expected edit repairs that law. Retain the native rule ID, source location and severity; expected diagnostics come from the law, independently of the detector.                                                                                                                                   |
+| Output syntax        | Every admitted valid input produces valid Python after repair, including commas, comments, multiline forms and multiple edits. Malformed parser-boundary cases remain explicitly separate.                                                                                                                                                         |
+| Native-route parity  | The locked fixture/snapshot verifier and the actual scan/apply route agree on edits and replacement ranges. Compare their native outputs before blaming a rule or regenerating its expected result.                                                                                                                                                |
+| Non-match            | A nearby valid form remains unchanged, including alias, shadowing and different binding cases relevant to the rule.                                                                                                                                                                                                                                |
+| Preconditions        | Native identities and the supported Python/tool versions justify the transformation; unresolved semantics do not authorize an edit.                                                                                                                                                                                                                |
+| Publication          | Run the selected rules on disposable tracked inputs. Record the tool revision, native receipts and actual file diff. With temporary storage on a separate device, check that staging and the final report share a filesystem. Execute the written files before rescanning. Report an interrupted Make run separately from the direct scan.         |
+| Public behavior      | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
+| Fixed point          | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
+| Regression closure   | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
+| Independent count    | Before the rule runs, count the sites by a means that is not the rule. The matches, the refusals and that count must reconcile; a difference is a false negative or a false positive until it is explained.                                                                                                                                        |
+| Each restriction     | Remove each restriction of the row once: an admitted case must then fail. When none fails, the row has a restriction without a reader or a missing case, and nobody would see it become too wide.                                                                                                                                                  |
+| Same law, same place | Renaming a local name, formatting the file or importing under another alias does not change the verdict. Moving the same code to the domain where the form is lawful does.                                                                                                                                                                         |
+| Native failure       | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
 
 For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in
 [ADR-014](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership):
