@@ -121,10 +121,10 @@ change of step 5. The current `flext-infra` converts the imports of the whole pa
 2. Step 5 waits only for `flext-bgi9a`. No application waits for step 5.
 3. **Move the whole lock.** Run `make upg` without a package list. The
    [program plan](2026-12-25-program-completion.md#locks) requires one revision of
-   `flext-infra` and of Rope in every lock, and corrects in the same pull request what the
-   new revision reports. A partial lock keeps the old laws, so its zero proves little: the
-   locks of `flext-core`, `flext-cli`, `flext-auth` and `flext-web` name four revisions of
-   Rope.
+   `flext-infra` and of Rope in every lock, and corrects in the same pull request what
+   the new revision reports. A partial lock keeps the old laws, so its zero proves
+   little: the locks of `flext-core`, `flext-cli`, `flext-auth` and `flext-web` name four
+   revisions of Rope.
 4. **Another machine runs the same commit hook.** On a machine that is not the shared
    host, `make setup` in a clone of a library member installs the pre-commit hook, and
    `git commit` runs its `setup`, `check` and `tests`. Without `make setup` the clone has
@@ -197,9 +197,9 @@ skill or script.
   (`EXTERNAL_SERVICE_ERROR`); today the first is reported as a bad credential and the
   second raises.
 - [ ] **5. Web.** After `flext-bgi9a`, whose lock must name `flext-core` `3ba297bd` or
-  later: apply the checkpoint on the tip, let the generator
-  publish the new class of `_utilities/`, then tests, review of the exact head and
-  merge. Exit: AC-01 to AC-06 of the PRD through a real ASGI client.
+  later: apply the checkpoint on the tip, let the generator publish the new class of
+  `_utilities/`, then tests, review of the exact head and merge. Exit: AC-01 to AC-06 of
+  the PRD through a real ASGI client.
 - [ ] **6. Applications.** Order, branches and evidence are in the governance PRD. For
   each one: mark what only reads; replace the builder by `operation_routes`; delete the
   scan and the copy; compare the help and one real command before and after. Exit:
