@@ -23,13 +23,13 @@ judges its law today.
 
 | State                         | Rules | Meaning                                                 |
 | ----------------------------- | ----: | ------------------------------------------------------- |
-| [Held](#held)                 |    48 | A live check reports every forbidden example            |
+| [Held](#held)                 |    51 | A live check reports every forbidden example            |
 | [Held in part](#held-in-part) |    47 | A live check reports some of the forms; the others pass |
 | [Closed](#closed)             |    74 | A one-time migration with no use left in the 31 members |
-| [Lost](#lost)                 |   197 | No check was found. The law still binds                 |
+| [Lost](#lost)                 |   194 | No check was found. The law still binds                 |
 | Total                         |   366 |                                                         |
 
-Of the 197 lost rules, 123 have uses today and 74 have none. Several ids can be pieces of
+Of the 194 lost rules, 123 have uses today and 71 have none. Several ids can be pieces of
 one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
 
 ## How it was measured
@@ -44,6 +44,9 @@ one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
    of [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
 4. The column "Uses" is a run of the retired rules over `src`, `tests`, `examples` and
    `scripts` of the 31 members. It measures; ast-grep does not return.
+
+Three rules moved from lost to held on 2026-12-25, after this first measure: their
+examples are fragments, and in a module with its imports Ruff reports the form.
 
 Limits. The examples did not run through the phases of `make mod`, so a phase may hold a
 rule listed as lost. Some retired rules read names that the generator filled in; their
@@ -120,6 +123,9 @@ A live check reports every forbidden example.
 | `rewire-deep-import-to-package`                   | `ban-noncanonical-import`               | 7 of 7   |    0 |
 | `rewire-libcst-annotation-to-typings`             | `ban-noncanonical-import`               | 2 of 2   |    0 |
 | `rewire-libcst-runtime-operand-to-constants`      | `ban-noncanonical-import`               | 2 of 2   |    0 |
+| `remove-pdb-set-trace-statement`                  | Ruff `debugger`                         | read     |    0 |
+| `rewire-print-to-cli-display-text`                | Ruff `print`                            | read     |    0 |
+| `runtime-abc-needs-runtime-import`                | Ruff `undefined-name`                   | read     |    0 |
 
 ## Held in part
 
@@ -258,9 +264,11 @@ A one-time migration with no use left in the 31 members.
 
 ## Lost
 
-No check was found. The law still binds. The batch says with which laws an id returns; the
-[plan](../../plans/2026-12-25-test-law-codemod.md#derive-the-laws-from-the-retired-catalog)
-owns the order.
+No check was found. The law still binds. The batch says with which laws an id returns. The
+batch *Tests* belongs to the [test-law
+plan](../../plans/2026-12-25-test-law-codemod.md); the [plan of the retired
+laws](../../plans/2026-12-25-retired-law-batches.md#the-laws) groups every other id in
+one of 49 laws and owns their order.
 
 | Rule                                                      | Uses | Batch        |
 | --------------------------------------------------------- | ---: | ------------ |
@@ -441,12 +449,10 @@ owns the order.
 | `railroad-ifelse-map-callable`                            |    0 | Errors       |
 | `railroad-try-model-validate`                             |    0 | Errors       |
 | `recursive-type-alias`                                    |    0 | Annotations  |
-| `remove-pdb-set-trace-statement`                          |    0 | Runtime      |
 | `remove-redundant-inner-namespace`                        |    0 | Facades      |
 | `require-frozen-value-object`                             |    0 | Pydantic     |
 | `require-protocol-inner-kind`                             |    0 | Annotations  |
 | `require-uppercase-constant-name`                         |    0 | Constants    |
-| `rewire-print-to-cli-display-text`                        |    0 | Runtime      |
 | `rewire-relaxed-configured-contract-to-external-contract` |    0 | Pydantic     |
 | `rewire-relaxed-contract-to-external-contract`            |    0 | Pydantic     |
 | `rewire-relaxed-frozen-contract-to-external-contract`     |    0 | Pydantic     |
@@ -458,6 +464,5 @@ owns the order.
 | `rewire-test-reject-pass-branch`                          |    0 | Tests        |
 | `rewire-test-reject-pass-branch-message`                  |    0 | Tests        |
 | `rewire-test-reject-pass-branch-truth`                    |    0 | Tests        |
-| `runtime-abc-needs-runtime-import`                        |    0 | Annotations  |
 | `test-secret-literal-bind`                                |    0 | Tests        |
 | `test-secret-literal-import`                              |    0 | Tests        |

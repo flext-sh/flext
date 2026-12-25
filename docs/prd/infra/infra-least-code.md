@@ -206,7 +206,7 @@ configuration file counts as one input.
 | Metric                         |                                                                               Today | Target | Measurement method   | Review point        |
 | ------------------------------ | ----------------------------------------------------------------------------------: | -----: | -------------------- | ------------------- |
 | Rule ids without a disposition |                                                                                   0 |      0 | the ledger           | delivered           |
-| Lost rule ids                  |                                                                                 197 |      0 | the ledger           | each batch          |
+| Lost rule ids                  |                                                                                 194 |      0 | the ledger           | each batch          |
 | Entries in `banned-api`        |                                                                                   6 |      7 | `tooling.yaml`       | delivery of slice 2 |
 | Unreferenced definitions       | 355; 0 since [flext-infra #3490](https://github.com/flext-sh/flext-infra/pull/3490) |      0 | the corrected phase  | delivery of slice 3 |
 | Files that reach `libcst`      |                                                                                  11 |      0 | syntax tree of `src` | delivery of slice 6 |
@@ -239,7 +239,7 @@ flowchart LR
 | Slice | Delivers                                                                                          | Requirements |
 | ----- | ------------------------------------------------------------------------------------------------- | ------------ |
 | 1     | The [ledger of the 366 ids](retired-rule-ledger.md), delivered on 2026-12-25                      | R-01         |
-| 2     | The names the ledger assigns to `banned-api`, and the lost laws in Rope, one batch at a time      | R-02, R-03   |
+| 2     | The native options, then the [lost laws by batch](../../plans/2026-12-25-retired-law-batches.md)  | R-02, R-03   |
 | 2a    | The batch of [test laws](../../plans/2026-12-25-test-law-codemod.md)                              | R-17 to R-20 |
 | 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
 | 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
@@ -301,6 +301,31 @@ slice 4.
 6. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
    imported. Either it runs after the locked environment exists and uses Rope, or it is
    deleted with the state it repairs. The order of 2026-12-24 leaves no third option.
+7. Add eight diagnostics to `pyrefly.errors` in
+   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: absent. New value, all
+   as `error`: `explicit-any`, `method-assign`, `misplaced-ignore`, `protected-access`,
+   `invalid-cast`, `incompatible-comparison`, `non-exhaustive-match` and
+   `unreachable-except-clause`. Reason: they hold lost laws with no code, and the members
+   have [seven findings](../../plans/2026-12-25-retired-law-batches.md#native-options-first)
+   in all. Default until the answer: no key changes.
+8. Set two options of Ruff rules that are already active, in the same file. Keys:
+   `ruff.lint.flake8-bandit.check-typed-exception` and `ruff.lint.isort.required-imports`.
+   Old value: absent. New value: `true`, and `from __future__ import annotations`. Reason:
+   they hold `ban-silent-except-swallow` and `require-future-annotations` in every form.
+   Default until the answer: no option changes.
+9. Retire the four `TypeForm` rules and, after a measure, `recursive-type-alias`. They
+   answered to Pyright and Mypy, which are retired; Pyrefly infers the same type without
+   the conversion. It changes the ruling of 2026-10-31 in
+   [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md).
+   Default until the answer: the conversion stays, and nobody adds a rule for it.
+10. Choose the law of `typing.cast`. `ban-type-cast` forbids it everywhere, and
+    `ban-cast-outside-core` admits it in `flext-core`, which has 24 of the 75 uses.
+    Default until the answer: the law without exception, repaired from the outermost
+    project to `flext-core`.
+11. Choose whether a package must have every facade layer. `require-canonical-facade-family`,
+    `require-service-facade-layers` and `require-family-base-module` demand layers that
+    a small package does not use, and YAGNI refuses an empty layer. Default until the answer:
+    a layer exists when the package declares something in it.
 
 ## Research evidence
 
