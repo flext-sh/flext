@@ -275,7 +275,7 @@ Rows go to `src/flext_infra/config/rules/rope/contracts.yaml` of `flext-infra`, 
 | `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                                         | part of `ban-test-tautology`                                  |
 | `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                                         | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
 
-`pytest` names stay with `ban-noncanonical-import`, which already judges them. A law of
+`import pytest` is admitted in tests (operator, 2026-12-25); no row converts it. A law of
 the ledger that is not in this table keeps its state there. Task 9 updates the ledger.
 
 ## Task 1: an owner without code fails when it loads
@@ -502,8 +502,9 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
-   Either `flext-tests` publishes the two names and a row moves the uses, or the current
-   form is the canonical one. This plan assumes the current form and moves nothing.
+   **Answered on 2026-12-25:** tests may import `pytest` directly. `flext-tests` publishes
+   neither name, the current uses stay valid, and no row converts one form to the other.
 3. **Which test laws bind a consumer.** ADR-028 covers the FLEXT projects. A consumer can
-   have an accepted law that says the opposite, for example that its tests use native
-   `pytest`. The operator decides per consumer before task 11.
+   have an accepted law that says the opposite, for example on how a
+   test asserts. The operator decides per consumer before task 11. Native `pytest` is no
+   longer such a case: FLEXT admits it.

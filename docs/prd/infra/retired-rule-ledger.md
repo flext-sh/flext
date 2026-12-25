@@ -12,6 +12,7 @@
 - [Held](#held)
 - [Held in part](#held-in-part)
 - [Closed](#closed)
+- [Withdrawn](#withdrawn)
 - [Lost](#lost)
 
 <!-- TOC END -->
@@ -23,10 +24,11 @@ judges its law today.
 
 | State                         | Rules | Meaning                                                 |
 | ----------------------------- | ----: | ------------------------------------------------------- |
-| [Held](#held)                 |    51 | A live check reports every forbidden example            |
+| [Held](#held)                 |    47 | A live check reports every forbidden example            |
 | [Held in part](#held-in-part) |    47 | A live check reports some of the forms; the others pass |
 | [Closed](#closed)             |    74 | A one-time migration with no use left in the 31 members |
 | [Lost](#lost)                 |   194 | No check was found. The law still binds                 |
+| [Withdrawn](#withdrawn)       |     4 | The operator withdrew the law                           |
 | Total                         |   366 |                                                         |
 
 Of the 194 lost rules, 123 have uses today and 71 have none. Several ids can be pieces of
@@ -79,24 +81,20 @@ A live check reports every forbidden example.
 | `ban-private-import`                              | `ban-noncanonical-import`               | 6 of 6   | 3969 |
 | `ban-consumer-submodule-import`                   | `ban-noncanonical-import`               | 4 of 4   |  811 |
 | `ban-enclosing-family-field-reference`            | `fresh-import` gate                     | read     |  670 |
-| `rewire-pytest-constant-to-tests-constants`       | `ban-noncanonical-import`               | read     |  361 |
 | `ban-test-direct-tests-submodule`                 | `ban-noncanonical-import`               | 4 of 4   |   85 |
 | `tests-method-without-self-is-static`             | Ruff `no-self-use`                      | 3 of 3   |   74 |
 | `ban-direct-pydantic-import`                      | `ban-noncanonical-import`               | 4 of 4   |   71 |
 | `ban-test-deep-module-import`                     | `ban-noncanonical-import`               | 10 of 10 |   67 |
 | `ban-flext-infra-library-import`                  | `ban-noncanonical-import`               | 6 of 6   |   47 |
 | `ban-own-family-internal-import`                  | `ban-noncanonical-import`               | read     |   46 |
-| `rewire-pytest-function-to-tests-utilities`       | `ban-noncanonical-import`               | read     |   42 |
 | `ban-flext-core-library-import`                   | `ban-noncanonical-import`               | 6 of 6   |   30 |
 | `ban-noncanonical-alias-import`                   | `ban-noncanonical-import`               | 2 of 2   |   30 |
 | `ban-flext-db-oracle-library-import`              | `ban-noncanonical-import`               | 4 of 4   |   29 |
 | `ban-dynamic-import`                              | `ban-noncanonical-import`               | 3 of 3   |   27 |
-| `rewire-pytest-type-to-tests-typings`             | `ban-noncanonical-import`               | read     |   16 |
 | `ban-direct-ldap3-import`                         | `ban-noncanonical-import`               | 3 of 3   |   13 |
 | `ban-flext-meltano-library-import`                | `ban-noncanonical-import`               | 2 of 2   |    8 |
 | `ban-direct-structlog-import`                     | `ban-noncanonical-import`               | 3 of 3   |    4 |
 | `ban-flext-grpc-library-import`                   | `ban-noncanonical-import`               | 2 of 2   |    3 |
-| `rewire-pytest-class-constant-to-tests-constants` | `ban-noncanonical-import`               | read     |    3 |
 | `ban-flext-cli-library-import`                    | `ban-noncanonical-import`               | 4 of 4   |    2 |
 | `ban-mutable-constant-value`                      | Ruff `mutable-class-default`            | 4 of 4   |    2 |
 | `ban-flext-web-library-import`                    | `ban-noncanonical-import`               | 2 of 2   |    1 |
@@ -262,6 +260,19 @@ A one-time migration with no use left in the 31 members.
 | `tests-governance-mixin-public-base`                      |
 | `tests-governance-mixin-public-name`                      |
 | `unbind-lazy-alias-generic-bound`                         |
+
+## Withdrawn
+
+The operator withdrew the law on 2026-12-25: a test may import `pytest` directly. Nothing
+restores these rules. `ban-noncanonical-import` still reports the form until step 3 of the
+[import-law plan](../../plans/2026-12-25-import-law-codemod.md).
+
+| Rule                                              | Uses |
+| ------------------------------------------------- | ---: |
+| `rewire-pytest-constant-to-tests-constants`       |  361 |
+| `rewire-pytest-function-to-tests-utilities`       |   42 |
+| `rewire-pytest-type-to-tests-typings`             |   16 |
+| `rewire-pytest-class-constant-to-tests-constants` |    3 |
 
 ## Lost
 

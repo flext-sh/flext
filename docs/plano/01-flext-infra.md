@@ -148,8 +148,10 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   708 admitted sites reported among 2,343. The
   [plan and goal prompt](../plans/2026-12-25-import-law-codemod.md) has eleven
   steps that any agent with Git access can start; the last ones reach every project that
-  uses FLEXT, with zero errors and warnings before and after. Next: step 1, the cases;
-  then the reduction, before any new rule.
+  uses FLEXT, with zero errors and warnings before and after. The operator
+  answered its three questions: subfacades import from the package, 476 modules move into
+  the closed list of places, and tests may import `pytest`. Next: step 1, the cases; then
+  the reduction, before any new rule.
 - Every other retired law by codemod (P0, operator order 2026-12-25): the
   [plan of the retired laws](../plans/2026-12-25-retired-law-batches.md) has the order of
   the whole program, one goal prompt for any agent with Git access, and 63 laws that take
