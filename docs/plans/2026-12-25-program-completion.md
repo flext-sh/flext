@@ -8,6 +8,8 @@
 - [Goal prompt](#goal-prompt)
 - [Order of work](#order-of-work)
 - [Step 0: finish what is open](#step-0-finish-what-is-open)
+  - [Locks](#locks)
+  - [Slow cases](#slow-cases)
 - [Step A: one credential and one HTTP client](#step-a-one-credential-and-one-http-client)
 - [Step B: services receive what they use](#step-b-services-receive-what-they-use)
 - [Step C: connectors become declarations](#step-c-connectors-become-declarations)
@@ -77,6 +79,7 @@ repository has zero errors and zero warnings in make check and make tests.
 | Row | Work                                                                           | Steps are in                                                                                                | Waits for                            |
 | --- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | 0   | The branches and pull requests already open                                    | [Step 0](#step-0-finish-what-is-open)                                                                       | nothing                              |
+| 0   | One revision of `flext-infra` and of the Rope fork in every lock               | [Locks](#locks)                                                                                             | nothing                              |
 | 1   | The retired laws: engine, tests, imports, the other batches, and the consumers | [Plan of the retired laws](2026-12-25-retired-law-batches.md#order-of-the-program), which orders two others | nothing                              |
 | 2   | Operations: one declaration, every transport                                   | [Operation transports plan](2026-12-25-operation-transports-delivery.md)                                    | nothing                              |
 | 3   | One credential and one HTTP client                                             | [Step A](#step-a-one-credential-and-one-http-client)                                                        | nothing                              |
@@ -111,6 +114,31 @@ each one with the tip gave three groups:
   tip already has.
 - [ ] Retire each branch with `ai-hub wip retire-branch`, which asks for the evidence.
 
+[#3496](https://github.com/flext-sh/flext-infra/pull/3496) of `flext-infra` is decided.
+Its corrections that still held went to the tip under bead `flext-iqufq`. Its four nesting
+cases ask for a silent "stays at module level", and the tip is right: it refuses two of
+them and publishes nothing, and the module that it publishes for the other two imports and
+works.
+
+### Locks
+
+On 2026-12-25 the 31 locks named five revisions of the Rope fork and fourteen of
+`flext-infra`. A repository behind the tip is judged by old laws, so its zero proves
+little.
+
+- [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
+  request each. Correct in the same request what the new revision reports. Start with
+  `flext-cli`: `make gen` on its present lock exits with 2 and rewrites eight modules.
+- [ ] Exit: `uv.lock` of every member names one Rope revision, AC-13 of the
+  [least-code PRD](../prd/infra/infra-least-code.md#delivery-order).
+
+### Slow cases
+
+The fast tier of the hook skips the cases marked `slow`, so they can stay red without
+notice: on 2026-12-25 eleven such files of `flext-infra` still tested contracts that had
+changed. Before and after a change, run the slow files of the owner that it touches, by
+name, with `make tests TESTS=<file>`.
+
 ## Step A: one credential and one HTTP client
 
 Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 7. Lanes of
@@ -118,11 +146,17 @@ bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
 | ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 3     | `flext-auth`           | `FlextAuthClientCredentials` over the client of `flext-api`                          | A secret with `&`, `%` and `+` reaches the server unchanged              |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
 | 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
 | 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
 | 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
 | 7     | `flext-quality`        | One link checker over `FlextApi`                                                     | No module outside `flext-api` imports an HTTP library, tooling apart     |
+
+Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
+`integrationInstance` that the tap sends since
+[its pull request 191](https://github.com/flext-sh/flext-tap-oracle-oic/pull/191). Only a
+local server proved them: the exit of slice 5 is one run against a real Oracle
+Integration.
 
 Do not move the endpoints or the models of a product to `flext-api`: they are the product,
 even when two of them look alike.
@@ -212,6 +246,8 @@ pytest and the PEPs. Each finding was compared with this code before it entered 
 
 | Finding                                                              | Verdict                  | Reason and owner                                                                                                                                                                                       |
 | -------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A rule is too wide when removing a restriction breaks no example     | Adopted                  | New rows "Each restriction" and "Same law, same place" of the [rule guide](../guides/codemod-rules.md)                                                                                                 |
+| `import-linter` for the layers                                       | Rejected                 | `import-layer-order` holds the law; [ADR-042](../architecture/adr/042-least-code-owner-ladder.md)                                                                                                      |
 | Classify each rule: exact, needs a semantic guard, or detection only | Adopted                  | It matches repaired, retired and refused in the [test-law plan](2026-12-25-test-law-codemod.md#global-constraints)                                                                                     |
 | Rope reads modern syntax                                             | Adopted, measured        | Locked `1.15.2+dc.13`, over one module with PEP 695, 696, 701 and `match`: a restructure and the rename of a function, a class and a type alias are correct; the rename of a type parameter is refused |
 | One rule, one commit, second run empty, dependency order             | Already the law          | [Zero before and after](2026-12-25-test-law-codemod.md#zero-before-and-after)                                                                                                                          |
