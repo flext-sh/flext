@@ -205,13 +205,10 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 1. Where do the connectors run today? The answer sets the order; no user at all moves
    them to [capability retirement](../platform/capability-retirement.md).
 2. Accept the filter at the source as an amendment of ADR-006.
-3. Accept two rules in ADR-006. They apply only after the operator accepts the text. The
-   third, on the position that a target returns, was accepted on 2026-12-25.
-   - "The declarative tap base honors state: it leaves out only the records that surely
-     precede the saved position. A driver declares its replication key and never reads or
-     writes state."
-   - "Every tap and target runs the standard tests of `singer_sdk` through one shared
-     declaration, plus one incremental case: run, save the state, run again."
+
+The three rules of this document, on state, on the standard tests and on the position that
+a target returns, were accepted on 2026-12-25 and live in
+[ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md).
 
 ## Approval
 
