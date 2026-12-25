@@ -1,8 +1,8 @@
 # Capability retirement requirements
 
-- **Status:** Draft
+- **Status:** Approved
 - **Owner:** FLEXT operator
-- **Decision date:** 2026-12-24
+- **Decision date:** 2026-12-25
 - **Target phase:** MVP
 - **Domain:** platform
 - **Related ADRs:** [ADR-009](../../architecture/adr/009-ecosystem-coordination-and-library-evaluation.md)
@@ -35,7 +35,7 @@ to a reader that FLEXT offers something that no program has exercised.
 
 ## Goals
 
-- Every maintained library has a known user, except the two that the operator froze.
+- Every maintained library has a known user, except the ones that the operator froze.
 - Removing one is reversible, announced and proven not to break a consumer.
 
 ## Non-goals
@@ -71,12 +71,19 @@ Imports in the source of the 31 members, the aggregator and five applications, o
 | `flext-quality`       | the aggregator only             | retire; its documentation engine repeats another                                                                                                    |
 | `flext-dbt-*` (four)  | nobody; no dbt model, no `dbt`  | retire; a real case starts as a dbt project                                                                                                         |
 | `flext-web`           | `flext-quality`                 | stays: owner of inbound HTTP, by [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md) Decision 1                             |
-| Taps and targets      | no application of the census    | decided in [connector drivers](../data/connector-drivers.md)                                                                                        |
+| Six connectors        | nobody                          | frozen until a pipeline of a user runs: decision 2 below                                                                                            |
+| Four connectors       | one pipeline declares them      | stay: order in [connector drivers](../data/connector-drivers.md#open-decisions)                                                                     |
 
 Retired means that the package leaves the workspace and its repository becomes read-only.
-The universal law deletes production code without a consumer. The only frozen state is the
-one the operator decided for `flext-grpc` and `flext-plugin`; no other library enters it.
-Frozen means corrections and upgrades only, with no new capability.
+The universal law deletes production code without a consumer. Only the operator freezes a
+library: `flext-grpc`, `flext-plugin` and the six connectors. No other library enters that
+state. Frozen means corrections and upgrades only, with no new capability.
+
+The search of 2026-12-25, over the tips of the members and the checkouts of the outside
+projects, found no import of the six libraries that leave. Their names remain in the
+aggregator (letters, dependencies, `Makefile`, documentation), in the `docker/images`
+files of `flext-quality` and in `base.mk` of `flext-ldif` and `flext-meltano`. R-04 removes
+them. R-01 still repeats the census on the day.
 
 ## Requirements
 
@@ -132,10 +139,16 @@ flowchart LR
 
 ## Open decisions
 
-None. The two frozen libraries are decided, and the law decides the others.
+None. The operator decided on 2026-12-25:
+
+1. `flext-observability`, `flext-quality` and the four `flext-dbt-*` leave the workspace.
+   Archiving each repository still asks for its own authorization (R-02).
+2. `flext-tap-ldap`, `flext-tap-ldif`, `flext-tap-oracle-oic`, `flext-target-ldap`,
+   `flext-target-ldif` and `flext-target-oracle-oic` are frozen. The question returns after
+   the first real run of the pipeline that declares the WMS tap.
 
 ## Approval
 
 | Stakeholder    | Decision | Date       |
 | -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-24 |
+| FLEXT operator | Approved | 2026-12-25 |

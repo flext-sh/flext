@@ -205,7 +205,7 @@ flowchart LR
 | 1b    | Every target stores or fails, and the base returns the position: delivered on 2026-12-25                                             | R-10, R-11       | none       |
 | 2     | Standard tests: taps in `flext-meltano`; the storage contract of the targets in `flext-tests`; the SDK tests of the targets next     | R-04             | none       |
 | 3     | `flext-tap-oracle-wms`, the first connector with a declared consumer                                                                 | R-02, R-03, R-09 | none       |
-| 4     | The others, one per delivery                                                                                                         | R-02, R-05       | slice 3    |
+| 4     | `flext-tap-oracle`; the frozen connectors only if a consumer appears                                                                 | R-02, R-05       | slice 3    |
 | 5     | The filter at the source and the pipeline operations                                                                                 | R-06, R-07       | slice 3    |
 
 ## Assumptions and risks
@@ -238,9 +238,10 @@ None. Where the connectors run was answered by the search of 2026-12-25, in
    HTTP client of `flext-oracle-wms`. `flext-target-oracle`, its pair, is converted.
 2. The options that the pipeline writes and the options that the two connectors accept
    become the same, proven by one run of the real pipeline against a real source.
-3. The connectors without a consumer wait. Whether they leave is a decision of
-   [capability retirement](../platform/capability-retirement.md), and the default keeps
-   them.
+3. The six connectors without a consumer are frozen by the operator since 2026-12-25:
+   corrections and upgrades only. The question returns after that run. The four dbt
+   packages leave the workspace. Both are in
+   [capability retirement](../platform/capability-retirement.md#open-decisions).
 
 The four rules of this document (state, standard tests, the position that a target
 returns and the position in the fetch request) were accepted on 2026-12-25 and live in
