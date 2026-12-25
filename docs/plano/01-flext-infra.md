@@ -43,7 +43,15 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   modules), so it never lands without the facades.
   Manual edits only where the codemod refuses, never in facades, their MRO or their
   declarations (ADR-028 Decision 10). Every codemod run or adjustment is
-  piloted and validated first in the outermost projects. Next: `flext-qq72t`.
+  piloted and validated first in the outermost projects. Stopped by the operator on
+  2026-12-25. Delivered in flext-infra: `--help` fell from 4.5 s to 1.1 s of CPU
+  ([#3518](https://github.com/flext-sh/flext-infra/pull/3518)), the import gate
+  ([#3521](https://github.com/flext-sh/flext-infra/pull/3521)) and the subfacade generator
+  ([#3512](https://github.com/flext-sh/flext-infra/pull/3512)). Next, in this order:
+  `flext-gh9m8` (import graph), `flext-sfy14.20` (heavy libraries out of the letters),
+  `flext-sfy14.28` with `flext-sfy14.39` (flext-cli domains), `flext-sfy14.54` (`u` opens
+  no model) and `flext-sfy14.10` (loose modules of `_utilities`). Each bead has its
+  checkpoint or patch and its next command.
 - `flext-7a8hs` (P1, epic) - Per-tree attestation receipt for check and tests. Remains:
   `make verify-attestation` against signed tags and PR CI reading it. Next: implement the
   receipt verifier (ADR-037, ADR-038 §7).
