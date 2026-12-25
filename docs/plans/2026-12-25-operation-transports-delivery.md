@@ -52,9 +52,10 @@ LOOP, one step per pull request:
    it now, take another step. Repeat this reading before the merge.
 2. Look at the reference the State table names before you write code: the change may
    exist.
-3. Prove the zero state: the last commit of the tip passed its hook or its CI, and make
-   lints and make tests end without error or warning on the untouched tip. A red tip is
-   corrected first, in its own pull request.
+3. Prove the zero state: a hook or a CI run shows make check green for the exact tip, and
+   make lints and make tests end without error or warning on it. No record means not
+   proven, and a green scanner is not a record. A red tip is corrected first, in its own
+   pull request.
 4. Write the failing test, then the smallest change. Reuse the owner the plan names.
 5. Prove it at the real entry point: run a command of the application, or call the HTTP
    route, and compare with the behavior before the change.
@@ -91,15 +92,15 @@ Three plans of the same day divide the work. None repeats another.
 
 Measured on 2026-12-25 at 19:00 UTC, on the integration tips.
 
-| Step | Bead                  | Repository   | Change                                     | Where it is                                                                                                            | Left                             |
-| ---- | --------------------- | ------------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | Merged: [#1043](https://github.com/flext-sh/flext/pull/1043), [#1052](https://github.com/flext-sh/flext/pull/1052)     | Nothing                          |
-| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | Merged: [#953](https://github.com/flext-sh/flext-core/pull/953), `3ba297bd`                                            | Nothing                          |
-| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | Merged: [#606](https://github.com/flext-sh/flext-cli/pull/606), `2f88217b`                                             | Nothing; the lock is step 3b     |
-| 3b   | `flext-itpd1.11.8.15` | `flext-cli`  | Lock on the current `flext-infra`          | Not started                                                                                                            | The domain layout conversion     |
-| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | Merged: [#219](https://github.com/flext-sh/flext-auth/pull/219), `1173e23f`                                            | The key set defect of step 4     |
-| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | Checkpoint `662323f8`, `refs/wip/checkpoint/sweep/flext-web-wip-flext-itpd1.11.8.20-b694278a`; review corrected        | `flext-bgi9a` first, then step 5 |
-| 6    | governance PRD        | applications | Adoption, one application per pull request | Two branches ready, named there                                                                                        | Step 6                           |
+| Step | Bead                  | Repository   | Change                                     | Where it is                                                                                                        | Left                             |
+| ---- | --------------------- | ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | Merged: [#1043](https://github.com/flext-sh/flext/pull/1043), [#1052](https://github.com/flext-sh/flext/pull/1052) | Nothing                          |
+| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | Merged: [#953](https://github.com/flext-sh/flext-core/pull/953), `3ba297bd`                                        | Nothing                          |
+| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | Merged: [#606](https://github.com/flext-sh/flext-cli/pull/606), `2f88217b`                                         | Nothing; the lock is step 3b     |
+| 3b   | `flext-itpd1.11.8.15` | `flext-cli`  | Lock on the current `flext-infra`          | Not started                                                                                                        | The domain layout conversion     |
+| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | Merged: [#219](https://github.com/flext-sh/flext-auth/pull/219), `1173e23f`                                        | The key set defect of step 4     |
+| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | Checkpoint `662323f8`, `refs/wip/checkpoint/sweep/flext-web-wip-flext-itpd1.11.8.20-b694278a`; review corrected    | `flext-bgi9a` first, then step 5 |
+| 6    | governance PRD        | applications | Adoption, one application per pull request | Two changes written, named there                                                                                   | Step 6                           |
 
 A checkpoint is read with `git fetch origin <reference>`. The `transfer/*` branches are
 older and must not be used.
@@ -120,12 +121,13 @@ change of step 5. The current `flext-infra` converts the imports of the whole pa
    flext-cli"` can move only those suppliers, as it did in `flext-web`. When the pin of
    Rope changed since the last lock, the resolution moves every FLEXT package, also
    `flext-infra`, and its conversions then enter the change.
-4. **The commit hook does not need the shared host.** In a separate clone of a library
-   member, `make setup` installs the same pre-commit hook, and `git commit` runs its
-   `setup`, `check` and `tests` there, outside the queue of the host. Nothing is skipped.
-   Without `make setup` the clone has no hook, and its commit proves nothing. A network
-   that refuses the tool releases stops `make upg`, and stops `make setup` where a tool
-   such as Node is not cached.
+4. **Another machine runs the same commit hook.** On a machine that is not the shared
+   host, `make setup` in a clone of a library member installs the pre-commit hook, and
+   `git commit` runs its `setup`, `check` and `tests`. Without `make setup` the clone has
+   no hook, and its commit proves nothing. A network that refuses the tool releases stops
+   `make upg`, and stops `make setup` where a tool such as Node is not cached. On the
+   shared host, use the host runner, as the
+   [workspace contract](../standards/workspace-contract.md) says.
 5. On the host, the queue runs one heavy verb at a time. A second manual check of the same
    content only makes the queue longer.
 
