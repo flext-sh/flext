@@ -752,8 +752,8 @@ ids: 19. Uses in the ledger: 194.
 
 ### Engine
 
-All but `library-reader` bind only `flext-infra`. The batch waits for slice 8 of the PRD, which
-empties it first. Families: 5. Old ids: 6. Uses in the ledger: 148.
+All but `library-reader` bind only `flext-infra`. The batch waits for slice 8 of the
+PRD, which empties it first. Families: 5. Old ids: 6. Uses in the ledger: 148.
 
 #### engine-reader
 
