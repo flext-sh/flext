@@ -90,12 +90,12 @@ repository has zero errors and zero warnings in make check and make tests.
 
 Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to
 4 have different owners and can run at the same time. Row 6 comes after the import laws
-because both rewrite the same facades. The consumers receive each change by their own
-delivery rules: the laws by the last line of row 1, the operations by the last step of
-row 2. Governance of data waits for the [first pipeline with a
-user](../prd/data/data-governance.md#open-decisions), and [root
-publication](../prd/platform/root-publication.md) advances with the import laws, in the
-lane of bead `flext-4rjo3`.
+because both rewrite the same facades. The consumers receive each change by
+their own delivery rules: the laws by the last line of row 1, the operations by the last
+step of row 2. Governance of data waits for the
+[first pipeline with a user](../prd/data/data-governance.md#open-decisions), and
+[root publication](../prd/platform/root-publication.md) advances with the import laws, in
+the lane of bead `flext-4rjo3`.
 
 ## Step 0: finish what is open
 
@@ -182,6 +182,18 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
   [pull request 210](https://github.com/flext-sh/flext-db-oracle/pull/210):
   a failed statement printed every row of the batch to the log. Look for the same defect
   in the clients of LDAP, OIC and WMS.
+- [ ] Hide the input in the adapters of `flext-core`. On 2026-12-25 the validation error
+  of 25 adapters, such as `u.json_mapping_adapter()`, showed the value it refused. All of
+  them call `u.type_adapter`, which today is the Pydantic class itself. Give that name one
+  owner that adds `hide_input_in_errors`, and no copy in a consumer. Pydantic refuses a
+  configuration for a type that is a model; the FLEXT models have the option already. It
+  hides `str(error)`; `error.errors()` still has the input.
+- [ ] Keep a credential out of the text form of the model that holds it, in each library.
+  A received or stored secret is a `t.SecretStr`. An issued token stays text for its
+  consumer and declares `repr=False`. `flext-auth` does since
+  [pull request 221](https://github.com/flext-sh/flext-auth/pull/221). Decide each field
+  by what it holds: a rule by name would also catch `token_type` and `token_endpoint`.
+  A JSON dump of a model with a secret gives the mask, so never build a request from it.
 
 ## Step C: connectors become declarations
 
@@ -192,7 +204,8 @@ targets are done: each one stores or refuses, and three are proven on a real ser
   `FlextMeltanoSingerTesting.tap_tests`, as `flext-tap-ldif` does. A tap that needs a
   server uses the shared container of `flext-tests`.
 - [ ] Declare the standard target tests of the SDK the same way, in `flext-meltano`,
-  beside the storage contract `FlextTestsSingerTargetContract`.
+  beside the storage contract `FlextTestsSingerTargetContract`. A target needs both: a
+  target that discards every record passes the 16 standard tests of `singer-sdk` 0.54.9.
 - [ ] Convert the WMS tap first, after slice 6 of step A: it is the only one that a
   pipeline declares to read data.
 - [ ] Then convert `flext-tap-oracle`, which has no consumer that reads data: use the

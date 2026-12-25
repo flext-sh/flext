@@ -1,6 +1,6 @@
 # Operation Transports: Delivery Plan and Goal Prompt
 
-<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
@@ -99,7 +99,7 @@ Measured on 2026-12-25 at 19:00 UTC, on the integration tips.
 | 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | Merged: [#1043](https://github.com/flext-sh/flext/pull/1043), [#1052](https://github.com/flext-sh/flext/pull/1052) | Nothing                          |
 | 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | Merged: [#953](https://github.com/flext-sh/flext-core/pull/953), `3ba297bd`                                        | Nothing                          |
 | 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | Merged: [#606](https://github.com/flext-sh/flext-cli/pull/606), `2f88217b`                                         | Nothing; the lock is step 3b     |
-| 3b   | `flext-itpd1.11.8.15` | `flext-cli`  | Lock on the current `flext-infra`          | Not started                                                                                                        | The domain layout conversion     |
+| 3b   | `flext-itpd1.11.8.15` | `flext-cli`  | Lock on the current `flext-infra`          | Not started                                                                                                        | Step 3b                          |
 | 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | Merged: [#219](https://github.com/flext-sh/flext-auth/pull/219), `1173e23f`                                        | The key set defect of step 4     |
 | 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | Checkpoint `662323f8`, `refs/wip/checkpoint/sweep/flext-web-wip-flext-itpd1.11.8.20-b694278a`; review corrected    | `flext-bgi9a` first, then step 5 |
 | 6    | governance PRD        | applications | Adoption, one application per pull request | Two changes written, named there                                                                                   | Step 6                           |
@@ -119,10 +119,12 @@ change of step 5. The current `flext-infra` converts the imports of the whole pa
 1. Step 6 has everything it needs. The applications are independent of each other: one
    session can take each.
 2. Step 5 waits only for `flext-bgi9a`. No application waits for step 5.
-3. **Read the lock diff before you commit it.** `make upg UPG_PACKAGES="flext-core
-   flext-cli"` can move only those suppliers, as it did in `flext-web`. When the pin of
-   Rope changed since the last lock, the resolution moves every FLEXT package, also
-   `flext-infra`, and its conversions then enter the change.
+3. **Move the whole lock.** Run `make upg` without a package list. The
+   [program plan](2026-12-25-program-completion.md#locks) requires one revision of
+   `flext-infra` and of Rope in every lock, and corrects in the same pull request what
+   the new revision reports. A partial lock keeps the old laws, so its zero proves
+   little: the locks of `flext-core`, `flext-cli`, `flext-auth` and `flext-web` name four
+   revisions of Rope.
 4. **Another machine runs the same commit hook.** On a machine that is not the shared
    host, `make setup` in a clone of a library member installs the pre-commit hook, and
    `git commit` runs its `setup`, `check` and `tests`. Without `make setup` the clone has
@@ -184,16 +186,20 @@ skill or script.
 - [x] **2. Core.** Merged. On the merged tip, `make gen` wrote nothing, `make lints` and
   the 440 tests passed.
 - [x] **3. CLI.** Merged with the lock of the tip.
-- [ ] **3b. CLI lock.** The current `flext-infra` refuses the `_utilities/` layout of
-  `flext-cli`. The conversion belongs to `flext-g5ex4` and `flext-aa018`; after it,
-  `make upg` closes `flext-itpd1.11.8.15`.
+- [ ] **3b. CLI lock.** Run `make upg` on the tip and correct what it reports. The
+  revision tried on 2026-12-25 refused ten `_utilities/` domains. The generator of the
+  subfacades is merged since then
+  ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512), which replaced
+  `flext-aa018`); the layout callback is still open in `flext-g5ex4`. The result closes
+  `flext-itpd1.11.8.15`.
 - [ ] **4. Auth.** The change is merged. Still open, with its own bug bead: a realm that
   answers an empty key set, or an answer that is not JSON, is a server failure
   (`EXTERNAL_SERVICE_ERROR`); today the first is reported as a bad credential and the
   second raises.
-- [ ] **5. Web.** After `flext-bgi9a`: apply the checkpoint on the tip, let the generator
-  publish the new class of `_utilities/`, then tests, review of the exact head and
-  merge. Exit: AC-01 to AC-06 of the PRD through a real ASGI client.
+- [ ] **5. Web.** After `flext-bgi9a`, whose lock must name `flext-core` `3ba297bd` or
+  later: apply the checkpoint on the tip, let the generator publish the new class of
+  `_utilities/`, then tests, review of the exact head and merge. Exit: AC-01 to AC-06 of
+  the PRD through a real ASGI client.
 - [ ] **6. Applications.** Order, branches and evidence are in the governance PRD. For
   each one: mark what only reads; replace the builder by `operation_routes`; delete the
   scan and the copy; compare the help and one real command before and after. Exit:
