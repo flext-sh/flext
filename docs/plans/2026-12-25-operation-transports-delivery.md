@@ -88,11 +88,11 @@ content.
 
 | Step | Bead                  | Repository   | Change                                              | Where it is                                          | Left                                                           |
 | ---- | --------------------- | ------------ | --------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------- |
-| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted; ADR-019, PRD and contract aligned | [#1043](https://github.com/flext-sh/flext/pull/1043) | The corrected head, its review, the merge                      |
-| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`                   | lane, reviewed                                       | Commit hook, pull request, merge                               |
-| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`                  | lane, review corrected                               | Commit hook, pull request, merge; closes `flext-itpd1.11.8.15` |
-| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure                       | lane, reviewed                                       | Commit hook, pull request, merge                               |
-| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                                   | lane, five review findings corrected                 | Step 2 on the tip, then `make upg`, `make gen`, tests, merge   |
+| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted | [#1043](https://github.com/flext-sh/flext/pull/1043) | Corrected head, review, merge                      |
+| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`                   | lane, reviewed                                       | Hook, merge                               |
+| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`                  | lane, review corrected                               | Hook, merge; closes `.8.15` |
+| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure                       | lane, reviewed                                       | Hook, merge                               |
+| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                                   | lane, review corrected                 | Step 5 below   |
 | 6    | governance PRD        | applications | Adoption, one application per pull request          | two branches ready, named there                      | Steps 2 and 3 on the tips                                      |
 
 A lane branch is `wip/<bead>`. Until its commit exists, its content is on the origin of
@@ -102,11 +102,12 @@ newest reference is the current one.
 ## Shortest path
 
 1. Steps 1 to 4 do not depend on each other. Merge each one as soon as its hook is
-   green. 2. Step 5 needs only step 2. Step 6 needs steps 2 and 3, and not steps 4 or 5.
-   3. The applications are independent of each other: one session can take each. 4. The
-   host queue runs one heavy verb at a time. Put the change in the queue once and work
-   on the next step meanwhile. A second manual check of the same content only makes the
-   queue longer.
+   green.
+2. Step 5 needs only step 2. Step 6 needs steps 2 and 3, and not steps 4 or 5.
+3. The applications are independent of each other: one session can take each.
+4. The host queue runs one heavy verb at a time. Put the change in the queue once and
+   work on the next step meanwhile. A second manual check of the same content only makes
+   the queue longer.
 
 ## Which part is a codemod
 
@@ -117,12 +118,12 @@ repaired:
 
 | Form                                                                                | Sites               | Verdict                                                                                                                                    | Owner           |
 | ----------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes                 | 7 in 4 applications | **Row.** With the current core it stopped the import of the application that was tried                                                     | Step 7          |
+| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes                 | 7 in 4 applications | **Row.** It stopped the import of the application tried                                                     | Step 7          |
 | `h.handler` or `h.query` on a `staticmethod`                                        | 3 in 2 applications | **Library.** The catalog drops it without a message                                                                                        | Step 8          |
-| A route built by hand around a declared operation                                   | 4 of the 11         | **By hand.** The handler comes from `getattr` or `partial`: its operation is not provable, and each application loses a different function | Step 6          |
-| A route around a service method that declares nothing                               | 4 of the 11         | **By hand.** Declare the operation first; whether it reads or writes is a decision                                                         | Step 6          |
-| Help listed without a service, a table that opens the service late, a script runner | 3 of the 11         | **Lawful**                                                                                                                                 | The application |
-| A read declared as a command                                                        | not decidable       | **By hand.** Only the owner knows whether the method writes evidence, a cache or a lock                                                    | Step 6          |
+| A route built by hand around a declared operation                                   | 4 of the 11         | **By hand.** `getattr` or `partial` hides the operation | Step 6          |
+| A route around a service method that declares nothing                               | 4 of the 11         | **By hand.** Declare the operation first                                                         | Step 6          |
+| Listed help, a late-opened table, a script runner | 3 of the 11         | **Lawful**                                                                                                                                 | The application |
+| A read declared as a command                                                        | not decidable       | **By hand.** Only the owner knows what it writes                                                    | Step 6          |
 | A direct call of `operation.handler`                                                | 1                   | **By hand.** One site does not justify a rule                                                                                              | Step 6          |
 
 The row of step 7 was run on a disposable copy of one application: the two sites were
@@ -132,9 +133,9 @@ rewritten with their import, and the second pass changed nothing.
 
 | Tempting change                                         | Why it is wrong                                                                                                                       | Correct domain                                |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Ban every `ResultCommandRoute(...)` outside `flext-cli` | A table of routes that opens a service only when its verb runs, or help listed without a service, is a requirement and not a copy     | The application, while it has one transport   |
+| Ban every `ResultCommandRoute(...)` outside `flext-cli` | Opening a service only when its verb runs is a requirement, not a copy     | The application, while it has one transport   |
 | Turn every reading method into `@h.query` by its name   | `status` can cancel a task and `report` can save evidence                                                                             | Decided method by method by the owner         |
-| Move the audit of an application into `flext-cli`       | Two applications wrap a command for different reasons: one seals evidence, the other prepares a registry. Only the wrapping is shared | `wrap=` in `flext-cli`; the audit stays       |
+| Move the audit of an application into `flext-cli`       | One application seals evidence, another prepares a registry: only the wrapping is shared | `wrap=` in `flext-cli`; the audit stays       |
 | Make `flext-web` authenticate by itself                 | The application chooses the realm                                                                                                     | The injected authorizer of ADR-041 Decision 5 |
 | Publish everything that is declared                     | One application publishes half of its operations on purpose                                                                           | `names=`, chosen by the application           |
 | Give Helm charts or manifests a Rope rule               | Rope reads Python. A chart is changed by its template and its schema                                                                  | The Python tooling of those repositories only |
@@ -197,9 +198,9 @@ command that reads gives the same answer.
 Each corrects or completes the research of the day. Check it again before you use it.
 
 - PyPI publishes Rope 1.16.0. The lock uses the fork `1.15.2+dc.14`. Merging 1.16.0 into
-  the fork belongs to the owner of the engine ([least-code
-  PRD](../prd/infra/infra-least-code.md)), before new rows depend on a behavior that
-  changed.
+  the fork belongs to the owner of the engine
+  ([least-code PRD](../prd/infra/infra-least-code.md)), before new rows depend on a
+  behavior that changed.
 - Pydantic 2.14.4 is stable.
 - Python 3.14 removed `ast.Num`, `ast.Str`, `ast.Bytes`, `ast.NameConstant` and
   `ast.Ellipsis`. `flext-infra` uses none of them. It still has 153 calls of
@@ -213,5 +214,7 @@ Each corrects or completes the research of the day. Check it again before you us
 ## Operator decisions
 
 1. **Which operations only read.** The owner of each application answers. An unanswered
-   one stays a command and needs `write`, the safe side. 2. **The form of MCP** (R-10 of
-   the PRD) waits for the proof of one identity per user. No step here depends on it.
+   one stays a command and needs `write`, the safe side.
+2. **The form of MCP** (R-10 of the PRD) waits for the proof of one identity per user. No
+   step here depends on it.
+```
