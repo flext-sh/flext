@@ -1497,7 +1497,9 @@ them.
 - Folders outside the closed list of places, such as `codegen/` and `gates/`: they are
   moved into the list, by the codemod.
 - `pytest` imported directly in tests: admitted. `src` keeps the limit of
-  [Decision 10](#decision-10).
+  [Decision 10](#decision-10). The operator also ordered that access through
+  `FlextInfraTestRunner` leaves ("o acesso da infra tem que ser exterminado"), so the
+  native import is the one form in tests: no facade publishes a second one.
 
 *State on 2026-12-25.* `ban-noncanonical-import` judges the import form and only warns
 until every project is converted. It is not yet item 4: it walks the syntax tree beside
