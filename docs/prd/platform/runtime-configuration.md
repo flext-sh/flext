@@ -105,7 +105,7 @@ The first slice of its PRD is integrated
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | The generator already knows the bases of every class it reads                              | `PythonModuleFacts.classes` in `src/flext_infra/_models/_codegen/lazy_init.py`                                                              |
 | No gate refuses a consumer that declares again what an upstream library owns               | `src/flext_infra/config/`                                                                                                                   |
-| The fresh-import gate measures the package, each letter and each entry point. It counts every library together, up to 100 modules; the decided budget is fewer than 200 of each FLEXT library | `fresh_import_max_modules` in `src/flext_infra/config/codegen.yaml`                                                                         |
+| The fresh-import gate measures the package, each letter and each entry point. It counts each FLEXT library on its own and warns above the budget of 200 modules | `fresh_import_max_modules` in `src/flext_infra/config/codegen.yaml`                                                                         |
 | Four flext-infra modules already hold `Path.home()` or the literal name of an XDG variable | `workspace/setup_integration.py`, `_utilities/base.py`, `_utilities/gate_admission.py` and `_constants/config.py`, under `src/flext_infra/` |
 
 ## Reuse matrix

@@ -12,6 +12,7 @@
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
   - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
   - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
+  - [One domain layout: private parts behind one facade](#one-domain-layout-private-parts-behind-one-facade)
   - [One rule per law](#one-rule-per-law)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
@@ -275,6 +276,41 @@ waits for its restoration.
 See [using-pydantic](using-pydantic.md#source-derived-protocol-contracts) for the
 protocol contract this rule enforces.
 
+### One domain layout: private parts behind one facade
+
+[ADR-014 §1](../architecture/adr/014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
+owns the layout: how a domain is read and when it is refused. `callback:domain-modules`
+is its single executor in flext-infra. A `make mod` without `RULES` and the `codemod` gate
+do not run it yet, so select it:
+
+```bash
+make mod RULES=callback:domain-modules
+```
+
+A module named `<domain>_<part>.py` moves to `_<domain>/<part>.py`, and `<domain>.py`
+owns the parts. No source is moved or rewired by hand.
+
+- **Facade.** The decided form imports each part inside the method that uses it
+  ([ADR-018](../architecture/adr/018-generator-declarations.md#structure-of-every-facade-letter-amended-2026-11-12)).
+  The current executor still composes the parts by MRO. A missing facade is
+  generated inside the five families and keeps the public surface; outside them the
+  project declares it. When a part already has the class name of the facade, the facade
+  takes that name and the part adds the name of its own module. A module that has both its
+  own operations and parts stays the owner of its domain. A facade never becomes the
+  facade of a domain that it only reads.
+- **Consumers.** A reader outside the domain imports the facade from the package that
+  publishes it. A reader whose part the facade cannot replace, for example because another
+  part overrides a member that it reads, keeps the part, and the next run names it as
+  refused until its owner settles it.
+- **Text.** The dotted name and the path of a moved module are respelled in docstrings and
+  comments, and in every other text file that Git tracks or would track.
+- **Followers.** A generated contract in `_protocols/` follows its model, and the private
+  package of a moved module goes with it.
+- **Refusal.** The callback names every domain without one canonical layout, with its
+  reason, and moves nothing until the owner settles all of them. Two domains that would
+  import each other are refused too, but they are found only while the moves are planned:
+  when another refusal is open, a later run reports them.
+
 ### One rule per law
 
 | Workspace declaration                                                     | Accepted decision                                                                                                         |
@@ -305,15 +341,19 @@ library-named exports to capability names follows ADR-028 Decision 15.
 (operator orders 2026-11-02; epic `flext-lqfqo`) makes `check`, `gen` and `mod` one
 pipeline with one rule set. Each law is owned by exactly one stage or generalized rule,
 perfected with fixtures and the native test, and applied through the pipeline;
-duplicates are exterminated. `--laws <set>` diagnoses or repairs one law; the import law
-always runs. Violating sources are never edited by hand, except a site no rule can
-express ([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+duplicates are exterminated. `make mod RULES=<ids>` narrows a run: one id selects a
+concrete owner, and several select declared text rules or Rope contracts, never mixed.
+No selector by law exists. A selection must run the import law too
+([Decision 18 item 2](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18));
+that is decided and not built. Violating sources are never edited by hand, except a site
+no rule can express
+([ADR-028 Decision 8 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
 The law sets below are tracked under bead `flext-brr3y`; their rule ids are those of the
 retired catalog and name the laws to restore:
 
 | Theme                             | Rules (unified into one law)                                                                                                                                                             | Bead             |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| T0 law selector                   | engine: `--laws`, per-repo expansion by `enforce`                                                                                                                                        | `flext-brr3y.4`  |
+| T0 law selector                   | selection of one law by its `enforce` id; not built, `RULES` selects by rule id                                                                                                          | `flext-brr3y.4`  |
 | TH1 protocol construction         | `ban-protocol-constructor`                                                                                                                                                               | `flext-brr3y.5`  |
 | TH2 letter binding, import header | the authored letter-binding rule (import header, own letter, duplicate and foreign origins, module path, module object, aliases); `add-facade-module-*-alias`; missing-import companions | `flext-brr3y.6`  |
 | TH3 protocol projection           | model-to-protocol generator; holder composition; duplicate retirement                                                                                                                    | `flext-brr3y.7`  |

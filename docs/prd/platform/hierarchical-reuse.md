@@ -146,7 +146,7 @@ found no second implementation, not that a review closed the question.
 | `flext-core`                                   | none                                    | results, letters, services, operations, settings  | nothing below it; its parts open whole letters (R-10)        |
 | `flext-cli`                                    | core                                    | files, processes, formats, terminal, command line | nothing found                                                |
 | `flext-web`                                    | cli                                     | inbound HTTP                                      | nothing found                                                |
-| `flext-api`                                    | cli                                     | outbound HTTP                                     | declares and inherits `flext-web`, a server, to be a client  |
+| `flext-api`                                    | cli                                     | outbound HTTP                                     | nothing found; it left `flext-web` on 2026-12-24             |
 | `flext-auth`                                   | api                                     | identity, tokens, credentials                     | nothing found                                                |
 | `flext-grpc`, `flext-plugin`                   | cli                                     | gRPC runtime; plugin loading                      | frozen until a consumer exists (ADR-040)                     |
 | `flext-observability`                          | cli                                     | metrics, traces, health                           | no operation consumer (R-12)                                 |
