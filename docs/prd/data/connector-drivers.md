@@ -38,9 +38,10 @@ mechanics from `flext-meltano`. One of them does. The others still carry their o
 command line, reading or loading. Until the correction of slice 1, an incremental run also
 sent again what was already sent, because the shared base ignored the saved position.
 
-The other half of that cycle closes target by target. The targets of LDIF and LDAP return
-the position they loaded. The Oracle one does after its lock takes the corrected base. The
-targets of OIC and WMS have no store, so they refuse the record.
+The other half of that cycle closes target by target. The targets of LDIF and Oracle return
+the position they loaded, measured with the real command. The LDAP one takes the same base,
+but its return was not measured against a server. The targets of OIC and WMS have no store,
+so they refuse the record.
 
 ## Goals
 
@@ -75,8 +76,10 @@ targets of OIC and WMS have no store, so they refuse the record.
 - The fourteen packages have 30,047 physical lines in `src/`: 9,610 in the five taps,
   10,952 in the five targets and 9,485 in the four dbt packages.
 - `flext-tap-ldap` is the pilot: 3,276 lines became 914 (ADR-006).
-- `flext-tap-oracle` reads the whole table. `flext-target-oracle` alone has 4,010 lines
-  and its own loader. Both inherit the base and bypass it.
+- `flext-tap-oracle` reads the whole table; it inherits the base and bypasses it.
+  `flext-target-oracle` did the same with 4,010 lines; since
+  [pull request 209](https://github.com/flext-sh/flext-target-oracle/pull/209) it declares
+  its sink and has 3,260.
 - `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
 - `flext-tap-ldif` runs the standard tests of `singer_sdk` and the incremental case
   through the declaration of `flext-meltano`; the other nine packages do not yet.
@@ -93,8 +96,7 @@ targets of OIC and WMS have no store, so they refuse the record.
 - The target base flushed at each STATE message and then dropped it, while `singer_sdk`
   0.54.9 wrote the bookmark for an equivalent stream.
   [Pull request 235](https://github.com/flext-sh/flext-meltano/pull/235) corrected the
-  base; a target returns the position when its lock moves to it. The Oracle library still
-  keeps it in memory.
+  base; a target returns the position when its lock moves to it.
 - Four targets exited 0 without storing what they received. All four were corrected on
   2026-12-25:
   - `target-ldif` left an empty file. It now writes one file per run or fails
@@ -104,9 +106,9 @@ targets of OIC and WMS have no store, so they refuse the record.
     they now refuse the record and fail (pull requests
     [196](https://github.com/flext-sh/flext-target-oracle-oic/pull/196) and
     [189](https://github.com/flext-sh/flext-target-oracle-wms/pull/189)).
-  - `target-oracle load` did not read its input. It now stores the records or fails
-    ([pull request 208](https://github.com/flext-sh/flext-target-oracle/pull/208)); it was
-    not run against a real Oracle.
+  - `target-oracle load` did not read its input. The command is now
+    `target-oracle --config`, which stores the records or fails; its pull request 209
+    reports 29 tests on a real Oracle XE 21.
 - No lock of the 32 repositories contains `dbt-core`, and no module imports `dbt`.
 - Two modules of `flext-meltano` import `meltano.core`, `_utilities/runtime.py` and
   `services/executor_base.py`. The second also imports `meltano.cli`.
