@@ -73,27 +73,27 @@ declared operation by hand, and each repository has zero errors and zero warning
 
 Three plans of the same day divide the work. None repeats another.
 
-| Subject                                             | Owner                                                                                                                       |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Operations, routes, scopes, HTTP                    | This plan                                                                                                                   |
-| Test laws in the codemod                            | [Test-law plan](2026-12-25-test-law-codemod.md)                                                                             |
-| Imports, places, names and composition              | The import-law plan, [#1048](https://github.com/flext-sh/flext/pull/1048)                                                   |
-| Each retired ast-grep rule and what holds it today  | [Ledger](../prd/infra/retired-rule-ledger.md)                                                                               |
-| Names, order and proof of the private applications  | The governance repository, in its adoption and codemod PRDs                                                                 |
+| Subject                                            | Owner                                                       |
+| -------------------------------------------------- | ----------------------------------------------------------- |
+| Operations, routes, scopes, HTTP                   | This plan                                                   |
+| Test laws in the codemod                           | [Test-law plan](2026-12-25-test-law-codemod.md)             |
+| Imports, places, names and composition             | [Import-law plan](2026-12-25-import-law-codemod.md)         |
+| Each retired ast-grep rule and what holds it today | [Ledger](../prd/infra/retired-rule-ledger.md)               |
+| Names, order and proof of the private applications | The governance repository, in its adoption and codemod PRDs |
 
 ## State
 
 Measured on 2026-12-25 at 17:30 UTC. "Reviewed" means an independent review of the
 content.
 
-| Step | Bead                  | Repository   | Change                                              | Where it is                                          | Left                                                           |
-| ---- | --------------------- | ------------ | --------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------- |
-| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted | [#1043](https://github.com/flext-sh/flext/pull/1043) | Corrected head, review, merge                      |
-| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`                   | lane, reviewed                                       | Hook, merge                               |
-| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`                  | lane, review corrected                               | Hook, merge; closes `.8.15` |
-| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure                       | lane, reviewed                                       | Hook, merge                               |
-| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                                   | lane, review corrected                 | Step 5 below   |
-| 6    | governance PRD        | applications | Adoption, one application per pull request          | two branches ready, named there                      | Steps 2 and 3 on the tips                                      |
+| Step | Bead                  | Repository   | Change                                     | Where it is                                          | Left                          |
+| ---- | --------------------- | ------------ | ------------------------------------------ | ---------------------------------------------------- | ----------------------------- |
+| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | [#1043](https://github.com/flext-sh/flext/pull/1043) | Corrected head, review, merge |
+| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | lane, reviewed                                       | Hook, merge                   |
+| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | lane, review corrected                               | Hook, merge; closes `.8.15`   |
+| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | lane, reviewed                                       | Hook, merge                   |
+| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | lane, review corrected                               | Step 5 below                  |
+| 6    | governance PRD        | applications | Adoption, one application per pull request | two branches ready, named there                      | Steps 2 and 3 on the tips     |
 
 A lane branch is `wip/<bead>`. Until its commit exists, its content is on the origin of
 the repository as `transfer/<bead>` or under `refs/wip/checkpoint/sweep/`, where the
@@ -116,39 +116,39 @@ Rope reads the facades of an application through the lazy exports: with the fork
 of 11 against a text count, in 0.3 to 0.5 s each. Being visible is not enough to be
 repaired:
 
-| Form                                                                                | Sites               | Verdict                                                                                                                                    | Owner           |
-| ----------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes                 | 7 in 4 applications | **Row.** It stopped the import of the application tried                                                     | Step 7          |
-| `h.handler` or `h.query` on a `staticmethod`                                        | 3 in 2 applications | **Library.** The catalog drops it without a message                                                                                        | Step 8          |
-| A route built by hand around a declared operation                                   | 4 of the 11         | **By hand.** `getattr` or `partial` hides the operation | Step 6          |
-| A route around a service method that declares nothing                               | 4 of the 11         | **By hand.** Declare the operation first                                                         | Step 6          |
-| Listed help, a late-opened table, a script runner | 3 of the 11         | **Lawful**                                                                                                                                 | The application |
-| A read declared as a command                                                        | not decidable       | **By hand.** Only the owner knows what it writes                                                    | Step 6          |
-| A direct call of `operation.handler`                                                | 1                   | **By hand.** One site does not justify a rule                                                                                              | Step 6          |
+| Form                                                                | Sites               | Verdict                                                 | Owner           |
+| ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- | --------------- |
+| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes | 7 in 4 applications | **Row.** It stopped the import of the application tried | Step 7          |
+| `h.handler` or `h.query` on a `staticmethod`                        | 3 in 2 applications | **Library.** The catalog drops it without a message     | Step 8          |
+| A route built by hand around a declared operation                   | 4 of the 11         | **By hand.** `getattr` or `partial` hides the operation | Step 6          |
+| A route around a service method that declares nothing               | 4 of the 11         | **By hand.** Declare the operation first                | Step 6          |
+| Listed help, a late-opened table, a script runner                   | 3 of the 11         | **Lawful**                                              | The application |
+| A read declared as a command                                        | not decidable       | **By hand.** Only the owner knows what it writes        | Step 6          |
+| A direct call of `operation.handler`                                | 1                   | **By hand.** One site does not justify a rule           | Step 6          |
 
 The row of step 7 was run on a disposable copy of one application: the two sites were
 rewritten with their import, and the second pass changed nothing.
 
 ## Do not generalize here
 
-| Tempting change                                         | Why it is wrong                                                                                                                       | Correct domain                                |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Ban every `ResultCommandRoute(...)` outside `flext-cli` | Opening a service only when its verb runs is a requirement, not a copy     | The application, while it has one transport   |
-| Turn every reading method into `@h.query` by its name   | `status` can cancel a task and `report` can save evidence                                                                             | Decided method by method by the owner         |
+| Tempting change                                         | Why it is wrong                                                                          | Correct domain                                |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Ban every `ResultCommandRoute(...)` outside `flext-cli` | Opening a service only when its verb runs is a requirement, not a copy                   | The application, while it has one transport   |
+| Turn every reading method into `@h.query` by its name   | `status` can cancel a task and `report` can save evidence                                | Decided method by method by the owner         |
 | Move the audit of an application into `flext-cli`       | One application seals evidence, another prepares a registry: only the wrapping is shared | `wrap=` in `flext-cli`; the audit stays       |
-| Make `flext-web` authenticate by itself                 | The application chooses the realm                                                                                                     | The injected authorizer of ADR-041 Decision 5 |
-| Publish everything that is declared                     | One application publishes half of its operations on purpose                                                                           | `names=`, chosen by the application           |
-| Give Helm charts or manifests a Rope rule               | Rope reads Python. A chart is changed by its template and its schema                                                                  | The Python tooling of those repositories only |
+| Make `flext-web` authenticate by itself                 | The application chooses the realm                                                        | The injected authorizer of ADR-041 Decision 5 |
+| Publish everything that is declared                     | One application publishes half of its operations on purpose                              | `names=`, chosen by the application           |
+| Give Helm charts or manifests a Rope rule               | Rope reads Python. A chart is changed by its template and its schema                     | The Python tooling of those repositories only |
 
 ## Reuse, correct and move
 
-| What exists                                                              | Improvement                                                    | Correct domain                   | Step |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------- | -------------------------------- | ---- |
-| Three ways to run an operation: CLI route, `handler`, a graph of nodes   | `u.invoke_operation`, the only entry                           | `flext-core`                     | 6    |
-| The rebuilt copy of a route, only to wrap its handler                    | `wrap=`; delete the copy                                       | `flext-cli`                      | 6    |
-| A scan of handler metadata in an application                             | `u.service_operations`; delete the scan                        | `flext-core`                     | 6    |
-| The filter that ignores a declared `staticmethod`                        | Refuse it, with the fix in the message                         | `flext-core`                     | 8    |
-| Pydantic settings configuration read from `m`                            | `FlextSettingsConfig.SettingsConfigDict`, already public       | `flext-core`                     | 7    |
+| What exists                                                            | Improvement                                              | Correct domain | Step |
+| ---------------------------------------------------------------------- | -------------------------------------------------------- | -------------- | ---- |
+| Three ways to run an operation: CLI route, `handler`, a graph of nodes | `u.invoke_operation`, the only entry                     | `flext-core`   | 6    |
+| The rebuilt copy of a route, only to wrap its handler                  | `wrap=`; delete the copy                                 | `flext-cli`    | 6    |
+| A scan of handler metadata in an application                           | `u.service_operations`; delete the scan                  | `flext-core`   | 6    |
+| The filter that ignores a declared `staticmethod`                      | Refuse it, with the fix in the message                   | `flext-core`   | 8    |
+| Pydantic settings configuration read from `m`                          | `FlextSettingsConfig.SettingsConfigDict`, already public | `flext-core`   | 7    |
 
 The tools that run this work also exist: the host runner's `wip` verbs, the `flext-law`,
 `codemod` and session skills, the commit hook and CI. The plan adds no hook, service,
