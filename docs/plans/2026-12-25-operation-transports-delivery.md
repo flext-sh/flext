@@ -116,13 +116,16 @@ change of step 5. The current `flext-infra` converts the imports of the whole pa
 1. Step 6 has everything it needs. The applications are independent of each other: one
    session can take each.
 2. Step 5 waits only for `flext-bgi9a`. No application waits for step 5.
-3. **A small lock change lands faster than a full one.** `make upg UPG_PACKAGES="flext-core
-   flext-cli"` moves only the suppliers of the step. A full `make upg` also brings the
-   conversions of the current `flext-infra`, which belong to their own beads.
-4. **The commit hook does not need the shared host.** In a separate clone of a public
+3. **Read the lock diff before you commit it.** `make upg UPG_PACKAGES="flext-core
+   flext-cli"` can move only those suppliers, as it did in `flext-web`. When the pin of
+   Rope changed since the last lock, the resolution moves every FLEXT package, also
+   `flext-infra`, and its conversions then enter the change.
+4. **The commit hook does not need the shared host.** In a separate clone of a library
    member, `make setup` installs the same pre-commit hook, and `git commit` runs its
    `setup`, `check` and `tests` there, outside the queue of the host. Nothing is skipped.
-   `make upg` ran only on the host: it downloads the tool releases.
+   Without `make setup` the clone has no hook, and its commit proves nothing. A network
+   that refuses the tool releases stops `make upg`, and stops `make setup` where a tool
+   such as Node is not cached.
 5. On the host, the queue runs one heavy verb at a time. A second manual check of the same
    content only makes the queue longer.
 
