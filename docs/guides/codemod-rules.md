@@ -65,7 +65,7 @@ Only proven exact module identities enter the generated constraint; a regex does
 not establish ownership or acyclicity. For those layer-zero owners, own root and
 family imports remain forbidden. Family declarations composing upstream same-letter
 facades follow ADR-028 Decision 10; they are not layer-zero self-imports.
-Generation and native-scan agreement require runtime validation after source changes.
+Generation and codemod agreement require runtime validation after source changes.
 
 | Layer                     | Python rules (Rope)                                                 | Text rules                                              |
 | ------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -383,18 +383,21 @@ retired catalog and name the laws to restore:
 - **Executed rules are a gate metric.** Its budget is a typed configuration key, never a
   number in code.
 
-These laws are authored rules over computed facts, each with fixtures (epic
+These laws bind. No catalog rule in `config/rules/` states them today; what exists
+is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 `flext-lqfqo`):
 
 - **Letter binding and import header.** A name a module uses but binds nowhere is
   bound from the package that publishes it, grouped into one statement per package;
   the own letter, competing and duplicate origins, module-path and module-object
-  reads are rewritten to the binding ADR-028 Decision 10 elects.
+  reads are rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
+  `import-normalization` (`_utilities/_import_law/`), rewrites import forms; coverage
+  of each case here is not mapped.
 - **Constant type sets.** `isinstance(value, <set>)` outside the constants family,
   when the set is exactly a declared tuple-of-classes constant, is replaced by that
-  constant. The rule renderer resolves deferred constants through the facade's
-  lazy member owner before electing the set by value. Two unmarked constants
-  with the same set fail with both paths.
+  constant. A renderer exists (`_utilities/_codemod/type_set_rules.py`: it elects
+  the set by value and fails on two constants holding the same set, naming both
+  paths), but no caller runs it, so the law is without detection.
 - **No deprecation window in this pipeline.** Every consumer of a renamed or moved
   name in the governed roots is rewired in the same cutover, so no pass-through or
   compatibility read survives.
@@ -429,8 +432,7 @@ LibCST interpretation are being retired separately.
   forbids. Losing the rule or its test fails the gate (ADR-028 Decision 21 item 7).
 - Invalid fixtures retain the rejected input, not its corrected output. For
   adapter construction, `m.TypeAdapter(...)` and `t.TypeAdapter(...)` exercise the
-  rewrite, while `u.type_adapter(...)` is a valid fixed point. Regenerate snapshots
-  from those authored inputs; never repair stale labels by editing generated output.
+  rewrite, while `u.type_adapter(...)` is a valid fixed point.
 - A fixture asserting a semantic class match must contain valid Python; malformed
   source belongs to a separate parser-boundary case.
 

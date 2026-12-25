@@ -1142,7 +1142,7 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Automated correction is the law** (operator order 2026-10-24, "lei extrema"):
   every violation fix is produced by flext-infra through the owning phase of
   `make check`, admitted `make mod` or lock-owning `make upg` — a catalog rule with
-  a `fix:`, a generator or a fixer — applied to every
+  its fix form, a generator or a fixer — applied to every
   occurrence in every project. A manual edit is the exception of the exception, only
   for a genuinely unique case that no rule, generator or fixer can express, and the
   reason is stated in the commit. A recurring shape fixed by hand is a defect: write
