@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-05 and R-09 to R-11; R-06 to R-08 follow
+- **Target phase:** MVP is R-01 to R-06 and R-09 to R-11; R-07 and R-08 follow
 - **Domain:** data
 - **Related ADRs:** [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md)
   (thin drivers), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
@@ -83,8 +83,10 @@ returns the position it loaded, so the next run has nothing to start from.
   again, also through the real command line. With
   [the correction](https://github.com/flext-sh/flext-meltano/pull/234) it sends two: the
   record at the position and the next one. Without a saved position it sends the five.
-- `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
-  everything and discards; R-06 gives the value to the source.
+- `m.Meltano.FetchRequest` had no field for the start value, so the base read everything
+  and discarded. Since
+  [pull request 237](https://github.com/flext-sh/flext-meltano/pull/237) it carries the
+  position, and each driver whose source can filter still has to use it.
 - No application of the census of 2026-12-24 imports one of these connectors.
 - The target base flushed at each STATE message and then dropped it, while `singer_sdk`
   0.54.9 wrote the bookmark for an equivalent stream.
@@ -115,7 +117,7 @@ returns the position it loaded, so the next run has nothing to start from.
 | R-09 | Must     | The library of the system publishes what a connector needs before the connector drops it  | MVP    |
 | R-10 | Must     | A target writes a position to standard output only after the records before it are stored | MVP    |
 | R-11 | Must     | A target command that loaded nothing it was given does not exit with success              | MVP    |
-| R-06 | Should   | The saved position reaches the source as a filter, instead of reading all and discarding  | Future |
+| R-06 | Should   | The saved position reaches the driver, which filters at a source that documents a filter  | MVP    |
 | R-07 | Should   | Run, state and test of a pipeline are typed operations                                    | Future |
 | R-08 | Should   | A transformation is a dbt project with models and SQL tests, without Python               | Future |
 
@@ -141,7 +143,7 @@ returns the position it loaded, so the next run has nothing to start from.
 | AC-09 | R-10        | For each target, the real command writes the last STATE value; a failed store writes no later position        |
 | AC-10 | R-01, R-10  | Run, save the output of the target, run again: the second run starts at the saved position                    |
 | AC-11 | R-11        | With a SCHEMA and a RECORD on its input, the command stores the record or exits with a failure                |
-| AC-05 | R-06        | The query sent to the source contains the saved position                                                      |
+| AC-05 | R-06        | Where the source documents a filter, the query has the position; elsewhere no record is lost                  |
 | AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                     |
 
 ## Success metrics
@@ -188,7 +190,7 @@ flowchart LR
 | Assumption or risk                                                                    | Validation or response                                                        |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | Somebody outside the census uses a connector                                          | Decision 1 comes before any conversion or retirement                          |
-| R-06 changes a public model                                                           | It is an amendment of ADR-006, approved separately                            |
+| R-06 changes a public model                                                           | Accepted on 2026-12-25 as an amendment of ADR-006                             |
 | Delivery is at least once: a run cut between the store and the output repeats records | Targets store by key, so a repeat changes nothing; nobody claims exactly once |
 | `meltano.core` is not documented as a public interface                                | Only `flext-meltano` imports it, and each `make upg` runs its suite           |
 | The five-record trial does not represent a real source                                | Repeat it against a real source in slice 1                                    |
@@ -208,10 +210,9 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 1. Where do the connectors run today? The answer sets the order; no user at all moves
    them to [capability retirement](../platform/capability-retirement.md).
-2. Accept the filter at the source as an amendment of ADR-006.
 
-The three rules of this document (state, standard tests and the position that a target
-returns) were accepted on 2026-12-25 and live in
+The four rules of this document (state, standard tests, the position that a target
+returns and the position in the fetch request) were accepted on 2026-12-25 and live in
 [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md).
 
 ## Approval
