@@ -38,6 +38,11 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 - `flext-v4rtx` (P1, task) - Two-level service-operation catalogue (ADR-028 Decision 20).
   Remains: the strict service shape and the surface adapters. Next: continue from its
   current child.
+- `flext-itpd1.11.8` (P0, epic) - One operation, every transport (ADR-041, accepted
+  2026-12-25). Remains: the merges, one application per pull request, and two corrections
+  measured on the applications. Next: the first open row of the
+  [delivery plan](../plans/2026-12-25-operation-transports-delivery.md#state), which has a
+  goal prompt for any agent.
 - `flext-hesfr` (P3, bug) - Open drift in the service base type argument. Remains:
   reassess at the tip. Next: fix at the tip; a violation does not wait for another change.
 - `flext-4jtcb.6` (P3, task) - No service locator and no fake kernel facades. Remains:

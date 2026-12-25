@@ -329,13 +329,13 @@ flext-meltano `71ddd336`/`1ed51f5c`/`0eb11578`, flext-tap-ldap
 
 ## Amendment (2026-12-25): a target returns the position it loaded
 
-**Maturity: ACCEPTED** by the operator on 2026-12-25; not active in the drivers yet.
-Requirements and acceptance are R-10 and R-11 of the
+**Maturity: ACCEPTED** by the operator on 2026-12-25, and active in the base and in the
+locks of the five targets. Requirements and acceptance are R-10 and R-11 of the
 [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** Meltano saves the position that a target writes to standard output. The base
-`FlextMeltanoTargetServiceBase.handle_state` flushes the sinks and drops the message, so
-an incremental pipeline has no position to resume from, although each command exits 0.
+`FlextMeltanoTargetServiceBase.handle_state` flushed the sinks and dropped the message.
+An incremental pipeline had no position to resume from, although each command exited 0.
 
 **Decision.**
 
@@ -358,15 +358,17 @@ an incremental pipeline has no position to resume from, although each command ex
 
 **Order of adoption.** A target that hides an unstored record is only wrong today; with
 this base it would also move the position past that record, and no later run would send
-it. So a driver stores its records, or fails, before its lock takes the new base. On
-2026-12-25 `flext-target-ldif` and `flext-target-oracle-oic` do not: the first leaves an
-empty file, the second only logs the names of the fields.
+it. So a driver stores its records, or fails, before its lock takes the new base.
+`flext-target-ldif` and `flext-target-oracle-oic` did so on 2026-12-25: the first stores
+its records, the second refuses them, because it has no store.
 
 ## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
 
 **Maturity: ACCEPTED** by the operator on 2026-12-25. Rule 1 is active in
-`flext-meltano`; rule 2 is not active in any connector yet. Requirements and acceptance
-are R-01 and R-04 of the [connector driver PRD](../../prd/data/connector-drivers.md).
+`flext-meltano`. Rule 2 is active for `flext-tap-ldif` through
+`FlextMeltanoSingerTesting.tap_tests`; the declaration lives in `flext-meltano` because
+only that package imports `singer_sdk`. Requirements and acceptance are R-01 and R-04 of
+the [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** The base ignored the saved position, so every incremental run sent all the
 records again. No test noticed it, because no connector runs the standard tests of the

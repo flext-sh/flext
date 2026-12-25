@@ -1,6 +1,6 @@
 # Codemod Rules
 
-<!-- Revision 2026-12-24.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; supersedes 2026-12-24.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -9,11 +9,13 @@
   - [Production usage and method visibility](#production-usage-and-method-visibility)
   - [Derivation caches](#derivation-caches)
 - [Authored rules](#authored-rules)
+  - [Rope operations and their limits](#rope-operations-and-their-limits)
   - [Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)](#pyrefly-strict-typing-cures-campaign-flext-osru9-census-2026-10-28)
   - [One relocation law: every declaration lives in its family](#one-relocation-law-every-declaration-lives-in-its-family)
   - [One construction owner: the model, never the protocol](#one-construction-owner-the-model-never-the-protocol)
   - [One domain layout: private parts behind one facade](#one-domain-layout-private-parts-behind-one-facade)
   - [One rule per law](#one-rule-per-law)
+  - [Test rules run as one group](#test-rules-run-as-one-group)
 - [Text rules](#text-rules)
 - [Tests and snapshots](#tests-and-snapshots)
 - [Workflow](#workflow)
@@ -197,6 +199,25 @@ Test assertions follow the
 [workspace assertion standard](using-flext-tests.md#workspace-assertion-standard). A
 rewrite keeps Python's evaluation and scope semantics; it does not merely remove the
 `assert` token.
+
+### Rope operations and their limits
+
+Prefer the native operation, and know what it does not do. These facts were run on the
+locked fork (`1.15.2+dc.14`) on 2026-12-25:
+
+- **Search by name, not by rule.** One `SimilarFinder` pass of `${f}(${a})` over
+  `flext-infra` takes 14 s. With the project parsed, one `occurrences.create_finder`
+  search takes 0.7 to 6.8 s. Rules that share a name share one search, a search reads
+  only the files whose text has the name, and a group of rules runs in one callback.
+- **An unresolved name is "not proven".** `evaluate.eval_node` returns nothing for it.
+  Report it; never treat it as admitted, and never fall back to the spelling.
+- **`ImportOrganizer.expand_star_imports` is forbidden on a package with lazy exports.**
+  Rope cannot see the published names, so it deletes the import and leaves its uses.
+- **`Rename` and `MoveModule` do not edit `_LAZY_IMPORTS`.** The map holds text. The new
+  initializers join the same staged candidate.
+- **`ModuleImports` reads the module header.** An import inside a function comes from
+  the scope of that function.
+- **No operation turns forwarding into inheritance.**
 
 ### Pyrefly strict-typing cures (campaign flext-osru9, census 2026-10-28)
 
@@ -387,12 +408,13 @@ These laws bind. No catalog rule in `config/rules/` states them today; what exis
 is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 `flext-lqfqo`):
 
-- **Letter binding and import header.** A name a module uses but binds nowhere is
-  bound from the package that publishes it, grouped into one statement per package;
-  the own letter, competing and duplicate origins, module-path and module-object
-  reads are rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
-  `import-normalization` (`_utilities/_import_law/`), rewrites import forms; coverage
-  of each case here is not mapped.
+- **Letter binding and import header.** A name a module uses but binds nowhere is bound
+  from the package that publishes it, grouped into one statement per package; the own
+  letter, competing and duplicate origins, module-path and module-object reads are
+  rewritten to the binding ADR-028 Decision 10 elects. Today engine code,
+  `import-normalization` (`_utilities/_import_law/`), rewrites import forms. The
+  [import-law PRD](../prd/infra/import-law-codemod.md#current-state-measured) maps what
+  it repairs, what it leaves and what the check misses.
 - **Constant type sets.** `isinstance(value, <set>)` outside the constants family,
   when the set is exactly a declared tuple-of-classes constant, is replaced by that
   constant. A renderer exists (`_utilities/_codemod/type_set_rules.py`: it elects
@@ -404,6 +426,20 @@ is named under each, and their return as rules is tracked in `flext-brr3y` (epic
 
 A package initializer never publishes a child package object. Consumers import a
 child's names from the child package (ADR-028).
+
+### Test rules run as one group
+
+*Decided on 2026-12-25, not built.* The test laws are rows of `contracts.yaml`, marked with
+one group and executed by one `make mod` call inside the existing Rope cycle: one
+workspace, one plan, one publication, one second pass that must change nothing. They add
+no catalog file, engine or callback class. Law, verdicts and proof of retirement:
+[ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+Work: [execution plan](../plans/2026-12-25-test-law-codemod.md).
+
+Which forms Rope matches, and which it silently does not, is stated once in the
+[Rope rules README](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/rules/rope/README.md#patterns-that-never-match).
+Read it before writing a pattern: a zero is evidence only when the same pattern matched
+a known site.
 
 ## Text rules
 
@@ -455,6 +491,7 @@ and failure behavior; explain why edit-only rows do not apply.
 | Public behavior     | Before/after consumer outcomes preserve values, typed failures, evaluation order and side effects affected by the change. The expected result is independent of the transformation's own producer.                                                                                                                                                 |
 | Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
 | Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
+| Independent count   | Before the rule runs, count the sites by a means that is not the rule. The matches, the refusals and that count must reconcile; a difference is a false negative or a false positive until it is explained.                                                                                                                                        |
 | Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
 
 For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in
