@@ -164,6 +164,13 @@ Known gap (measured 2026-12-25): untracked files, scripts without a `.py` suffix
 YAML, notebooks and templates do not count as callers. Search the repository for
 a name with `git grep -w` before you accept its removal.
 
+Known defect (measured 2026-12-25 on `flext-infra` `efa1f99a1b`; the tip has the same
+guard): the new private name is compared only with the names of the class itself. When a
+subclass already has `_compute`, the rename of `compute` in the base makes the subclass
+override it, and the program changes its result without an error. Until delivery 3d of
+the [plan](../plans/2026-12-25-retired-law-batches.md#deliveries) lands, search the
+subclasses, also in the consumer roots, before you accept a privatization.
+
 ### Derivation caches
 
 The Infra work directory (`settings.work_dir`) holds only the content-addressed

@@ -164,6 +164,7 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 3a       | Join three pairs of rows                                                                         | Catalog                                                            | the cases that exist                                                             | -                   |
 | 3b       | Join the six factory rows; remove the closed scope and its comments                              | Catalog                                                            | `codemod/test_rope_contract_fields.py`, and one member outside the scope         | 3a                  |
 | 3c       | A repair never deletes a comment: [gap 1](#gaps-that-several-laws-share)                         | `contracts.py` in phases                                           | Catalog, and each row that repairs today                                         | -                   |
+| 3d       | A private name never hides one of the hierarchy: [gap 4](#gaps-that-several-laws-share)          | `codemod/loop/production_usage.py`                                 | `codemod/test_production_usage.py`: a base, a subclass or a consumer has it      | -                   |
 | 4a       | The size of a pool moves to `flext-cli`                                                          | `_utilities/execution_budget.py`; in `flext-cli`, `_utilities/`    | `test_execution_budget.py`, moved with its owner                                 | -                   |
 | 4b       | The standard modules enter the owner table                                                       | the table that import delivery 3 reads                             | `codemod/test_import_forms.py`                                                   | Import delivery 3   |
 | 7a       | The other two [gaps of the engine](#gaps-that-several-laws-share)                                | `contracts.py` in phases, `_models/codemod.py`, the Rope fork      | `codemod/test_rope_contract_bindings.py`                                         | Line 1              |
@@ -203,7 +204,8 @@ that [the operator refused](#native-options-first), 11e to the layers that he
 [withdrew](#laws-whose-reason-ended), and nobody uses them again. Several
 deliveries change the Catalog: merge the tip before each one, and keep each row whole.
 
-**What can start today:** line 1, and 2c, 3a, 3c and 4a. The rest waits for one of these.
+**What can start today:** line 1, and 2c, 3a, 3c, 3d and 4a. The rest waits for one of
+these.
 
 ### Prompt for one delivery
 
@@ -318,16 +320,18 @@ function, without an edit; the one of a class or of a type alias works.
 
 ### Gaps that several laws share
 
-Delivery 3c closes the first and 7a the other two, in the planner that exists. None of
-them needs a new reader.
+Delivery 3c closes the first and 7a the next two, in the planner that exists. Delivery 3d
+closes the fourth, in the callback `production-usage`. None of them needs a new reader.
 
 | Gap                         | Today                                                                                                                                                                                                                      | Change                                                                                                                                    | Serves                                                                              |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 1. A comment disappears     | The planner refuses to lose a comment only when the pattern is an `assert`. Every other row deletes it in silence. The active row `result-failure-rebind` does it: a comment above `res.error` inside `fail(...)` was lost | Apply the same check, in `_require_contract_evaluation`, to every row that replaces text: a comment outside the captures refuses the site | All repairs, first `railway-composition`                                            |
 | 2. A keyword of a call      | `missing_keywords` admits a call by a keyword that it does not have. Nothing admits a call by one that it has                                                                                                              | The opposite field beside it, read by the same function, `_admit_invocation_arguments`, with the pattern `${f}` and `call_target: f`      | `opaque-field`, `polymorphic-dump`, `data-contract`, and the size in `bounded-pool` |
 | 3. The name of an exception | `guarded_by` proves the test of an `if`. Nothing proves that a name comes from `except ... as`                                                                                                                             | The same proof for that binding, in the Rope fork where `guarded_by` is                                                                   | `cause-kept`, `failure-sentinel`                                                    |
+| 4. A private name is taken  | `_record_local` compares the new name `_x` only with the class itself. A subclass that has `_x` then overrides the renamed method: `Child().run()` gave `service` before and `child` after, and the run reported success   | Refuse the site. `_derived_members` must also compare `_x` with each source base, and `_consumer_reads` must also search for `_x`         | Every privatization of `callback:production-usage`                                  |
 
-Gap 1 loses text of an author today, so 3c waits for nothing and goes first.
+Gap 1 loses text of an author today, and gap 4 changes the result of a program without an
+error. So 3c and 3d wait for nothing and go first.
 
 ### Cases that every row needs
 
@@ -1193,6 +1197,7 @@ detail of their own lines.
 | 3a       | Reduction                                         | Ready to start                  |              |          |
 | 3b       | Reduction                                         | Not started                     |              |          |
 | 3c       | Reduction                                         | Ready to start                  |              |          |
+| 3d       | Engine gaps                                       | Ready to start                  |              |          |
 | 4a       | Owners in the wrong domain                        | Ready to start                  |              |          |
 | 4b       | Owners in the wrong domain                        | Not started                     |              |          |
 | 5        | Tests, in the test-law plan                       | Not started                     |              |          |
