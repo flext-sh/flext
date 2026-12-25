@@ -7,6 +7,7 @@
 - [Deprecation window](#deprecation-window)
 - [Correction authority](#correction-authority)
 - [Blocked capabilities](#blocked-capabilities)
+- [Measured limits of the locked Rope](#measured-limits-of-the-locked-rope)
 
 <!-- TOC END -->
 
@@ -193,3 +194,26 @@ keeps its source; an alternative parser is never silently kept. The site stays
 a violation and the rule is completed at its owner
 ([ADR-028 Decision 21](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21),
 item 5).
+
+## Measured limits of the locked Rope
+
+Measured on 2026-12-25 with the revision that `flext-infra` locks, 1.15.2+dc.13
+(`94d01ea9`), by calling Rope itself on small projects. The engine can refuse a case before
+it reaches Rope. Measure again when the lock moves.
+
+| Case                                                                      | Result                                                                | What a rule does                                                                       |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `organize_imports` over `from pkg.a import *` that only re-exports        | The import is deleted, and the file stays empty                       | Never organizes a package initializer; the generator owns it                           |
+| `Rename` of a Pydantic field                                              | `M(name="a")`, dictionary keys and JSON keep the old name, in silence | Treats a field name as a published contract: refuse, or move it with an alias          |
+| `Restructure` over an expression with a comment inside                    | The comment is lost                                                   | Refuses the site                                                                       |
+| `Rename` of a PEP 695 type parameter                                      | Refused with an error                                                 | Lists the site as refused                                                              |
+| `except A, B:` without parentheses (PEP 758)                              | Not parsed: the interpreter is Python 3.13                            | Nothing until the interpreter moves                                                    |
+| `MultiProjectRefactoring`                                                 | One project after another, with no common transaction                 | Computes every change first, then publishes producers before consumers                 |
+
+Three limits reported for the upstream project do not exist in this revision: patterns over
+functions with annotated parameters work, and the two reported forms of a sequence in
+`match` and the f-strings of PEP 701 keep every byte.
+
+Published advice for large codemods also says to undo everything when one repository fails,
+and to choose the sites with the standard `ast` module. Neither applies here: a defect is
+corrected forward, and Rope alone reads Python.

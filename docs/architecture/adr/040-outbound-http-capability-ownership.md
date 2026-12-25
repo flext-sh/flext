@@ -85,6 +85,13 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     package above reuses it, as the [PRD](../../prd/platform/hierarchical-reuse.md#which-mechanism-carries-what)
     says.
     A second implementation above the owner is a defect, not a specialization.
+13. **A redirect is followed only when the settings declare a limit.**
+    `settings.Api.max_redirects` is zero by default, and the client then returns the
+    redirect as the answer. Above zero, only a safe method without a body follows. A call
+    that leaves its origin keeps `Accept`, `Accept-Language` and `User-Agent` and nothing
+    else that could name the caller: no credential, cookie, TLS name or TLS exception,
+    also when a later address returns home. An address that cannot be called and one
+    redirect too many are failures.
 
 ## Reuse in the HTTP lineage
 
@@ -110,8 +117,18 @@ subtracted at each migration. The precedent is `flext-tap-ldap`, which went from
 The two OIC token requests are not identical. The library sends `scope` with the Basic
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
-requires `scope` and defines no `audience`, so the form of the library stays. One request
-against a real identity service confirms it before the tap loses its own.
+requires `scope` and defines no `audience`, so the form of the library stays.
+
+Amended on 2026-12-25: the published reference decides the request, because no real
+instance is available. The library itself disagreed with it in the address, in the scope
+and in the instance name. The
+[contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
+records each point. The first request against a real instance confirms the table; it does
+not hold the correction.
+
+A read of a collection has three outcomes: a page, the end, or a failure. An answer
+outside 2xx, a page without its declared field and a read that cannot advance are
+failures. None of them is an empty collection.
 
 ## Options and why the others fail
 
@@ -153,12 +170,13 @@ against a real identity service confirms it before the tap loses its own.
 
 ## State of implementation
 
-| Decision item | Status                                                                             | Durable evidence                                                                                               |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api` and `flext-plugin`; candidates in `flext-auth`, `flext-grpc` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
-| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
-| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
+| Decision item | Status                                                               | Durable evidence                                                                                                                                                                        |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-grpc` and `flext-auth` | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265) and [flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215); the corrections of the review of #215 are open |
+| 11            | Merged in `flext-api`                                                | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock                                                                          |
+| 13            | Candidate written in `flext-api`; `flext-quality` is its consumer    | the same progress table                                                                                                                                                                 |
+| 12            | Candidates written and reviewed for the three Oracle packages        | the progress table of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#progress)                                                                                |
+| Consumers     | Direction                                                            | order in the same plan                                                                                                                                                                  |
 
 ## Operator decisions
 
@@ -169,3 +187,7 @@ The operator approved the recommendations on 2026-12-24:
    [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.
+
+On 2026-12-25 the operator accepted decision item 13 (R-14 of the PRD), and that the
+operations of `flext-oracle-oic` without a published endpoint leave without the transition
+of [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
