@@ -190,10 +190,11 @@ targets are done: each one stores or refuses, and three are proven on a real ser
   server uses the shared container of `flext-tests`.
 - [ ] Declare the standard target tests of the SDK the same way, in `flext-meltano`,
   beside the storage contract `FlextTestsSingerTargetContract`.
-- [ ] Convert `flext-tap-oracle`: use the inherited base instead of reading the whole
+- [ ] Convert `flext-tap-oracle`, which has no consumer that reads data: use the inherited base instead of reading the whole
   table, take the access from `flext-db-oracle`, and delete its command line. This also
   closes the `--help` failure of bead `flext-jt87g`.
-- [ ] Convert the OIC and WMS taps after step A.
+- [ ] Convert the WMS tap first, after slice 6 of step A: it is the only one that a
+  pipeline declares to read data. The OIC tap follows slice 5 of the same step.
 - [ ] Use `FetchRequest.start_value` in each driver whose source documents a filter.
 - [ ] Give the four dbt packages a model or send them to step E: they have none.
 
@@ -288,8 +289,11 @@ Each one has a default, so no other row waits.
    accept; it removes 60 copies and was proven on two packages.
 2. **Archive each library without a consumer.** Default: do not archive; the package stays
    frozen until the answer.
-3. **Where the connectors run today.** Default: convert by the size of the reduction and
-   keep the dbt packages without a model frozen.
+3. **Where the connectors run today.** Answered on 2026-12-25: no run is proven, and one
+   pipeline declares `flext-tap-oracle-wms` and `flext-target-oracle`. That tap is the
+   first conversion; the others wait, and the dbt packages without a model stay frozen.
+   The order is in the
+   [connector PRD](../prd/data/connector-drivers.md#open-decisions).
 4. **The link checker follows redirects**, R-14 of outbound HTTP. Default: accept, with
    the declared limit.
 5. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle.

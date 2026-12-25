@@ -91,7 +91,18 @@ destination. The targets of OIC and WMS have no store, so they refuse the record
   and discarded. Since
   [pull request 237](https://github.com/flext-sh/flext-meltano/pull/237) it carries the
   position, and each driver whose source can filter still has to use it.
-- No application of the census of 2026-12-24 imports one of these connectors.
+- No connector has a proven run in production. A search of 2026-12-25 over the private
+  projects, their trackers, the support desk and the shared documents found one consumer:
+  a pipeline that declares `flext-tap-oracle-wms` and `flext-target-oracle`, with a load
+  every two hours. It also depends on `flext-tap-oracle` and `flext-target-oracle-wms`,
+  only for the names of their facades.
+- That pipeline does not start today. With its own lock, each command stops on the import
+  of a name that `flext-core` retired. With the tips, both connectors refuse its
+  configuration: the options that it writes no longer exist. Its tracker still has the
+  first real run open. What a host outside these sources keeps installed was not seen.
+- The other six connectors and the four dbt packages have no consumer. The libraries
+  below them do: `flext-ldap`, `flext-ldif` and `flext-db-oracle` serve private projects
+  directly, without Singer.
 - The target base flushed at each STATE message and then dropped it, while `singer_sdk`
   0.54.9 wrote the bookmark for an equivalent stream.
   [Pull request 235](https://github.com/flext-sh/flext-meltano/pull/235) corrected the
@@ -193,7 +204,7 @@ flowchart LR
 | 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234))                     | R-01             | none       |
 | 1b    | Every target stores or fails, and the base returns the position: delivered on 2026-12-25                                             | R-10, R-11       | none       |
 | 2     | Standard tests: taps in `flext-meltano`; the storage contract of the targets in `flext-tests`; the SDK tests of the targets next     | R-04             | none       |
-| 3     | The first connector with a real user                                                                                                 | R-02, R-03, R-09 | decision 1 |
+| 3     | `flext-tap-oracle-wms`, the first connector with a declared consumer                                                                 | R-02, R-03, R-09 | none       |
 | 4     | The others, one per delivery                                                                                                         | R-02, R-05       | slice 3    |
 | 5     | The filter at the source and the pipeline operations                                                                                 | R-06, R-07       | slice 3    |
 
@@ -201,7 +212,7 @@ flowchart LR
 
 | Assumption or risk                                                                    | Validation or response                                                        |
 | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Somebody outside the census uses a connector                                          | Decision 1 comes before any conversion or retirement                          |
+| Somebody outside the census uses a connector                                          | Searched on 2026-12-25; the operator is asked before any retirement           |
 | R-06 changes a public model                                                           | Accepted on 2026-12-25 as an amendment of ADR-006                             |
 | Delivery is at least once: a run cut between the store and the output repeats records | Targets store by key, so a repeat changes nothing; nobody claims exactly once |
 | `meltano.core` is not documented as a public interface                                | Only `flext-meltano` imports it, and each `make upg` runs its suite           |
@@ -220,8 +231,16 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Open decisions
 
-1. Where do the connectors run today? The answer sets the order; no user at all moves
-   them to [capability retirement](../platform/capability-retirement.md).
+None. Where the connectors run was answered by the search of 2026-12-25, in
+[current state](#current-state-measured), and it sets the order of R-05:
+
+1. `flext-tap-oracle-wms`, the only tap that a pipeline declares to read data, after the
+   HTTP client of `flext-oracle-wms`. `flext-target-oracle`, its pair, is converted.
+2. The options that the pipeline writes and the options that the two connectors accept
+   become the same, proven by one run of the real pipeline against a real source.
+3. The connectors without a consumer wait. Whether they leave is a decision of
+   [capability retirement](../platform/capability-retirement.md), and the default keeps
+   them.
 
 The four rules of this document (state, standard tests, the position that a target
 returns and the position in the fetch request) were accepted on 2026-12-25 and live in
@@ -231,4 +250,4 @@ returns and the position in the fetch request) were accepted on 2026-12-25 and l
 
 | Stakeholder    | Decision | Date       |
 | -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-24 |
+| FLEXT operator | Pending  | 2026-12-25 |

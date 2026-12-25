@@ -284,7 +284,7 @@ longer declares it.
 
 ## Open decisions
 
-1. Accept ADR-042.
+1. ADR-042: accepted by the operator on 2026-12-25.
 2. Authorize slice 2 under the lint-rule freeze of the
    [workspace contract](../../standards/workspace-contract.md). Key:
    `lint.flake8-tidy-imports.banned-api` in `flext-infra/config/tooling.yaml`. Old value:
@@ -346,6 +346,6 @@ the Rope cycle.
 
 ## Approval
 
-| Stakeholder    | Decision                                                           | Date       |
-| -------------- | ------------------------------------------------------------------ | ---------- |
-| FLEXT operator | Decision 2 accepted; decisions 6 and 7 refused; the others pending | 2026-12-25 |
+| Stakeholder    | Decision                                                                                  | Date       |
+| -------------- | ----------------------------------------------------------------------------------------- | ---------- |
+| FLEXT operator | Decisions 1 and 2 accepted; decisions 6 and 7 refused; the others keep their default      | 2026-12-25 |
