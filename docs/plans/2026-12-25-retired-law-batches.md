@@ -1,6 +1,6 @@
 # Retired Laws by Batch: Implementation Plan
 
-<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.2; supersedes 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -12,6 +12,7 @@
 - [What the engine proved](#what-the-engine-proved)
   - [Gaps that several laws share](#gaps-that-several-laws-share)
   - [Cases that every row needs](#cases-that-every-row-needs)
+  - [What each old form becomes](#what-each-old-form-becomes)
 - [Native options first](#native-options-first)
 - [Reduce before adding](#reduce-before-adding)
 - [Owners in the wrong domain](#owners-in-the-wrong-domain)
@@ -35,17 +36,17 @@
 The ast-grep catalog left with 366 rules. Three plans bring its laws back, each id in
 exactly one of them:
 
-| Plan                                                 | What it owns                                                       | Ids |
-| ---------------------------------------------------- | ------------------------------------------------------------------ | --: |
-| [Test laws](2026-12-25-test-law-codemod.md)          | The engine foundation (tasks 1 to 4) and the batch *Tests*         |  50 |
-| [Import laws](2026-12-25-import-law-codemod.md)      | Import form, loaders, places, names, composition and the mark      |   7 |
-| This plan                                            | The other nine batches, the native options and the first reduction | 184 |
+| Plan                                            | What it owns                                                       | Ids |
+| ----------------------------------------------- | ------------------------------------------------------------------ | --: |
+| [Test laws](2026-12-25-test-law-codemod.md)     | The engine foundation (tasks 1 to 4) and the batch *Tests*         |  50 |
+| [Import laws](2026-12-25-import-law-codemod.md) | Import form, loaders, places, names, composition and the mark      |   7 |
+| This plan                                       | The other nine batches, the native options and the first reduction | 184 |
 
 The count covers the ids that are lost or held in part in the
 [ledger](../prd/infra/retired-rule-ledger.md), 241 in all. The import-law plan also covers
 forms that the old catalog never had.
 
-**Goal:** the 63 laws below are held in every FLEXT project by the cheapest tool that can
+**Goal:** the 61 laws below are held in every FLEXT project by the cheapest tool that can
 hold them, with less code in `flext-infra` than before and no error introduced.
 
 **Requirements:** R-01 to R-04 and R-17 to R-20 of the
@@ -131,10 +132,10 @@ failed, and the next command.
 |    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                                        |
 |    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                                        |
 |    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                                 |
-|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4; decisions 8 and 9 only for 8i   |
+|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4                                  |
 |    9 | Batch *Engine*                                                                                                                                            | Slice 8 of the PRD                            |
 |   10 | Batch *Modules*                                                                                                                                           | Line 6                                        |
-|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades; decision 10 only for 11e     |
+|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades                               |
 |   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch                         |
 |   13 | The import verdict aborts the commit: [step 11](2026-12-25-import-law-codemod.md#step-11-abort-the-commit) of the import-law plan                         | Line 12, for the import laws in every project |
 
@@ -163,6 +164,7 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 3a       | Join three pairs of rows                                                                         | Catalog                                                            | the cases that exist                                                             | -                   |
 | 3b       | Join the six factory rows; remove the closed scope and its comments                              | Catalog                                                            | `codemod/test_rope_contract_fields.py`, and one member outside the scope         | 3a                  |
 | 3c       | A repair never deletes a comment: [gap 1](#gaps-that-several-laws-share)                         | `contracts.py` in phases                                           | Catalog, and each row that repairs today                                         | -                   |
+| 3d       | A private name never hides one of the hierarchy: [gap 4](#gaps-that-several-laws-share)          | `codemod/loop/production_usage.py`                                 | `codemod/test_production_usage.py`: a base, a subclass or a consumer has it      | -                   |
 | 4a       | The size of a pool moves to `flext-cli`                                                          | `_utilities/execution_budget.py`; in `flext-cli`, `_utilities/`    | `test_execution_budget.py`, moved with its owner                                 | -                   |
 | 4b       | The standard modules enter the owner table                                                       | the table that import delivery 3 reads                             | `codemod/test_import_forms.py`                                                   | Import delivery 3   |
 | 7a       | The other two [gaps of the engine](#gaps-that-several-laws-share)                                | `contracts.py` in phases, `_models/codemod.py`, the Rope fork      | `codemod/test_rope_contract_bindings.py`                                         | Line 1              |
@@ -181,7 +183,7 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 8f       | `model-position`, one pull request for each position                                             | Catalog, `declaration_relocation.py` in phases                     | `codemod/test_rope_contract_family_routes.py`                                    | 8a                  |
 | 8g       | `untyped`, `private-probe`, `mro-probe`                                                          | Catalog                                                            | Catalog                                                                          | Test-law task 7     |
 | 8h       | `declaration-family`, `runtime-protocol`                                                         | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | Import delivery 7c  |
-| 8i       | `unproved-type`, `type-form`                                                                     | `config/tooling.yaml`, the ledger                                  | one forbidden and one allowed file for the name                                  | Decisions 8 and 9   |
+| 8i       | `unproved-type`                                                                                  | `config/tooling.yaml`, the ledger                                  | one forbidden and one allowed file for the name                                  | Line 1              |
 | 8j       | `capability-owner`, `injected-dependency`, `process-outcome`                                     | the owner table, Catalog                                           | `codemod/test_import_forms.py`, Catalog                                          | 4b                  |
 | 8k       | `bounded-pool`                                                                                   | Catalog                                                            | Catalog                                                                          | 4a, 7a              |
 | 8l       | `process-state`, `bytecode`, `no-suppression`, `make-owner`                                      | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | Test-law task 7     |
@@ -195,14 +197,15 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 11b      | `facade-base`, `plain-namespace`, `mixin-implementation`                                         | `facade_bases.py` in phases, `facade_components.py`                | `codemod/test_facade_base_cutover.py`                                            | 11a                 |
 | 11c      | `one-namespace`, one pull request for each repository                                            | `nesting.py`, `family_flatten.py` in phases                        | `codemod/test_family_flatten.py`                                                 | 11b                 |
 | 11d      | `data-only-family`                                                                               | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | 8h                  |
-| 11e      | `package-layers`                                                                                 | decided by PRD decision 10                                         | decided with it                                                                  | Decision 10         |
 | 12       | After each batch, two for each consumer: first the lock with zero findings, then the corrections | the consumer                                                       | the tests of the consumer                                                        | The batch, and 3c   |
 
 `family-import` is held by import delivery 3. The numbers 2a and 2b belonged to the keys
-that [the operator refused](#native-options-first), and nobody uses them again. Several
+that [the operator refused](#native-options-first), 11e to the layers that he
+[withdrew](#laws-whose-reason-ended), and nobody uses them again. Several
 deliveries change the Catalog: merge the tip before each one, and keep each row whole.
 
-**What can start today:** line 1, and 2c, 3a, 3c and 4a. The rest waits for one of these.
+**What can start today:** line 1, and 2c, 3a, 3c, 3d and 4a. The rest waits for one of
+these.
 
 ### Prompt for one delivery
 
@@ -266,6 +269,19 @@ open.
    `make mod RULES=<id>`, then items 7 and 8. The delivery ends when no member has a
    finding. Line 12 then takes it to the consumers.
 
+#### When `make upg` or the commit stops
+
+Measured on 2026-12-25 in two members and one consumer with old locks.
+
+| What you see                                                                         | Cause                                                            | Do                                                                                                    |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| A `SyntaxError` or an import error inside `flext_infra`                              | The tip of `flext-infra` is broken, and `make upg` takes the tip | Do not go on and do not pin an old revision. Look for the bead of the repair, or repair the tip first |
+| `uv.lock does not match the declared requirements`, after the first `make upg`       | The new generator wrote new requirements in `pyproject.toml`     | Run `make upg` a second time, then `make gen`                                                         |
+| `installed rope ... differs from the rope dc-use`                                    | An old `override-dependencies` pins one Rope commit              | Run the `uv pip install --reinstall-package rope` command that the message gives, then `make upg`     |
+| `make gen` does not exist                                                            | The `Makefile` is older than the verb                            | The local `make check` generates, this one time. The new `Makefile` has the verb                      |
+| Mise refuses a configuration that is not trusted                                     | A new clone or worktree; each submodule has its own file         | `mise trust .mise.toml` and `direnv allow` in the project and in each submodule                       |
+| `make upg` cannot reach `mise-versions.jdx.dev`, `nodejs.org` or the GitHub releases | A cloud machine with a closed network                            | Run it on a machine that reaches them, and bring only the locks                                       |
+
 A case that no tool holds is not a reason to stop: record it in the family, with the
 proof, and take the next step of [ADR-042](../architecture/adr/042-least-code-owner-ladder.md).
 
@@ -304,16 +320,18 @@ function, without an edit; the one of a class or of a type alias works.
 
 ### Gaps that several laws share
 
-Delivery 3c closes the first and 7a the other two, in the planner that exists. None of
-them needs a new reader.
+Delivery 3c closes the first and 7a the next two, in the planner that exists. Delivery 3d
+closes the fourth, in the callback `production-usage`. None of them needs a new reader.
 
 | Gap                         | Today                                                                                                                                                                                                                      | Change                                                                                                                                    | Serves                                                                              |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 1. A comment disappears     | The planner refuses to lose a comment only when the pattern is an `assert`. Every other row deletes it in silence. The active row `result-failure-rebind` does it: a comment above `res.error` inside `fail(...)` was lost | Apply the same check, in `_require_contract_evaluation`, to every row that replaces text: a comment outside the captures refuses the site | All repairs, first `railway-composition`                                            |
 | 2. A keyword of a call      | `missing_keywords` admits a call by a keyword that it does not have. Nothing admits a call by one that it has                                                                                                              | The opposite field beside it, read by the same function, `_admit_invocation_arguments`, with the pattern `${f}` and `call_target: f`      | `opaque-field`, `polymorphic-dump`, `data-contract`, and the size in `bounded-pool` |
 | 3. The name of an exception | `guarded_by` proves the test of an `if`. Nothing proves that a name comes from `except ... as`                                                                                                                             | The same proof for that binding, in the Rope fork where `guarded_by` is                                                                   | `cause-kept`, `failure-sentinel`                                                    |
+| 4. A private name is taken  | `_record_local` compares the new name `_x` only with the class itself. A subclass that has `_x` then overrides the renamed method: `Child().run()` gave `service` before and `child` after, and the run reported success   | Refuse the site. `_derived_members` must also compare `_x` with each source base, and `_consumer_reads` must also search for `_x`         | Every privatization of `callback:production-usage`                                  |
 
-Gap 1 loses text of an author today, so 3c waits for nothing and goes first.
+Gap 1 loses text of an author today, and gap 4 changes the result of a program without an
+error. So 3c and 3d wait for nothing and go first.
 
 ### Cases that every row needs
 
@@ -322,13 +340,31 @@ one more argument; the name imported by an alias and by its module; another obje
 the same name; the site already correct; two sites in one function; and a file with
 syntax of PEP 695, PEP 696 and PEP 701. A repair also needs a receiver that is a call.
 
+### What each old form becomes
+
+Counted in the 366 rules at `db5f69f82a`; one rule can use several forms. ast-grep matched
+the shape of the text. Rope matches the object, so a form with no object behind it does not
+become a repair.
+
+| Old form              |         Rules |   With a fix | In Rope                                                                                                         |
+| --------------------- | ------------: | -----------: | --------------------------------------------------------------------------------------------------------------- |
+| `pattern`             |           288 |          181 | The `pattern` and `goal` of a row                                                                               |
+| `regex`               |           204 |           87 | `name=` or `type=` on the capture. A name that only looks alike is a near miss, with its own case               |
+| `constraints`         |           116 |           85 | A typed argument of the row                                                                                     |
+| `any`, `matches`      |      165, 138 |       67, 81 | `variants` of one row, or alternatives of one argument                                                          |
+| `inside`              |           201 |          109 | `scope_kinds`, `annotation_only` or `implementation_owner`, when the scope is a fact and not a file name        |
+| `kind`, `has`, `not`  | 269, 239, 156 | 128, 119, 87 | A fact read from the object, in the phase that already owns it                                                  |
+| `transform`           |            39 |           35 | `Rename`, with the new name computed from the definition                                                        |
+| `follows`, `precedes` |        17, 14 |        9, 12 | No equal: order in the text proves nothing about the object. The law finds another fact, or the site is refused |
+| `nthChild`            |            36 |           21 | The same: the position is not the argument. Use the parameter name of the callee                                |
+
 ## Native options first
 
 Ruff already selects every rule, so no Ruff rule is left to turn on. The old forbidden and
 allowed examples ran through all the rules of Ruff 0.17.7 on 2026-12-25: besides `assert`,
-whose exception is PRD decision 5, no unused rule holds a lost law. What is left are
-options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that the policy
-does not list.
+whose exception leaves by PRD decision 5, no unused rule holds a lost law. What is left
+are options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that the
+policy does not list.
 
 **The operator refused them on 2026-12-25**
 ([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). No key of
@@ -409,16 +445,19 @@ old one in the same change, and only then add the law.
 
 ## Laws whose reason ended
 
-Some old rules served a tool that FLEXT retired. A law without a reason is code to
-maintain, so each one needs a decision, not a new row.
+The operator withdrew six ids on 2026-12-25, in
+[PRD decisions 8 and 10](../prd/infra/infra-least-code.md#open-decisions). Nobody restores
+them, and the [ledger](../prd/infra/retired-rule-ledger.md#withdrawn) lists them.
 
-- **`type-form`.** Two rules convert a type alias to `TypeForm(...)` because Pyright
-  inferred `TypeAdapter[Unknown]`. Pyrefly infers `TypeAdapter[Mapping[str, JsonValue]]`
-  with and without the conversion, measured on `u.type_adapter(t.JsonMapping)`. The members
-  have 80 calls. The other two `TypeForm` rules fix where the name is imported from: that
-  ruling stands, and `type-form-import` holds it. PRD decision 8.
-- **`recursive-type-alias`.** Its reason is that Mypy expanded the alias without end.
-  Measure Pyrefly on one recursive alias before the decision.
+- **`TypeForm` conversion.** `pydantic-adapter-typeform`,
+  `pydantic-adapter-typeform-annotated-none` and `recursive-type-alias` served Pyright and
+  Mypy. The uses that exist are not findings. An alias goes through `u.type_adapter`, never
+  through a direct `TypeAdapter`. Where `TypeForm` is imported from stays a law, and
+  `type-form-import` holds it.
+- **Empty layers.** `require-canonical-facade-family`, `require-service-facade-layers` and
+  `require-family-base-module` demanded layers that a package does not use. A layer exists
+  when the package declares something in it or composes two or more parents in it. A facade
+  that only composes is not empty: without it the letter resolves to one parent.
 
 The old rules also named the phases `module-end` and `notice-last` of `make mod`. They no
 longer exist: `publication` and `docstring-form` name what replaces them.
@@ -583,9 +622,8 @@ the ledger: 545.
 
 ### Pydantic
 
-A model states its contract once, with native Pydantic 2 forms. Families: 14. Old ids:
-
-43. Uses in the ledger: 698.
+A model states its contract once, with native Pydantic 2 forms. Families: 13.
+Old ids: 40. Uses in the ledger: 698.
 
 #### config-preset
 
@@ -722,14 +760,6 @@ A model states its contract once, with native Pydantic 2 forms. Families: 14. Ol
 - **Result:** Repair.
 - **Near miss that must pass:** An object that may not be a model.
 
-#### type-form
-
-- **Law:** A type expression reaches an adapter in the form that the checker reads.
-- **Old ids:** `pydantic-adapter-typeform`, `pydantic-adapter-typeform-annotated-none`,
-  `recursive-type-alias`.
-- **Tool:** None: [the reason ended](#laws-whose-reason-ended).
-- **Result:** PRD decision 8.
-
 #### type-form-import
 
 - **Law:** `TypeForm` has one spelling, imported from `typing_extensions`.
@@ -778,8 +808,8 @@ ids: 31. Uses in the ledger: 2,404.
 - **Tool:** `banned-api` `typing.cast`, `typing.TypeGuard` and `typing.TypeIs`, after
   the repairs.
 - **Result:** Refuse; the declaration is corrected.
-- **Near miss that must pass:** PRD decision 9: the two old rules disagree about
-  `flext-core`. A plain `isinstance` stays legal.
+- **Near miss that must pass:** A plain `isinstance` stays legal. `flext-core` is no
+  exception (PRD decision 9): repair the outermost project first and `flext-core` last.
 
 #### field-contract
 
@@ -1044,8 +1074,8 @@ ledger: 6,907.
 
 ### Facades
 
-The largest. It waits for the generated facades of ADR-018. Families: 9. Old ids: 31.
-Uses in the ledger: 18,611.
+The largest. It waits for the generated facades of ADR-018. Families: 8. Old ids: 28.
+Uses in the ledger: 16,194.
 
 #### letter-once
 
@@ -1130,15 +1160,6 @@ Uses in the ledger: 18,611.
 - **Result:** Refuse; the real owner is composed.
 - **Near miss that must pass:** A `Protocol`, an abstract method and an overload.
 
-#### package-layers
-
-- **Law:** A package has the layers that it uses.
-- **Old ids:** `require-canonical-facade-family`, `require-service-facade-layers`,
-  `require-family-base-module`.
-- **Tool:** None before PRD decision 10.
-- **Result:** PRD decision 10.
-- **Near miss that must pass:** A small package: an empty layer has no consumer.
-
 ## Held in part by the other plans
 
 Each plan has a step that closes the missing forms of its ids.
@@ -1176,6 +1197,7 @@ detail of their own lines.
 | 3a       | Reduction                                         | Ready to start                  |              |          |
 | 3b       | Reduction                                         | Not started                     |              |          |
 | 3c       | Reduction                                         | Ready to start                  |              |          |
+| 3d       | Engine gaps                                       | Ready to start                  |              |          |
 | 4a       | Owners in the wrong domain                        | Ready to start                  |              |          |
 | 4b       | Owners in the wrong domain                        | Not started                     |              |          |
 | 5        | Tests, in the test-law plan                       | Not started                     |              |          |
@@ -1196,7 +1218,7 @@ detail of their own lines.
 | 8f       | *Annotations*                                     | Not started                     |              |          |
 | 8g       | *Annotations*                                     | Not started                     |              |          |
 | 8h       | *Annotations*                                     | Not started                     |              |          |
-| 8i       | *Annotations*, *Pydantic*                         | Waits for PRD decisions 8 and 9 |              |          |
+| 8i       | *Annotations*, *Pydantic*                         | Not started                     |              |          |
 | 8j       | *Runtime*                                         | Not started                     |              |          |
 | 8k       | *Runtime*                                         | Not started                     |              |          |
 | 8l       | *Runtime*                                         | Not started                     |              |          |
@@ -1210,6 +1232,5 @@ detail of their own lines.
 | 11b      | *Facades*                                         | Not started                     |              |          |
 | 11c      | *Facades*                                         | Not started                     |              |          |
 | 11d      | *Facades*                                         | Not started                     |              |          |
-| 11e      | *Facades*                                         | Waits for PRD decision 10       |              |          |
 | 12       | Consumers, one row for each batch                 | Not started                     |              |          |
 | 13       | The import verdict aborts, in the import-law plan | Not started                     |              |          |

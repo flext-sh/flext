@@ -27,11 +27,11 @@ judges its law today.
 | [Held](#held)                 |    47 | A live check reports every forbidden example            |
 | [Held in part](#held-in-part) |    47 | A live check reports some of the forms; the others pass |
 | [Closed](#closed)             |    74 | A one-time migration with no use left in the 31 members |
-| [Lost](#lost)                 |   194 | No check was found. The law still binds                 |
-| [Withdrawn](#withdrawn)       |     4 | The operator withdrew the law                           |
+| [Lost](#lost)                 |   188 | No check was found. The law still binds                 |
+| [Withdrawn](#withdrawn)       |    10 | The operator withdrew the law                           |
 | Total                         |   366 |                                                         |
 
-Of the 194 lost rules, 123 have uses today and 71 have none. Several ids can be pieces of
+Of the 188 lost rules, 120 have uses today and 68 have none. Several ids can be pieces of
 one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
 
 ## How it was measured
@@ -274,13 +274,26 @@ restores these rules. `ban-noncanonical-import` still reports the form until ste
 | `rewire-pytest-type-to-tests-typings`             |   16 |
 | `rewire-pytest-class-constant-to-tests-constants` |    3 |
 
+On the same day the operator withdrew six more, by
+[decisions 8 and 10](infra-least-code.md#open-decisions). Three converted a type for a
+checker that FLEXT retired. The other three demanded a layer that a package does not use.
+
+| Rule                                       | Uses | Decision |
+| ------------------------------------------ | ---: | -------: |
+| `require-family-base-module`               | 1987 |       10 |
+| `require-canonical-facade-family`          |  349 |       10 |
+| `require-service-facade-layers`            |   81 |       10 |
+| `pydantic-adapter-typeform`                |    0 |        8 |
+| `pydantic-adapter-typeform-annotated-none` |    0 |        8 |
+| `recursive-type-alias`                     |    0 |        8 |
+
 ## Lost
 
 No check was found. The law still binds. The batch says with which laws an id returns. The
 batch *Tests* belongs to the [test-law
 plan](../../plans/2026-12-25-test-law-codemod.md); the [plan of the retired
 laws](../../plans/2026-12-25-retired-law-batches.md#the-laws) groups every other id in
-one of 63 laws and owns their order.
+one of 61 laws and owns their order.
 
 | Rule                                                      | Uses | Batch        |
 | --------------------------------------------------------- | ---: | ------------ |
@@ -288,7 +301,6 @@ one of 63 laws and owns their order.
 | `ban-embedded-source-literal`                             | 3581 | Modules      |
 | `require-facade-base`                                     | 2973 | Facades      |
 | `ban-concrete-family-class-import`                        | 2515 | Facades      |
-| `require-family-base-module`                              | 1987 | Facades      |
 | `ban-facade-second-namespace`                             | 1653 | Facades      |
 | `ban-model-facade-family-root`                            | 1506 | Facades      |
 | `dict-annotation-field-contract`                          |  562 | Annotations  |
@@ -296,7 +308,6 @@ one of 63 laws and owns their order.
 | `ban-behavior-in-declaration-layer`                       |  431 | Facades      |
 | `model-annotation-to-protocol`                            |  363 | Annotations  |
 | `consumer-annotation-names-protocol`                      |  362 | Annotations  |
-| `require-canonical-facade-family`                         |  349 | Facades      |
 | `require-field-description`                               |  267 | Descriptions |
 | `require-static-utility-method`                           |  265 | Modules      |
 | `ban-type-cast`                                           |  260 | Annotations  |
@@ -313,7 +324,6 @@ one of 63 laws and owns their order.
 | `require-field-description-default`                       |  107 | Descriptions |
 | `rewire-subscripted-default-factory`                      |   90 | Pydantic     |
 | `require-future-annotations`                              |   84 | Annotations  |
-| `require-service-facade-layers`                           |   81 | Facades      |
 | `ban-engine-python-ast`                                   |   79 | Engine       |
 | `tests-staticmethod-decorator-order`                      |   79 | Tests        |
 | `ban-test-assert`                                         |   75 | Tests        |
@@ -452,15 +462,12 @@ one of 63 laws and owns their order.
 | `property-docstring-check-to-whether`                     |    0 | Modules      |
 | `protocol-namespace-part-plain`                           |    0 | Annotations  |
 | `pure-propagation-ladder`                                 |    0 | Errors       |
-| `pydantic-adapter-typeform`                               |    0 | Pydantic     |
-| `pydantic-adapter-typeform-annotated-none`                |    0 | Pydantic     |
 | `pydantic-mappingproxy-default-factory`                   |    0 | Pydantic     |
 | `pydantic-typeform-import`                                |    0 | Pydantic     |
 | `railroad-ifelse-flat-map-callable`                       |    0 | Errors       |
 | `railroad-ifelse-identity-passthrough`                    |    0 | Errors       |
 | `railroad-ifelse-map-callable`                            |    0 | Errors       |
 | `railroad-try-model-validate`                             |    0 | Errors       |
-| `recursive-type-alias`                                    |    0 | Annotations  |
 | `remove-redundant-inner-namespace`                        |    0 | Facades      |
 | `require-frozen-value-object`                             |    0 | Pydantic     |
 | `require-protocol-inner-kind`                             |    0 | Annotations  |

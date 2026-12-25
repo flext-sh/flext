@@ -100,7 +100,7 @@ gate of its last commit and in make tests.
 - A row matches by native identity. Spelling alone never admits an edit or a deletion.
 - Published files are never rolled back; a defect is corrected forward.
 - Lint keys are frozen. Only the entry in [Operator decisions](#operator-decisions) may
-  change, after the operator accepts it.
+  change; the operator authorized it on 2026-12-25.
 - Tests use the real planner over real files. No mock, no fake, no patched engine.
 
 ## Evidence
@@ -468,7 +468,7 @@ empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law
 ## Task 10: the other batches
 
 The [plan of the retired laws](2026-12-25-retired-law-batches.md) owns the other nine
-batches: 63 laws with their old ids, tool, result and near miss, the native options and
+batches: 61 laws with their old ids, tool, result and near miss, the native options and
 the reduction that come first, and the order of the whole program. Each batch repeats
 tasks 5 to 9 with its own rows, and updates the progress table of that plan.
 
@@ -502,9 +502,10 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 ## Operator decisions
 
 1. **The Ruff exception for `assert` in tests**, decision 5 of the
-   [PRD](../prd/infra/infra-least-code.md#open-decisions). If accepted, Ruff detects the form
-   in every project and task 5 is only its repair. It lands after task 8, not before. If
-   refused, the row detects and repairs, and nothing else changes.
+   [PRD](../prd/infra/infra-least-code.md#open-decisions). **Authorized on 2026-12-25:**
+   the row leaves after task 8, when no plain `assert` is left in the tests, and not
+   before. The `B101` skip of the security gate leaves in the same change. Ruff then
+   detects the form in every project and task 5 is only its repair.
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
@@ -513,4 +514,5 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 3. **Which test laws bind a consumer.** ADR-028 covers the FLEXT projects. A consumer can
    have an accepted law that says the opposite, for example on how a
    test asserts. The operator decides per consumer before task 11. Native `pytest` is no
-   longer such a case: FLEXT admits it.
+   longer such a case: FLEXT admits it. **Answered on 2026-12-25 for how a test asserts:**
+   `tm`, in every project that depends on `flext-tests`.
