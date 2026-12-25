@@ -8,7 +8,7 @@ description: >-
 
 # FLEXT Law
 
-<!-- Revision 2026-12-24.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-24.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 ## Read on demand
 
@@ -17,6 +17,8 @@ description: >-
 | a generator, a template, a Make verb or a generated file             | [commands and generation](references/commands-and-generation.md)  |
 | the Python floor, a release, a deployment or a lane's environment    | [runtime and release](references/runtime-and-release.md)          |
 | lanes, merges, Beads, plan reconciliation or resuming earlier work   | [integration and tracker](references/integration-and-tracker.md)  |
+| a Singer tap or target, or a dbt package                             | `docs/prd/data/connector-drivers.md` and ADR-006                  |
+| a study, or a proposal of a library or capability                    | `docs/plano/04-membros.md#proposals-without-their-own-document`   |
 
 ## Lint-rule change freeze (inviolable)
 

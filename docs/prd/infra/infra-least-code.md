@@ -113,6 +113,9 @@ no consumer imports `libcst`: the whole removal is inside `flext-infra`.
 | Files with those calls                         |    59 |
 | Revisions of the Rope fork locked in the fleet |     5 |
 
+At `90619b7a`, late on the same day, the calls to `ast.parse` were 189, in 61 files: the
+tip still adds them.
+
 The calls concentrate in few owners: 49 in `_utilities/protocol_models.py`, 45 in
 `_utilities/_semantic_cutover/`, 20 in `protocols_bootstrap.py` and 15 inside
 `_utilities/_rope/` itself.
@@ -227,7 +230,7 @@ same operation.
 | Shrinking before the ledger would repeat the loss of 2026-12-20              | Slice 4 waits for slice 1                                                                                                                 |
 | Turning a rule on makes existing code fail                                   | The row lands with its repair, as ADR-028 Decision 21 requires                                                                            |
 | `make check` stopped on a clean clone with a `NameError` on a protocol alias | Corrected in [flext-infra #3483](https://github.com/flext-sh/flext-infra/pull/3483): the import of a `type` alias value stays at run time |
-| `make check` rewrites 643 files of `flext-infra` itself                      | A defect of the tip: converged and published alone, with its tests, before any slice                                                      |
+| `make check` rewrote 643 files of `flext-infra` itself                       | Converged in [flext-infra #3495](https://github.com/flext-sh/flext-infra/pull/3495)                                                       |
 | A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
 | The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
 | 99 tests of 16 modules around the transformers fail on the tip               | A defect of the tip: each one is corrected before any slice; no failure is accepted as already there                                      |
