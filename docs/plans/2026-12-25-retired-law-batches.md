@@ -819,9 +819,9 @@ ids: 31. Uses in the ledger: 2,404.
 - **Law:** Each module starts with `from __future__ import annotations`.
 - **Old ids:** `require-future-annotations`.
 - **Tool:** `callback:import-normalization`, which already repairs the imports of a
-  module. It calls `ensure_future_annotations`, in `_utilities/transformer_header.py`,
-  which already writes the line; no second writer is added. To prove: that the callback
-  reaches a module without other findings.
+  module. Today it does not add this one: make it call `ensure_future_annotations`, in
+  `_utilities/transformer_header.py`, which already writes the line; no second writer is
+  added. To prove: that the callback reaches a module without other findings.
 - **Result:** Repair.
 - **Near miss that must pass:** Test data and generated modules.
 
