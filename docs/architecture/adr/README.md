@@ -152,8 +152,8 @@ candidate; acceptance never proves fleet stability.
   `flext-8ljsv`). These Beads track work; they do not establish completion.)
 - [ADR-029: Always Working — One Complete Cycle Per Slice](029-always-working-one-complete-cycle.md)
   — **ACCEPTED** (operator orders 2026-10-24; the project and its runtime work 100% of
-  the time; one active slice completes gen → fmt → fix → mod → check → tests, runtime
-  proof and integration merge before anything else starts; nothing skipped or parked)
+  the time; one active slice completes setup → check → tests, runtime proof and
+  integration merge before anything else starts; nothing skipped or parked)
 - [ADR-030: Member Locks, Workspace Lock Composition, and the Upgrade Guard](030-member-locks-composition-upg-guard.md)
   — **ACCEPTED** (operator ruling 2026-10-25, tracker memory
   `operator-ruling-2026-10-25-member-locks-uv-mise-upg-guard`; member `uv.lock` and

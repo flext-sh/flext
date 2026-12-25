@@ -238,8 +238,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `loc_cap.max_lines` declaration; this ADR does not freeze a separate numeric cap.
    Refactors remove confirmed duplication while preserving behavior.
    Every diagnostic, generation, fix, format, check and
-   test runs through a selector-free root Make verb of the lane (`make gen`, `make fix`,
-   `make fmt`, `make check`, `make tests`); no selector, filter or raw tool is evidence.
+   test runs through a selector-free root Make verb of the lane (`make setup`,
+   `make check`, `make tests`, in this order); no selector, filter or raw tool is evidence.
    A red has no "foreign" category: every red in a slice's blast radius is fixed at its
    owner (in its own small PR when it lives in another repository) before the slice
    lands; it is never narrowed, skipped or suppressed.
