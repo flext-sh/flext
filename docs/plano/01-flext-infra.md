@@ -106,8 +106,9 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 ## Without an owning bead yet
 
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
-  the ledger of retired rules comes before any reduction of the engine (P0). These
-  entries of that ledger had lost their text in the docs; the laws bind, and the ids name
+  the [ledger of retired rules](../prd/infra/retired-rule-ledger.md) comes before any
+  reduction of the engine (P0); it lists 197 lost rules, restored by `flext-brr3y.16`.
+  These entries had lost their text in the docs; the laws bind, and the ids name
   rules deleted on 2026-12-14. Each entry says which part something still judges, as
   read and run on 2026-12-24; where it names nothing, no detector was found. The mapping
   is tracked in `flext-brr3y`:
@@ -137,6 +138,18 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
     `r[M].from_validation`; consecutive guards collapse from the last one up; unused
     `outcome = r[...]` aliases go with their imports. `result-failure-rebind` executes
     only its own form.
+- Test laws in the codemod (P0, operator order 2026-12-25): one group of rows, one call,
+  every site repaired, retired or refused. Owner of the order of work:
+  [plan](../plans/2026-12-25-test-law-codemod.md), slice 2a of the
+  [PRD](../prd/infra/infra-least-code.md#delivery-order); parents `flext-brr3y.11` and
+  `flext-wjozx`. Next: task 1 of the plan.
+- Imports, places, names and composition by codemod (P0, operator order 2026-12-25): the
+  [PRD](../prd/infra/import-law-codemod.md) measured 23 wrong verdicts in 25 probes and
+  708 admitted sites reported among 2,343. The
+  [plan and goal prompt](../plans/2026-12-25-import-law-codemod.md) has eleven
+  steps that any agent with Git access can start; the last ones reach every project that
+  uses FLEXT, with zero errors and warnings before and after. Next: step 1, the cases;
+  then the reduction, before any new rule.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead

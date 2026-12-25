@@ -522,6 +522,8 @@ inside the managed block above.
    after a change, never a proof run); when the repair changed setup inputs (locks,
    dependencies, toolchain), run `make setup` first.
    Use `make lints` for fast checks between edits.
+   The commit hook and CI run one cycle, once and in this order: `make setup`,
+   `make check`, `make tests`.
 3. Exercise the changed public behavior in its real runtime, using the release
    artifact when required. Editable installation alone does not prove a release.
 4. Run `make tests`, preserving the native Testmon cache.

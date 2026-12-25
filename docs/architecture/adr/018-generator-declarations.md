@@ -969,18 +969,20 @@ imports each of the five letters and loads none of them.
   library, a protocol the library object satisfies, or `Hashable` when the
   object is only an identity key.
 - **`u`: domain facade and its private folder.** A domain facade module
-  (`_utilities/xlsx.py`) is a common class that `u` composes by native MRO. The
-  classes of its private folder (`_utilities/_xlsx/*.py`) are not its bases and are
-  not imported at its top. Each method that needs one imports it by name from the
-  folder's lazy package, inside the method:
-  `from flext_cli._utilities._xlsx import <Name>`. Opening `u` loads
-  `_utilities/xlsx.py` and nothing under `_xlsx/`. A heavy third-party library
-  (openpyxl, git, rope) is imported only by the classes of the private folder. The
-  same form holds in every facade family: an import inside a method is allowed only in
-  the generated subfacades of the facade families, and stays prohibited everywhere
-  else. The module budget of `u` does not change (operator, 2026-12-24). *Decided, not
-  yet active:* the codemod is to write this form; its current executor still composes
-  the classes of the private folder by MRO (bead `flext-aa018`).
+  (`_utilities/xlsx.py`) is a common class that `u` composes by native MRO. The classes
+  of its private folder (`_utilities/_xlsx/*.py`) are not its bases and are not imported
+  at its top. Each method that needs one imports it by name from the folder's lazy
+  package, inside the method: `from flext_cli._utilities._xlsx import <Name>`. Opening
+  `u` loads `_utilities/xlsx.py` and nothing under `_xlsx/`. A heavy third-party library
+  (openpyxl, git, rope) is imported only by the classes of the private folder. The same
+  form holds in every facade family: an import inside a method is allowed only in the
+  generated subfacades of the facade families, and stays prohibited everywhere else. The
+  order of 2026-12-25 on deferred imports does not name this exception, so it stands
+  until the operator answers
+  [open decision 1](../../prd/infra/import-law-codemod.md#open-decisions). The module
+  budget of `u` does not change (operator, 2026-12-24). *Decided, not yet active:* the
+  codemod is to write this form; its current executor still composes the classes of the
+  private folder by MRO (bead `flext-aa018`).
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
