@@ -358,9 +358,9 @@ an incremental pipeline has no position to resume from, although each command ex
 
 **Order of adoption.** A target that hides an unstored record is only wrong today; with
 this base it would also move the position past that record, and no later run would send
-it. So a driver stores its records, or fails, before its lock takes the new base. On
-2026-12-25 `flext-target-ldif` and `flext-target-oracle-oic` do not: the first leaves an
-empty file, the second only logs the names of the fields.
+it. So a driver stores its records, or fails, before its lock takes the new base.
+`flext-target-ldif` and `flext-target-oracle-oic` did so on 2026-12-25: the first stores
+its records, the second refuses them, because it has no store.
 
 ## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
 
