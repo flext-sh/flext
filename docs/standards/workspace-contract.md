@@ -476,8 +476,7 @@ projected pre-commit hook gates also skip the host-load wait
 ([ADR-032, decision 10](../architecture/adr/032-host-wide-heavy-gate-admission.md#classes-capacity-and-host-load)).
 A `make tests TESTS=<selection>` is light: it takes no slot ticket and no load
 wait
-([ADR-032, decision 12](../architecture/adr/032-host-wide-heavy-gate-admission.md#which-runs-queue))
-(decided; implementation pending).
+([ADR-032, decision 12](../architecture/adr/032-host-wide-heavy-gate-admission.md#which-runs-queue)).
 Run one heavy verb at a time and `make tests` rather than `tests-full` while
 iterating.
 
