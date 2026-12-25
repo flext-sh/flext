@@ -385,7 +385,7 @@ The list and the order belong to the governance repository, in the
 Each project pulls the correction with its own verbs, in two pull requests:
 
 1. **Reach the revision.** Prove the zero state on the present lock. Run
-   `make upg UPG_PACKAGES=flext-infra`, then `make setup`, `make gen` until it writes
+   `make upg`, then `make setup`, `make gen` until it writes
    nothing, `make lints` and `make tests`; the commit hook runs the gate. Correct what
    the new revision reports and merge with zero findings. A project with an older
    generated Makefile regenerates it here.

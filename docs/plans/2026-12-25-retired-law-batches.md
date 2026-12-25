@@ -124,16 +124,16 @@ failed, and the next command.
 | Line | Work                                                                                                                                                      | Waits for                                     |
 | ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 |    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                                             |
-|    2 | [Native options](#native-options-first) of this plan                                                                                                      | PRD decisions 6 and 7                         |
+|    2 | [Native options](#native-options-first) of this plan                                                                                                      | Each delivery has its own                     |
 |    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                                             |
 |    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                                             |
 |    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                                        |
 |    6 | Steps 3 to 9 of the [import-law plan](2026-12-25-import-law-codemod.md)                                                                                   | Line 1                                        |
 |    7 | Batches *Errors*, *Constants*, *Descriptions*                                                                                                             | Lines 1 and 3                                 |
-|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4, decisions 8 and 9               |
+|    8 | Batches *Pydantic*, *Annotations*, *Runtime*                                                                                                              | Lines 1 to 4; decisions 8 and 9 only for 8i   |
 |    9 | Batch *Engine*                                                                                                                                            | Slice 8 of the PRD                            |
 |   10 | Batch *Modules*                                                                                                                                           | Line 6                                        |
-|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades, decision 10                  |
+|   11 | Batch *Facades*                                                                                                                                           | ADR-018 facades; decision 10 only for 11e     |
 |   12 | Consumers: each batch, after the 31 members are at zero with it, by [task 11](2026-12-25-test-law-codemod.md#task-11-consumers-outside-this-organization) | The line of the batch                         |
 |   13 | The import verdict aborts the commit: [step 11](2026-12-25-import-law-codemod.md#step-11-abort-the-commit) of the import-law plan                         | Line 12, for the import laws in every project |
 
@@ -196,7 +196,7 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 | 11c      | `one-namespace`, one pull request for each repository                                            | `nesting.py`, `family_flatten.py` in phases                        | `codemod/test_family_flatten.py`                                                 | 11b                             |
 | 11d      | `data-only-family`                                                                               | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | 8h                              |
 | 11e      | `package-layers`                                                                                 | decided by PRD decision 10                                         | decided with it                                                                  | Decision 10                     |
-| 12       | After each batch, two for each consumer: first the lock with zero findings, then the corrections | the consumer                                                       | the tests of the consumer                                                        | The batch                       |
+| 12       | After each batch, two for each consumer: first the lock with zero findings, then the corrections | the consumer                                                       | the tests of the consumer                                                        | The batch, and 3c               |
 
 `future-import` is a key of 2a, and `family-import` is held by import delivery 3. Several
 deliveries change the Catalog: merge the tip before each one, and keep each row whole.
@@ -213,7 +213,8 @@ delivery to an agent, copy this block and change the first line:
 DELIVERY: 3a
 Repository: github.com/flext-sh/flext, branch 0.12.0-dev, and the member that the delivery
 names. Read docs/plans/2026-12-25-retired-law-batches.md at the current tip: obey its "Goal
-prompt" (READ FIRST, PRIORITY, DO, NEVER), find the row of this delivery in "Deliveries",
+prompt" (READ FIRST, PRIORITY, DO, NEVER), find the row of this delivery in "Deliveries"
+(1, 5, 6 and 13 are in the plan that "Order of the program" links),
 check that everything in "Waits for" is merged, and do the steps of "How to do a delivery".
 If something it waits for is open, do not start: say what is missing. Stop after the merge
 of this delivery, and report the pull request, the counts before and after, and what stays
@@ -245,8 +246,10 @@ open.
 5. **Change the owner.** Use the tool that the family names. Delete in the same commit
    what the change makes unused.
 
-6. **Try it on a pilot.** On a disposable copy of `flext-ldif`, `flext-cli` or the member
-   with most sites, run `make mod RULES=<id>`. The independent count must equal repaired
+6. **Try it on a pilot.** Use a disposable worktree of the whole workspace, with
+   `flext-infra` on your branch: a member alone uses the locked `flext-infra`, which does
+   not have the new rule. In `flext-ldif`, `flext-cli` or the member with most sites, run
+   `make mod RULES=<id>`. The independent count must equal repaired
    plus refused, and a second run must change nothing. Compare the public names and the
    signatures before and after: only a law about names may change them.
 
@@ -259,7 +262,7 @@ open.
    [Progress](#progress).
 
 9. **Propagate.** A new rule reaches a member by its lock. In each of the 31 members, in
-   dependency order: `make upg UPG_PACKAGES=flext-infra`, `make setup`, `make gen`,
+   dependency order: `make upg`, which raises every pin, `make setup`, `make gen`,
    `make mod RULES=<id>`, then items 7 and 8. The delivery ends when no member has a
    finding. Line 12 then takes it to the consumers.
 
@@ -315,8 +318,8 @@ Gap 1 loses text of an author today, so 3c waits for nothing and goes first.
 ### Cases that every row needs
 
 Besides the examples of the law: a comment inside the replaced text; the same call with
-one more argument; the name imported by an alias and by its module; another object with the
-same name; the site already correct; two sites in one function; and a file with syntax of
+one more argument; the name imported by an alias and by its module; another object with
+the same name; the site already correct; two sites in one function; and a file with syntax of
 PEP 695, PEP 696 and PEP 701. A repair also needs a receiver that is a call.
 
 ## Native options first
