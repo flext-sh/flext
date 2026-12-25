@@ -1,6 +1,6 @@
 # Operation Transports: Delivery Plan and Goal Prompt
 
-<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
@@ -23,8 +23,8 @@
 builds a route or looks up its own operations by hand.
 
 **Law:** [ADR-041](../architecture/adr/041-one-operation-every-transport.md), accepted
-by the operator on 2026-12-25. **Requirements:** [operation
-transports](../prd/platform/operation-transports.md).
+by the operator on 2026-12-25. **Requirements:**
+[operation transports](../prd/platform/operation-transports.md).
 
 ## Goal prompt
 
@@ -33,41 +33,47 @@ context.
 
 ```text
 GOAL: finish docs/plans/2026-12-25-operation-transports-delivery.md of
-github.com/flext-sh/flext, branch 0.12.0-dev: merge what is ready, then do the open steps
-in order.
+github.com/flext-sh/flext, branch 0.12.0-dev: merge what is ready, then do the open
+steps in order.
 
 READ FIRST, at the current tip: that plan; AGENTS.md of flext and of the repository you
 change; ADR-041; docs/prd/platform/operation-transports.md. For an application, read its
-own AGENTS.md and the adoption PRD of the governance repository
-(docs/prd/plataforma/adocao-flext-consumidores.md). The code wins over the plan when
-they differ: correct the plan in the same pull request.
+own AGENTS.md and docs/prd/plataforma/adocao-flext-consumidores.md of
+datacosmos-br/agents, branch dev. The code wins over the plan when they differ: correct
+the plan in the same pull request.
 
 PRIORITY, in this order: lose no business rule; do not generalize outside the domain;
 delete code; remove duplicates; correct logic. An adoption that adds more lines than it
 removes is redesigned.
 
-LOOP, one step per pull request: 1. Fetch the tips. Read the open pull requests, the
-unmerged branches and the FLEXT pages in Notion that touch the step. If another session
-did a part, reuse it. If it is doing it now, take another step. Repeat this reading
-before the merge. 2. Look at the branch the State table names before you write code: the
-change may exist. 3. Prove the zero state on the untouched tip: lint, check and tests
-without error or warning. A red tip is corrected first, in its own pull request. 4.
-Write the failing test, then the smallest change. Reuse the owner the plan names. 5.
-Prove it at the real entry point: run a command of the application, or call the HTTP
-route, and compare with the behavior before the change. 6. Run the repository's own
-verbs once: make upg when a supplier moved, make gen, make lints, make tests. The commit
-hook and CI run the check. Never run the *-full verbs to prove a step. 7. Ask for an
-independent review of the exact head. Merge the moved tip with --no-ff, merge the pull
-request by merge commit with its required checks green, close its bead with the
-evidence, and update the State table in the same or the next pull request.
+LOOP, one step per pull request:
+1. Fetch the tips. Read the open pull requests, the unmerged branches and the FLEXT pages
+   in Notion that touch the step. If another session did a part, reuse it. If it is doing
+   it now, take another step. Repeat this reading before the merge.
+2. Look at the reference the State table names before you write code: the change may
+   exist.
+3. Prove the zero state: the last commit of the tip passed its hook or its CI, and make
+   lints and make tests end without error or warning on the untouched tip. A red tip is
+   corrected first, in its own pull request.
+4. Write the failing test, then the smallest change. Reuse the owner the plan names.
+5. Prove it at the real entry point: run a command of the application, or call the HTTP
+   route, and compare with the behavior before the change.
+6. Run the verbs of the repository once: make upg when a supplier moved, make gen, make
+   lints, make tests. The commit hook and CI run make check; do not run it by hand, and
+   never run the *-full verbs to prove a step.
+7. Ask for an independent review of the exact head. Merge the moved tip with --no-ff,
+   merge the pull request by merge commit with its required checks green, close its bead
+   with the evidence, and update the State table in the same or the next pull request.
 
-NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress
-a finding; edit a generated file; add a fallback, a shim or a second path; promote or
+NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
+finding; edit a generated file; add a fallback, a shim or a second path; promote or
 deploy anything.
 
-STOP AND ASK only for the entries of "Operator decisions". DONE: every row of State is
-merged, every step is checked, no application of the adoption PRD builds a route of a
-declared operation by hand, and each repository has zero errors and zero warnings. ```
+STOP AND ASK only for the entries of "Operator decisions".
+DONE: every row of State is merged, every step is checked, no application of the adoption
+PRD builds a route of a declared operation by hand, and each repository has zero errors
+and zero warnings.
+```
 
 ## What this plan owns
 
@@ -83,31 +89,45 @@ Three plans of the same day divide the work. None repeats another.
 
 ## State
 
-Measured on 2026-12-25 at 17:30 UTC. "Reviewed" means an independent review of the
-content.
+Measured on 2026-12-25 at 19:00 UTC, on the integration tips.
 
-| Step | Bead                  | Repository   | Change                                     | Where it is                                          | Left                          |
-| ---- | --------------------- | ------------ | ------------------------------------------ | ---------------------------------------------------- | ----------------------------- |
-| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | [#1043](https://github.com/flext-sh/flext/pull/1043) | Corrected head, review, merge |
-| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | lane, reviewed                                       | Hook, merge                   |
-| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | lane, review corrected                               | Hook, merge; closes `.8.15`   |
-| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | lane, reviewed                                       | Hook, merge                   |
-| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | lane, review corrected                               | Step 5 below                  |
-| 6    | governance PRD        | applications | Adoption, one application per pull request | two branches ready, named there                      | Steps 2 and 3 on the tips     |
+| Step | Bead                  | Repository   | Change                                     | Where it is                                                                                                            | Left                             |
+| ---- | --------------------- | ------------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| 1    | `flext-itpd1.11.8.18` | `flext`      | ADR-041 accepted                           | Merged: [#1043](https://github.com/flext-sh/flext/pull/1043), [#1052](https://github.com/flext-sh/flext/pull/1052)     | Nothing                          |
+| 2    | `flext-itpd1.11.8.16` | `flext-core` | `names=`; a command needs `write`          | Merged: [#953](https://github.com/flext-sh/flext-core/pull/953), `3ba297bd`                                            | Nothing                          |
+| 3    | `flext-itpd1.11.8.17` | `flext-cli`  | `cli.operation_routes` with `wrap`         | Merged: [#606](https://github.com/flext-sh/flext-cli/pull/606), `2f88217b`                                             | Nothing; the lock is step 3b     |
+| 3b   | `flext-itpd1.11.8.15` | `flext-cli`  | Lock on the current `flext-infra`          | Not started                                                                                                            | The domain layout conversion     |
+| 4    | `flext-itpd1.11.8.19` | `flext-auth` | An error code on each failure              | Merged: [#219](https://github.com/flext-sh/flext-auth/pull/219), `1173e23f`                                            | The key set defect of step 4     |
+| 5    | `flext-itpd1.11.8.20` | `flext-web`  | `web.application`                          | Checkpoint `662323f8`, `refs/wip/checkpoint/sweep/flext-web-wip-flext-itpd1.11.8.20-b694278a`; review corrected        | `flext-bgi9a` first, then step 5 |
+| 6    | governance PRD        | applications | Adoption, one application per pull request | Two branches ready, named there                                                                                        | Step 6                           |
 
-A lane branch is `wip/<bead>`. Until its commit exists, its content is on the origin of
-the repository as `transfer/<bead>` or under `refs/wip/checkpoint/sweep/`, where the
-newest reference is the current one.
+A checkpoint is read with `git fetch origin <reference>`. The `transfer/*` branches are
+older and must not be used.
+
+**Why step 5 waits.** The tip of `flext-web` locks `flext-infra` `1a3b954a` with Rope
+`29730e55`, but that `flext-infra` declares Rope `2f24f7a7`. Its `make check` stops with
+`'SourceBindingIndex' object has no attribute 'import_dependencies'`, with or without the
+change of step 5. The current `flext-infra` converts the imports of the whole package.
+`flext-bgi9a` does that conversion, and it waits for the generator defect
+`flext-sfy14.57`. Do not repeat that conversion in step 5.
 
 ## Shortest path
 
-1. Steps 1 to 4 do not depend on each other. Merge each one as soon as its hook is
-   green.
-2. Step 5 needs only step 2. Step 6 needs steps 2 and 3, and not steps 4 or 5.
-3. The applications are independent of each other: one session can take each.
-4. The host queue runs one heavy verb at a time. Put the change in the queue once and
-   work on the next step meanwhile. A second manual check of the same content only makes
-   the queue longer.
+1. Step 6 has everything it needs. The applications are independent of each other: one
+   session can take each.
+2. Step 5 waits only for `flext-bgi9a`. No application waits for step 5.
+3. **Read the lock diff before you commit it.** `make upg UPG_PACKAGES="flext-core
+   flext-cli"` can move only those suppliers, as it did in `flext-web`. When the pin of
+   Rope changed since the last lock, the resolution moves every FLEXT package, also
+   `flext-infra`, and its conversions then enter the change.
+4. **The commit hook does not need the shared host.** In a separate clone of a library
+   member, `make setup` installs the same pre-commit hook, and `git commit` runs its
+   `setup`, `check` and `tests` there, outside the queue of the host. Nothing is skipped.
+   Without `make setup` the clone has no hook, and its commit proves nothing. A network
+   that refuses the tool releases stops `make upg`, and stops `make setup` where a tool
+   such as Node is not cached.
+5. On the host, the queue runs one heavy verb at a time. A second manual check of the same
+   content only makes the queue longer.
 
 ## Which part is a codemod
 
@@ -118,7 +138,7 @@ repaired:
 
 | Form                                                                | Sites               | Verdict                                                 | Owner           |
 | ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- | --------------- |
-| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes | 7 in 4 applications | **Row.** It stopped the import of the application tried | Step 7          |
+| `<facade m>.SettingsConfigDict(...)`, which `m` no longer publishes | 6 in 4 applications | **Row.** It stopped the import of the application tried | Step 7          |
 | `h.handler` or `h.query` on a `staticmethod`                        | 3 in 2 applications | **Library.** The catalog drops it without a message     | Step 8          |
 | A route built by hand around a declared operation                   | 4 of the 11         | **By hand.** `getattr` or `partial` hides the operation | Step 6          |
 | A route around a service method that declares nothing               | 4 of the 11         | **By hand.** Declare the operation first                | Step 6          |
@@ -156,18 +176,20 @@ skill or script.
 
 ## Steps
 
-- [ ] **1. Decision.** Review the exact head of #1043, merge it, close its bead and the
-  ADR-041 part of `flext-ue6p3`.
-- [ ] **2. Core.** Merge the lane. Then the changed scope is real for each application:
-  tell the open sessions in their beads.
-- [ ] **3. CLI.** Merge the lane. Its lock closes `flext-itpd1.11.8.15`.
-- [ ] **4. Auth.** Merge the lane. In the same cycle, with its own bug bead: a realm
-  that answers an empty key set, or an answer that is not JSON, is a server failure
+- [x] **1. Decision.** ADR-041 is accepted on the tip.
+- [x] **2. Core.** Merged. On the merged tip, `make gen` wrote nothing, `make lints` and
+  the 440 tests passed.
+- [x] **3. CLI.** Merged with the lock of the tip.
+- [ ] **3b. CLI lock.** The current `flext-infra` refuses the `_utilities/` layout of
+  `flext-cli`. The conversion belongs to `flext-g5ex4` and `flext-aa018`; after it,
+  `make upg` closes `flext-itpd1.11.8.15`.
+- [ ] **4. Auth.** The change is merged. Still open, with its own bug bead: a realm that
+  answers an empty key set, or an answer that is not JSON, is a server failure
   (`EXTERNAL_SERVICE_ERROR`); today the first is reported as a bad credential and the
   second raises.
-- [ ] **5. Web.** After step 2: `make upg`, `make gen`, which publishes the new class of
-  `_utilities/`, then tests, review and merge. Exit: AC-01 to AC-06 of the PRD through a
-  real ASGI client.
+- [ ] **5. Web.** After `flext-bgi9a`: apply the checkpoint on the tip, let the generator
+  publish the new class of `_utilities/`, then tests, review of the exact head and
+  merge. Exit: AC-01 to AC-06 of the PRD through a real ASGI client.
 - [ ] **6. Applications.** Order, branches and evidence are in the governance PRD. For
   each one: mark what only reads; replace the builder by `operation_routes`; delete the
   scan and the copy; compare the help and one real command before and after. Exit:
@@ -177,7 +199,7 @@ skill or script.
   `FlextSettingsConfig.SettingsConfigDict`, `facade` by identity (`name=` of the
   published `m` letters), import from `flext_core`. Cases: a facade under another alias;
   an own class with the same attribute name, unchanged; an annotation. Merge it before
-  the applications update their locks, or correct their seven sites with step 6 and
+  the applications update their locks, or correct their six sites with step 6 and
   close this step as not needed: with no site left, the row has no reader.
 - [ ] **8. Refuse a declared `staticmethod`** in `u.service_operations`, with the
   message that names the method and the fix. First correct the three sites, because the
@@ -188,17 +210,16 @@ skill or script.
 
 ## Zero before and after
 
-The procedure is the one of the
-[test-law plan](2026-12-25-test-law-codemod.md#zero-before-and-after). For an operation,
-add two comparisons: the list of commands with their help is the same text, and one real
-command that reads gives the same answer.
+Items 3 and 6 of the goal prompt say which verbs prove it. For an operation, add two
+comparisons: the list of commands with their help is the same text, and one real command
+that reads gives the same answer.
 
 ## Facts checked on 2026-12-25
 
 Each corrects or completes the research of the day. Check it again before you use it.
 
-- PyPI publishes Rope 1.16.0. The lock uses the fork `1.15.2+dc.14`. Merging 1.16.0 into
-  the fork belongs to the owner of the engine
+- PyPI publishes Rope 1.16.0. The lock of `flext-infra` uses the fork `1.15.2+dc.14`.
+  Merging 1.16.0 into the fork belongs to the owner of the engine
   ([least-code PRD](../prd/infra/infra-least-code.md)), before new rows depend on a
   behavior that changed.
 - Pydantic 2.14.4 is stable.
@@ -217,4 +238,3 @@ Each corrects or completes the research of the day. Check it again before you us
    one stays a command and needs `write`, the safe side.
 2. **The form of MCP** (R-10 of the PRD) waits for the proof of one identity per user. No
    step here depends on it.
-```

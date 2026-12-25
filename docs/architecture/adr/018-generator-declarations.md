@@ -799,8 +799,9 @@ flext-core tip in [#922](https://github.com/flext-sh/flext-core/pull/922) and it
 generator the flext-infra tip in
 [#3452](https://github.com/flext-sh/flext-infra/pull/3452). No project facade used it.
 
-*Decided, not yet active.* The removal of the engine and of its generator is pending
-under epic `flext-v4rtx`.
+*Active.* The engine left the flext-core tip in
+[#951](https://github.com/flext-sh/flext-core/pull/951), and flext-infra has no generator
+for it. `LAZY_REMOVED_NAMES` lists its names, and no initializer may publish them.
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
