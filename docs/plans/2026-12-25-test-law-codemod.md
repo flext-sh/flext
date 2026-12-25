@@ -12,6 +12,8 @@
 - [Global constraints](#global-constraints)
 - [Evidence](#evidence)
 - [Do not generalize here](#do-not-generalize-here)
+- [Shortest path](#shortest-path)
+- [Reuse, correct and move](#reuse-correct-and-move)
 - [Zero before and after](#zero-before-and-after)
 - [Principles as acceptance](#principles-as-acceptance)
 - [Derive the laws from the retired catalog](#derive-the-laws-from-the-retired-catalog)
@@ -68,7 +70,10 @@ code; remove duplicates; correct logic. A task that grows the engine without rem
 something is redesigned.
 
 LOOP, one task per pull request:
-1. Fetch the integration branch and create a branch from its tip.
+1. Fetch the integration branch and create a branch from its tip. Read the open pull
+   requests and unmerged branches that touch the files of the task, and the FLEXT pages in
+   Notion. If another session already did a part, reuse it and correct this plan. If it is
+   doing it now, take another task. Repeat this reading before each merge.
 2. Write the failing tests of the task, run them, and see them fail for the stated reason.
 3. Make the smallest change that passes them. Rope only: no new `ast` or `libcst`.
 4. Prove it at the real entry point: the rule on a disposable checkout of the pilot, the
@@ -139,6 +144,45 @@ and 16 tests of `flext-tests` because they test the matcher itself.
 | `f() is f()` is a self comparison                     | Two calls are two observations                                                              | Not a match                                                      |
 | Attributes that end in `_calls` are recorders         | It is spelling: the name proves nothing about the object                                    | Resolved by hand                                                 |
 | A test without a visible matcher proves nothing       | It can prove that a call does not raise, or observe through a helper                        | Resolved by hand                                                 |
+
+## Shortest path
+
+Each step uses a tool that exists. Nothing here needs a new script or service.
+
+1. Tasks 1 and 2 touch only the loading of the catalog. They can run at the same time as
+   task 3, in separate branches. Tasks 4 to 7 follow in order, because each one reads what
+   the previous one adds.
+2. Task 8 runs one group in one plan per member. Use `make mod RULES=group:tests`; do not
+   start one run per rule.
+3. After task 9, the batches of task 10 that touch different rows can run at the same time.
+   A batch only adds rows and fixtures.
+4. A consumer of task 11 waits only for its own batch, not for all batches.
+5. Merge by task. A small merged pull request costs less than a long branch, because many
+   sessions change `flext-infra` on the same day.
+
+On 2026-12-25 these branches of `flext-infra` were open on files this plan also changes.
+Read their state again before you start:
+
+| Branch or pull request                                                       | Shared file                             | Effect on this plan                                       |
+| ---------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
+| [#3496](https://github.com/flext-sh/flext-infra/pull/3496)                   | `_semantic_cutover/`, codemod tests     | Task 3 starts after it is merged or closed                |
+| `claude/unread-source-captures`                                              | `_semantic_cutover/`, `batch_apply.py`  | Task 3 merges with it                                     |
+| [#3568](https://github.com/flext-sh/flext-infra/pull/3568)                   | The import law and `workspace/`         | The batch Facades reads its rule about owner routes first |
+| `wip/bootstrap-on-rope`                                                      | `_protocol_models/`                     | It removes plain `ast`; the batch Engine counts after it  |
+
+## Reuse, correct and move
+
+What the plan changes in code that exists, instead of adding code beside it.
+
+| What exists                                                | Improvement                                               | Correct domain                                  | Task |
+| ---------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------- | ---- |
+| Two hand-written tables of owners in `validate_owner`      | Derive both from the enums                                | `c.Infra`, read by the model                    | 1    |
+| `core-rewire-protocol-root-holder`                         | Prove it, or write one pattern per name                   | The packaged catalog                            | 2    |
+| A `ValueError` for one unsafe site                         | Return the existing `m.Infra.Issue`                       | The contract planner                            | 3    |
+| Rules chosen one by one in `mod`                           | A field of the row chooses the group                      | The catalog, not the service                    | 4    |
+| Deletion of a test in `production_usage.py`, through `ast` | One Rope deletion that both callers use                   | The Rope utilities, not one loop of the codemod | 6, 9 |
+| A consumer row that only repeats a FLEXT law               | Move it to the packaged catalog and delete the local copy | `flext-infra`                                   | 11   |
+| A packaged row that names one project                      | Move it to the overlay of that project                    | `config/rules/rope/contracts.yaml` there        | 10   |
 
 ## Zero before and after
 
