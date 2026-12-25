@@ -62,20 +62,20 @@ Only flext-core imports `pydantic`, `pydantic_settings` or `pydantic_core`.
 
 Configuration annotations follow the type owner: declare model metadata as
 `ClassVar[t.ConfigDict]` and construct its value with `m.ConfigDict(...)`.
-Settings-specific metadata uses `ClassVar[t.SettingsConfigDict]` with
-`FlextSettingsConfig.SettingsConfigDict(...)`, preserving the native settings key
-contract. The typing facade supplies the native annotation contract; the models
-facade, or the `FlextSettingsConfig` lazy entry for settings, supplies the
-runtime constructor. Codemods preserve every configuration argument
+Settings-specific metadata uses `ClassVar[FlextSettingsConfig.SettingsConfigDict]`
+with `FlextSettingsConfig.SettingsConfigDict(...)`, preserving the native settings
+key contract. The typing facade supplies the model annotation contract and the models
+facade its runtime constructor; the `FlextSettingsConfig` lazy entry supplies both
+for settings. Codemods preserve every configuration argument
 and reuse the existing import-header stage to bind `t` before publication in
 source, tests, and examples. They
 must never rewrite a valid `t.ConfigDict` annotation back to the value facade.
 
 Native settings-source overrides retain the SDK's nominal signature through
-`t.PydanticBaseSettings` and `t.PydanticBaseSettingsSource`. These external SDK
-types belong to Core's typing owner; they are not first-party payload models or
-structural protocol mirrors. Moving their annotations from the value facade
-must preserve the actual Pydantic override and source-construction behavior.
+`FlextSettingsConfig.BaseSettings` and
+`FlextSettingsConfig.PydanticBaseSettingsSource`. These external SDK types belong to
+that lazy entry and never to `t`, so `t` does not load `pydantic_settings`; they are
+not first-party payload models or structural protocol mirrors.
 Protocol names used by executable `r[p.Contract]` specializations remain real
 runtime bindings; a `TYPE_CHECKING`-only import cannot supply their validation.
 
