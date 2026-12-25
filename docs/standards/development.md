@@ -17,7 +17,7 @@
 This standard summarizes the root `AGENTS.md` and branch-matched `flext-law`. Those
 authorities, the nearest package scope, and the active Bead own execution.
 
-Provider-neutral engineering law is owned by `~/agents/rules/law.md`. Installed
+Provider-neutral engineering law is owned by the operator's governance catalog. Installed
 and generated instructions consume that authority; they are not competing sources.
 External forks retain their upstream-specific architecture and delivery workflow.
 

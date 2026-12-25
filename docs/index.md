@@ -44,6 +44,7 @@ every historical note or every non-FLEXT directory in the repository.
 | -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Knowledge discovery        | [Knowledge Index](knowledge-index.md)                 | Generated bridge between manual docs, CRG code wiki, and API reference; follow each linked owner before changing content.        |
 | Architecture and decisions | [Architecture](architecture/README.md)                | Curated baselines and ADRs; the ADR index records decision maturity, while implementation and acceptance need separate evidence. |
+| Product requirements       | [PRD Index](prd/README.md)                            | One row per PRD under `prd/<domain>/`; requirements only, while their owning ADRs hold the technical decision.                   |
 | Code relationships         | [Code Communities](architecture/communities/index.md) | Generated CRG knowledge graph communities; confirm the indexed revision and the source symbols before relying on a relationship. |
 | Procedures                 | [Guides](guides/README.md)                            | Root authored guides own shared procedures; member projections consume them through the documentation engine.                    |
 | Project navigation         | [Projects](projects/README.md)                        | Locate the package and its local documentation; package-specific facts stay with its metadata, source and authored docs.         |
@@ -57,7 +58,7 @@ shape, and [ADR-028 Decision 18](architecture/adr/028-facade-boundary-orchestrat
 owns generalized rules. The [owner map](GOVERNANCE.md#owner-routing) routes their
 implementation and validation; a rule match alone does not prove runtime behavior.
 
-For Notion project indexes and official copies, follow the existing
+For external project indexes and official copies, follow the existing
 [publication and source-traceability contract](standards/documentation.md#publication).
 Keep repository sources, curated indexes and dated evidence in their declared owners.
 

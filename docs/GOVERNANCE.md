@@ -27,8 +27,8 @@ Apply the newest applicable source in this order, with technical decisions and e
 state kept in their separate owners:
 
 1. Newest operator request.
-2. `~/agents/` canonical universal authority (`AGENTS.md` and universal skills),
-   consumed through the installed `~/.agents/` projection.
+2. The operator's governance catalog: canonical universal authority (`AGENTS.md` and
+   universal skills), consumed through the installed `~/.agents/` projection.
 3. The topic-owning **accepted ADR** in the [architecture ADR index](architecture/adr/README.md)
    is the precise source for its technical decision. For this boundary, follow the exact
    [ADR-028 Decision 15](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15),
@@ -49,17 +49,19 @@ state kept in their separate owners:
 6. Supporting documentation and generated projections consume the owners above. Beads is
    the execution truth where the tracker is selected and available; without one, the pull
    request carries that state
-   ([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)); a generated `TODO.md` projection, where present, is updated
+   (the Beads traceability rule of the operator's governance catalog,
+   `~/.agents/rules/workflow/beads-traceability.md`); a generated `TODO.md` projection,
+   where present, is updated
    through its owner, never by hand.
 
 When a higher source changes reality, update the affected lower sources in the same
 change. Ask before acting only when the conflict cannot be resolved from this order.
 
-The canonical universal authority is authored at `~/agents/AGENTS.md` and installed
-as `~/.agents/AGENTS.md`; it is not copied into this portal.
+The canonical universal authority is authored in the operator's governance catalog and
+installed as `~/.agents/AGENTS.md`; it is not copied into this portal.
 The context router names the exact global Make and verification skills.
-Resolve global engineering skills at their installed runtime locations (authored
-under `~/agents/skills/`):
+Resolve global engineering skills at their installed runtime locations (authored in
+the operator's governance catalog):
 `project-wide/configuration/ssot`, `project-wide/refactoring/yagni`,
 `project-wide/architecture/dry`, `project-wide/architecture/solid`,
 `project-wide/refactoring/search-first`, `domain/dep-injection`,
@@ -79,7 +81,7 @@ as the member, as required by its `AGENTS.md`.
 
 | Concern                                               | Canonical owner                                                                                                                                                                                                                                                                                                                                          | Decisive validation                                                                                                                                                                 |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider activation and exported paths                | AI Hub activation from the canonical `~/agents` source, installed at `~/.agents`                                                                                                                                                                                                                                                                         | typed manifest and exact-path inventory validation                                                                                                                                  |
+| Provider activation and exported paths                | Host runner activation from the operator's governance catalog, installed at `~/.agents`                                                                                                                                                                                                                                                                  | typed manifest and exact-path inventory validation                                                                                                                                  |
 | Session routing                                       | `.agents/skills/flext-context-routing/SKILL.md`                                                                                                                                                                                                                                                                                                          | marker and selected-skill evidence                                                                                                                                                  |
 | Architecture and public contracts                     | [ADR registry](architecture/adr/README.md) and owning source declaration                                                                                                                                                                                                                                                                                 | consumer audit plus affected project gates                                                                                                                                          |
 | Ecosystem coordination (internal + external projects) | [ADR-009](architecture/adr/009-ecosystem-coordination-and-library-evaluation.md) and [ecosystem-coordination.md](architecture/ecosystem-coordination.md)                                                                                                                                                                                                 | reverse-dependency gate plus owner-local ADR consistency; future 0.13 work remains gated by `flext-ik359`                                                                           |
@@ -90,8 +92,8 @@ as the member, as required by its `AGENTS.md`.
 | Enforcement catalog identity and routing              | `flext-infra` declarative catalog; any remaining Core declarations are migration input under [ADR-028 Decision 5](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-5)                                                                                                                                              | active owner-claim census and affected project gate                                                                                                                                 |
 | Declarative enforcement payloads and execution        | `flext-infra` rules, schemas, and engine                                                                                                                                                                                                                                                                                                                 | enforcement engine result                                                                                                                                                           |
 | Git repositories and local Git operations             | `flext-infra` public facades                                                                                                                                                                                                                                                                                                                             | local repository behavior and native gates                                                                                                                                          |
-| GitHub operations and credentials                     | ai-hub public runtime surface                                                                                                                                                                                                                                                                                                                            | ai-hub command, hook, MCP, or daemon evidence                                                                                                                                       |
-| CRG runtime, database, watcher, and graph services    | ai-hub validated config and runtime                                                                                                                                                                                                                                                                                                                      | ai-hub public health and routing evidence                                                                                                                                           |
+| GitHub operations and credentials                     | host runner public runtime surface                                                                                                                                                                                                                                                                                                                       | host runner command, hook, MCP, or daemon evidence                                                                                                                                  |
+| CRG runtime, database, watcher, and graph services    | host runner validated config and runtime                                                                                                                                                                                                                                                                                                                 | host runner public health and routing evidence                                                                                                                                      |
 | Structural codemods                                   | `flext-infra` workspace-analysis and semantic-refactoring capabilities, composed with the declared structural-rule provider ([ADR-028 Decision 17](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17), [Decision 18](architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18)) | preview, exact cardinality, apply, idempotence                                                                                                                                      |
 
 The owning declaration, validated config, or fundamental rule is the source of truth.
@@ -144,7 +146,8 @@ not this checklist. Record decisions and evidence in the active Bead.
 
 Every Bead step below applies where the tracker is selected and available; without one,
 the pull request carries the claim, evidence and blockers
-([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)).
+(the Beads traceability rule of the operator's governance catalog,
+`~/.agents/rules/workflow/beads-traceability.md`).
 
 - Use the workspace Beads database for the root and every member project. Only an
   independent project owns a separate tracker.
@@ -160,7 +163,7 @@ the pull request carries the claim, evidence and blockers
 
 Static enforcement and structural codemods are separate responsibilities. Declarative
 enforcement data owns policy; the referenced codemod provider owns safe, deterministic
-source transformations. Neither duplicates the other. Public ai-hub runtime services may
+source transformations. Neither duplicates the other. Public host runner services may
 enrich discovery when available, but FLEXT never imports them as libraries and their
 absence does not invalidate its local deterministic path. A selected, available
 integration still fails causally.

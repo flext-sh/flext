@@ -17,7 +17,7 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 - `flext-5dbxq` (P1, task) - The serial fleet queue. Remains: its queued PRs. Next: keep
   one PR at a time through it.
 - `flext-cttuv` (P1, bug) - Member startup overhead: `make test-file` took 97-101 s in a
-  datacosmos-backup lane while pytest itself took 3.9 s (direnv + mise + the pytest
+  consumer backup lane while pytest itself took 3.9 s (direnv + mise + the pytest
   entry). Remains: the measured startup timeline. Next: cut the startup cost at its
   owner.
 - `flext-itpd1.13.11` (P3, bug) - Analyzer `venvPath` topology: a linked worktree must
@@ -26,13 +26,7 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 
 ## Without an owning bead yet
 
-- PRDs of 2026-12-24, all Draft: [hierarchical reuse](../plans/2026-12-24-hierarchical-reuse/plan.md),
-  [operation transports](../plans/2026-12-24-operation-transports/plan.md),
-  [service composition](../plans/2026-12-24-service-composition/plan.md),
-  [runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md),
-  [connector drivers](../plans/2026-12-24-connector-drivers/plan.md),
-  [data governance](../plans/2026-12-24-data-governance/plan.md) and
-  [capability retirement](../plans/2026-12-24-capability-retirement/plan.md). Next: the
+- The Draft PRDs of 2026-12-24 in the [PRD index](../prd/README.md). Next: the
   operator answers their open decisions; then one Bead per slice (P1).
 - Lane `cli-lazy-singletons` has no PR: open one or retire it (P1).
 - Stranded single commits: flext-api `5b2c049b` and flext-tests `d8c78b9c` ("absorb tip;
@@ -61,12 +55,19 @@ containing workspace runtime; a linked worktree owns its own `.venv`
 From the studies of 2025-06 to 2026-12-24. A new study amends the owner in the last
 column instead of opening another document.
 
-| Proposal                                                    | Disposition                                             | Owner                                                                             |
-| ----------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| New ADRs for results, composition root and dependency rules | Not opened: the subject has an owner                    | ADR-001, ADR-019, ADR-028                                                         |
-| New ADR for one constraint matrix                           | Not opened                                              | ADR-005, ADR-010                                                                  |
-| New ADRs for settings reload, plugins and telemetry         | One PRD; the reload is an amendment                     | [Runtime capabilities](../plans/2026-12-24-runtime-capabilities/plan.md), ADR-016 |
-| No `fetch_global` anywhere                                  | Withdrawn: it is the one declared axiom                 | ADR-016 item 6                                                                    |
-| import-linter, pluggy, `dependency-injector`                | Rejected                                                | ADR-028, runtime capabilities                                                     |
-| New skills to create a service, an operation or a plugin    | Not created: the recipe has an owner                    | `flext-law`, V8 sessions guide                                                    |
-| Broader Ruff `banned-api` table                             | Waits for the operator: the lint freeze covers this key | [Workspace contract](../standards/workspace-contract.md)                          |
+| Proposal                                                    | Disposition                                             | Owner                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| New ADRs for results, composition root and dependency rules | Not opened: the subject has an owner                    | ADR-001, ADR-019, ADR-028                                                |
+| New ADR for one constraint matrix                           | Not opened                                              | ADR-005, ADR-010                                                         |
+| New ADRs for settings reload, plugins and telemetry         | One PRD; the reload is an amendment                     | [Runtime capabilities](../prd/platform/runtime-capabilities.md), ADR-016 |
+| No `fetch_global` anywhere                                  | Withdrawn: it is the one declared axiom                 | ADR-016 item 6                                                           |
+| import-linter, pluggy, `dependency-injector`                | Rejected                                                | ADR-028, runtime capabilities                                            |
+| New skills to create a service, an operation or a plugin    | Not created: the recipe has an owner                    | `flext-law`, V8 sessions guide                                           |
+| Broader Ruff `banned-api` table                             | Waits for the operator: the lint freeze covers this key | [Workspace contract](../standards/workspace-contract.md)                 |
+| Bytecode, Go agent, `.so` plugins, NAT traversal            | Rejected: no evidence and no user                       | [ADR-041](../architecture/adr/041-one-operation-every-transport.md)      |
+| Signed plan and connector sandbox for a remote agent        | Deferred to the first isolated site                     | [Operation transports](../prd/platform/operation-transports.md), R-12    |
+| Samples of real records sent to a control plane             | Rejected: a classified field never leaves the run       | [Data governance](../prd/data/data-governance.md), R-04                  |
+| One `flext-dbt` package in place of the four                | Not opened: none of them has a model                    | [Capability retirement](../prd/platform/capability-retirement.md)        |
+| State returned by targets; SDK tests in every connector     | Accepted as requirements                                | [Connector drivers](../prd/data/connector-drivers.md)                    |
+| "Universal" API client: breaker, cache, hooks, GraphQL      | Rejected: no consumer                                   | [Outbound HTTP](../prd/platform/outbound-http.md), ADR-040               |
+| Tenant context, row-level security, organizations claim     | Not built: one realm and one database per customer      | ADR-009 section 9                                                        |

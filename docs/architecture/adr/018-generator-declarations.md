@@ -46,7 +46,6 @@ Wiki generation never creates or closes Beads by itself.
 - [Context](#context)
 - [Decision](#decision)
   - [Nested facade projection](#nested-facade-projection)
-- [Status. Decided; generator change and consumer rewiring pending.](#status-decided-generator-change-and-consumer-rewiring-pending)
   - [Model and service protocol projection](#model-and-service-protocol-projection)
   - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
 - [Consequences](#consequences)
@@ -63,7 +62,7 @@ Wiki generation never creates or closes Beads by itself.
   `make fix`, the namespace validator and its gates) and every consumer of them: the
   `flext` workspace and its 31 members, and every external consumer workspace and its
   FLEXT subprojects.
-- **Complements:** ADR-010 (standardization via codegen), ADR-014 (family shape +
+- **Relates to:** ADR-010 (standardization via codegen), ADR-014 (family shape +
   codemod rules), ADR-017 (parametrized rule surfaces). Supersedes every filename→letter
   table, closed folder list and advisory-gate list those ADRs tolerated.
 - **Rule owner (routing reconciled 2026-10-26):** this branch-matched ADR and the
@@ -850,59 +849,6 @@ and the generator writes no facade for it, until the acceptance above passes.
 class `AiHub`, a Pydantic model that composes the services, stays eager and is not
 proven with the engine. Implementation and acceptance stay under epic `flext-v4rtx`.
 
-###### Proposed: lazy namespace for nested letters (2026-12-24)
-
-**PROPOSED, not in force.** The form above stays the only authorized one until the
-operator accepts this text. The requirements and the measurements belong to the
-[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md#open-decisions).
-
-- **Scope.** The letters whose domain is one nested class, such as `u.Cli`: 143 of 155.
-  Flat parts, in `flext-core` and in `u` of `flext-ldif`, are outside it.
-- **Form.** A letter inherits the letters of its parents by native MRO and declares its
-  own namespace with a descriptor. The first read imports the namespace, which is an
-  ordinary class with real bases, and binds it to the class that declares it.
-- **Why a descriptor.** It needs no metaclass, so a Pydantic model or a service can
-  inherit the letter. It also answers on an instance, and a child can redefine the
-  namespace of its parent, in any order of use.
-- **Type checking.** The generator writes the two views it already writes: the nested
-  class under `TYPE_CHECKING` and the descriptor otherwise. Pyrefly then reports a
-  mistyped name.
-- **What it changes in the law above.** It is an import by namespace, and the descriptor
-  holds the place of the namespace until the first read. Both are forbidden above, so
-  only the operator can accept it.
-- **What it does not solve.** It loads the whole namespace, and it does not lower the
-  cost of `flext-core`.
-
-```python
-from importlib import import_module
-
-
-class Namespace:
-    def __init__(self, target: str) -> None:
-        self.target = target
-
-    def __set_name__(self, owner: type, name: str) -> None:
-        self.owner, self.name = owner, name
-
-    def __get__(self, instance: object, owner: type | None = None) -> type:
-        module, _, attribute = self.target.partition(":")
-        value: type = getattr(import_module(module), attribute)
-        setattr(self.owner, self.name, value)
-        return value
-
-
-class ParentUtilities:
-    Text = Namespace("string:Template")
-
-
-class ChildUtilities(ParentUtilities):
-    Number = Namespace("fractions:Fraction")
-
-
-assert ChildUtilities.Text("$x").substitute(x=1) == "1"
-assert ChildUtilities.Number(1, 2) + 1 == ChildUtilities.Number(3, 2)
-```
-
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
 When a facade letter would otherwise import a heavy third-party library at
@@ -955,7 +901,6 @@ Where it differs from any text in this ADR, this amendment prevails.
   `TYPE_CHECKING`, or a family initializer exports a surface. The fresh-import
   gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
 - **Status.** Decided; generator change and consumer rewiring pending.
--
 
 ##### Heavy library holders of `c` and `t` (amended 2026-12-12)
 
@@ -1356,7 +1301,7 @@ reuse native caches and changed resources refresh incrementally under the
 transaction contract below.
 
 Complete this entire pattern before extending the same native mechanism to other
-expensive ast-grep patterns. Profile the real path with cProfile, tune
+expensive patterns. Profile the real path with cProfile, tune
 the measured owner through CA/DI and existing native capabilities, and preserve
 all detection and runtime behavior. The first pilots are distant from core and
 follow the existing S5 order: `flext-dbt-ldif`, then `flext-tap-ldif`, then

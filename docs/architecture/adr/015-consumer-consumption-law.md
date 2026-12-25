@@ -24,9 +24,11 @@
 
 <!-- TOC END -->
 
-## Status
+- **Status:** CURRENT IMPLEMENTATION (accepted 2026-09-11)
+- **Date:** 2026-09-11
+- **Relates to:** ADR-018, ADR-028, ADR-029
 
-CURRENT IMPLEMENTATION (accepted 2026-09-11)
+## Status
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,

@@ -41,7 +41,7 @@ HTTP belongs to `flext-web`
 ```bash
 cd flext-api
 make setup
-ai-hub run -- make check
+make check
 ```
 
 Programmatic use via the public facade:
@@ -49,7 +49,9 @@ Programmatic use via the public facade:
 ```python
 from flext_api import FlextApi
 
-with FlextApi(settings_overrides={"Api": {"base_url": "https://api.example.com"}}) as client:
+with FlextApi(
+    settings_overrides={"Api": {"base_url": "https://api.example.com"}}
+) as client:
     result = client.get("/users").map(lambda response: response.status_code)
 ```
 
