@@ -95,7 +95,7 @@ again since [flext-infra #3606](https://github.com/flext-sh/flext-infra/pull/360
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [flext-auth #222](https://github.com/flext-sh/flext-auth/pull/222)                                                                                                                                   | Draft, no conflict            | **First: security.** Since #221 a JSON dump holds the mask of the secret, and `update_config` accepts that mask as a signing key. Finish the review and merge |
 | [flext #1080](https://github.com/flext-sh/flext/pull/1080)                                                                                                                                           | Draft                         | The rule that #222 teaches the other libraries. Merge after it                                                                                                |
-| [flext #1081](https://github.com/flext-sh/flext/pull/1081)                                                                                                                                           | Ready                         | ADR-018 text and PRD decision 11, below                                                                                                                       |
+| [flext #1082](https://github.com/flext-sh/flext/pull/1082)                                                                                                                                           | Ready                         | Hand-off of the test-law work of row 1: read it before delivery 1                                                                                             |
 | [flext #1079](https://github.com/flext-sh/flext/pull/1079)                                                                                                                                           | Draft, conflicts              | Corrected facts of the reuse PRDs, bead `flext-0kmbr`. Merge the tip into it                                                                                  |
 | [flext-infra #3605](https://github.com/flext-sh/flext-infra/pull/3605)                                                                                                                               | Draft, conflicts              | Keeps pytest out of production imports. It replaces [flext-infra #3598](https://github.com/flext-sh/flext-infra/pull/3598): retire that one                   |
 | [flext-infra #3603](https://github.com/flext-sh/flext-infra/pull/3603)                                                                                                                               | Draft, no conflict            | Counts an empty repair as a success in the summary                                                                                                            |
@@ -111,7 +111,7 @@ other members: list them first.
 **Next actions, in this order**
 
 1. Merge `flext-auth` #222, then clear the table above.
-2. Take the operator's answer to decision 11. Without it, a project whose `u` publishes a
+2. Take the operator's answer to decision 11. Without it, a project whose `u` has a public
    class cannot reach the current `flext-infra`, and step 3b of the
    [operations plan](2026-12-25-operation-transports-delivery.md#steps) and the locks wait.
 3. Move the [locks](#locks), `flext-cli` first, then `flext-web` (`flext-bgi9a`), which
@@ -372,7 +372,7 @@ Answered on 2026-12-25:
 
 Still open, and the locks wait for the first one:
 
-1. **Where a public class of `u` goes** (PRD decision 11, in flext #1081). `u` publishes
+1. **Where a public class of `u` goes** ([PRD](../prd/infra/infra-least-code.md#open-decisions) decision 11). `u` publishes
    only operations, so the generator refuses a domain that publishes a class. Publish only
    operations and move the classes that hold state to `m` or to their service, or let the
    generator publish classes. Recommended: the first, because one letter keeps one role.
