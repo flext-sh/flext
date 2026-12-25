@@ -112,6 +112,7 @@ is a count that does not use the rule.
 | `assert ${predicate}` to `if not (…): tm.reject()` in `flext-cli/tests`                  | 35 matches, 35 by the independent count, 5 files; second run: 0 edits                     | Task 5      |
 | The four changed test modules, before and after                                          | 91 passed, 91 passed; Pyrefly: 0 errors, 0 errors                                         | Task 5      |
 | Message, walrus, f-string, inner comment, PEP 695 function, `except AssertionError`      | Correct output                                                                            | Task 5      |
+| PEP 696 defaults on a class, a function and an alias; `match`; `except*` (note 1)        | Every `assert` matched, the output compiles, second run: 0 edits                          | Task 5      |
 | `tm` is a local name or a parameter                                                      | Refused: destination is shadowed                                                          | Keep        |
 | A comment after the statement, on the same line                                          | The whole plan stops with `ValueError`                                                    | Task 3      |
 | `x = 1; assert x`, or `if x: assert y` on one line                                       | The whole plan stops; the valid module beside it is not repaired                          | Task 3      |
@@ -122,6 +123,10 @@ is a count that does not use the rule.
 | `${mp}.setattr(${target}, ${value})` with `mp: instance=_pytest.monkeypatch.MonkeyPatch` | Finds both annotated fixtures, ignores a same-named method, misses an unannotated fixture | Task 7      |
 | `${matcher}(${subject}, none=False)` with an empty goal                                  | Matches by identity, then stops: the test body would be empty                             | Task 6      |
 | Overlay owners `semantic:test-*` and `callback:namespace-relocations`                    | The enum rejects both phases; the callback map has no such entry                          | Task 1      |
+
+Note 1: measured on the Rope restructure alone, version 1.15.2+dc.13 at `94d01ea98`, on
+one short source per form. It does not prove the row, whose planner adds the import and the
+binding, so task 5 repeats these forms.
 
 Sites in the authored tests of the 31 members at the tips of 13:46, read by syntax only,
 so they size the work and do not authorize an edit: 36 `assert` (32 in `flext-cli`), 11
@@ -211,7 +216,7 @@ table only says what to look at here.
 | KISS and YAGNI            | Which step of the ladder was enough, and who consumes each new field today?                                 | [ADR-042](../architecture/adr/042-least-code-owner-ladder.md)                                                                                      |
 | SOLID, CA and DI          | Does the planner receive the workspace as a port, and does no service hold a rule or a declaration?         | [ADR-028 Decisions 3 and 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)                         |
 | Pydantic 2                | Is the row validated once, when it loads, by its model, with no parser written by hand?                     | [Using Pydantic](../guides/using-pydantic.md)                                                                                                      |
-| Python 3.13 and PEPs      | Do the fixtures cover PEP 695 and PEP 701 syntax, and is every parameter typed?                             | [Testing standard](../standards/testing.md#pep-contracts-and-generated-signatures)                                                                 |
+| Python 3.13 and PEPs      | Do the fixtures cover PEP 695, PEP 696 and PEP 701 syntax, and is every parameter typed?                    | [Testing standard](../standards/testing.md#pep-contracts-and-generated-signatures)                                                                 |
 | pytest                    | Do the tests use real files, the public route, one behavior each, and stable ids?                           | [Testing standard](../standards/testing.md#behavior-contract-and-case-design)                                                                      |
 
 ## Derive the laws from the retired catalog
@@ -369,7 +374,8 @@ is added only to a module that pytest collects or that already imports `tests`; 
 other module is refused.
 
 - [ ] Test each row of [Evidence](#evidence) that task 5 names, on real sources: message,
-  walrus, f-string, inner comment, multiline, PEP 695, `except AssertionError`.
+  walrus, f-string, inner comment, multiline, PEP 695, PEP 696 defaults, `match`,
+  `except*`, `except AssertionError`.
 - [ ] Test `test_message_stays_lazy`: a message with an effect runs only when it fails.
 - [ ] Test `test_narrowing_survives`: after `assert isinstance(x, str)`, the next line uses
   a `str` method and Pyrefly reports nothing.
