@@ -38,11 +38,12 @@ READ FIRST, on the current tip
    docs/prd/infra/import-law-codemod.md (requirements, evidence, principles, decisions).
 2. flext-sh/flext: ADR-028 Decisions 10, 17, 18 and 21; ADR-018 "Dynamic resolution on
    use restored" and "Structure of every facade letter"; ADR-014 section 1; ADR-024;
-   docs/guides/codemod-rules.md; docs/prd/infra/retired-rule-ledger.md; and the sibling plan docs/plans/2026-12-25-test-law-codemod.md, which owns the engine tasks 1 to 4.
+   docs/guides/codemod-rules.md; docs/prd/infra/retired-rule-ledger.md; and the sibling
+   plan docs/plans/2026-12-25-test-law-codemod.md, which owns the engine tasks 1 to 4.
 3. flext-sh/flext-infra: AGENTS.md and src/flext_infra/config/rules/rope/README.md.
-4. For step 10: datacosmos-br/agents, docs/prd/plataforma/adocao-flext-consumidores.md,
-   section "Propagação das correções do codemod" (the projects and their order), and the
-   AGENTS.md of the project you are in.
+4. For step 10: datacosmos-br/agents, docs/prd/plataforma/codemod-nos-consumidores.md
+   (the projects, their order and the sequence in each one), and the AGENTS.md of the
+   project you are in.
 
 DO
 - Open the Progress table of the plan. Take the first step that is not merged. Do only
@@ -262,7 +263,7 @@ reaches an integration tip, because the tips have zero warnings.
 FLEXT declares nothing about its consumers
 ([ADR-024](../architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md)).
 The list and the order belong to the governance repository, in the
-[adoption PRD](https://github.com/datacosmos-br/agents/blob/dev/docs/prd/plataforma/adocao-flext-consumidores.md).
+[codemod PRD of the consumers](https://github.com/datacosmos-br/agents/blob/dev/docs/prd/plataforma/codemod-nos-consumidores.md).
 Each project pulls the correction with its own verbs, in two pull requests:
 
 1. **Reach the revision.** Prove the zero state on the present lock. Run
@@ -283,7 +284,7 @@ Each project pulls the correction with its own verbs, in two pull requests:
 - **Do:** when every project is converted, turn the verdict from warning to error, as
   the operator decided on 2026-12-25.
 - **Do:** correct the ledger, ADR-028 *Enforcement* and the codemod guide to the new
-  state, and delete this folder: the finished plan has no reader.
+  state, and delete this file: the finished plan has no reader.
 - **Do:** leave the other lost laws to the batches of the
   [test-law plan](2026-12-25-test-law-codemod.md#task-10-the-other-batches), which reuse
   the facts built here.
