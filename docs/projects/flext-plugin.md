@@ -23,8 +23,7 @@ railway-oriented service facade. Hot reload is declared but not implemented:
 - **Version**: 0.12.0-dev
 - **Python**: 3.13+ only
 - **Project class**: platform (consumes `flext-core` and `flext-cli`)
-- **Facade**: `from flext_plugin import plugin` — an instance of `FlextPluginApi`,
-  composed when it is first read
+- **Facade**: `from flext_plugin import FlextPluginApi` — each caller builds its own
 - **Short aliases**: `c`, `m`, `p`, `r`, `t`, `u` plus operational `s`, `d`, `e`, `h`,
   `x`, and `settings`
 
@@ -41,20 +40,21 @@ pip install flext-plugin
 ```
 
 ```python
-from flext_plugin import plugin, u
+from flext_plugin import FlextPluginApi, u
 
-result = plugin.discover_plugins(["./plugins"])
+plugins = FlextPluginApi()
+result = plugins.discover_plugins(["./plugins"])
 if result.success:
     u.Cli.print(f"{len(result.value)} plugins discovered")
 
-loaded = plugin.load_plugin("./plugins/my_plugin.py")
+loaded = plugins.load_plugin("./plugins/my_plugin.py")
 ```
 
 `FlextPluginApi()` owns its registry; pass `registry=` to share one. Every public
-operation returns `r[T]`. The same
-instance covers the full lifecycle — `discover_plugins`, `register_plugin`,
-`load_plugin`, `execute_plugin`, `fetch_plugin`, `fetch_plugin_status`,
-`resolve_plugin_active`, `list_plugins` and `unregister_plugin`.
+operation returns `r[T]`. The same instance covers the full lifecycle —
+`discover_plugins`, `register_plugin`, `load_plugin`, `execute_plugin`,
+`fetch_plugin`, `fetch_plugin_status`, `resolve_plugin_active`, `list_plugins` and
+`unregister_plugin`.
 
 ## Architecture & modules
 
