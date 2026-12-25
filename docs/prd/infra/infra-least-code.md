@@ -40,9 +40,10 @@
 its 366 rule ids left the code, and no record says which laws are still checked by
 another tool. Shrinking the engine now could remove a law without anybody noticing.
 
-It also reads the same Python in three ways: through Rope, through the `ast` module and
-through `libcst`. Each has its own parse, its own name resolution and its own defects.
-The operator ordered on 2026-12-24 that the second and the third end.
+On 2026-12-24 it read the same Python in three ways: through Rope, through the `ast`
+module and through `libcst`. Each had its own parse, its own name resolution and its own
+defects. The operator ordered that day that the second and the third end. `libcst` left
+on 2026-12-25; the direct use of `ast` remains.
 
 ## Goals
 
@@ -109,28 +110,32 @@ another name.
 
 ## One Rope cycle
 
-Census of the syntax tree on 2026-12-24, at the `0.12.0-dev` tips. No other member and
-no consumer imports `libcst`: the whole removal is inside `flext-infra`.
+Census of the syntax tree at the `0.12.0-dev` tips: `db11171` on 2026-12-24 and
+`e9a26b4f3` on 2026-12-25.
 
-| Fact in `flext-infra/src`                      | Value |
-| ---------------------------------------------- | ----: |
-| Files that reach `libcst`                      |    11 |
-| Lines of those files                           | 7,366 |
-| Files that import `ast`                        |    91 |
-| Calls to `ast.parse`                           |   182 |
-| Files with those calls                         |    59 |
-| Revisions of the Rope fork locked in the fleet |     5 |
+| Fact in `flext-infra/src`                      | 2026-12-24 | 2026-12-25 |
+| ---------------------------------------------- | ---------: | ---------: |
+| Files that reach `libcst`                      |         11 |          0 |
+| Files that import `ast`                        |         91 |         95 |
+| Calls to `ast.parse`                           |        182 |        153 |
+| Files with those calls                         |         59 |         56 |
+| Revisions of the Rope fork locked in the fleet |          5 |          5 |
 
-At `90619b7a`, late on the same day, the calls to `ast.parse` were 189, in 61 files: the
-tip still adds them.
+The calls that remain concentrate in few owners: 49 in the projector
+(`_utilities/_protocol_models/sources.py`), 36 in `_utilities/_semantic_cutover/` and 15
+inside `_utilities/_rope/` itself.
 
-The calls concentrate in few owners: 49 in `_utilities/protocol_models.py`, 45 in
-`_utilities/_semantic_cutover/`, 20 in `protocols_bootstrap.py` and 15 inside
-`_utilities/_rope/` itself.
+`protocols_bootstrap.py` is gone since
+[flext-infra #3555](https://github.com/flext-sh/flext-infra/pull/3555). It held 20 calls
+and was described as a script that ran before the package could be imported. That was
+wrong: it imported the package and stopped without the environment, so it could not
+repair the state it was kept for. The part in use, the normalization of a protocol
+module, now parses and edits through Rope.
 
-The `libcst` code is three transformers and their helpers:
+The `libcst` code was three transformers and their helpers. The table keeps the Rope
+operation chosen for each one:
 
-| Today                                                            | What it does                                      | Rope operation to try first                     |
+| Before                                                           | What it did                                       | Rope operation to try first                     |
 | ---------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
 | `nesting.py`, `nesting_cst.py`, `nesting_references.py`          | Moves a declaration into its owner class          | `MoveGlobal`, then `Rename` for the references  |
 | `facade_bases.py` (`_BehaviorReferences`)                        | Points a call at the letter that owns the name    | `Restructure` with a type check on the receiver |
@@ -209,8 +214,8 @@ configuration file counts as one input.
 | Lost rule ids                  |                                                                                 197 |      0 | the ledger           | each batch          |
 | Entries in `banned-api`        |                                                                                   6 |      7 | `tooling.yaml`       | delivery of slice 2 |
 | Unreferenced definitions       | 355; 0 since [flext-infra #3490](https://github.com/flext-sh/flext-infra/pull/3490) |      0 | the corrected phase  | delivery of slice 3 |
-| Files that reach `libcst`      |                                                                                  11 |      0 | syntax tree of `src` | delivery of slice 6 |
-| Calls to `ast.parse`           |                                                                                 182 |      0 | syntax tree of `src` | delivery of slice 8 |
+| Files that reach `libcst`      |                                                                                   0 |      0 | syntax tree of `src` | delivered           |
+| Calls to `ast.parse`           |                                                                                 153 |      0 | syntax tree of `src` | delivery of slice 8 |
 | Revisions of the Rope fork     |                                                                                   5 |      1 | the locks            | delivery of slice 5 |
 | Source list reads per state    |                                    192 in one loop run; its writes were not counted |      1 | cProfile, loop test  | delivery of slice 9 |
 
@@ -259,9 +264,9 @@ The laws on imports, places, names and composition have their own
 and 8, and its [reduction list](import-law-codemod.md#code-to-reduce-first) counts for
 slice 4.
 
-`imported_names.py` comes first because production calls it in one place,
-`codemod/_rename/symbols.py`. `qualified_names.py`, `syntax_tree.py` and
-`_typings/cst_surface.py` serve the transformers, so they leave last.
+Slice 6 removed `libcst` from the source, `pyproject.toml` and the lock of `flext-infra`.
+The locks of the consumers lose it in slice 5, with the revision of `flext-infra` that no
+longer declares it.
 
 ## Assumptions and risks
 
@@ -298,9 +303,6 @@ slice 4.
    value: `tests/**/*.py: [assert]`. New value: the row leaves. Reason: its comment says
    that the testing contract uses `assert`, and the contract requires `tm`. Ruff then
    detects the form with no engine code, and the Rope row is only its repair.
-6. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
-   imported. Either it runs after the locked environment exists and uses Rope, or it is
-   deleted with the state it repairs. The order of 2026-12-24 leaves no third option.
 
 ## Research evidence
 
