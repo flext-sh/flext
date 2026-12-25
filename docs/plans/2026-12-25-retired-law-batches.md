@@ -319,8 +319,8 @@ Gap 1 loses text of an author today, so 3c waits for nothing and goes first.
 
 Besides the examples of the law: a comment inside the replaced text; the same call with
 one more argument; the name imported by an alias and by its module; another object with
-the same name; the site already correct; two sites in one function; and a file with syntax of
-PEP 695, PEP 696 and PEP 701. A repair also needs a receiver that is a call.
+the same name; the site already correct; two sites in one function; and a file with
+syntax of PEP 695, PEP 696 and PEP 701. A repair also needs a receiver that is a call.
 
 ## Native options first
 
