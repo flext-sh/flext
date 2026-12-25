@@ -106,7 +106,8 @@ DO
 
 NEVER
 - Weaken, narrow or delete a rule, a test or a gate; add a suppression, baseline or skip.
-- Change a lint key that "Open decisions" does not show as authorized.
+- Change a lint key that "Open decisions" does not show as authorized, or propose again a
+  key that it shows as refused.
 - Edit a generated file by hand; push to an integration branch; rebase shared work,
   force-push or skip a hook.
 - Write an engine, a parser or a catalog beside Rope and contracts.yaml.
@@ -124,7 +125,7 @@ failed, and the next command.
 | Line | Work                                                                                                                                                      | Waits for                                     |
 | ---: | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 |    1 | [Foundation](2026-12-25-test-law-codemod.md): tasks 1 to 4 of the test-law plan                                                                           | -                                             |
-|    2 | [Native options](#native-options-first) of this plan                                                                                                      | Each delivery has its own                     |
+|    2 | [Native options](#native-options-first) of this plan                                                                                                      | -                                             |
 |    3 | [Reduction](#reduce-before-adding) of this plan, and step 2 of the import-law plan                                                                        | -                                             |
 |    4 | [Owners in the wrong domain](#owners-in-the-wrong-domain) of this plan                                                                                    | -                                             |
 |    5 | Tasks 5 to 9 of the test-law plan                                                                                                                         | Line 1                                        |
@@ -156,53 +157,52 @@ have their rows in the [test-law](2026-12-25-test-law-codemod.md) and
 `config/rules/rope/contracts.yaml`, with its cases in `codemod/test_rope_contracts.py`;
 "phases" is `_utilities/_semantic_cutover/`.
 
-| Delivery | Laws or work                                                                                     | Main files                                                         | Cases                                                                            | Waits for                       |
-| -------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------- |
-| 2a       | One pull request for each of the four keys that hold a law                                       | `config/tooling.yaml`                                              | one forbidden and one allowed file for the key                                   | Decision 6 or 7                 |
-| 2b       | The five diagnostics that cost nothing, together                                                 | `config/tooling.yaml`                                              | the same                                                                         | Decision 6                      |
-| 2c       | `contextlib.suppress` in `banned-api`                                                            | each use, the ledger, `config/tooling.yaml`                        | the same                                                                         | -                               |
-| 3a       | Join three pairs of rows                                                                         | Catalog                                                            | the cases that exist                                                             | -                               |
-| 3b       | Join the six factory rows; remove the closed scope and its comments                              | Catalog                                                            | `codemod/test_rope_contract_fields.py`, and one member outside the scope         | 3a                              |
-| 3c       | A repair never deletes a comment: [gap 1](#gaps-that-several-laws-share)                         | `contracts.py` in phases                                           | Catalog, and each row that repairs today                                         | -                               |
-| 4a       | The size of a pool moves to `flext-cli`                                                          | `_utilities/execution_budget.py`; in `flext-cli`, `_utilities/`    | `test_execution_budget.py`, moved with its owner                                 | -                               |
-| 4b       | The standard modules enter the owner table                                                       | the table that import delivery 3 reads                             | `codemod/test_import_forms.py`                                                   | Import delivery 3               |
-| 7a       | The other two [gaps of the engine](#gaps-that-several-laws-share)                                | `contracts.py` in phases, `_models/codemod.py`, the Rope fork      | `codemod/test_rope_contract_bindings.py`                                         | Line 1                          |
-| 7b       | `silent-suppress`, `failure-forwarded`, `cause-kept`                                             | Catalog                                                            | Catalog                                                                          | 7a, 2c, `check-typed-exception` |
-| 7c       | `railway-composition`                                                                            | Catalog                                                            | Catalog                                                                          | 3c                              |
-| 7d       | `failure-sentinel`                                                                               | one operation of `contract-normalization`, in phases               | a new file beside the Catalog cases                                              | 7b                              |
-| 7e       | `error-code`, `type-set-owner`, `constant-name`; delete `type_set_rules.py`                      | `constant_consumers.py` in phases, `_utilities/_codemod/`          | `codemod/test_literal_constants.py`, `codemod/test_semantic_constant_cutover.py` | Line 1                          |
-| 7f       | `class-constant`                                                                                 | Catalog                                                            | Catalog                                                                          | 3a                              |
-| 7g       | `config-owned-value`, `file-mode`, `version-owner`                                               | Catalog, `codemod/ambiguous_literals.py`                           | Catalog                                                                          | Test-law task 7                 |
-| 7h       | `field-description`                                                                              | `model_fields.py` in phases                                        | `codemod/test_model_fields_cutover.py`                                           | Line 1                          |
-| 8a       | `config-preset`, then `config-form`                                                              | `facade_bases.py` in phases, Catalog                               | `codemod/test_facade_base_cutover.py`                                            | Line 1                          |
-| 8b       | `field-default`, `empty-annotated`, `one-adapter`, `type-form-import`                            | Catalog                                                            | `codemod/test_rope_contract_fields.py`                                           | 3b, 7a                          |
-| 8c       | `validation-on`, `opaque-field`, `polymorphic-dump`, `json-boundary`                             | Catalog                                                            | Catalog                                                                          | 7a, test-law task 7             |
-| 8d       | `data-contract`                                                                                  | Catalog, then each site                                            | Catalog                                                                          | 8c                              |
-| 8e       | `field-contract`, `recursion`, `model-fields-read`                                               | `model_fields.py` in phases                                        | `codemod/test_model_fields_cutover.py`                                           | 7h                              |
-| 8f       | `model-position`, one pull request for each position                                             | Catalog, `declaration_relocation.py` in phases                     | `codemod/test_rope_contract_family_routes.py`                                    | 8a                              |
-| 8g       | `untyped`, `private-probe`, `mro-probe`                                                          | Catalog                                                            | Catalog                                                                          | `explicit-any`, test-law task 7 |
-| 8h       | `declaration-family`, `runtime-protocol`                                                         | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | Import delivery 7c              |
-| 8i       | `unproved-type`, `type-form`                                                                     | `config/tooling.yaml`, the ledger                                  | one forbidden and one allowed file for the name                                  | Decisions 8 and 9               |
-| 8j       | `capability-owner`, `injected-dependency`, `process-outcome`                                     | the owner table, Catalog                                           | `codemod/test_import_forms.py`, Catalog                                          | 4b                              |
-| 8k       | `bounded-pool`                                                                                   | Catalog                                                            | Catalog                                                                          | 4a, 7a                          |
-| 8l       | `process-state`, `bytecode`, `no-suppression`, `make-owner`                                      | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | `method-assign`                 |
-| 9a       | `engine-reader`, `work-dir-owner`, `git-scope-owner`                                             | Catalog, with the scope of `flext-infra`                           | Catalog                                                                          | Slice 8 of the PRD              |
-| 9b       | `library-reader`, `artifact-data`                                                                | Catalog                                                            | Catalog                                                                          | Import delivery 4               |
-| 10a      | `publication`                                                                                    | `nesting.py` in phases, the generator of initializers              | `codemod/test_nesting_output_is_clean.py`                                        | Import delivery 9               |
-| 10b      | `domain-verb`                                                                                    | `codemod/loop/accessor_rename.py`, `codemod/loop/census_inline.py` | the tests of each callback                                                       | Line 6                          |
-| 10c      | `stateless-utility`, `docstring-form`, `embedded-source`                                         | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | Test-law task 7                 |
-| 11a      | `letter-once`, `letter-shadow`                                                                   | the generator of ADR-018, `aliases.py` in phases                   | `codemod/test_api_alias_cutover.py`                                              | Facades of ADR-018              |
-| 11b      | `facade-base`, `plain-namespace`, `mixin-implementation`                                         | `facade_bases.py` in phases, `facade_components.py`                | `codemod/test_facade_base_cutover.py`                                            | 11a                             |
-| 11c      | `one-namespace`, one pull request for each repository                                            | `nesting.py`, `family_flatten.py` in phases                        | `codemod/test_family_flatten.py`                                                 | 11b                             |
-| 11d      | `data-only-family`                                                                               | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | 8h                              |
-| 11e      | `package-layers`                                                                                 | decided by PRD decision 10                                         | decided with it                                                                  | Decision 10                     |
-| 12       | After each batch, two for each consumer: first the lock with zero findings, then the corrections | the consumer                                                       | the tests of the consumer                                                        | The batch, and 3c               |
+| Delivery | Laws or work                                                                                     | Main files                                                         | Cases                                                                            | Waits for           |
+| -------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------- |
+| 2c       | `contextlib.suppress` in `banned-api`                                                            | each use, the ledger, `config/tooling.yaml`                        | one forbidden and one allowed file for the name                                  | -                   |
+| 3a       | Join three pairs of rows                                                                         | Catalog                                                            | the cases that exist                                                             | -                   |
+| 3b       | Join the six factory rows; remove the closed scope and its comments                              | Catalog                                                            | `codemod/test_rope_contract_fields.py`, and one member outside the scope         | 3a                  |
+| 3c       | A repair never deletes a comment: [gap 1](#gaps-that-several-laws-share)                         | `contracts.py` in phases                                           | Catalog, and each row that repairs today                                         | -                   |
+| 4a       | The size of a pool moves to `flext-cli`                                                          | `_utilities/execution_budget.py`; in `flext-cli`, `_utilities/`    | `test_execution_budget.py`, moved with its owner                                 | -                   |
+| 4b       | The standard modules enter the owner table                                                       | the table that import delivery 3 reads                             | `codemod/test_import_forms.py`                                                   | Import delivery 3   |
+| 7a       | The other two [gaps of the engine](#gaps-that-several-laws-share)                                | `contracts.py` in phases, `_models/codemod.py`, the Rope fork      | `codemod/test_rope_contract_bindings.py`                                         | Line 1              |
+| 7b       | `failure-forwarded`, `cause-kept`                                                                | Catalog                                                            | Catalog                                                                          | 7a                  |
+| 7c       | `railway-composition`                                                                            | Catalog                                                            | Catalog                                                                          | 3c                  |
+| 7d       | `silent-suppress`, `failure-sentinel`                                                            | one operation of `contract-normalization`, in phases               | a new file beside the Catalog cases                                              | 2c, 7b              |
+| 7e       | `error-code`, `type-set-owner`, `constant-name`; delete `type_set_rules.py`                      | `constant_consumers.py` in phases, `_utilities/_codemod/`          | `codemod/test_literal_constants.py`, `codemod/test_semantic_constant_cutover.py` | Line 1              |
+| 7f       | `class-constant`                                                                                 | Catalog                                                            | Catalog                                                                          | 3a                  |
+| 7g       | `config-owned-value`, `file-mode`, `version-owner`                                               | Catalog, `codemod/ambiguous_literals.py`                           | Catalog                                                                          | Test-law task 7     |
+| 7h       | `field-description`                                                                              | `model_fields.py` in phases                                        | `codemod/test_model_fields_cutover.py`                                           | Line 1              |
+| 8a       | `config-preset`, then `config-form`                                                              | `facade_bases.py` in phases, Catalog                               | `codemod/test_facade_base_cutover.py`                                            | Line 1              |
+| 8b       | `field-default`, `empty-annotated`, `one-adapter`, `type-form-import`                            | Catalog                                                            | `codemod/test_rope_contract_fields.py`                                           | 3b, 7a              |
+| 8c       | `validation-on`, `opaque-field`, `polymorphic-dump`, `json-boundary`                             | Catalog                                                            | Catalog                                                                          | 7a, test-law task 7 |
+| 8d       | `data-contract`                                                                                  | Catalog, then each site                                            | Catalog                                                                          | 8c                  |
+| 8e       | `field-contract`, `recursion`, `model-fields-read`                                               | `model_fields.py` in phases                                        | `codemod/test_model_fields_cutover.py`                                           | 7h                  |
+| 8f       | `model-position`, one pull request for each position                                             | Catalog, `declaration_relocation.py` in phases                     | `codemod/test_rope_contract_family_routes.py`                                    | 8a                  |
+| 8g       | `untyped`, `private-probe`, `mro-probe`                                                          | Catalog                                                            | Catalog                                                                          | Test-law task 7     |
+| 8h       | `declaration-family`, `runtime-protocol`                                                         | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | Import delivery 7c  |
+| 8i       | `unproved-type`, `type-form`                                                                     | `config/tooling.yaml`, the ledger                                  | one forbidden and one allowed file for the name                                  | Decisions 8 and 9   |
+| 8j       | `capability-owner`, `injected-dependency`, `process-outcome`                                     | the owner table, Catalog                                           | `codemod/test_import_forms.py`, Catalog                                          | 4b                  |
+| 8k       | `bounded-pool`                                                                                   | Catalog                                                            | Catalog                                                                          | 4a, 7a              |
+| 8l       | `process-state`, `bytecode`, `no-suppression`, `make-owner`                                      | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | Test-law task 7     |
+| 8m       | `future-import`                                                                                  | `codemod/loop/import_normalization.py`                             | `codemod/test_import_forms.py`                                                   | Import delivery 3   |
+| 9a       | `engine-reader`, `work-dir-owner`, `git-scope-owner`                                             | Catalog, with the scope of `flext-infra`                           | Catalog                                                                          | Slice 8 of the PRD  |
+| 9b       | `library-reader`, `artifact-data`                                                                | Catalog                                                            | Catalog                                                                          | Import delivery 4   |
+| 10a      | `publication`                                                                                    | `nesting.py` in phases, the generator of initializers              | `codemod/test_nesting_output_is_clean.py`                                        | Import delivery 9   |
+| 10b      | `domain-verb`                                                                                    | `codemod/loop/accessor_rename.py`, `codemod/loop/census_inline.py` | the tests of each callback                                                       | Line 6              |
+| 10c      | `stateless-utility`, `docstring-form`, `embedded-source`                                         | Catalog, `config/rules/mod/sed.yaml`                               | Catalog, `codemod/test_mod_text_circuit.py`                                      | Test-law task 7     |
+| 11a      | `letter-once`, `letter-shadow`                                                                   | the generator of ADR-018, `aliases.py` in phases                   | `codemod/test_api_alias_cutover.py`                                              | Facades of ADR-018  |
+| 11b      | `facade-base`, `plain-namespace`, `mixin-implementation`                                         | `facade_bases.py` in phases, `facade_components.py`                | `codemod/test_facade_base_cutover.py`                                            | 11a                 |
+| 11c      | `one-namespace`, one pull request for each repository                                            | `nesting.py`, `family_flatten.py` in phases                        | `codemod/test_family_flatten.py`                                                 | 11b                 |
+| 11d      | `data-only-family`                                                                               | `declaration_relocation.py` in phases                              | `codemod/test_declaration_relocation.py`                                         | 8h                  |
+| 11e      | `package-layers`                                                                                 | decided by PRD decision 10                                         | decided with it                                                                  | Decision 10         |
+| 12       | After each batch, two for each consumer: first the lock with zero findings, then the corrections | the consumer                                                       | the tests of the consumer                                                        | The batch, and 3c   |
 
-`future-import` is a key of 2a, and `family-import` is held by import delivery 3. Several
+`family-import` is held by import delivery 3. The numbers 2a and 2b belonged to the keys
+that [the operator refused](#native-options-first), and nobody uses them again. Several
 deliveries change the Catalog: merge the tip before each one, and keep each row whole.
 
-**What can start today:** line 1, and 2c, 3a, 3c and 4a. 2a and 2b wait only for an answer
-of the operator. The rest waits for one of these.
+**What can start today:** line 1, and 2c, 3a, 3c and 4a. The rest waits for one of these.
 
 ### Prompt for one delivery
 
@@ -275,27 +275,27 @@ On 2026-12-25 the rows below ran through the real planner of the catalog, in
 `flext-infra` at `3125364f` with Rope `1.15.2+dc.14`. A draft is a start, not a delivery:
 the cases of the family still come first.
 
-| Family                                              | Row that works                                                                                          | What it gets wrong                                                                                                                                |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `failure-forwarded`                                 | `${r}[${t}].fail(${s}.error)`, with `s: guarded_by=failure`                                             | Nothing found: without the guard it does not match                                                                                                |
-| `cause-kept`                                        | `${r}[${t}].fail(str(${e}))`                                                                            | It also adds `exception=` when the value is not an exception: gap 3                                                                               |
-| `railway-composition`                               | `if ${r}.failure:` / `return ${r}` / `return ${g}(${r}.value)`, also with `else` and `not ${r}.success` | It deletes a comment inside the guard: gap 1. `repeats: r` already refuses a receiver that is a call                                              |
-| The same, with a default                            | `${r}.value if ${r}.success else ${d}`, with `repeats: d`                                               | Nothing found: `unwrap_or` evaluates the default always, and `repeats` refuses a default with a call                                              |
-| `failure-sentinel`                                  | None                                                                                                    | A pattern of `try` matches one shape of body only. `try` with two statements, or with `return` in the body, passes in silence: write an operation |
-| `mro-probe`                                         | `${i} in ${o}.__mro__`                                                                                  | Nothing found                                                                                                                                     |
-| `private-probe`                                     | `${g}(${o}, ${n})`, with `n: string_literal=_[^_].*`                                                    | `getattr` with a default needs its own variant                                                                                                    |
-| `json-boundary`                                     | `${m}.model_validate(${v})`, with `v: calls=json.loads`                                                 | JSON that is first stored in a name: the author sees it in review                                                                                 |
-| `empty-annotated`                                   | `${a}[${t}, None]`                                                                                      | Nothing found                                                                                                                                     |
-| `one-adapter`                                       | `${a}(${c})`, by identity of `TypeAdapter`                                                              | The call with a second keyword: match the name                                                                                                    |
-| `type-form-import`                                  | `${t}.TypeForm`, with `t: name=flext_core.t`                                                            | Nothing found                                                                                                                                     |
-| `validation-on`                                     | `${f}`, by identity of `BaseModel.model_construct`                                                      | `k.model_construct()` when `k` is a parameter of type `type[M]`                                                                                   |
-| `opaque-field`, `polymorphic-dump`, `data-contract` | The call with exactly one keyword                                                                       | The same call with a second keyword, in silence: gap 2                                                                                            |
-| `bounded-pool`                                      | `${f}`, by identity of the executor                                                                     | It also matches an annotation: `call_target: f` limits it to calls                                                                                |
-| `process-state`                                     | `${p}.append(${x})` and `${p}.insert(${i}, ${x})`, by identity of `sys.path`                            | `${p}` alone also matches a read. `sys.path +=`, `extend` and an assignment need their variants                                                   |
-| `bytecode`                                          | `${e}[${k}] = ${v}`, with `k: string_literal=PYTHONDONTWRITEBYTECODE`                                   | `setdefault`, `putenv` and a `dict` of environment need their variants                                                                            |
-| `untyped`                                           | `${t}`, by identity of `object`, with `annotation_only`                                                 | It matches `__eq__(self, other: object)` and `type[object]`: exclude both before it lands                                                         |
-| `class-constant`                                    | `${final}[${contract}]`, with `scope_kinds: [Class]`                                                    | `Final` without a type; a pattern with the name and the value missed the constants of a class                                                     |
-| `injected-dependency`                               | `${c}`, by identity of the container                                                                    | It matches the composition root: `implementation_owner` admits it                                                                                 |
+| Family                                              | Row that works                                                                                          | What it gets wrong                                                                                                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `failure-forwarded`                                 | `${r}[${t}].fail(${s}.error)`, with `s: guarded_by=failure`                                             | Nothing found: without the guard it does not match                                                                                                        |
+| `cause-kept`                                        | `${r}[${t}].fail(str(${e}))`                                                                            | It also adds `exception=` when the value is not an exception: gap 3                                                                                       |
+| `railway-composition`                               | `if ${r}.failure:` / `return ${r}` / `return ${g}(${r}.value)`, also with `else` and `not ${r}.success` | It deletes a comment inside the guard: gap 1. `repeats: r` already refuses a receiver that is a call                                                      |
+| The same, with a default                            | `${r}.value if ${r}.success else ${d}`, with `repeats: d`                                               | Nothing found: `unwrap_or` evaluates the default always, and `repeats` refuses a default with a call                                                      |
+| `failure-sentinel`                                  | None                                                                                                    | A pattern of `try` matches one shape of body only. `try` with two statements, or with `return` in the body, passes in silence: write an operation         |
+| `mro-probe`                                         | `${i} in ${o}.__mro__`                                                                                  | Nothing found                                                                                                                                             |
+| `private-probe`                                     | `${g}(${o}, ${n})`, with `n: string_literal=_[^_].*`                                                    | `getattr` with a default needs its own variant                                                                                                            |
+| `json-boundary`                                     | `${m}.model_validate(${v})`, with `v: calls=json.loads`                                                 | JSON that is first stored in a name: the author sees it in review                                                                                         |
+| `empty-annotated`                                   | `${a}[${t}, None]`                                                                                      | Nothing found                                                                                                                                             |
+| `one-adapter`                                       | `${a}(${c})`, by identity of `TypeAdapter`                                                              | The call with a second keyword: match the name                                                                                                            |
+| `type-form-import`                                  | `${t}.TypeForm`, with `t: name=flext_core.t`                                                            | Nothing found                                                                                                                                             |
+| `validation-on`                                     | `${f}`, by identity of `BaseModel.model_construct`                                                      | `k.model_construct()` when `k` is a parameter of type `type[M]`                                                                                           |
+| `opaque-field`, `polymorphic-dump`, `data-contract` | The call with exactly one keyword                                                                       | The same call with a second keyword, in silence: gap 2                                                                                                    |
+| `bounded-pool`                                      | `${f}`, by identity of the executor                                                                     | It also matches an annotation: `call_target: f` limits it to calls                                                                                        |
+| `process-state`                                     | `${p}.append(${x})` and `${p}.insert(${i}, ${x})`, by identity of `sys.path`                            | `${p}` alone also matches a read. `sys.path +=`, `extend` and an assignment need their variants                                                           |
+| `bytecode`                                          | `${e}[${k}] = ${v}`, with `k: string_literal=PYTHONDONTWRITEBYTECODE`                                   | `setdefault`, `putenv` and a `dict` of environment need their variants                                                                                    |
+| `untyped`                                           | `${t}`, by identity of `object` or of `typing.Any`, with `annotation_only`                              | For `object`, it matches `__eq__(self, other: object)` and `type[object]`: exclude both before it lands. For `Any`, it misses an annotation inside quotes |
+| `class-constant`                                    | `${final}[${contract}]`, with `scope_kinds: [Class]`                                                    | `Final` without a type; a pattern with the name and the value missed the constants of a class                                                             |
+| `injected-dependency`                               | `${c}`, by identity of the container                                                                    | It matches the composition root: `implementation_owner` admits it                                                                                         |
 
 Three lessons for a new row. To refuse a name, match the name and not the call: the call
 matches only the arguments that you wrote. The value of `string_literal` is a regular
@@ -330,43 +330,29 @@ whose exception is PRD decision 5, no unused rule holds a lost law. What is left
 options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that the policy
 does not list.
 
-These four hold laws of the ledger:
+**The operator refused them on 2026-12-25**
+([PRD](../prd/infra/infra-least-code.md#open-decisions), decisions 6 and 7). No key of `tooling.yaml` changes, and no agent proposes them again. The
+laws remain, and another tool holds each one:
 
-| Tool and key                               | Law it holds                                     |       Findings in the 31 members | Findings in six projects outside |
-| ------------------------------------------ | ------------------------------------------------ | -------------------------------: | -------------------------------: |
-| Ruff `flake8-bandit.check-typed-exception` | `silent-suppress`, for `pass` and `continue`     |                               14 |                               29 |
-| Ruff `isort.required-imports`              | `future-import`                                  | 82, 80 of them in one repository |                               49 |
-| Pyrefly `explicit-any`                     | `untyped`, for `Any` in every position           |                                5 |                               63 |
-| Pyrefly `method-assign`                    | `process-state`, for the method of another owner |                                2 |                                0 |
+| Refused key                                | Law it would hold                                | Members | Six projects outside | What holds the law                                                      |
+| ------------------------------------------ | ------------------------------------------------ | ------: | -------------------: | ----------------------------------------------------------------------- |
+| Ruff `flake8-bandit.check-typed-exception` | `silent-suppress`, for `pass` and `continue`     |      14 |                   29 | The operation of delivery 7d, which reads the body of every `except`    |
+| Ruff `isort.required-imports`              | `future-import`                                  |      82 |                   49 | `callback:import-normalization`, delivery 8m                            |
+| Pyrefly `explicit-any`                     | `untyped`, for `Any` in every position           |       5 |                   63 | A row by the identity of `typing.Any`, delivery 8g                      |
+| Pyrefly `method-assign`                    | `process-state`, for the method of another owner |       2 |                    0 | The operation of delivery 8l, which reads the target of each assignment |
 
-These five match no old id. They are new checks that cost nothing today, and PRD
-decision 6 asks for them apart:
-
-| Pyrefly diagnostic          | What it reports                         | Members | Six projects outside |
-| --------------------------- | --------------------------------------- | ------: | -------------------: |
-| `protected-access`          | A private attribute, by its type        |       0 |                    3 |
-| `incompatible-comparison`   | A comparison that is never true         |       0 |                    7 |
-| `invalid-cast`              | A cast between types that never overlap |       0 |                    0 |
-| `non-exhaustive-match`      | A `match` that forgets a member         |       0 |                    0 |
-| `unreachable-except-clause` | An `except` that never runs             |       0 |                    0 |
-
-Limits: Pyrefly ran over all members with one shared environment, so a package that is
-missing there can hide a finding. Repeat the count in the environment of each project
-before the key lands. Diagnostics that bring thousands of findings, such as
-`implicit-bool` (4,150 in `flext-infra`), are not proposed.
+The counts say how many sites each delivery finds. The five other diagnostics of decision
+6 matched no old law, so they leave without a replacement.
 
 Two results correct the old map:
 
 - Ruff `suppressible-exception` **recommends** `contextlib.suppress`, which the law
-  `silent-suppress` forbids. With the option above and the `banned-api` name, neither form
-  passes and the author must handle the failure.
+  `silent-suppress` forbids. The `banned-api` name closes that form, and delivery 7d closes
+  the `except` without an action: the author must handle the failure.
 - `remove-pdb-set-trace-statement`, `rewire-print-to-cli-display-text` and
   `runtime-abc-needs-runtime-import` were counted as lost because their examples are
   fragments. In a module with its imports, Ruff `debugger`, `print` and `undefined-name`
   report them. The ledger now says so.
-- [ ] After PRD decisions 6 and 7: correct the findings of one key in every member, then
-  add the key to `tooling.yaml` in one pull request of `flext-infra`. One key at a time.
-- [ ] Prove each key with one forbidden and one allowed example through `make lints`.
 
 **The `banned-api` names.** `banned-api` forbids a name to everyone, also to its owner.
 It therefore serves only a name that nobody may use. Uses on 2026-12-25:
@@ -456,8 +442,8 @@ Families: 6. Old ids: 21. Uses in the ledger: 93.
 - **Law:** An expected error is handled or propagated, never silenced.
 - **Old ids:** `ban-silent-suppress`, `ban-silent-except-swallow`,
   `rewrite-bare-except-to-exception`.
-- **Tool:** Ruff option `check-typed-exception` for `pass` and `continue`; `banned-api`
-  `contextlib.suppress`; one refuse row for a body of `...`.
+- **Tool:** `banned-api` `contextlib.suppress`; for a body of `pass`, `continue` or `...`,
+  the operation of `failure-sentinel`, which already reads each `except`.
 - **Result:** Refuse; the author handles the failure.
 - **Near miss that must pass:** Cleanup of a resource that may be gone:
   `Path.unlink(missing_ok=True)` states it.
@@ -778,8 +764,8 @@ ids: 31. Uses in the ledger: 2,404.
 
 - **Law:** No annotation is `Any`, `object` or a bare `dict`.
 - **Old ids:** `ban-any-type`, `ban-broad-annotation`, `ban-object-type`.
-- **Tool:** Pyrefly `explicit-any` for `Any`; one refuse row with `annotation_only` for
-  the other two.
+- **Tool:** One refuse row with `annotation_only` and the three identities. The bare
+  `dict` needs a variant that does not match `dict[K, V]`.
 - **Result:** Refuse; the author declares the type.
 - **Near miss that must pass:** `__eq__(self, other: object)`, `type[object]` in the
   typings family, and `dict[K, V]` inside a function, which is legal.
@@ -831,8 +817,9 @@ ids: 31. Uses in the ledger: 2,404.
 
 - **Law:** Each module starts with `from __future__ import annotations`.
 - **Old ids:** `require-future-annotations`.
-- **Tool:** Ruff option `required-imports`.
-- **Result:** Ruff repairs it.
+- **Tool:** `callback:import-normalization`, which already repairs the imports of a
+  module. To prove: that it writes the line after the docstring.
+- **Result:** Repair.
 - **Near miss that must pass:** Test data and generated modules.
 
 #### mro-probe
@@ -890,8 +877,9 @@ ids: 19. Uses in the ledger: 194.
 - **Law:** No code changes the import path, or the attribute of a class or module of
   another owner.
 - **Old ids:** `ban-sys-path-mutation`, `ban-class-namespace-mutation`.
-- **Tool:** Pyrefly `method-assign` for a method; one refuse row for `sys.path` and one
-  for the other attributes.
+- **Tool:** One refuse row for `sys.path`. For the attribute or the method of another
+  owner, one operation that reads the target of each assignment: the pattern `${a}.${b}`
+  never matches.
 - **Result:** Refuse; the dependency or the attribute is declared.
 - **Near miss that must pass:** The tests of the import machinery itself, and the
   generated initializers.
@@ -1181,8 +1169,6 @@ detail of their own lines.
 | Delivery | Batch                                             | State                           | Pull request | Evidence |
 | -------- | ------------------------------------------------- | ------------------------------- | ------------ | -------- |
 | 1        | Foundation, tasks 1 to 4 of the test-law plan     | Ready to start                  |              |          |
-| 2a       | Native options                                    | Waits for PRD decisions 6 and 7 |              |          |
-| 2b       | Native options                                    | Waits for PRD decision 6        |              |          |
 | 2c       | Native options                                    | Ready to start                  |              |          |
 | 3a       | Reduction                                         | Ready to start                  |              |          |
 | 3b       | Reduction                                         | Not started                     |              |          |
@@ -1211,6 +1197,7 @@ detail of their own lines.
 | 8j       | *Runtime*                                         | Not started                     |              |          |
 | 8k       | *Runtime*                                         | Not started                     |              |          |
 | 8l       | *Runtime*                                         | Not started                     |              |          |
+| 8m       | *Annotations*                                     | Not started                     |              |          |
 | 9a       | *Engine*                                          | Not started                     |              |          |
 | 9b       | *Engine*                                          | Not started                     |              |          |
 | 10a      | *Modules*                                         | Not started                     |              |          |
