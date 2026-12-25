@@ -20,7 +20,7 @@ Oracle databases. It composes the FLEXT facades with `flext-db-oracle` (Oracle
 connectivity) and `flext-meltano` (Singer target base) behind `r[T]` contracts and the
 canonical `c/m/p/t/u` facade layout. The package is a thin driver (ADR-006): all Singer
 runtime plumbing comes from `flext-meltano`'s public `FlextMeltanoTargetServiceBase`;
-this package owns the Oracle-specific loader pattern and CQRS command surfaces.
+this package owns the loader of an Oracle table.
 
 ## Status & health
 
@@ -60,10 +60,8 @@ Programmatic use via the public facade:
 ```python
 from flext_target_oracle import target_oracle
 
-# target_oracle is the operational singleton for FlextTargetOracleService.
-# The service exposes run_about, run_load, and run_validate;
-# each command verb takes its typed command model and returns p.Result[str].
-service = target_oracle
+# Same command as the console: 0 stored, 1 failed, 2 wrong usage.
+exit_code = target_oracle.cli_main(["--config", "target.json"])
 ```
 
 ## Architecture & modules
@@ -71,34 +69,32 @@ service = target_oracle
 ```text
 src/flext_target_oracle/
 ├── api.py            # FlextTargetOracleService (target_oracle alias)
-├── cli.py            # FlextTargetOracleCli + main entry point
+├── cli.py            # main() → FlextTargetOracleService().cli_main()
+├── application/      # FlextTargetOracleSink and FlextTargetOracleLoader
 ├── _settings.py      # FlextTargetOracleSettings + settings singleton
 ├── config/           # Execution parametrization (YAML)
 ├── _constants/       # Private constants
-├── _models/          # Private models (commands DTOs, singer messages, results)
+├── _models/          # Private models (singer messages, results)
 ├── _protocols/       # Private protocols
 ├── _typings/         # Private typings
-├── _utilities/       # Private utilities (loader, client, errors, observability, services)
+├── _utilities/       # Private utilities (errors, observability)
 ├── constants.py      # c facade
 ├── models.py         # m facade
 ├── protocols.py      # p facade
 ├── typings.py        # t facade
-└── utilities.py      # u facade (also exports FlextTargetOracle)
+└── utilities.py      # u facade
 ```
 
 ### Key architectural patterns
 
 - **Thin-driver contract (ADR-006)**: `FlextTargetOracleService` extends
   `FlextMeltanoTargetServiceBase` from `flext-meltano`, which provides the public Singer
-  runtime via MRO. The package overrides only Oracle-specific command verbs; every other
-  concern (buffering, batch lifecycle, connection management) is inherited.
-- **CQRS loader pattern**: the service declares no `sink_factory` — this target uses a
-  loader pattern via `FlextTargetOracleLoader` in `_utilities/loader.py`, which
-  delegates Oracle access exclusively to `flext-db-oracle`. Command models in
-  `_models/commands.py` are pure data; execution lives in the service and loader.
-- **CLI composition**: `FlextTargetOracleCli.run_cli` parses arguments and returns
-  `p.Result[str]`, with `finalize_cli_result` mapping the result to the process exit
-  code.
+  runtime via MRO. The package declares its sink and overrides nothing.
+- **Sink over the loader**: `FlextTargetOracleSink` prepares the table of a stream with
+  its key and raises when `FlextTargetOracleLoader` does not store a record. The loader
+  reaches Oracle only through `flext-db-oracle`.
+- **Configuration**: `--config` is a flat JSON of `settings.TargetOracle.*`. An invalid
+  value is reported by its field name only, because it can be the password.
 - **Facade exports**: the package root lazily exports the canonical aliases `c`, `m`,
   `p`, `t`, `u`, and `settings`, plus `d/e/h/r/s/x` re-exported from `flext_db_oracle`.
 - **Result contracts**: fallible paths return `r[T]`; Oracle driver concerns stay inside

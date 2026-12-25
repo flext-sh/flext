@@ -38,10 +38,9 @@ mechanics from `flext-meltano`. One of them does. The others still carry their o
 command line, reading or loading. Until the correction of slice 1, an incremental run also
 sent again what was already sent, because the shared base ignored the saved position.
 
-The other half of that cycle closes target by target. The targets of LDIF and Oracle return
-the position they loaded, measured with the real command. The LDAP one takes the same base,
-but its return was not measured against a server. The targets of OIC and WMS have no store,
-so they refuse the record.
+The other half of that cycle closes target by target. The targets of LDIF, Oracle and LDAP
+return the position they loaded, measured with the real command against a real
+destination. The targets of OIC and WMS have no store, so they refuse the record.
 
 ## Goals
 
@@ -108,7 +107,12 @@ so they refuse the record.
     [189](https://github.com/flext-sh/flext-target-oracle-wms/pull/189)).
   - `target-oracle load` did not read its input. The command is now
     `target-oracle --config`, which stores the records or fails; its pull request 209
-    reports 29 tests on a real Oracle XE 21.
+    reports 29 tests on a real Oracle XE 21. Those tests found that the default `INSERT`
+    refused the second delivery of a key, which stopped the pipeline for good: the default
+    is now `MERGE`.
+- `target-ldap` stored and returned the position already. Its proof against a real
+  OpenLDAP is [pull request 199](https://github.com/flext-sh/flext-target-ldap/pull/199):
+  40 tests, none skipped.
 - No lock of the 32 repositories contains `dbt-core`, and no module imports `dbt`.
 - Two modules of `flext-meltano` import `meltano.core`, `_utilities/runtime.py` and
   `services/executor_base.py`. The second also imports `meltano.cli`.
@@ -160,7 +164,7 @@ so they refuse the record.
 | ------------------------------------------ | ------------------: | -----: | ------------------- | ------------------- |
 | Connectors that run the SDK standard tests |                   1 |     10 | census of the tests | delivery of slice 4 |
 | Repeated records in the five-record trial  | 0; 3 before slice 1 |      0 | the regression test | delivery of slice 1 |
-| Targets that return the loaded position    |                   2 |      5 | AC-09, per target   | delivery of slice 4 |
+| Targets that return the loaded position    |  3; 2 have no store |      5 | AC-09, per target   | delivery of slice 4 |
 
 The provider may resend the record at the saved position, because the comparison is
 inclusive; that one is not counted as repeated.
@@ -187,7 +191,7 @@ flowchart LR
 | Slice | Delivers                                                                                                                             | Requirements     | Depends on |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | ---------- |
 | 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234))                     | R-01             | none       |
-| 1b    | `target-ldif` and `target-oracle-oic` store or fail; `target-oracle load` reads its input; then the target base returns the position | R-10, R-11       | none       |
+| 1b    | Every target stores or fails, and the base returns the position: delivered on 2026-12-25                                             | R-10, R-11       | none       |
 | 2     | Standard tests: taps in `flext-meltano`; the storage contract of the targets in `flext-tests`; the SDK tests of the targets next     | R-04             | none       |
 | 3     | The first connector with a real user                                                                                                 | R-02, R-03, R-09 | decision 1 |
 | 4     | The others, one per delivery                                                                                                         | R-02, R-05       | slice 3    |
