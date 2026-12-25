@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-24.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -520,3 +520,4 @@ and are not repeated here.
 | Date | Change | Section | Authority |
 | --- | --- | --- | --- |
 | 2026-12-24 | Item 2 rewritten: `<domain>_<part>.py` becomes `_<domain>/<part>.py` behind a generated facade; domain election added (target, `flext-pse94`); the amendment of 2026-12-22 on how a domain is read moved into its own section; the state of the delivered callback added | §1 item 2; §1 "How a module elects its domain" | Operator orders `operator-order-2026-12-22-domain-prefixed-modules` and 2026-12-24 (rewrite in place) |
+| 2026-12-25 | A site the check refuses does not stop the run; a repair that fails is a codemod defect corrected by hotfix | §1 "How a module elects its domain" | Operator answer of 2026-12-25, recorded in `flext-g5ex4`; ADR-028 Decision 21 items 5 and 6 |
