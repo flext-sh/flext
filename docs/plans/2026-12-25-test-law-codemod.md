@@ -78,7 +78,9 @@ LOOP, one task per pull request:
 3. Make the smallest change that passes them. Rope only: no new `ast` or `libcst`.
 4. Prove it at the real entry point: the rule on a disposable checkout of the pilot, the
    independent count, the second run without edits, the type checker, the affected tests.
-5. Run `make check`, then `make tests`. A red gate is yours: correct its cause.
+5. Run make lints and the affected tests through make tests, then commit: the hook runs
+   make check once. Never run make check by hand, never run a *-full verb, and put no shell
+   timeout around a verb. A red gate is yours: correct its cause.
 6. Merge the moved tip with --no-ff, open the pull request, and merge it by merge commit
    when its required checks are green. Never push to the integration branch, force-push,
    rebase shared work, skip a hook or suppress a finding.
@@ -86,8 +88,8 @@ LOOP, one task per pull request:
 
 STOP AND ASK only for the entries of "Operator decisions".
 DONE: every box is checked, `make mod` with each group changes nothing in the 31 members
-and in the consumers of task 11, no refused site is left, and every repository has zero
-errors and zero warnings in `make check` and `make tests`.
+and in the consumers of task 11, no refused site is left, and every repository has zero errors and zero warnings in the
+gate of its last commit and in make tests.
 ```
 
 ## Global constraints
@@ -194,11 +196,15 @@ What the plan changes in code that exists, instead of adding code beside it.
 A rule runs only over a repository that is already clean, so that every new finding is its
 own.
 
-1. Before: `make check` and `make tests` exit with zero errors, zero warnings, and no
-   unexpected skip. Record revision, commands and counts. If the repository is not clean,
-   correct it first, in its own pull request.
+1. Before: the tip has zero errors, zero warnings and no unexpected skip. The proof is the
+   receipt of its gate, from the commit hook or from CI, then `make lints` and `make tests`
+   on the untouched tip. Record revision, commands and counts. If the repository is not
+   clean or has no receipt, correct it first, in its own pull request, whose commit runs
+   the gate.
 2. Run the group, then the second run without edits.
-3. After: the same two commands, with the same zeros. The number of collected tests changes
+3. After: the same proof, with the same zeros. The commit hook runs `make check` once;
+   nobody runs it by hand
+   ([validation cycle](../standards/workspace-contract.md#build--test)). The number of collected tests changes
    only by the tests the report lists as retired.
 4. A finding that appears is a defect of the rule: correct it at its owner and run again
    from a clean tree. Never add a suppression, a threshold, a skip or a hand edit of the
@@ -296,7 +302,7 @@ The semantic ids derive from `c.Infra.SemanticCutoverPhase`: `semantic:<value>`,
   `infra.yaml` constructs its phase or its callback.
 - [ ] Run both and see them fail: the first accepts the ids, the second names three owners.
 - [ ] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
-- [ ] Run `make check`, `make tests`, commit, merge.
+- [ ] Run `make lints` and `make tests`, commit, merge.
 
 The laws of the three deleted ids do not leave: ADR-028 Enforcement keeps them, and
 tasks 4 to 7 restore the assert law. `ban-noncanonical-import` judges the test imports.
@@ -315,7 +321,7 @@ module of the Rope fork when the check needs a project; test
   `annotation_member_source`, whose own planner reads `${receiver}.${member}`, still load.
 - [ ] Test `test_packaged_and_overlay_catalogs_load`: no existing row is refused. A row
   that is refused never worked: correct it here, and record the sites it missed.
-- [ ] Implement, `make check`, `make tests`, commit, merge.
+- [ ] Implement, `make lints`, `make tests`, commit, merge.
 
 Rows of this shape are in the catalogs today: `core-rewire-protocol-root-holder` in the
 packaged one, and one in the overlay of a consumer. On 2026-12-25 the shape matched nothing
@@ -343,7 +349,7 @@ No new report type: the `codemod` gate already speaks `Issue`.
 - [ ] Run them and see the `ValueError` of `_require_contract_evaluation`.
 - [ ] Replace the raise of a site by its refusal. A defect of the catalog still raises.
 - [ ] Run the existing `test_rope_contract*.py` without changing an expected refusal
-  into an edit. `make check`, `make tests`, commit, merge.
+  into an edit. `make lints`, `make tests`, commit, merge.
 
 ## Task 4: one group, one call
 
@@ -362,7 +368,7 @@ optional when `files` is given, so that a row can name the test trees of every p
 - [ ] Test `test_scope_by_files_reaches_only_tests`: the same statement in `src/` keeps
   its bytes. Test `test_empty_scope_is_refused`: a scope without `targets` and `files`
   raises.
-- [ ] Implement, `make check`, `make tests`, commit, merge.
+- [ ] Implement, `make lints`, `make tests`, commit, merge.
 
 ## Task 5: the assert row
 
@@ -384,7 +390,7 @@ other module is refused.
 - [ ] Test `test_second_run_changes_nothing`.
 - [ ] Add the row to the overlay catalog of `flext-cli`, run the group, and record: matches
   plus refusals equal the independent count; the changed tests pass; Pyrefly adds no error.
-- [ ] Move the row to the packaged catalog, `make check`, `make tests`, commit, merge.
+- [ ] Move the row to the packaged catalog, `make lints`, `make tests`, commit, merge.
 
 ## Task 6: retire a test with proof
 
@@ -412,7 +418,7 @@ value.
 - [ ] Test `test_module_without_tests_leaves`, and keep it when it declares anything else.
 - [ ] Prove that `production-usage` gives the same plan as before the move, and that the
   moved code no longer imports `ast`.
-- [ ] `make check`, `make tests`, commit, merge.
+- [ ] `make lints`, `make tests`, commit, merge.
 
 ## Task 7: the rows that refuse
 
@@ -427,7 +433,7 @@ empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law
 - [ ] Prove that Ruff `unannotated-parameter` is active for `tests/` in the generated policy
   of the pilot. It closes the case that Rope cannot see; without it this row has a silent
   miss and does not land.
-- [ ] `make check`, `make tests`, commit, merge.
+- [ ] `make lints`, `make tests`, commit, merge.
 
 ## Task 8: pilot, fleet, and the refused sites
 
