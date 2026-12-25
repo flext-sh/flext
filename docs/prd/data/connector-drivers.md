@@ -86,14 +86,15 @@ the next run has nothing to start from.
 - `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
   everything and discards; R-06 gives the value to the source.
 - No application of the census of 2026-12-24 imports one of these connectors.
-- The target base flushes at each STATE message and then drops it. On the tips of
-  2026-12-24, the real `target-ldif` command wrote its file, exited 0 and wrote
-  nothing to
-  standard output. `singer_sdk` 0.54.9, with an equivalent stream, wrote the bookmark. The
-  LDAP and OIC targets inherit the same base. The WMS target logs the message, and the
+- The target base flushes at each STATE message and then drops it. `singer_sdk` 0.54.9,
+  with an equivalent stream, wrote the bookmark. The WMS target logs the message, and the
   Oracle library keeps it in memory.
-- `target-oracle load` exits 0 and logs `load_ready` without reading its input: a run that
-  loads nothing looks like a success.
+- Three targets exit 0 without storing what they receive, on the tips of 2026-12-25:
+  - `target-ldif` leaves an empty file, because nobody closes its writer. The command was
+    run; an earlier version of this document wrongly said that it wrote the records.
+  - `target-oracle-oic` logs the field names of each record and does nothing else. Read in
+    the code.
+  - `target-oracle load` logs `load_ready` without reading its input. The command was run.
 - No lock of the 32 repositories contains `dbt-core`, and no module imports `dbt`.
 - Two modules of `flext-meltano` import `meltano.core`, `_utilities/runtime.py` and
   `services/executor_base.py`. The second also imports `meltano.cli`.
@@ -172,7 +173,7 @@ flowchart LR
 | Slice | Delivers                                                                                                         | Requirements     | Depends on |
 | ----- | ---------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
 | 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234)) | R-01             | none       |
-| 1b    | The target base returns the position after the flush; `target-oracle load` reads its input or leaves             | R-10, R-11       | none       |
+| 1b    | `target-ldif` and `target-oracle-oic` store or fail; `target-oracle load` reads its input; then the target base returns the position | R-10, R-11       | none       |
 | 2     | Standard tests in `flext-tests`                                                                                  | R-04             | none       |
 | 3     | The first connector with a real user                                                                             | R-02, R-03, R-09 | decision 1 |
 | 4     | The others, one per delivery                                                                                     | R-02, R-05       | slice 3    |
@@ -204,14 +205,13 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 1. Where do the connectors run today? The answer sets the order; no user at all moves
    them to [capability retirement](../platform/capability-retirement.md).
 2. Accept the filter at the source as an amendment of ADR-006.
-3. Accept three rules in ADR-006. They apply only after the operator accepts the text:
+3. Accept two rules in ADR-006. They apply only after the operator accepts the text. The
+   third, on the position that a target returns, was accepted on 2026-12-25.
    - "The declarative tap base honors state: it leaves out only the records that surely
      precede the saved position. A driver declares its replication key and never reads or
      writes state."
    - "Every tap and target runs the standard tests of `singer_sdk` through one shared
      declaration, plus one incremental case: run, save the state, run again."
-   - "The target base writes the value of a STATE message to standard output only after
-     every sink has stored the records received before it. A driver never writes state."
 
 ## Approval
 
