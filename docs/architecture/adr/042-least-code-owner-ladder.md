@@ -10,7 +10,7 @@
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED
+- **Status:** ACCEPTED, 2026-12-25, by the operator
 - **Date:** 2026-12-24
 - **Relates to:** ADR-028
 
