@@ -7,12 +7,14 @@
   - [Defect evidence (2026-09-15 session)](#defect-evidence-2026-09-15-session)
   - [Performance and SSOT debt](#performance-and-ssot-debt)
 - [Decision](#decision)
+- [Amendment (2026-12-25): a public reload of the settings](#amendment-2026-12-25-a-public-reload-of-the-settings)
 - [Consequences](#consequences)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED (2026-09-15) — accepted for planning
+- **Status:** PROPOSED (2026-09-15) — accepted for planning; the amendment of 2026-12-25
+  on the public reload is **ACCEPTED**
 - **Date:** 2026-09-15
 
 ## Status
@@ -142,6 +144,38 @@ this documentation reconciliation does not promote this proposed ADR to accepted
    `_instance` or `__new__` in any subclass. This reading is not yet confirmed by
    the operator; until it is, no rule or code may depend on it beyond what the
    inherited mechanism already does today.
+
+## Amendment (2026-12-25): a public reload of the settings
+
+**Maturity: ACCEPTED** by the operator on 2026-12-25; active in `flext-core` since
+[pull request 947](https://github.com/flext-sh/flext-core/pull/947). The rest of this
+record stays proposed. Requirements and acceptance are R-01 to R-05 of the
+[runtime capabilities PRD](../../prd/platform/runtime-capabilities.md).
+
+**Context.** A running process had no supported way to read its settings again. Only the
+test helper `reset_for_testing` did it, and it raised.
+
+**Decision.**
+
+1. `FlextSettings.reload_global()` joins the lifecycle methods of item 1. It reads every
+   source into the published instance and returns `r[Self]`.
+2. A reload is valid as a whole or changes nothing. The failure names the field, never
+   its value.
+3. A field that needs a new process is declared with the native `Field(frozen=True)`. A
+   reload that would change it fails and names it. `reset_for_testing` stands for a new
+   process, so it may change one.
+4. Only the composition root decides when to reload. A library never calls it and never
+   installs a signal handler, and the method is not in the `p.Settings` port. A service
+   works on one `clone()`.
+5. `FlextConfig` gains no reload: business rules change with a release.
+
+**Options.**
+
+| Option                                         | Why it is rejected                                             |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| A second loader or a watcher of files          | The loading, the validation and the publication already exist  |
+| `reset_for_testing` in production              | It raises, and it ignores the fields that need a new process   |
+| A list of the fixed fields beside the model    | The declaration of the field already has a native flag for it  |
 
 ## Consequences
 
