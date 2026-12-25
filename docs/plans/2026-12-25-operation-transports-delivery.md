@@ -186,12 +186,14 @@ skill or script.
 - [x] **2. Core.** Merged. On the merged tip, `make gen` wrote nothing, `make lints` and
   the 440 tests passed.
 - [x] **3. CLI.** Merged with the lock of the tip.
-- [ ] **3b. CLI lock.** Run `make upg` on the tip and correct what it reports. The
-  revision tried on 2026-12-25 refused ten `_utilities/` domains. The generator of the
-  subfacades is merged since then
-  ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512), which replaced
-  `flext-aa018`); the layout callback is still open in `flext-g5ex4`. The result closes
-  `flext-itpd1.11.8.15`.
+- [ ] **3b. CLI lock.** With the current `flext-infra`, `make check` refused the layout
+  of ten `_utilities/` modules of `flext-cli`
+  ([#606](https://github.com/flext-sh/flext-cli/pull/606)). The generator of the
+  subfacades ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512),
+  which replaced `flext-aa018`) converts what it can; on a scratch copy it refused `dag`,
+  `documents`, `xlsx` and `tables`, and `make gen` fails until those are repaired. Run
+  `make upg` on the tip and correct what it reports in the same pull request; the layout
+  callback is still open in `flext-g5ex4`. The result closes `flext-itpd1.11.8.15`.
 - [ ] **4. Auth.** The change is merged. Still open, with its own bug bead: a realm that
   answers an empty key set, or an answer that is not JSON, is a server failure
   (`EXTERNAL_SERVICE_ERROR`); today the first is reported as a bad credential and the
