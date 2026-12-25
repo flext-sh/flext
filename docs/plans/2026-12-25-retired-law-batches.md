@@ -4,6 +4,26 @@
 
 <!-- TOC START -->
 
+- [Goal prompt](#goal-prompt)
+- [Order of the program](#order-of-the-program)
+- [Native options first](#native-options-first)
+- [Reduce before adding](#reduce-before-adding)
+- [Owners in the wrong domain](#owners-in-the-wrong-domain)
+- [Laws whose reason ended](#laws-whose-reason-ended)
+- [The laws](#the-laws)
+  - [Errors](#errors)
+  - [Constants](#constants)
+  - [Descriptions](#descriptions)
+  - [Pydantic](#pydantic)
+  - [Annotations](#annotations)
+  - [Runtime](#runtime)
+  - [Engine](#engine)
+  - [Modules](#modules)
+  - [Facades](#facades)
+- [Held in part by the other plans](#held-in-part-by-the-other-plans)
+- [Review focus](#review-focus)
+- [Progress](#progress)
+
 <!-- TOC END -->
 
 The ast-grep catalog left with 366 rules. Three plans bring its laws back, each id in
@@ -55,8 +75,8 @@ PRIORITY, in this order
 to its right owner. 4. Reduce code. 5. Add code only when nothing above can hold the law.
 
 DO
-- Open "Progress". Take the first line that is not merged and waits for nothing. Do only
-  that.
+- Open "Progress". Take the first line that is not merged and whose "Waits for" entries,
+  in "Order of the program", are all met. Do only that.
 - Before you start and again before you merge: fetch the tips, list the open pull
   requests of flext and flext-infra, and build on the ones that touch the same owner.
 - Record the zero state: make setup, make check and make tests on the untouched tip. If
@@ -506,7 +526,7 @@ A model states its contract once, with native Pydantic 2 forms. Families: 14. Ol
 
 #### recursion
 
-- **Law:** A model does not name itself, or a later class, to be complete.
+- **Law:** A model does not name itself to be complete.
 - **Old ids:** `ban-recursive-model`, `ban-deferred-self-reference`.
 - **Tool:** Phase `model-fields`, with one refuse row. The `fresh-import` gate cannot
   hold it: Pydantic completes a recursive model.
@@ -537,6 +557,7 @@ A model states its contract once, with native Pydantic 2 forms. Families: 14. Ol
 - **Tool:** One row by the identity of the name; its `imports` key binds it. The ruling
   of 2026-10-31 stands.
 - **Result:** Repair.
+- **Near miss that must pass:** The typings family of `flext-core`.
 
 ### Annotations
 
@@ -623,13 +644,13 @@ ids: 31. Uses in the ledger: 2,404.
 
 #### mro-probe
 
-- **Law:** Code does not read `__mro__` or `__bases__` to decide behavior.
+- **Law:** A test or an example does not read `__mro__` to check a class.
 - **Old ids:** `rewire-mro-membership-to-issubclass`.
-- **Tool:** Refuse row `${item} in ${owner}.__mro__`, with the other attribute as a
-  variant.
+- **Tool:** Refuse row `${item} in ${owner}.__mro__`, with the scope of the old rule:
+  `tests/`, `examples/` and `conftest.py`.
 - **Result:** Refuse: `issubclass` can see virtual subclasses.
-- **Near miss that must pass:** The code of `flext-core` and of the engine that builds a
-  class.
+- **Near miss that must pass:** The code in `src` that builds or reads a class, as
+  `flext-core` and `flext-cli` do.
 
 #### private-probe
 
@@ -664,8 +685,9 @@ ids: 19. Uses in the ledger: 194.
 - **Old ids:** `ban-unbounded-pool`.
 - **Tool:** Refuse row with all the identities (`ThreadPoolExecutor`,
   `ProcessPoolExecutor`, `multiprocessing.Pool`, `multiprocessing.pool.ThreadPool`,
-  `os.cpu_count`, `os.process_cpu_count`) and its `implementation_owner`, after the
-  owner moves ([wrong domain](#owners-in-the-wrong-domain)).
+  `multiprocessing.cpu_count`, `os.cpu_count`, `os.process_cpu_count`), a variant for a
+  `max_workers=` value that does not come from the owner, and its
+  `implementation_owner`, after the owner moves ([wrong domain](#owners-in-the-wrong-domain)).
 - **Result:** Repair to the owner for a pool with a literal size; refuse the rest.
 - **Near miss that must pass:** The owner of the budget.
 
@@ -712,8 +734,10 @@ ids: 19. Uses in the ledger: 194.
 - **Old ids:** `ban-pragma-no-cover`, `ban-pragma-no-cover-mixed-comment`,
   `ban-type-ignore-comment`, `ban-type-ignore-hint`.
 - **Tool:** Ruff `blanket-type-ignore` and Pyrefly `unused-ignore`, already active, see
-  part of it; `sed.yaml` holds the comment, which Rope does not model.
-- **Result:** Repair when the comment is only the pragma; refuse mixed text.
+  part of it. `sed.yaml` repairs a comment that is only the pragma, because Rope does
+  not model comments.
+- **Result:** Repair the comment that is only the pragma. `sed.yaml` cannot refuse, so
+  the refusal of a mixed comment has no tool yet: prove one before you close these ids.
 - **Near miss that must pass:** The same words inside a string.
 
 #### make-owner
@@ -728,8 +752,8 @@ ids: 19. Uses in the ledger: 194.
 
 ### Engine
 
-Only `flext-infra`. It waits for slice 8 of the PRD, which empties it first.
-Families: 5. Old ids: 6. Uses in the ledger: 148.
+All but `library-reader` bind only `flext-infra`. The batch waits for slice 8 of the PRD, which
+empties it first. Families: 5. Old ids: 6. Uses in the ledger: 148.
 
 #### engine-reader
 
@@ -745,7 +769,8 @@ Families: 5. Old ids: 6. Uses in the ledger: 148.
 - **Law:** Code that owns a library for a structure reads it through that library.
 - **Old ids:** `ban-manual-ast-walk-beside-library`.
 - **Tool:** Refuse row on `ast.walk`, `ast.literal_eval` and `ast.NodeVisitor`, in every
-  project.
+  project, not only in the engine. To prove: how the row requires that the module also
+  imports a library for the same structure, which is the whole condition of the old rule.
 - **Result:** Refuse.
 - **Near miss that must pass:** A module that imports no such library.
 
@@ -754,7 +779,8 @@ Families: 5. Old ids: 6. Uses in the ledger: 148.
 - **Law:** A tree of test artifacts holds data and never runs.
 - **Old ids:** `ban-artifact-execution`.
 - **Tool:** The loader row of step 4 of the [import-law
-  plan](2026-12-25-import-law-codemod.md), with the artifact roots as a value.
+  plan](2026-12-25-import-law-codemod.md), with the artifact roots as a value. To prove:
+  a variant for `pytest_plugins` with the path of an artifact.
 - **Result:** Refuse; two uses are corrected by hand.
 - **Near miss that must pass:** Reading or copying the artifact.
 
@@ -762,9 +788,11 @@ Families: 5. Old ids: 6. Uses in the ledger: 148.
 
 - **Law:** The root of a repository comes from the Git owner.
 - **Old ids:** `ban-git-ancestry-scope-walk`.
-- **Tool:** Refuse row `${path} / ${name}` with `string_literal=` for `.git`.
+- **Tool:** To prove: a `while` loop in `src` that tests `.git` and walks `.parent`. A
+  row on the path alone is wrong, because the tests join `.git` lawfully. No use today,
+  so prove the form on an example before you add a row.
 - **Result:** Refuse.
-- **Near miss that must pass:** The Git owner itself.
+- **Near miss that must pass:** A path to `.git` in a test, or built once without a walk.
 
 #### work-dir-owner
 
