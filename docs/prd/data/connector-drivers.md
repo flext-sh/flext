@@ -38,8 +38,8 @@ mechanics from `flext-meltano`. One of them does. The others still carry their o
 command line, reading or loading. Until the correction of slice 1, an incremental run also
 sent again what was already sent, because the shared base ignored the saved position.
 
-The other half of that cycle is still open: no target returns the position it loaded, so
-the next run has nothing to start from.
+The other half of that cycle is open until the targets take the corrected base: no target
+returns the position it loaded, so the next run has nothing to start from.
 
 ## Goals
 
@@ -86,9 +86,11 @@ the next run has nothing to start from.
 - `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
   everything and discards; R-06 gives the value to the source.
 - No application of the census of 2026-12-24 imports one of these connectors.
-- The target base flushes at each STATE message and then drops it. `singer_sdk` 0.54.9,
-  with an equivalent stream, wrote the bookmark. The WMS target logs the message, and the
-  Oracle library keeps it in memory.
+- The target base flushed at each STATE message and then dropped it, while `singer_sdk`
+  0.54.9 wrote the bookmark for an equivalent stream.
+  [Pull request 235](https://github.com/flext-sh/flext-meltano/pull/235) corrected the
+  base; a target returns the position when its lock moves to it. The WMS target still logs
+  the message, and the Oracle library keeps it in memory.
 - Three targets exit 0 without storing what they receive, on the tips of 2026-12-25:
   - `target-ldif` leaves an empty file, because nobody closes its writer. The command was
     run; an earlier version of this document wrongly said that it wrote the records.
