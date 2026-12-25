@@ -60,12 +60,12 @@ The [handoff](#handoff) says where each one stands.
 Snapshot of 2026-12-25, 17:23 (Brasilia). The beads, the branches and the checkboxes are
 the live state: read them first, and delete this section when tasks 1 and 12 are merged.
 
-### What is written and not merged
+### What is written and not finished
 
-| Work                                                        | Bead          | Where the code is                                                                                          | Proved                                                                                                                                                       | Missing                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tm.that` names the expected value                          | `flext-6y2n7` | `flext-tests`, lane `wip/flext-6y2n7`; copy in the branch `transfer/matcher-failure-messages` (`ab9692ba`) | `make lints` with zero errors                                                                                                                                | The commit hook was still waiting in the host queue. Affected test: `tests/unit/_matchers/test_that_collections.py`. Then the pull request, the review and the merge |
-| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | `flext-infra`, lane `wip/flext-lksgb`; copy in the branch `transfer/mod-owner-vocabulary` (`90132470`)     | Ruff clean; the loader admits the two owners with code and refuses five wrong forms, on temporary configurations; the 10 owners of the repository still load | `make gen` for the protocol projection, which was admitted at 17:21; `make lints`; the test `tests/unit/codemod/test_rename_campaign_mod.py`; the commit             |
+| Work                                                        | Bead          | Where the code is                                                                                                              | Proved                                                                                                                                                                                                                         | Missing                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tm.that` names the expected value                          | `flext-6y2n7` | `flext-tests`, lane `wip/flext-6y2n7`; copy in the branch `transfer/matcher-failure-messages` (`ab9692ba`)                     | `make lints` with zero errors                                                                                                                                                                                                  | The commit hook was still waiting in the host queue. Affected test: `tests/unit/_matchers/test_that_collections.py`. Then the pull request, the review and the merge |
+| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | On the tip of `flext-infra` since 16:58, by [#3600](https://github.com/flext-sh/flext-infra/pull/3600), whose title says "wip" | Read at `0ebaffdf`: the enums and the generated protocols are there, and the three owners without code left `config/infra.yaml`. The seven cases of the vocabulary pass there; 15 others of the file need Mise and did not run | `make gen` that writes nothing, `make lints`, the whole test file and the review. Compare the lane `wip/flext-lksgb` with the tip and carry only what it lacks       |
 
 The jobs already in the host queue were left to finish. They can write in these two
 lanes and open a draft pull request for the first one. Nothing else starts by itself.
@@ -355,7 +355,8 @@ the ledger that is not in this table keeps its state there. Task 9 updates the l
 
 ## Task 1: an owner without code fails when it loads
 
-**In progress:** bead `flext-lksgb`, see the [handoff](#handoff). The fields of the model use
+**On the tip, not proved:** [#3600](https://github.com/flext-sh/flext-infra/pull/3600), bead
+`flext-lksgb`, see the [handoff](#handoff). The fields of the model use
 the enums, so Pydantic refuses an unknown name and the tables leave. The cases went into
 `tests/unit/codemod/test_rename_campaign_mod.py`, beside the ones that load the same file.
 
