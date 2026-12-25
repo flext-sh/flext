@@ -344,7 +344,12 @@ An incremental pipeline had no position to resume from, although each command ex
 2. A store that fails writes no later position and ends the command with a failure.
 3. Standard output carries positions only; logs go to standard error.
 4. A driver never reads, writes or logs state. The state handling of
-   `flext-target-oracle-wms` and `flext-target-oracle` leaves with their conversion.
+   `flext-target-oracle-wms` and `flext-target-oracle` is removed.
+5. The base passes the key properties of the stream to `sink_factory`, reads `--config`
+   and fails on what it cannot route: an unknown message, a record without its SCHEMA, or
+   a schema that changes in the run.
+6. A target without a store refuses every record. Its command exits 1 and returns no
+   position.
 
 **Options.**
 
@@ -354,13 +359,22 @@ An incremental pipeline had no position to resume from, although each command ex
 | Write the position before the flush                | A failed store would skip records in the next run                      |
 | State and data in one transaction ("exactly once") | Only some systems allow it; storing by key already makes repeats safe  |
 
-**Consequence.** Delivery is at least once, and it is documented as such.
+**Consequence.** Delivery is at least once, and it is documented as such. The same record
+can therefore arrive twice, so a destination with a key replaces the row of that key. A
+default that refuses the second delivery stops the pipeline for good: on a real Oracle the
+former `INSERT` default of `flext-target-oracle` did exactly that.
 
 **Order of adoption.** A target that hides an unstored record is only wrong today; with
 this base it would also move the position past that record, and no later run would send
 it. So a driver stores its records, or fails, before its lock takes the new base.
 `flext-target-ldif` and `flext-target-oracle-oic` did so on 2026-12-25: the first stores
 its records, the second refuses them, because it has no store.
+
+**Adoption.** A driver takes the base through its lock. `key_properties` is a required
+argument of the factory, so a driver that was not adapted stops with a `TypeError`; it
+cannot return a position for records that it did not store. Every target runs
+`FlextTestsSingerTargetContract` of `flext-tests`: a SCHEMA, a RECORD and a STATE go
+through the console, and exit 0 requires the record in the real destination.
 
 ## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
 

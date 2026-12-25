@@ -55,12 +55,9 @@ a standalone checkout follows the same cycle from its own root.
 src/flext_target_ldif/
 ├── api.py                # FlextTargetLdifService(FlextMeltanoTargetServiceBase)
 ├── cli.py                # FlextTargetLdifCli + main entry point
-├── target.py             # FlextTargetLdif — config merge, output-dir creation, sink selection
-├── writer.py             # FlextTargetLdifWriter — LDIF serialization (delegates to flext-ldif)
-├── errors.py             # FlextTargetLdifWriterError
+├── sink.py               # FlextTargetLdifSink — one LDIF file per stream and run
 ├── _settings.py          # FlextTargetLdifSettings + settings singleton
 ├── config/               # Execution parametrization (YAML)
-├── _utilities/           # Private utilities (service_runtime)
 ├── constants.py          # c facade
 ├── models.py             # m facade
 ├── protocols.py          # p facade
@@ -72,15 +69,12 @@ src/flext_target_ldif/
 
 - **Thin-driver contract (ADR-006)**: `FlextTargetLdifService` extends
   `FlextMeltanoTargetServiceBase` from `flext-meltano`, which provides the public Singer
-  runtime via MRO. The package overrides only LDIF-specific sink creation; every other
-  concern (buffering, batch lifecycle, STATE/RECORD/SCHEMA dispatch) is inherited.
-- **LDIF writer**: `FlextTargetLdifWriter` in `writer.py` handles LDIF serialization,
-  delegating to `flext-ldif`. The `FlextTargetLdifServiceRuntime` in
-  `_utilities/service_runtime.py` bridges the meltano sink abstraction to the LDIF
-  writer.
-- **Config merge**: `FlextTargetLdif` in `target.py` merges default settings, creates
-  output directories, and selects sinks. Merged settings persist on `self._config` so
-  sink/config code always reads the resolved payload.
+  runtime via MRO. The package declares its sink and overrides nothing.
+- **Sink**: `FlextTargetLdifSink` turns each record into a `flext-ldif` entry and appends
+  it to the file of the run. `flext-ldif` owns the LDIF text. A record without a valid DN
+  fails the command.
+- **One file per run**: `file_naming_pattern` carries `{timestamp}`, so a run never writes
+  over the records of another run. With a fixed name, the second run fails.
 - **Facade exports**: the package root lazily exports the canonical aliases `c`, `m`,
   `p`, `t`, `u`, and `settings`, plus `d/e/h/r/s/x` re-exported from `flext_ldif`.
 

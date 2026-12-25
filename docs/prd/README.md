@@ -5,7 +5,8 @@
 <!-- TOC END -->
 
 This index is the single list of the workspace PRDs: each lives in
-`docs/prd/<domain>/`, its `Domain` header names that folder, and it gets one row here.
+`docs/prd/<domain>/`, its `Domain` header names that folder, and it gets one row here. The
+[program plan](../plans/2026-12-25-program-completion.md) orders what is still open.
 
 | PRD                                                                               | Domain   | Status                  | Owner          | Related ADRs                                                                                                                                                                                                                                                                                         | Scope                                                                                                                  |
 | --------------------------------------------------------------------------------- | -------- | ----------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
