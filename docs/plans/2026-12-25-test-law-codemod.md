@@ -250,7 +250,7 @@ For each batch:
 | Batch        | Lost ids | Uses in the members | Try first                                                    | Limit of the domain                                                              |
 | ------------ | -------: | ------------------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | Tests        |       44 |                 339 | Tasks 1 to 9 of this plan                                    | The tests of the matchers, and projects that do not depend on `flext-tests`      |
-| Engine       |        6 |                 148 | A refuse row for `ast`                                       | Only `flext-infra`; slice 8 of the PRD empties it first                          |
+| Engine       |        6 |                 148 | A refuse row for `ast`                                       | Only `flext-infra`, except one law; slice 8 of the PRD empties it first          |
 | Descriptions |        6 |                 545 | One row for the field call                                   | Models of external payloads with a description from their schema                 |
 | Constants    |       10 |                 444 | The phase `constant-consumers`                               | A value with the same digits and another meaning is not the same constant        |
 | Errors       |       19 |                  79 | `result-failure-rebind` with variants                        | Boundaries that translate a native error on purpose                              |
