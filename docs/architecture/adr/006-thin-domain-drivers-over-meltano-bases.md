@@ -10,7 +10,7 @@
   - [Uniform connection seam](#uniform-connection-seam)
 - [Consequences](#consequences)
 - [Realized mechanism — Declarative tap (flext-tap-ldap pilot, 2026-07-17)](#realized-mechanism-declarative-tap-flext-tap-ldap-pilot-2026-07-17)
-- [Proposed amendment (2026-12-24): a target returns the position it loaded](#proposed-amendment-2026-12-24-a-target-returns-the-position-it-loaded)
+- [Amendment (2026-12-25): a target returns the position it loaded](#amendment-2026-12-25-a-target-returns-the-position-it-loaded)
 - [Evidence](#evidence)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -325,10 +325,10 @@ flext-meltano `71ddd336`/`1ed51f5c`/`0eb11578`, flext-tap-ldap
 
 `6cf7a75`/`714abc3`/`38829ba`/`0a47dac`/`9d68444`/`e2f8887`/`ebb47f3`.
 
-## Proposed amendment (2026-12-24): a target returns the position it loaded
+## Amendment (2026-12-25): a target returns the position it loaded
 
-**Maturity: PROPOSED.** It binds nothing until the operator accepts it. Requirements and
-acceptance are R-10 and R-11 of the
+**Maturity: ACCEPTED** by the operator on 2026-12-25; not active in the drivers yet.
+Requirements and acceptance are R-10 and R-11 of the
 [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** Meltano saves the position that a target writes to standard output. The base
@@ -353,6 +353,12 @@ an incremental pipeline has no position to resume from, although each command ex
 | State and data in one transaction ("exactly once") | Only some systems allow it; storing by key already makes repeats safe  |
 
 **Consequence.** Delivery is at least once, and it is documented as such.
+
+**Order of adoption.** A target that hides an unstored record is only wrong today; with
+this base it would also move the position past that record, and no later run would send
+it. So a driver stores its records, or fails, before its lock takes the new base. On
+2026-12-25 `flext-target-ldif` and `flext-target-oracle-oic` do not: the first leaves an
+empty file, the second only logs the names of the fields.
 
 ## Evidence
 
