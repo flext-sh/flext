@@ -1,6 +1,6 @@
 # Skill Automation Pattern
 
-<!-- Revision 2026-12-23.1; supersedes 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 

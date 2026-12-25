@@ -173,8 +173,10 @@ looks at the modules of a package (a directory with `__init__.py`).
 One plan carries the moves, the consumers, the module names and paths written as text,
 the generated facade and the exports. Only the facade imports the parts.
 
-A refusal stops the whole run before any module moves, and the commit aborts. The
-codemod reports every refused site with its reason:
+A site that the check refuses does not stop the run: its domain keeps its source, the
+other domains are converted, and the commit aborts until the site is corrected. A repair
+that fails is a defect of the codemod, corrected at its owner by a hotfix at once. The
+codemod reports every refused site with file, line and reason:
 
 - the rest of the name is not a valid module name, such as the reserved word left by
   `fresh_import.py`;
@@ -207,14 +209,14 @@ The differences below are defects of the code, not exceptions to the contract; b
   after the layout has none.
 - When a consumer cannot use the facade in place of a part, it publishes the moves, and
   the replan that follows fails and names that consumer.
+- One refused site stops the whole run, although
+  [Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+  item 5 asks that it does not stop the repair of the others.
 
 It also refuses four cases that the list above does not name: a file that the move of a
 private package would leave behind; a text that names a moved class through a package
 that stops publishing it, when no single package answers for it; a class that would lose
 a valid base order or read a member from another class; and a new runtime import cycle.
-[Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
-item 5 asks that a refused site does not stop the repair of the others; that is not
-built.
 
 **Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
 
