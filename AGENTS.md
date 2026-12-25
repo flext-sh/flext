@@ -20,7 +20,7 @@ FLEXT facts every task needs.
 | Pull request readiness and test quality  | [engineering SOP](docs/standards/engineering-sop.md)                                                                                     |
 | What a consumer may import               | [consumption law](docs/standards/consumption-law.md)                                                                                     |
 | What to reuse, and what may become FLEXT | [ADR-009 §8–§9](docs/architecture/adr/009-ecosystem-coordination-and-library-evaluation.md#8-extraction-gate-for-any-new-flext--package) |
-| Work on imports, module places or names  | [import-law PRD](docs/prd/infra/import-law-codemod.md) and its [plan](docs/prompts/2026-12-25-import-law-codemod/README.md)              |
+| Work on imports, module places or names  | [import-law PRD](docs/prd/infra/import-law-codemod.md) and its [plan](docs/plans/2026-12-25-import-law-codemod.md)                       |
 | One member's facts                       | that member's `AGENTS.md`                                                                                                                |
 | Work, status and evidence                | the active Bead                                                                                                                          |
 
@@ -65,6 +65,9 @@ abstraction in the pull request; without one, the abstraction does not land.
 - Annotate with `t` aliases and `p` protocols; never `Any`, never a model as a type.
 - A recurring correction is a flext-infra rule with its fix, not a hand edit
   ([ADR-028 Decision 8](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+  It matches by Rope identity, never by `ast`, `libcst` or spelling, and names each site
+  it refuses
+  ([Decision 21](docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)).
 - Before a refactor, reduce: name the law that the code sustains, remove what has no
   reader, and join two owners only when they share one responsibility. Equal text is not
   proof ([ADR-014](docs/architecture/adr/014-family-part-shape-rope-codemod-rules.md)).

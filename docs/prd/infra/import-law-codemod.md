@@ -13,7 +13,7 @@
   names), [ADR-042](../../architecture/adr/042-least-code-owner-ladder.md) (which tool
   holds a law)
 - **Execution:**
-  [step-by-step plan and goal prompt](../../prompts/2026-12-25-import-law-codemod/README.md)
+  [step-by-step plan and goal prompt](../../plans/2026-12-25-import-law-codemod.md)
 
 <!-- TOC START -->
 
@@ -24,7 +24,7 @@
 - [User stories](#user-stories)
 - [Current state, measured](#current-state-measured)
 - [What each law needs](#what-each-law-needs)
-- [General laws from the retired catalog](#general-laws-from-the-retired-catalog)
+- [Facts that the general laws need](#facts-that-the-general-laws-need)
 - [What to use from Rope](#what-to-use-from-rope)
 - [Principles that bind every step](#principles-that-bind-every-step)
 - [Code to reduce first](#code-to-reduce-first)
@@ -49,8 +49,10 @@ and misses code that the law forbids. It is separate from the phase that repairs
 two can disagree. No check judges where a module lives by the closed list of places, and
 nothing marks a site that the codemod cannot repair.
 
-The [least-code PRD](infra-least-code.md) owns the engine and the single Rope cycle.
-This PRD owns the laws on imports, places, names and composition that run in that cycle.
+The [least-code PRD](infra-least-code.md) and the
+[test-law plan](../../plans/2026-12-25-test-law-codemod.md) own the engine and the
+single Rope cycle. This PRD owns the laws on imports, places, names and composition that
+run in that cycle.
 
 ## Goals
 
@@ -196,12 +198,14 @@ admit, with its case in the tests:
 - An object that keeps state or is chosen at run time is a port. Turning it into a base
   class changes behavior.
 
-## General laws from the retired catalog
+## Facts that the general laws need
 
-The ast-grep catalog of `flext-infra` commit `db5f69f82a` had 366 rules. The
-[ledger](retired-rule-ledger.md#general-laws) groups the 292 that are not finished
-migrations under ten laws. They are not 292 Rope rules to write: each law reads one or
-two of the eight facts below, and the old rules become its values, variants or cases.
+The retired ast-grep catalog is in Git, at `flext-infra` commit `db5f69f82a`. The
+[ledger](retired-rule-ledger.md) gives each lost rule a batch, and the
+[test-law plan](../../plans/2026-12-25-test-law-codemod.md#derive-the-laws-from-the-retired-catalog)
+owns those batches, their domain limits and how to derive a law from the old rules. This
+PRD adds what the batches share: the eight facts that Rope computes once. A law reads
+one or two of them, and the old rules become its values, variants or cases.
 
 | Fact             | Native Rope source                                             | Answers                                             |
 | ---------------- | -------------------------------------------------------------- | --------------------------------------------------- |
@@ -221,13 +225,11 @@ What the old rules teach, beyond their list:
 - 99 rules carried `ignores` by path. A path is not a reason: the row states the owner
   that makes the site legitimate.
 - 171 rules had no `fix`. Decision 21 item 4 does not accept that: each gets a repair or
-  the mark.
+  a refusal with its mark.
 - Names such as `-missing-import` and `-review` split one repair in two because the
   matcher could not see the import. Rope sees it, so they are one rule.
 
-This PRD delivers the laws *import form*, *loaders*, *places* and *composition*, and
-builds the facts that the others need. The remaining laws keep bead `flext-brr3y.16` and
-follow the same steps, one law at a time.
+This PRD delivers the laws on import form, loaders, places, names and composition.
 
 ## What to use from Rope
 
@@ -284,28 +286,28 @@ reasons to change stay apart
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                                                                                                    | Phase |
-| ---- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| R-01 | Must     | One fact, computed from the Rope identity, decides the finding, the repair and the refusal of a site                                                           | MVP   |
-| R-02 | Must     | Each site ends in one of four states: admitted, repaired, marked, or not proven. "Not proven" is reported and never counted as admitted                        | MVP   |
-| R-03 | Must     | The laws are rows of the existing `contracts.yaml`: one row per law, and the forbidden objects, places and near misses are its values                          | MVP   |
-| R-04 | Must     | All rows of a group run in one callback of the existing cycle, over one Rope project, with one search per name, only in the files that have it                 | MVP   |
-| R-05 | Must     | Every false positive and false negative above is an authored case before the code that corrects it                                                             | MVP   |
-| R-06 | Must     | The set of FLEXT packages comes from the workspace and the lock, never from what is installed                                                                  | MVP   |
-| R-07 | Must     | A repair is published only when the staged candidate parses, resolves each changed name and imports in a new process; otherwise the source stays and is marked | MVP   |
-| R-08 | Must     | A move or a rename publishes its initializers in the same candidate                                                                                            | MVP   |
-| R-09 | Must     | The mark is one comment line above the statement, with the rule id and the reason. The codemod writes it, and removes it when the finding ends                 | MVP   |
-| R-10 | Must     | The mark never silences the finding, and no tool reads it as permission                                                                                        | MVP   |
-| R-11 | Must     | A generated file never receives a mark: its finding names the template or the generator                                                                        | MVP   |
-| R-12 | Must     | The laws hold in every tracked Python file, and each excluded tree is a declared value with its reason                                                         | MVP   |
-| R-13 | Must     | The new code of this law calls neither `ast` nor `libcst`                                                                                                      | MVP   |
-| R-14 | Must     | The lines of `src` after the change are fewer than before, with no law lost in the ledger                                                                      | MVP   |
-| R-15 | Must     | The law warns until every project is converted, and then aborts the commit (operator, 2026-12-25)                                                              | MVP   |
-| R-16 | Must     | A repository is converted only when its lint, check and tests have zero errors and zero warnings on the tip before the change, and again after it              | MVP   |
-| R-17 | Must     | A mark lives only in the working branch. No mark reaches an integration tip: each one is corrected before the merge                                            | MVP   |
-| R-18 | Must     | Every project that uses FLEXT receives the repairs through its own `make upg`, `make mod` and `make check`, in its own pull request                            | MVP   |
-| R-19 | Must     | A package without a generated lazy initializer is generated first; until then its sites are "not proven", with that reason                                     | MVP   |
-| R-20 | Must     | The roots of a project come from its layout and configuration, so that its own packages are never external libraries                                           | MVP   |
+| ID   | Priority | Requirement                                                                                                                                                                             | Phase |
+| ---- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| R-01 | Must     | One fact, computed from the Rope identity, decides the finding, the repair and the refusal of a site                                                                                    | MVP   |
+| R-02 | Must     | Each site ends as admitted, repaired or refused. An identity that Rope cannot prove is a refusal with that reason, never an admission. The refusal report is R-18 of the least-code PRD | MVP   |
+| R-03 | Must     | The laws are rows of the existing `contracts.yaml`: one row per law, and the forbidden objects, places and near misses are its values                                                   | MVP   |
+| R-04 | Must     | All rows of a group run in one callback of the existing cycle, over one Rope project, with one search per name, only in the files that have it                                          | MVP   |
+| R-05 | Must     | Every false positive and false negative above is an authored case before the code that corrects it                                                                                      | MVP   |
+| R-06 | Must     | The set of FLEXT packages comes from the workspace and the lock, never from what is installed                                                                                           | MVP   |
+| R-07 | Must     | A repair is published only when the staged candidate parses, resolves each changed name and imports in a new process; otherwise the source stays and is marked                          | MVP   |
+| R-08 | Must     | A move or a rename publishes its initializers in the same candidate                                                                                                                     | MVP   |
+| R-09 | Must     | The mark is one comment line above the statement, with the rule id and the reason. The codemod writes it, and removes it when the finding ends                                          | MVP   |
+| R-10 | Must     | The mark never silences the finding, and no tool reads it as permission                                                                                                                 | MVP   |
+| R-11 | Must     | A generated file never receives a mark: its finding names the template or the generator                                                                                                 | MVP   |
+| R-12 | Must     | The laws hold in every tracked Python file, and each excluded tree is a declared value with its reason                                                                                  | MVP   |
+| R-13 | Must     | The new code of this law calls neither `ast` nor `libcst`                                                                                                                               | MVP   |
+| R-14 | Must     | The lines of `src` after the change are fewer than before, with no law lost in the ledger                                                                                               | MVP   |
+| R-15 | Must     | The law warns until every project is converted, and then aborts the commit (operator, 2026-12-25)                                                                                       | MVP   |
+| R-16 | Must     | A repository is converted only when its lint, check and tests have zero errors and zero warnings on the tip before the change, and again after it                                       | MVP   |
+| R-17 | Must     | A mark lives only in the working branch. No mark reaches an integration tip: each one is corrected before the merge                                                                     | MVP   |
+| R-18 | Must     | Every project that uses FLEXT receives the repairs through its own `make upg`, `make mod` and `make check`, in its own pull request                                                     | MVP   |
+| R-19 | Must     | A package without a generated lazy initializer is generated first; until then its sites are "not proven", with that reason                                                              | MVP   |
+| R-20 | Must     | The roots of a project come from its layout and configuration, so that its own packages are never external libraries                                                                    | MVP   |
 
 The mark has this form:
 
@@ -319,7 +321,7 @@ The mark has this form:
 | ----- | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
 | AC-01 | R-01, R-05       | The 25 probes give the expected verdict, and each fails when its value leaves the row                                 |
 | AC-02 | R-06             | The verdict of a project is the same with and without its FLEXT siblings installed                                    |
-| AC-03 | R-02             | The report states the four counts, and their sum is the number of judged sites                                        |
+| AC-03 | R-02             | The report states the three counts, and their sum is the number of judged sites                                       |
 | AC-04 | R-03             | No law of this PRD is a branch in Python; removing a row makes its test fail                                          |
 | AC-05 | R-04             | A run of the group opens one Rope project and makes one search per name, counted in its receipt                       |
 | AC-06 | R-04             | One test call loads the group once and judges all of its cases                                                        |
@@ -369,9 +371,9 @@ flowchart LR
 
 ## Delivery order
 
-The [plan](../../prompts/2026-12-25-import-law-codemod/README.md) has the steps, their
-exits and the prompt that starts an agent. In short: decisions and cases, reduction, one
-verdict, loaders, mark, names, places, composition, FLEXT projects, consumers, abort.
+The [plan](../../plans/2026-12-25-import-law-codemod.md) has the steps, their exits and
+the prompt that starts an agent. In short: decisions and cases, reduction, one verdict,
+loaders, mark, names, places, composition, FLEXT projects, consumers, abort.
 
 It uses slices 6 to 8 of the [least-code PRD](infra-least-code.md#delivery-order) where
 they exist and does not wait for them, because R-13 binds only the code it touches.

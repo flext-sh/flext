@@ -161,7 +161,9 @@ The following example tests the toolkit's actual public payload contract:
 ```python
 from __future__ import annotations
 
-from tests import c, r, tm, u
+from flext_infra import FlextInfraTestRunner
+
+from tests import c, r, tm
 
 
 class TestsPublicResultContract:
@@ -174,8 +176,8 @@ class TestsPublicResultContract:
     @c.Tests.MARK.parametrize(
         "payload",
         [
-            u.Tests.param("", id="empty-payload-is-success"),
-            u.Tests.param("ação", id="unicode-payload-is-preserved"),
+            FlextInfraTestRunner.nodes.param("", id="empty-payload-is-success"),
+            FlextInfraTestRunner.nodes.param("ação", id="unicode-payload-is-preserved"),
         ],
     )
     def test_success_preserves_payload(payload: str) -> None:
@@ -192,7 +194,7 @@ class TestsPublicResultContract:
 ## Declarative public contracts
 
 The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
-generator; `u.Tests.param` and `pytest.raises` expose native pytest functions
+generator; `FlextInfraTestRunner.nodes` exposes the native `param` and `raises`
 through their shared owner. There is no per-project wrapper, dispatch table or
 new declarative language. `tm` remains the assertion owner.
 
@@ -204,7 +206,7 @@ together and different lifecycle conditions in separate tests.
 
 | Need                                       | Existing public surface                         | Design constraint                                                              |
 | ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
-| Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
+| Named input/output cases                   | `c.Tests.MARK.parametrize` and `nodes.param`    | Stable IDs; required empty tables fail collection                              |
 | Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
 | Exceptions                                 | `pytest.raises`                                 | Assert the documented category and public detail; do not catch every exception |
 | Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |

@@ -162,6 +162,10 @@ the owners above join it, instead of opening their own reader.
 | R-14 | Must     | A validator of YAML or TOML comes from the Pydantic model, never written by hand              | MVP    |
 | R-15 | Must     | A run reads the source list, the Git scope and the configuration once between two writes      | MVP    |
 | R-16 | Should   | The report of a check states the time of each phase                                           | MVP    |
+| R-17 | Must     | The test laws are rows of one group, run by one call of the existing Rope cycle               | MVP    |
+| R-18 | Must     | Each site a rule matches is repaired, retired or refused, and the report names every refusal  | MVP    |
+| R-19 | Must     | A pattern that cannot match, or an owner that no code implements, fails when it loads         | MVP    |
+| R-20 | Must     | The codemod retires a test only when its whole body is forbidden forms that allow it          | MVP    |
 
 R-15 applies [ADR-028 Decision 16](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16):
 the run passes the typed result of each read to its phases and caches nothing that can
@@ -189,6 +193,10 @@ after a write.
 | AC-15 | R-15        | In the loop test, each R-15 input is read at most once between two writes, except proofs  |
 | AC-16 | R-15        | In the same test, a read after a write returns the new content                            |
 | AC-17 | R-16        | The report of a check lists every phase with its time                                     |
+| AC-18 | R-17        | One `make mod` call runs every test row; a second call changes no byte                    |
+| AC-19 | R-18        | Matches plus refusals equal an independent count of the sites, in every member            |
+| AC-20 | R-19        | A catalog with a dead pattern or an unknown owner aborts before any source is read        |
+| AC-21 | R-20        | A test with one lawful statement is never deleted; the tests of the matchers never match  |
 
 The loop test of AC-15 and AC-16 is the codemod loop test measured above. Each
 configuration file counts as one input.
@@ -232,6 +240,7 @@ flowchart LR
 | ----- | ------------------------------------------------------------------------------------------------- | ------------ |
 | 1     | The [ledger of the 366 ids](retired-rule-ledger.md), delivered on 2026-12-25                      | R-01         |
 | 2     | The names the ledger assigns to `banned-api`, and the lost laws in Rope, one batch at a time      | R-02, R-03   |
+| 2a    | The batch of [test laws](../../plans/2026-12-25-test-law-codemod.md)                              | R-17 to R-20 |
 | 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
 | 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
 | 5     | One Rope revision in every lock, through `make upg`                                               | R-13         |
@@ -284,7 +293,12 @@ slice 4.
    without a consumer. The operator decides whether the 854 protocols without one leave.
 4. Name the runtime owner of the Git capability. That it leaves `flext-infra` is not open:
    the tool is never imported at run time.
-5. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
+5. Remove the Ruff exception that lets tests use `assert`. Key:
+   `ruff.lint.per-file-ignores` in `flext-infra/src/flext_infra/config/tooling.yaml`. Old
+   value: `tests/**/*.py: [assert]`. New value: the row leaves. Reason: its comment says
+   that the testing contract uses `assert`, and the contract requires `tm`. Ruff then
+   detects the form with no engine code, and the Rope row is only its repair.
+6. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
    imported. Either it runs after the locked environment exists and uses Rope, or it is
    deleted with the state it repairs. The order of 2026-12-24 leaves no third option.
 
@@ -298,6 +312,7 @@ ADRs decide.
 | Ruff accepts no custom or third-party rule                                                               | R-03   | [Ruff FAQ](https://docs.astral.sh/ruff/faq/)                                                            |
 | Pyrefly runs no mypy plugin; its Pydantic support is built in                                            | R-03   | [Pyrefly, migrating plugins](https://pyrefly.org/en/docs/migrate/mypy/plugins/)                         |
 | `isinstance` with a runtime protocol checks names, not types, and can be slow                            | R-05   | [Typing reference, protocols](https://typing.python.org/en/latest/reference/protocols.html)             |
+| A study of 1,152 refactoring attempts with Rope found 29 bugs, so a native refactoring still needs proof | R-18   | [arXiv 2507.01103](https://arxiv.org/abs/2507.01103)                                                    |
 | Pydantic writes the JSON Schema of a model                                                               | R-14   | [Pydantic, JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)                         |
 
 The Ruff and Pyrefly facts fix the size of what stays ours: a law that needs the facade

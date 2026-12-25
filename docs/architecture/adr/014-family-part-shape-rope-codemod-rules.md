@@ -195,7 +195,7 @@ refusal is never recorded as an exception.
 
 *Measured on 2026-12-25:* 102 modules of the 31 repositories repeat the name of their
 directory and 53 end in a number. The order to convert or mark them is step 6 of the
-[import-law plan](../../prompts/2026-12-25-import-law-codemod/README.md#step-6-names).
+[import-law plan](../../plans/2026-12-25-import-law-codemod.md#step-6-names).
 
 *State on 2026-12-25:* `callback:domain-modules` of flext-infra applies this contract in
 part ([flext-infra PR #3444](https://github.com/flext-sh/flext-infra/pull/3444)).

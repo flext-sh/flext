@@ -258,204 +258,206 @@ A one-time migration with no use left in the 31 members.
 
 ## Lost
 
-No check was found. The law still binds.
+No check was found. The law still binds. The batch says with which laws an id returns; the
+[plan](../../plans/2026-12-25-test-law-codemod.md#derive-the-laws-from-the-retired-catalog)
+owns the order.
 
-| Rule                                                      | Uses |
-| --------------------------------------------------------- | ---: |
-| `require-project-class-stem`                              | 4201 |
-| `ban-embedded-source-literal`                             | 3581 |
-| `require-facade-base`                                     | 2973 |
-| `ban-concrete-family-class-import`                        | 2515 |
-| `require-family-base-module`                              | 1987 |
-| `ban-facade-second-namespace`                             | 1653 |
-| `ban-model-facade-family-root`                            | 1506 |
-| `dict-annotation-field-contract`                          |  562 |
-| `require-all-last`                                        |  502 |
-| `ban-behavior-in-declaration-layer`                       |  431 |
-| `model-annotation-to-protocol`                            |  363 |
-| `consumer-annotation-names-protocol`                      |  362 |
-| `require-canonical-facade-family`                         |  349 |
-| `require-field-description`                               |  267 |
-| `require-static-utility-method`                           |  265 |
-| `ban-type-cast`                                           |  260 |
-| `ban-inline-type-set-outside-constants`                   |  230 |
-| `require-model-extra-forbid`                              |  200 |
-| `ban-cast-outside-core`                                   |  185 |
-| `namespace-constant-final-to-classvar`                    |  162 |
-| `ban-api-local-methods`                                   |  144 |
-| `ban-facade-letter-local-binding`                         |  126 |
-| `require-field-description-bare`                          |  124 |
-| `ban-type-narrowing-guard`                                |  122 |
-| `ban-broad-annotation`                                    |  108 |
-| `ban-object-type`                                         |  108 |
-| `require-field-description-default`                       |  107 |
-| `rewire-subscripted-default-factory`                      |   90 |
-| `require-future-annotations`                              |   84 |
-| `require-service-facade-layers`                           |   81 |
-| `ban-engine-python-ast`                                   |   79 |
-| `tests-staticmethod-decorator-order`                      |   79 |
-| `ban-test-assert`                                         |   75 |
-| `ban-direct-serialization-call`                           |   71 |
-| `ban-manual-ast-walk-beside-library`                      |   64 |
-| `pydantic-model-config-m-configdict-classvar`             |   50 |
-| `ban-silent-failure-sentinel`                             |   45 |
-| `ban-relaxed-model-extra`                                 |   40 |
-| `model-signature-names-protocol`                          |   38 |
-| `test-secret-literal`                                     |   33 |
-| `ban-manual-typing-alias-outside-typings`                 |   31 |
-| `ban-subdirectory-short-alias-export-last`                |   29 |
-| `ban-unbounded-pool`                                      |   26 |
-| `namespace-constant-classvar-import-new`                  |   25 |
-| `pydantic-model-config-configdict-classvar`               |   25 |
-| `rewire-cli-json-list-adapter`                            |   25 |
-| `ban-sys-path-mutation`                                   |   24 |
-| `rewire-facade-matcher-to-tm`                             |   21 |
-| `model-type-not-protocol`                                 |   19 |
-| `ban-manual-protocol-outside-protocols`                   |   18 |
-| `ban-test-implementation-shape`                           |   18 |
-| `ban-test-recorder-assertions`                            |   18 |
-| `namespace-constant-classvar-import`                      |   18 |
-| `require-field-description-annotated`                     |   18 |
-| `rewire-test-assert-instance`                             |   18 |
-| `rewire-test-assert-contains`                             |   17 |
-| `ban-class-namespace-mutation`                            |   16 |
-| `require-field-description-annotated-default`             |   16 |
-| `ban-bare-collection-field-annotation`                    |   14 |
-| `remove-model-config-restated-by-preset`                  |   13 |
-| `require-field-description-field-call`                    |   13 |
-| `add-facade-module-models-alias`                          |   10 |
-| `ban-silent-suppress`                                     |   10 |
-| `rewire-mro-membership-to-issubclass`                     |   10 |
-| `rewire-test-assert-equal`                                |   10 |
-| `rewire-cli-command-output-success-assertion-message`     |    7 |
-| `rewire-model-protocol-field-to-port`                     |    7 |
-| `rewire-test-assert-not-none`                             |    7 |
-| `ban-octal-mode-literal`                                  |    6 |
-| `ban-validation-error-catch`                              |    6 |
-| `declare-empty-all-single-class`                          |    6 |
-| `facade-base-by-class-name`                               |    6 |
-| `rewire-test-assert-truth`                                |    6 |
-| `add-facade-module-constants-alias`                       |    5 |
-| `add-facade-module-protocols-alias`                       |    5 |
-| `railroad-guard-to-map-callable`                          |    5 |
-| `add-facade-module-typings-alias`                         |    4 |
-| `ban-compat-alias`                                        |    4 |
-| `ban-runtime-alias-rebind`                                |    4 |
-| `ban-testing-ops-in-production-protocol`                  |    4 |
-| `railroad-guard-identity-passthrough`                     |    4 |
-| `railroad-guard-to-flat-map-callable`                     |    4 |
-| `rewire-test-assert-message-observation`                  |    4 |
-| `rewire-type-adapter-construction-missing-u-import`       |    4 |
-| `ban-engine-regex-code-rewrite`                           |    3 |
-| `ban-family-base-own-import`                              |    3 |
-| `ban-parallel-contract-decl`                              |    3 |
-| `ban-sys-exit-call-without-cli-binding`                   |    3 |
-| `remove-test-own-literal-tautology`                       |    3 |
-| `rewire-test-assert-message-observation-branch`           |    3 |
-| `test-utilities-tier-facade`                              |    3 |
-| `ban-artifact-execution`                                  |    2 |
-| `ban-deferred-self-reference`                             |    2 |
-| `ban-model-construct`                                     |    2 |
-| `ban-test-fakes`                                          |    2 |
-| `caught-exception-string-failure`                         |    2 |
-| `fix-forbid-config-to-enforced-model`                     |    2 |
-| `namespace-constant-annotation-to-classvar`               |    2 |
-| `require-settings-base`                                   |    2 |
-| `rewire-test-assert-excludes`                             |    2 |
-| `rewire-test-assert-excludes-sequence`                    |    2 |
-| `rewire-test-assert-guard`                                |    2 |
-| `add-facade-module-utilities-alias`                       |    1 |
-| `ban-concrete-service-dependency`                         |    1 |
-| `ban-deep-namespace-nesting`                              |    1 |
-| `ban-frozen-dataclass-contract`                           |    1 |
-| `ban-hardcoded-error-code-literal`                        |    1 |
-| `ban-local-typeadapter`                                   |    1 |
-| `ban-recursive-model`                                     |    1 |
-| `ban-ssot-registry-literal`                               |    1 |
-| `fstring-fail-missing-exception`                          |    1 |
-| `hoist-optional-out-of-port`                              |    1 |
-| `railroad-ternary-unwrap-or`                              |    1 |
-| `require-notice-last`                                     |    1 |
-| `require-runtime-checkable-protocol`                      |    1 |
-| `require-runtime-checkable-protocol-missing-import`       |    1 |
-| `rewire-getattr-model-fields-to-direct-access`            |    1 |
-| `rewire-raw-model-config-dict-in-foundation`              |    1 |
-| `rewire-test-assert-contains-sequence`                    |    1 |
-| `rewire-test-assert-falsity-branch`                       |    1 |
-| `rewire-test-assert-not-none-message`                     |    1 |
-| `rewire-test-assert-truth-branch`                         |    1 |
-| `test-secret-literal-reuse`                               |    1 |
-| `ban-cli-command-output-exit-code-constructor`            |    0 |
-| `ban-cli-command-output-exit-code-reader`                 |    0 |
-| `ban-core-tests-namespace-declaration`                    |    0 |
-| `ban-core-tests-namespace-declaration-bare`               |    0 |
-| `ban-core-tests-namespace-declaration-mixed`              |    0 |
-| `ban-core-tests-namespace-reference`                      |    0 |
-| `ban-dead-init-module`                                    |    0 |
-| `ban-empty-all-with-public-classes`                       |    0 |
-| `ban-git-ancestry-scope-walk`                             |    0 |
-| `ban-hardcoded-config`                                    |    0 |
-| `ban-hardcoded-dunder-version`                            |    0 |
-| `ban-inline-union-field-annotation`                       |    0 |
-| `ban-json-loads-paired-validate`                          |    0 |
-| `ban-make-serialization`                                  |    0 |
-| `ban-pragma-no-cover`                                     |    0 |
-| `ban-pragma-no-cover-mixed-comment`                       |    0 |
-| `ban-protocol-validation-target`                          |    0 |
-| `ban-serialize-as-any-flag`                               |    0 |
-| `ban-service-locator-call`                                |    0 |
-| `ban-skip-validation`                                     |    0 |
-| `ban-str-none-empty-default`                              |    0 |
-| `ban-subdirectory-short-alias`                            |    0 |
-| `ban-subdirectory-short-alias-export`                     |    0 |
-| `ban-sys-exit-call`                                       |    0 |
-| `ban-test-double-infix-name`                              |    0 |
-| `ban-test-production-ast`                                 |    0 |
-| `ban-test-source-introspection-assertion`                 |    0 |
-| `ban-test-source-text-assertion`                          |    0 |
-| `ban-typeform-alias-call`                                 |    0 |
-| `ban-work-dir-outside-cache-owner`                        |    0 |
-| `collapse-empty-annotated`                                |    0 |
-| `declare-empty-all-single-class-alias`                    |    0 |
-| `facade-alias-first-base`                                 |    0 |
-| `facade-first-base-alias-or-peer`                         |    0 |
-| `fix-except-sentinel-return`                              |    0 |
-| `fix-frozen-dataclass-to-model`                           |    0 |
-| `fix-frozen-dataclass-with-bases-to-model`                |    0 |
-| `fix-frozen-forbid-config-to-immutable-value-model`       |    0 |
-| `fix-result-guard-sentinel-return`                        |    0 |
-| `fstring-fail-missing-exception-positional-review`        |    0 |
-| `fstring-fail-missing-exception-review`                   |    0 |
-| `model-field-schema-owner`                                |    0 |
-| `property-docstring-check-to-whether`                     |    0 |
-| `protocol-namespace-part-plain`                           |    0 |
-| `pure-propagation-ladder`                                 |    0 |
-| `pydantic-adapter-typeform`                               |    0 |
-| `pydantic-adapter-typeform-annotated-none`                |    0 |
-| `pydantic-mappingproxy-default-factory`                   |    0 |
-| `pydantic-typeform-import`                                |    0 |
-| `railroad-ifelse-flat-map-callable`                       |    0 |
-| `railroad-ifelse-identity-passthrough`                    |    0 |
-| `railroad-ifelse-map-callable`                            |    0 |
-| `railroad-try-model-validate`                             |    0 |
-| `recursive-type-alias`                                    |    0 |
-| `remove-pdb-set-trace-statement`                          |    0 |
-| `remove-redundant-inner-namespace`                        |    0 |
-| `require-frozen-value-object`                             |    0 |
-| `require-protocol-inner-kind`                             |    0 |
-| `require-uppercase-constant-name`                         |    0 |
-| `rewire-print-to-cli-display-text`                        |    0 |
-| `rewire-relaxed-configured-contract-to-external-contract` |    0 |
-| `rewire-relaxed-contract-to-external-contract`            |    0 |
-| `rewire-relaxed-frozen-contract-to-external-contract`     |    0 |
-| `rewire-test-assert-falsity`                              |    0 |
-| `rewire-test-assert-instance-message`                     |    0 |
-| `rewire-test-assert-message`                              |    0 |
-| `rewire-test-assert-type-guard`                           |    0 |
-| `rewire-test-assert-unequal`                              |    0 |
-| `rewire-test-reject-pass-branch`                          |    0 |
-| `rewire-test-reject-pass-branch-message`                  |    0 |
-| `rewire-test-reject-pass-branch-truth`                    |    0 |
-| `runtime-abc-needs-runtime-import`                        |    0 |
-| `test-secret-literal-bind`                                |    0 |
-| `test-secret-literal-import`                              |    0 |
+| Rule                                                      | Uses | Batch        |
+| --------------------------------------------------------- | ---: | ------------ |
+| `require-project-class-stem`                              | 4201 | Facades      |
+| `ban-embedded-source-literal`                             | 3581 | Modules      |
+| `require-facade-base`                                     | 2973 | Facades      |
+| `ban-concrete-family-class-import`                        | 2515 | Facades      |
+| `require-family-base-module`                              | 1987 | Facades      |
+| `ban-facade-second-namespace`                             | 1653 | Facades      |
+| `ban-model-facade-family-root`                            | 1506 | Facades      |
+| `dict-annotation-field-contract`                          |  562 | Annotations  |
+| `require-all-last`                                        |  502 | Modules      |
+| `ban-behavior-in-declaration-layer`                       |  431 | Facades      |
+| `model-annotation-to-protocol`                            |  363 | Annotations  |
+| `consumer-annotation-names-protocol`                      |  362 | Annotations  |
+| `require-canonical-facade-family`                         |  349 | Facades      |
+| `require-field-description`                               |  267 | Descriptions |
+| `require-static-utility-method`                           |  265 | Modules      |
+| `ban-type-cast`                                           |  260 | Annotations  |
+| `ban-inline-type-set-outside-constants`                   |  230 | Constants    |
+| `require-model-extra-forbid`                              |  200 | Pydantic     |
+| `ban-cast-outside-core`                                   |  185 | Annotations  |
+| `namespace-constant-final-to-classvar`                    |  162 | Constants    |
+| `ban-api-local-methods`                                   |  144 | Facades      |
+| `ban-facade-letter-local-binding`                         |  126 | Facades      |
+| `require-field-description-bare`                          |  124 | Descriptions |
+| `ban-type-narrowing-guard`                                |  122 | Annotations  |
+| `ban-broad-annotation`                                    |  108 | Annotations  |
+| `ban-object-type`                                         |  108 | Annotations  |
+| `require-field-description-default`                       |  107 | Descriptions |
+| `rewire-subscripted-default-factory`                      |   90 | Pydantic     |
+| `require-future-annotations`                              |   84 | Annotations  |
+| `require-service-facade-layers`                           |   81 | Facades      |
+| `ban-engine-python-ast`                                   |   79 | Engine       |
+| `tests-staticmethod-decorator-order`                      |   79 | Tests        |
+| `ban-test-assert`                                         |   75 | Tests        |
+| `ban-direct-serialization-call`                           |   71 | Runtime      |
+| `ban-manual-ast-walk-beside-library`                      |   64 | Engine       |
+| `pydantic-model-config-m-configdict-classvar`             |   50 | Pydantic     |
+| `ban-silent-failure-sentinel`                             |   45 | Errors       |
+| `ban-relaxed-model-extra`                                 |   40 | Pydantic     |
+| `model-signature-names-protocol`                          |   38 | Annotations  |
+| `test-secret-literal`                                     |   33 | Tests        |
+| `ban-manual-typing-alias-outside-typings`                 |   31 | Annotations  |
+| `ban-subdirectory-short-alias-export-last`                |   29 | Facades      |
+| `ban-unbounded-pool`                                      |   26 | Runtime      |
+| `namespace-constant-classvar-import-new`                  |   25 | Constants    |
+| `pydantic-model-config-configdict-classvar`               |   25 | Pydantic     |
+| `rewire-cli-json-list-adapter`                            |   25 | Pydantic     |
+| `ban-sys-path-mutation`                                   |   24 | Runtime      |
+| `rewire-facade-matcher-to-tm`                             |   21 | Tests        |
+| `model-type-not-protocol`                                 |   19 | Annotations  |
+| `ban-manual-protocol-outside-protocols`                   |   18 | Annotations  |
+| `ban-test-implementation-shape`                           |   18 | Tests        |
+| `ban-test-recorder-assertions`                            |   18 | Tests        |
+| `namespace-constant-classvar-import`                      |   18 | Constants    |
+| `require-field-description-annotated`                     |   18 | Descriptions |
+| `rewire-test-assert-instance`                             |   18 | Tests        |
+| `rewire-test-assert-contains`                             |   17 | Tests        |
+| `ban-class-namespace-mutation`                            |   16 | Runtime      |
+| `require-field-description-annotated-default`             |   16 | Descriptions |
+| `ban-bare-collection-field-annotation`                    |   14 | Pydantic     |
+| `remove-model-config-restated-by-preset`                  |   13 | Pydantic     |
+| `require-field-description-field-call`                    |   13 | Descriptions |
+| `add-facade-module-models-alias`                          |   10 | Facades      |
+| `ban-silent-suppress`                                     |   10 | Errors       |
+| `rewire-mro-membership-to-issubclass`                     |   10 | Annotations  |
+| `rewire-test-assert-equal`                                |   10 | Tests        |
+| `rewire-cli-command-output-success-assertion-message`     |    7 | Tests        |
+| `rewire-model-protocol-field-to-port`                     |    7 | Annotations  |
+| `rewire-test-assert-not-none`                             |    7 | Tests        |
+| `ban-octal-mode-literal`                                  |    6 | Constants    |
+| `ban-validation-error-catch`                              |    6 | Errors       |
+| `declare-empty-all-single-class`                          |    6 | Modules      |
+| `facade-base-by-class-name`                               |    6 | Facades      |
+| `rewire-test-assert-truth`                                |    6 | Tests        |
+| `add-facade-module-constants-alias`                       |    5 | Facades      |
+| `add-facade-module-protocols-alias`                       |    5 | Annotations  |
+| `railroad-guard-to-map-callable`                          |    5 | Errors       |
+| `add-facade-module-typings-alias`                         |    4 | Facades      |
+| `ban-compat-alias`                                        |    4 | Facades      |
+| `ban-runtime-alias-rebind`                                |    4 | Facades      |
+| `ban-testing-ops-in-production-protocol`                  |    4 | Tests        |
+| `railroad-guard-identity-passthrough`                     |    4 | Errors       |
+| `railroad-guard-to-flat-map-callable`                     |    4 | Errors       |
+| `rewire-test-assert-message-observation`                  |    4 | Tests        |
+| `rewire-type-adapter-construction-missing-u-import`       |    4 | Pydantic     |
+| `ban-engine-regex-code-rewrite`                           |    3 | Engine       |
+| `ban-family-base-own-import`                              |    3 | Facades      |
+| `ban-parallel-contract-decl`                              |    3 | Annotations  |
+| `ban-sys-exit-call-without-cli-binding`                   |    3 | Runtime      |
+| `remove-test-own-literal-tautology`                       |    3 | Tests        |
+| `rewire-test-assert-message-observation-branch`           |    3 | Tests        |
+| `test-utilities-tier-facade`                              |    3 | Tests        |
+| `ban-artifact-execution`                                  |    2 | Engine       |
+| `ban-deferred-self-reference`                             |    2 | Modules      |
+| `ban-model-construct`                                     |    2 | Pydantic     |
+| `ban-test-fakes`                                          |    2 | Tests        |
+| `caught-exception-string-failure`                         |    2 | Errors       |
+| `fix-forbid-config-to-enforced-model`                     |    2 | Pydantic     |
+| `namespace-constant-annotation-to-classvar`               |    2 | Constants    |
+| `require-settings-base`                                   |    2 | Facades      |
+| `rewire-test-assert-excludes`                             |    2 | Tests        |
+| `rewire-test-assert-excludes-sequence`                    |    2 | Tests        |
+| `rewire-test-assert-guard`                                |    2 | Tests        |
+| `add-facade-module-utilities-alias`                       |    1 | Facades      |
+| `ban-concrete-service-dependency`                         |    1 | Runtime      |
+| `ban-deep-namespace-nesting`                              |    1 | Facades      |
+| `ban-frozen-dataclass-contract`                           |    1 | Pydantic     |
+| `ban-hardcoded-error-code-literal`                        |    1 | Errors       |
+| `ban-local-typeadapter`                                   |    1 | Pydantic     |
+| `ban-recursive-model`                                     |    1 | Pydantic     |
+| `ban-ssot-registry-literal`                               |    1 | Constants    |
+| `fstring-fail-missing-exception`                          |    1 | Errors       |
+| `hoist-optional-out-of-port`                              |    1 | Annotations  |
+| `railroad-ternary-unwrap-or`                              |    1 | Errors       |
+| `require-notice-last`                                     |    1 | Modules      |
+| `require-runtime-checkable-protocol`                      |    1 | Annotations  |
+| `require-runtime-checkable-protocol-missing-import`       |    1 | Annotations  |
+| `rewire-getattr-model-fields-to-direct-access`            |    1 | Pydantic     |
+| `rewire-raw-model-config-dict-in-foundation`              |    1 | Pydantic     |
+| `rewire-test-assert-contains-sequence`                    |    1 | Tests        |
+| `rewire-test-assert-falsity-branch`                       |    1 | Tests        |
+| `rewire-test-assert-not-none-message`                     |    1 | Tests        |
+| `rewire-test-assert-truth-branch`                         |    1 | Tests        |
+| `test-secret-literal-reuse`                               |    1 | Tests        |
+| `ban-cli-command-output-exit-code-constructor`            |    0 | Runtime      |
+| `ban-cli-command-output-exit-code-reader`                 |    0 | Runtime      |
+| `ban-core-tests-namespace-declaration`                    |    0 | Tests        |
+| `ban-core-tests-namespace-declaration-bare`               |    0 | Tests        |
+| `ban-core-tests-namespace-declaration-mixed`              |    0 | Tests        |
+| `ban-core-tests-namespace-reference`                      |    0 | Tests        |
+| `ban-dead-init-module`                                    |    0 | Modules      |
+| `ban-empty-all-with-public-classes`                       |    0 | Modules      |
+| `ban-git-ancestry-scope-walk`                             |    0 | Engine       |
+| `ban-hardcoded-config`                                    |    0 | Constants    |
+| `ban-hardcoded-dunder-version`                            |    0 | Constants    |
+| `ban-inline-union-field-annotation`                       |    0 | Annotations  |
+| `ban-json-loads-paired-validate`                          |    0 | Pydantic     |
+| `ban-make-serialization`                                  |    0 | Runtime      |
+| `ban-pragma-no-cover`                                     |    0 | Runtime      |
+| `ban-pragma-no-cover-mixed-comment`                       |    0 | Runtime      |
+| `ban-protocol-validation-target`                          |    0 | Annotations  |
+| `ban-serialize-as-any-flag`                               |    0 | Pydantic     |
+| `ban-service-locator-call`                                |    0 | Runtime      |
+| `ban-skip-validation`                                     |    0 | Pydantic     |
+| `ban-str-none-empty-default`                              |    0 | Annotations  |
+| `ban-subdirectory-short-alias`                            |    0 | Facades      |
+| `ban-subdirectory-short-alias-export`                     |    0 | Facades      |
+| `ban-sys-exit-call`                                       |    0 | Runtime      |
+| `ban-test-double-infix-name`                              |    0 | Tests        |
+| `ban-test-production-ast`                                 |    0 | Tests        |
+| `ban-test-source-introspection-assertion`                 |    0 | Tests        |
+| `ban-test-source-text-assertion`                          |    0 | Tests        |
+| `ban-typeform-alias-call`                                 |    0 | Annotations  |
+| `ban-work-dir-outside-cache-owner`                        |    0 | Engine       |
+| `collapse-empty-annotated`                                |    0 | Pydantic     |
+| `declare-empty-all-single-class-alias`                    |    0 | Modules      |
+| `facade-alias-first-base`                                 |    0 | Facades      |
+| `facade-first-base-alias-or-peer`                         |    0 | Facades      |
+| `fix-except-sentinel-return`                              |    0 | Errors       |
+| `fix-frozen-dataclass-to-model`                           |    0 | Pydantic     |
+| `fix-frozen-dataclass-with-bases-to-model`                |    0 | Pydantic     |
+| `fix-frozen-forbid-config-to-immutable-value-model`       |    0 | Pydantic     |
+| `fix-result-guard-sentinel-return`                        |    0 | Errors       |
+| `fstring-fail-missing-exception-positional-review`        |    0 | Errors       |
+| `fstring-fail-missing-exception-review`                   |    0 | Errors       |
+| `model-field-schema-owner`                                |    0 | Pydantic     |
+| `property-docstring-check-to-whether`                     |    0 | Modules      |
+| `protocol-namespace-part-plain`                           |    0 | Annotations  |
+| `pure-propagation-ladder`                                 |    0 | Errors       |
+| `pydantic-adapter-typeform`                               |    0 | Pydantic     |
+| `pydantic-adapter-typeform-annotated-none`                |    0 | Pydantic     |
+| `pydantic-mappingproxy-default-factory`                   |    0 | Pydantic     |
+| `pydantic-typeform-import`                                |    0 | Pydantic     |
+| `railroad-ifelse-flat-map-callable`                       |    0 | Errors       |
+| `railroad-ifelse-identity-passthrough`                    |    0 | Errors       |
+| `railroad-ifelse-map-callable`                            |    0 | Errors       |
+| `railroad-try-model-validate`                             |    0 | Errors       |
+| `recursive-type-alias`                                    |    0 | Annotations  |
+| `remove-pdb-set-trace-statement`                          |    0 | Runtime      |
+| `remove-redundant-inner-namespace`                        |    0 | Facades      |
+| `require-frozen-value-object`                             |    0 | Pydantic     |
+| `require-protocol-inner-kind`                             |    0 | Annotations  |
+| `require-uppercase-constant-name`                         |    0 | Constants    |
+| `rewire-print-to-cli-display-text`                        |    0 | Runtime      |
+| `rewire-relaxed-configured-contract-to-external-contract` |    0 | Pydantic     |
+| `rewire-relaxed-contract-to-external-contract`            |    0 | Pydantic     |
+| `rewire-relaxed-frozen-contract-to-external-contract`     |    0 | Pydantic     |
+| `rewire-test-assert-falsity`                              |    0 | Tests        |
+| `rewire-test-assert-instance-message`                     |    0 | Tests        |
+| `rewire-test-assert-message`                              |    0 | Tests        |
+| `rewire-test-assert-type-guard`                           |    0 | Tests        |
+| `rewire-test-assert-unequal`                              |    0 | Tests        |
+| `rewire-test-reject-pass-branch`                          |    0 | Tests        |
+| `rewire-test-reject-pass-branch-message`                  |    0 | Tests        |
+| `rewire-test-reject-pass-branch-truth`                    |    0 | Tests        |
+| `runtime-abc-needs-runtime-import`                        |    0 | Annotations  |
+| `test-secret-literal-bind`                                |    0 | Tests        |
+| `test-secret-literal-import`                              |    0 | Tests        |
