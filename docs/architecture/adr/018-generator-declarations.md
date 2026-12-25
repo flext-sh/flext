@@ -979,7 +979,8 @@ imports each of the five letters and loads none of them.
   generated subfacades of the facade families, and stays prohibited everywhere else. The
   operator confirmed the exception on 2026-12-25 with one condition: the import names the
   lazy package, never the module
-  ([answer 1](../../prd/infra/import-law-codemod.md#operator-answers)). The module budget of `u` does not change (operator, 2026-12-24). *Decided, not yet active:* the
+  ([answer 1](../../prd/infra/import-law-codemod.md#operator-answers)). The module
+  budget of `u` does not change (operator, 2026-12-24). *Decided, not yet active:* the
   codemod is to write this form; its current executor still composes the classes of the
   private folder by MRO (bead `flext-aa018`).
 - **Imports go through the package.** A runtime import of a deferred export
