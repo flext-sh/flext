@@ -216,8 +216,9 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 1. `make gen` twice in every touched repository; the second run produces no change.
 2. `make mod`, clean, only when the slice admits a semantic refactoring.
 3. `make setup`, when a lock or another setup input changed.
-4. `make check`, which converges generation, repair and formatting by itself: lint, format, types (ruff, pyrefly), rule catalog and
-   every configured gate at zero findings.
+4. `make check`, which converges generation, repair and formatting by itself: lint,
+   format, types (ruff, pyrefly), rule catalog and every configured gate at zero
+   findings.
 5. `make tests`: native incremental Testmon selection
    over the complete applicable population, with zero failures, errors and
    warnings. Record collection, selection, execution and deselection separately.
