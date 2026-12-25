@@ -77,7 +77,8 @@ returns the position it loaded, so the next run has nothing to start from.
 - `flext-tap-oracle` reads the whole table. `flext-target-oracle` alone has 4,010 lines
   and its own loader. Both inherit the base and bypass it.
 - `flext-tap-oracle-oic` was broken at run time when ADR-006 was last measured.
-- No package calls the standard tests of `singer_sdk`.
+- `flext-tap-ldif` runs the standard tests of `singer_sdk` and the incremental case
+  through the declaration of `flext-meltano`; the other nine packages do not yet.
 - The four `flext-dbt-*` packages contain no dbt model: their eight SQL files are tests.
 - In a trial with five records and the saved position on the fourth, the base sent five
   again, also through the real command line. With
@@ -112,7 +113,7 @@ returns the position it loaded, so the next run has nothing to start from.
 | R-01 | Must     | The base starts an incremental stream from the saved position                             | MVP    |
 | R-02 | Must     | The base owns protocol, state, command line and exit status; a driver writes none         | MVP    |
 | R-03 | Must     | Access to the system comes from its library, such as `flext-db-oracle`                    | MVP    |
-| R-04 | Must     | `flext-tests` exposes the standard tests of the SDK through one declaration               | MVP    |
+| R-04 | Must     | One declaration of `flext-meltano` runs the SDK tests and the incremental case            | MVP    |
 | R-05 | Must     | Conversion begins with the connector that has a real user                                 | MVP    |
 | R-09 | Must     | The library of the system publishes what a connector needs before the connector drops it  | MVP    |
 | R-10 | Must     | A target writes a position to standard output only after the records before it are stored | MVP    |
@@ -150,7 +151,7 @@ returns the position it loaded, so the next run has nothing to start from.
 
 | Metric                                     |               Today | Target | Measurement method  | Review point        |
 | ------------------------------------------ | ------------------: | -----: | ------------------- | ------------------- |
-| Connectors that run the SDK standard tests |                   0 |     10 | census of the tests | delivery of slice 4 |
+| Connectors that run the SDK standard tests |                   1 |     10 | census of the tests | delivery of slice 4 |
 | Repeated records in the five-record trial  | 0; 3 before slice 1 |      0 | the regression test | delivery of slice 1 |
 | Targets that return the loaded position    |                   0 |      5 | AC-09, per target   | delivery of slice 4 |
 
@@ -180,7 +181,7 @@ flowchart LR
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | ---------- |
 | 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234))                     | R-01             | none       |
 | 1b    | `target-ldif` and `target-oracle-oic` store or fail; `target-oracle load` reads its input; then the target base returns the position | R-10, R-11       | none       |
-| 2     | Standard tests in `flext-tests`                                                                                                      | R-04             | none       |
+| 2     | Standard tests: taps in `flext-meltano`; the storage contract of the targets in `flext-tests`; the SDK tests of the targets next     | R-04             | none       |
 | 3     | The first connector with a real user                                                                                                 | R-02, R-03, R-09 | decision 1 |
 | 4     | The others, one per delivery                                                                                                         | R-02, R-05       | slice 3    |
 | 5     | The filter at the source and the pipeline operations                                                                                 | R-06, R-07       | slice 3    |

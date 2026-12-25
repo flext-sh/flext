@@ -365,8 +365,10 @@ empty file, the second only logs the names of the fields.
 ## Amendment (2026-12-25): the base honors state and one declaration certifies a connector
 
 **Maturity: ACCEPTED** by the operator on 2026-12-25. Rule 1 is active in
-`flext-meltano`; rule 2 is not active in any connector yet. Requirements and acceptance
-are R-01 and R-04 of the [connector driver PRD](../../prd/data/connector-drivers.md).
+`flext-meltano`. Rule 2 is active for `flext-tap-ldif` through
+`FlextMeltanoSingerTesting.tap_tests`; the declaration lives in `flext-meltano` because
+only that package imports `singer_sdk`. Requirements and acceptance are R-01 and R-04 of
+the [connector driver PRD](../../prd/data/connector-drivers.md).
 
 **Context.** The base ignored the saved position, so every incremental run sent all the
 records again. No test noticed it, because no connector runs the standard tests of the
