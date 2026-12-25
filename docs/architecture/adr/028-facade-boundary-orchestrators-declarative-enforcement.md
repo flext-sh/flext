@@ -822,10 +822,10 @@ owner places imports; parallel placement routes are deleted in the same cutover.
        process-immutable declarative data, from this closed list: (1) a literal, an
        enum member, or a `frozenset`/`tuple`/`MappingProxyType` of them;
        (2) `model_config` as `ClassVar[t.ConfigDict]` or
-       `ClassVar[t.SettingsConfigDict]`; (3) only in `c`, a tuple of classes used as
-       an `isinstance`/`except` discriminator; (4) the singleton lock of the axiom
-       above, declared once in the tooling SSOT; (5) `re.compile`, `Path` or
-       `pytest.StashKey` called with a literal argument. It never holds an
+       `ClassVar[FlextSettingsConfig.SettingsConfigDict]`; (3) only in `c`, a tuple
+       of classes used as an `isinstance`/`except` discriminator; (4) the singleton
+       lock of the axiom above, declared once in the tooling SSOT; (5) `re.compile`,
+       `Path` or `pytest.StashKey` called with a literal argument. It never holds an
        implementation used as a dependency (inject `p` at the root), mutable state
        (`PrivateAttr` or injected), or a value computed by any other call
        (`TypeAdapter`, logger, clock), which becomes a cached access under R1. Type

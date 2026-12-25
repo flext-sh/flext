@@ -20,9 +20,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from pydantic_settings import SettingsConfigDict
-
-from flext_core import FlextSettings, t
+from flext_core import FlextSettings, FlextSettingsConfig
 
 
 class FlextRootSettings(FlextSettings):
@@ -40,8 +38,8 @@ class FlextRootSettings(FlextSettings):
 
     """
 
-    model_config: ClassVar[t.SettingsConfigDict] = SettingsConfigDict(
-        env_prefix="FLEXT_ROOT_",
+    model_config: ClassVar[FlextSettingsConfig.SettingsConfigDict] = (
+        FlextSettingsConfig.SettingsConfigDict(env_prefix="FLEXT_ROOT_")
     )
 
 

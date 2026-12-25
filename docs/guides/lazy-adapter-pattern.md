@@ -59,15 +59,15 @@ violates the rule because `m` is composed by the facade MRO.
         model_config = FlextSettingsConfig.SettingsConfigDict(env_prefix="DEMO_")
     ```
 
-   The annotation stays `ClassVar[t.SettingsConfigDict]` (a `TYPE_CHECKING`-only
-   alias in `t`).
+   The annotation reads the same owner:
+   `ClassVar[FlextSettingsConfig.SettingsConfigDict]`.
 
 3. **`m` no longer owns the library types** — a removed `m` name with real
    consumers keeps a marked one-week pass-through to its new owner (ADR-028
    Decision 7 item 1); a name used only by tests is deleted.
 
-4. **`t` uses `TYPE_CHECKING`** — `import pydantic_settings` sits under
-   `if TYPE_CHECKING:` in `_typings/pydantic.py`.
+4. **`t` does not name the library** — `_typings/pydantic.py` has no
+   `pydantic_settings` import and no alias for its types.
 
 ## Verification
 
@@ -81,10 +81,9 @@ python -X importtime -c "import flext_core" 2>&1 | tail -1
 
 ## Measured (flext-core, 2026-12-10)
 
-Known gap: touching `m` still loads `pydantic_settings`, because `c`
-(`_constants/config.py`) reads `FlextConfig`, whose module imports
-`pydantic_settings` at top level. Breaking that chain is a tracked follow-up;
-until then no test asserts laziness of `m`.
+Known gap: touching `m` still loads `pydantic_settings`, because
+`_models/settings.py` binds `AppDirectories` from `_settings_directories.py`, which
+imports the library at top level. The letters `c`, `t` and `p` do not load it.
 
 ## Consumers
 
