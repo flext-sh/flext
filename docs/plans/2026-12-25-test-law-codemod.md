@@ -72,11 +72,10 @@ lanes and open a draft pull request for the first one. Nothing else starts by it
 
 ### Next steps, in order
 
-1. **The tip of `flext-infra` must import again.** `u` stopped importing after two
-   repairs of the same defect were merged. The repair is
-   [flext-infra #3604](https://github.com/flext-sh/flext-infra/pull/3604), of another
-   session. Until it is merged, run `make upg` nowhere, and expect the gate of task 1 to
-   be red for that reason after the tip is merged into its lane.
+1. Merge the tip of `flext-infra` into the lane of task 1. The lane was born before two
+   crossing repairs broke the import of `u`, and
+   [#3606](https://github.com/flext-sh/flext-infra/pull/3606) corrected the tip: at
+   `97762962`, `u` opens in a new process. Repeat that check before any `make upg`.
 2. Finish the two rows above. `ai-hub wip claim` replaces the whole scope of a bead: pass
    every path each time, or the save is refused.
 3. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
