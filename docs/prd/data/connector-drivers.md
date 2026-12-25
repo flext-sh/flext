@@ -3,8 +3,8 @@
 - **Status:** Draft
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-05 and R-09; R-06 to R-08 follow
-- **Domain:** data integration
+- **Target phase:** MVP is R-01 to R-05 and R-09 to R-11; R-06 to R-08 follow
+- **Domain:** data
 - **Related ADRs:** [ADR-006](../../architecture/adr/006-thin-domain-drivers-over-meltano-bases.md)
   (thin drivers), [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md)
   (operations)
@@ -25,6 +25,7 @@
 - [Scope boundary](#scope-boundary)
 - [Delivery order](#delivery-order)
 - [Assumptions and risks](#assumptions-and-risks)
+- [Direction](#direction)
 - [Open decisions](#open-decisions)
 - [Approval](#approval)
 
@@ -36,6 +37,9 @@ Fourteen Singer and dbt packages should declare only their own system and take t
 mechanics from `flext-meltano`. One of them does. The others still carry their own
 command line, reading or loading. Until the correction of slice 1, an incremental run also
 sent again what was already sent, because the shared base ignored the saved position.
+
+The other half of that cycle is still open: no target returns the position it loaded, so
+the next run has nothing to start from.
 
 ## Goals
 
@@ -82,20 +86,33 @@ sent again what was already sent, because the shared base ignored the saved posi
 - `m.Meltano.FetchRequest` has no field for the start value, so the base still reads
   everything and discards; R-06 gives the value to the source.
 - No application of the census of 2026-12-24 imports one of these connectors.
+- The target base flushes at each STATE message and then drops it. On the tips of
+  2026-12-24, the real `target-ldif` command wrote its file, exited 0 and wrote
+  nothing to
+  standard output. `singer_sdk` 0.54.9, with an equivalent stream, wrote the bookmark. The
+  LDAP and OIC targets inherit the same base. The WMS target logs the message, and the
+  Oracle library keeps it in memory.
+- `target-oracle load` exits 0 and logs `load_ready` without reading its input: a run that
+  loads nothing looks like a success.
+- No lock of the 32 repositories contains `dbt-core`, and no module imports `dbt`.
+- Two modules of `flext-meltano` import `meltano.core`, `_utilities/runtime.py` and
+  `services/executor_base.py`. The second also imports `meltano.cli`.
 
 ## Requirements
 
-| ID   | Priority | Requirement                                                                              | Phase  |
-| ---- | -------- | ---------------------------------------------------------------------------------------- | ------ |
-| R-01 | Must     | The base starts an incremental stream from the saved position                            | MVP    |
-| R-02 | Must     | The base owns protocol, state, command line and exit status; a driver writes none        | MVP    |
-| R-03 | Must     | Access to the system comes from its library, such as `flext-db-oracle`                   | MVP    |
-| R-04 | Must     | `flext-tests` exposes the standard tests of the SDK through one declaration              | MVP    |
-| R-05 | Must     | Conversion begins with the connector that has a real user                                | MVP    |
-| R-09 | Must     | The library of the system publishes what a connector needs before the connector drops it | MVP    |
-| R-06 | Should   | The saved position reaches the source as a filter, instead of reading all and discarding | Future |
-| R-07 | Should   | Run, state and test of a pipeline are typed operations                                   | Future |
-| R-08 | Should   | A transformation is a dbt project with models and SQL tests, without Python              | Future |
+| ID   | Priority | Requirement                                                                               | Phase  |
+| ---- | -------- | ----------------------------------------------------------------------------------------- | ------ |
+| R-01 | Must     | The base starts an incremental stream from the saved position                             | MVP    |
+| R-02 | Must     | The base owns protocol, state, command line and exit status; a driver writes none         | MVP    |
+| R-03 | Must     | Access to the system comes from its library, such as `flext-db-oracle`                    | MVP    |
+| R-04 | Must     | `flext-tests` exposes the standard tests of the SDK through one declaration               | MVP    |
+| R-05 | Must     | Conversion begins with the connector that has a real user                                 | MVP    |
+| R-09 | Must     | The library of the system publishes what a connector needs before the connector drops it  | MVP    |
+| R-10 | Must     | A target writes a position to standard output only after the records before it are stored | MVP    |
+| R-11 | Must     | A target command that loaded nothing it was given does not exit with success              | MVP    |
+| R-06 | Should   | The saved position reaches the source as a filter, instead of reading all and discarding  | Future |
+| R-07 | Should   | Run, state and test of a pipeline are typed operations                                    | Future |
+| R-08 | Should   | A transformation is a dbt project with models and SQL tests, without Python               | Future |
 
 ## What each layer owns
 
@@ -116,6 +133,9 @@ sent again what was already sent, because the shared base ignored the saved posi
 | AC-04 | R-02, R-03  | The conversion removes more lines than it adds, and the real command runs                                     |
 | AC-07 | R-01        | A key without a sure order, such as null or plain text, is sent                                               |
 | AC-08 | R-09        | The connector and the library of its system, together, lose lines                                             |
+| AC-09 | R-10        | For each target, the real command writes the last STATE value; a failed store writes no later position        |
+| AC-10 | R-01, R-10  | Run, save the output of the target, run again: the second run starts at the saved position                    |
+| AC-11 | R-11        | With a SCHEMA and a RECORD on its input, the command stores the record or exits with a failure                |
 | AC-05 | R-06        | The query sent to the source contains the saved position                                                      |
 | AC-06 | all         | `make check` and `make tests` pass on the merged revision                                                     |
 
@@ -125,6 +145,7 @@ sent again what was already sent, because the shared base ignored the saved posi
 | ------------------------------------------ | ------------------: | -----: | ------------------- | ------------------- |
 | Connectors that run the SDK standard tests |                   0 |     10 | census of the tests | delivery of slice 4 |
 | Repeated records in the five-record trial  | 0; 3 before slice 1 |      0 | the regression test | delivery of slice 1 |
+| Targets that return the loaded position    |                   0 |      5 | AC-09, per target   | delivery of slice 4 |
 
 The provider may resend the record at the saved position, because the comparison is
 inclusive; that one is not counted as repeated.
@@ -151,6 +172,7 @@ flowchart LR
 | Slice | Delivers                                                                                                         | Requirements     | Depends on |
 | ----- | ---------------------------------------------------------------------------------------------------------------- | ---------------- | ---------- |
 | 1     | The base starts from the saved position ([pull request 234](https://github.com/flext-sh/flext-meltano/pull/234)) | R-01             | none       |
+| 1b    | The target base returns the position after the flush; `target-oracle load` reads its input or leaves             | R-10, R-11       | none       |
 | 2     | Standard tests in `flext-tests`                                                                                  | R-04             | none       |
 | 3     | The first connector with a real user                                                                             | R-02, R-03, R-09 | decision 1 |
 | 4     | The others, one per delivery                                                                                     | R-02, R-05       | slice 3    |
@@ -158,23 +180,38 @@ flowchart LR
 
 ## Assumptions and risks
 
-| Assumption or risk                                                     | Validation or response                                                         |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Somebody outside the census uses a connector                           | Decision 1 comes before any conversion or retirement                           |
-| R-06 changes a public model                                            | It is an amendment of ADR-006, approved separately                             |
-| The five-record trial does not represent a real source                 | Repeat it against a real source in slice 1                                     |
+| Assumption or risk                                                                    | Validation or response                                                        |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Somebody outside the census uses a connector                                          | Decision 1 comes before any conversion or retirement                          |
+| R-06 changes a public model                                                           | It is an amendment of ADR-006, approved separately                            |
+| Delivery is at least once: a run cut between the store and the output repeats records | Targets store by key, so a repeat changes nothing; nobody claims exactly once |
+| `meltano.core` is not documented as a public interface                                | Only `flext-meltano` imports it, and each `make upg` runs its suite           |
+| The five-record trial does not represent a real source                                | Repeat it against a real source in slice 1                                    |
+
+## Direction
+
+Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
+
+| Movement                                                                                                              | What it means here                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Arch, the company behind Meltano, [closed](https://meltano.com/blog/looking-for-arch); Matatika now holds the project | It stays open source, with one small company behind it. Keep it behind the `flext-meltano` bases    |
+| [`singer-sdk`](https://pypi.org/project/singer-sdk/) 0.54.9 is the stable release                                     | The 16 locks that carry it already use it. Its own target is the reference behavior for R-10        |
+| [dbt](https://docs.getdbt.com/docs/dbt-versions) 2.0 is a new engine, released on 2026-09-14                          | A first dbt project over Oracle starts on dbt 1.12, the line of the current adapter                 |
+| [`dbt-oracle`](https://pypi.org/project/dbt-oracle/) 1.12.0, from Oracle, does not mention dbt 2                      | Repeat this reading before the first dbt project; dbt 1.12 ends on 2027-07-16                       |
 
 ## Open decisions
 
 1. Where do the connectors run today? The answer sets the order; no user at all moves
-   them to [capability retirement](../2026-12-24-capability-retirement/plan.md).
+   them to [capability retirement](../platform/capability-retirement.md).
 2. Accept the filter at the source as an amendment of ADR-006.
-3. Accept two rules in ADR-006. They apply only after the operator accepts the text:
+3. Accept three rules in ADR-006. They apply only after the operator accepts the text:
    - "The declarative tap base honors state: it leaves out only the records that surely
      precede the saved position. A driver declares its replication key and never reads or
      writes state."
    - "Every tap and target runs the standard tests of `singer_sdk` through one shared
      declaration, plus one incremental case: run, save the state, run again."
+   - "The target base writes the value of a STATE message to standard output only after
+     every sink has stored the records received before it. A driver never writes state."
 
 ## Approval
 

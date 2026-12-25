@@ -20,9 +20,9 @@ rewiring.
 - Canonical `c`, `t`, `p`, `m`, and `u` facades own reusable declarations and behavior.
 - flext-infra owns semantic discovery, Rope transformations, local LSP
   analysis, Git repositories, generation, and enforcement.
-- ai-hub owns GitHub and CRG runtime services. FLEXT may consume its public commands,
-  hooks, MCP routes, and daemons as optional enrichment, never as a library dependency;
-  absence of that runtime is not an error.
+- The host runner owns GitHub and CRG runtime services. FLEXT may consume its public
+  commands, hooks, MCP routes, and daemons as optional enrichment, never as a library
+  dependency; absence of that runtime is not an error.
 - A skill points to those owners and explains when to use them.
 
 Generated baselines, projections, and reports are evidence, never a writable policy

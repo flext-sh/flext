@@ -63,7 +63,7 @@ project uses, without leaving any project broken.
 | --- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | D1  | The kernel has no `api.py`/`cli.py`/`base.py` and no console script; NS-LAYOUT derives when a facade is required | **Decided: A** (operator, 2026-09-25)                                              |
 | D2  | `flext-infra` routes that use the service class itself as the request model                                      | Not blocking this wave; asked when infra adoption starts (recommendation: migrate) |
-| D3  | Protocol-keyed container and `compose` (decision 4 of the ai-hub plan v3)                                        | **Decided 2026-09-26: pure DI, definitive; no S2b** (operator)                     |
+| D3  | Protocol-keyed container and `compose` (decision 4 of the host runner plan v3)                                   | **Decided 2026-09-26: pure DI, definitive; no S2b** (operator)                     |
 
 ## Adversarial review corrections
 

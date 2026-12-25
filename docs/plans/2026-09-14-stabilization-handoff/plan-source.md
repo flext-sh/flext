@@ -64,7 +64,7 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
 
 ### Decisões do operador em vigor
 
-1. **flext não conhece nem usa ai-hub nem Gas City** (nenhum nome, chave, tool,
+1. **flext não conhece nem usa o host runner nem Gas City** (nenhum nome, chave, tool,
    diretório, doc, teste).
 2. **Beads = identidade apenas.** Gerado: `issue_prefix` (`.beads/config.yaml`),
    `backend/database/ dolt_database/project_id` (`.beads/metadata.json`),
@@ -92,13 +92,13 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
    `~/wip-hier.sh` corrigido.
 8. **Tudo de gh/GitHub sai de flext-infra e do superprojeto flext** (projeções
    `.github/**`, uso do CLI `gh` e da API GitHub, variáveis `GITHUB_*`, pins de actions,
-   dependabot, copilot, PR/release em GitHub): o dono passa a ser o ai-hub. Detalhe e
-   fronteira (URL de remote git ≠ gh) na fatia S2b.
+   dependabot, copilot, PR/release em GitHub): o dono passa a ser o host runner.
+   Detalhe e fronteira (URL de remote git ≠ gh) na fatia S2b.
 
 #### S2b — Extermínio GitHub/gh
 
 - Regra: flext-infra deixa de gerar/ler/validar qualquer superfície GitHub; consumidores
-  religados ao que é git puro; o que o ai-hub precisa assumir entra no pacote ai-hub
+  religados ao que é git puro; o que o host runner precisa assumir entra no seu pacote
   (S7).
 - Ordem (inventário 14/09):
     1. Mortos: `_models/settings.py:51-72` campos `GITHUB_*` +
@@ -108,10 +108,10 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
      (operador 14/09): workflows CI/ci-matrix/docs/release, dependabot, `ci-template`,
      scripts de hooks/policy, prompts, pins de actions e seus modelos/validadores/testes
      continuam no flext-infra. Arquivos custom em `.github/` tambem ficam. Sai apenas o
-     que e projecao de runtime geravel pelo ai-hub
-     (`.github/{agents,hooks,skills,instructions}/`, hooks `aihub-hooks/_`): flext-infra
+     que e projecao de runtime geravel pelo host runner
+     (`.github/{agents,hooks,skills,instructions}/` e seus hooks): flext-infra
      nao gera/le/valida (ex.: exclude `GITHUB_AGENT_PROJECTION_DIRS` e `tooling.yaml`
-     `.github/hooks` "owned by ai-hub" saem) e o pacote ai-hub assume. Orfao
+     `.github/hooks` do host runner saem) e o pacote do host runner assume. Orfao
      `flext-law-loop.sh.j2` sem dono SSOT: remover junto com a copia raiz apos provar
      zero consumidor. Fronteira sempre por `.gitignore` gerado (operador 14/09): custom
      em `.github/` nunca e apagado; os caminhos de runtime geraveis externamente entram
@@ -130,11 +130,11 @@ flext-infra `bugfix/stabilize-0.12.0` (PR draft
      `GITHUB_TOKEN/GH_TOKEN/MISE_GITHUB_*` passam a vir só do ambiente (sem nomear
      GitHub no código).
     6. Superprojeto: `scripts/workspace/dependabot_merge.py` e
-     `.github/workflows/conflict-marker-check.yml` saem (dono ai-hub); docs vivas sem
+     `.github/workflows/conflict-marker-check.yml` saem (dono host runner); docs vivas sem
      GitHub.
 - Mantidos (git puro, não gh): URLs de providers/`.gitmodules`/remotes; backends
   `github:` do mise continuam enquanto os binários só existirem como release (decisão
-  registrada no pacote ai-hub).
+  registrada no pacote do host runner).
 - Prova: grep `\.github/|gh pr|gh release|GITHUB_|github_actions|GithubWorkflow` = 0 em
   flext-infra vivos; `make setup/gen/check/test` e `release plan` executam sem `gh`.
 
@@ -203,8 +203,8 @@ passos em ordem).
   projeções regeneradas, SHAs na nota de `flext-itpd1.1`); membros da lane em
   `0.12.0-dev` local nesses SHAs.
 - Super: merge `-s ours` de `c2dba374e0` (uv.lock/`--refresh` já no dono flext-infra;
-  excludes aihub-hooks rejeitados) + `5806a67377` (31 gitlinks, `[project.scripts]` →
-  `FlextRoot*.main`); PR #240 **aberto, sem merge**.
+  excludes de hooks do host runner rejeitados) + `5806a67377` (31 gitlinks,
+  `[project.scripts]` → `FlextRoot*.main`); PR #240 **aberto, sem merge**.
 - flext-infra: `[WIP] 95baa0c0d` S2 só templates (push feito, sem PR, sem
   regenerar/validar).
 - `make check` parado por ordem em 9/32: 0 tracebacks; PASS flext-api; FAIL por achados
@@ -278,7 +278,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   `APPLY|CHECK_ONLY|check_mode` = 0 em templates/config/src/tests/docs vivos; 32
   Makefiles regenerados.
 
-#### S2 — Extermínio ai-hub/Gas City
+#### S2 — Extermínio host runner/Gas City
 
 - Mapa atual (14/09 ~17:10Z, pós S1): fonte `_models/config.py` (238
   GithubWorkflowRenderSpec.gascity_enabled, 413 EnvrcRenderSpec.gascity, 1481-1492
@@ -325,20 +325,20 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   `beads-metadata.json.j2` sem `dolt_mode`; `.envrc.j2:83-111` sem bloco beads/gascity e
   terminando só com `source_env_if_exists .envrc.local` (`.envrc.local` rastreado,
   criado uma única vez quando ausente, nunca sobrescrito — decisão do operador 14/09 via
-  sessão ai-hub; o ai-hub injeta o ambiente dele por biblioteca direnv própria fora do
-  flext); `config/beads.yaml.j2` sem `version/custom_issue_types`;
+  sessão do host runner; o host runner injeta o ambiente dele por biblioteca direnv
+  própria fora do flext); `config/beads.yaml.j2` sem `version/custom_issue_types`;
   `workspace.yaml.j2:113` sem `beads_enabled`. `config/beads.yaml` ausente → identidade
   derivada do repo (padrão `project_new.py:127-132`) com WARNING, nunca aborto; nome do
   workspace derivado do repositório, não do arquivo beads (`detector.py:590`); marcador
   de "repo governado" (`detector.py:665`, `api.py:50`) passa ao manifesto.
-- Resíduo ai-hub em flext-infra: `codegen.yaml:449-451` (repo ai-hub), gitignore
-  `codegen.yaml:1440-1505` (seções gc/aihub/`.gc/`/`*aihub-prior*`),
-  `config/infra.yaml:13` prefixo `ai-hub`, `codegen-overrides.yaml:93`,
-  `tooling.yaml:77-81` exclude `.github/hooks` "owned by ai-hub",
-  `_constants/workspace.py:90` `.ai-hub`, `_constants/source_code.py:77-83`
-  `GITHUB_AGENT_PROJECTION_DIRS`, `_constants/check.py:134` `/ai_hub_hook_client/`,
-  `_constants/base.py:274`, `validate/tier_whitelist.py:90` `.gc`, regras codemod
-  `ban-ai-hub-*` + testes/snapshots, textos em `ci.yml.j2:107`,
+- Resíduo do host runner em flext-infra: `codegen.yaml:449-451` (repo do host runner),
+  gitignore `codegen.yaml:1440-1505` (seções gc/host runner/`.gc/`),
+  `config/infra.yaml:13` (prefixo do host runner), `codegen-overrides.yaml:93`,
+  `tooling.yaml:77-81` exclude `.github/hooks` do host runner,
+  `_constants/workspace.py:90` (diretório do host runner), `_constants/source_code.py:77-83`
+  `GITHUB_AGENT_PROJECTION_DIRS`, `_constants/check.py:134` (cliente de hook do host
+  runner), `_constants/base.py:274`, `validate/tier_whitelist.py:90` `.gc`, regras
+  codemod de ban do host runner + testes/snapshots, textos em `ci.yml.j2:107`,
   `install-git-hooks.sh.j2:10`, `flext-aggressive-scale-refactor.prompt.md.j2:24-29`,
   `copilot-instructions.md.j2` (aponta só o AGENTS.md do repo), comentários citados no
   inventário; testes (`test_codegen_beads_projection.py`,
@@ -349,15 +349,15 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   `governance_authority_tests.py:82-83`,
   `test_infra_refactor_namespace_enforcer.py:480-488`,
   `test_infra_git_identity_submodules.py:230`) religados para fixtures neutras.
-- Prova: grep case-insensitive
-  `ai-hub|ai_hub|aihub|agentsctl|gascity|gas city|gas_city|\.gc/|dolt-state|`
+- Prova: grep case-insensitive dos nomes do host runner e de
+  `agentsctl|gascity|gas city|gas_city|\.gc/|dolt-state|`
   `inherited_city|AGENTS_GAS_CITY_ROOT` = 0 em flext-infra
   src/config/templates/tests/docs vivos e nas projeções; `bd list` funciona com o
   ambiente do operador após `make check` (sem export manual além do ambiente dele).
 
 #### S3 — AGENTS.md gerido com 4 regiões
 
-- Novo managed file `AGENTS.md` (owner `agents`, policy `merge`) em `codegen.yaml`
+- Novo managed file `AGENTS.md` (owner: catálogo de governança, policy `merge`) em `codegen.yaml`
   `managed_files` + `templates.entries` (`base/AGENTS.md.j2`), dono de merge no ponto de
   despacho `codegen/conform.py:1039-1060` (mesmo padrão do owner `vscode`); nenhum
   parser externo.
@@ -405,7 +405,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 #### S6 — Frota e flext-core
 
 - flext-core: remover `budget` de `_models/project_metadata.py:88`; `_settings.py:165`
-  mapeamento `AI_HUB_`; docstrings ai-hub (`_settings.py:369`, `_config.py:209`,
+  mapeamento do prefixo do host runner; docstrings do host runner (`_settings.py:369`, `_config.py:209`,
   `_utilities/settings.py:17-21`).
 - Membros: `make check` na raiz projeta
   Makefile/CI/pyproject/.mise/.beads/.envrc/AGENTS.md; `git rm uv.lock` nos 12 que
@@ -421,14 +421,14 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
 - `pyproject.toml [project.scripts]` corrigido; `scripts/workspace/dependabot_merge.py`
   safe-delete (CodeQL #6); `exclude_docs` restaurado do histórico; gitlinks → merge
   SHAs.
-- Docs vivas sem ai-hub/Gas City: apagar `docs/AI_HUB_CONSUMER.md`; reescrever
-  `docs/GOVERNANCE.md:47-48,72`, ADR-010 (187-189,236), ADR-015 (54,96),
+- Docs vivas sem host runner/Gas City: apagar o documento de consumidor do host runner;
+  reescrever `docs/GOVERNANCE.md:47-48,72`, ADR-010 (187-189,236), ADR-015 (54,96),
   `docs/standards/consumption-law.md:103-111,122,148`, `docs/index.md:37-39`,
   `docs/guides/skill-automation-pattern.md:20`, glossário,
   `settings-config-canonical-pattern.md:13`, `config-ssot-migration-plan.md:116`,
   `flext-infra/docs/guides/skill-automation-pattern.md:25`. Históricos (`docs/plans/`,
   triagens) ficam como evidência.
-- Pacote ai-hub (`~/.claude/plans/ai-hub-envrc-agent-hooks.md`) atualizado e reenviado
+- Pacote do host runner (seu plano local de hooks de agente) atualizado e reenviado
   ao operador: flext não exporta mais endpoint Dolt nem conhece gc (ambiente fornece
   `BEADS_DOLT_SERVER_*`); projeções no AGENTS.md escrevem só dentro da região
   `external`; saídas de runtime não podem cair não rastreadas nos repos flext; 3b
@@ -455,7 +455,7 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   `make check`, `make test` executam até o fim; `make check`/`make test` exit 0 no
   estado pousado.
 - Greps = 0 nos vivos: `APPLY|CHECK_ONLY|check_mode`,
-  `ai-hub|aihub|agentsctl|gascity|\.gc/|AGENTS_GAS_CITY_ROOT`,
+  nomes do host runner e `agentsctl|gascity|\.gc/|AGENTS_GAS_CITY_ROOT`,
   `project.budget|BudgetGate|gate_budgets|check complement`,
   `codegen.gen|branch_ancestry|GITHUB_SHA`.
 - `.beads/config.yaml` só `issue_prefix`; `bd list` OK com o ambiente do operador.
@@ -522,8 +522,8 @@ Dono: `flext-infra/src/flext_infra/templates/project/base/Makefile.j2`,
   branch — coordenador decide o pouso (mail gc-wisp-7xuudj).
 - Blocker fleet-wide: `flext-cli@0.12.0-dev` quebrado na origem (facade pydantic
   intercepta u.Cli; todo CI fresco vermelho no gen — diagnóstico + fix de 1 classe no
-  mail gc-wisp-qdc29a). ai-hub #831 parado nisso.
-- Beads: 10 assumidos (6 de consumidor externo + 4 flext) com evidência; Dolt do ai-hub
+  mail gc-wisp-qdc29a). PR #831 do host runner parado nisso.
+- Beads: 10 assumidos (6 de consumidor externo + 4 flext) com evidência; Dolt do host runner
   PROJECT
   IDENTITY MISMATCH (cidade).
 - Census 1428 (rota: regras ast-grep pós-integração — decisão do operador flext/claude).

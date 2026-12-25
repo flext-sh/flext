@@ -48,7 +48,7 @@
 - **Current execution:** `flext-9t6gn`; the dated
   [restart handoff](../../ways-of-working/make-consolidation-handoff.md)
   distinguishes source changes from runtime and integration acceptance.
-- **Complements:** ADR-003 (topology/profiles), ADR-004 (Make/codegen SSOT ownership),
+- **Relates to:** ADR-003 (topology/profiles), ADR-004 (Make/codegen SSOT ownership),
   ADR-005 (config/settings/constants/templates/schemas SSOT and facade layering),
   ADR-007 (operational kernel/CLI/transactional conform), ADR-008 (neutral consumer
   boundaries), ADR-009 (ecosystem coordination).
@@ -322,12 +322,17 @@ classes, files, confidence labels, or rewrite targets is a second owner and is
 prohibited. Unknown or ambiguous ownership fails at the classifier; it never falls back
 to a guessed namespace or an inert/manual-review entry.
 
-`make mod` owns this cutover. It inventories every governed repository, applies safe
-ast-grep rewrites, performs semantic consumer rewiring, removes the superseded owner,
+`make mod` owns this cutover. It inventories every governed repository, applies the
+declared safe rewrites, performs semantic consumer rewiring, removes the superseded owner,
 and then validates Ruff, Pyrefly, and local LSP diagnostics before accepting the fixed
 point. Detection-only findings keep the invocation red but do not prevent independent
 actionable rewrites from being applied first. Every phase emits causal progress in less
 than 60 seconds; quiet, truncated, capped, or warning-suppressing evidence is invalid.
+
+The declared safe rewrites are the Rope contracts and the text rules of flext-infra. This
+record first named ast-grep for them; flext-infra removed that engine on 2026-12-20.
+[ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the detection that is still missing.
 
 **Shared semantic publication.** Generation and structural modification reuse the same
 typed project information, Rope engine, source authority and transaction publisher.

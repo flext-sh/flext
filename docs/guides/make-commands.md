@@ -136,10 +136,9 @@ and renew its affected receipts. A primary check does not prove complete accepta
 The typed Make policy retains ownership of the declared phases and gates.
 
 Local `check` converges generation, repair and formatting before verifying its
-declared phase. When structural
-modification is required, invoke `make mod` after setup and before primary admission
-with a `RULES` selection declared by its registry. It publishes the
-dependent projections required by its own change.
+declared phase. When structural modification is required, invoke `make mod` after setup
+and before primary admission with a `RULES` selection of declared rule ids. It publishes
+the dependent projections required by its own change.
 Run `ai-hub run -- make upg` only when dependency resolution needs to change,
 then `make setup` to install that resolution and resume the cycle. Mutation and
 documentation generation finish before final runtime and test proof. `make build`

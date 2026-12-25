@@ -64,7 +64,8 @@ ADR-028 D18 are inviolable.
 
 - Authorization (operator order 2026-12-10): execute Fase 3 without recorded Fase 2
   evidence; the `.venv` route fails loudly when the runtime cannot import `flext_infra`.
-  Bead `flext-vt314`; follow-up for ai-hub `.flext` references is `aihub-dt059`.
+  Bead `flext-vt314`; follow-up for the host runner's `.flext` references is a private
+  tracker item.
 - Remove executor vars/recipe/model/config from template + model + artifact + codegen.
 - Reroute `_upg_lifecycle` to `PROJECT_INFRA_RUN` with `-I` + sanitized env.
 - `rm -rf .flext/executor` everywhere.

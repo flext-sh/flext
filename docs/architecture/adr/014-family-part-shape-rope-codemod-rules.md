@@ -9,7 +9,7 @@
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
 
-<!-- Revision 2026-12-24.1; supersedes 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-24.1; supersedes 2026-12-23.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -43,7 +43,7 @@
 - **Current consolidation:** `flext-9t6gn`; see the dated
   [restart handoff](../../ways-of-working/make-consolidation-handoff.md)
   before treating naming or native-tool source changes as qualified execution.
-- **Complements:** ADR-005 (config/settings SSOT and canonical pattern), ADR-010
+- **Relates to:** ADR-005 (config/settings SSOT and canonical pattern), ADR-010
   (unified standardization via codegen), `flext-law` (facade and import law).
 - **Operator basis:** operator directives of 2026-09-09 (this session): flat part
   declarations, no pure namespace wrappers, hoist-not-alias, rules in dedicated folders
@@ -84,9 +84,10 @@ has already passed its runtime and native validation gates.
    responsibility, such as `behavioral.py`, `comparator.py` or `events.py`. A module
    named `<domain>_<part>.py` is converted to `_<domain>/<part>.py` behind the facade
    `<domain>.py`, which the codemod generates. This applies everywhere, with the most
-   automation possible (operator order
-   `operator-order-2026-12-22-domain-prefixed-modules`, quoted in
-   [ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)).
+   automation possible (operator order `operator-order-2026-12-22-domain-prefixed-modules`: "esses
+   modulos tipo `docx_<name>.py` tem que ser convertido para `_docx/<name>.py` e ter uma
+   facade gerada automaticamente `docx.py` , arrume todos em todos os lugares e use o
+   maximo de automação").
    At every level, the module name states only what its directories do not state. A
    module that repeats the name of its private directory drops that word. For example,
    `_rope/rope_source_bases_runtime.py` becomes `_rope/source_bases_runtime.py`. Do not
@@ -145,8 +146,8 @@ from the number of facade families.
 
 #### How a module elects its domain
 
-This is the target contract. It is not active yet (bead `flext-pse94`). No project
-counts as converted before its pilot proves it.
+This is the target contract (bead `flext-pse94`). The state at the end of this section says
+what runs today. No project counts as converted before its pilot proves it.
 
 The codemod reads the domain from the module paths, never from a list of names. It
 looks at the modules of a package (a directory with `__init__.py`).
@@ -156,11 +157,13 @@ looks at the modules of a package (a directory with `__init__.py`).
 2. Otherwise the first word of the name is a domain when two or more sibling modules
    share it. One module is enough when `<word>.py` or the package `_<word>/` already
    exists beside it.
-3. The domain name is the longest run of words that the whole group shares. An existing
+3. The domain name is the longest run of words that the whole group shares, so
+   `atomic_file_lock.py` and `atomic_file_read.py` form `_atomic_file/`. An existing
    `<word>.py` or `_<word>/` keeps it at that one word.
 4. The rule repeats inside each new domain until no module moves. The private package
    `_<module>/` of a moved module moves with it.
-5. A generated protocol module follows the place of its model.
+5. A generated protocol module follows the place of its model: `_protocols/` mirrors
+   `_models/`. An authored module that wants that place is refused.
 6. The codemod does not rename test modules that pytest collects, `conftest.py`,
    modules whose name begins with `_`, or declared generated trees.
 
@@ -184,6 +187,31 @@ codemod reports every refused site with its reason:
 
 The owner corrects the name or the consumer by hand and runs the codemod again. A
 refusal is never recorded as an exception.
+
+*State on 2026-12-25:* `callback:domain-modules` of flext-infra applies this contract in
+part ([flext-infra PR #3444](https://github.com/flext-sh/flext-infra/pull/3444)).
+The differences below are defects of the code, not exceptions to the contract; bead
+`flext-g5ex4` corrects them:
+
+- It generates the facade only inside the five facade families. Outside them it refuses
+  a domain that has no `<domain>.py` of its own.
+- It runs only when selected, as the
+  [codemod rules guide](../../guides/codemod-rules.md#one-domain-layout-private-parts-behind-one-facade)
+  shows. The `codemod` gate does not run it, so a pending move or a refusal does not
+  abort a commit. [ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8)
+  states what the gate reads.
+- It reports the refusals in stages: those found while it plans the moves appear only
+  after the layout has none.
+- When a consumer cannot use the facade in place of a part, it publishes the moves, and
+  the replan that follows fails and names that consumer.
+
+It also refuses four cases that the list above does not name: a file that the move of a
+private package would leave behind; a text that names a moved class through a package
+that stops publishing it, when no single package answers for it; a class that would lose
+a valid base order or read a member from another class; and a new runtime import cycle.
+[Decision 21](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+item 5 asks that a refused site does not stop the repair of the others; that is not
+built.
 
 **Amendment 2026-12-13 — minimal ownership and substitutable MRO.**
 
@@ -486,4 +514,4 @@ and are not repeated here.
 
 | Date | Change | Section | Authority |
 | --- | --- | --- | --- |
-| 2026-12-24 | Item 2 rewritten: `<domain>_<part>.py` becomes `_<domain>/<part>.py` behind a generated facade; domain election added (target, `flext-pse94`) | §1 item 2; §1 "How a module elects its domain" | Operator orders `operator-order-2026-12-22-domain-prefixed-modules` and 2026-12-24 (rewrite in place) |
+| 2026-12-24 | Item 2 rewritten: `<domain>_<part>.py` becomes `_<domain>/<part>.py` behind a generated facade; domain election added (target, `flext-pse94`); the amendment of 2026-12-22 on how a domain is read moved into its own section; the state of the delivered callback added | §1 item 2; §1 "How a module elects its domain" | Operator orders `operator-order-2026-12-22-domain-prefixed-modules` and 2026-12-24 (rewrite in place) |

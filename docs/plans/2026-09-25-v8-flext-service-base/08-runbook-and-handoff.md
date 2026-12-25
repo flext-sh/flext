@@ -101,7 +101,7 @@ Every command runs in the lane worktree:
 3. **Hand edits on projections, made on the primary wip.** `codex` in `.mise.toml` and
    `dolt.mode: server`/`issue-prefix` in `.beads/config.yaml` were reverted by
    `make gen` because they are projections. If the intent is to keep them, the change
-   goes to the SSOT: the flext-infra template or config. `codex` is an ai-hub binary.
+   goes to the SSOT: the flext-infra template or config. `codex` is a host runner binary.
 4. **The `u.process` failure message (#504)** embeds the item's whole `repr` (an LDIF
    `Entry` yields kilobytes). Owner: flext-core
    `c.ERR_COLLECTION_PROCESSING_FAILED_FOR_ITEM`.

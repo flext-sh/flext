@@ -298,10 +298,10 @@ Across packages:
 - `flext-infra` consumes those public primitives for generation and enforcement, and
   owns ALL static enforcement rules as config data (§6).
 
-Consumers use only `u.Cli.config_load`, `u.Cli.config_load_dir`,
-`u.Cli.yaml_validate_schema`, and `u.Cli.render_template` for the corresponding
-operations. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or Click implementations in
-`flext-infra` are invalid.
+Consumers use only `u.Cli.config_load`, `u.Cli.schema_validate`, and
+`u.Cli.template_render` for the corresponding operations; `FlextConfig` reads a
+directory of configuration files. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or
+Click implementations in `flext-infra` are invalid.
 
 ### 3. Repository conformance is data-driven
 

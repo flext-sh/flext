@@ -14,11 +14,9 @@
 
 <!-- TOC END -->
 
-**Status**: Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
-
-**Amendment status**: ACCEPTED TARGET for error boundaries and logging
-
-**Reviewed**: 2026-12-08
+- **Status:** Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
+- **Amendment status:** ACCEPTED TARGET for error boundaries and logging
+- **Reviewed:** 2026-12-08
 
 The `r[T]` contract is implemented. Core publishes the required logging methods;
 consumer adoption and boundary behavior require runtime qualification at the

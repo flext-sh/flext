@@ -38,7 +38,7 @@ memory, and code execution behind one railway-oriented facade and CLI.
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-quality
+pip install flext-quality
 ```
 
 ```python

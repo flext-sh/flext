@@ -12,10 +12,14 @@
 
 <!-- TOC END -->
 
+- **Status:** PROPOSED
+- **Date:** 2026-12-24
+- **Relates to:** ADR-019
+
 ## Status
 
-**PROPOSED**, 2026-12-24. Requirements, order and acceptance are in the
-[operation transports PRD](../../plans/2026-12-24-operation-transports/plan.md).
+Requirements, order and acceptance are in the
+[operation transports PRD](../../prd/platform/operation-transports.md).
 [ADR-019](019-service-contract-ports-operations.md) stays the owner of the service
 contract. Decisions 1 to 6 exist as candidate patches; nothing is integrated. Number 040
 belongs to [ADR-040](040-outbound-http-capability-ownership.md).
@@ -79,7 +83,7 @@ Two facts about the consumers decide the design:
 | ETL compatibility                | Meltano, `singer_sdk`, the `flext-meltano` bases    | none                        |
 
 Each row sits in the lowest library that all its users share, as the
-[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md) requires.
+[hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md) requires.
 
 ## Options
 

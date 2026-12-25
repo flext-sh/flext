@@ -173,10 +173,10 @@ FLEXT is built using modern architectural patterns:
 
 ```bash
 # Install PlantUML
-ai-hub run -- wget http://sourceforge.net/projects/plantuml/files/plantuml.jar/download -O plantuml.jar
+wget http://sourceforge.net/projects/plantuml/files/plantuml.jar/download -O plantuml.jar
 
 # Generate diagrams
-ai-hub run -- java -jar plantuml.jar docs/architecture/plantuml/**/*.puml
+java -jar plantuml.jar docs/architecture/plantuml/**/*.puml
 ```
 
 ### Online Usage

@@ -40,7 +40,7 @@ LDAP, and Kerberos, all behind the same `r[T]` validation pipeline. Package desc
 
 ```bash
 make setup
-ai-hub run -- make check
+make check
 ```
 
 For a manually entered credential, replace `import secrets` with

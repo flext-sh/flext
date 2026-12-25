@@ -75,6 +75,13 @@ permission to retain an alternative Python parser, and the parametrized rule
 registry (item 2) must reject any engine entry that parses FLEXT-authored Python
 outside rope's single index. The draft stays PROPOSED; this note constrains its
 design and records no acceptance.
+
+Constraint recorded 2026-12-24: flext-infra removed the ast-grep engine on 2026-12-20.
+Wherever this draft gives ast-grep a role, that role belongs to the Rope contracts and the
+text rules of flext-infra.
+[ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the detection that is still missing. The draft stays PROPOSED.
+
 Acceptance evidence must identify the complete affected repository, engine, rule, owner,
 and consumer inventory with revision and source provenance, then demonstrate actual
 public runtime behavior, applicable canonical gates, and validated cutover/retirement on

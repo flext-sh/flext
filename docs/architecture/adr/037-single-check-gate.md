@@ -12,9 +12,12 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-22
+- **Date:** 2026-11-25
+
 ## Status
 
-Accepted (operator, 2026-11-25). Implemented by flext-infra #2791 (`4bf12d062d`)
+Implemented by flext-infra #2791 (`4bf12d062d`)
 and the fixed-point convergence of `feat/check-converges`.
 
 Amended 2026-11-29 (operator): expose the existing complete check phase through
@@ -52,7 +55,8 @@ and CI could not tell a forgotten local step from a real defect.
    `import-normalization` law on Rope, and then every generation (operator,
    2026-12-22); it verifies nothing and replaces no gate.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
-   gen (this same verb) → fix → fmt to a fixed point: passes repeat until the working tree stops
+   gen (this same verb) → fix → fmt to a fixed point:
+   passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run. Target contract: `ai-hub wip save` runs this
    local `make check` once and records a receipt bound to the exact tree it
