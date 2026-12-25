@@ -23,8 +23,7 @@ railway-oriented service facade. Hot reload is declared but not implemented:
 - **Version**: 0.12.0-dev
 - **Python**: 3.13+ only
 - **Project class**: platform (consumes `flext-core` and `flext-cli`)
-- **Facade**: `from flext_plugin import plugin` — an instance of `FlextPluginApi`,
-  composed when it is first read
+- **Facade**: `from flext_plugin import FlextPluginApi` — each caller builds its own
 - **Short aliases**: `c`, `m`, `p`, `r`, `t`, `u` plus operational `s`, `d`, `e`, `h`,
   `x`, and `settings`
 
@@ -41,44 +40,51 @@ pip install flext-plugin
 ```
 
 ```python
-from flext_plugin import plugin, u
+from flext_plugin import FlextPluginApi, u
 
-result = plugin.discover_plugins(["./plugins"])
-if result.success:
-    u.Cli.print(f"{len(result.value)} plugins discovered")
-
-loaded = plugin.load_plugin("./plugins/my_plugin.py")
+plugins = FlextPluginApi(
+    discovery=u.Plugin.PluginDiscovery(),
+    loader=u.Plugin.FilePluginLoader(),
+)
+discovered = plugins.discover_plugins(["./plugins"])
+loaded = plugins.load_plugin("./other_plugin.py")
 ```
 
-`FlextPluginApi()` owns its registry; pass `registry=` to share one. Every public
-operation returns `r[T]`. The same
-instance covers the full lifecycle — `discover_plugins`, `register_plugin`,
-`load_plugin`, `execute_plugin`, `fetch_plugin`, `fetch_plugin_status`,
-`resolve_plugin_active`, `list_plugins` and `unregister_plugin`.
+Discovery, loading and execution each need their adapter: without `discovery=`,
+`loader=` or `executor=`, that operation returns a failure. Discovering or loading a
+plugin also registers it, so a name already registered is a failure.
+
+`FlextPluginApi()` owns its registry; pass `registry=` to share one. The same instance
+covers the full lifecycle, and each of these operations returns `r[T]`:
+`discover_plugins`, `register_plugin`, `load_plugin`, `execute_plugin`,
+`fetch_plugin`, `fetch_plugin_status`, `resolve_plugin_active`, `list_plugins` and
+`unregister_plugin`.
 
 ## Architecture & modules
 
-- **Facade**: `api.py` defines `FlextPluginApi`, a service facade over the platform
-  service (`s` base from `flext- core`), and rebinds it as the `plugin` alias at the
-  package root.
-- **Platform utilities** (`_utilities/`): `plugin_platform` (the default
-  `PlatformService` implementation), `discovery` (plugin scanning), and
-  `implementations` (concrete plugin adapters), wired in through
-  `_build_default_platform`.
+- **Facade**: `api.py` defines `FlextPluginApi`. It inherits
+  `FlextPluginPlatform.PluginPlatformService`, and its `__init__` receives `registry`,
+  `discovery`, `loader`, `executor` and `runtime_settings`.
+- **Platform utilities** (`_utilities/`): `plugin_platform` holds the plugin operations,
+  `implementations` the file-backed adapters published in `u.Plugin`, and `metadata` the
+  plugin metadata helpers.
+- **Discovery strategies** (`services/discovery.py`): `FlextPluginDiscovery` scans files
+  and entry points.
 - **Flat core modules**: `constants.py`, `typings.py`, `protocols.py`, `models.py`,
-  `utilities.py` provide the `c/m/p/t/u` facades; execution parametrization lives under
-  `config/` and is consumed through the SSOT `settings` access form.
+  `utilities.py` provide the `c/m/p/t/u` facades; validation rules live in
+  `config/plugin.yaml` and are read through `config`.
 
 ### Key architectural patterns
 
-- **Service facade**: state lives in `u.PrivateAttr` fields, the platform service is
-  composed (not inherited), and the public surface is small and uniform.
-- **Railway everywhere**: discovery, loading, execution, and hot-reload control all
-  return `r[T]`; failures propagate as values with logged context.
-- **Protocol-typed boundaries**: the facade depends on `p.Plugin.PlatformService`, so
-  alternative platform implementations can be bound without touching the API.
-- **Pydantic 2-way models**: plugin metadata and status payloads are `m.Plugin.*` models
-  that round-trip through `model_validate` / `model_dump`.
+- **Service facade**: the collaborators and the execution records are fields of
+  `m.Plugin.PortOptions`, and registered plugins live only in the registry.
+- **Railway**: discovery, loading, execution and hot-reload control return `r[T]`, so
+  failures propagate as values.
+- **Protocol-typed boundaries**: the collaborators are typed by `p.Registry`,
+  `p.Plugin.Discovery`, `p.Plugin.Loader` and `p.Plugin.Executor`, so a caller can pass
+  another implementation without touching the API.
+- **Pydantic models**: plugin payloads are `m.Plugin.*` models; discovered and loaded
+  data is validated into `m.Plugin.Entity` before registration.
 
 ## Testing & quality
 
@@ -92,10 +98,10 @@ instance covers the full lifecycle — `discover_plugins`, `register_plugin`,
 
 - [Project README](https://github.com/flext-sh/flext-plugin/blob/0.12.0-dev/README.md)
 - [Project catalog](generated/catalog.md) entry and generated API reference under
-  `docs/api-reference/generated/flext- plugin.md`
+  `docs/api-reference/generated/flext-plugin.md`
 - Project documentation under `flext-plugin/docs/`
 - Related projects: `flext-core`, `flext-cli`, `flext-observability`, `flext-meltano`,
-  and the Singer-based `flext- tap-*` / `flext-target-*` families
+  and the Singer-based `flext-tap-*` / `flext-target-*` families
 
 ## Support & issues
 
