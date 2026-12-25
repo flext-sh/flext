@@ -194,9 +194,9 @@ Deliveries 1 to 2d have no dependency, so they can start today and run beside it
 7. Merge the tip with `git merge --no-ff`, repeat item 6, open the pull request and
    merge it.
 
-The pilots are `flext-ldif`, which has the most forms, `flext-ldap`, which has
-`adapters/`, and `flext-target-ldif`, which is at the edge of the hierarchy and has
-three findings.
+Step 7 has pilots of its own, chosen by their folders. For the other steps, the pilots
+are `flext-ldif`, which has the most forms, `flext-ldap`, which has `adapters/`, and
+`flext-target-ldif`, which is at the edge of the hierarchy and has three findings.
 
 ## Steps
 
