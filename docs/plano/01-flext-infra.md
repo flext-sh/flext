@@ -106,8 +106,9 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 ## Without an owning bead yet
 
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
-  the ledger of retired rules comes before any reduction of the engine (P0). These
-  entries of that ledger had lost their text in the docs; the laws bind, and the ids name
+  the [ledger of retired rules](../prd/infra/retired-rule-ledger.md) comes before any
+  reduction of the engine (P0); it lists 197 lost rules, restored by `flext-brr3y.16`.
+  These entries had lost their text in the docs; the laws bind, and the ids name
   rules deleted on 2026-12-14. Each entry says which part something still judges, as
   read and run on 2026-12-24; where it names nothing, no detector was found. The mapping
   is tracked in `flext-brr3y`:

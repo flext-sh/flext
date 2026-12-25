@@ -100,7 +100,9 @@ on 2026-12-24 on an unpublished candidate; slice 9 repeats it at the tip first.
 To size slice 2, Ruff 0.17.7 ran over the `src` of the members with twenty extra
 `banned-api` rows. Outside the five facade families it found 68 uses: 27 of `pydantic`,
 17 of `typing.cast`, 7 of `ldap3`, 4 of `yaml`, 4 of `requests` and 9 of five other names.
-Some belong to the owner of the library itself, as `pydantic` in `flext-core`.
+Some belong to the owner of the library itself, as `pydantic` in `flext-core`. The
+[ledger](retired-rule-ledger.md) of 2026-12-25 changed that plan: `ban-noncanonical-import`
+already judges every third-party library, so only names of the standard library remain.
 
 An absent id does not prove an absent law: Ruff or a Rope phase may cover it under
 another name.
@@ -144,7 +146,7 @@ the owners above join it, instead of opening their own reader.
 
 | ID   | Priority | Requirement                                                                                   | Phase  |
 | ---- | -------- | --------------------------------------------------------------------------------------------- | ------ |
-| R-01 | Must     | Each of the 366 ids has one disposition: covered, restored, or closed as a one-time migration | MVP    |
+| R-01 | Must     | Each of the 366 ids has one disposition: held, held in part, closed, or lost with an owner    | MVP    |
 | R-02 | Must     | Each prohibition has a test that shows the forbidden form aborting the commit                 | MVP    |
 | R-03 | Must     | A law uses the lowest rung of the ADR-042 ladder that can hold it                             | MVP    |
 | R-04 | Must     | No engine reduction touches a law with an open disposition                                    | MVP    |
@@ -170,7 +172,7 @@ after a write.
 
 | ID    | Requirement | Pass condition                                                                            |
 | ----- | ----------- | ----------------------------------------------------------------------------------------- |
-| AC-01 | R-01        | The ledger lists 366 ids and none is open                                                 |
+| AC-01 | R-01        | The ledger lists 366 ids, and none is lost or held only in part                           |
 | AC-02 | R-02        | Each prohibition test fails when its rule is removed                                      |
 | AC-03 | R-03        | A rule on the top rung names the lower rung that could not hold it                        |
 | AC-04 | R-05        | A fixture with a nested unused model and its generated protocol is reported               |
@@ -195,8 +197,9 @@ configuration file counts as one input.
 
 | Metric                         |                                                                               Today | Target | Measurement method   | Review point        |
 | ------------------------------ | ----------------------------------------------------------------------------------: | -----: | -------------------- | ------------------- |
-| Rule ids without a disposition |                                                                                 346 |      0 | the ledger           | delivery of slice 1 |
-| Entries in `banned-api`        |                                                                                   5 |     23 | `tooling.yaml`       | delivery of slice 2 |
+| Rule ids without a disposition |                                                                                   0 |      0 | the ledger           | delivered           |
+| Lost rule ids                  |                                                                                 197 |      0 | the ledger           | each batch          |
+| Entries in `banned-api`        |                                                                                   6 |      7 | `tooling.yaml`       | delivery of slice 2 |
 | Unreferenced definitions       | 355; 0 since [flext-infra #3490](https://github.com/flext-sh/flext-infra/pull/3490) |      0 | the corrected phase  | delivery of slice 3 |
 | Files that reach `libcst`      |                                                                                  11 |      0 | syntax tree of `src` | delivery of slice 6 |
 | Calls to `ast.parse`           |                                                                                 182 |      0 | syntax tree of `src` | delivery of slice 8 |
@@ -227,8 +230,8 @@ flowchart LR
 
 | Slice | Delivers                                                                                          | Requirements |
 | ----- | ------------------------------------------------------------------------------------------------- | ------------ |
-| 1     | The ledger of the 366 ids                                                                         | R-01, R-02   |
-| 2     | Eighteen `banned-api` rows, each with its repair, one project at a time                           | R-03         |
+| 1     | The [ledger of the 366 ids](retired-rule-ledger.md), delivered on 2026-12-25                      | R-01         |
+| 2     | The names the ledger assigns to `banned-api`, and the lost laws in Rope, one batch at a time      | R-02, R-03   |
 | 3     | The corrected `production-usage` phase, then the removal it reports                               | R-05, R-06   |
 | 4     | Reduction of the Rope engine, phase by phase                                                      | R-04         |
 | 5     | One Rope revision in every lock, through `make upg`                                               | R-13         |
@@ -269,6 +272,8 @@ same operation.
    name that the ledger assigns to it. Reason: laws that lost their rule. Authorized by
    the operator on 2026-12-25 in these terms: the ledger first, then one library at a
    time, each with its repair. No agent may add a name that the ledger does not assign.
+   The [ledger](retired-rule-ledger.md#what-the-banned-api-key-receives) assigns
+   `sys.dont_write_bytecode` and, with its repair, `unittest.mock`.
 3. Amend ADR-018, which says that a missing consumer does not limit the projection.
    The operator's accepted target sets that rule, and the universal law admits nothing
    without a consumer. The operator decides whether the 854 protocols without one leave.
