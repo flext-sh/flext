@@ -68,6 +68,7 @@ to `lint.flake8-tidy-imports.banned-api`.
 | `sys.dont_write_bytecode`                              | `ban-bytecode-disable`                                                                             | Assigned. No use in the 31 members or in six consumers                                                  |
 | `unittest.mock`                                        | `ban-test-doubles`                                                                                 | Assigned; lands with its repair. No use in the members, 16 test files in one consumer                   |
 | `typing.cast`, `tomllib`, `contextlib.suppress`, `csv` | `ban-type-cast`, `ban-toml-library-import`, `ban-silent-suppress`, `ban-direct-serialization-call` | Not assigned yet: 75, 10, 8 and 4 uses, some inside the owner of the capability. The repair comes first |
+| `typing.TypeGuard`, `typing.TypeIs`                    | `ban-type-narrowing-guard`                                                                         | Not assigned yet: 10 and 17 uses. The repair comes first                                                |
 
 ## Held
 
@@ -268,7 +269,7 @@ No check was found. The law still binds. The batch says with which laws an id re
 batch *Tests* belongs to the [test-law
 plan](../../plans/2026-12-25-test-law-codemod.md); the [plan of the retired
 laws](../../plans/2026-12-25-retired-law-batches.md#the-laws) groups every other id in
-one of 49 laws and owns their order.
+one of 63 laws and owns their order.
 
 | Rule                                                      | Uses | Batch        |
 | --------------------------------------------------------- | ---: | ------------ |

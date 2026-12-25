@@ -451,6 +451,10 @@ empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law
   is zero and that forbid no form (`infra-tests-*`, `infra-cli-*`), each with its test.
 - [ ] Give each ledger id of [The rows](#the-rows) its new state and its test. An id
   that a row holds only in part stays "held in part", with the missing form named.
+- [ ] Close the missing forms of the test ids that another tool holds in part:
+  `ban-loose-test-function`, `ban-pytest-hook-outside-conftest`, `ban-test-doubles`,
+  `ban-test-private-access`, `ban-test-tautology` and
+  `tests-fixture-method-missing-staticmethod`. Carry the old examples that still pass.
 - [ ] Replace "Decided, not built" and "Not active" in the guide and in ADR-028 Enforcement.
 - [ ] Record the lines removed and added in `src`. More added than removed sends the change
   back to the first step of the ladder.
@@ -458,7 +462,7 @@ empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law
 ## Task 10: the other batches
 
 The [plan of the retired laws](2026-12-25-retired-law-batches.md) owns the other nine
-batches: 49 laws with their old ids, tool, result and near miss, the native options and
+batches: 63 laws with their old ids, tool, result and near miss, the native options and
 the reduction that come first, and the order of the whole program. Each batch repeats
 tasks 5 to 9 with its own rows, and updates the progress table of that plan.
 

@@ -194,6 +194,11 @@ If nobody is doing those tasks, do them first, from that plan.
 - **Do:** admit the method import of a generated subfacade through
   `u.Infra.subfacade_modules`, the fact that Ruff's projection already uses.
 - **Do:** expand a star import from the published map, keeping only the names in use.
+- **Do:** close the missing forms of the ids that the verdict holds in part, with their
+  old examples as cases: `ban-concrete-flext-cli-import`, `ban-import-module-cycle-escape`,
+  `ban-infra-runtime-flext-tests-import`, `ban-local-import-alias`,
+  `ban-long-facade-name-import`, `ban-test-import-outside-test-namespace` and
+  `ban-test-namespace-alias`.
 - **Exit:** AC-01 for the import forms, AC-02 and AC-03. The 708 admitted sites leave
   the report of the 31 repositories, and no forbidden case leaves it.
 

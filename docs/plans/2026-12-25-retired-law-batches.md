@@ -4,26 +4,6 @@
 
 <!-- TOC START -->
 
-- [Goal prompt](#goal-prompt)
-- [Order of the program](#order-of-the-program)
-- [Native options first](#native-options-first)
-- [Reduce before adding](#reduce-before-adding)
-- [Owners in the wrong domain](#owners-in-the-wrong-domain)
-- [Laws whose reason ended](#laws-whose-reason-ended)
-- [The laws](#the-laws)
-  - [Errors](#errors)
-  - [Constants](#constants)
-  - [Descriptions](#descriptions)
-  - [Pydantic](#pydantic)
-  - [Annotations](#annotations)
-  - [Runtime](#runtime)
-  - [Engine](#engine)
-  - [Modules](#modules)
-  - [Facades](#facades)
-- [Held in part by the other plans](#held-in-part-by-the-other-plans)
-- [Review focus](#review-focus)
-- [Progress](#progress)
-
 <!-- TOC END -->
 
 The ast-grep catalog left with 366 rules. Three plans bring its laws back, each id in
@@ -39,7 +19,7 @@ The count covers the ids that are lost or held in part in the
 [ledger](../prd/infra/retired-rule-ledger.md), 241 in all. The import-law plan also covers
 forms that the old catalog never had.
 
-**Goal:** the 49 laws below are held in every FLEXT project by the cheapest tool that can
+**Goal:** the 63 laws below are held in every FLEXT project by the cheapest tool that can
 hold them, with less code in `flext-infra` than before and no error introduced.
 
 **Requirements:** R-01 to R-04 and R-17 to R-20 of the
@@ -75,7 +55,8 @@ PRIORITY, in this order
 to its right owner. 4. Reduce code. 5. Add code only when nothing above can hold the law.
 
 DO
-- Open "Order of the program". Take the first line that is not merged. Do only that.
+- Open "Progress". Take the first line that is not merged and waits for nothing. Do only
+  that.
 - Before you start and again before you merge: fetch the tips, list the open pull
   requests of flext and flext-infra, and build on the ones that touch the same owner.
 - Record the zero state: make setup, make check and make tests on the untouched tip. If
@@ -89,8 +70,9 @@ DO
   second run changes nothing; the affected tests pass before and after.
 - Run make check and make tests again: the same zeros and no test lost.
 - Merge the tip with --no-ff, open the pull request, get it reviewed by someone who did
-  not write it, and merge it with a merge commit. Then update the ledger, the Progress
-  table of this plan and the page of FLEXT adoption in Notion.
+  not write it, and merge it with a merge commit. In the same change, update the ledger
+  and the Progress table of this plan. If you can write to the Notion of the project,
+  update its page of FLEXT adoption after the merge.
 
 NEVER
 - Weaken, narrow or delete a rule, a test or a gate; add a suppression, baseline or skip.
@@ -102,8 +84,8 @@ NEVER
 
 DONE
 Every line of the program is merged, the ledger has no lost id, each make mod group
-changes nothing in the 31 FLEXT repositories and in the listed consumers, and each of them
-has zero errors and zero warnings. If you stop before, say which line is open, what
+changes nothing in the 31 FLEXT repositories and in the consumers that task 11 of the
+test-law plan points to, and each of them has zero errors and zero warnings. If you stop before, say which line is open, what
 failed, and the next command.
 ```
 
@@ -140,18 +122,25 @@ whose exception is PRD decision 5, no unused rule holds a lost law. What is left
 options of rules that are already active, and diagnostics of Pyrefly 1.5.3 that the policy
 does not list.
 
-| Tool and key                               | Law it holds                            |       Findings in the 31 members | Findings in six projects outside |
-| ------------------------------------------ | --------------------------------------- | -------------------------------: | -------------------------------: |
-| Ruff `flake8-bandit.check-typed-exception` | `silent-suppress`                       |                               14 |                               29 |
-| Ruff `isort.required-imports`              | `future-import`                         | 82, 80 of them in one repository |                               49 |
-| Pyrefly `explicit-any`                     | `untyped`, for `Any` in every position  |                                5 |                               63 |
-| Pyrefly `method-assign`                    | `process-state`, for a method           |                                2 |                                0 |
-| Pyrefly `misplaced-ignore`                 | `no-suppression`                        |                                0 |                                0 |
-| Pyrefly `protected-access`                 | Private access, by type                 |                                0 |                                3 |
-| Pyrefly `invalid-cast`                     | `unproved-type`, for an impossible cast |                                0 |                                0 |
-| Pyrefly `incompatible-comparison`          | A comparison that is never true         |                                0 |                                7 |
-| Pyrefly `non-exhaustive-match`             | A `match` that forgets a member         |                                0 |                                0 |
-| Pyrefly `unreachable-except-clause`        | An `except` that never runs             |                                0 |                                0 |
+These four hold laws of the ledger:
+
+| Tool and key                               | Law it holds                                     |       Findings in the 31 members | Findings in six projects outside |
+| ------------------------------------------ | ------------------------------------------------ | -------------------------------: | -------------------------------: |
+| Ruff `flake8-bandit.check-typed-exception` | `silent-suppress`, for `pass` and `continue`     |                               14 |                               29 |
+| Ruff `isort.required-imports`              | `future-import`                                  | 82, 80 of them in one repository |                               49 |
+| Pyrefly `explicit-any`                     | `untyped`, for `Any` in every position           |                                5 |                               63 |
+| Pyrefly `method-assign`                    | `process-state`, for the method of another owner |                                2 |                                0 |
+
+These five match no old id. They are new checks that cost nothing today, and PRD
+decision 7 asks for them apart:
+
+| Pyrefly diagnostic          | What it reports                         | Members | Six projects outside |
+| --------------------------- | --------------------------------------- | ------: | -------------------: |
+| `protected-access`          | A private attribute, by its type        |       0 |                    3 |
+| `incompatible-comparison`   | A comparison that is never true         |       0 |                    7 |
+| `invalid-cast`              | A cast between types that never overlap |       0 |                    0 |
+| `non-exhaustive-match`      | A `match` that forgets a member         |       0 |                    0 |
+| `unreachable-except-clause` | An `except` that never runs             |       0 |                    0 |
 
 Limits: Pyrefly ran over all members with one shared environment, so a package that is
 missing there can hide a finding. Repeat the count in the environment of each project
@@ -171,25 +160,31 @@ Two results correct the old map:
   add the key to `tooling.yaml` in one pull request of `flext-infra`. One key at a time.
 - [ ] Prove each key with one forbidden and one allowed example through `make check`.
 
-**The `banned-api` names.** Uses on 2026-12-25, including the owner of each capability:
+**The `banned-api` names.** `banned-api` forbids a name to everyone, also to its owner.
+It therefore serves only a name that nobody may use. Uses on 2026-12-25:
 
-| Name                                                 | Members | Six projects outside | Family              |
-| ---------------------------------------------------- | ------: | -------------------: | ------------------- |
-| `ast`                                                |     134 |                    3 | `one-python-reader` |
-| `typing.cast`                                        |      75 |                   44 | `unproved-type`     |
-| `typing.TypeIs`, `typing.TypeGuard`                  |      27 |                    2 | `unproved-type`     |
-| `concurrent.futures.ThreadPoolExecutor`              |      16 |                   43 | `bounded-pool`      |
-| `contextlib.suppress`                                |       8 |                   14 | `silent-suppress`   |
-| `pydantic.PlainValidator`, `pydantic.SkipValidation` |       3 |                    0 | `validation-on`     |
+| Name                                | Members | Six projects outside | Family            |
+| ----------------------------------- | ------: | -------------------: | ----------------- |
+| `typing.cast`                       |      75 |                   44 | `unproved-type`   |
+| `typing.TypeIs`, `typing.TypeGuard` |      27 |                    2 | `unproved-type`   |
+| `contextlib.suppress`               |       8 |                   14 | `silent-suppress` |
 
-A name lands only when the ledger assigns it, and after its uses are repaired. `json`,
-`csv`, `tomllib` and `subprocess` are not in the table: they have an owner that must
-use them, and `banned-api` cannot name an owner. The import verdict can.
+A name that has a legitimate owner is a refuse row with `implementation_owner`, a key that
+the catalog already has: the executors (16 uses in the members, 43 outside),
+`pydantic.SkipValidation` and `pydantic.PlainValidator` (3 uses, all in `flext-core`), and
+`ast` (134 uses, all in `flext-infra`). `json`, `csv`, `tomllib` and `subprocess` go to
+the owner table that the import verdict reads.
+
+- [ ] For each of the three rows above: repair every use, mark the name as assigned in the
+  [ledger](../prd/infra/retired-rule-ledger.md#what-the-banned-api-key-receives), and add
+  it to `tooling.yaml`, in that order. PRD decision 2 allows no name before the ledger
+  assigns it.
 
 ## Reduce before adding
 
-The packaged Rope catalog has 31 rows, and several of them are one law written again. A
-row already accepts `variants`: other shapes of the same law, with the same captures.
+The packaged Rope catalog has 30 rows and one owned path, and several of them are one
+law written again. A row already accepts `variants`: other shapes of the same law, with
+the same captures.
 
 | Rows today                                                                      | Rows after | Proof                                                                                                                    |
 | ------------------------------------------------------------------------------- | ---------: | ------------------------------------------------------------------------------------------------------------------------ |
@@ -221,15 +216,13 @@ old one in the same change, and only then add the law.
 Some old rules served a tool that FLEXT retired. A law without a reason is code to
 maintain, so each one needs a decision, not a new row.
 
-- **`type-form`.** The four rules convert a type alias to `TypeForm(...)` because Pyright
-  inferred `TypeAdapter[Unknown]` and Mypy accepted only that spelling. Pyrefly infers
-  `TypeAdapter[Mapping[str, JsonValue]]` with and without it, measured on
-  `u.type_adapter(t.JsonMapping)`. The members have 80 calls. PRD decision 9.
+- **`type-form`.** Two rules convert a type alias to `TypeForm(...)` because Pyright
+  inferred `TypeAdapter[Unknown]`. Pyrefly infers `TypeAdapter[Mapping[str, JsonValue]]`
+  with and without the conversion, measured on `u.type_adapter(t.JsonMapping)`. The members
+  have 80 calls. The other two `TypeForm` rules fix where the name is imported from: that
+  ruling stands, and `type-form-import` holds it. PRD decision 9.
 - **`recursive-type-alias`.** Its reason is that Mypy expanded the alias without end.
   Measure Pyrefly on one recursive alias before the decision.
-- **`ban-make-serialization`.** The Makefile is generated and the host admission of
-  [ADR-032](../architecture/adr/032-host-wide-heavy-gate-admission.md) owns the queue. The
-  id closes.
 
 The old rules also named the phases `module-end` and `notice-last` of `make mod`. They no
 longer exist: `publication` and `docstring-form` name what replaces them.
@@ -247,38 +240,48 @@ second key is added. An empty `goal` still means "delete the statement".
 ### Errors
 
 A failure keeps its cause and is never silent. Small, and mostly repairs that exist.
-Families: 5. Old ids: 21. Uses in the ledger: 93.
+Families: 6. Old ids: 21. Uses in the ledger: 93.
 
 #### silent-suppress
 
 - **Law:** An expected error is handled or propagated, never silenced.
 - **Old ids:** `ban-silent-suppress`, `ban-silent-except-swallow`,
   `rewrite-bare-except-to-exception`.
-- **Tool:** Ruff option `check-typed-exception`; `banned-api` `contextlib.suppress`.
+- **Tool:** Ruff option `check-typed-exception` for `pass` and `continue`; `banned-api`
+  `contextlib.suppress`; one refuse row for a body of `...`.
 - **Result:** Refuse; the author handles the failure.
 - **Near miss that must pass:** Cleanup of a resource that may be gone:
   `Path.unlink(missing_ok=True)` states it.
 
 #### failure-sentinel
 
-- **Law:** In a function that returns `r`, a failure is returned as a failure.
+- **Law:** A failure never becomes a sentinel value, in any function.
 - **Old ids:** `ban-silent-failure-sentinel`, `fix-except-sentinel-return`,
   `fix-result-guard-sentinel-return`, `ban-validation-error-catch`.
 - **Tool:** One row with variants, in `contract-normalization`.
 - **Result:** Repair when the function returns `r[T]` and the exception has a name;
-  refuse the rest.
-- **Near miss that must pass:** A `has_*`, `is_*` or `should_*` predicate, and a narrow
-  `except` that answers "not allowed".
+  refuse every other site.
+- **Near miss that must pass:** A `has_*`, `is_*` or `should_*` predicate; a narrow
+  `except` that answers "not allowed"; a `collect_*` or `*_findings` function that
+  records the failure; a `skip(...)` call; generated `_pb2` modules.
 
 #### cause-kept
 
 - **Law:** A failure built from an exception keeps the exception.
 - **Old ids:** `caught-exception-string-failure`, `fstring-fail-missing-exception`,
   `fstring-fail-missing-exception-review`,
-  `fstring-fail-missing-exception-positional-review`, `pure-propagation-ladder`.
-- **Tool:** Variants of the row `result-failure-rebind`.
+  `fstring-fail-missing-exception-positional-review`.
+- **Tool:** One row with variants, beside `result-failure-rebind`.
 - **Result:** Repair by adding `exception=`; refuse positional metadata.
 - **Near miss that must pass:** A text for the user that goes beside `exception=`.
+
+#### failure-forwarded
+
+- **Law:** A failure that is only forwarded is rebound with `from_failure`.
+- **Old ids:** `pure-propagation-ladder`.
+- **Tool:** Variant of the row `result-failure-rebind`.
+- **Result:** Repair.
+- **Near miss that must pass:** A failure that receives more context on the way.
 
 #### railway-composition
 
@@ -303,7 +306,7 @@ Families: 5. Old ids: 21. Uses in the ledger: 93.
 
 ### Constants
 
-A value and a set of types have one owner. Families: 4. Old ids: 10. Uses in the ledger:
+A value and a set of types have one owner. Families: 6. Old ids: 10. Uses in the ledger:
 444.
 
 #### class-constant
@@ -328,14 +331,31 @@ A value and a set of types have one owner. Families: 4. Old ids: 10. Uses in the
 
 #### config-owned-value
 
-- **Law:** A pin, path, URL, mode or registry is read from its configuration.
-- **Old ids:** `ban-hardcoded-config`, `ban-octal-mode-literal`,
-  `ban-ssot-registry-literal`, `ban-hardcoded-dunder-version`.
+- **Law:** A pin, path, URL or registry is read from its configuration.
+- **Old ids:** `ban-hardcoded-config`, `ban-ssot-registry-literal`.
 - **Tool:** Refuse row by the native identity of the receiver;
   `codemod/ambiguous_literals.py` already lists candidates.
-- **Result:** Refuse: the same digits can mean another thing.
-- **Near miss that must pass:** The module that owns the value, and `__version__.py`,
-  which the generator writes.
+- **Result:** Refuse: the same text can mean another thing.
+- **Near miss that must pass:** The constants family, `_config`, `_settings`, the
+  `config/` tree, templates, and a positional literal.
+
+#### file-mode
+
+- **Law:** A file mode is read from the configuration of `flext-infra`.
+- **Old ids:** `ban-octal-mode-literal`.
+- **Tool:** Refuse row with the scope of `flext-infra`.
+- **Result:** Refuse.
+- **Near miss that must pass:** The constants and models families, and the bootstrap
+  module, which runs before the configuration.
+
+#### version-owner
+
+- **Law:** `__version__` is read from the metadata of the distribution.
+- **Old ids:** `ban-hardcoded-dunder-version`.
+- **Tool:** The generator, which writes `__version__.py`; one refuse row for a literal
+  elsewhere.
+- **Result:** Refuse.
+- **Near miss that must pass:** The same text inside a docstring.
 
 #### constant-name
 
@@ -365,7 +385,7 @@ the ledger: 545.
 
 ### Pydantic
 
-A model states its contract once, with native Pydantic 2 forms. Families: 10. Old ids:
+A model states its contract once, with native Pydantic 2 forms. Families: 14. Old ids:
 
 43. Uses in the ledger: 698.
 
@@ -381,8 +401,10 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
 - **Tool:** Phase `facade-base`, fed by one table of values: preset and the keywords it
   declares.
 - **Result:** Repair when the keywords equal a preset; refuse any other set.
-- **Near miss that must pass:** A `*Mixin`, the module of `flext-core` that declares the
-  presets, and settings.
+- **Near miss that must pass:** A `*Mixin`, settings, the module of `flext-core` that
+  declares the presets, and the relaxed presets with their subclasses
+  (`ExternalContractModel`, `DynamicModel`, `Flexible*`, `FrozenDynamicModel`), whose
+  contract is to accept extra keys.
 
 #### config-form
 
@@ -400,8 +422,8 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
 
 - **Law:** A field has one form for its default, and the default is never shared.
 - **Old ids:** `rewire-subscripted-default-factory`,
-  `pydantic-mappingproxy-default-factory`, `collapse-empty-annotated`,
-  `pydantic-field-positional-default`, `pydantic-annotated-field-assignment-metadata`,
+  `pydantic-mappingproxy-default-factory`, `pydantic-field-positional-default`,
+  `pydantic-annotated-field-assignment-metadata`,
   `pydantic-annotated-field-default-assignment`,
   `pydantic-annotated-field-default-factory-assignment`,
   `pydantic-annotated-field-sole-default-assignment`,
@@ -412,8 +434,17 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
   ([reduction](#reduce-before-adding)), then without their closed scope of four
   projects.
 - **Result:** Repair.
-- **Near miss that must pass:** A mutable field on purpose, and a factory with its own
+- **Near miss that must pass:** A description or a constraint, which stays in
+  `Annotated[..., m.Field(...)]`; a mutable field on purpose; a factory with its own
   logic.
+
+#### empty-annotated
+
+- **Law:** `Annotated` always has metadata.
+- **Old ids:** `collapse-empty-annotated`.
+- **Tool:** One row in `contract-normalization`.
+- **Result:** Repair to the original type.
+- **Near miss that must pass:** An `Annotated` that still has one marker.
 
 #### one-adapter
 
@@ -428,13 +459,30 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
 #### validation-on
 
 - **Law:** No model skips validation.
-- **Old ids:** `ban-model-construct`, `ban-skip-validation`,
-  `ban-serialize-as-any-flag`, `ban-arbitrary-types-allowed`.
-- **Tool:** `banned-api` `pydantic.SkipValidation` and `pydantic.PlainValidator`; one
-  refuse row for the two calls.
-- **Result:** Refuse; the type or the port is declared.
+- **Old ids:** `ban-model-construct`, `ban-skip-validation`.
+- **Tool:** One refuse row with the three identities: `model_construct`,
+  `pydantic.SkipValidation` and `pydantic.PlainValidator`.
+- **Result:** Refuse; the constraint is declared.
 - **Near miss that must pass:** The protocol of `flext-core` that mirrors the methods of
-  Pydantic.
+  Pydantic, and the foundation types that own a validator.
+
+#### opaque-field
+
+- **Law:** A field that holds an object declares a port, not `arbitrary_types_allowed`.
+- **Old ids:** `ban-arbitrary-types-allowed`.
+- **Tool:** Refuse row on the keyword of `ConfigDict`; today only the `fresh-import`
+  gate sees part of it.
+- **Result:** Refuse; the field becomes `t.Port[p.Name]`.
+- **Near miss that must pass:** The preset of `flext-core` that owns the option.
+
+#### polymorphic-dump
+
+- **Law:** A dump of subclasses uses `polymorphic_serialization` or `SerializeAsAny` on
+  the field.
+- **Old ids:** `ban-serialize-as-any-flag`.
+- **Tool:** Refuse row on the keyword of the dump call.
+- **Result:** Refuse: the two forms have different results.
+- **Near miss that must pass:** The `SerializeAsAny[...]` annotation.
 
 #### json-boundary
 
@@ -458,12 +506,12 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
 
 #### recursion
 
-- **Law:** A type does not need itself to be complete.
-- **Old ids:** `ban-recursive-model`, `ban-deferred-self-reference`,
-  `recursive-type-alias`.
-- **Tool:** The `fresh-import` gate, which already completes each model.
-- **Result:** Refuse; PRD decision 9 covers the alias.
-- **Near miss that must pass:** `t.JsonValue`, the one finite recursive alias.
+- **Law:** A model does not name itself, or a later class, to be complete.
+- **Old ids:** `ban-recursive-model`, `ban-deferred-self-reference`.
+- **Tool:** Phase `model-fields`, with one refuse row. The `fresh-import` gate cannot
+  hold it: Pydantic completes a recursive model.
+- **Result:** Refuse; the recursive part moves to another class.
+- **Near miss that must pass:** A lambda in a class declared inside a function.
 
 #### model-fields-read
 
@@ -478,14 +526,22 @@ A model states its contract once, with native Pydantic 2 forms. Families: 10. Ol
 
 - **Law:** A type expression reaches an adapter in the form that the checker reads.
 - **Old ids:** `pydantic-adapter-typeform`, `pydantic-adapter-typeform-annotated-none`,
-  `pydantic-typeform-import`, `ban-typeform-alias-call`.
+  `recursive-type-alias`.
 - **Tool:** None: [the reason ended](#laws-whose-reason-ended).
 - **Result:** PRD decision 9.
 
+#### type-form-import
+
+- **Law:** `TypeForm` has one spelling, imported from `typing_extensions`.
+- **Old ids:** `pydantic-typeform-import`, `ban-typeform-alias-call`.
+- **Tool:** One row by the identity of the name; its `imports` key binds it. The ruling
+  of 2026-10-31 stands.
+- **Result:** Repair.
+
 ### Annotations
 
-A type position names a protocol or an alias, precise and resolvable. Families: 8. Old
-ids: 32. Uses in the ledger: 2,404.
+A type position names a protocol or an alias, precise and resolvable. Families: 9. Old
+ids: 31. Uses in the ledger: 2,404.
 
 #### model-position
 
@@ -500,8 +556,9 @@ ids: 32. Uses in the ledger: 2,404.
 - **Tool:** The annotation-member planner (`annotation_only`,
   `annotation_member_source`), with one row per position.
 - **Result:** Repair when the protocol has the generated twin; refuse the rest.
-- **Near miss that must pass:** Inside the models family, the validators and the schema
-  metadata; a protocol without a twin.
+- **Near miss that must pass:** The schema positions of a data field, `computed_field`
+  and `validate_call`. A protocol without a twin keeps `p`, and in a field it becomes
+  `t.Port[p]`. The signature of a method in the models family is not an exception.
 
 #### untyped
 
@@ -539,8 +596,8 @@ ids: 32. Uses in the ledger: 2,404.
 - **Law:** A type, protocol or data class is declared in the module of its family.
 - **Old ids:** `ban-manual-typing-alias-outside-typings`,
   `ban-manual-protocol-outside-protocols`, `ban-parallel-contract-decl`,
-  `require-protocol-inner-kind`, `protocol-namespace-part-plain`,
-  `ban-nested-payload-outside-models`, `ban-class-wrong-facade-layer`.
+  `require-protocol-inner-kind`, `ban-nested-payload-outside-models`,
+  `ban-class-wrong-facade-layer`.
 - **Tool:** Phase `declaration-relocation`.
 - **Result:** Repair with the consumers in the same change.
 - **Near miss that must pass:** A declaration nested in the class that uses it, and
@@ -551,9 +608,10 @@ ids: 32. Uses in the ledger: 2,404.
 - **Law:** A protocol that is checked at run time says so.
 - **Old ids:** `require-runtime-checkable-protocol`,
   `require-runtime-checkable-protocol-missing-import`.
-- **Tool:** None: two uses. Correct them by hand; the declaration row refuses new ones.
-- **Result:** Refuse.
-- **Near miss that must pass:** A protocol used only in annotations.
+- **Tool:** A field of the phase `declaration-relocation`, which already reads each
+  protocol.
+- **Result:** Repair: add `@runtime_checkable` and its import.
+- **Near miss that must pass:** A class that nests protocols and is not one.
 
 #### future-import
 
@@ -563,17 +621,28 @@ ids: 32. Uses in the ledger: 2,404.
 - **Result:** Ruff repairs it.
 - **Near miss that must pass:** Test data and generated modules.
 
-#### shape-probe
+#### mro-probe
 
-- **Law:** Code reads the public surface, not `__mro__` or a private name in text.
-- **Old ids:** `rewire-mro-membership-to-issubclass`, `ban-getattr-private-probe`.
-- **Tool:** Refuse row by the identity of `getattr`, `hasattr` and `setattr`.
+- **Law:** Code does not read `__mro__` or `__bases__` to decide behavior.
+- **Old ids:** `rewire-mro-membership-to-issubclass`.
+- **Tool:** Refuse row `${item} in ${owner}.__mro__`, with the other attribute as a
+  variant.
 - **Result:** Refuse: `issubclass` can see virtual subclasses.
-- **Near miss that must pass:** The code of `flext-core` that builds the MRO.
+- **Near miss that must pass:** The code of `flext-core` and of the engine that builds a
+  class.
+
+#### private-probe
+
+- **Law:** A private name is not reached through `getattr`, `hasattr` or `setattr`.
+- **Old ids:** `ban-getattr-private-probe`.
+- **Tool:** Refuse row by the identity of the three builtins, with `string_literal=` for
+  the name.
+- **Result:** Refuse.
+- **Near miss that must pass:** A name with two underscores on each side.
 
 ### Runtime
 
-One owner for each capability of the interpreter and of the system. Families: 7. Old
+One owner for each capability of the interpreter and of the system. Families: 8. Old
 ids: 19. Uses in the ledger: 194.
 
 #### capability-owner
@@ -593,20 +662,32 @@ ids: 19. Uses in the ledger: 194.
 
 - **Law:** A pool takes its size from the execution budget.
 - **Old ids:** `ban-unbounded-pool`.
-- **Tool:** `banned-api` for the two executors, after the owner moves ([wrong
-  domain](#owners-in-the-wrong-domain)).
-- **Result:** Repair to the owner.
+- **Tool:** Refuse row with all the identities (`ThreadPoolExecutor`,
+  `ProcessPoolExecutor`, `multiprocessing.Pool`, `multiprocessing.pool.ThreadPool`,
+  `os.cpu_count`, `os.process_cpu_count`) and its `implementation_owner`, after the
+  owner moves ([wrong domain](#owners-in-the-wrong-domain)).
+- **Result:** Repair to the owner for a pool with a literal size; refuse the rest.
 - **Near miss that must pass:** The owner of the budget.
 
 #### process-state
 
-- **Law:** No code changes the state of the interpreter.
-- **Old ids:** `ban-sys-path-mutation`, `ban-class-namespace-mutation`,
-  `ban-bytecode-disable`.
-- **Tool:** Pyrefly `method-assign`; one refuse row for `sys.path` and for the attribute
-  of a foreign class.
-- **Result:** Refuse; the dependency is declared.
-- **Near miss that must pass:** The tests of the import machinery itself.
+- **Law:** No code changes the import path, or the attribute of a class or module of
+  another owner.
+- **Old ids:** `ban-sys-path-mutation`, `ban-class-namespace-mutation`.
+- **Tool:** Pyrefly `method-assign` for a method; one refuse row for `sys.path` and one
+  for the other attributes.
+- **Result:** Refuse; the dependency or the attribute is declared.
+- **Near miss that must pass:** The tests of the import machinery itself, and the
+  generated initializers.
+
+#### bytecode
+
+- **Law:** Bytecode stays enabled in every process.
+- **Old ids:** `ban-bytecode-disable`.
+- **Tool:** The `banned-api` name `sys.dont_write_bytecode`, already active; one refuse
+  row for the variable as text, in an assignment, a key, `setdefault` or `putenv`.
+- **Result:** Refuse.
+- **Near miss that must pass:** The rule and the tests that name the variable.
 
 #### injected-dependency
 
@@ -630,46 +711,74 @@ ids: 19. Uses in the ledger: 194.
 - **Law:** No comment hides a finding or removes code from coverage.
 - **Old ids:** `ban-pragma-no-cover`, `ban-pragma-no-cover-mixed-comment`,
   `ban-type-ignore-comment`, `ban-type-ignore-hint`.
-- **Tool:** Pyrefly `misplaced-ignore`; `sed.yaml` for the comment, which Rope does not
-  model.
+- **Tool:** Ruff `blanket-type-ignore` and Pyrefly `unused-ignore`, already active, see
+  part of it; `sed.yaml` holds the comment, which Rope does not model.
 - **Result:** Repair when the comment is only the pragma; refuse mixed text.
 - **Near miss that must pass:** The same words inside a string.
 
 #### make-owner
 
-- **Law:** The generated Makefile owns its own locks.
+- **Law:** No code adds a lock or a serialized target to Make.
 - **Old ids:** `ban-make-serialization`.
-- **Tool:** None: the Makefile is generated. Close the id with that reason.
-- **Result:** Closed.
+- **Tool:** The host admission of
+  [ADR-032](../architecture/adr/032-host-wide-heavy-gate-admission.md) owns the queue.
+  Refuse row on the retired names, if one still exists.
+- **Result:** Refuse, or close the id with the proof that no name is left.
+- **Near miss that must pass:** The admission itself.
 
 ### Engine
 
 Only `flext-infra`. It waits for slices 6 to 8 of the PRD, which empty it first.
-Families: 2. Old ids: 6. Uses in the ledger: 148.
+Families: 5. Old ids: 6. Uses in the ledger: 148.
 
-#### one-python-reader
+#### engine-reader
 
-- **Law:** Only Rope reads and changes Python.
-- **Old ids:** `ban-engine-python-ast`, `ban-manual-ast-walk-beside-library`,
-  `ban-engine-regex-code-rewrite`.
-- **Tool:** `banned-api` `ast` and `libcst`, after slices 6 to 8 of the PRD.
+- **Law:** In the engine, only Rope reads and changes Python.
+- **Old ids:** `ban-engine-python-ast`, `ban-engine-regex-code-rewrite`.
+- **Tool:** Refuse row with the scope of `flext-infra`, after slices 6 to 8 of the PRD.
 - **Result:** Refuse.
-- **Near miss that must pass:** A project that is not a codemod engine and reads a
-  literal.
+- **Near miss that must pass:** `_utilities/_rope/`, and a regular expression over text
+  that is not Python.
 
-#### one-owner-per-path
+#### library-reader
 
-- **Law:** A cache, a scope and a test artifact have one owner.
-- **Old ids:** `ban-artifact-execution`, `ban-git-ancestry-scope-walk`,
-  `ban-work-dir-outside-cache-owner`.
-- **Tool:** Refuse row by the identity of the settings attribute.
+- **Law:** Code that owns a library for a structure reads it through that library.
+- **Old ids:** `ban-manual-ast-walk-beside-library`.
+- **Tool:** Refuse row on `ast.walk`, `ast.literal_eval` and `ast.NodeVisitor`, in every
+  project.
+- **Result:** Refuse.
+- **Near miss that must pass:** A module that imports no such library.
+
+#### artifact-data
+
+- **Law:** A tree of test artifacts holds data and never runs.
+- **Old ids:** `ban-artifact-execution`.
+- **Tool:** The loader row of step 4 of the [import-law
+  plan](2026-12-25-import-law-codemod.md), with the artifact roots as a value.
 - **Result:** Refuse; two uses are corrected by hand.
-- **Near miss that must pass:** The owner module.
+- **Near miss that must pass:** Reading or copying the artifact.
+
+#### git-scope-owner
+
+- **Law:** The root of a repository comes from the Git owner.
+- **Old ids:** `ban-git-ancestry-scope-walk`.
+- **Tool:** Refuse row `${path} / ${name}` with `string_literal=` for `.git`.
+- **Result:** Refuse.
+- **Near miss that must pass:** The Git owner itself.
+
+#### work-dir-owner
+
+- **Law:** A derived result is stored only by the derivation cache.
+- **Old ids:** `ban-work-dir-outside-cache-owner`.
+- **Tool:** Refuse row by the identity of `settings.work_dir`, with its
+  `implementation_owner`.
+- **Result:** Refuse.
+- **Near miss that must pass:** The cache itself.
 
 ### Modules
 
-One class per module, published at its end. Families: 5. Old ids: 18. Uses in the
-ledger: 6,917.
+One class per module, published at its end. Families: 5. Old ids: 17. Uses in the
+ledger: 6,907.
 
 #### publication
 
@@ -714,8 +823,7 @@ ledger: 6,917.
 #### domain-verb
 
 - **Law:** A method is named for its action, and forwards nothing without reason.
-- **Old ids:** `ban-accessor-method-name`, `ban-pass-through-wrapper`,
-  `concrete-mixin-runtime-ellipsis`.
+- **Old ids:** `ban-accessor-method-name`, `ban-pass-through-wrapper`.
 - **Tool:** `callback:accessor-rename` and `callback:census-inline`.
 - **Result:** Repair for the names in the migration table; refuse the rest.
 - **Near miss that must pass:** The method of an external contract, and a wrapper that
@@ -723,8 +831,8 @@ ledger: 6,917.
 
 ### Facades
 
-The largest. It waits for the generated facades of ADR-018. Families: 7. Old ids: 29.
-Uses in the ledger: 18,601.
+The largest. It waits for the generated facades of ADR-018. Families: 9. Old ids: 31.
+Uses in the ledger: 18,611.
 
 #### letter-once
 
@@ -781,15 +889,33 @@ Uses in the ledger: 18,601.
 - **Near miss that must pass:** A real entity that contains another, and an inherited
   namespace.
 
+#### plain-namespace
+
+- **Law:** The class of a family is a plain namespace: neither a model nor a protocol.
+- **Old ids:** `ban-model-facade-family-root`, `protocol-namespace-part-plain`.
+- **Tool:** Phase `facade-base`.
+- **Result:** Repair by removing the base and, for a protocol, its decorator; refuse
+  when a consumer uses the namespace as a type.
+- **Near miss that must pass:** The models and protocols nested inside it.
+
 #### data-only-family
 
 - **Law:** A declaration family has data; `api.py` only composes.
-- **Old ids:** `ban-model-facade-family-root`, `ban-behavior-in-declaration-layer`,
-  `ban-api-local-methods`.
+- **Old ids:** `ban-behavior-in-declaration-layer`, `ban-api-local-methods`.
 - **Tool:** Phase `declaration-relocation`.
 - **Result:** Repair when no consumer reads the method through the old owner; refuse the
   rest.
-- **Near miss that must pass:** Validators, serializers and computed fields of Pydantic.
+- **Near miss that must pass:** Validators, serializers and computed fields of Pydantic,
+  and a module named `api.py` below the root of the package.
+
+#### mixin-implementation
+
+- **Law:** A concrete mixin has behavior, not an empty declaration of it.
+- **Old ids:** `concrete-mixin-runtime-ellipsis`.
+- **Tool:** `callback:facade-components`, which reads each class; Ruff
+  `unnecessary-placeholder` sees part of it.
+- **Result:** Refuse; the real owner is composed.
+- **Near miss that must pass:** A `Protocol`, an abstract method and an overload.
 
 #### package-layers
 
@@ -802,11 +928,13 @@ Uses in the ledger: 18,601.
 
 ## Held in part by the other plans
 
-- Import-law plan: `ban-concrete-flext-cli-import`, `ban-import-module-cycle-escape`,
+Each plan has a step that closes the missing forms of its ids.
+
+- Import-law plan, step 3: `ban-concrete-flext-cli-import`, `ban-import-module-cycle-escape`,
   `ban-infra-runtime-flext-tests-import`, `ban-local-import-alias`,
   `ban-long-facade-name-import`, `ban-test-import-outside-test-namespace`,
   `ban-test-namespace-alias`.
-- Test-law plan: `ban-loose-test-function`, `ban-pytest-hook-outside-conftest`,
+- Test-law plan, task 9: `ban-loose-test-function`, `ban-pytest-hook-outside-conftest`,
   `ban-test-doubles`, `ban-test-private-access`, `ban-test-tautology`,
   `tests-fixture-method-missing-staticmethod`.
 
@@ -825,17 +953,24 @@ Most likely to hurt a project, in this order:
 
 ## Progress
 
-| Work           | Families | State       | Pull request | Evidence |
-| -------------- | -------: | ----------- | ------------ | -------- |
-| Native options |        - | Not started |              |          |
-| Reduction      |        - | Not started |              |          |
-| Owners         |        - | Not started |              |          |
-| Errors         |        5 | Not started |              |          |
-| Constants      |        4 | Not started |              |          |
-| Descriptions   |        1 | Not started |              |          |
-| Pydantic       |       10 | Not started |              |          |
-| Annotations    |        8 | Not started |              |          |
-| Runtime        |        7 | Not started |              |          |
-| Engine         |        2 | Not started |              |          |
-| Modules        |        5 | Not started |              |          |
-| Facades        |        7 | Not started |              |          |
+The lines are those of [the order of the program](#order-of-the-program). The test-law and
+the import-law plans keep the detail of their own lines.
+
+| Line | Work                       | Laws | State                           | Pull request | Evidence |
+| ---: | -------------------------- | ---: | ------------------------------- | ------------ | -------- |
+|    1 | Foundation, test-law plan  |    - | Not started                     |              |          |
+|    2 | Native options             |    - | Waits for PRD decisions 7 and 8 |              |          |
+|    3 | Reduction                  |    - | Not started                     |              |          |
+|    4 | Owners in the wrong domain |    - | Not started                     |              |          |
+|    5 | Tests, test-law plan       |    - | Not started                     |              |          |
+|    6 | Imports, import-law plan   |    - | Not started                     |              |          |
+|    7 | Batch *Errors*             |    6 | Not started                     |              |          |
+|    7 | Batch *Constants*          |    6 | Not started                     |              |          |
+|    7 | Batch *Descriptions*       |    1 | Not started                     |              |          |
+|    8 | Batch *Pydantic*           |   14 | Not started                     |              |          |
+|    8 | Batch *Annotations*        |    9 | Not started                     |              |          |
+|    8 | Batch *Runtime*            |    8 | Not started                     |              |          |
+|    9 | Batch *Engine*             |    5 | Not started                     |              |          |
+|   10 | Batch *Modules*            |    5 | Not started                     |              |          |
+|   11 | Batch *Facades*            |    9 | Not started                     |              |          |
+|   12 | Consumers                  |    - | Not started                     |              |          |

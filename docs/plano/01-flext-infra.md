@@ -152,8 +152,8 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   then the reduction, before any new rule.
 - Every other retired law by codemod (P0, operator order 2026-12-25): the
   [plan of the retired laws](../plans/2026-12-25-retired-law-batches.md) has the order of
-  the whole program, one goal prompt for any agent with Git access, and 49 laws that take
-  184 old ids. Eight unused Pyrefly diagnostics and two Ruff options hold lost laws with
+  the whole program, one goal prompt for any agent with Git access, and 63 laws that take
+  184 old ids. Two unused Pyrefly diagnostics and two Ruff options hold lost laws with
   no code. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, 3 or 4 of
   the order, and PRD decisions 7 to 11.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`

@@ -301,23 +301,26 @@ slice 4.
 6. `protocols_bootstrap.py` parses with `ast` because it runs before the package can be
    imported. Either it runs after the locked environment exists and uses Rope, or it is
    deleted with the state it repairs. The order of 2026-12-24 leaves no third option.
-7. Add eight diagnostics to `pyrefly.errors` in
-   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: absent. New value, all
-   as `error`: `explicit-any`, `method-assign`, `misplaced-ignore`, `protected-access`,
-   `invalid-cast`, `incompatible-comparison`, `non-exhaustive-match` and
-   `unreachable-except-clause`. Reason: they hold lost laws with no code, and the members
-   have [seven findings](../../plans/2026-12-25-retired-law-batches.md#native-options-first)
-   in all. Default until the answer: no key changes.
+7. Add diagnostics to `pyrefly.errors` in
+   `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: absent. New value, as
+   `error`: `explicit-any` and `method-assign`, because they hold lost laws with no code
+   and the members have
+   [seven findings](../../plans/2026-12-25-retired-law-batches.md#native-options-first).
+   Apart from them, as new checks that no old rule had and with no finding in the members:
+   `protected-access`, `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match`
+   and `unreachable-except-clause`. Default until the answer: no key changes.
 8. Set two options of Ruff rules that are already active, in the same file. Keys:
    `ruff.lint.flake8-bandit.check-typed-exception` and `ruff.lint.isort.required-imports`.
    Old value: absent. New value: `true`, and `from __future__ import annotations`. Reason:
-   they hold `ban-silent-except-swallow` and `require-future-annotations` in every form.
-   Default until the answer: no option changes.
-9. Retire the four `TypeForm` rules and, after a measure, `recursive-type-alias`. They
-   answered to Pyright and Mypy, which are retired; Pyrefly infers the same type without
-   the conversion. It changes the ruling of 2026-10-31 in
-   [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md).
-   Default until the answer: the conversion stays, and nobody adds a rule for it.
+   the first reports every `except` whose body is `pass` or `continue`, which is most of
+   `ban-silent-except-swallow`, and the second holds `require-future-annotations`. Default
+   until the answer: no option changes.
+9. Retire `pydantic-adapter-typeform`, `pydantic-adapter-typeform-annotated-none` and,
+   after a measure, `recursive-type-alias`. They answered to Pyright and Mypy, which are
+   retired; Pyrefly infers the same type without the conversion. The ruling of 2026-10-31
+   in [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
+   on where `TypeForm` is imported from does not change. Default until the answer: the
+   conversion stays, and nobody adds a rule for it.
 10. Choose the law of `typing.cast`. `ban-type-cast` forbids it everywhere, and
     `ban-cast-outside-core` admits it in `flext-core`, which has 24 of the 75 uses.
     Default until the answer: the law without exception, repaired from the outermost
