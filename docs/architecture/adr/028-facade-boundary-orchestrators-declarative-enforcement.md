@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-23.3; supersedes 2026-12-23.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; supersedes 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -1421,10 +1421,17 @@ rule, skill, plan, bead and prompt. Decisions 8, 10, 13, 17 and 18 apply it.
     calculations drift apart, and one ends up accepting what the other refuses. A
     rule that only detects is incomplete: its repair is written at its owner in the
     same change.
- 5. **A missing repair never permits the form.** A site the codemod cannot prove
-    safe to rewrite keeps its source, is reported with file, line and reason, does
-    not stop the repair of the others, and stays a violation. The rule is then
-    completed at its owner.
+ 5. **A missing repair never permits the form.** A site the codemod cannot prove safe to
+    rewrite keeps its source, is reported with file, line and reason, does not stop the
+    repair of the others, and stays a violation. The rule is then completed at its
+    owner. The codemod also writes the violation in the code, as one comment line above
+    the statement with the rule id and the reason, and removes it when the violation
+    ends (operator, 2026-12-25: "o que não possível automatizar em escala que vire
+    warning e gravação de warning no código para indicar violação e ser corrigido
+    manualmente"). The mark silences nothing and permits nothing. It lives in the
+    working branch only: lint, check and tests of a tip have zero errors and zero
+    warnings before and after a correction in mass (operator, 2026-12-25), so each mark
+    is corrected before the merge.
  6. **Every violation aborts the commit.** The gate of each law runs at the commit
     stage, in every project. A repaired tree is committed in a new run
     ([Decision 8](#decision-8)). No push stage, CI run or later review replaces it.
@@ -1460,11 +1467,28 @@ kept only the package map with its cache.
 on 2026-12-22, made with the rule still in draft, counted 5,915 imports outside the
 canonical form in 32 projects.
 
-*Decided, not yet active.* The rule that judges the import form and its commit-stage
-gate are being built in `flext-c8mf3`; [Decision 8 item 1](#decision-8) records which
-gates already run at the commit stage. This decision binds now. Until each law has
-its rule, its repair and its gate at the commit stage, items 4 to 7 remain an
-obligation, not a delivered protection.
+*Order of 2026-12-25.* The operator listed the laws that the codemod must apply whole:
+imports only through the lazy `__init__`; no lazy or deferred import outside it and
+`flext_core/lazy.py`; composition between the libraries by MRO, without workarounds;
+code only in `config`, `settings`, the five letters, `base.py`, `adapters/`,
+`services/`, `api.py` and `cli.py`; PEP names, `_domain/part.py` behind a facade and no
+repeated word; the mark of item 5; and the same in `tests/`, `scripts/`, `examples/` and
+every directory with Python. The rules live in `config/`, run in one Rope callback cycle
+and are grouped in one call for the tests. A false positive, a false negative or a
+repair that breaks code is a grave defect. The retired ast-grep catalog is read from the
+Git history to derive fewer and more general rules, and the corrections also reach every
+project that uses FLEXT, which pulls them with its own verbs
+([ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)). The
+[import-law PRD](../../prd/infra/import-law-codemod.md) states the requirements, the
+near misses of each law and the conflicts that wait for the operator; the admitted forms
+of the accepted ADRs stay until an order names them.
+
+*State on 2026-12-25.* `ban-noncanonical-import` judges the import form and only warns
+until every project is converted. It is not yet item 4: it walks the syntax tree beside
+the phase that repairs, and the PRD measured 23 wrong verdicts in 25 probes.
+[Decision 8 item 1](#decision-8) records which gates run at the commit stage. Until each
+law has its rule, its repair and its gate there, items 4 to 7 remain an obligation, not
+a delivered protection.
 
 **Application to tests (operator, 2026-12-25).** Spelling corrected: "é necessário
 remover todos os falsos positivos e falsos negativos, isso nunca pode acontecer, por ser
@@ -1575,8 +1599,10 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
 - **Facade boundary** (this ADR, Decision 1; any runtime import outside the allowed
   roots in a non-facade module): `ban-service-coupling`
   (`_utilities/_codemod/import_law_rules.py`) judges the services and tests of a project
-  whose `config/tooling.yaml` declares `import_law`. No detector was found for the other
-  modules; `flext-c8mf3` tracks the import-form rule and its gate.
+  whose `config/tooling.yaml` declares `import_law`. In the other modules
+  `ban-noncanonical-import` (`_utilities/_codemod/import_form_rules.py`) reports a
+  third-party library as a warning. It also reports a `flext_*` package that is not
+  installed ([PRD](../../prd/infra/import-law-codemod.md#current-state-measured)).
 - **Library types** (Decision 2; an external library's types referenced inline outside
   `_typings`/`_protocols`, `u` included): no detector found.
 - **Declaration placement** (Decisions 3–4): part of the law. The `facade-components`
@@ -1648,7 +1674,10 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
   Three forms pass both, measured by running them on 2026-12-24:
   - a plain `import package._module` statement; a runtime read through it, such as
     `package._module.Name`, is reported by `SLF001`;
-  - a dynamic `import_module("package._module")`;
+  - a dynamic `import_module("package._module")`; since 2026-12-25
+    `ban-noncanonical-import` warns about five loaders by name, and the
+    [PRD](../../prd/infra/import-law-codemod.md#current-state-measured) lists the forms
+    that still pass;
   - a private name read only in annotations, which `PLC2701` ignores, when Rope cannot
     resolve the imported name, which the phase leaves as it is.
 

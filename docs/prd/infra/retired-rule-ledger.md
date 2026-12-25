@@ -47,9 +47,12 @@ one law: the `rewire-test-*` ids, for example, are repairs of `ban-test-assert`.
 
 Limits. The examples did not run through the phases of `make mod`, so a phase may hold a
 rule listed as lost. Some retired rules read names that the generator filled in; their
-count of uses is an upper bound. `ban-noncanonical-import` is a warning until the codemod
-has converted every project (operator, 2026-12-25), so what it holds does not abort a
-commit yet.
+count of uses is an upper bound. `ban-noncanonical-import` is a warning until the
+codemod has converted every project (operator, 2026-12-25), so what it holds does not
+abort a commit yet. "Held" means that the old examples are reported, not that no other
+form escapes: `ban-dynamic-import` reports its three examples and misses a loader read
+through another name, `getattr`, `exec`, `runpy` or `sys.modules`
+([probes](import-law-codemod.md#current-state-measured)).
 
 ## What the banned-api key receives
 

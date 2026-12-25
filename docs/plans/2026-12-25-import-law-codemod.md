@@ -1,0 +1,381 @@
+# Import, place and composition codemod: plan and goal prompt
+
+- **Requirements and evidence:** [PRD](../prd/infra/import-law-codemod.md)
+- **Law:**
+  [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+- **State on 2026-12-25:** researched and planned; no step has started
+
+<!-- TOC START -->
+
+- [Goal prompt](#goal-prompt)
+- [Shortest path](#shortest-path)
+- [Stay aligned with the other sessions](#stay-aligned-with-the-other-sessions)
+- [How to run a step](#how-to-run-a-step)
+- [Steps](#steps)
+- [Rule groups](#rule-groups)
+- [Case matrix](#case-matrix)
+- [Stop conditions](#stop-conditions)
+- [Progress](#progress)
+
+<!-- TOC END -->
+
+## Goal prompt
+
+Copy the block below to any agent that can read and push to the `flext-sh` repositories.
+It needs no other context.
+
+```text
+GOAL
+Make the flext-infra codemod find, repair or mark every import, module place, module
+name and composition that the FLEXT laws forbid, with no false result on the authored
+cases and with less code than before. Then carry the corrections to every FLEXT library
+and to every project that uses FLEXT. Lint, check and tests have zero errors and zero
+warnings in each repository before the change and after it.
+
+READ FIRST, on the current tip
+1. flext-sh/flext, branch 0.12.0-dev: AGENTS.md, then
+   docs/plans/2026-12-25-import-law-codemod.md (this plan) and
+   docs/prd/infra/import-law-codemod.md (requirements, evidence, principles, decisions).
+2. flext-sh/flext: ADR-028 Decisions 10, 17, 18 and 21; ADR-018 "Dynamic resolution on
+   use restored" and "Structure of every facade letter"; ADR-014 section 1; ADR-024;
+   docs/guides/codemod-rules.md; docs/prd/infra/retired-rule-ledger.md; and the sibling
+   plan docs/plans/2026-12-25-test-law-codemod.md, which owns the engine tasks 1 to 4.
+3. flext-sh/flext-infra: AGENTS.md and src/flext_infra/config/rules/rope/README.md.
+4. For step 10: datacosmos-br/agents, docs/prd/plataforma/codemod-nos-consumidores.md
+   (the projects, their order and the sequence in each one), and the AGENTS.md of the
+   project you are in.
+
+DO
+- Open the Progress table of the plan. Take the first step that is not merged. Do only
+  that step, then the next, in order.
+- Before the step, read the tips again and confirm that its facts still hold. If another
+  open pull request edits the same owner, build on it or wait for it; never duplicate it.
+- Record the zero state first: run make setup, make check and make tests on the untouched
+  tip. If anything is red or warns, correct that cause in its own pull request first.
+- Write the failing cases first. Reduce before you add. Reuse the owner the plan names.
+- For each law, read the old rules and their cases in git (flext-infra, commit
+  db5f69f82a, src/flext_infra/config/rules/ast-grep) and carry every case over.
+- Keep each law as one row of contracts.yaml. The engine computes facts; it holds no law.
+- Use Rope for every read and edit of Python. Write no new call to ast or libcst.
+- Respect the table "Principles that bind every step" of the PRD.
+- Prove the step at its exit, in the real tree: make setup, make check, make tests, with
+  zero errors, zero warnings and no test lost.
+- Open the pull request to the integration branch, answer its reviews, merge it with a
+  merge commit, and update the Progress table.
+
+NEVER
+- Weaken, narrow or delete a rule, a test or a gate to pass; add noqa, type: ignore,
+  baseline, allowance, skip or fallback.
+- Edit a generated file by hand, or repair a violating source by hand when a rule can.
+- Use Rope's expand_star_imports on a package with lazy exports: it deletes the import.
+- Turn forwarding into inheritance without the proof of step 8.
+- Merge a FLEXT-LAW mark into an integration branch.
+- Rebase, force-push, reset or push directly to an integration branch.
+- Promote or deploy anything: a merge does not authorize production.
+- Report a step as done without the command, its exit code and its decisive output.
+
+DONE
+Every row of the Progress table is merged, the acceptance criteria of the PRD pass on the
+merged tips of the FLEXT repositories and of the listed projects, and the ledger of retired
+rules lost no law. If you stop earlier, say which step is open, what failed and the exact
+next command.
+```
+
+## Shortest path
+
+The work is short when it reuses what exists. Nothing below needs a new engine.
+
+| Need                        | Already exists                                                                             | What is left                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Verdict and repair of forms | `import-normalization` repairs six forms                                                   | Return the verdict of what it does not repair |
+| Admitted subfacades         | `u.Infra.subfacade_modules`                                                                | Call it in the verdict                        |
+| Names and moves             | `callback:domain-modules`                                                                  | Run it in `make mod` and in the gate          |
+| Forwarding classes          | `facade-components`, `facade-surface-composition`                                          | A row for the form, and its proof             |
+| Row syntax                  | `contracts.yaml` with `name=`, `variants` and `scope`                                      | The `group` field, from the test-law plan     |
+| Cases of the old laws       | 362 test files of the retired catalog, in Git                                              | Carry them over as data                       |
+| Publication                 | The staged candidate and its fixed point                                                   | Nothing                                       |
+| Propagation                 | `make upg`, `make mod` and `make check` in every project, generated by the same template   | Nothing                                       |
+
+Steps 2 and 3 correct most of the false results, so they come first. Steps 4, 6 and 7
+can run in parallel after step 3, because they touch different owners: loaders, domain
+layout and places. Step 9 can run several repositories at once when none depends on
+another.
+
+## Stay aligned with the other sessions
+
+Several sessions work on the same owners at the same time. Alignment is part of each
+step.
+
+1. Before the step, and again before its merge, fetch the tips and list the open pull
+   requests of `flext-sh/flext`, `flext-sh/flext-infra` and `datacosmos-br/agents`.
+2. When one of them changes a fact of this plan, correct the PRD, the plan or the rule
+   in the same pull request. The code on the tip wins over this text.
+3. Merge small and often. A branch that waits a day merges the tip again before review.
+4. Update the page of FLEXT adoption in Notion after each merge, with the pull request
+   and the revision. It points to the documents here and copies none of them.
+5. On 2026-12-25 [flext-infra #3568](https://github.com/flext-sh/flext-infra/pull/3568)
+   changes the owner of step 3: a reader of another project enters only through the
+   root, and the refusal names the owner, the name and the publication forms. Start step
+   3 on it.
+6. Move code that is in the wrong place to the owner that the architecture names, and
+   reuse that owner. Do not leave a second version behind.
+
+## How to run a step
+
+1. Create one worktree and one branch from the tip of `0.12.0-dev`.
+2. Run `make setup`. The verbs need the locked Mise tools; without them the preflight
+   refuses, as it did in the research of this plan.
+3. Record the zero state: `make check` and `make tests` on the untouched tip, with the
+   counts of errors, warnings and tests. A red tip is corrected first, in its own pull
+   request.
+4. Add the cases of the step. Run them with `make tests TESTS=<path>` and see them fail
+   for the reason you expect.
+5. Change the owner. Remove what the change makes unused in the same commit.
+6. Run the cases, then the new rule on a disposable copy of a pilot, then `make check`
+   and `make tests`. Compare the counts with item 3: zero errors, zero warnings, no test
+   lost.
+7. Merge the tip with `git merge --no-ff`, repeat item 6, open the pull request and
+   merge it.
+
+The pilots are `flext-ldif`, which has the most forms, `flext-ldap`, which has
+`adapters/`, and `flext-target-ldif`, which is at the edge of the hierarchy and has
+three findings.
+
+## Steps
+
+The engine work is not repeated here. Tasks 1 to 4 of the
+[test-law plan](2026-12-25-test-law-codemod.md) deliver what every group needs: an owner
+without code and a pattern that cannot match fail when they load, a refused site does
+not stop the others, and `make mod RULES=group:<name>` runs one group in one call. Steps
+1 and 2 can run beside them. Step 3 and the following ones start after task 4 is merged.
+If nobody is doing those tasks, do them first, from that plan.
+
+### Step 1. Cases and decisions
+
+- **Do:** turn the 25 probes of the PRD and the [case matrix](#case-matrix) into
+  authored cases in `tests/unit/codemod/test_import_forms.py`, extending its table. Read
+  the answers to the open decisions; without an answer, use the default.
+- **Exit:** the forbidden forms fail as missed and the admitted forms fail as reported,
+  one assertion each. This step has no pull request of its own, because the tip must
+  stay green: each case lands with the step that corrects it. Mark the row as "Ready"
+  and name the branch that holds the cases.
+
+### Step 2. Reduction without loss
+
+- **Do:** apply the table
+  [Code to reduce first](../prd/infra/import-law-codemod.md#code-to-reduce-first), one
+  item per pull request, except its last row, which is step 3. For each item, name the
+  law it sustains in the [ledger](../prd/infra/retired-rule-ledger.md) before deleting
+  it.
+- **Do not:** join two functions only because their text is equal. State the one
+  responsibility they share, or leave them.
+- **Exit:** fewer lines in `src`; the same tests pass; `git grep` finds no reader of the
+  removed name.
+
+### Step 3. One verdict for the import form
+
+- **Owner:** `_utilities/_import_law/normalization.py`, behind `u.Infra`.
+- **Do:** let the phase return a verdict for each site it reads: admitted, repaired, or
+  refused with the reason. `codemod_import_form_issues` becomes a view of that result,
+  and the walker in `_codemod/import_form_rules.py` leaves.
+- **Do:** take the FLEXT packages from the workspace and the lock (R-06). A FLEXT
+  package whose source cannot be read is refused, with that reason.
+- **Do:** admit the method import of a generated subfacade through
+  `u.Infra.subfacade_modules`, the fact that Ruff's projection already uses.
+- **Do:** expand a star import from the published map, keeping only the names in use.
+- **Exit:** AC-01 for the import forms, AC-02 and AC-03. The 708 admitted sites leave
+  the report of the 31 repositories, and no forbidden case leaves it.
+
+### Step 4. Loaders and stand-ins as one row
+
+- **Do:** replace `MODULE_LOADERS` and `LAZY_REMOVED_NAMES` by the row
+  `ban-dynamic-import`, whose values are identities (`name=importlib.import_module`).
+  Search each name once with the native occurrence finder. Add the textual forms
+  (`exec`, `getattr` with the name as text, `sys.modules`, the swap of `__class__`,
+  `__getattr__ = ...`) as `variants`.
+- **Repair:** a loader with a literal `"package.module"` followed by one attribute
+  becomes the static import, when the package publishes the name. Any other is marked.
+- **Exit:** the loader cases pass, and the receipt shows one project and one search per
+  name. Record the time of the group; the target is under 20 s on `flext-infra`.
+
+### Step 5. The mark in the code
+
+The mark is the work list of a branch. It shows a person what to correct and never
+reaches an integration tip, because the tips have zero warnings.
+
+- **Do:** write `# FLEXT-LAW <rule-id>: <reason>` above each site that ends as refused,
+  in the same staged candidate as the repairs. Remove the mark when its finding ends,
+  and correct it when the reason changes.
+- **Cases:** a marked statement inside the import block after Ruff sorts it; two marks
+  on one statement; a mark whose finding ended; a mark typed by hand without a finding,
+  which is removed; a generated file, which gets no mark; a mark that does not silence
+  the finding.
+- **Do:** let the codemod gate refuse a mark in the commit that would enter a tip, so
+  that a forgotten one stops the merge.
+- **Exit:** AC-08, AC-09 and AC-13.
+
+### Step 6. Names
+
+- **Do:** put `callback:domain-modules` in the owners of a `make mod` without `RULES`
+  and in the `codemod` gate, and let one refused domain keep its source without stopping
+  the others (ADR-014 records both as defects, bead `flext-g5ex4`).
+- **Do:** report numbered modules and modules named only for a role (`helpers`, `utils`,
+  `common`, `misc`) as values of one row. They are marked: a person chooses the name.
+- **Repair:** Rope `Rename` and `MoveModule`; the initializers join the same candidate.
+- **Exit:** the 102 modules that repeat their directory are repaired or marked, and
+  AC-07 holds on the pilots.
+
+### Step 7. Places
+
+- **Do:** add the row `ban-module-place`. Its values are the places of law 4 and their
+  near misses. Add `adapters` to `import-layer-order`, between `base` and `services`,
+  after the operator authorizes that key under the
+  [lint-rule freeze](../standards/workspace-contract.md) if it applies.
+- **Do not:** move a module. The new owner is a decision of its project.
+- **Exit:** each of the 455 modules is admitted by a value or reported, and the cases of
+  `result.py`, `protos/`, `adapters/`, `conftest.py` and a package outside `src/` pass.
+
+### Step 8. Composition by MRO
+
+- **Do:** report a class whose public methods only call the same method of one owned
+  FLEXT object built in its own `__init__` without arguments.
+- **Repair:** only through the existing `facade-components` phase, and only when all of
+  this is proven: the object keeps no state of its own, it is not received from outside,
+  no override differs, the base order is valid, and no public name collides. Otherwise
+  mark.
+- **Exit:** the port case, the case with state and the case chosen at run time stay as
+  they are, and the pilots behave the same through their public API.
+
+### Step 9. Every FLEXT repository
+
+- **Order:** from the outermost connector to `flext-core`, as Decision 21 item 8
+  requires.
+- **Do, in each repository:** prove the zero state; run `make check` so that every
+  package has its lazy initializer; run `make mod`; correct by hand only the marked
+  sites; run `make mod` again to see no change; prove the zero state again; merge.
+- **Do first:** correct the two generators that emit the forbidden form, `conftest.py`
+  and `__version__.py`, following open decision 3.
+- **Exit:** AC-07, AC-08, AC-10, AC-12 and AC-13 in the 31 repositories, and the
+  fresh-import counts did not grow. Then publish the release that the consumers install.
+
+### Step 10. Every project that uses FLEXT
+
+FLEXT declares nothing about its consumers
+([ADR-024](../architecture/adr/024-di-config-contract-derived-defaults-minimal-overrides.md)).
+The list and the order belong to the governance repository, in the
+[codemod PRD of the consumers](https://github.com/datacosmos-br/agents/blob/dev/docs/prd/plataforma/codemod-nos-consumidores.md).
+Each project pulls the correction with its own verbs, in two pull requests:
+
+1. **Reach the revision.** Prove the zero state on the present lock. Run
+   `make upg UPG_PACKAGES=flext-infra`, then `make setup`, `make check` and
+   `make tests`. Correct what the new revision reports and merge with zero findings. A
+   project with an older generated Makefile regenerates it here.
+2. **Apply the laws.** Repeat the sequence of step 9 on the new tip and merge.
+
+- **Do not:** apply a FLEXT law to code that is not of the project, such as a vendored
+  library or a submodule with its own owner; or edit a project from the FLEXT workspace.
+- **When a project shows a wrong verdict:** stop there, add the case to `flext-infra`,
+  correct the row, publish, and start that project again. Never work around it locally.
+- **Exit:** AC-12, AC-13 and AC-14 for each project of the list. The project's own rules
+  decide any promotion to homologation or production.
+
+### Step 11. Abort the commit
+
+- **Do:** when every project is converted, turn the verdict from warning to error, as
+  the operator decided on 2026-12-25.
+- **Do:** correct the ledger, ADR-028 *Enforcement* and the codemod guide to the new
+  state, and delete this file: the finished plan has no reader.
+- **Do:** leave the other lost laws to the batches of the
+  [test-law plan](2026-12-25-test-law-codemod.md#task-10-the-other-batches), which reuse
+  the facts built here.
+- **Exit:** one forbidden form of each group makes `make check` fail at the commit
+  stage.
+
+## Rule groups
+
+One group is one selection and one run. Tests call the group once and judge all of its
+cases, instead of one engine start per case.
+
+| Group         | Rows                                                         | Facts it reads                                    |
+| ------------- | ------------------------------------------------------------ | ------------------------------------------------- |
+| `import-form` | `ban-noncanonical-import`                                    | Imports, published map, layer order, families     |
+| `import-load` | `ban-dynamic-import`                                         | Occurrences of each loader, and the textual forms |
+| `module-path` | `ban-module-place`, `ban-module-name`, and the domain layout | Module inventory                                  |
+| `composition` | `ban-forwarding-facade`, `facade-surface-composition`        | Classes, bases and constructed objects            |
+
+A row keeps the shape the catalog already has, with the `group` field of the test-law
+plan. This one shows the target and does not exist yet:
+
+```yaml
+- id: ban-dynamic-import
+  group: import-load
+  enforce: [ENFORCE-015]
+  phase: contract-normalization
+  pattern: '${loader}(${module})'
+  arguments:
+    loader:
+      - name=importlib.import_module
+      - name=importlib.util.spec_from_file_location
+      - name=runpy.run_module
+      - name=__builtins__.__import__
+```
+
+A wildcard starts an expression, so `${module}.${name}` never matches, and a module has
+no name identity, so `name=importlib` never matches either. Both were measured in the
+test-law plan: write the member, not the module.
+
+## Case matrix
+
+Each row needs a forbidden case and its nearest admitted case, in `src`, `tests`,
+`scripts` and `examples`.
+
+| Subject        | Forbidden                                          | Nearest admitted                                                       |
+| -------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Package object | `import pkg` and `pkg.Name`                        | `import pathlib`                                                       |
+| Module path    | `from pkg.owner import Name`                       | `from pkg.domain import Name`, only inside the project that owns `pkg` |
+| Star           | `from pkg import *`                                | The generated initializer                                              |
+| Alias          | `from pkg import Name as Other`                    | `from pkg import u as provider_u` where both letters live              |
+| Deferred       | An import in a function, `try` or `if`             | `if TYPE_CHECKING:`; the method of a generated subfacade               |
+| Loader         | `import_module` through any alias                  | An own method with the same name                                       |
+| Shadowing      | `__import__("x")`                                  | A parameter named `__import__`                                         |
+| Stand-in       | `FlextLazyMember` from `flext_core`                | An own attribute with the same name                                    |
+| Entry          | `__getattr__` that answers for other names         | `__getattr__` that returns only `fetch_global()`                       |
+| Library        | `import yaml` in a service                         | `import yaml` in the family that owns it                               |
+| Own roots      | `import yaml` in a service                         | `from infra import x` in a project that owns `infra/`                  |
+| Lazy syntax    | `__lazy_modules__ = [...]`                         | A local variable with another name                                     |
+| Model reader   | Moving to `TYPE_CHECKING` a name a model reads     | Moving a name that only a method signature reads                       |
+| Environment    | `flext_x._private` with `flext_x` not installed    | `from flext_x import Name` with `flext_x` not installed                |
+| Place          | `src/pkg/providers/x.py`                           | `src/flext_core/result.py`                                             |
+| Name           | `_xlsx/xlsx_rules.py`, `part_01.py`                | `test_xlsx_rules.py`                                                   |
+| Composition    | A class that forwards every method to one owner    | A class that receives a port                                           |
+| Other project  | `from pkg.domain import Name` from another project | `from pkg import Name`                                                 |
+| Syntax         | Each repair above inside a module with `type X`    | `class C[T]` unchanged                                                 |
+
+## Stop conditions
+
+Stop and write the reason in the Progress table when:
+
+- a repair changes behavior and no precondition separates the good case from the bad
+  one;
+- a step needs a decision that the PRD lists as open and its default does not cover;
+- the step cannot end with fewer lines, or removes a law from the ledger;
+- a repair needs a second change that no rule or person has proved, such as a test that
+  only passed because of the old form;
+- the tip fails for a reason outside the step. Correct that cause in its own pull
+  request first, as the universal law requires.
+
+## Progress
+
+| Step | State       | Pull request | Evidence |
+| ---- | ----------- | ------------ | -------- |
+| 1    | Not started |              |          |
+| 2    | Not started |              |          |
+| 3    | Not started |              |          |
+| 4    | Not started |              |          |
+| 5    | Not started |              |          |
+| 6    | Not started |              |          |
+| 7    | Not started |              |          |
+| 8    | Not started |              |          |
+| 9    | Not started |              |          |
+| 10   | Not started |              |          |
+| 11   | Not started |              |          |
