@@ -420,7 +420,8 @@ them, and the [ledger](../prd/infra/retired-rule-ledger.md#withdrawn) lists them
   `type-form-import` holds it.
 - **Empty layers.** `require-canonical-facade-family`, `require-service-facade-layers` and
   `require-family-base-module` demanded layers that a package does not use. A layer exists
-  when the package declares something in it.
+  when the package declares something in it or composes two or more parents in it. A facade
+  that only composes is not empty: without it the letter resolves to one parent.
 
 The old rules also named the phases `module-end` and `notice-last` of `make mod`. They no
 longer exist: `publication` and `docstring-form` name what replaces them.
