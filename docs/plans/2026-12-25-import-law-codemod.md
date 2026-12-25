@@ -3,23 +3,26 @@
 - **Requirements and evidence:** [PRD](../prd/infra/import-law-codemod.md)
 - **Law:**
   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
-- **State on 2026-12-25:** researched and planned; the operator answered the three open
-  questions, and no step has started
+- **Place in the program:** lines 3, 6, 12 and 13 of the
+  [order of the program](2026-12-25-retired-law-batches.md#order-of-the-program)
+- **State on 2026-12-25:** the plan is complete and no question of it is open; no step
+  has started
 
 <!-- TOC START -->
 
 - [Goal prompt](#goal-prompt)
 - [Shortest path](#shortest-path)
 - [Stay aligned with the other sessions](#stay-aligned-with-the-other-sessions)
+- [Deliveries](#deliveries)
 - [How to run a step](#how-to-run-a-step)
 - [Steps](#steps)
-  - [Step 1. Cases and decisions](#step-1-cases-and-decisions)
+  - [Step 1. Cases](#step-1-cases)
   - [Step 2. Reduction without loss](#step-2-reduction-without-loss)
   - [Step 3. One verdict for the import form](#step-3-one-verdict-for-the-import-form)
   - [Step 4. Loaders and stand-ins as one row](#step-4-loaders-and-stand-ins-as-one-row)
   - [Step 5. The mark in the code](#step-5-the-mark-in-the-code)
   - [Step 6. Names](#step-6-names)
-  - [Step 7. Places](#step-7-places)
+    - [Step 7. Places and moves](#step-7-places-and-moves)
   - [Step 8. Composition by MRO](#step-8-composition-by-mro)
   - [Step 9. Every FLEXT repository](#step-9-every-flext-repository)
   - [Step 10. Every project that uses FLEXT](#step-10-every-project-that-uses-flext)
@@ -45,7 +48,8 @@ code than before. Then carry the corrections to every FLEXT library
 and to every project that uses FLEXT. Lint, check and tests have zero errors and zero
 warnings in each repository before the change and after it.
 
-READ FIRST, on the current tip
+READ FIRST, on the current tip (the code wins over this text: correct the text in the
+same pull request)
 1. flext-sh/flext, branch 0.12.0-dev: AGENTS.md, then
    docs/plans/2026-12-25-import-law-codemod.md (this plan) and
    docs/prd/infra/import-law-codemod.md (requirements, evidence, principles, decisions).
@@ -59,20 +63,25 @@ READ FIRST, on the current tip
    project you are in.
 
 DO
-- Open the Progress table of the plan. Take the first step that is not merged. Do only
-  that step, then the next, in order.
+- Open "Progress" of the plan. Take the first delivery that is not merged and whose
+  "Waits for" in "Deliveries" is met. Do only that one, then the next.
 - Before the step, read the tips again and confirm that its facts still hold. If another
   open pull request edits the same owner, build on it or wait for it; never duplicate it.
-- Record the zero state first: run make setup, make check and make tests on the untouched
-  tip. If anything is red or warns, correct that cause in its own pull request first.
+- Start from zero: run make setup, confirm that .git/hooks/pre-commit exists, read the
+  receipt of the tip, and run make lints. If anything is red or warns, correct that cause
+  in its own pull request first.
+- Never run make check by hand and never run a *-full verb: the commit hook runs make check
+  once. Between edits use make lints and the affected tests. Put no shell timeout around a
+  verb; each one has its own.
 - Write the failing cases first. Reduce before you add. Reuse the owner the plan names.
 - For each law, read the old rules and their cases in git (flext-infra, commit
   db5f69f82a, src/flext_infra/config/rules/ast-grep) and carry every case over.
 - Keep each law as one row of contracts.yaml. The engine computes facts; it holds no law.
 - Use Rope for every read and edit of Python. Write no new call to ast or libcst.
 - Respect the table "Principles that bind every step" of the PRD.
-- Prove the step at its exit, in the real tree: make setup, make check, make tests, with
-  zero errors, zero warnings and no test lost.
+- Prove the step at its exit, in the real tree: the changed behavior at its real entry
+  point, make lints, the affected tests through make tests, and the commit hook, with zero
+  errors, zero warnings and no test lost.
 - Open the pull request to the integration branch, answer its reviews, merge it with a
   merge commit, and update the Progress table.
 
@@ -100,16 +109,17 @@ next command.
 
 The work is short when it reuses what exists. Nothing below needs a new engine.
 
-| Need                        | Already exists                                                                           | What is left                                                        |
-| --------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Verdict and repair of forms | `import-normalization` repairs six forms                                                 | Return the verdict of what it does not repair                       |
-| Admitted subfacades         | `u.Infra.subfacade_modules`                                                              | Call it in the verdict, for the package form only                   |
-| Names and moves             | `callback:domain-modules`                                                                | Run it in `make mod` and in the gate; elect the destination by kind |
-| Forwarding classes          | `facade-components`, `facade-surface-composition`                                        | A row for the form, and its proof                                   |
-| Row syntax                  | `contracts.yaml` with `name=`, `variants` and `scope`                                    | The `group` field, from the test-law plan                           |
-| Cases of the old laws       | 362 test files of the retired catalog, in Git                                            | Carry them over as data                                             |
-| Publication                 | The staged candidate and its fixed point                                                 | Nothing                                                             |
-| Propagation                 | `make upg`, `make mod` and `make check` in every project, generated by the same template | Nothing                                                             |
+| Need                        | Already exists                                                                         | What is left                                                        |
+| --------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Verdict and repair of forms | `import-normalization` repairs six forms                                               | Return the verdict of what it does not repair                       |
+| Admitted subfacades         | `u.Infra.subfacade_modules`                                                            | Call it in the verdict, for the package form only                   |
+| Names and moves             | `callback:domain-modules`                                                              | Run it in `make mod` and in the gate; elect the destination by kind |
+| Forwarding classes          | `facade-components`, `facade-surface-composition`                                      | A row for the form, and its proof                                   |
+| Row syntax                  | `contracts.yaml` with `name=`, `variants` and `scope`                                  | The `group` field, from the test-law plan                           |
+| Cases of the old laws       | 362 test files of the retired catalog, in Git                                          | Carry them over as data                                             |
+| Gates                       | The commit hook and CI, once for each commit                                           | Nothing                                                             |
+| Publication                 | The staged candidate and its fixed point                                               | Nothing                                                             |
+| Propagation                 | `make upg`, `make gen` and `make mod` in every project, generated by the same template | Nothing                                                             |
 
 Steps 2 and 3 correct most of the false results, so they come first. Steps 4 and 6 can
 run in parallel after step 3, because they touch different owners: loaders and domain
@@ -132,24 +142,55 @@ step.
 5. On 2026-12-25 [flext-infra #3568](https://github.com/flext-sh/flext-infra/pull/3568)
    changes the owner of step 3: a reader of another project enters only through the
    root, and the refusal names the owner, the name and the publication forms. Start step
-   3 on it.
+   3 on it. [#3579](https://github.com/flext-sh/flext-infra/pull/3579) then changed the
+   same owner, `normalization.py`, and the open #3525 still edits it.
 6. Move code that is in the wrong place to the owner that the architecture names, and
    reuse that owner. Do not leave a second version behind.
+
+## Deliveries
+
+One row is one pull request, or one for each item it names. Paths are below
+`src/flext_infra/` and `tests/unit/codemod/` of `flext-infra`, read at `3125364f`.
+
+| Delivery | Changes                                                                                       | Main files                                                                                             | Cases                                                    | Waits for             |
+| -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | --------------------- |
+| 1        | The cases, in a branch that the other deliveries take from                                    | -                                                                                                      | `test_import_forms.py`                                   | -                     |
+| 2a       | Delete the second `_semantic_roots.py`                                                        | `codemod/_semantic_roots.py`                                                                           | the tests of `semantic_apply`                            | -                     |
+| 2b       | One test of the `TYPE_CHECKING` guard                                                         | `_import_law/ast.py`, `_rope/source_bases_inventory_collector.py`, `facade_components.py`              | `test_import_forms.py`                                   | -                     |
+| 2c       | One way from an export to its owner                                                           | `_codemod/import_law_rules.py`, `_import_law/_policy/publication.py`                                   | `test_import_forms.py`                                   | -                     |
+| 2d       | One owner for each pair of equal functions, when the pair has one responsibility              | `test_runner.py`, `_utilities/pytest_surface.py`, `gates/duplication.py`, `codemod/duplicate_apply.py` | the tests of each owner                                  | -                     |
+| 3        | One verdict; the 565 lines of the walker leave; subfacades and `pytest` admitted; star import | `_import_law/normalization.py`, `_codemod/import_form_rules.py`, `codemod/batch_apply.py`              | `test_import_forms.py`                                   | 1, 2b, 2c, foundation |
+| 4        | The row `ban-dynamic-import`                                                                  | `config/rules/rope/contracts.yaml`, `_constants/codegen_lazy.py`                                       | `test_rope_contracts.py`                                 | 3                     |
+| 5        | The mark                                                                                      | the publisher of the contract phase, `gates/codemod.py`                                                | new cases beside `test_semantic_publication.py`          | 3                     |
+| 6        | `callback:domain-modules` runs in `make mod` and in the gate                                  | `services/mod.py`, `config/infra.yaml`, `domain_modules.py`                                            | `test_domain_modules.py`, `test_domain_module_guards.py` | 3                     |
+| 7a       | The row `ban-module-place` and the election of the destination                                | `domain_modules.py`, `config/rules/rope/contracts.yaml`                                                | `test_domain_modules.py`                                 | 5, 6                  |
+| 7b       | Three pilots                                                                                  | `flext-target-oracle`, `flext-auth`, `flext-ldif`                                                      | the tests of each repository                             | 7a                    |
+| 7c       | The domains of `flext-infra`, one for each pull request                                       | the table of step 7                                                                                    | the tests of each domain                                 | 7b                    |
+| 8        | The row `ban-forwarding-facade`                                                               | `facade_components.py`, `config/rules/rope/contracts.yaml`                                             | new cases beside the facade tests                        | 3, 5                  |
+| 9        | The generator of `__version__.py`, then the 31 repositories, then the release                 | `templates/version_file.py.j2`                                                                         | the tests of each repository                             | 4 to 8                |
+| 10       | The projects outside, two for each                                                            | the list of the governance repository                                                                  | the tests of each project                                | 9                     |
+| 11       | The verdict aborts the commit                                                                 | `gates/codemod.py`                                                                                     | one forbidden case for each group                        | 10                    |
+
+"Foundation" is tasks 1 to 4 of the [test-law plan](2026-12-25-test-law-codemod.md).
+Deliveries 1 to 2d have no dependency, so they can start today and run beside it. After
+3, three sessions can work at the same time: 4, 5 and 6 have different owners. The rows
+4, 7a and 8 touch `contracts.yaml` in different entries: merge the tip before each one.
 
 ## How to run a step
 
 1. Create one worktree and one branch from the tip of `0.12.0-dev`.
 2. Run `make setup`. The verbs need the locked Mise tools; without them the preflight
    refuses, as it did in the research of this plan.
-3. Record the zero state: `make check` and `make tests` on the untouched tip, with the
-   counts of errors, warnings and tests. A red tip is corrected first, in its own pull
-   request.
+3. Start from zero, by the
+   [one rule that the three plans share](2026-12-25-test-law-codemod.md#zero-before-and-after).
+   Record the revision and the counts of errors, warnings and tests.
 4. Add the cases of the step. Run them with `make tests TESTS=<path>` and see them fail
    for the reason you expect.
 5. Change the owner. Remove what the change makes unused in the same commit.
-6. Run the cases, then the new rule on a disposable copy of a pilot, then `make check`
-   and `make tests`. Compare the counts with item 3: zero errors, zero warnings, no test
-   lost.
+6. Run the cases, then the new rule on a disposable copy of a pilot, then `make lints`
+   and `make tests`, which selects the affected tests. Commit: the hook runs
+   `make check` once. Compare the counts with item 3: zero errors, zero warnings, no
+   test lost.
 7. Merge the tip with `git merge --no-ff`, repeat item 6, open the pull request and
    merge it.
 
@@ -181,9 +222,11 @@ If nobody is doing those tasks, do them first, from that plan.
 
 - **Do:** apply the table
   [Code to reduce first](../prd/infra/import-law-codemod.md#code-to-reduce-first), one
-  item per pull request, except its last row, which is step 3. For each item, name the
-  law it sustains in the [ledger](../prd/infra/retired-rule-ledger.md) before deleting
-  it.
+  item per pull request, except two rows: the last one is step 3, and
+  `type_set_rules.py` leaves with the family `type-set-owner` of the
+  [plan of the retired laws](2026-12-25-retired-law-batches.md#reduce-before-adding).
+  For each item, name the law it sustains in the
+  [ledger](../prd/infra/retired-rule-ledger.md) before deleting it.
 - **Do not:** join two functions only because their text is equal. State the one
   responsibility they share, or leave them.
 - **Exit:** fewer lines in `src`; the same tests pass; `git grep` finds no reader of the
@@ -204,10 +247,10 @@ If nobody is doing those tasks, do them first, from that plan.
   `flext-tests` and the plugin that pytest opens may import it.
 - **Do:** expand a star import from the published map, keeping only the names in use.
 - **Do:** close the missing forms of the ids that the verdict holds in part, with their
-  old examples as cases: `ban-concrete-flext-cli-import`, `ban-import-module-cycle-escape`,
-  `ban-infra-runtime-flext-tests-import`, `ban-local-import-alias`,
-  `ban-long-facade-name-import`, `ban-test-import-outside-test-namespace` and
-  `ban-test-namespace-alias`.
+  old examples as cases: `ban-concrete-flext-cli-import`,
+  `ban-import-module-cycle-escape`, `ban-infra-runtime-flext-tests-import`,
+  `ban-local-import-alias`, `ban-long-facade-name-import`,
+  `ban-test-import-outside-test-namespace` and `ban-test-namespace-alias`.
 - **Exit:** AC-01 for the import forms, AC-02, AC-03, AC-18 and AC-19. The 905 admitted
   sites leave the report of the 31 repositories, and no forbidden case leaves it.
 
@@ -302,9 +345,9 @@ The operator ordered the move on 2026-12-25. The PRD has the
   candidate. No re-export, alias or empty package stays at the old place.
 - Lines do not grow. A facade that would only forward to one part is not created: the
   existing facade of the domain owns it.
-- **Exit of each move:** `make check` and `make tests` with zero errors, zero warnings
-  and the same tests; the commands and plugins of the project start; a second run
-  changes no byte; the fresh-import count of each letter did not grow; AC-16 for the
+- **Exit of each move:** the commit hook and `make tests` with zero errors, zero
+  warnings and the same tests; the commands and plugins of the project start; a second
+  run changes no byte; the fresh-import count of each letter did not grow; AC-16 for the
   domain and AC-17.
 
 **Exit of the step:** AC-16 in `flext-infra` and the pilots, and AC-17 in each move.
@@ -324,9 +367,9 @@ The operator ordered the move on 2026-12-25. The PRD has the
 
 - **Order:** from the outermost connector to `flext-core`, as Decision 21 item 8
   requires.
-- **Do, in each repository:** prove the zero state; run `make check` so that every
-  package has its lazy initializer; run `make mod`; correct by hand only the marked
-  sites; run `make mod` again to see no change; prove the zero state again; merge.
+- **Do, in each repository:** prove the zero state; run `make gen` so that every package
+  has its lazy initializer; run `make mod`; correct by hand only the marked sites; run
+  `make mod` again to see no change; prove the zero state again; merge.
 - **Do first:** correct the generator of `__version__.py`, which emits the forbidden
   form. The generated `conftest.py` is admitted and does not change.
 - **Exit:** AC-07, AC-08, AC-10, AC-12, AC-13, AC-16 and AC-17 in the 31 repositories,
@@ -342,9 +385,10 @@ The list and the order belong to the governance repository, in the
 Each project pulls the correction with its own verbs, in two pull requests:
 
 1. **Reach the revision.** Prove the zero state on the present lock. Run
-   `make upg UPG_PACKAGES=flext-infra`, then `make setup`, `make check` and
-   `make tests`. Correct what the new revision reports and merge with zero findings. A
-   project with an older generated Makefile regenerates it here.
+   `make upg UPG_PACKAGES=flext-infra`, then `make setup`, `make gen` until it writes
+   nothing, `make lints` and `make tests`; the commit hook runs the gate. Correct what
+   the new revision reports and merge with zero findings. A project with an older
+   generated Makefile regenerates it here.
 2. **Apply the laws.** Repeat the sequence of step 9 on the new tip and merge.
 
 - **Do not:** apply a FLEXT law to code that is not of the project, such as a vendored
@@ -448,18 +492,24 @@ Stop and write the reason in the Progress table when:
 
 ## Progress
 
-| Step | State       | Pull request | Evidence |
-| ---- | ----------- | ------------ | -------- |
-| 1    | Not started |              |          |
-| 2    | Not started |              |          |
-| 3    | Not started |              |          |
-| 4    | Not started |              |          |
-| 5    | Not started |              |          |
-| 6    | Not started |              |          |
-| 7a   | Not started |              |          |
-| 7b   | Not started |              |          |
-| 7c   | Not started |              |          |
-| 8    | Not started |              |          |
-| 9    | Not started |              |          |
-| 10   | Not started |              |          |
-| 11   | Not started |              |          |
+The rows are those of [Deliveries](#deliveries). A row is merged only with its evidence:
+the merge revision, the command and its decisive output.
+
+| Delivery | State       | Pull request | Evidence |
+| -------- | ----------- | ------------ | -------- |
+| 1        | Not started |              |          |
+| 2a       | Not started |              |          |
+| 2b       | Not started |              |          |
+| 2c       | Not started |              |          |
+| 2d       | Not started |              |          |
+| 3        | Not started |              |          |
+| 4        | Not started |              |          |
+| 5        | Not started |              |          |
+| 6        | Not started |              |          |
+| 7a       | Not started |              |          |
+| 7b       | Not started |              |          |
+| 7c       | Not started |              |          |
+| 8        | Not started |              |          |
+| 9        | Not started |              |          |
+| 10       | Not started |              |          |
+| 11       | Not started |              |          |
