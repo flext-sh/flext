@@ -50,11 +50,11 @@ candidate; acceptance never proves fleet stability.
 - [ADR-002: v0.13.0 Platform Baseline](002-v0-13-0-platform-baseline.md) —
   **ACCEPTED TARGET** (forward baseline `0.13.0`)
 - [ADR-003: Manifest-owned topology, root workspace, and autonomous Git libraries](003-workspace-tooling-hub-distribution.md)
-  — **CURRENT IMPLEMENTATION** (§1 superseded by ADR-024: `.gitmodules` owns composition;
+  — **ACCEPTED** (§1 superseded by ADR-024: `.gitmodules` owns composition;
   lock ownership in §3 and the verification contract superseded by ADR-030: member
   locks are kept and the workspace lock composes them)
 - [ADR-004: Generated Make and codegen SSOT owned by `flext-infra`](004-generated-make-codegen-ssot-flext-infra.md)
-  — **CURRENT IMPLEMENTATION**
+  — **ACCEPTED** (amended 2026-10-29)
 - [ADR-005: Config, settings, constants, templates, and schemas SSOT](005-config-settings-constants-templates-schemas-ssot.md)
   — **CURRENT IMPLEMENTATION** (§§1–5); **ACCEPTED TARGET** (§6 enforcement migration)
 - [ADR-006: Thin Domain Drivers over flext-meltano Bases + Action Libraries](006-thin-domain-drivers-over-meltano-bases.md)
@@ -69,7 +69,7 @@ candidate; acceptance never proves fleet stability.
   receipt; [§9](009-ecosystem-coordination-and-library-evaluation.md#9-capabilities-evaluated-and-not-extracted-proposed-2026-12-24),
   what was evaluated and not extracted, is **PROPOSED**)
 - [ADR-010: Unified project standardization (Make, scripts, tests, structure) via codegen](010-unified-project-standardization-via-codegen.md)
-  — **CURRENT IMPLEMENTATION**
+  — **ACCEPTED** (consolidation and consumer runtime acceptance in progress)
 - [ADR-014: Family Part Shape, Rope, Codemod Rules](014-family-part-shape-rope-codemod-rules.md)
   — **CURRENT IMPLEMENTATION**
 - [ADR-015: Consumer Consumption Law (R1-R6)](015-consumer-consumption-law.md) —
@@ -93,13 +93,13 @@ candidate; acceptance never proves fleet stability.
 - [ADR-020: Bun installs the npm-backed mise tools fleet-wide](020-npm-installer-bun.md)
   — **SUPERSEDED** by ADR-025 (the fleet toolchain has no npm backend)
 - [ADR-021: Mandatory Unsafe-Fix Lint Repair Channel](021-mandatory-unsafe-fix-lint-repair-channel.md)
-  — **ACCEPTED** (operator law 2026-10-05: `make check` repair always runs
+  — **ACCEPTED TARGET** (operator law 2026-10-05: `make check` repair always runs
   `ruff check --fix --unsafe-fixes --preview`; `MakeRuffSpec` requires the flag;
   supersedes the 2026-09-08 safe-only posture)
 - [ADR-022: External Consumers as Propagation Guests](022-external-consumers-propagation-guests.md)
   — **SUPERSEDED** by ADR-024 (a workspace never lists or pushes into its consumers)
 - [ADR-023: Repair Phases as Mod-Loop Callbacks](023-repair-phases-mod-loop-callbacks.md)
-  — **ACCEPTED** (`p.Infra.ModLoopPhase`; namespace-relocations + accessor-rename
+  — **ACCEPTED TARGET** (`p.Infra.ModLoopPhase`; namespace-relocations + accessor-rename
   inside `refactor mod`'s joint fixed point; one engine per repair, three invocation
   surfaces; phase engine composition reconciled 2026-10-28 with the rope-only law —
   no phase introduces its own Python parser)
@@ -182,12 +182,12 @@ candidate; acceptance never proves fleet stability.
   homes, including kilo; this workspace carries no AI Hub configuration, wrapper or
   runtime paths; supersedes ADR-033, ADR-034 and ADR-035)
 - [ADR-037: `make check` Is the Single Gate](037-single-check-gate.md)
-  — **ACCEPTED** (2026-11-25; implemented by flext-infra #2791)
+  — **ACCEPTED** (2026-11-25, amended 2026-12-22; implemented by flext-infra #2791)
 - [ADR-038: Reproducible Setup, Runtime Activation and One Gate for Hook and CI](038-reproducible-setup-runtime.md)
-  — **ACCEPTED** (2026-11-26; implementation pending)
+  — **ACCEPTED** (2026-11-26, amended 2026-12-10; implementation pending)
 - [ADR-039: Owned Process Boundary by Capability Ladder](039-owned-process-boundary-capability-ladder.md)
   — **ACCEPTED** (2026-12-12; capability ladder: cgroup v2, PID namespace, process group;
-  implementation pending in `flext-cli`)
+  partially implemented in `flext-cli`)
 - [ADR-040: Outbound HTTP Has One Owner, Sized by Its Consumers](040-outbound-http-capability-ownership.md)
   — **ACCEPTED** (2026-12-24; merged in `flext-api`, no consumer migrated)
 - [ADR-041: One Operation, Every Transport](041-one-operation-every-transport.md)

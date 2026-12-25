@@ -22,7 +22,7 @@
 ## Authority
 
 The canonical, source-cited law is the `pydantic-development` skill
-(`~/agents/skills/technology/pydantic-development/`, distributed to every agent home)
+(in the operator's governance catalog, distributed to every agent home)
 and the `rules/python/pydantic.md` rule. This guide maps that law onto the FLEXT
 facades. The declared dependency floor governs which APIs a project may use;
 the selected lock and the runtime actually loaded must agree with that contract.

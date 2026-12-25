@@ -40,7 +40,7 @@ external projects
   Historical boundary references (`mro-ib6t` and its children) remain traceability
   pointers; their current status, labels and canonical-store mapping are not revalidated
   by this edit. No tracker records are changed here.
-- **Complements:** ADR-002 (v0.13.0 baseline), ADR-003 (topology), ADR-004
+- **Relates to:** ADR-002 (v0.13.0 baseline), ADR-003 (topology), ADR-004
   (Make/codegen), ADR-005 (config/settings SSOT), ADR-008 (neutral consumer boundaries).
 
 This ADR is the single FLEXT-side coordination contract. The owner-local decisions live
@@ -218,7 +218,7 @@ and `examples/`, in the members and six applications, on 2026-12-24.
    - an operation that requires a tenant fails when none is bound.
 
 Where shared code goes, and in which order, belongs to the
-[hierarchical reuse PRD](../../plans/2026-12-24-hierarchical-reuse/plan.md).
+[hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md).
 
 ## Consequences
 

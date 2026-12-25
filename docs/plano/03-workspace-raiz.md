@@ -27,9 +27,9 @@ Scope: the root repository, gitlinks, root gates, docs and release. Laws:
   plan at a time, classified against live owners and Beads, its knowledge transferred to
   docs and memory. Remains: the old plan corpus. Next: continue one plan at a time; this
   plan is its FLEXT destination.
-- `flext-xc2n6` (P2, epic) - Plan absorption. Remains: the Notion mirror and the Jira
-  COSM206 alignment phase (Jira unavailable, needs the operator's go-ahead). Next:
-  align when those sources are available.
+- `flext-xc2n6` (P2, epic) - Plan absorption. Remains: the external notes mirror and
+  the Jira COSM206 alignment phase (Jira unavailable, needs the operator's go-ahead).
+  Next: align when those sources are available.
 
 ## Without an owning bead yet
 

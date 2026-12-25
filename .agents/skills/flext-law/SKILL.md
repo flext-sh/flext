@@ -220,9 +220,11 @@ missing projections authorize a concrete-model typing exception or protocol shim
   (`.map`, `.flat_map`, `.map_or`, `.unwrap_or`, `r.traverse`, `r.from_validation`,
   `r.create_from_callable`) and covariant `p.Result[Never]` failure constructors
   (`r.fail`, `r.fail_op`, `r.from_failure`) replace imperative `if res.failure: return ...`
-  ladders and local `outcome = r[T]` aliases through `railroad-result.yml` only when
-  callback exceptions, failure metadata and effects remain equivalent under
-  ADR-001. Neither unconditional `unwrap()` nor a default may erase that contract.
+  ladders and local `outcome = r[T]` aliases only when callback exceptions, failure
+  metadata and effects remain equivalent under ADR-001. The Rope contract
+  `result-failure-rebind` executes its own form; no detector was found for the other
+  forms (`flext-brr3y`). Neither unconditional `unwrap()` nor a default may erase that
+  contract.
 - Git repositories and local Git operations belong to `flext-infra`. GitHub and CRG
   belong to ai-hub. When ai-hub publishes commands, hooks, MCP routes, or `ai-hub-*`
   daemons, FLEXT may consume those public runtime protocols as optional enrichment; it

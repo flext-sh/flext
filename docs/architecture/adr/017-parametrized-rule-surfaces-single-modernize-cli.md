@@ -31,8 +31,11 @@ Reconciled 2026-10-28 with the rope-only interpreter law (operator order
 the Python rewrite engines named in the [Context](#context) below (`re`, `ast`,
 `libcst`, `tokenize`) are exterminated under that law, not consolidated as
 parametrized rule surfaces. `make mod` stays the single modernize surface; its
-Python work is ast-grep declarative rules carrying their fix forms where
-mechanical and the single rope index per repository where semantic.
+Python work is declarative Rope contracts and text rules carrying their fix forms where
+mechanical and the single rope index per repository where semantic. (The 2026-10-28 text
+named ast-grep; flext-infra removed that engine on 2026-12-20, and
+[ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the detection that is still missing.)
 
 - **Status:** ACCEPTED TARGET — implementation in progress
 - **Date:** 2026-09-15
@@ -42,7 +45,7 @@ mechanical and the single rope index per repository where semantic.
   current Make owner. The infra-owned `config/rules/mod/` exists; the workspace-root
   `config/rules/` and infra `config/rules/ast/` trees are absent in this source
   snapshot.
-- **Complements:** ADR-005 (config SSOT), ADR-014 (family shape + codemod rules)
+- **Relates to:** ADR-005 (config SSOT), ADR-014 (family shape + codemod rules)
 - **Tracking:** `flext-itpd1.3` coordinates recovery under `flext-itpd1`;
   `flext-itpd1.2` owns documentation and `flext-itpd1.4` owns Make machinery. The
   historical AST/migration reference `flext-oquk7` is retained for owner reconciliation,
