@@ -56,6 +56,7 @@ entries. The engine kept growing for laws that the table could hold.
 | ------------------------------ | ----------------------------------------------------------------------- |
 | Every law in the Rope engine   | It is what made the package grow; most prohibitions need no refactoring |
 | Restore the ast-grep catalog   | Retired by operator order                                               |
+| `import-linter` for the layers | A second engine for a law that `import-layer-order` already holds       |
 | A maximum size for the package | It rewards hiding code and does not protect a law                       |
 
 ## Consequences
