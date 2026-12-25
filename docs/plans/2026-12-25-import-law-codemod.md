@@ -10,6 +10,7 @@
 
 <!-- TOC START -->
 
+- [Handoff](#handoff)
 - [Goal prompt](#goal-prompt)
 - [Shortest path](#shortest-path)
 - [Stay aligned with the other sessions](#stay-aligned-with-the-other-sessions)
@@ -33,6 +34,46 @@
 - [Progress](#progress)
 
 <!-- TOC END -->
+
+## Handoff
+
+Snapshot of 2026-12-25, 17:50 (Brasilia). The work stopped by the operator's order. The
+tips win over this text; replace this section, do not add to it.
+
+**State.** The requirements, the evidence and the 16 deliveries are complete. No delivery
+has started, no branch holds code of this plan and no question of it is open.
+
+**Start here**
+
+1. Merge the repair of `flext-core` first, bead `flext-jtttp`: its tip `3d261613` does not
+   import. The [program plan](2026-12-25-program-completion.md#resume-here) has the detail.
+2. Prove that the tip of `flext-infra` is at zero. `0ebaffdf` compiles, and its `m` and `u`
+   open in a new process; its gates were not run.
+3. Measure again before delivery 1. The PRD measured `f8ade5ea`, and the deliveries name
+   files read at `3125364f`. Since then
+   [#3568](https://github.com/flext-sh/flext-infra/pull/3568),
+   [#3579](https://github.com/flext-sh/flext-infra/pull/3579),
+   [#3525](https://github.com/flext-sh/flext-infra/pull/3525),
+   [#3604](https://github.com/flext-sh/flext-infra/pull/3604) and
+   [#3606](https://github.com/flext-sh/flext-infra/pull/3606) touched the owners of this
+   law. Correct the PRD in the same pull request.
+4. Take deliveries 1 and 2a to 2d. They wait for nothing else and have different owners.
+5. Delivery 3 waits for 1, 2b, 2c and tasks 1 to 4 of the
+   [test-law plan](2026-12-25-test-law-codemod.md#handoff). It releases 4, 5 and 6, and
+   also task 12 of that plan.
+
+**Look out for**
+
+- [#3605](https://github.com/flext-sh/flext-infra/pull/3605), a draft with conflicts, moves
+  the pytest plugin to `flext_infra._pytest`. Delivery 2d edits `pytest_surface.py` and
+  `test_runner.py`: take it after that pull request.
+- A move changes the path of files that other batches edit. Announce the folder, and merge
+  on the same day.
+- The verdict is still a warning. It aborts a commit only at delivery 11, after the
+  projects outside have converted.
+
+**Not proven.** No case of this plan ran against the present tip, and no consumer was
+proved at zero.
 
 ## Goal prompt
 
