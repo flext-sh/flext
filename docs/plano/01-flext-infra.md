@@ -106,18 +106,24 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
   the ledger of retired rules comes before any reduction of the engine (P0). These
   entries of that ledger had lost their text in the docs; the laws bind, and the ids name
-  rules deleted on 2026-12-14. No detector was found for them on 2026-12-24; the mapping
+  rules deleted on 2026-12-14. Each entry says which part something still judges, as
+  read and run on 2026-12-24; where it names nothing, no detector was found. The mapping
   is tracked in `flext-brr3y`:
   - `concrete-mixin-runtime-ellipsis`: a concrete class holds no typing shell, that is a
     body with only an ellipsis, discarded parameters, or `del` with
     `NotImplementedError`. Real Protocols, ABC members and overloads are not shells, and
-    a generated header exempts nothing.
+    a generated header exempts nothing. Ruff's `unnecessary-placeholder` (`PIE790`)
+    reports only an ellipsis after a docstring.
   - `ban-loose-module-object`, `require-module-class`, `declare-single-class-export` and
     `ban-pytest-hook-outside-conftest`: a module of `src`, tests, scripts, examples or
     docs code holds one top-level class, its published bindings, `__all__` and imports.
     The closed exceptions are the guarded `main()` of an executable module, the dunders
     a generator writes and, only in `conftest.py` and `tests/fixtures/**`, pytest fixtures,
-    `pytest_*` hooks and `pytest_plugins`. Another exception needs the operator.
+    `pytest_*` hooks and `pytest_plugins`. Another exception needs the operator. Part of
+    it lives: the `class-nesting` phase of a `make mod` without `RULES` refuses other
+    module statements, and nests a loose function, a loose value or a second class into
+    one class, which the `codemod` gate reports. A class module without `__all__` passes
+    that phase.
   - `ban-stub-file`: every first-party `.pyi` is a finding, also when it is empty,
     invalid, generated or outside `src`. Part of it lives: the `owned_paths` of the rule
     and the artifacts marked `retired_typing_root` still admit stubs to the source

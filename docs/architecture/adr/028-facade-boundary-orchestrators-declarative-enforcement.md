@@ -1567,10 +1567,12 @@ the gate. Paths in this section are relative to `src/flext_infra/`.
   annotation that does not resolve and on a field type without its own schema. The
   deferred-model pass (`codemod/semantic_apply.py`) refuses a `model_rebuild` call in
   every handwritten `models.py` and module under `_models/`. It belongs to a `make mod`
-  without `RULES`, and so to the `codemod` gate. No detector was found for a
-  `model_rebuild` call in another module or for the text of an `arbitrary_types_allowed`
-  setting. The `pydantic-census` gate (`gates/pydantic_census.py`, push stage) judges only
-  the parity of protocol projections.
+  without `RULES`, and so to the `codemod` gate. In the same run, `class-nesting` refuses
+  any call written as a module statement outside an `__init__.py`, that one included. No
+  detector was found for a `model_rebuild` call inside a function or method of another
+  module, or for the text of an `arbitrary_types_allowed` setting. The `pydantic-census`
+  gate (`gates/pydantic_census.py`, push stage) judges only the parity of protocol
+  projections.
 - **Pydantic v1 API** (deleted rules `ban-pydantic-v1-api` and
   `ban-pydantic-v1-model-api`): Pyrefly's `deprecated` error (`config/tooling.yaml`)
   reports the import and use of `validator` and `root_validator` from `pydantic`, and the
