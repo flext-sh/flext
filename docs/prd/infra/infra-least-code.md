@@ -116,8 +116,8 @@ Census of the syntax tree at the `0.12.0-dev` tips: `db11171` on 2026-12-24 and
 | Fact in `flext-infra/src`                      | 2026-12-24 | 2026-12-25 |
 | ---------------------------------------------- | ---------: | ---------: |
 | Files that reach `libcst`                      |         11 |          0 |
-| Files that import `ast`                        |         91 |         95 |
-| Calls to `ast.parse`                           |        182 |        153 |
+| Files that import `ast`                        |         92 |         95 |
+| Calls to `ast.parse`                           |        189 |        153 |
 | Files with those calls                         |         59 |         56 |
 | Revisions of the Rope fork locked in the fleet |          5 |          5 |
 
@@ -133,7 +133,8 @@ repair the state it was kept for. The part in use, the normalization of a protoc
 module, now parses and edits through Rope.
 
 The `libcst` code was three transformers and their helpers. The table keeps the Rope
-operation chosen for each one:
+operation that this PRD proposed to try first for each one; the code of slice 6 shows
+the one in use:
 
 | Before                                                           | What it did                                       | Rope operation to try first                     |
 | ---------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
@@ -270,16 +271,16 @@ longer declares it.
 
 ## Assumptions and risks
 
-| Assumption or risk                                                           | Validation or response                                                                                                                    |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Shrinking before the ledger would repeat the loss of 2026-12-20              | Slice 4 waits for slice 1                                                                                                                 |
-| Turning a rule on makes existing code fail                                   | The row lands with its repair, as ADR-028 Decision 21 requires                                                                            |
-| `make check` stopped on a clean clone with a `NameError` on a protocol alias | Corrected in [flext-infra #3483](https://github.com/flext-sh/flext-infra/pull/3483): the import of a `type` alias value stays at run time |
-| `make check` rewrote 643 files of `flext-infra` itself                       | Converged in [flext-infra #3495](https://github.com/flext-sh/flext-infra/pull/3495)                                                       |
-| A Rope refactoring may not handle PEP 695 syntax                             | No official statement found; AC-12 proves it before each migration                                                                        |
-| The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                 |
-| 99 tests of 16 modules around the transformers fail on the tip               | A defect of the tip: each one is corrected before any slice; no failure is accepted as already there                                      |
-| A result passed inward can be stale after a write                            | AC-16 reads after a write in the same run                                                                                                 |
+| Assumption or risk                                                           | Validation or response                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shrinking before the ledger would repeat the loss of 2026-12-20              | Slice 4 waits for slice 1                                                                                                                                                                                            |
+| Turning a rule on makes existing code fail                                   | The row lands with its repair, as ADR-028 Decision 21 requires                                                                                                                                                       |
+| `make check` stopped on a clean clone with a `NameError` on a protocol alias | Corrected in [flext-infra #3483](https://github.com/flext-sh/flext-infra/pull/3483): the import of a `type` alias value stays at run time                                                                            |
+| `make check` rewrote 643 files of `flext-infra` itself                       | Converged in [flext-infra #3495](https://github.com/flext-sh/flext-infra/pull/3495)                                                                                                                                  |
+| A Rope refactoring may not handle PEP 695 syntax                             | Measured on 2026-12-25 with the locked fork `1.15.2+dc.13`: restructure and rename of a function, a class and a type alias are correct; the rename of a type parameter is refused. AC-12 still proves each operation |
+| The projection may exceed 20 seconds when it reads through Rope              | Opening the project cost 0.06 s on 2026-12-11; profile the repeated work, not the project                                                                                                                            |
+| 99 tests of 16 modules around the transformers fail on the tip               | A defect of the tip: each one is corrected before any slice; no failure is accepted as already there                                                                                                                 |
+| A result passed inward can be stale after a write                            | AC-16 reads after a write in the same run                                                                                                                                                                            |
 
 ## Open decisions
 

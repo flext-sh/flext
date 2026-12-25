@@ -1,0 +1,297 @@
+# FLEXT Program Completion: One Plan over the Open Requirements
+
+<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+-->
+
+<!-- TOC START -->
+
+- [Goal prompt](#goal-prompt)
+- [Order of work](#order-of-work)
+- [Step 0: finish what is open](#step-0-finish-what-is-open)
+  - [Locks](#locks)
+  - [Slow cases](#slow-cases)
+- [Step A: one credential and one HTTP client](#step-a-one-credential-and-one-http-client)
+- [Step B: services receive what they use](#step-b-services-receive-what-they-use)
+- [Step C: connectors become declarations](#step-c-connectors-become-declarations)
+- [Step D: smaller letters and one settings hook](#step-d-smaller-letters-and-one-settings-hook)
+- [Step E: code without a consumer leaves](#step-e-code-without-a-consumer-leaves)
+- [Before you join or share code](#before-you-join-or-share-code)
+- [What the research changed](#what-the-research-changed)
+- [Automations](#automations)
+- [Operator decisions](#operator-decisions)
+
+<!-- TOC END -->
+
+**Goal:** every accepted requirement of the [PRD index](../prd/README.md) is delivered,
+with less code than today and no law lost.
+
+**State:** planned on 2026-12-25. This page coordinates; it holds steps only for the
+requirements that have no plan of their own.
+
+## Goal prompt
+
+Copy this block to any agent that has Git access to the repositories. It needs no other
+context.
+
+```text
+GOAL: finish docs/plans/2026-12-25-program-completion.md of github.com/flext-sh/flext,
+branch 0.12.0-dev.
+
+READ FIRST, at the current tip: that plan; AGENTS.md of flext and of the repository you
+change; the PRD and the ADR of the step you take. The code wins over the plan when they
+differ: correct the plan in the same pull request.
+
+CHOOSE: take the first open row of "Order of work" that nobody is doing. Read the open
+pull requests, the unmerged branches, the active beads and the FLEXT pages in Notion
+first. If the row points to another plan, use the goal prompt of that plan. If a session
+did a part, reuse it. If it is doing it now, take the next row.
+
+PRIORITY, in this order: lose no law and no business rule; do not generalize outside the
+domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
+change that adds more lines than it removes is redesigned.
+
+LOOP, one step per pull request:
+1. Branch from the integration tip. Run make setup and confirm that
+   .git/hooks/pre-commit exists: without it a commit runs no gate.
+2. Prove zero on the untouched tip. A red tip is corrected first, in its own pull request.
+3. Write the failing test, then the smallest change.
+4. Prove it at the real entry point: the console command, the HTTP route, or the real
+   service. A skipped test is not evidence.
+5. Run make upg when a supplier moved, make gen until it writes nothing, make lints, make
+   tests. The commit hook runs setup, check and tests once. Never run a *-full verb to
+   prove a step.
+6. Read the tips and Notion again. Merge the moved tip with --no-ff, open the pull
+   request, and merge it by merge commit when its required checks are green.
+7. Update the row here, the state in the PRD, and the bead, with the evidence.
+Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.
+
+NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
+finding; edit a generated file; add a shim, an alias or a second path; archive a
+repository; name a private project in a public repository.
+
+STOP AND ASK only for the entries of "Operator decisions".
+DONE: every row is merged, every success metric of the PRDs has its target, and each
+repository has zero errors and zero warnings in make check and make tests.
+```
+
+## Order of work
+
+| Row | Work                                                                           | Steps are in                                                                                                | Waits for                            |
+| --- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 0   | The branches and pull requests already open                                    | [Step 0](#step-0-finish-what-is-open)                                                                       | nothing                              |
+| 0   | One revision of `flext-infra` and of the Rope fork in every lock               | [Locks](#locks)                                                                                             | nothing                              |
+| 1   | The retired laws: engine, tests, imports, the other batches, and the consumers | [Plan of the retired laws](2026-12-25-retired-law-batches.md#order-of-the-program), which orders two others | nothing                              |
+| 2   | Operations: one declaration, every transport                                   | [Operation transports plan](2026-12-25-operation-transports-delivery.md)                                    | nothing                              |
+| 3   | One credential and one HTTP client                                             | [Step A](#step-a-one-credential-and-one-http-client)                                                        | nothing                              |
+| 4   | Services receive what they use                                                 | [Step B](#step-b-services-receive-what-they-use)                                                            | nothing                              |
+| 5   | Taps and dbt packages become declarations                                      | [Step C](#step-c-connectors-become-declarations)                                                            | row 3, only for the OIC and WMS taps |
+| 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1, decision 1 |
+| 7   | Code without a consumer leaves                                                 | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | decisions 2 and 3                    |
+
+Rows 1 to 4 have different owners and can run at the same time. Row 6 comes after the
+import laws because both rewrite the same facades. The consumers receive each change by
+their own delivery rules: the laws by the last line of row 1, the operations by the last
+step of row 2. Governance of data waits for the
+[first pipeline with a user](../prd/data/data-governance.md#open-decisions), and
+[root publication](../prd/platform/root-publication.md) advances with the import laws, in
+the lane of bead `flext-4rjo3`.
+
+## Step 0: finish what is open
+
+A branch is adopted, or closed with its reason; it is never left. On 2026-12-25 at 18:20
+UTC, 30 branches had commits outside `0.12.0-dev`, in 10 repositories. A trial merge of
+each one with the tip gave three groups:
+
+| Group                                | Branches                                                                                                                                                                                                                      | What to do                                                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Work of a session of that day        | `transfer/*`, `transfer2/*`, `wip/operation-law-plan`, `wip/flext-brr3y.17`, `wip/flext-ogves.2-census`, `wip/flext-yaihn-seed-docs`, `wip/flext-fadmr.2`, `wip/flext-sfy14.43`, `claude/*` in `flext-infra` and `flext-auth` | It belongs to its bead. Take it only when the bead shows no live session                                   |
+| Kept on purpose before a replacement | `wip/flext-b0j91`, `wip/flext-mewkj`, `wip/flext-moe8y`, `wip/flext-rtjcl*`, `wip/flext-sfy14.1`, `.3`, `.5`, `.6`, `.7`, `wip/flext-v4rtx.13`, `wip/flext-6wm21-gen`                                                         | Confirm on the bead that the tip has the result, then retire. Never merge: five conflict in 7 to 195 files |
+| Overtaken                            | `fix/effective-timeout-settings` in `flext-grpc`                                                                                                                                                                              | The tip already proves the deadline for both calls and both ways to set it: retire                         |
+
+- [ ] Repeat the list on the day: `git branch -r --no-merged origin/0.12.0-dev`,
+  `ai-hub wip branches` and `ai-hub wip pr-list`.
+- [ ] Adopt what the tip lacks, in a new lane with `--no-ff`. Record on the bead what the
+  tip already has.
+- [ ] Retire each branch with `ai-hub wip retire-branch`, which asks for the evidence.
+
+[#3496](https://github.com/flext-sh/flext-infra/pull/3496) of `flext-infra` is decided.
+Its corrections that still held went to the tip under bead `flext-iqufq`. Its four nesting
+cases ask for a silent "stays at module level", and the tip is right: it refuses two of
+them and publishes nothing, and the module that it publishes for the other two imports and
+works.
+
+### Locks
+
+On 2026-12-25 the 31 locks named five revisions of the Rope fork and fourteen of
+`flext-infra`. A repository behind the tip is judged by old laws, so its zero proves
+little.
+
+- [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
+  request each. Correct in the same request what the new revision reports. Start with
+  `flext-cli`: `make gen` on its present lock exits with 2 and rewrites eight modules.
+- [ ] Exit: `uv.lock` of every member names one Rope revision, AC-13 of the
+  [least-code PRD](../prd/infra/infra-least-code.md#delivery-order).
+
+### Slow cases
+
+The fast tier of the hook skips the cases marked `slow`, so they can stay red without
+notice: on 2026-12-25 eleven such files of `flext-infra` still tested contracts that had
+changed. Before and after a change, run the slow files of the owner that it touches, by
+name, with `make tests TESTS=<file>`.
+
+## Step A: one credential and one HTTP client
+
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 7. Lanes of
+bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
+
+| Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
+| ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
+| 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
+| 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
+| 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
+| 7     | `flext-quality`        | One link checker over `FlextApi`                                                     | No module outside `flext-api` imports an HTTP library, tooling apart     |
+
+Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
+`integrationInstance` that the tap sends since
+[its pull request 191](https://github.com/flext-sh/flext-tap-oracle-oic/pull/191). Only a
+local server proved them: the exit of slice 5 is one run against a real Oracle
+Integration.
+
+Do not move the endpoints or the models of a product to `flext-api`: they are the product,
+even when two of them look alike.
+
+## Step B: services receive what they use
+
+Requirements: [service composition](../prd/platform/service-composition.md), slices 1 to 3.
+
+- [ ] Remove the global instance of each API facade, from the lowest library up. Its
+  callers build the facade at their composition root. `flext-plugin` did it in `fb9a205`:
+  use that change as the example.
+- [ ] Let a service read the settings it received. Test AC-03: two instances with
+  different settings give different answers in one process.
+- [ ] Check the result and the early failure over `u.service_operations()`, which already
+  lists every operation. Write one parametrized contract in `flext-tests` instead of one
+  test per service.
+- [ ] Hide the values in every error that can carry input. The settings of `flext-core`
+  already do.
+  `flext-db-oracle` does since
+  [pull request 210](https://github.com/flext-sh/flext-db-oracle/pull/210):
+  a failed statement printed every row of the batch to the log. Look for the same defect
+  in the clients of LDAP, OIC and WMS.
+
+## Step C: connectors become declarations
+
+Requirements: [connector drivers](../prd/data/connector-drivers.md), slices 2 to 5. The
+targets are done: each one stores or refuses, and three are proven on a real server.
+
+- [ ] Declare the standard tests in the other taps with
+  `FlextMeltanoSingerTesting.tap_tests`, as `flext-tap-ldif` does. A tap that needs a
+  server uses the shared container of `flext-tests`.
+- [ ] Declare the standard target tests of the SDK the same way, in `flext-meltano`,
+  beside the storage contract `FlextTestsSingerTargetContract`.
+- [ ] Convert `flext-tap-oracle`: use the inherited base instead of reading the whole
+  table, take the access from `flext-db-oracle`, and delete its command line. This also
+  closes the `--help` failure of bead `flext-jt87g`.
+- [ ] Convert the OIC and WMS taps after step A.
+- [ ] Use `FetchRequest.start_value` in each driver whose source documents a filter.
+- [ ] Give the four dbt packages a model or send them to step E: they have none.
+
+A driver declares its streams, its key and one function. If a driver needs a new hook in
+the base, prove first that two systems need it. One system keeps it in its own driver.
+
+## Step D: smaller letters and one settings hook
+
+Requirements: [hierarchical reuse](../prd/platform/hierarchical-reuse.md), slices 1 to 4.
+
+- [ ] Add the edge check to the generator: a declared dependency, an import and a base
+  are the same edge.
+- [ ] Make each part of `flext-core`, then of `flext-cli`, import only the owner it uses.
+- [ ] Measure again, and only then divide the letters still above 200 modules.
+- [ ] Replace the 60 copies of the settings hook with the inherited one. Use one codemod
+  row: the form has one shape.
+- [ ] Remove the two methods of `flext-plugin` that report a reload they do not do
+  ([runtime capabilities](../prd/platform/runtime-capabilities.md), R-06).
+
+## Step E: code without a consumer leaves
+
+Requirements: [capability retirement](../prd/platform/capability-retirement.md).
+
+- [ ] Repeat the census on the day, over the members and the outside consumers, including
+  use by name and by script.
+- [ ] Publish the last version with its notice, and remove the name from the aggregator,
+  the generator and the documents in one delivery.
+- [ ] Ask the operator before each repository is archived.
+
+## Before you join or share code
+
+Two equal texts are one rule only when one requirement changes both. Answer these four
+questions in the pull request, with the test as proof:
+
+| Question                                                     | Proof                                                                      | If it fails                       |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- | --------------------------------- |
+| Does one requirement change both?                            | Change it for one caller in a scratch branch; the other test still passes  | Keep both, each in its domain     |
+| Is the new owner the lowest ancestor of all its consumers?   | The dependency graph of the `pyproject.toml` files                         | It stays in its library           |
+| Does the shared code need a flag that only one caller uses?  | Read the parameters                                                        | Separate them again               |
+| Did a law or a refusal disappear?                            | The [ledger](../prd/infra/retired-rule-ledger.md) and the forbidden cases  | Restore it before the change      |
+
+Known traps: the refusing targets of OIC and WMS look equal and are about to gain
+different stores; a tap position and a target position are different facts; a transport
+model repeats a domain model on purpose.
+
+## What the research changed
+
+Research of 2026-12-25 over the official documents of Rope, Ruff, Pyrefly, Pydantic,
+pytest and the PEPs. Each finding was compared with this code before it entered here.
+
+| Finding                                                              | Verdict                  | Reason and owner                                                                                                                                                                                       |
+| -------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A rule is too wide when removing a restriction breaks no example     | Adopted                  | New rows "Each restriction" and "Same law, same place" of the [rule guide](../guides/codemod-rules.md)                                                                                                 |
+| `import-linter` for the layers                                       | Rejected                 | `import-layer-order` holds the law; [ADR-042](../architecture/adr/042-least-code-owner-ladder.md)                                                                                                      |
+| Classify each rule: exact, needs a semantic guard, or detection only | Adopted                  | It matches repaired, retired and refused in the [test-law plan](2026-12-25-test-law-codemod.md#global-constraints)                                                                                     |
+| Rope reads modern syntax                                             | Adopted, measured        | Locked `1.15.2+dc.13`, over one module with PEP 695, 696, 701 and `match`: a restructure and the rename of a function, a class and a type alias are correct; the rename of a type parameter is refused |
+| One rule, one commit, second run empty, dependency order             | Already the law          | [Zero before and after](2026-12-25-test-law-codemod.md#zero-before-and-after)                                                                                                                          |
+| Warnings as errors, `jscpd`, `deptry`, `vulture`                     | Already in use           | `tooling.yaml` and the gates of `flext-infra`                                                                                                                                                          |
+| A skipped contract test is not evidence                              | Already the law, applied | The [testing standard](../standards/testing.md#failure-semantics) gained the rule for fixtures of a real service                                                                                       |
+| Keep the old name with `warnings.deprecated` while consumers migrate | Rejected                 | The law admits no compatibility alias: rename at the owner and rewrite every consumer in the same delivery                                                                                             |
+| The 48 rules marked held are safe to rewrite automatically           | Wrong reading            | Held means that a tool already reports the law. It says nothing about its repair                                                                                                                       |
+| `lazy import` of PEP 810                                             | Not now                  | It is syntax of Python 3.15 and the fleet requires 3.13. The one loading form is in [ADR-018](../architecture/adr/018-generator-declarations.md)                                                       |
+| LibCST, ast-grep, OpenRewrite, Fixit, Semgrep fixes, multi-gitter    | Rejected                 | A second engine, or an orchestrator beside Make and Beads                                                                                                                                              |
+
+## Automations
+
+Reuse these before you write a script:
+
+| Need                                       | Use                                                                                     |
+| ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Open, save, publish and close a lane       | `ai-hub wip start`, `save`, `ship`, `land`, `close`                                     |
+| Know what the other sessions do            | `ai-hub wip pr-list --repo <owner/name>`, `ai-hub wip branches`, `bd list`              |
+| Reuse the result of a gate                 | `ai-hub reports`, before you run the gate again                                         |
+| Repeat a correction                        | a row of the Rope catalog and `make mod RULES=…`, never a hand edit in many files       |
+| Know who uses a name                       | the code graph (`ai-hub crg-detect`), then Rope to decide                               |
+| Find a failure that agents repeat          | `ai-hub learn list`                                                                     |
+
+Few additions pay for themselves. Each one is a recommendation and none is installed:
+
+| Kind     | Recommendation                                                                                                              | Why                                                                                                           |
+| -------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Hook     | Before a `git commit`, refuse when `.git/hooks/pre-commit` is missing. Add it to the hook products that `ai-hub hooks` owns | On 2026-12-25 changes to four targets merged from clones without the hook, and one tip then failed the gate   |
+| Skill    | Extend the skill `flext-law` with the four questions of "Before you join or share code"                                     | The rule exists and is not asked at the moment of the change                                                  |
+| Subagent | A read-only reviewer that receives a diff and answers only those four questions                                             | The author of a generalization does not see the domain it breaks                                              |
+| MCP      | None. `context7` serves library documents and the code graph is already connected                                           | A new server is one more thing to operate                                                                     |
+
+## Operator decisions
+
+Each one has a default, so no other row waits.
+
+1. **One inherited hook for `settings` and `config`**, an amendment of ADR-016. Default:
+   accept; it removes 60 copies and was proven on two packages.
+2. **Archive each library without a consumer.** Default: do not archive; the package stays
+   frozen until the answer.
+3. **Where the connectors run today.** Default: convert by the size of the reduction and
+   keep the dbt packages without a model frozen.
+4. **The link checker follows redirects**, R-14 of outbound HTTP. Default: accept, with
+   the declared limit.
+5. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle.
+
+The decisions of the other plans stay in them.

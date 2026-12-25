@@ -199,7 +199,7 @@ step before it has moved through `make upg`.
 | ----- | ---------------------- | ---------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------- |
 | 1     | `flext-api`            | The client over `httpx2`, ports, effective settings                    | R-01, R-02, R-04 to R-09 | done, 2026-12-24                                         |
 | 2     | `flext-api`            | Leaves `flext-web`; the asynchronous client and its port at the root   | R-11, R-13               | done, 2026-12-24                                         |
-| 3     | `flext-auth`           | `FlextAuthClientCredentials`                                           | R-03                     | full `make upg`: its `mise.lock` lacks one declared tool |
+| 3     | `flext-auth`           | `FlextAuthClientCredentials`                                           | R-03                     | done, 2026-12-25: flext-auth#215                         |
 | 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read                    | R-03, R-12               | slice 3                                                  |
 | 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                        | R-12                     | slice 4                                                  |
 | 6     | `flext-oracle-wms`     | One client                                                             | R-02, R-04, R-12         | slice 3                                                  |
@@ -256,3 +256,4 @@ workspace.
 | 2026-12-24 | First version, accepted with ADR-040                                           | all                 | operator decision                 |
 | 2026-12-24 | Measured state, metrics, direction and R-13; form of the PRD standard          | all                 | operator request of 2026-12-24    |
 | 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order | operator order to finish the plan |
+| 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |

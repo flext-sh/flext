@@ -142,6 +142,14 @@ production use. The callback removes an obsolete test only when it can isolate
 the operation under test. It checks local renames against Rope's changes and
 prunes imports that lose their final consumer.
 
+A method becomes private when only its own class calls it, through `self`, `cls`
+or the name of the class. A method that a test also reads stays public, because a
+test must not read a private member. The run lists each one as `public only for
+tests`, and its author moves the test to the public behavior.
+
+Tracked Python files that the scan leaves out, such as a legacy package, count as
+callers. The callback never rewrites them.
+
 Each planning pass reports removals, privatizations, preserved declarations,
 unresolved locations and elapsed seconds. An unresolved location blocks its
 unsafe edit. Zero changes on the verification pass proves convergence for
@@ -151,6 +159,10 @@ affected public entry points before publishing.
 Known gaps (measured 2026-12-24): the callback does not collect classes nested in a
 facade part, skips generated modules, and keeps a name that any hyphenated string
 spells. Zero removals is therefore not proof that no unused code exists.
+
+Known gap (measured 2026-12-25): untracked files, scripts without a `.py` suffix,
+YAML, notebooks and templates do not count as callers. Search the repository for
+a name with `git grep -w` before you accept its removal.
 
 ### Derivation caches
 
@@ -507,6 +519,8 @@ and failure behavior; explain why edit-only rows do not apply.
 | Fixed point         | Applying the rule again makes no further edit; the existing pipeline preserves the result without oscillation.                                                                                                                                                                                                                                     |
 | Regression closure  | The original counterexample remains in the authored fixtures; the exact candidate receives the canonical CI receipt. A refreshed snapshot alone is not that receipt. Require actual execution of the affected public/generated consumer and explicit selection of its `slow` cases through the [existing CI step](testing.md#canonical-execution). |
 | Independent count   | Before the rule runs, count the sites by a means that is not the rule. The matches, the refusals and that count must reconcile; a difference is a false negative or a false positive until it is explained.                                                                                                                                        |
+| Each restriction    | Remove each restriction of the row once: an admitted case must then fail. When none fails, the row has a restriction without a reader or a missing case, and nobody would see it become too wide.                                                                                                                                                  |
+| Same law, same place| Renaming a local name, formatting the file or importing under another alias does not change the verdict. Moving the same code to the domain where the form is lawful does.                                                                                                                                                                         |
 | Native failure      | Missing tools, unaudited input, malformed reports and native process failures retain the owner's blocking outcome. A fabricated clean report proves only its parser contract.                                                                                                                                                                      |
 
 For `rewire-mro-membership-to-issubclass`, cover the distinction recorded in

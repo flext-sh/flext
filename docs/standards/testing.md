@@ -326,6 +326,10 @@ FLEXT configuration, owns them.
   Connectivity prerequisite skips follow the root `AGENTS.md` section
   "Production Readiness And Connectivity Tests" and do not prove connectivity or
   production readiness.
+- A fixture of a real service reads its endpoint from the `.env` of its own project and
+  its credential from the container (`FlextTestsDocker.fetch_container_environment`). It
+  reports the error the service gave. On 2026-12-25 three suites failed this rule. The first
+  run of one of them on a real Oracle found a defect that blocked every retry.
 - No retry, fallback, catch-based normalization, compatibility path, or partial
   execution may turn a failure green.
 - A failing test is repaired at the runtime owner or, when the test contradicts observed
