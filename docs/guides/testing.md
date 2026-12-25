@@ -251,7 +251,8 @@ explicit `TESTS` selection, also deselects `slow`;
 its external-gate applicability remains with the same runner owner.
 `make tests-full` retains applicable `slow` items; harness gates keep their
 separate execution scope.
-The generated pre-commit hook runs the rows declared for its own context.
+The generated pre-commit hook runs the same cycle as CI, once and in this order:
+`make setup`, `make check`, `make tests`.
 No compatibility aliases or arbitrary pytest-argument passthrough belong to these
 operations. `TESTS` belongs only to the declared `tests` route; consult
 `make tests OPTIONS=Y` for the generated contract instead of inventing selectors.

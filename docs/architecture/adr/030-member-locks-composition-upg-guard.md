@@ -161,11 +161,10 @@ root `AGENTS.md` "Rig and Lane Contract", which otherwise prohibits a clean tree
 a prerequisite: lock writing pins SHAs that remote CI must reproduce, so only this
 verb requires committed state. No other verb inherits the requirement.
 
-Pre-commit: the generated hook runs `make upg` over the commit being made. There
-the guard does not require the committing repository to be clean; it still
-requires each committed gitlink to equal its member's HEAD. Locks written by that
-run enter the same commit. Outside the hook, `make upg` refuses to run over
-uncommitted work (tracker key `operator-order-2026-11-15-commit-ci-sequence`).
+Pre-commit: the generated hook never runs `make upg`; it runs `make setup`,
+`make check` and `make tests`, in this order
+([ADR-029](029-always-working-one-complete-cycle.md)). `make upg` refuses to run over
+uncommitted work: commit first, then upgrade.
 
 **One-time Rope exception, 2026-10-28.** The operator answered "Autorizar
 exceção pontual para Rope" to the explicit request to update only the Rope pin
@@ -320,8 +319,7 @@ As of this ADR (2026-10-25):
   same exact dependency hierarchy, because every lock pins by SHA and every
   upgrade is `make upg`; the release stamp changes only the project's own
   version line.
-- Outside the generated pre-commit hook, `make upg` refuses to run over uncommitted
-  work; agents commit first, then upgrade.
+- `make upg` refuses to run over uncommitted work; agents commit first, then upgrade.
 - Remote CI stays reproducible: every pinned SHA exists on the remote.
 
 ## Amendment 2026-12-01: the release relocks its own version bump

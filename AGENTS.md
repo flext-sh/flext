@@ -84,6 +84,9 @@ the verbs. On the shared host, run local work through the host runner.
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
+The commit hook and CI run one cycle, once and in this order: `make setup`,
+`make check`, `make tests`.
+
 The cycle of one slice is setup, edit, the host runner's WIP save (which runs
 `make check` once), proof at the real entry point, `make tests`, merge of the
 integration tip with `git merge --no-ff`, and a merged pull request. Order, budgets
