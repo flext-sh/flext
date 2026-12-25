@@ -320,7 +320,8 @@ busy all day.
 | Heavy routes                   | admit in process before work                    | `flext-infra` (`u.Infra` gate admission)     | no wrapper and no consumer queue                   |
 | Generated Make and commit hook | no `timeout` prefix; class marker and pool size | `flext-infra` templates and `make.admission` | public verbs ([ADR-037](037-single-check-gate.md)) |
 | Process runtime                | lock-free signal handlers                       | `flext-cli`                                  | route budgets                                      |
-| Host pressure                  | read from a published snapshot                  | the host-budget owner                        | `flext-infra` does not measure it                  |
+| Host pressure level            | read from a published snapshot                  | the host-budget owner                        | `flext-infra` does not measure it                  |
+| Kernel CPU and disk pressure   | read when a waiter can start                    | `flext-infra` (`execution_budget`)           | the pressure level of the host-budget owner        |
 
 ## Consequences
 
@@ -328,7 +329,7 @@ busy all day.
   together; a wait is visible and names the holders.
 - **Negative:** a verb may wait behind other gates, with no wait deadline. Light
   test selections do not wait; the commit hook keeps its interactive FIFO slot
-  and only skips the load wait.
+  and only skips the pressure wait.
 - **Risks:** a waiter that gave up would only re-queue and lose its place, so
   background processes obey the queue instead of racing a timer. A live owner is
   bounded by its budget, and a dead owner frees its slot at once. Semaphores of
@@ -341,8 +342,8 @@ busy all day.
   repeat behavior.
 - `flext-infra/tests/unit/codemod/test_mod_selection_preflight.py` and
   `tests/unit/check/gate_acceptance_tests.py`: preflight and phase stop.
-- A test of the load rule enables admission, puts the load above the limit and
-  sees the verb poll and proceed once the load drops.
+- A test of the pressure rule enables admission, puts CPU or disk pressure above its
+  ceiling and sees the verb poll and proceed once the pressure drops.
 
 ## State of implementation
 
@@ -357,7 +358,7 @@ table.
 | 4             | Implemented as budget-based expiry; no `ttl_seconds` exists                                                                                                                                                                                       | `_utilities/gate_admission.py`, `config/infra.yaml`                                           |
 | 5, 6          | Implemented; a process that the ticket owner is not an ancestor of does not inherit the ticket and queues instead of failing                                                                                                                      | `_utilities/gate_admission.py` (`_inherited_ticket`), `_constants/make.py`                    |
 | 7, 8          | Implemented. The execution-context guide still computes `(1 + 1) × 2`; item 16 governs                                                                                                                                                            | flext-infra #3151, `config/infra.yaml`                                                        |
-| 9, 10, 11     | Implemented                                                                                                                                                                                                                                       | flext-infra #3100, `_utilities/gate_admission.py`                                             |
+| 9, 10, 11     | Implemented                                                                                                                                                                                                                                       | flext-infra #3100, #3560, `_utilities/gate_admission.py`                                      |
 | 12            | Direction for light runs: `light_test_verb` is absent and `_tests` admits selected runs too. [ADR-037](037-single-check-gate.md) Decision 5 still limits the load queue to the full forms; this item, from the later order of 2026-12-12, governs | `services/cli_routes_workspace.py`                                                            |
 | 13            | Direction: only the CI changed-path filter exists (`docs_only_globs`); the hook has none, no `c.Infra` suffix constant exists, and no public `docs` verb exists (`PUBLIC_VERBS`; [ADR-037](037-single-check-gate.md) lists none)                  | `templates/project/base/.github/workflows/ci.yml.j2`                                          |
 | 14            | Implemented                                                                                                                                                                                                                                       | `config/infra.yaml`, `_utilities/gate_admission.py`                                           |
