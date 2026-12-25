@@ -92,8 +92,9 @@ has already passed its runtime and native validation gates.
    effects rather than manufacturing another suffix.
 3. A facade imports its owned concrete subclasses or subfacades and reexports
    only those through its canonical base-class namespace. Implementations remain
-   in their declaration owners; the facade does not duplicate their bodies or
-   introduce forwarding boilerplate. At each nested stage, callers invoke methods
+   in their declaration owners; the facade does not duplicate their bodies. A
+   generated subfacade imports each class of its private subfolder through the
+   package, inside the method that uses it. At each nested stage, callers invoke methods
    through the nearest composed MRO facade, never through a component subclass or
    its implementation module. A domain facade such as `_utilities/rope.py` owns
    `_utilities/_rope/`; `utilities.py` composes that domain facade, and external
@@ -111,11 +112,13 @@ has already passed its runtime and native validation gates.
    direction and use explicit protocol injection where a runtime back-import
    would otherwise create a cycle.
    The operator's 2026-10-29 clarification limits lazy dispatch to generated
-   `__init__.py` exports. Since 2026-12-22 (operator) the generated form of a facade
-   letter in `src/` also resolves on use, as
+   `__init__.py` exports, as
    [ADR-018](018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22) states.
-   Consumers import the public namespace statically at module
-   scope; method-local, deferred or ad hoc dynamic imports cannot repair a cycle.
+   Consumers import the public namespace statically at module scope. The one
+   exception is a method of a generated domain facade that imports a class of its own
+   private folder
+   ([ADR-018](018-generator-declarations.md#structure-of-every-facade-letter-amended-2026-11-12)).
+   A method-local, deferred or ad hoc dynamic import never repairs a cycle.
    Resolve the responsibility and injected dependency before regenerating those
    exports. Type-only annotations retain their declaring layer's import contract.
 6. Semantic rewiring updates inheritance, annotations, imports, quoted references,

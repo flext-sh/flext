@@ -19,8 +19,8 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
   [01 flext-infra](01-flext-infra.md#items). Remains here: the flext-core facades
   within the module budget of
   [ADR-028 R6](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
-  Next: the engine, `flext-sfy14.19`: with a part not loaded yet, `super()`,
-  `__init__` and the special methods must behave as in the native inheritance.
+  Next: remove the retired engine, `flext-sfy14.19`; then every module of the
+  library imports through a lazy `__init__` until each letter fits the budget.
 - `flext-b4gw3` (P1, epic) - Tool data lives once at each tool's native default and the
   venv syncs in place. Remains: the plan's open slices. Next: land the next slice.
 - `flext-pipol` (P1, epic) - Lazy initialization without pre-discovery. Remains: removal
@@ -48,8 +48,8 @@ Scope: the `c/t/p/m/u` facades, the lazy runtime, and settings/config. Laws:
 - One decision of the
   [hierarchical reuse PRD](../prd/platform/hierarchical-reuse.md#open-decisions):
   the inherited hook for settings and config, an amendment of ADR-016. Next: the operator
-  answers it (P2). The loading form is decided: the engine of ADR-018, under
-  `flext-sfy14.19` (P0).
+  answers it (P2). The loading form is decided: the package map with its cache
+  (ADR-018); the engine leaves under `flext-sfy14.19` (P0).
 - [Runtime capabilities](../prd/platform/runtime-capabilities.md): PRD. Next: the
   public settings reload, slice 1, once the operator accepts it in ADR-016 (P2).
 - ADR-028 Decision 20 items 7-9 (handler-declared operations and execution-level

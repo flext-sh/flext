@@ -52,7 +52,7 @@ starts after them: it deletes what it derives today and keeps declarations only.
 | Nothing is built at import; one instance per class                  | [ADR-016 item 6](../../architecture/adr/016-settings-config-singleton-contract.md#decision) (proposed)                                                                                                                                                                                     |
 | Loading on use and the generated form of a letter                   | [ADR-018, dynamic resolution on use](../../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)                                                                                                                                                   |
 | Bases by class name                                                 | [ADR-028 Decision 10](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)                                                                                                                                                                     |
-| Fewer than 100 new modules per package, letter and entry point      | [ADR-028 Decision 16, R6](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)                                                                                                                                                                 |
+| Fewer than 200 new modules of each FLEXT library per package, letter and entry point         | [ADR-028 Decision 16, R6](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)                                                                                                                                                                 |
 
 Records of other owners that touch the same code:
 
@@ -90,7 +90,7 @@ The first slice of its PRD is integrated
 | `config` reads four layers: packaged, system, user and `<PACKAGE>_CONFIG_DIR`                                                                                                                      | `config_files` in `src/flext_core/_config.py`                                                                             |
 | The layers of `config` use the package name; `settings.config_dir` uses the application name                                                                                                       | the [settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers) |
 | There is no `${NAME}` expansion; `_transform_loaded_yaml` is the only extension point                                                                                                              | `src/flext_core/_config.py`                                                                                               |
-| The loading engine of ADR-018 is in the tip since [#922](https://github.com/flext-sh/flext-core/pull/922); its `make check` and independent review are still owed, and no generated facade uses it | `src/flext_core/flextlazy_namespace.py`                                                                                   |
+| The loading engine of ADR-018 is in the tip since [#922](https://github.com/flext-sh/flext-core/pull/922); the operator retired it on 2026-12-24, its removal is pending, and no project facade uses it| `src/flext_core/flextlazy_namespace.py`                                                                                   |
 
 ### flext-cli
 
@@ -105,7 +105,7 @@ The first slice of its PRD is integrated
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | The generator already knows the bases of every class it reads                              | `PythonModuleFacts.classes` in `src/flext_infra/_models/_codegen/lazy_init.py`                                                              |
 | No gate refuses a consumer that declares again what an upstream library owns               | `src/flext_infra/config/`                                                                                                                   |
-| The fresh-import gate measures the package only, with a limit of 400 modules               | `fresh_import_max_modules` in `src/flext_infra/config/codegen.yaml`                                                                         |
+| The fresh-import gate measures the package, each letter and each entry point. It counts each FLEXT library on its own and warns above the budget of 200 modules | `fresh_import_max_modules` in `src/flext_infra/config/codegen.yaml`                                                                         |
 | Four flext-infra modules already hold `Path.home()` or the literal name of an XDG variable | `workspace/setup_integration.py`, `_utilities/base.py`, `_utilities/gate_admission.py` and `_constants/config.py`, under `src/flext_infra/` |
 
 ## Reuse matrix
