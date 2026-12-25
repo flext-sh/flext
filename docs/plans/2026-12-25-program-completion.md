@@ -88,14 +88,14 @@ repository has zero errors and zero warnings in make check and make tests.
 | 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1             |
 | 7   | Six libraries without a consumer leave the workspace                           | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | nothing                              |
 
-Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to 4
-have different owners and can run at the same time. Row 6 comes after the import laws
-because both rewrite the same facades. The consumers receive each change by
-their own delivery rules: the laws by the last line of row 1, the operations by the last
-step of row 2. Governance of data waits for the
-[first pipeline with a user](../prd/data/data-governance.md#open-decisions), and
-[root publication](../prd/platform/root-publication.md) advances with the import laws, in
-the lane of bead `flext-4rjo3`.
+Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to
+4 have different owners and can run at the same time. Row 6 comes after the import laws
+because both rewrite the same facades. The consumers receive each change by their own
+delivery rules: the laws by the last line of row 1, the operations by the last step of
+row 2. Governance of data waits for the [first pipeline with a
+user](../prd/data/data-governance.md#open-decisions), and [root
+publication](../prd/platform/root-publication.md) advances with the import laws, in the
+lane of bead `flext-4rjo3`.
 
 ## Step 0: finish what is open
 
@@ -197,8 +197,8 @@ targets are done: each one stores or refuses, and three are proven on a real ser
   pipeline declares to read data.
 - [ ] Then convert `flext-tap-oracle`, which has no consumer that reads data: use the
   inherited base instead of reading the whole table, take the access from
-  `flext-db-oracle`, and delete its command line. This also closes the `--help` failure of
-  bead `flext-jt87g`.
+  `flext-db-oracle`, and delete its command line. This also closes the `--help` failure
+  of bead `flext-jt87g`.
 - [ ] Use `FetchRequest.start_value` in each driver whose source documents a filter.
 - [ ] Leave the six [frozen connectors](../prd/platform/capability-retirement.md#open-decisions)
   as they are: corrections and upgrades only.

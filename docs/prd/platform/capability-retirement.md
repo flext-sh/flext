@@ -74,10 +74,11 @@ Imports in the source of the 31 members, the aggregator and five applications, o
 | Six connectors        | nobody                          | frozen until a pipeline of a user runs: decision 2 below                                                                                            |
 | Four connectors       | one pipeline declares them      | stay: order in [connector drivers](../data/connector-drivers.md#open-decisions)                                                                     |
 
-Retired means that the package leaves the workspace and its repository becomes read-only.
-The universal law deletes production code without a consumer. Only the operator freezes a
-library: `flext-grpc`, `flext-plugin` and the six connectors. No other library enters that
-state. Frozen means corrections and upgrades only, with no new capability.
+Retired means that the package leaves the workspace and its repository becomes
+read-only. The universal law deletes production code without a consumer. Only the
+operator freezes a library: `flext-grpc`, `flext-plugin` and the six connectors. No
+other library enters that state. Frozen means corrections and upgrades only, with no new
+capability.
 
 The search of 2026-12-25, over the tips of the members and the checkouts of the outside
 projects, found no import of the six libraries that leave. Their names remain in the
