@@ -315,6 +315,13 @@ longer declares it.
    in the tests, after task 8 of the
    [test-law plan](../../plans/2026-12-25-test-law-codemod.md). Ruff then detects the form
    with no engine code, and the Rope row is only its repair.
+
+   The security gate has a second exception with the same ended reason, and it leaves in
+   the same change. Key: `tools.bandit.skips` in the same file. Old value:
+   `[B101, B404, B603]`. New value: `[B404, B603]`. Both keys are packaged, so a project
+   outside this organization receives them with its next lock. Before that lock, its own
+   plain `assert` statements are repaired, or the operator answers which test laws bind it
+   (task 11 of the same plan).
 6. Refused by the operator on 2026-12-25: no diagnostic enters `pyrefly.errors`. The
    proposal was `explicit-any`, `method-assign`, `protected-access`,
    `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match` and
@@ -325,11 +332,11 @@ longer declares it.
    same place.
 8. Accepted by the operator on 2026-12-25: `pydantic-adapter-typeform`,
    `pydantic-adapter-typeform-annotated-none` and `recursive-type-alias` are withdrawn.
-   They answered to Pyright and Mypy, which are retired. Measured with Pyrefly 1.5.3:
-   `u.type_adapter` infers the declared type of an alias without the conversion, also of
-   a recursive alias. A direct `TypeAdapter` of an alias gives `TypeAdapter[Unknown]`
-   with and without it, so an alias goes through `u.type_adapter`. The ruling of
-   2026-10-31 in
+   They answered to Pyright and Mypy, which are retired. Measured with Pyrefly 1.5.3 on
+   `t.JsonMapping` of `flext-core`: `u.type_adapter` and a direct `TypeAdapter` both infer
+   `TypeAdapter[Mapping[str, JsonValue]]`, with and without the conversion. An alias still
+   goes through `u.type_adapter`, because that is the owner of the adapter, not because of
+   the checker. The ruling of 2026-10-31 in
    [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
    on where `TypeForm` is imported from does not change.
 9. Accepted by the operator on 2026-12-25: `typing.cast` is forbidden everywhere, also in
@@ -338,10 +345,12 @@ longer declares it.
    `typing.cast` on that day: 185, of which 118 in `src`, 65 in tests and 2 in examples;
    `flext-core` has 14 in `src` and 49 in tests. The 75 of the ledger counts another way.
 10. Accepted by the operator on 2026-12-25: a layer exists when the package declares
-    something in it. `require-canonical-facade-family`, `require-service-facade-layers` and
+    something in it or composes two or more parents in it. `require-canonical-facade-family`, `require-service-facade-layers` and
     `require-family-base-module` are withdrawn. All 31 members already have the five
-    letters, so nothing changes today. A letter without its own declaration still resolves
-    from the package root.
+    letters, so nothing changes today. A letter without its own module still resolves from
+    the package root, but only to one parent. The `t` of `flext-tap-ldif` declares nothing
+    and joins `FlextMeltanoTypes` and `FlextLdifTypes`; the `t` of `flext-meltano` alone has
+    no `Ldif`. Eight facades in six members have this form, and they stay.
 
 ## Research evidence
 

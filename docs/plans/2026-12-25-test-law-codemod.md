@@ -504,7 +504,8 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 1. **The Ruff exception for `assert` in tests**, decision 5 of the
    [PRD](../prd/infra/infra-least-code.md#open-decisions). **Authorized on 2026-12-25:**
    the row leaves after task 8, when no plain `assert` is left in the tests, and not
-   before. Ruff then detects the form in every project and task 5 is only its repair.
+   before. The `B101` skip of the security gate leaves in the same change. Ruff then
+   detects the form in every project and task 5 is only its repair.
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
