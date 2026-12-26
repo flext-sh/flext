@@ -161,8 +161,17 @@ found no second implementation, not that a review closed the question.
 | Applications                                   | one library per capability they use     | the domain                                        | see [operation transports](operation-transports.md)          |
 
 A connector has two parents. Native C3 order resolves the diamond, with the mechanics
-parent first and the system parent second in all five letters. `flext-tap-oracle-oic`
-inverts that order in `u`.
+parent first and the system parent second in all five letters.
+
+In four libraries today, the parents of one letter differ from the rest, in set or in
+order:
+
+| Library                | Letter   | Parents of that letter                        | Parents of the others               |
+| ---------------------- | -------- | --------------------------------------------- | ----------------------------------- |
+| `flext-grpc`           | `c`      | `flext-core`                                  | `flext-cli`                         |
+| `flext-dbt-ldif`       | `m`      | `flext-meltano`                               | `flext-meltano`, `flext-ldif`       |
+| `flext-dbt-oracle`     | `c`, `m` | `flext-meltano`                               | `flext-meltano`, `flext-db-oracle`  |
+| `flext-tap-oracle-oic` | `u`      | `flext-oracle-oic`, `flext-meltano`: inverted | `flext-meltano`, `flext-oracle-oic` |
 
 ## What every library contains
 

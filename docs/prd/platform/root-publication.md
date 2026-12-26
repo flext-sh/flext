@@ -67,16 +67,25 @@ Anchor case, reported by a consumer's integration session on 2026-12-24 (the fai
 was not reproduced at that revision): a consumer imported
 `flext_api.services.FlextApiClient` in three modules,
 `flext_api.services.FlextApiAsyncClient` in one, and
-`flext_infra.workspace.FlextInfraWorkspaceDetector` in the tests. None of the three names
-had a route at its root:
+`flext_infra.workspace.FlextInfraWorkspaceDetector` in the tests. Reading the code:
 
-- the asynchronous client cannot enter the facade's MRO, because the synchronous and
+- at the revision read, the `flext_api` root published neither of the two clients; they
+  existed only in
+  [`flext_api.services`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/__init__.py);
+- the `FlextApi` facade covers synchronous HTTP, and one module of the same consumer
+  already uses it;
+- the asynchronous client cannot enter the facade's MRO: the synchronous and
   asynchronous parts define the same `request` method
-  ([`request.py`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/request.py),
-  [`async_request.py`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/async_request.py));
-- the workspace detector was a service of the `workspace` subpackage;
-- the same consumer declared its own HTTP protocol that mirrored the `flext-api` client
-  pair, because the root offered no contract.
+  ([`request.py:26`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/request.py#L26),
+  [`async_request.py:28`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/async_request.py#L28));
+- the workspace detector is a service of the `workspace` subpackage and the
+  `flext_infra` root does not publish it; the `FlextInfra` facade imports it from that
+  subpackage
+  ([flext-infra `api.py`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/api.py)).
+
+The same consumer declares its own HTTP protocol that mirrors the `flext-api` client
+pair. At the revision read, the root offered no contract; flext-api #271 added
+`p.Api.AsyncRequester` beside `p.Api.Requester`.
 
 ## Goals
 
@@ -235,7 +244,17 @@ the evidence, the evidence wins.
 
 ## Open questions for the operator
 
-1. **Dead reference.** Do projections that cite `UNIVERSAL_CORE.md` start pointing to
+1. **Asynchronous HTTP at the root.** Delivered: both forms, in
+   [flext-api #271](https://github.com/flext-sh/flext-api/pull/271). The port lets the
+   consumer delete its local protocol and the class is its factory. The operator did not
+   answer this question by name; R-13 of the [outbound HTTP PRD](outbound-http.md),
+   which the operator approved, covers only the port.
+2. **"Nearest public package" branch.** Does it stay accepted as a consumer route from
+   outside the owning package (current text of ADR-028, Decision 10, item 1), or does it
+   become diagnosis only? The answer changes ADR-028; this PRD does not change it alone.
+3. **Workspace reading.** In `u.Infra` (pure read of files and Git) or as an operation
+   of the `FlextInfra` facade?
+4. **Dead reference.** Do projections that cite `UNIVERSAL_CORE.md` start pointing to
    the global law?
 
 Answered:
