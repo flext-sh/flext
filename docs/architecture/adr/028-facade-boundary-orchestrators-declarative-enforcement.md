@@ -232,46 +232,28 @@ only while the pytester plugin is active.
   invocation owns analysis and publication; historical declaration bytes used
   only to authenticate an interrupted cutover never become publication effects.
 
-  1. **Deprecation scope.** The FLEXT CLI/API service migration follows
-     [ADR-019 item 5](019-service-contract-ports-operations.md#decision)
-     (`operator-order-2026-12-16-flext-cli-api-atomic`). Its cutover is atomic,
-     with no marked transition. The following window applies outside that scope.
+  1. **Public API migration.** Move all known consumers in the complete worktree
+     with the change, including [CLI/API services](019-service-contract-ports-operations.md#decision).
+     Replace the implementation once. Only the old public entry point remains
+     temporarily, delegating to the new owner without loading it eagerly.
+     Use stdlib `warnings.deprecated` with `compat: <old> -> <new owner>; fix: <exact rewire>`
+     and the equivalent PEP 593 marker for constants. Emit a `DeprecationWarning`
+     on old access only. Report each remaining use as an error and fix it
+     immediately, including external consumers. The marker itself is valid
+     during the window. [Decision 21](#decision-21) still applies immediately.
 
-     Operator order 2026-10-24 (verbatim): "toda a assinatura
-     antiga fica marcada com warning indicando o caminho novo até migrarmos tudo e daí
-     exterminamos o código antigo (isso tem que incluir os projetos externos mais
-     tarde)" and "não é contradição, é garantir que não vamos manter ABSOLUTAMENTE NADA
-     DE CÓDIGO ANTIGO DE COMPATIBILIDADE E SEM QUEBRAR O PROJETO" (tracker memory
-     `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or renamed
-     public signature stays as a thin pass-through to its new owner, marked with the
-     stdlib `warnings.deprecated` marker `compat: <old> -> <new owner>; fix: <exact
-     rewire>`. A constant carries the equivalent PEP 593 marker (bead `flext-1engx.12`).
+     **One deadline per old path.** Record the first available version carrying
+     the warning and its publication timestamp in UTC from the release record.
+     The deadline is that timestamp plus seven days. Show the replacement,
+     deadline and remaining time with the warning. Derive the countdown from
+     this fixed deadline, never from merge, installation or first use. Later
+     releases, documentation edits and consumer scans cannot reset it.
 
-     The marked declaration does not fail CI. Every remaining use of it does: type
-     checkers report deprecated use as an error, and that report is the census. The
-     rewire is applied by rule in each consumer's wave (bead `flext-1engx.11` for
-     external projects), and every use is fixed immediately within the one-week
-     window (Decision 7 item 1).
-
-     Operator order 2026-12-05 makes this item the owner of the general rule. It
-     applies to every interface use and every standard enforcement: a replaced
-     interface or a marked pass-through may emit a `DeprecationWarning` for at most
-     one week after its marked transition lands. That event is the landing of the
-     replacement that introduces the deprecation, not the original introduction of
-     the old interface.
-     A documentation update or a new consumer census does not restart the window.
-     The old path is deleted when the week ends. Every warning or reported use is
-     fixed immediately; consumer waves do not postpone a reported use. An exception
-     exists only when the operator documents and authorizes it. An unmarked old
-     path, or a marked path past its week, is a defect. The 2026-12-05 order also
-     gave this window to a newly enforced standard; since 2026-12-22
-     [Decision 21](#decision-21) prevails and a standard has no window: every
-     violation aborts. Current state (2026-12-24): Pyrefly's `deprecated` error
-     reports every use of a marked function, method or class. It does not read the
-     marker of a constant, so a use of a marked constant passes. Nothing detects a
-     marked declaration past its week: the rule that reported the declaration was
-     deleted on 2026-10-25 (flext-infra `bb7000e50d`). [Enforcement](#enforcement)
-     lists both gaps; bead `flext-xws5d` holds the correction.
+     Verify both paths, the warning and the deadline boundary. Track removal
+     and the external consumer census in the Bead. Delete the old path by the
+     deadline. Missing publication evidence for a released transition or a
+     surviving expired path fails validation. Only the operator can document
+     and authorize an exception. See [Enforcement](#enforcement) for gaps.
 
 ### Decision 8
 
@@ -1053,9 +1035,8 @@ do not satisfy this amendment. Existing lint policies, budgets and axioms remain
        a typed deprecation warning (`compat: <old> -> <new owner>; fix:
        <rewire>`), an automatic usage census in which every reported use is a
        finding in its consumer, and correction in consumer waves through `make mod`.
-       Every reported use is fixed immediately, and the route is deleted within
-       one week of its marked transition landing (Decision 7 item 1). No dual
-       fallback; an unmarked old path is a defect.
+       Fix every reported use immediately and retire the marked route by
+       the deadline in Decision 7 item 1. Never retain two implementations.
      - **BLOCKED-ON-ROPE-CAPABILITY reporting.** A site with no rope-expressible
        equivalent is reported as blocked on a named rope capability and keeps its
        source; it never silently keeps an alternative parser. The report permits

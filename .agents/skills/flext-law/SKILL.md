@@ -159,16 +159,17 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - For a CLI/API service change, follow ADR-019 items 4–5 (`docs/architecture/adr/019-service-contract-ports-operations.md#decision`)
   and ADR-028 Decision 20 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20`).
   Trace the subcommand and API call to one service handler and its injected ports.
+  Check ADR-019 Decision 2 in both directions. Reject peer and cross-family
+  imports in `_services` and `_adapters`. Only internal facades may import
+  their own deeper modules.
   Update the owning docs, ADR, memory and Bead before code and at each step.
-  Record every consumer moved, the removal of the old path in the same phase and
-  the real CLI/API results on each synchronized integration tip before advancing.
-- Outside that migration, a removed or renamed public signature with consumers follows the
-  deprecated-signature window (ADR-028 Decision 7; tracker memory
-  `operator-ruling-2026-10-24-deprecated-signature-window`). It stays a marked
-  pass-through to its new owner for at most one week after landing, every use is
-  fixed immediately, and it is then deleted unless the operator documents and
-  authorizes an exception (ADR-028 Decision 7 item 1). This window is the route to
-  zero compatibility code, not an alias exception.
+  Record each migrated consumer and verify real CLI/API results on each tip.
+- For every public API change, apply ADR-028 Decision 7 item 1. Migrate all
+  known callers in the complete worktree. Verify the old path warns and
+  delegates, the new path is silent and both preserve lazy imports. Record
+  first availability, deadline, countdown, census and removal in the Bead.
+  Run `make upg`, `make gen`, `make lints` and `make tests` on the complete
+  worktree before commit and push.
   The operator's 2026-10-28 generic-typing-wrapper cutover in that same ADR requires
   complete consumer, rule and documentation migration for retired generic wrappers;
   preserve domain aliases and native collection semantics rather than restoring

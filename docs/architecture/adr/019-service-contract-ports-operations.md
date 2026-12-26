@@ -147,6 +147,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    ports: it constructs and selects no implementation.
    Services never call `fetch_global()`, port-free ones included: every dependency is
    held as a `p` protocol.
+   Modules in `_services` and `_adapters` never import peers or each other.
+   Only an internal facade may import its own deeper modules. Connect the
+   two families through injected ports and their public contracts.
    There is no Protocol-keyed container and no `FlextService.compose(container)`
    (operator ruling 2026-09-26; the conditional slice S2b is removed). The container
    stays a truthful registry of named infrastructure (S2), never a port resolver.
@@ -217,9 +220,10 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    subcommand from the same service handler the API uses. Callers supply request data and
    receive the operation's result. Only the service that owns the operation
    binds concrete adapters to typed ports through `flext-core` (Decision 2). Keep
-   service construction and adapter selection private. Move all consumers, preserve
-   behavior and delete the replaced path in the same phase. Do not introduce
-   fallbacks, placeholders, compatibility wrappers or a deprecation window.
+   service construction and adapter selection private. Migrate every known
+   caller and remove the previous implementation in the same phase. For a
+   changed public path, retain only the marked delegation required by
+   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
 
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
