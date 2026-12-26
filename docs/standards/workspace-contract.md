@@ -956,23 +956,11 @@ CLI + pytest plugin, **never imported at runtime**.
     hooks, scenario data); `examples/`, `scripts/` and every other Python folder follow
     the `src/` rules exactly.
 
-  - **CLI/API service migration.** Apply [ADR-019 item 5](../architecture/adr/019-service-contract-ports-operations.md#decision)
-    across FLEXT consumers. This migration has no deprecation window.
-
-  - **Deprecated-signature window outside that migration** (tracker memory
-    `operator-ruling-2026-10-24-deprecated-signature-window`). Every removed or
-    renamed public signature stays as a thin pass-through to the new owner, marked
-    with stdlib `warnings.deprecated` (`compat: <old> -> <new owner>; fix: <rewire>`).
-    Constants carry the equivalent PEP 593 marker (bead `flext-1engx.12`). The marked
-    declaration never fails CI. Every use of it is reported and fails, and that report
-    is the census. Owner: [ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
-    (operator order 2026-12-05): the pass-through, or any replaced interface, may emit
-    a `DeprecationWarning` for at most one week after it lands (an enforced standard
-    has no window: under ADR-028 Decision 21 it aborts); every
-    warning or reported use, external projects included, is fixed immediately, and the
-    old path is deleted when the week ends. Exceptions exist only when the operator
-    documents and authorizes them. An unmarked old path, or a marked path past its
-    week, is a defect.
+  - **CLI/API and public signatures.** Migrate services and all known callers
+    together under [ADR-019 item 5](../architecture/adr/019-service-contract-ports-operations.md#decision).
+    Follow the [deprecated-signature window](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+    for the old public entry point. Verify its warning and release-based
+    countdown, the new path and the absence of remaining consumer uses.
 
   - The rules are identical in every project, applied as automatically as possible by
     flext-infra and the code-review graph; duplication and domain violations are
