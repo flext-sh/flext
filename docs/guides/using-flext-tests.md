@@ -161,7 +161,9 @@ The following example tests the toolkit's actual public payload contract:
 ```python
 from __future__ import annotations
 
-from tests import c, r, tm, u
+import pytest
+
+from tests import r, tm
 
 
 class TestsPublicResultContract:
@@ -171,11 +173,11 @@ class TestsPublicResultContract:
         """Public result contract cases."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @pytest.mark.parametrize(
         "payload",
         [
-            u.Tests.param("", id="empty-payload-is-success"),
-            u.Tests.param("ação", id="unicode-payload-is-preserved"),
+            pytest.param("", id="empty-payload-is-success"),
+            pytest.param("ação", id="unicode-payload-is-preserved"),
         ],
     )
     def test_success_preserves_payload(payload: str) -> None:
@@ -191,10 +193,9 @@ class TestsPublicResultContract:
 
 ## Declarative public contracts
 
-The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
-generator; `u.Tests.param` and `pytest.raises` expose native pytest functions
-through their shared owner. There is no per-project wrapper, dispatch table or
-new declarative language. `tm` remains the assertion owner.
+The example imports `pytest` in its native form (operator, 2026-12-25), so that Ruff
+applies its `pytest` rules. There is no facade, per-project wrapper, dispatch table or new
+declarative language for `param`, `raises` or `mark`. `tm` remains the assertion owner.
 
 For a project operation, replace only the operation-specific data and public
 call, then compare its observed result with an independent expectation. Use the
@@ -204,7 +205,7 @@ together and different lifecycle conditions in separate tests.
 
 | Need                                       | Existing public surface                         | Design constraint                                                              |
 | ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
-| Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
+| Named input/output cases                   | `pytest.mark.parametrize` and `pytest.param`    | Stable IDs; required empty tables fail collection                              |
 | Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
 | Exceptions                                 | `pytest.raises`                                 | Assert the documented category and public detail; do not catch every exception |
 | Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |

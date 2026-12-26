@@ -94,8 +94,10 @@ members and by running the installed packages on Python 3.13.
 | R-09 | Could    | A plugin is found only by its installed entry point and is checked by calling it                          | Future |
 | R-10 | Could    | A job that outgrows one host is the same operation, started by an external scheduler                      | Future |
 
-R-01 is the body of `reset_for_testing` under a public name, with the exception turned
-into a result. The test helper then calls it, so there is still one implementation. R-03
+R-01 is `reload_global()`, delivered by
+[flext-core #947](https://github.com/flext-sh/flext-core/pull/947). It shares loading,
+validation and publication with `reset_for_testing`, so there is still one
+implementation. The helper stands for a new process and may change a fixed field. R-03
 details R-06 of [service composition](service-composition.md): settings
 arrive as a value, and new settings arrive as a new value.
 
@@ -105,7 +107,7 @@ Each row sits in the lowest library that all its users share.
 
 | Capability                      | Owner                                   | Reused as is                                 | New code                                        |
 | ------------------------------- | --------------------------------------- | -------------------------------------------- | ----------------------------------------------- |
-| Read settings again             | `flext-core`, `FlextSettings`           | source loading, validation, publication      | one method; the test helper delegates to it     |
+| Read settings again             | `flext-core`, `FlextSettings`           | source loading, validation, publication      | `reload_global` and the check of fixed fields   |
 | Coherent copy                   | `flext-core`, `clone`                   | all of it                                    | none                                            |
 | Decide when                     | composition root of the application     | the signal module, or a declared operation   | one line per application                        |
 | Event inside the process        | `flext-core`, dispatcher                | all of it                                    | none                                            |
@@ -149,7 +151,7 @@ uptime or duration target of the 2025 plan.
 
 | Metric                                                | Today | Target | Measurement method              | Review point        |
 | ----------------------------------------------------- | ----: | -----: | ------------------------------- | ------------------- |
-| Supported ways to reload settings                     |     0 |      1 | public methods of the class     | delivery of slice 1 |
+| Supported ways to reload settings                     |     1 |      1 | public methods of the class     | delivery of slice 1 |
 | Public methods that announce what they do not do      |     2 |      0 | reload pair of `flext-plugin`   | delivery of slice 2 |
 | Runtime dependencies added by the MVP                 |     0 |      0 | diff of `[project]`             | delivery of slice 2 |
 
@@ -157,7 +159,7 @@ uptime or duration target of the 2025 plan.
 
 | Slice | Owner          | Delivers                                                         | Depends on                |
 | ----- | -------------- | ---------------------------------------------------------------- | ------------------------- |
-| 1     | `flext-core`   | R-01, R-02 and R-05; `reset_for_testing` delegates               | decision 1                |
+| 1     | `flext-core`   | R-01, R-02 and R-05; delivered on 2026-12-25                     | none                      |
 | 2     | `flext-plugin` | R-06: the reload pair and the loader that does not load leave    | decision 2                |
 | 3     | first service  | R-03 and R-04 in one long-running consumer                       | slice 1                   |
 | 4     | first consumer | R-07, replacing the hand-written registry instead of wrapping it | decision 3 and a consumer |
@@ -183,17 +185,17 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 ## Open decisions
 
-1. Accept the public reload as an amendment of ADR-016, which records lifecycle and
-   reload as open. Recommendation: accept; it renames behavior that already exists.
+1. Accepted on 2026-12-25: the public reload, as an
+   [amendment of ADR-016](../../architecture/adr/016-settings-config-singleton-contract.md#amendment-2026-12-25-a-public-reload-of-the-settings).
 2. Remove the reload pair and the file loader of `flext-plugin`. Whether the package is
    archived belongs to [capability retirement](capability-retirement.md);
    this one asks only that no method announces a false result.
-3. Accept that telemetry returns over OpenTelemetry, with its first consumer. The registry
-   of `flext-observability` leaves with the package, by
-   [capability retirement](capability-retirement.md).
+3. Accept that telemetry returns over OpenTelemetry, with its first consumer. That
+   `flext-observability` leaves, with its registry, is decided in
+   [capability retirement](capability-retirement.md#open-decisions).
 
 ## Approval
 
-| Stakeholder    | Decision | Date       |
-| -------------- | -------- | ---------- |
-| FLEXT operator | Pending  | 2026-12-24 |
+| Stakeholder    | Decision                             | Date       |
+| -------------- | ------------------------------------ | ---------- |
+| FLEXT operator | Decision 1 accepted; 2 and 3 pending | 2026-12-25 |
