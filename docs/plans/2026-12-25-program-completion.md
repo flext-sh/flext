@@ -51,19 +51,27 @@ PRIORITY, in this order: lose no law and no business rule; do not generalize out
 domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
 change that adds more lines than it removes is redesigned.
 
-LOOP, one step per pull request:
-1. Branch from the integration tip. Run make setup and confirm that
-   .git/hooks/pre-commit exists: without it a commit runs no gate.
-2. Prove zero on the untouched tip. A red tip is corrected first, in its own pull request.
-3. Write the failing test, then the smallest change.
-4. Prove it at the real entry point: the console command, the HTTP route, or the real
-   service. A skipped test is not evidence.
-5. Run make upg when a supplier moved, make gen until it writes nothing, make lints, make
-   tests. The commit hook runs setup, check and tests once. Never run a *-full verb to
-   prove a step.
-6. Read the tips and Notion again. Merge the moved tip with --no-ff, open the pull
-   request, and merge it by merge commit when its required checks are green.
-7. Update the row here, the state in the PRD, and the bead, with the evidence.
+LOOP, one step per pull request (2026-12-26 single flow: GSD method without plugin or
+.planning/; bead holds state, ai-hub wip drives, FLEXT SOP DONE defines done; max 3
+active epics in FLEXT, one per owner — a new one opens only when one closes, and the
+rest are merged, closed with proof, or queued without losing scope; phase 0 runs once
+per epic with SHA and date on the bead, delta-only on resumption, and a new origin
+enters only the phase it affects):
+1. Start a lane from the integration tip and run make setup.
+2. Complete the implementation in src. Only a defect that blocks the epic's next step or
+   breaks the tip or runtime interrupts the epic; everything else becomes a bead with
+   proof and enters the queue.
+3. Prove it at the real entry point: the console command, the HTTP route, or the real
+   service. Fix any gap inside the same phase, up to 3 rounds; after that, redesign the
+   phase or escalate to the operator. A skipped test is not evidence.
+4. Add the regression test and run make lints.
+5. Independent fresh-context review (reports only correctness, request, ADR, or
+   regression findings). The reviewer fixes what it finds and lands the PR; whoever fixed
+   does not approve their own fix.
+6. Save once with ai-hub wip save (the commit hook runs make check and tests once; never
+   run a *-full verb or manual make check before save). Ship and land by merge commit.
+7. Run the same proof on the integration tip, update the row here, the state in the PRD,
+   and close the bead with Implemented, Verified, and Not verified.
 Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.
 
 NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
@@ -176,8 +184,10 @@ requests of about twenty other members: list them first.
 | 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1             |
 | 7   | Six libraries without a consumer leave the workspace                           | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | nothing                              |
 
-Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to
-4 have different owners and can run at the same time. Row 6 comes after the import laws
+Take row 7 as soon as you can: each later row then changes six libraries less. Keep at
+most 3 active epics at once, one per owner (a new one opens only when one closes; the
+rest are merged, closed with proof, or queued without losing scope). Row 6 comes after
+the import laws
 because both rewrite the same facades. The consumers receive each change by
 their own delivery rules: the laws by the last line of row 1, the operations by the last
 step of row 2. Governance of data waits for the
