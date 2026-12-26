@@ -29,11 +29,11 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   flext-tests and the host runner (operator, 2026-12-22). Measured at the tip on
   2026-12-22: `flext_infra.u` loads 1,929 modules and `flext_infra.cli` 1,939, every library
   included. The budget is fewer than 200 of each FLEXT library: on 2026-12-24
-  `flext_infra.u` loads 474 of its own, 281 of flext-cli and 210 of flext-core. Measured on 2026-12-23 with core, cli and infra at their tips:
-  the host runner's `--help` loads 3,875 modules and takes 11 s of CPU. Order: (1) the
-  codemod no longer stops on the host runner (`flext-qq72t`); (2) the retired
-  engine leaves flext-core (`flext-sfy14.19`) and its generator leaves flext-infra
-  (`flext-sfy14.26`), as
+  `flext_infra.u` loads 474 of its own, 281 of flext-cli and 210 of flext-core. Measured
+  on 2026-12-23 with core, cli and infra at their tips: the host runner's `--help` loads
+  3,875 modules and takes 11 s of CPU. Order: (1) the codemod no longer stops on the
+  host runner (`flext-qq72t`); (2) the retired engine leaves flext-core
+  (`flext-sfy14.19`) and its generator leaves flext-infra (`flext-sfy14.26`), as
   [ADR-018](../architecture/adr/018-generator-declarations.md#dynamic-resolution-on-use-restored-2026-12-22)
   states; (3) flext-core, flext-cli and flext-infra receive divided facades
   and strict imports in one change each, the import gate with flext-infra
@@ -106,8 +106,9 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 ## Without an owning bead yet
 
 - [flext-infra with less code](../prd/infra/infra-least-code.md), PRD in Draft:
-  the ledger of retired rules comes before any reduction of the engine (P0). These
-  entries of that ledger had lost their text in the docs; the laws bind, and the ids name
+  the [ledger of retired rules](../prd/infra/retired-rule-ledger.md) comes before any
+  reduction of the engine (P0); it lists 188 lost rules, restored by `flext-brr3y.16`.
+  These entries had lost their text in the docs; the laws bind, and the ids name
   rules deleted on 2026-12-14. Each entry says which part something still judges, as
   read and run on 2026-12-24; where it names nothing, no detector was found. The mapping
   is tracked in `flext-brr3y`:
@@ -137,6 +138,26 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
     `r[M].from_validation`; consecutive guards collapse from the last one up; unused
     `outcome = r[...]` aliases go with their imports. `result-failure-rebind` executes
     only its own form.
+- Test laws in the codemod (P0, operator order 2026-12-25): one group of rows, one call,
+  every site repaired, retired or refused. Owner of the order of work:
+  [plan](../plans/2026-12-25-test-law-codemod.md), slice 2a of the
+  [PRD](../prd/infra/infra-least-code.md#delivery-order); parents `flext-brr3y.11` and
+  `flext-wjozx`. Next: task 1 of the plan.
+- Imports, places, names and composition by codemod (P0, operator order 2026-12-25): the
+  [PRD](../prd/infra/import-law-codemod.md) measured 23 wrong verdicts in 25 probes and
+  905 admitted sites reported among 2,343. The
+  [plan and goal prompt](../plans/2026-12-25-import-law-codemod.md) has eleven
+  steps that any agent with Git access can start; the last ones reach every project that
+  uses FLEXT, with zero errors and warnings before and after. The operator
+  answered its three questions: subfacades import from the package, 476 modules move into
+  the closed list of places, and tests may import `pytest`. Next: step 1, the cases; then
+  the reduction, before any new rule.
+- Every other retired law by codemod (P0, operator order 2026-12-25): the [plan of the
+  retired laws](../plans/2026-12-25-retired-law-batches.md) has the order of the whole
+  program, one goal prompt for any agent with Git access, and 61 laws that take 178 old
+  ids. The operator refused new lint keys on 2026-12-25, so each law has its row or its
+  phase. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, or delivery
+  2c, 3a, 3c or 4a. No operator decision of the PRD is open.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
   [same PRD](../prd/infra/infra-least-code.md#one-rope-cycle); parent bead

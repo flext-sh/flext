@@ -12,7 +12,7 @@
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED
+- **Status:** ACCEPTED, 2026-12-25, by the operator
 - **Date:** 2026-12-24
 - **Relates to:** ADR-019
 
@@ -21,8 +21,15 @@
 Requirements, order and acceptance are in the
 [operation transports PRD](../../prd/platform/operation-transports.md).
 [ADR-019](019-service-contract-ports-operations.md) stays the owner of the service
-contract. Decisions 1 to 6 exist as candidate patches; nothing is integrated. Number 040
-belongs to [ADR-040](040-outbound-http-capability-ownership.md).
+contract. Number 040 belongs to [ADR-040](040-outbound-http-capability-ownership.md).
+
+Acceptance fixes the direction. What runs today is only what this table calls integrated;
+a decision without evidence is not a description of the code.
+
+| Decision | State          | Evidence                                                                                                                             |
+| -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1        | Integrated     | [flext-core #928](https://github.com/flext-sh/flext-core/pull/928), [flext-cli #593](https://github.com/flext-sh/flext-cli/pull/593) |
+| 2 to 8   | Not integrated | the [delivery plan](../../plans/2026-12-25-operation-transports-delivery.md) has the order and the state                             |
 
 ## Context
 
@@ -49,24 +56,29 @@ Two facts about the consumers decide the design:
 ## Decision
 
 1. **Operations are the API.** No second contract, registry, job language or bytecode.
-   `u.service_operations` is the catalog. `u.invoke_operation` becomes the only way a
+   `u.service_operations` is the catalog. `u.invoke_operation` is the only way a
    transport runs an entry: it validates once, converts transport text even for a strict
-   model, and rejects input the operation does not take.
+   model, and rejects what the request model refuses. An operation without a request
+   rejects any field.
 2. **Publication is explicit.** `u.service_operations(service, names=...)` selects what
    a transport publishes, and an unknown name fails. The HTTP application has no default
-   for `names`.
-3. **A command needs `write` unless it declares otherwise.** Today `h.handler` gives
-   `read` to a command that stays silent. No transport enforces scopes now; a remote one
-   must.
-4. **HTTP belongs to `flext-web`** (ADR-019 Decision 5). FastAPI derives parsing,
-   validation and OpenAPI from the request model. A query is GET and a command is POST.
-   The caller is admitted before the input is validated.
+   for `names`. The names are a selection the owner of the service declares for one
+   network, not the hand-kept route list ADR-019 Decision 5 forbids: command, path,
+   input and scope still come from the operation, and a stale name fails.
+3. **A command needs `write` unless it declares otherwise.** A query needs `read`. An
+   explicit scope wins. No transport enforces scopes now; a remote one must.
+4. **HTTP belongs to `flext-web`** (ADR-019 Decision 5). The entry is
+   `web.application`, as ADR-019 names it. FastAPI derives the OpenAPI document from the
+   request model and stays private to `u.Web` and `t.Web`. A query is GET and a command
+   is POST. The caller is admitted before the input is read, and Decision 1 parses it.
 5. **Authorization is an injected port** with the signature that the `flext-auth`
    provider already has. There is no default.
 6. **One failure table per transport**, keyed by `c.ErrorCode`. An unknown code is a 500
    whose cause is logged and never sent.
 7. **MCP is the HTTP application, not a second projection.** `FastMCP.from_fastapi`
-   turns the published operations into tools. FLEXT gains no package and no MCP code.
+   turns the published operations into tools. FLEXT gains no package and no MCP code; the
+   MCP server imports FastMCP in its own `u`. The PRD keeps the form open until AC-08
+   proves one identity per user.
 8. **A policy a transport cannot honour is refused at composition.** HTTP rejects `job`
    and ticketed operations until a consumer needs them (ADR-019 Decision 11).
 
@@ -76,8 +88,8 @@ Two facts about the consumers decide the design:
 | -------------------------------- | --------------------------------------------------- | --------------------------- |
 | Catalog and request schema       | `u.service_operations`, Pydantic models             | the `names=` selection      |
 | Run one operation                | `u.validate_value`, the original method             | `u.invoke_operation`        |
-| Command line                     | `cli.result_route`                                  | `cli.operation_route`       |
-| HTTP, OpenAPI, input errors      | FastAPI, `web.create_fastapi_app`                   | `u.Web.Operations`          |
+| Command line                     | `cli.result_route`                                  | `cli.service_routes`        |
+| HTTP, OpenAPI, input errors      | FastAPI, `web.create_fastapi_app`                   | `web.application`           |
 | Token, realm keys, scopes        | `flext-auth` provider                               | codes on its failures       |
 | MCP tools                        | `FastMCP.from_fastapi`                              | none                        |
 | ETL compatibility                | Meltano, `singer_sdk`, the `flext-meltano` bases    | none                        |

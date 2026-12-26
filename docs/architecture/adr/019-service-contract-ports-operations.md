@@ -85,9 +85,9 @@
   rule fails every command that reads config. Help still loads no config domain, a
   command whose owner reads no config loads none, and no other package gains an
   exemption from items 1 and 4.
-- **Related proposal, 2026-12-24:** [ADR-041](041-one-operation-every-transport.md)
-  proposes how a transport selects, authorizes and runs the operations of Decision 4. It
-  changes nothing here before it is accepted.
+- **Related decision, accepted 2026-12-25:**
+  [ADR-041](041-one-operation-every-transport.md) decides how a transport selects,
+  authorizes and runs the operations of Decision 4.
 
 ## Context
 
@@ -195,7 +195,9 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 
 5. **One transport contract (amended 2026-10-24).** Operations are the only public
    surface a transport serves. Adapters derive everything from
-   `u.service_operations` and never take a hand-kept route, command or option list:
+   `u.service_operations` and never take a hand-kept route, command or option list. A
+   transport that reaches a network also receives the names it may publish
+   ([ADR-041 Decision 2](041-one-operation-every-transport.md#decision)):
     - CLI: `flext-cli` exposes `cli.run(source)` and `cli.entry(source)`; a member's
       console script is `main = cli.entry(<facade>)` in `api.py`. Typer and Click are
       private to `flext-cli`.
@@ -238,8 +240,8 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    `loc_cap.max_lines` declaration; this ADR does not freeze a separate numeric cap.
    Refactors remove confirmed duplication while preserving behavior.
    Every diagnostic, generation, fix, format, check and
-   test runs through a selector-free root Make verb of the lane (`make gen`, `make fix`,
-   `make fmt`, `make check`, `make tests`); no selector, filter or raw tool is evidence.
+   test runs through a selector-free root Make verb of the lane (`make setup`,
+   `make check`, `make tests`, in this order); no selector, filter or raw tool is evidence.
    A red has no "foreign" category: every red in a slice's blast radius is fixed at its
    owner (in its own small PR when it lives in another repository) before the slice
    lands; it is never narrowed, skipped or suppressed.

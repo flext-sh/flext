@@ -20,8 +20,8 @@ into Oracle WMS. It composes the FLEXT facades with `flext-oracle-wms` (WMS
 connectivity), `flext-meltano` (Singer target base), and `flext-observability` behind
 `r[T]` contracts and the canonical `c/m/p/t/u` facade layout. The package is a thin
 driver (ADR-006): all Singer runtime plumbing comes from `flext-meltano`'s public
-`FlextMeltanoTargetServiceBase` via MRO; this package owns the WMS-specific sink
-creation and transform logic in `_utilities/service_runtime.py`.
+`FlextMeltanoTargetServiceBase` via MRO; this package owns the WMS transform. **It has no
+store yet**: it refuses every record, so its command exits 1 and returns no position.
 
 ## Status & health
 
@@ -56,7 +56,7 @@ a standalone checkout follows the same cycle from its own root.
 ```text
 src/flext_target_oracle_wms/
 ├── api.py                # FlextTargetOracleWmsService(FlextMeltanoTargetServiceBase)
-├── cli.py                # FlextTargetOracleWmsCli + main entry point
+├── cli.py                # main() → FlextTargetOracleWmsService().cli_main()
 ├── _utilities/
 │   ├── client.py  # FlextTargetOracleWmsUtilitiesClient
 │   │   # (CatalogManager, StreamProcessor, Target)
@@ -76,16 +76,14 @@ src/flext_target_oracle_wms/
 
 - **Thin-driver contract (ADR-006)**: `FlextTargetOracleWmsService` extends
   `FlextMeltanoTargetServiceBase` from `flext-meltano`, which provides the public Singer
-  runtime via MRO. The package overrides only WMS-specific sink creation; every other
-  concern (buffering, batch lifecycle, connection management) is inherited.
+  runtime via MRO. The package declares its sink and overrides nothing.
 - **One canonical service path**: the service facade in `api.py` delegates sink creation
   to `FlextTargetOracleWmsServiceRuntime` in `_utilities/service_runtime.py`, which
   bridges the meltano sink abstraction to the WMS `Target` runtime in
   `FlextTargetOracleWmsUtilitiesClient`. No parallel `simple_api` branch.
 - **WMS client utilities**: `FlextTargetOracleWmsUtilitiesClient` provides nested
-  `CatalogManager`, `StreamProcessor`, and `Target` classes that handle
-  SCHEMA/RECORD/STATE message dispatch, schema-to-table mapping, and data transformation
-  through `flext-oracle-wms`.
+  `CatalogManager`, `StreamProcessor`, and `Target` classes that map a schema to its table
+  and transform a record. `Target` then refuses the record until a store exists.
 - **Facade exports**: the package root lazily exports the canonical aliases `c`, `m`,
   `p`, `t`, `u`, and `settings`, plus `d/e/h/r/s/x` re-exported from `flext_meltano`.
 - **Result contracts**: fallible paths return `r[T]`; WMS API concerns stay inside
