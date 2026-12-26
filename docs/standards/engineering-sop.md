@@ -68,27 +68,21 @@ governance catalog; this paragraph applies it to every FLEXT lane.
    regardless of provenance. Re-read the tree, attribute intent, and integrate.
 5. **Collaborate.** Announce material findings, blockers, and integration state to
    affected participants. One active integration candidate per lane.
-6. **One slice at a time (2026-12-26).** Follow the single cycle: lane setup from the
-   integration tip -> complete implementation -> proof at the real entry point (up to
-   3 fix rounds inside the phase; after that, redesign or escalate to the operator) ->
-   regression test and `make lints` -> independent fresh-context review -> one save
-   (`ai-hub wip save`; the commit hook runs `make check` and tests once) -> PR -> merge
-   commit -> same proof on the integration tip -> close the bead. Run long waits in the
-   background without duplicating local gates.
-7. **Interruption rule (2026-12-26).** Only a defect that blocks the epic's next step
-   or breaks the tip or runtime stops the epic; fix it at its owner immediately. Every
-   other defect becomes a bead with proof and enters the queue. For an import budget
-   failure that blocks the slice, apply the applicable `flext-infra` codemods through
-   `make mod` in the affected project, including lazy export fixes where indicated. If a
-   repair is missing, fix the codemod at its owner. Rerun the same measurement against
-   the unchanged budget. Never patch imports or generated exports by hand or relax the
-   limit.
-8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. Up to 3
-   active epics in FLEXT, one per owner; a new one opens only when one closes, and the
-   rest are merged, closed with proof, or queued without losing scope. Phase 0
-   runs a full critique once per epic with SHA and date recorded on the bead; resumption
-   checks only the delta since then, and a new origin enters the phase it affects
-   without blocking the others.
+6. **One slice at a time.** Follow the
+   [validation cycle](workspace-contract.md#build--test). When CI is active, verify for
+   internal repositories that the active ruleset for the target integration or production
+   branch requires the declared CI checks and that their workflows report success on the
+   exact PR head. Repair missing or failing checks at their owner before merging. Run
+   long waits in the background without duplicating local gates.
+7. **Interruption rule.** Defects follow item 1 of the
+   [completion contract](workspace-contract.md#engineering-and-phase-completion-contract).
+   For an import budget failure that blocks the slice, apply the applicable
+   `flext-infra` codemods through `make mod` in the affected project, including lazy
+   export fixes where indicated. If a repair is missing, fix the codemod at its owner.
+   Rerun the same measurement against the unchanged budget. Never patch imports or
+   generated exports by hand or relax the limit.
+8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. The
+   validation cycle also owns the epic limits and phase 0.
 
 ## 2. PR readiness gate
 
@@ -266,19 +260,21 @@ once; cross-lane concurrency is owned by the host admission queue.
 
 6. **Independent review.** A fresh-context reviewer checks the diff against the request,
    rules, and ADRs, reporting only correctness, request, ADR, or regression findings.
-   The reviewer fixes what it finds and lands the PR; whoever fixed does not approve
-   their own fix.
+   The reviewer fixes what it finds and lands the PR; another reviewer with fresh
+   context approves that repair.
 
 7. **Diff hygiene.** Review `git status`, `git diff`, and the staged stat; explicit paths
    only; no generated projection edited by hand, no secret, no unrelated file; every
    added line has a current consumer and a proven absent capability.
 
-8. **One save (`ai-hub wip save`).** The commit hook runs `make check` (convergence and
-   static gates) and tests once on the exact head; never run `make check` by hand before
-   save. Zero findings, no new suppression, no unexpected skip.
+8. **One save per finished phase (`ai-hub wip save`).** The commit hook runs
+   `make check` (convergence and static gates) and tests once on the exact head; never
+   run `make check` by hand before save. Zero findings, no new suppression, no unexpected
+   skip.
 
-9. **Pull request and merge.** One Bead, one subject, RCA and evidence in the body,
-   no conflict; `ship` and `land` by merge commit.
+9. **Pull request and merge.** Absorb the integration tip again as in item 1; if it
+   moved, repeat the runtime proof and the affected tests. One Bead, one
+   subject, RCA and evidence in the body, no conflict; `ship` and `land` by merge commit.
 
 10. **Post-merge proof.** Rerun the same real entry-point proof on the integration tip.
 
@@ -307,8 +303,8 @@ passing count transferred to new source is not completion evidence.
 - The worker implements one Bead, proves it at the real entry point, adds the
   regression test, and runs `make lints`.
 - The independent reviewer (fresh context) reports only correctness, request, ADR, or
-  regression findings, fixes what it finds, and lands the PR. Whoever fixed does not
-  approve their own fix. Review never waives a native gate.
+  regression findings, fixes what it finds, and lands the PR. Another reviewer
+  with fresh context approves that repair. Review never waives a native gate.
 - The coordinator keeps epic limits (up to 3 active epics in FLEXT, one per owner) and
   lane retirement with preservation proof.
 - Administrative merge is allowed only when review is the sole missing requirement,

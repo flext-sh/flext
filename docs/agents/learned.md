@@ -55,10 +55,10 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
 - Reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
   with evidence of command, working directory, exit status, and decisive output. Do
   not bulk-relabel.
-- Keep the project and CI green at every step. Integration requires the declared
-  native gates, current-head CI, applicable review and post-merge proof.
-  Administrative merge authority never waives those requirements; repair a red at
-  its owner in the same cycle.
+- Keep the project green at every step. Integration requires the declared native gates,
+  current-head CI when it is active, applicable review and post-merge proof.
+  Administrative merge authority never waives those requirements; repair a red that
+  blocks the slice, the tip or the runtime at its owner in the same cycle.
 - Reuse functions and owners that already exist in the imported projects and
   libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
   interfaces, and decouple instead of patching around a problem (no gambiarra).

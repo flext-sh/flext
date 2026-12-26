@@ -50,8 +50,8 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
   pin updates. The independent reviewer fixes what it finds and lands the PR by merge
-  commit; whoever fixed does not approve their own fix. Only the operator performs an
-  administrative merge.
+  commit; another reviewer with fresh context approves that repair. Only the operator
+  performs an administrative merge.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
 - The reviewer merges, never forge auto-merge: on the exact green head, one subject
@@ -168,12 +168,13 @@ the topic owner for FLEXT API propagation, service/CLI handling, severity, recov
 and Core's public logging methods (`u.trace/debug/info/warning/error/fatal`).
 Consumer adoption requires runtime qualification at the installed revision.
 
-1. **Interruption rule (2026-12-26).** Only a defect that blocks the epic's next step
+1. **Interruption rule.** Only a defect that blocks the epic's next step
    or breaks the integration tip or runtime stops the epic; fix it at its owner
-   immediately. Every other defect becomes a bead with proof and enters the queue. Do
-   not close a phase while carrying blocking unresolved defects. A diagnostic label
-   alone establishes neither a defect nor readiness; apply ADR-001 to its evidenced
-   functional impact.
+   immediately. A defect of the slice's own diff or acceptance is part of the slice and
+   is never recorded unfixed. Every other defect becomes a bead with proof and enters
+   the queue. Do not close a phase while carrying blocking unresolved defects. A
+   diagnostic label alone establishes neither a defect nor readiness; apply ADR-001 to
+   its evidenced functional impact.
 2. **Strict change control.** Preserve functionality and business rules unless the
    approved plan explicitly changes them or the operator authorizes the change.
    A failing test or difficult implementation never grants that authorization.
@@ -219,12 +220,11 @@ Consumer adoption requires runtime qualification at the installed revision.
 9. **Always working; one complete cycle at a time.** The project and its runtime
    remain working. One active slice completes the operator-approved
    [Build & Test cycle](#build--test) in every affected repository, including real
-   runtime and qualified integration, before another slice starts. Blocking reds are
-   fixed at their owner immediately; non-blocking defects become beads with proof and
-   enter the queue. Keep authorized
-   WIP committed and published on its lane with the branch and PR current against
-   integration. WIP publication does not establish readiness or completion; an
-   explanation of missing work does not replace finishing it.
+   runtime and qualified integration, before another slice starts. Defects follow
+   item 1. Keep authorized WIP committed and published on its lane, one recording per
+   finished phase, with the branch and PR current against integration. WIP
+   publication does not establish readiness or completion; an explanation of missing work
+   does not replace finishing it.
 
 Apply these standards through fix, forward, adopt, and collaborate. The Rig and
 Lane Contract remains mandatory: dirty or changing Git state is not a defect
@@ -400,13 +400,6 @@ ready.
 
 ## Build & Test
 
-Operator order (2026-12-26): complete implementation in `src/` first, prove the
-changed behavior at its real entry point (up to 3 fix rounds inside the phase; then
-redesign or escalate to the operator), add the regression test and run `make lints`,
-pass independent fresh-context review, and save once via `ai-hub wip save` so the
-commit hook runs `make check` and tests once. Only a blocking defect stops the epic;
-non-blocking defects become beads with proof and enter the queue.
-
 Every edited Python module must preserve its declared `__all__` and the owning
 package's generated lazy exports; change their source and regenerate rather than
 patching `__init__.py`. Unit-test modules are exempt from this export requirement,
@@ -510,7 +503,10 @@ older common-verb examples; canonical
 global governance is reconciled at its source and propagated, never patched
 inside the managed block above.
 
-**Operator-approved validation cycle (2026-12-26; GSD method inside the current flow, no plugin or `.planning/`, bead holds state, `ai-hub wip` drives, FLEXT SOP DONE defines done):**
+**Operator-approved validation cycle.** It is the GSD method inside the current flow,
+without a plugin or `.planning/`: the bead holds state, `ai-hub wip` drives, and the
+[definition of done](../ways-of-working/worker-lane-contract.md#5-definition-of-done)
+closes it.
 
 1. Run `make setup` from the active worktree root cut from the integration tip.
 2. Complete the implementation in `src/`.
@@ -519,27 +515,30 @@ inside the managed block above.
    rounds; after that, redesign the phase or escalate to the operator.
 4. **Regression test and `make lints`.** Only after the real entry-point proof passes.
 5. **Independent review** (fresh context; reports only correctness, request, ADR, or
-   regression findings). The reviewer fixes what it finds and lands the PR; whoever fixed
-   does not approve their own fix.
-6. **One save** (`ai-hub wip save`). The commit hook runs `make check` and tests once,
-   bound to the exact tree it commits (ADR-037, ADR-038 §7). Never run `make check` by
-   hand before save. After a failure, fix the cause and save again; run `make setup`
-   first if setup inputs changed.
-7. **Pull request and merge** (`ai-hub wip ship` and `land`, merge commit on the exact
+   regression findings). The reviewer fixes what it finds and lands the PR; another
+   reviewer with fresh context approves that repair.
+6. **One save per finished phase** (`ai-hub wip save`). The commit hook runs
+   `make check` and tests once, bound to the exact tree it commits (ADR-037, ADR-038 §7).
+   Never run `make check` by hand before save. After a failure, fix the cause and save
+   again; run `make setup` first if setup inputs changed.
+7. **Merge the integration tip** into the lane with `git merge --no-ff`. If the tip
+   moved, the real entry-point proof and the affected tests run again.
+8. **Pull request and merge** (`ai-hub wip ship` and `land`, merge commit on the exact
    head).
-8. **Same proof on the integration tip**, then close the bead with Implemented, Verified,
+9. **Same proof on the integration tip**, then close the bead with Implemented, Verified,
    and Not verified.
 
-(Up to 3 active epics in FLEXT, one per owner; a new one opens only when one closes.
-Phase 0 runs a full critique once per epic with SHA and date recorded on the bead;
-resumption checks only the delta since then, and a new origin enters the phase it
-affects without blocking the others. A defect stops the epic only when it blocks its
-next step or breaks the tip or runtime; everything else becomes a bead with proof and
-enters the queue.)
+Up to 3 epics are active in FLEXT, one per owner. A new one opens only when one closes;
+the rest are merged, closed with proof, or queued without losing scope. Phase 0 runs a
+full critique once per epic with SHA and date recorded on the bead; resumption checks
+only the delta since then, and a new origin enters the phase it affects without blocking
+the others. Defects follow item 1 of the
+[completion contract](#engineering-and-phase-completion-contract).
 
 This complements the resumption-time merge required by the Rig and Lane Contract.
-Keep authorized WIP committed and published while executing, with the branch and PR
-current against integration; publication does not establish readiness or completion.
+Keep authorized WIP committed and published while executing, one recording per finished
+phase, with the branch and PR current against integration; publication does not
+establish readiness or completion.
 Run `make mod` only for admitted semantic refactoring, `make upg` only when locks or
 dependency resolution must change, and `make build` when a built artifact is in scope.
 Use `make check-full` or `make tests-full` only when explicitly required by the
@@ -614,8 +613,7 @@ it keeps idle priority and the host admission and run limits of
 240 s budget. (Operator, 2026-11-19, superseding the 2026-10-28 'tests-full
 without Testmon' order.)
 ([ADR-029](../architecture/adr/029-always-working-one-complete-cycle.md)). Per-slice
-validation follows the 2026-12-26 order above; non-blocking defects become beads with
-proof and enter the queue.
+validation follows the cycle above.
 
 Test budgets are configuration-owned by
 `flext-infra/src/flext_infra/config/tooling.yaml`: `ordinary-timeout-seconds` (2 s)
@@ -668,9 +666,8 @@ public behavior and validate the runtime contract; they never redefine that cont
 to accommodate implementation details. This operator rule (2026-10-10) supersedes
 older no-skip and capability-deselection instructions for these connectivity tests.
 
-The coordinator keeps epic limits (up to 3 active epics in FLEXT, one per owner) and
-ordering. Per the 2026-12-26 cycle, the independent reviewer fixes what it finds and
-lands the PR; whoever fixed does not approve their own fix.
+The coordinator keeps the epic limits and ordering; the validation cycle above defines
+review, repair and landing.
 
 **Toolchain owner**: `flext-infra/config/codegen.yaml` defines
 `Infra.codegen.toolchain`, including the Python minor line and managed binary selectors.
@@ -1168,12 +1165,6 @@ CLI + pytest plugin, **never imported at runtime**.
   project config) and isolated probes that skip the real rules are fake evidence,
   never proof. Never simplify to prove a point; fix root causes and their violators
   under the complete rule set.
-- **Per-slice validation order** (operator order 2026-12-26): complete implementation
-  in `src/`, prove the changed behavior at its real entry point (up to 3 fix rounds
-  inside the phase; then redesign or escalate to the operator), add the regression test
-  and run `make lints`, pass independent fresh-context review, and save once via
-  `ai-hub wip save` so the commit hook runs `make check` and tests once. Non-blocking
-  defects found along the way become beads with proof and enter the queue.
 - **No hardcoded lists** (operator order 2026-10-24): hand-kept block, allow,
   registry or catalog lists are banned everywhere. Every fact is derived from its
   owner (rule metadata, configuration, package exports); only genuine exceptions are
@@ -1336,8 +1327,8 @@ you structural context (callers, dependents, test coverage) that file search can
   not bulk-relabel.
 - Keep the project green at every step. Integration requires the declared native
   gates, enabled required CI, applicable review, and post-merge proof.
-  Administrative merge authority never waives those requirements; repair a blocking
-  red at its owner immediately (everything else becomes a bead with proof in the queue).
+  Administrative merge authority never waives those requirements; defects follow
+  item 1 of the [completion contract](#engineering-and-phase-completion-contract).
 - Reuse functions and owners that already exist in the imported projects and
   libraries; apply DI, DRY, YAGNI, and SSOT — invert dependencies, respect domain
   interfaces, and decouple instead of patching around a problem (no gambiarra).

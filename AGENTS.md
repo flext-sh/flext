@@ -93,23 +93,18 @@ the verbs. On the shared host, run local work through the host runner.
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
-The commit hook runs one cycle, once and in this order: `make setup`, `make check`,
-`make tests`.
+The commit hook, and CI when it is active, run one cycle, once and in this order:
+`make setup`, `make check`, `make tests`.
 
-The cycle of one slice (operator order 2026-12-26; GSD method within the current flow,
-no plugin or `.planning/`, bead holds state, `ai-hub wip` drives, FLEXT SOP DONE
-defines done; up to 3 active epics in FLEXT, one per owner — a new one opens only when
-one closes, and the rest are merged, closed with proof, or queued without losing scope;
-phase 0 runs once per epic
-with SHA and date recorded on the bead, delta-only on resumption, and a new origin
-enters only the phase it affects) is: full implementation (after setup on a lane from
-the integration tip), proof at the real entry point (up to 3 rounds per gap; then
-redesign or escalate to the operator), regression test and `make lints`, independent
-review (fresh context; reviewer fixes and lands without approving their own fix;
-reports only correctness, request, ADR or regression findings), one WIP save (hook runs
-`make check` and tests), pull request, merge into the integration tip, the same proof
-on the tip, and close the bead. Order, budgets and gotchas:
-[workspace contract](docs/standards/workspace-contract.md#build--test).
+The cycle of one slice is setup on a lane from the integration tip, full implementation,
+proof at the real entry point, regression test and `make lints`, independent review, one
+recording per finished phase, merge of the integration tip with `git merge --no-ff`,
+pull request, merge, the same proof on the tip, and the bead closed. If the tip moved,
+the proof and the affected tests run again. The reviewer fixes what it finds and lands
+it; another reviewer with fresh context approves that repair. Only a defect that blocks
+the epic's next step, the tip or the runtime stops the epic. Steps, epic limits, budgets
+and gotchas: [workspace contract](docs/standards/workspace-contract.md#build--test);
+done: [definition](docs/ways-of-working/worker-lane-contract.md#5-definition-of-done).
 
 ### Production Readiness And Connectivity Tests
 

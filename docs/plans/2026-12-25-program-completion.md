@@ -51,25 +51,29 @@ PRIORITY, in this order: lose no law and no business rule; do not generalize out
 domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
 change that adds more lines than it removes is redesigned.
 
-LOOP, one step per pull request (2026-12-26 single flow: GSD method without plugin or
-.planning/; bead holds state, ai-hub wip drives, FLEXT SOP DONE defines done; max 3
-active epics in FLEXT, one per owner — a new one opens only when one closes, and the
-rest are merged, closed with proof, or queued without losing scope; phase 0 runs once
-per epic with SHA and date on the bead, delta-only on resumption, and a new origin
-enters only the phase it affects):
-1. Start a lane from the integration tip and run make setup.
-2. Complete the implementation in src. Only a defect that blocks the epic's next step or
-   breaks the tip or runtime interrupts the epic; everything else becomes a bead with
-   proof and enters the queue.
+LOOP, one step per pull request (GSD method without plugin or .planning/; bead holds
+state, ai-hub wip drives, section 5 of docs/ways-of-working/worker-lane-contract.md
+defines done; max 3 active epics in FLEXT, one per owner — a new one opens only when one
+closes, and the rest are merged, closed with proof, or queued without losing scope;
+phase 0 runs once per epic with SHA and date on the bead, delta-only on resumption, and
+a new origin enters only the phase it affects):
+1. Start a lane from the integration tip, run make setup and confirm that
+   .git/hooks/pre-commit exists: without it a commit runs no gate.
+2. Complete the implementation in src; run make upg when a supplier moved. Only a defect
+   that blocks the epic's next step or breaks the tip or runtime interrupts the epic. A
+   defect of the step's own diff or acceptance is fixed in the step; everything else
+   becomes a bead with proof and enters the queue.
 3. Prove it at the real entry point: the console command, the HTTP route, or the real
    service. Fix any gap inside the same phase, up to 3 rounds; after that, redesign the
    phase or escalate to the operator. A skipped test is not evidence.
 4. Add the regression test and run make lints.
 5. Independent fresh-context review (reports only correctness, request, ADR, or
-   regression findings). The reviewer fixes what it finds and lands the PR; whoever fixed
-   does not approve their own fix.
-6. Save once with ai-hub wip save (the commit hook runs make check and tests once; never
-   run a *-full verb or manual make check before save). Ship and land by merge commit.
+   regression findings). The reviewer fixes what it finds and lands the PR; another
+   reviewer with fresh context approves that repair.
+6. Save once per finished phase with ai-hub wip save (the commit hook runs make check and tests once; never
+   run a *-full verb or manual make check before save). Merge the integration tip with
+   --no-ff; if it moved, repeat the proof and the affected tests. Ship and land by merge
+   commit.
 7. Run the same proof on the integration tip, update the row here, the state in the PRD,
    and close the bead with Implemented, Verified, and Not verified.
 Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.

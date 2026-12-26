@@ -118,8 +118,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   ADR-029 (`docs/architecture/adr/029-always-working-one-complete-cycle.md`)
   owns the current selection, recording and configured deadline contracts. No
   file/full compatibility aliases are added.
-  The 2026-10-26 operator order requires global Ruff, Pyrefly and pytest evidence
-  before advancement. Global source admission precedes native incremental pytest;
+  No global gate precedes the implementation or its proof at the real entry point;
   the full applicable checks still precede completion and integration. Existing
   receipt-based operations retain their declared admission contracts.
   Generation and modification complete their own coherent changes, including
