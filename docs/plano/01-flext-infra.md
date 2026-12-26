@@ -57,8 +57,8 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
   2 s/20 s/240 s budgets. Remains: the admission split. Next: finish it and prove it on
   the hook.
 - `flext-bz6n1` (P1, bug) - High load and hangs of `make check`: gate pool sized by RAM
-  only, nested pools, dc-finan `-n 16`, admission ceilings. Remains: the measured
-  causes. Next: remove them at their owners.
+  only, nested pools, an external consumer's `-n 16`, admission ceilings. Remains: the
+  measured causes. Next: remove them at their owners.
 - `flext-xk98j` (P1, bug) - Infra performance lane: drop `--compile-bytecode` from the
   Makefile template, switch the uv link mode to clone, and review the two perf commits
   (codemod, import law) on `fix/flext-xk98j-tip`. Remains: all three. Next: land them as

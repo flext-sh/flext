@@ -61,7 +61,8 @@ to a reader that FLEXT offers something that no program has exercised.
 ## Current state, measured
 
 Imports in the source of the 31 members, the aggregator and five applications, on
-2026-12-24, tests left out:
+2026-12-24, tests left out. A second census of the same day read more applications and
+corrected the last row:
 
 | Library               | Who imports it                  | Proposed state                                                                                                                                      |
 | --------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
