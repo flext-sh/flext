@@ -146,11 +146,9 @@ candidate; acceptance never proves fleet stability.
   is withdrawn: one Rope cycle with callbacks, no direct `ast`, no `libcst`).
   Decision 18 was amended 2026-10-28 with
   the fix-form mandate (every declarative rule carries its generalized fix; a
-  detection-only rule is a defect when a fix is expressible). The external deprecation
-  census `flext-1engx.11` applies to the Decision 7 compatibility window. Decisions 7
-  and 20 were amended 2026-12-05 (one-week warning window, `flext-e5neh`;
-  exceptions only when the operator documents and authorizes them; strict listing,
-  `flext-8ljsv`). These Beads track work; they do not establish completion.)
+  detection-only rule is a defect when a fix is expressible). Decision 7 owns
+  public API migration, the release-based countdown and external census.
+  Decision 20 covers strict listing.)
 - [ADR-029: Always Working — One Complete Cycle Per Slice](029-always-working-one-complete-cycle.md)
   — **ACCEPTED** (operator orders 2026-10-24; the project and its runtime work 100% of
   the time; one active slice completes setup → check → tests, runtime proof and
