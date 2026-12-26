@@ -92,11 +92,16 @@ different lifecycles or failure semantics.
 
 ## Declarative cases and generated inputs
 
-Use the existing native pytest exports: `c.Tests.MARK.parametrize` for case
-selection and `u.Tests.param(..., id=...)` for a named row. These expose pytest's
-objects through the canonical facade; they are not a new test language.
-Assertions remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers.
-Use `pytest.raises` for a documented exception contract.
+Use `pytest` in its native form: `import pytest`, then `pytest.mark.parametrize` for
+case selection and `pytest.param(..., id=...)` for a named row (operator, 2026-12-25).
+`src` does not import it. No facade publishes these names a second time: Ruff knows the
+`pytest` rules by the native name, and through another name it reports nothing. The uses
+of `FlextInfraTestRunner.nodes` and `c.Tests.MARK` in tests leave, by the codemod
+([plan, task 12](../plans/2026-12-25-test-law-codemod.md#task-12-one-access-to-pytest)).
+Until step 3 of the [import-law plan](../plans/2026-12-25-import-law-codemod.md) lands,
+`ban-noncanonical-import` still warns about that import; do not rewrite it. Assertions
+remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers. Use
+`pytest.raises` for a documented exception contract.
 
 - Give each row a stable behavior ID. A failing ID must identify the violated
   contract without opening a generic dispatcher or decoding positional flags.
@@ -322,6 +327,10 @@ FLEXT configuration, owns them.
   Connectivity prerequisite skips follow the root `AGENTS.md` section
   "Production Readiness And Connectivity Tests" and do not prove connectivity or
   production readiness.
+- A fixture of a real service reads its endpoint from the `.env` of its own project and
+  its credential from the container (`FlextTestsDocker.fetch_container_environment`). It
+  reports the error the service gave. On 2026-12-25 three suites failed this rule. The first
+  run of one of them on a real Oracle found a defect that blocked every retry.
 - No retry, fallback, catch-based normalization, compatibility path, or partial
   execution may turn a failure green.
 - A failing test is repaired at the runtime owner or, when the test contradicts observed
@@ -424,20 +433,21 @@ The complete change follows **source → projection → real consumer → fixed 
 This matrix separates current owners from this revision's acceptance requirements.
 It is not a claim that every repository has completed the migration.
 
-| Requirement                    | Canonical owner                                                        | Evidence/status required                                                                                                                                                      |
-| ------------------------------ | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Direct public test imports     | Infra `import-normalization` and Ruff `PLC2701`, in part               | Reject direct private-module imports; [ADR-028](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement) lists the forms that pass today |
-| Dynamic private imports        | None today; the law binds and is not detected (`flext-c8mf3`)          | Verify the dynamic consumer path independently of static imports                                                                                                              |
-| Private attribute access       | Ruff `SLF001` under the typed path policy                              | Preserve the current analyzer scope; do not add a competing rule or weaken enforcement                                                                                        |
-| Matcher assertions             | `flext-tests` `tm`; the Infra conversion is not active (`flext-brr3y`) | The duty to use `tm` binds and is not detected today; no competing matcher or bare-assert policy                                                                              |
-| Declarative scaffold           | Infra project test templates                                           | Seed uses public namespace and native named parameters; generated consumer execution remains required                                                                         |
-| Empty case tables              | Infra pytest configuration projection                                  | `fail_at_collect` must be published and consumed; an edited source file alone is not activation                                                                               |
-| Strict warnings and collection | Existing pytest policy, enforcement plugin and runner                  | Preserve native diagnostics, selection accounting and teardown errors; confirm the elected installed policy                                                                   |
-| File cleanup                   | `flext-tests` public `tf` lifecycle                                    | Public tests for validation before effects, normal/error cleanup, symlinks, retry after a reported failure and idempotence                                                    |
-| Property generation            | Existing facade/library ownership                                      | Proposed where a supported invariant needs generated domains; no new integration is attested here                                                                             |
-| Signature skeletons            | Existing declaration/protocol and scaffold owners                      | Proposed extension where needed; preserve call signatures and leave missing behavioral expectations explicitly unimplemented                                                  |
-| Mutation assessment            | Existing validation owner, if a pilot is adopted                       | Proposed; no gate, schedule or score claimed                                                                                                                                  |
-| Fleet propagation              | Infra conformance and root documentation sources                       | Each consumer needs its own generation, runtime and gate evidence; no sampled fleet completion                                                                                |
+| Requirement                    | Canonical owner                                                                                | Evidence/status required                                                                                                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Direct public test imports     | Infra `import-normalization` and Ruff `PLC2701`, in part                                       | Reject direct private-module imports; [ADR-028](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement) lists the forms that pass today |
+| Typed fixtures                 | Ruff `unannotated-parameter`                                                                   | A rule finds `monkeypatch.setattr` by the type of its parameter; an unannotated fixture hides the site from Rope                                                              |
+| Dynamic private imports        | None today; the law binds and is not detected (`flext-c8mf3`)                                  | Verify the dynamic consumer path independently of static imports                                                                                                              |
+| Private attribute access       | Ruff `SLF001` under the typed path policy                                                      | Preserve the current analyzer scope; do not add a competing rule or weaken enforcement                                                                                        |
+| Matcher assertions             | `flext-tests` `tm`; the Infra conversion is [planned](../plans/2026-12-25-test-law-codemod.md) | The duty to use `tm` binds and is not detected today; no competing matcher or bare-assert policy                                                                              |
+| Declarative scaffold           | Infra project test templates                                                                   | Seed uses public namespace and native named parameters; generated consumer execution remains required                                                                         |
+| Empty case tables              | Infra pytest configuration projection                                                          | `fail_at_collect` must be published and consumed; an edited source file alone is not activation                                                                               |
+| Strict warnings and collection | Existing pytest policy, enforcement plugin and runner                                          | Preserve native diagnostics, selection accounting and teardown errors; confirm the elected installed policy                                                                   |
+| File cleanup                   | `flext-tests` public `tf` lifecycle                                                            | Public tests for validation before effects, normal/error cleanup, symlinks, retry after a reported failure and idempotence                                                    |
+| Property generation            | Existing facade/library ownership                                                              | Proposed where a supported invariant needs generated domains; no new integration is attested here                                                                             |
+| Signature skeletons            | Existing declaration/protocol and scaffold owners                                              | Proposed extension where needed; preserve call signatures and leave missing behavioral expectations explicitly unimplemented                                                  |
+| Mutation assessment            | Existing validation owner, if a pilot is adopted                                               | Proposed; no gate, schedule or score claimed                                                                                                                                  |
+| Fleet propagation              | Infra conformance and root documentation sources                                               | Each consumer needs its own generation, runtime and gate evidence; no sampled fleet completion                                                                                |
 
 Use the existing scope and acceptance records to distinguish authored,
 generated, collected, executed, passed and integrated. Pending runtime proof stays

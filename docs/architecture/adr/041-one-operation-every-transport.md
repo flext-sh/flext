@@ -59,7 +59,8 @@ Two facts about the consumers decide the design:
 1. **Operations are the API.** No second contract, registry, job language or bytecode.
    `u.service_operations` is the catalog. `u.invoke_operation` is the only way a
    transport runs an entry: it validates once, converts transport text even for a strict
-   model, and rejects input the operation does not take.
+   model, and rejects what the request model refuses. An operation without a request
+   rejects any field.
 2. **Publication is explicit.** `u.service_operations(service, names=...)` selects what
    a transport publishes, and an unknown name fails. The HTTP application has no default
    for `names`. The names are a selection the owner of the service declares for one

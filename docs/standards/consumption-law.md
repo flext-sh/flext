@@ -34,8 +34,8 @@
 
 ## R1 — Facade-Only Import Grammar (Consumer Legality)
 
-Use `from <package> import <declared export>`. Resolve the nearest owning
-facade and verify the export in the generated public contract. A module
+Use `from <package> import <declared export>`, where `<package>` is the root of the
+other project. Verify the export in the generated public contract. A module
 existing on disk does not make it a supported API. A family imports its own
 components from its generated family surface. Cross-family access goes
 through the elected facade under [ADR-028 Decision 10](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10).

@@ -90,7 +90,7 @@ The first slice of its PRD is integrated
 | `config` reads four layers: packaged, system, user and `<PACKAGE>_CONFIG_DIR`                                                                                                                      | `config_files` in `src/flext_core/_config.py`                                                                             |
 | The layers of `config` use the package name; `settings.config_dir` uses the application name                                                                                                       | the [settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers) |
 | There is no `${NAME}` expansion; `_transform_loaded_yaml` is the only extension point                                                                                                              | `src/flext_core/_config.py`                                                                                               |
-| The loading engine of ADR-018 is in the tip since [#922](https://github.com/flext-sh/flext-core/pull/922); the operator retired it on 2026-12-24, its removal is pending, and no project facade uses it| `src/flext_core/flextlazy_namespace.py`                                                                                   |
+| The retired loading engine of ADR-018 left the tip on 2026-12-25 | [flext-core#951](https://github.com/flext-sh/flext-core/pull/951) |
 
 ### flext-cli
 

@@ -20,8 +20,8 @@ into Oracle Integration Cloud (OIC). It composes the FLEXT facades with
 `flext-oracle-oic` (OIC connectivity) and `flext-meltano` (Singer target base) behind
 `r[T]` contracts and the canonical `c/m/p/t/u` facade layout. The package is a thin
 driver (ADR-006): all Singer runtime plumbing comes from `flext-meltano`'s public
-`FlextMeltanoTargetServiceBase` via MRO; this package owns the named
-OIC-stream-to-dedicated-sink mapping.
+`FlextMeltanoTargetServiceBase` via MRO. **It has no store yet**: it refuses every
+record, so its command exits 1 and returns no position.
 
 ## Status & health
 
@@ -57,11 +57,11 @@ a standalone checkout follows the same cycle from its own root.
 src/flext_target_oracle_oic/
 ├── api.py                # FlextTargetOracleOicService(FlextMeltanoTargetServiceBase)
 ├── target.py             # FlextTargetOracleOic(FlextMeltanoTargetAbstractions)
-│                         # BaseSink(m.Meltano.SingerSinkBase) + per-stream OIC sinks
+│                         # — declares the sink class
 ├── cli.py                # FlextTargetOracleOicCli + main entry point
 ├── _settings.py          # FlextTargetOracleOicSettings + settings singleton
 ├── config/               # Execution parametrization (YAML)
-├── _utilities/           # Private utilities (service_runtime)
+├── _utilities/           # Private utilities (sink, service_runtime)
 ├── constants.py          # c facade
 ├── models.py             # m facade
 ├── protocols.py          # p facade
@@ -73,14 +73,10 @@ src/flext_target_oracle_oic/
 
 - **Thin-driver contract (ADR-006)**: `FlextTargetOracleOicService` extends
   `FlextMeltanoTargetServiceBase` from `flext-meltano`, which provides the public Singer
-  runtime via MRO. The package overrides only OIC-specific sink creation; every other
-  concern (buffering, batch lifecycle, connection management) is inherited.
-- **Named stream sinks**: `FlextTargetOracleOic` in `target.py` maps named OIC streams
-  (connections, integrations, packages, lookups) to dedicated sink classes
-  (`FlextTargetOracleOicConnectionsSink`, `FlextTargetOracleOicIntegrationsSink`,
-  `FlextTargetOracleOicPackagesSink`, `FlextTargetOracleOicLookupsSink`). The
-  `FlextTargetOracleOicServiceRuntime` in `_utilities/service_runtime.py` bridges the
-  meltano sink abstraction to the OIC sink classes.
+  runtime via MRO. The package declares its sink and overrides nothing.
+- **One sink class**: `_utilities/sink.py` serves every stream. It refuses a record until
+  a store and a consumer exist, because an accepted record would move the saved position
+  and no later run would send it.
 - **Facade exports**: the package root lazily exports the canonical aliases `c`, `m`,
   `p`, `t`, `u`, and `settings`, plus `d/e/h/r/s/x` re-exported from `flext_oracle_oic`.
 - **Result contracts**: fallible paths return `r[T]`; OIC API concerns stay inside
