@@ -364,13 +364,13 @@ The operator ordered the move on 2026-12-25. The PRD has the
 
 **7c. `flext-infra`, one domain per pull request.** The codemod moves its own code last:
 
-| Order | Domains                                                          | Why here                                                                |
-| ----- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1     | `transformers/`, `maintenance/`, `check/`, `release/`            | Few modules, few readers                                                |
-| 2     | `_pytest/`, `_cprofile/`, `_preview/`, `_conform/`, root modules | They have the names in text                                             |
-| 3     | `docs/`, `deps/`, `validate/`, `workspace/`, `gates/`            | Medium domains; `gates/` is the first candidate to `adapters/`          |
-| 4     | `codegen/`, into the existing `services/codegen.py`              | The generator must render the same bytes after the move                 |
-| 5     | `refactor/`, `codemod/`, with the existing `services/mod.py`     | The engine that moves: the run loads no moved module after it publishes |
+| Order | Domains                                                          | Why here                                                                    |
+| ----- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1     | `transformers/`, `maintenance/`, `check/`, `release/`            | Few modules, few readers                                                    |
+| 2     | `_pytest/`, `_cprofile/`, `_preview/`, `_conform/`, root modules | They have the names in text                                                 |
+| 3     | `docs/`, `deps/`, `validate/`, `workspace/`, `gates/`            | Medium domains; `gates/` is the first candidate to `adapters/`              |
+| 4     | `codegen/`: orchestration to `services/codegen.py`               | Logic goes to the letters; the generator must render the same bytes         |
+| 5     | `refactor/`, `codemod/`: orchestration to `services/mod.py`      | Logic goes to the letters; the run loads no moved module after it publishes |
 
 **7d. The other members.** They move in step 9, in the same run as the other laws.
 
