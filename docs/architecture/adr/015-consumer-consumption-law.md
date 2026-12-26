@@ -161,9 +161,8 @@ measured reality and integrated code.
 
 Zero residue follows
 [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
-a deprecated signature lives at most one week after its replacement lands; every
-consumer use, external ones included, is fixed immediately, and the signature is
-deleted when the week ends.
+migrate all known callers together, including external consumers. Track the
+old public signature from the first release carrying the warning to removal.
 
 ## Anti-Hardcode Law (Binding)
 
