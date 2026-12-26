@@ -8,14 +8,14 @@
 - [1. One lane, one bead, one worktree](#1-one-lane-one-bead-one-worktree)
 - [2. Gates only through root Make verbs](#2-gates-only-through-root-make-verbs)
 - [3. Cooperative git](#3-cooperative-git)
-- [4. Beads evidence only](#4-beads-evidence-only)
+- [4. Beads evidence and state](#4-beads-evidence-and-state)
 - [5. Definition of done](#5-definition-of-done)
 - [6. Coordination protocol](#6-coordination-protocol)
 - [7. Anti-patterns that burned us](#7-anti-patterns-that-burned-us)
 - [8. Three-boundary validation contract](#8-three-boundary-validation-contract)
   - [8.1 Final worker lane](#81-final-worker-lane)
   - [8.2 Updated worker lane before merge](#82-updated-worker-lane-before-merge)
-  - [8.3 Original target after integration](#83-original-target-after-integration)
+  - [8.3 Integration tip after merge](#83-integration-tip-after-merge)
 
 <!-- TOC END -->
 
@@ -63,31 +63,31 @@ inspecting `git diff --cached --stat`. Never `git add -A`, stash, reset, checkou
 clean, amend, or force-push. If foreign WIP appears in `git status`, leave it untouched
 and ask the lead. Fix forward only.
 
-## 4. Beads evidence only
+## 4. Beads evidence and state
 
-Append truthful notes with `bd comment <id> '...'`. Never change bead status, assignee,
-dependency, priority, or close/merge beads. The lead owns bead state.
+Record truthful evidence (Implemented, Verified, Not verified) and phase 0 SHA/date on
+the owning Bead. Do not change another session's claim without expired-lease adoption.
 
 ## 5. Definition of done
 
 Done means all of the following:
 
-- RED→GREEN proof exists for the change.
+- Proof at the real entry point exists before the regression test and `make lints`.
 - Exact Make-gate evidence is recorded: command, cwd, exit code, decisive line.
 - Applicable native lint, type, test, docs/build, and public-runtime gates pass on the
   exact candidate; report executed, reported, deselected, and inventory counts and their
   agreement. No new failures are injected, and zero execution is not a passing receipt
   except where the canonical owner explicitly permits a typed cache hit.
 - Changed files are clean and scoped.
-- Nothing reaches `0.12.0-dev` except through the lane's own reviewed PR: one bead ->
-  one branch -> PR against `0.12.0-dev` -> green native gates -> PR Sheriff gate
-  (`pr_triage.py gate <owner/repo> <pr> --base 0.12.0-dev --head <oid>` in
-  `~/.agents/skills/tool/pr-sheriff/scripts/`) -> independent review or
-  operator-authorized administrative merge -> actual GitHub PR `MERGED` with merge SHA
-  -> applicable integrated CI GREEN and post-merge runtime proof -> bead evidence ->
-  authorized branch cleanup. An approval waiver does not waive native gates, count
-  evidence, CI, or post-merge proof. The coordinator owns admin integration and closure;
-  workers do not merge or close.
+- Nothing reaches `0.12.0-dev` except through the lane's own reviewed PR, following the
+  2026-12-26 cycle: complete implementation -> proof at the real entry point (up to 3
+  rounds per gap inside the same phase) -> regression test and `make lints` ->
+  independent review (reviewer fixes what it finds and lands the PR; whoever fixed does
+  not approve their own fix; reports only correctness, request, ADR, or regression
+  findings) -> one save (hook runs `make check` and tests) -> PR against `0.12.0-dev` ->
+  merge commit -> same proof on the integration tip -> close the bead with Implemented,
+  Verified, and Not verified. An approval waiver does not waive native gates, count
+  evidence, or post-merge proof.
 
 ## 6. Coordination protocol
 
@@ -127,33 +127,33 @@ replaces reviewed PR merge-commit evidence or runtime validation. Propagation re
 fresh native validation in the original target checkout against the integrated
 candidate. Record these boundaries separately in the active Bead.
 
-The following fresh evidence is mandatory at every boundary:
+The following fresh evidence follows the 2026-12-26 cycle:
 
-- `make check` for the workspace;
-- applicable test evidence for affected projects and integration surfaces through the
-  verbs and cache policy owned by `canonical-commands.md`;
-- real public-surface QA for the changed behavior; and
-- generator/consumer idempotence when generated outputs are involved.
+- real public-surface QA for the changed behavior (before lints/tests; up to 3 fix
+  rounds inside the phase, then redesign or escalate to the operator);
+- regression test and `make lints`, followed by independent fresh-context review
+  (reviewer fixes what it finds and lands the PR; whoever fixed does not approve their
+  own fix);
+- one save (`ai-hub wip save`), whose commit hook runs `make check` and tests once on
+  the exact head; and
+- the same real public-surface QA repeated on the integration tip after merge.
 
 ### 8.1 Final worker lane
 
-After the final lane edit or automated adjustment, the worker runs the complete boundary
-above and records exact commands, cwd, exit codes, and decisive output.
+After the final lane edit, complete the real entry-point proof, regression test, and
+`make lints`, then pass the diff to the independent fresh-context reviewer.
 
 ### 8.2 Updated worker lane before merge
 
-Before reporting `READY_FOR_REVIEW`, the worker must non-destructively merge the latest
-freshly fetched, declared integration branch with `git merge --no-ff`, resolve issues
-without discarding WIP, and rerun the complete boundary above. An upstream merge is
-absorbed only after this lane-context validation passes.
+Before merging, non-destructively absorb the latest freshly fetched integration branch
+with `git merge --no-ff` and resolve conflicts without discarding WIP. Save once via
+`ai-hub wip save` so the commit hook runs `make check` and tests on the exact head.
 
-### 8.3 Original target after integration
+### 8.3 Integration tip after merge
 
-After the lead/orchestrator integrates the lane into the original target, the
-orchestrator reruns the complete boundary on that target and performs the real
-public-surface QA. This is post-integration evidence, not worker evidence, and must not
-be claimed before integration.
+After the reviewer lands the PR by merge commit, repeat the same real entry-point proof
+on the integration tip before closing the bead. This is post-merge evidence and must
+not be claimed before integration.
 
 Any red, inconclusive, timed-out without a verdict, zero-project, partial-scope, or
-stale-HEAD result blocks review or integration. Only complete, fresh green evidence at
-the applicable boundary permits `READY_FOR_REVIEW`.
+stale-HEAD result on the slice's blocking proof or save hook blocks merge.
