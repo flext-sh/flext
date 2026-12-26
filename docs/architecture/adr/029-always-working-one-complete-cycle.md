@@ -32,7 +32,7 @@
   `operator-order-2026-10-24-no-incomplete-pushes`,
   `operator-order-2026-10-26-global-ruff-pyrefly-strict-lazy-exports`,
   `operator-ruling-2026-10-28-tests-testmon-full-native`
-- **Complements:** root `AGENTS.md` contract item 9, the global
+- **Relates to:** `docs/standards/workspace-contract.md` contract item 9, the global
   `phase-admission-protocol` rule, ADR-028
 
 ## Context
@@ -110,8 +110,9 @@ is introduced. Tracker memory
 
 The operator amended it on 2026-11-19: `tests-full` executes the complete
 applicable population once, records it in Testmon under the incremental
-environment so one run warms a cold checkout; it keeps
-host admission (load5 ≤ 20), idle priority and at most two workers. `tests` keeps
+environment so one run warms a cold checkout; it keeps idle priority and the
+[host admission and run limits of ADR-032](032-host-wide-heavy-gate-admission.md#run-limits-and-consumers).
+`tests` keeps
 native incremental Testmon selection and its 240 s budget. (Operator, 2026-11-19,
 superseding the 2026-10-28 'tests-full without Testmon' order.) Neither operation
 adds a preliminary incremental execution, and both retain original source
@@ -151,10 +152,10 @@ Source, generated consumers, runtime proof and integration remain separate state
    default location (git-ignored, never relocated) and uses native
    dependency selection over the global applicable inventory. Preserve external
    and slow-test applicability, configuration/toolchain identity, cache integrity,
-    and the applicable admission guard. Initial source admission and complete
-    check acceptance are distinct typed workflow phases; neither substitutes for
-    the other. Repeated full runs, cache resets and deadline inflation do not
-    resolve slowness; profile and repair the causal owner.
+   and the applicable admission guard. Initial source admission and complete
+   check acceptance are distinct typed workflow phases; neither substitutes for
+   the other. Repeated full runs, cache resets and deadline inflation do not
+   resolve slowness; profile and repair the causal owner.
    A project can elect its independently prepared private checkout in effective
    pytest tooling. The existing Make and systemd admission precedes fixture
    election. That checkout owns its native Testmon database and sidecars.
@@ -183,11 +184,11 @@ Source, generated consumers, runtime proof and integration remain separate state
    runtime proof remain mandatory for every slice. Neither a committed small
    transaction nor its fast gate closes a slice or authorizes advancement.
 
-    The narrow authorization to reverse an unsuccessful transaction's own
-    authenticated effects supersedes the older blanket rollback prohibition
-    only at this boundary. It never authorizes discarding shared WIP or undoing
-    an independently completed transaction. An interrupted transaction or
-    conflicting external edit keeps recovery and the containing slice open.
+   The narrow authorization to reverse an unsuccessful transaction's own
+   authenticated effects supersedes the older blanket rollback prohibition
+   only at this boundary. It never authorizes discarding shared WIP or undoing
+   an independently completed transaction. An interrupted transaction or
+   conflicting external edit keeps recovery and the containing slice open.
 
 ## The cycle
 
@@ -213,10 +214,11 @@ fixture teardown and plugin bookkeeping belong to the suite deadline, which rese
 its own shutdown time; charging them to an item budget fails healthy runs.
 
 1. `make gen` twice in every touched repository; the second run produces no change.
-2. `make fmt`, then `make fix`, with every finding cleared.
-3. `make mod`, clean.
-4. `make check`: lint, format, types (ruff, pyrefly), rule catalog and
-   every configured gate at zero findings.
+2. `make mod`, clean, only when the slice admits a semantic refactoring.
+3. `make setup`, when a lock or another setup input changed.
+4. `make check`, which converges generation, repair and formatting by itself: lint,
+   format, types (ruff, pyrefly), rule catalog and every configured gate at zero
+   findings.
 5. `make tests`: native incremental Testmon selection
    over the complete applicable population, with zero failures, errors and
    warnings. Record collection, selection, execution and deselection separately.
@@ -248,7 +250,8 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 
 ## Enforcement
 
-- Root `AGENTS.md` contract item 9 and the global `phase-admission-protocol` rule
+- `docs/standards/workspace-contract.md` contract item 9 and the global
+  `phase-admission-protocol` rule
   declare the law for every agent.
 - `make tests` and the native workspace test owner require the typed initial
   global source-admission phase. Full-check evidence remains mandatory for
@@ -258,11 +261,14 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 - The existing runner, execution-mode contract and generated Make owner implement
   Testmon selection and cache accounting. This accepted contract is not evidence
   that generation, global execution or integration has completed.
-- The generated pre-commit hook runs `setup`, `upg`, `gen`, `fmt`, `fix`, the
-  primary check (Ruff and Pyrefly) and the fast tests (slow markers excluded), in
-  that order, stages what those verbs changed, and never accepts a red tree. CI
-  runs the same rows without `upg` and fails on any difference they produce
-  (tracker key `operator-order-2026-11-15-commit-ci-sequence`).
+- The generated pre-commit hook and CI run one cycle, once and in this order:
+  `make setup`, `make check`, `make tests`. The check is the primary phase (Ruff and
+  Pyrefly) and the tests are the fast ones (slow markers excluded). Neither changes
+  the tree nor accepts a red one. The hook leaves out setup when no setup input
+  changed, and leaves out the tests when only documentation changed
+  ([ADR-038 decision 7](038-reproducible-setup-runtime.md)). The operator confirmed
+  this order on 2026-12-25; it replaces the longer sequence of
+  `operator-order-2026-11-15-commit-ci-sequence`.
 - Pull requests merge only on green CI that verified the attestation of their
   merge tree; no gate runs on the integration branch after the merge.
 

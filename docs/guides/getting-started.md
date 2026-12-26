@@ -17,14 +17,14 @@ nearest package scope, and active Bead define the current contract.
 
 ## Prepare the workspace
 
-Bootstrap the checkout with `make setup`. Local agents use the installed AI Hub
+Bootstrap the checkout with `make setup`. Local agents use the installed host runner
 for subsequent commands. It delegates resource limits to FLEXT Infra and warns
 when the platform cannot enforce them. Keep internal recipes, hooks and CI on
 their native entry points.
 
 ```bash
 make setup
-ai-hub run -- make help
+make help
 ```
 
 Use only the root verbs printed by `make help`. Package directories do not own a

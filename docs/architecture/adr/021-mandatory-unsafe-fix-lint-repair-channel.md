@@ -25,7 +25,7 @@
   SSOT comments), every generated `Makefile`, the lint repair inside `make fix`, the
   external-consumer propagation lanes (ADR-022), and every member and consumer that
   regenerates the verb.
-- **Complements:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
+- **Relates to:** ADR-004 (generated Make as codegen SSOT — the flag is declared in
   `flext-infra/src/flext_infra/config/codegen.yaml`, never hand-edited into a
   Makefile), ADR-005
   (config SSOT — `unfixable` stays a `tooling.yaml` rule selection), ADR-015
@@ -125,7 +125,7 @@ flag absence — is the information-preservation guard.
 - One live `make fix` run per member proves the ruff invocation carries the flag, and
   the `unfixable` census shows no T201-class deletion (no removed `print`/`p-print`
   diagnostic anywhere in the diff).
-- `make fmt`, `make fix`, `make check`, `make mod`, `make tests` green on the changed
+- `make setup`, `make check` and `make tests`, in this order, green on the changed
   fleet; propagation re-runs the consumer lanes through their own regenerated verbs
   (ADR-022).
 

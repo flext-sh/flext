@@ -75,10 +75,10 @@ section, and the handoff note.
           --reference "${HOME}/flext/.git/modules/<member>" <member-path>
         ```
 
-        Alternates supply the objects for every locally-recovered SHA; the GitHub URL only
-        serves what alternates lack. The member object stores are shared through
-        `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
-        objects), so all checkout SHAs resolve locally.
+       Alternates supply the objects for every locally-recovered SHA; the GitHub URL only
+       serves what alternates lack. The member object stores are shared through
+       `${HOME}/flext/.git/modules/<name>` (worktree-linked gitdirs reuse the same
+       objects), so all checkout SHAs resolve locally.
 
     3. Verify `git submodule status` in the clone equals the checkpoint recorded by the
      worktree (member SHA list + superproject SHA).

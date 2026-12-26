@@ -20,25 +20,25 @@
   - [Operador (pedidos §12)](#operador-pedidos-12)
 - [5. Beads — status REAL (lido de bd show nesta sessão; v3)](#5-beads-status-real-lido-de-bd-show-nesta-sessao-v3)
 - [6. Referências rápidas (arquivos de verdade)](#6-referencias-rapidas-arquivos-de-verdade)
-- [7. Codificação durável (~/agents — para o padrão se repetir certo)](#7-codificacao-duravel-agents-para-o-padrao-se-repetir-certo)
+- [7. Codificação durável (catálogo de governança — para o padrão se repetir certo)](#7-codificacao-duravel-catalogo-de-governanca-para-o-padrao-se-repetir-certo)
 - [8. Retomada rápida (nova sessão)](#8-retomada-rapida-nova-sessao)
 - [9. Delta Sweep-2 (12:30–12:40 UTC, sessão principal — consolidado SEM duplicar a](#9-delta-sweep-2-12301240-utc-sessao-principal-consolidado-sem-duplicar-a)
   - [9.1 Consolidação de beads entre lanes (lei: um dono por assunto)](#91-consolidacao-de-beads-entre-lanes-lei-um-dono-por-assunto)
-  - [9.2 Skills/rules/commands em ~/agents — DRAFT pousado, LANE-EXTERNO](#92-skillsrulescommands-em-agents-draft-pousado-lane-externo)
+  - [9.2 Skills/rules/commands no catálogo de governança — DRAFT pousado, LANE-EXTERNO](#92-skillsrulescommands-no-catalogo-de-governanca-draft-pousado-lane-externo)
   - [9.3 Estado do tip desta linha](#93-estado-do-tip-desta-linha)
 - [10. Pesquisa de automação — fatos medidos (fontes primárias)](#10-pesquisa-de-automacao-fatos-medidos-fontes-primarias)
 - [11. Proposta de EXECUÇÃO — Onda-P: homologação via piloto (aguardando aprovação)](#11-proposta-de-execucao-onda-p-homologacao-via-piloto-aguardando-aprovacao)
   - [11.1 Ciclo primário por unidade](#111-ciclo-primario-por-unidade)
   - [11.2 Escopo do piloto (homologação fim-a-fim)](#112-escopo-do-piloto-homologacao-fim-a-fim)
   - [11.3 Critérios de aceite do piloto](#113-criterios-de-aceite-do-piloto)
-  - [11.4 Orçamento de índice ~/agents — decisão tomada](#114-orcamento-de-indice-agents-decisao-tomada)
+  - [11.4 Orçamento de índice do catálogo de governança — decisão tomada](#114-orcamento-de-indice-do-catalogo-de-governanca-decisao-tomada)
 - [12. Pedido de aprovação (o que falta autoridade do operador)](#12-pedido-de-aprovacao-o-que-falta-autoridade-do-operador)
 
 <!-- TOC END -->
 
 > **Status**: delta próprio 100% pousado e retirado; extermínio `.bak` preservado;
 > **PROPOSTA P2 DE EXECUÇÃO — aguardando aprovação do operador (§10)**.
-> **Stack de automação global codificada**: skill `fleet-lane-discipline` (agents
+> **Stack de automação global codificada**: skill `fleet-lane-discipline` (catálogo
 > `3dd920fa`) — ver §9. **Snapshot re-mediado**: flext tip `c7308e6791` (local, 2 docs
 > commits à frente) · `origin/0.12.0-dev` `396b359a1e` · flext-infra `bff592284` ·
 > resíduo `.bak` raiz **0** · `persist_apply_backup` **0**. **Método**: cada afirmação =
@@ -146,8 +146,8 @@ exige: CHANGELOG, version bump SSOT, tag, propagação aos 32 membros (codegen c
 fleet), CI verde em `0.12.0-dev` → promoção a `main`
 **apenas sob autorização do operador**.
 
-**D6 — Ativação nos consumidores**: workspaces hospedeiros (ex.: ai-hub consome
-`agents-governance` 0.5.0; o paralelo flext: workspaces de projetos hospedados
+**D6 — Ativação nos consumidores**: workspaces hospedeiros (ex.: o host runner consome
+o pacote do catálogo de governança 0.5.0; o paralelo flext: workspaces de projetos hospedados
 regenerados sobre o novo tip) + prova pós-ativação no runtime canônico (gen ×2 + check +
 test no ambiente real, não só no sand de sweep).
 
@@ -182,7 +182,7 @@ fica como histórico do raciocínio D1–D6 (§3).
 ### Operador (pedidos §12)
 
 (a) Onda-P · (b) CRG padrão · (d) política de planos vivos · (e) débito propagate
-pós-pouso do ator no agents.
+pós-pouso do ator no catálogo de governança.
 
 ## 5. Beads — status REAL (lido de `bd show` nesta sessão; v3)
 
@@ -215,26 +215,26 @@ pós-pouso do ator no agents.
 
 ---
 
-## 7. Codificação durável (~/agents — para o padrão se repetir certo)
+## 7. Codificação durável (catálogo de governança — para o padrão se repetir certo)
 
-- **Skill `fleet-lane-discipline`** (fonte em
-  `agents/skills/project-wide/coordination/`): nova seção "Conformance sweep over
+- **Skill `fleet-lane-discipline`** (fonte no catálogo de governança do operador,
+  grupo `project-wide/coordination/`): nova seção "Conformance sweep over
   superprojects" (rollup gitlink com ancestry-proof, store do tracker por projeto,
   retirada de lane no mesmo ciclo, prova de regrowth só via gerador, não invadir reforma
   ativa, fleet-ping, fechamento de bead com escopo exato, rerun pós admin-merge, bulk
-  edit com dono, budget ADR p/ índice novo). Commit agents `c387a9c5`.
+  edit com dono, budget ADR p/ índice novo). Commit do catálogo `c387a9c5`.
 - **Fix-forward** no WIP de outro ator: `conformance-sweep-loop` frontmatter corrigido
   para a gramática canônica (`decision:ADR-0014`, tags ordenadas, `usage:on-demand`,
   descrição ≤96) — no mesmo commit.
 - **Débito registrado**: `make propagate` (render das projeções `.agents/`) está RED por
   cascade de **14 SKILL.md modifications de atores editando ao vivo** (09:22–09:28) —
-  após o pouso dessas ondas, rerun `make propagate` + `make check` no repo agents.
+  após o pouso dessas ondas, rerun `make propagate` + `make check` no repo do catálogo.
 - **Memória flext `bd remember`**: lição condensada para `bd prime`. PENDING nesta
   sessão (registrar após rerun).
-- **Não criei nova skill/rule/command** em `~/agents/`: cápsula de governança está em
-  **9.477/9.488 de orçamento** (folga ~11 chars) — toda entrada nova exige ADR de
-  budget; atualização do CORPO de skill existente não cresce a cápsula. Expansão de
-  índice = ADR própria com operador.
+- **Não criei nova skill/rule/command** no catálogo de governança: cápsula de
+  governança está em **9.477/9.488 de orçamento** (folga ~11 chars) — toda entrada nova
+  exige ADR de budget; atualização do CORPO de skill existente não cresce a cápsula.
+  Expansão de índice = ADR própria com operador.
 
 ---
 
@@ -271,10 +271,10 @@ revisão v2 acima)
 | `flext-vo335` (hotfix D1-D2)               | ABERTA com violações V1-V3 registradas; reparo em A0.3 (PR `--no-ff` pós-verde)                                                                                                                                                                         |
 | `flext-uw305`                              | confirmada CLOSED com 4 evidências — não tocar                                                                                                                                                                                                          |
 
-### 9.2 Skills/rules/commands em `~/agents` — DRAFT pousado, LANE-EXTERNO
+### 9.2 Skills/rules/commands no catálogo de governança — DRAFT pousado, LANE-EXTERNO
 
 Conteúdo das lições desta sessão já redigido nos seguintes caminhos (pendência:
-capsule-budget + coordenação da lane `~/agents`, cujo tree está dirty em voo — NÃO
+capsule-budget + coordenação da lane do catálogo, cujo tree está dirty em voo — NÃO
 empurrar por cima; a revisão v2 da seção 7 decidiu NÃO Criar arquivos novos por ADR de
 budget 9.477/9.488):
 
@@ -308,12 +308,12 @@ arquivos criados acima servem como RASCUNHO de conteúdo, a absorver in-place.
 | --- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | F1  | `make mod` é o único mutador estrutural sancionado | `flext-infra/Makefile` `_builtin_mod_apply` -> `refactor mod` (compõe ast-grep × Rope × LSP); invocação direta de ast-grep é sonda de pesquisa, nunca mutação                                                                                                                                                                                                           |
 | F2  | Regra plan composto em camadas herdáveis           | `flext-infra/src/flext_infra/_utilities/codemod_rules.py` — universal -> runtime-transitivo -> local; regras herdadas via distribuições instaladas (= global de graça para consumidores)                                                                                                                                                                                |
-| F3  | Catálogo SSOT de regras                            | `flext-infra/src/flext_infra/codemod/rules/**.yml` (regras de frota com snapshot-tests) + library de linguagem em `~/ai-hub/ast-grep-rules/` (anti-hardcode, agent-law contract, bans de boundary)                                                                                                                                                                      |
+| F3  | Catálogo SSOT de regras                            | `flext-infra/src/flext_infra/codemod/rules/**.yml` (regras de frota com snapshot-tests) + library de linguagem nas regras ast-grep do host runner (anti-hardcode, agent-law contract, bans de boundary)                                                                                                                                                                 |
 | F4  | `make gen` = único estampador de projeções         | `codegen conform --mode apply`; aceite = segunda passada byte-idêntica (fixed point)                                                                                                                                                                                                                                                                                    |
-| F5  | CRG é CLI real e holística                         | binário `code-review-graph`; subcomandos: `status`, `update`, `impact --files`, `query {callers_of,callees_of,imports_of,tests_for}`, `detect-changes`, `refactor {rename,dead_code,suggest}`, `flows`, `dead-code`, `large-functions`; supervisor incremental via `ai-hub-watch-supervisor` + hub `~/.code-review-graph/crg-watch.toml` (`ai-hub-sync-crg-workspaces`) |
+| F5  | CRG é CLI real e holística                         | binário `code-review-graph`; subcomandos: `status`, `update`, `impact --files`, `query {callers_of,callees_of,imports_of,tests_for}`, `detect-changes`, `refactor {rename,dead_code,suggest}`, `flows`, `dead-code`, `large-functions`; supervisor incremental via o supervisor do host runner + hub `~/.code-review-graph/crg-watch.toml` (sync do host runner)        |
 | F6  | Grafo pode estar obsoleto                          | `Built at <commit>` != tip de trabalho -> `update` obrigatório ANTES de impact/query; grafo velho é evidência de nada (leitura já codificada na skill)                                                                                                                                                                                                                  |
 | F7  | Scope navigator para sites exatos                  | binário `scope` (cargo); índice fresco obrigatório; definições/referências exatas durante rewiring; grep só para literais                                                                                                                                                                                                                                               |
-| F8  | Gramática de regra nova                            | precedente aceito: `codemod/rules/automation-infrastructure/ban-ai-hub-crg-library-boundary.yml` — regra nova entra no SSOT do dono com snapshot-test, nunca cópia local                                                                                                                                                                                                |
+| F8  | Gramática de regra nova                            | precedente aceito: a regra de fronteira de biblioteca CRG em `codemod/rules/automation-infrastructure/` — regra nova entra no SSOT do dono com snapshot-test, nunca cópia local                                                                                                                                                                                         |
 
 ## 11. Proposta de EXECUÇÃO — Onda-P: homologação via piloto (aguardando aprovação)
 
@@ -357,10 +357,10 @@ Branch: lane dedicada `hotfix/conformance-sweep-p` de `origin/0.12.0-dev` recém
 - [ ] Instância + ondas fechadas com 4 evidências; classe `flext-3cabz` colapsada a
       estado de referência
 
-### 11.4 Orçamento de índice `~/agents` — decisão tomada
+### 11.4 Orçamento de índice do catálogo de governança — decisão tomada
 
 Nenhum arquivo novo de skill/rule/command nesta rodada: cápsula 9.477/9.488 (folga ~11
-chars). Codificação in-place no **corpo** de `fleet-lane-discipline` (commits agents
+chars). Codificação in-place no **corpo** de `fleet-lane-discipline` (commits do catálogo
 `c387a9c5` + `3dd920fa`): "Conformance sweep over superprojects" + "Global automation
 stack for sweep execution". Os rascunhos da §9.2 ficam conteúdo-candidato a absorver
 in-place APÓS o pouso das lanes deles — sem push sobre tree dirty alheio. Expansão de
@@ -372,15 +372,15 @@ in-place APÓS o pouso das lanes deles — sem push sobre tree dirty alheio. Exp
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
 | (a) Executar Onda-P (§11.2) em lane dedicada `hotfix/conformance-sweep-p`                              | **requer confirmação** — expande o escopo atual para homologação da stack |
 | (b) CRG + mod/gen-loop como caminho padrão do sweep                                                    | observável — já codificado na skill; confirmação consolida                |
-| (c) Skills `~/agents` atualizadas (corpo, sem arquivo novo)                                            | **liberado e executado** (`3dd920fa`)                                     |
+| (c) Skills do catálogo atualizadas (corpo, sem arquivo novo)                                           | **liberado e executado** (`3dd920fa`)                                     |
 | (d) Commits de planos vivos direto na integração — formalizar exceção OU migrar a PR                   | **decisão pendente** (autocrítica A5)                                     |
 | Item                                                                                                   | Status                                                                    |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
 | (a) Executar Onda-P (§11.2) em lane dedicada `hotfix/conformance-sweep-p`                              | **requer confirmação** — expande o escopo atual para homologação da stack |
 | (b) CRG + mod/gen-loop como caminho padrão do sweep                                                    | observável — já codificado na skill; confirmação consolida                |
-| (c) Skills `~/agents` atualizadas (corpo, sem arquivo novo)                                            | **liberado e executado** (`3dd920fa`)                                     |
+| (c) Skills do catálogo atualizadas (corpo, sem arquivo novo)                                           | **liberado e executado** (`3dd920fa`)                                     |
 | (d) Commits de planos vivos direto na integração — formalizar exceção OU migrar a PR                   | **decisão pendente** (autocrítica A5)                                     |
-| (e) Débito repo agents: `make propagate` + `make check` após o pouso das SKILL.md em voo de outro ator | agendar pós-pouso deles                                                   |
+| (e) Débito do catálogo: `make propagate` + `make check` após o pouso das SKILL.md em voo de outro ator | agendar pós-pouso deles                                                   |
 
 _Se (a) aprovado: abrir lane, aplicar o ciclo §11.1 nas ondas P1->P3, reportar por
 beads + este plano vivente._

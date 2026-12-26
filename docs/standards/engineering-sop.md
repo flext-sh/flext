@@ -1,6 +1,6 @@
 # Engineering SOP — Pre-PR Readiness, Test Performance, and Test Quality
 
-<!-- Revision 2026-12-09.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-17.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -24,7 +24,8 @@ This SOP is the operational checklist a change passes before it becomes a pull r
 and again before it merges. It binds every lane in this workspace. It adds no rule that
 contradicts the root `AGENTS.md`, the owning ADR, or the operator's newest instruction;
 where they differ, those win. Normative terms: MUST and MUST NOT are mandatory; SHOULD
-is expected and a deviation needs a recorded reason on the active Bead.
+is expected and a deviation needs a recorded reason on the active Bead, or on the pull
+request when no tracker is available.
 
 ## Scope and authority
 
@@ -34,7 +35,11 @@ is expected and a deviation needs a recorded reason on the active Bead.
   topic-owning ADR, then root and member law, then the active Bead as execution state.
 - Execution authority: the canonical Make/CLI surface only. A broken verb is repaired at
   its owner and rerun through the same surface.
-- Beads is execution truth. A report, a commit, or a green local run is not delivery.
+- Beads is execution truth where the tracker is selected and available. Without one,
+  every Bead step in this SOP is carried by the pull request and nothing waits, blocks,
+  or fails for lack of a Bead
+  (the Beads traceability rule of the operator's governance catalog).
+  A report, a commit, or a green local run is not delivery.
 - One owner per rule. This SOP is the only pre-PR SOP; a second document restating it
   is a duplicate owner and is removed in favor of this one.
 
@@ -47,8 +52,8 @@ FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, and YAGNI. Before a
 any symbol, prove the capability does not already exist in the project or in an earlier
 layer; the first attempt to add is refused until that proof is recorded, and the
 existing owner is extended instead of a second one beside it. A change that grows the
-code is redesigned before it lands. The universal owner is law 2 in
-`~/agents/rules/law.md`; this paragraph applies it to every FLEXT lane.
+code is redesigned before it lands. The universal owner is law 2 of the operator's
+governance catalog; this paragraph applies it to every FLEXT lane.
 
 1. **Fix at the cause.** Reproduce through the canonical entry point, bind the failing
    artifact to its revision, and prove the mechanism (debug, trace, profile) before
@@ -119,7 +124,7 @@ A lane that cannot merge green within its session is split, not extended.
 ## 3. Test performance
 
 The timeout ladder, per-item slow bound, and run deadline are policy-owned by the shared
-[canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+canonical commands rule of the operator's governance catalog
 and applied by the typed `flext-infra` tooling SSOT and its runner. Read them from that
 owner; never restate, duplicate, or raise a limit to make a test fit. Remove the latency
 or split the case.
@@ -189,6 +194,10 @@ coverage.
    coverage reconciliation on the Bead and pull request.
 5. Never prune to make CI green, and never remove connectivity, security, or regression
    coverage without an equal or stronger replacement.
+6. The codemod retires a test only under the proof of
+   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+   A site it refuses comes here: rewrite the scenario or delete the test under the
+   two steps above that allow each. No refused site stays in the tree.
 
 ### 4.2 Implementation-detail protocol
 
@@ -225,12 +234,13 @@ Repair protocol:
 Run in order from the workspace or worktree root. A lane never starts two heavy verbs at
 once; cross-lane concurrency is owned by the host admission queue.
 
-1. **Scope and lane.** One Bead claimed, lane declared, integration tip absorbed.
+1. **Scope and lane.** One Bead claimed where a tracker is available, lane declared,
+   integration tip absorbed.
 
     ```bash
-    ai-hub run -- git fetch origin 0.12.0-dev
-    ai-hub run -- git merge --no-ff origin/0.12.0-dev
-    ai-hub run -- git merge-base --is-ancestor origin/0.12.0-dev HEAD
+    git fetch origin 0.12.0-dev
+    git merge --no-ff origin/0.12.0-dev
+    git merge-base --is-ancestor origin/0.12.0-dev HEAD
     ```
 
 2. **Reuse.** The Bead records the search across the project and earlier layers, the

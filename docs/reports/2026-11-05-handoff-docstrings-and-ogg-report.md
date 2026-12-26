@@ -82,6 +82,7 @@ Next steps:
    - `docs/architecture/data/`;
    - the `config/*.yaml` of each project;
    - `bd search` and `bd memories` with terms like `oracle`, `replic`, `lag`, `prd`, `qas`, `heartbeat`;
-   - `.flext/` and `aihub/` for environment and connection definitions.
+   - `.flext/` and the host runner's directory for environment and connection
+     definitions.
 2. Use the project's own settings and connection mechanisms for PRD and QAS. Do not hunt for or hard-code credentials. If a connection is genuinely absent, report the exact error.
 3. Generate the report only from real queries: process status and lag, data-quality checks, a per-day failure map, and diagnostics, with PRD and QAS compared side by side. Mark unknowns explicitly.

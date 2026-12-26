@@ -1,8 +1,16 @@
-# Release v0.12.8
+# Release v0.12.11
+
+<!-- TOC START -->
+
+- [Scope](#scope)
+- [Projects impacted](#projects-impacted)
+- [Pull requests since last release](#pull-requests-since-last-release)
+
+<!-- TOC END -->
 
 ## Scope
 
-- Release version: 0.12.8
+- Release version: 0.12.11
 - Projects packaged: 33
 
 ## Projects impacted
@@ -43,6 +51,34 @@
 
 ## Pull requests since last release
 
+- docs(adr): adapters/ exists only for ports with several implementations (#969)
+- docs(adr): admit native TOML and path-derived sections in FlextConfig (#968)
+- chore(wip): flext-n994r work-in-progress save (#967)
+- chore(wip): preserve superseded history from FLEXT PR #963 (#966)
+- docs(admission): describe idle batch progress under current normal pressure (#965)
+- chore(tooling): standardize project tooling and architecture documentation (#960)
+- chore(deps): reconcile FLEXT submodule references with integration (#962)
+- chore(deps): update the flext-infra submodule (#961)
+- chore(release): v0.12.10 (#956)
+- chore(release): v0.12.9 (#932)
+- docs: converge FLEXT documentation projections to their owners (flext-c5uhy) (#948)
+- docs(adr): amend ADR-037 with a read-only projection-freshness gate in hook and CI
+  (#947)
+- docs(adr-032): one CPU per admitted run (#946)
+- chore(wip): flext-v1b8f work-in-progress save (#939)
+- chore(wip): flext-xhagm work-in-progress save (#944)
+- chore(workspace): align lane with integration (no content change) (#942)
+- docs: mark the ast-grep codemod catalog as superseded and amend the admission ADR
+  (#943)
+- chore(wip): flext-juqqx work-in-progress save (#940)
+- chore(wip): flext-udurb merge da tip e pin do membro flext-infra (#937)
+- chore(wip): close flext-f3h4q without changes — PR flext-sh/flext#929 merged into
+  0.12.0-dev; codemod rope-only election delivered and member check green (#936)
+- chore(workspace): pin fleet gitlinks to integration tips (#934)
+- perf(constants): own the pytest exit-code surface without importing pytest (sfy14
+  slice) (#933)
+- docs(sop): require a Bead only where the tracker is available (#931)
+- chore(release): v0.12.8 (#930)
 - chore(wip): close flext-f3h4q without changes — codemod plan tolerates the empty
   ast-grep catalog and authenticates native rope rule ids; member and root checks green
   (#929)
@@ -95,7 +131,7 @@
 - docs: clarify port admission and Make proof boundaries (#875)
 - docs(testing): clarify strict pytest warning scope (#878)
 - docs(codemod): verify behavior after native publication (#877)
-- docs: align ADR-032 with the AI Hub foreground runner (#876)
+- docs: align ADR-032 with the host foreground runner (#876)
 - docs(testing): qualify minimal contracts and native enforcement (#874)
 - docs: verify MRO rewrite limits and align canonical documentation routes (#872)
 - docs(architecture): qualify facade checks and integrate Core and API contracts (#871)
@@ -143,7 +179,7 @@
   and retire run\_raw (#835)
 - docs(adr): ADR-032 capacity section and interactive-class implementation status (#834)
 - docs(make): document execution costs and integration safeguards (#829)
-- docs(adr): ADR-025 names datacosmos-br/ai-hub as the only ai-hub source (#832)
+- docs(adr): ADR-025 names the host runner repository as its only source (#832)
 - docs(adr): ADR-039 owned process boundary by capability ladder (#831)
 - docs(adr): amend ADR-025 with one toolchain source and secret-bound tools (#830)
 - docs(adr): record the 2026-12-11 admission deadlock amendment (flext-nj7os) (#828)
@@ -219,7 +255,7 @@
   (flext-0qlqm) (#758)
 - docs(adr): ADR-038 decision 9, projections are independent of the checkout (#757)
 - chore: pin flext-ldif at b523a2e4 (root DSE empty DN) (#756)
-- docs(adr): ADR-036 flext carries no AI Hub configuration; align ADR-029 and testing
+- docs(adr): ADR-036 flext carries no host runner configuration; align ADR-029 and testing
   guide (#755)
 - docs(make-commands): drop the retired verify-lanes gate section (#754)
 - docs(adr): ADR-038 reproducible setup, runtime activation and one gate for hook and CI
@@ -248,9 +284,9 @@
 - docs(plan): persist FLEXT continuation state and execution form (2026-11-20) (#729)
 - docs: record Kilo/OpenMoat config alignment plan (#728)
 - docs: finalize kilo-code LSP and MCP wrapper configuration (#727)
-- feat: AI Hub MCP wrapper script and ADR-033 (#725)
-- feat: add AI Hub MCP wrapper script for correct project environment activation (#724)
-- docs(governance): improve AI Hub feature routing and waza-compliant skills (#723)
+- feat: host runner MCP wrapper script and ADR-033 (#725)
+- feat: add host runner MCP wrapper script for correct project environment activation (#724)
+- docs(governance): improve host runner feature routing and waza-compliant skills (#723)
 - docs(adr-018): declared service facades defer their parts (operator ruling 2026-11-19)
   (#721)
 - docs(testing): document make tests-harness (flext-orde2) (#719)
@@ -298,7 +334,7 @@
 - chore(build): regenerate the Makefile with the uv file-protocol admission
   (flext-g7fau) (#676)
 - docs(adr): point the config SSOT at the packaged owner (#679)
-- docs(governance): route authority through the canonical agents source (#678)
+- docs(governance): route authority through the operator's governance catalog (#678)
 - docs: align the project docs with the current flext-cli surface (#674)
 - docs(adr): align the suite clock and the admission owner path (#675)
 - chore(workspace): pin flext-tests at its integration tip (#673)

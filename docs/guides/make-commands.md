@@ -1,5 +1,7 @@
 # FLEXT Make Commands
 
+<!-- @flext-generated: merge -->
+
 <!-- Revision 2026-12-07.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
@@ -134,10 +136,9 @@ and renew its affected receipts. A primary check does not prove complete accepta
 The typed Make policy retains ownership of the declared phases and gates.
 
 Local `check` converges generation, repair and formatting before verifying its
-declared phase. When structural
-modification is required, invoke `make mod` after setup and before primary admission
-with a `LAWS` or `RULES` selection declared by its registry. It publishes the
-dependent projections required by its own change.
+declared phase. When structural modification is required, invoke `make mod` after setup
+and before primary admission with a `RULES` selection of declared rule ids. It publishes
+the dependent projections required by its own change.
 Run `ai-hub run -- make upg` only when dependency resolution needs to change,
 then `make setup` to install that resolution and resume the cycle. Mutation and
 documentation generation finish before final runtime and test proof. `make build`
@@ -237,20 +238,22 @@ Each verb enters its existing domain owner. Generation and conformance share the
 same projection planner and transaction publisher; they do not share permission
 to repair authored declarations.
 
-| Verb            | Owned operation                                                                                                                                                                                                                                                                                        | Inputs       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| `setup`         | Install from the frozen locks, synchronize the physical environment and configure local integrations. For editable FLEXT distributions, set FLEXT to the workspace that provides them. This option is local only.                                                                                      | FLEXT        |
-| `upg`           | Resolve declared dependency and tool updates and publish their resolution metadata and locks. Set UPG_PACKAGES to space-separated distribution names to upgrade only those packages.                                                                                                                   | UPG_PACKAGES |
-| `mod`           | Refactor declared source structure through the shared pipeline and publish the complete coherent change; LAWS (ENFORCE ids) or RULES (rule ids) diagnose or repair one law (ADR-028 Decision 18 item 2).                                                                                               | LAWS, RULES  |
-| `check`         | Locally, converge generation, repairs and formatting to a fixed point; then run the selected validation phase (primary by default). Use check-full for complete validation on demand. CI and commit hooks skip convergence (ADR-037).                                                                  | CHECK_PHASE  |
-| `check-full`    | On demand, run the existing check hooks and handler with the complete phase, including the context's full gate partition and, outside commit hooks, projection and documentation validation. Local execution first converges generation, repairs and formatting; CI and commit hooks skip convergence. | —            |
-| `lints`         | Read-only fast format, lint and type check of this repository (Ruff format check, Ruff lint and Pyrefly) without convergence, generation or tests.                                                                                                                                                     | —            |
-| `tests`         | Run the native incremental Testmon selection. Set TESTS to space-separated paths or pytest node IDs under the test root to run exactly those tests, including slow cases, with the same test and suite time limits.                                                                                    | TESTS        |
-| `tests-full`    | Run the complete selected inventory once and record it in Testmon.                                                                                                                                                                                                                                     | —            |
-| `tests-harness` | Run only harness gate tests with the harness that provides their inputs. Keep the persistent Testmon selection. Set MARKER to restrict the run to one harness gate.                                                                                                                                    | MARKER       |
-| `help`          | Discover the declared public interface without effects.                                                                                                                                                                                                                                                | —            |
-| `build`         | Build local distribution and documentation artifacts without publishing them.                                                                                                                                                                                                                          | —            |
-| `clean`         | Remove only declared disposable resources owned by the selected target; CHECK=1 reports the selection without removing.                                                                                                                                                                                | CHECK        |
+| Verb                 | Owned operation                                                                                                                                                                                                                                                                                                               | Inputs                                   |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `setup`              | Install from the frozen locks, synchronize the physical environment and configure local integrations. For editable FLEXT distributions, set FLEXT to the workspace that provides them. This option is local only.                                                                                                             | FLEXT                                    |
+| `upg`                | Resolve declared dependency and tool updates and publish their resolution metadata and locks. Set UPG_PACKAGES to space-separated distribution names to upgrade only those packages.                                                                                                                                          | UPG_PACKAGES                             |
+| `mod`                | Refactor declared source structure through the shared pipeline and publish the complete coherent change; RULES (rule ids) narrows the run to one concrete owner or declared text rules (ADR-028 Decision 18 item 2).                                                                                                          | RULES                                    |
+| `check`              | Locally, converge generation, repairs and formatting to a fixed point; then run the selected validation phase (primary by default). Use check-full for complete validation on demand. CI and commit hooks converge nothing and fail on any stale projection or lock, naming the drifting paths (ADR-037, amended 2026-12-20). | CHECK_PHASE                              |
+| `check-full`         | On demand, run the existing check hooks and handler with the complete phase, including the context's full gate partition, projection validation and, outside commit hooks, documentation validation. Local execution first converges generation, repairs and formatting; CI and commit hooks converge nothing.                | —                                        |
+| `gen`                | Regenerate managed files and lazy package exports after source changes. Run make lints next.                                                                                                                                                                                                                                  | —                                        |
+| `lints`              | Read-only fast format, lint and type check of this repository (Ruff format check, Ruff lint and Pyrefly) without convergence, generation or tests.                                                                                                                                                                            | —                                        |
+| `tests`              | Run the native incremental Testmon selection. Set TESTS to space-separated paths or pytest node IDs under the test root to run exactly those tests, including slow cases, with the same test and suite time limits.                                                                                                           | TESTS                                    |
+| `tests-full`         | Run the complete selected inventory once and record it in Testmon.                                                                                                                                                                                                                                                            | —                                        |
+| `tests-harness`      | Run only harness gate tests with the harness that provides their inputs. Keep the persistent Testmon selection. Set MARKER to restrict the run to one harness gate.                                                                                                                                                           | MARKER                                   |
+| `verify-attestation` | Prove one tree, repository and commit from signed gate receipt documents before any gate runs. Set TREE and COMMIT to the proved revision, DOCUMENTS to space-separated signed document files and optionally ALLOWED_SIGNERS; an unproven tree fails.                                                                         | TREE, COMMIT, DOCUMENTS, ALLOWED_SIGNERS |
+| `help`               | Discover the declared public interface without effects.                                                                                                                                                                                                                                                                       | —                                        |
+| `build`              | Build local distribution and documentation artifacts without publishing them.                                                                                                                                                                                                                                                 | —                                        |
+| `clean`              | Remove only declared disposable resources owned by the selected target; CHECK=1 reports the selection without removing.                                                                                                                                                                                                       | CHECK                                    |
 
 ### Profiling and Semantic Publication Boundaries
 
@@ -466,6 +469,8 @@ post-render cleanup is pending removal, not implementation proof.
 local token `N`, either phase first converges generation, repairs and formatting.
 The CI token `Y` and commit-hook token `C` skip that private convergence. Hooks
 retain their own declared context guards.
+Both contexts still run the read-only projection-freshness check and fail on a
+stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
 `make check-full` explicitly selects the complete phase through the same native
 `check` owner and its ordinary `pre-check` and `post-check` hooks. Complete checking
@@ -550,7 +555,8 @@ The markdown standard lives once in `flext-infra/src/flext_infra/config/tooling.
   retired (ADR-025). The amended Bun
   project contract for distributed JavaScript tools does not change this formatter.
 - Local `make check` converges generation, repair and formatting before its selected
-  verification phase; CI and commit-hook contexts skip that convergence. Request
+  verification phase; CI and commit-hook contexts skip that convergence but fail
+  on a stale projection ([ADR-037 amendment 2026-12-20](../architecture/adr/037-single-check-gate.md#amendment-2026-12-20-projection-freshness-in-hook-and-ci)). Request
   `make check-full` for projection and documentation validation outside the
   commit-hook context. Remaining authored prose, link and heading defects are
   corrected at their source; generated Markdown is corrected at its renderer,
@@ -675,10 +681,10 @@ established repository is not permission to initialize Git or create a new proje
 Generated settings use `FlextSettings.resolve_env_file` with the project's declared
 namespace: an explicit `FLEXT_ENV_FILE` takes precedence over the namespace file and
 the consumer's working-directory `.env`. Discovery never depends on the installed
-package's location. Settings use the framework's per-class singleton; YAML business
-configuration keeps its independent frozen lifecycle. Hosted setup selects the
-existing non-editable installation path, so runtime acceptance must also verify that
-the generated package is loaded from its own environment.
+package's location. Settings use the framework's per-class singleton; typed business
+configuration keeps its independent frozen lifecycle. Hosted setup selects the existing
+non-editable installation path, so runtime acceptance must also verify that the
+generated package is loaded from its own environment.
 The generated API supplies the ping service's configuration and settings ports
 explicitly. Its service base uses the Core kernel, and separate service instances
 retain their injected settings without reading module globals. The CLI binds the

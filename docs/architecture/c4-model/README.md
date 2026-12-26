@@ -70,7 +70,7 @@ FLEXT is an enterprise-grade data integration platform built with:
 
 ### Application Layer
 
-- **flext-api** - REST API framework with OpenAPI support
+- **flext-api** - Outbound HTTP client library ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed)
 - **flext-auth** - Authentication and authorization services
 - **flext-web** - Web application framework
 - **flext-cli** - Command-line interface utilities
