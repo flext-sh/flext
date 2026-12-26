@@ -981,9 +981,24 @@ imports each of the five letters and loads none of them.
   operator confirmed the exception on 2026-12-25 with one condition: the import names the
   lazy package, never the module
   ([answer 1](../../prd/infra/import-law-codemod.md#operator-answers)). The module
-  budget of `u` does not change (operator, 2026-12-24). *Decided, not yet active:* the
-  codemod is to write this form; its current executor still composes the classes of the
-  private folder by MRO (bead `flext-aa018`).
+  budget of `u` does not change (operator, 2026-12-24). *Active since 2026-12-25*
+  ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512)): the
+  generator writes one class of calls for each part, and refuses the domain when a
+  public name has no call form.
+- **What an author does with a refused domain.** Proven on one consumer, on 2026-12-25:
+  - Code of the facade that uses a part moves to a class in a part of `_<domain>/`. The
+    facade only inherits that class, and the generator replaces the base with calls.
+  - `name = staticmethod(function)` becomes a method with its signature and docstring.
+  - A method with a decorator of the project keeps it on an inner method, and the public
+    method calls it. The inner name is unique in `u`: the MRO joins every domain, so two
+    parts with the same inner name would call each other.
+  - An instance method without state becomes a class method.
+  - A private type in a signature moves to `t`.
+  - Another module reads the operations of the facade, not the facade as a module object.
+- **Open: a public class in `u`.** A call cannot answer for a class, so a domain that
+  publishes one is refused. Two answers were put to the operator on 2026-12-25: publish
+  only operations and move the classes that hold state, or let the generator publish
+  classes. Until the answer, no agent changes the generator to admit them.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
