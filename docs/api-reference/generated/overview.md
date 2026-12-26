@@ -1,12 +1,12 @@
 # flext API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Version: `0.12.11`
 - Description: FLEXT - Enterprise Data Integration Platform - Workspace Manager

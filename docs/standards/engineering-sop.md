@@ -9,9 +9,9 @@
 - [2. PR readiness gate](#2-pr-readiness-gate)
 - [3. Test performance](#3-test-performance)
 - [4. Test quality and architecture](#4-test-quality-and-architecture)
-    - [4.1 Shallow-test pruning procedure](#41-shallow-test-pruning-procedure)
-    - [4.2 Implementation-detail protocol](#42-implementation-detail-protocol)
-    - [4.3 Assertion quality](#43-assertion-quality)
+  - [4.1 Shallow-test pruning procedure](#41-shallow-test-pruning-procedure)
+  - [4.2 Implementation-detail protocol](#42-implementation-detail-protocol)
+  - [4.3 Assertion quality](#43-assertion-quality)
 - [5. Pre-PR checklist](#5-pre-pr-checklist)
 - [6. Evidence contract](#6-evidence-contract)
 - [7. Roles, exceptions, and escalation](#7-roles-exceptions-and-escalation)
@@ -38,7 +38,7 @@ request when no tracker is available.
 - Beads is execution truth where the tracker is selected and available. Without one,
   every Bead step in this SOP is carried by the pull request and nothing waits, blocks,
   or fails for lack of a Bead
-  ([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)).
+  (the Beads traceability rule of the operator's governance catalog).
   A report, a commit, or a green local run is not delivery.
 - One owner per rule. This SOP is the only pre-PR SOP; a second document restating it
   is a duplicate owner and is removed in favor of this one.
@@ -52,8 +52,8 @@ FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, and YAGNI. Before a
 any symbol, prove the capability does not already exist in the project or in an earlier
 layer; the first attempt to add is refused until that proof is recorded, and the
 existing owner is extended instead of a second one beside it. A change that grows the
-code is redesigned before it lands. The universal owner is law 2 in
-`~/agents/rules/law.md`; this paragraph applies it to every FLEXT lane.
+code is redesigned before it lands. The universal owner is law 2 of the operator's
+governance catalog; this paragraph applies it to every FLEXT lane.
 
 1. **Fix at the cause.** Reproduce through the canonical entry point, bind the failing
    artifact to its revision, and prove the mechanism (debug, trace, profile) before
@@ -124,7 +124,7 @@ A lane that cannot merge green within its session is split, not extended.
 ## 3. Test performance
 
 The timeout ladder, per-item slow bound, and run deadline are policy-owned by the shared
-[canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+canonical commands rule of the operator's governance catalog
 and applied by the typed `flext-infra` tooling SSOT and its runner. Read them from that
 owner; never restate, duplicate, or raise a limit to make a test fit. Remove the latency
 or split the case.
@@ -194,6 +194,10 @@ coverage.
    coverage reconciliation on the Bead and pull request.
 5. Never prune to make CI green, and never remove connectivity, security, or regression
    coverage without an equal or stronger replacement.
+6. The codemod retires a test only under the proof of
+   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+   A site it refuses comes here: rewrite the scenario or delete the test under the
+   two steps above that allow each. No refused site stays in the tree.
 
 ### 4.2 Implementation-detail protocol
 
@@ -234,9 +238,9 @@ once; cross-lane concurrency is owned by the host admission queue.
    integration tip absorbed.
 
     ```bash
-    ai-hub run -- git fetch origin 0.12.0-dev
-    ai-hub run -- git merge --no-ff origin/0.12.0-dev
-    ai-hub run -- git merge-base --is-ancestor origin/0.12.0-dev HEAD
+    git fetch origin 0.12.0-dev
+    git merge --no-ff origin/0.12.0-dev
+    git merge-base --is-ancestor origin/0.12.0-dev HEAD
     ```
 
 2. **Reuse.** The Bead records the search across the project and earlier layers, the

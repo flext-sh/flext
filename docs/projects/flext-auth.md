@@ -5,10 +5,10 @@
 <!-- TOC START -->
 
 - [Status & health](#status-health)
-    - [Quality signals](#quality-signals)
+  - [Quality signals](#quality-signals)
 - [Quick start](#quick-start)
 - [Architecture & modules](#architecture-modules)
-    - [Key architectural patterns](#key-architectural-patterns)
+  - [Key architectural patterns](#key-architectural-patterns)
 - [Testing & quality](#testing-quality)
 - [Resources](#resources)
 - [Support & issues](#support-issues)
@@ -26,7 +26,7 @@ LDAP, and Kerberos, all behind the same `r[T]` validation pipeline. Package desc
 - **Version**: 0.12.0-dev (current development cycle)
 - **Python**: 3.13+ only
 - **Quality gate**: selector-free root `make check`, `make tests`, and `make build`
-- **Depends on**: `flext-core` (facades, result contract, container)
+- **Depends on**: `flext-api` (outbound HTTP) and `flext-core` (facades, results)
 
 ### Quality signals
 
@@ -40,7 +40,7 @@ LDAP, and Kerberos, all behind the same `r[T]` validation pipeline. Package desc
 
 ```bash
 make setup
-ai-hub run -- make check
+make check
 ```
 
 For a manually entered credential, replace `import secrets` with
@@ -57,7 +57,7 @@ from flext_auth import FlextAuth
 password = secrets.token_urlsafe()
 username = uuid4().hex
 
-auth = FlextAuth.quick_start(create_admin_user=False)
+auth = FlextAuth()
 
 created = auth.register_user(
     username=username,
@@ -71,8 +71,8 @@ print(created.unique_id, session.unique_id)
 
 The sample creates a fresh in-memory identity with a generated credential; it
 does not install a reusable password or print a token. Failures propagate from
-`unwrap()`. `FlextAuth.quick_start()` builds the facade with the built-in provider set;
-`FlextAuth.fetch_global()` returns the process-wide singleton (`auth` alias). Providers
+`unwrap()`. `FlextAuth()` builds the facade with the built-in provider set.
+The package-level `auth` instance is composed when it is first read. Providers
 implement the provider mixin/protocol and are registered through `FlextAuthRegistry`.
 
 ## Architecture & modules
@@ -90,7 +90,9 @@ implement the provider mixin/protocol and are registered through `FlextAuthRegis
   `kerberos_support.py`), `rfc.py`, and the shared `mixin.py`.
 - **Services**: `services/` — `auth_service.py` (`authenticate`, `authenticate_user`,
   `register_user`, `create_token`), `identity_service.py`, `provider_service.py`,
-  `session_service.py`, `token_service.py`.
+  `session_service.py`.
+- **Outbound credentials**: `client_credentials.py` — `FlextAuthClientCredentials`
+  issues and reuses an OAuth 2.0 client-credentials token for `flext-api` calls.
 - **Registry & entry point**: `registry.py` (`_registry/`) holds `FlextAuthRegistry`;
   `api.py` defines `FlextAuth` as the MRO facade over the application service;
   `__init__.py` exports the facade, providers, services, and the standard aliases plus

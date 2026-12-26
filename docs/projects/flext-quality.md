@@ -3,10 +3,10 @@
 <!-- TOC START -->
 
 - [Status & health](#status-health)
-    - [Quality signals](#quality-signals)
+  - [Quality signals](#quality-signals)
 - [Quick start](#quick-start)
 - [Architecture & modules](#architecture-modules)
-    - [Key architectural patterns](#key-architectural-patterns)
+  - [Key architectural patterns](#key-architectural-patterns)
 - [Testing & quality](#testing-quality)
 - [Resources](#resources)
 - [Support & issues](#support-issues)
@@ -38,7 +38,7 @@ memory, and code execution behind one railway-oriented facade and CLI.
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-quality
+pip install flext-quality
 ```
 
 ```python

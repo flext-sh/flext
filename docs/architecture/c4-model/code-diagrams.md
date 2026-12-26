@@ -17,9 +17,9 @@
 - [9. Configuration Management Class Diagram](#9-configuration-management-class-diagram)
 - [10. Event Sourcing Architecture](#10-event-sourcing-architecture)
 - [Code Quality Metrics](#code-quality-metrics)
-    - [Test Coverage by Component](#test-coverage-by-component)
-    - [Performance Benchmarks](#performance-benchmarks)
-    - [Memory Usage](#memory-usage)
+  - [Test Coverage by Component](#test-coverage-by-component)
+  - [Performance Benchmarks](#performance-benchmarks)
+  - [Memory Usage](#memory-usage)
 
 <!-- TOC END -->
 
@@ -286,6 +286,11 @@ erDiagram
 ```
 
 ## 5. API Gateway Request Flow Sequence Diagram
+
+> **Target view, not a running system (2026-12-24).** No repository deploys an API
+> gateway, and `flext-api` is an outbound HTTP client library with no port or router
+> ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed). The gateway
+> below is a role without an owner.
 
 ```mermaid
 sequenceDiagram

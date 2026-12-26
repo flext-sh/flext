@@ -10,41 +10,41 @@ the exact revisions and remaining checks.
 <!-- TOC START -->
 
 - [How to use this runbook](#how-to-use-this-runbook)
-    - [Authority and boundaries](#authority-and-boundaries)
-    - [Revisions and points of integration](#revisions-and-points-of-integration)
-    - [Follow-up review and priorities](#follow-up-review-and-priorities)
-    - [Producer implementation and consumer handoff](#producer-implementation-and-consumer-handoff)
+  - [Authority and boundaries](#authority-and-boundaries)
+  - [Revisions and points of integration](#revisions-and-points-of-integration)
+  - [Follow-up review and priorities](#follow-up-review-and-priorities)
+  - [Producer implementation and consumer handoff](#producer-implementation-and-consumer-handoff)
 - [Command and context contract](#command-and-context-contract)
 - [Simulation and concurrent writers](#simulation-and-concurrent-writers)
-    - [What simulation actually wrote](#what-simulation-actually-wrote)
-    - [Admission and deadlines](#admission-and-deadlines)
+  - [What simulation actually wrote](#what-simulation-actually-wrote)
+  - [Admission and deadlines](#admission-and-deadlines)
 - [Installation and repair](#installation-and-repair)
-    - [What each installation check proves](#what-each-installation-check-proves)
-    - [Control inherited selectors](#control-inherited-selectors)
-    - [Bytecode and the warm path](#bytecode-and-the-warm-path)
+  - [What each installation check proves](#what-each-installation-check-proves)
+  - [Control inherited selectors](#control-inherited-selectors)
+  - [Bytecode and the warm path](#bytecode-and-the-warm-path)
 - [Inventory and tool resolution](#inventory-and-tool-resolution)
-    - [When the two readers disagree](#when-the-two-readers-disagree)
-    - [Attached member discovery](#attached-member-discovery)
+  - [When the two readers disagree](#when-the-two-readers-disagree)
+  - [Attached member discovery](#attached-member-discovery)
 - [Discovery and dispatch](#discovery-and-dispatch)
 - [Convergence and hooks](#convergence-and-hooks)
-    - [Reuse inside one operation](#reuse-inside-one-operation)
+  - [Reuse inside one operation](#reuse-inside-one-operation)
 - [Scope and receipts](#scope-and-receipts)
-    - [Scope and budget](#scope-and-budget)
-    - [Tree receipts and save](#tree-receipts-and-save)
+  - [Scope and budget](#scope-and-budget)
+  - [Tree receipts and save](#tree-receipts-and-save)
 - [Actions and release planning](#actions-and-release-planning)
-    - [Measured baseline](#measured-baseline)
-    - [Where preparation time went](#where-preparation-time-went)
-    - [Checkout options and their costs](#checkout-options-and-their-costs)
-    - [Remove the need for member checkouts](#remove-the-need-for-member-checkouts)
-    - [What belongs in the cache](#what-belongs-in-the-cache)
-    - [Release reuse and edit events](#release-reuse-and-edit-events)
-    - [Failure artifact overlap](#failure-artifact-overlap)
+  - [Measured baseline](#measured-baseline)
+  - [Where preparation time went](#where-preparation-time-went)
+  - [Checkout options and their costs](#checkout-options-and-their-costs)
+  - [Remove the need for member checkouts](#remove-the-need-for-member-checkouts)
+  - [What belongs in the cache](#what-belongs-in-the-cache)
+  - [Release reuse and edit events](#release-reuse-and-edit-events)
+  - [Failure artifact overlap](#failure-artifact-overlap)
 - [Test and measurement protocol](#test-and-measurement-protocol)
-    - [Repeatable local comparisons](#repeatable-local-comparisons)
+  - [Repeatable local comparisons](#repeatable-local-comparisons)
 - [Promotion and reversal](#promotion-and-reversal)
-    - [Apply one stage](#apply-one-stage)
-    - [Stop conditions and rollback](#stop-conditions-and-rollback)
-    - [Keep the evidence current](#keep-the-evidence-current)
+  - [Apply one stage](#apply-one-stage)
+  - [Stop conditions and rollback](#stop-conditions-and-rollback)
+  - [Keep the evidence current](#keep-the-evidence-current)
 - [Revision history](#revision-history)
 
 <!-- TOC END -->
@@ -420,10 +420,11 @@ Use the policy selected for that context. Keep normal and explicitly full
 requests distinct. A full phase requested through the existing check path
 must receive the same admission as its corresponding full operation.
 
-Apply the December amendments to ADR-032. Measure queue wait separately
+Apply ADR-032 decisions 2–4 and 7–10. Measure queue wait separately
 from execution. Keep the execution budget independent of heartbeats. Test
 a stalled holder, cancellation, saturation and an interactive hook queued
-behind background work. Confirm bounded waiting, accurate timeout reporting
+behind background work. Confirm a queue wait with no deadline, accurate
+reporting when the run budget expires
 and release of the slot without exceeding the host budget. Verify the
 execution deadline even if the holder cannot cooperate with cancellation.
 
@@ -817,7 +818,7 @@ unvisited member. Keep the documented primary restrictions on partial inputs.
 The target in ADR-038 binds the save operation, commit hook and verifier
 to the same tree. The sampled CI still executes its gates. Keep FLEXT coupled
 to the external signer and verifier through their public contract. Avoid
-importing AI Hub code or adding another signer in the Makefile.
+importing host runner code or adding another signer in the Makefile.
 
 1. Establish the tree after local convergence. Compare the actual index tree
    that will be committed. A later edit, changed gitlink or different staged

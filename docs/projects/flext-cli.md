@@ -3,10 +3,10 @@
 <!-- TOC START -->
 
 - [Status & health](#status-health)
-    - [Quality signals](#quality-signals)
+  - [Quality signals](#quality-signals)
 - [Quick start](#quick-start)
 - [Architecture & modules](#architecture-modules)
-    - [Key architectural patterns](#key-architectural-patterns)
+  - [Key architectural patterns](#key-architectural-patterns)
 - [Testing & quality](#testing-quality)
 - [Resources](#resources)
 - [Support & issues](#support-issues)
@@ -36,14 +36,14 @@ handling. Package description: "FLEXT CLI — Developer Command Line Interface".
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-cli
+pip install flext-cli
 ```
 
 Run the installed command's help first to discover the public commands exposed by the
 current package build:
 
 ```bash
-ai-hub run -- python -m flext_cli --help
+python -m flext_cli --help
 ```
 
 Programmatic examples belong to the public API reference and must be generated from the

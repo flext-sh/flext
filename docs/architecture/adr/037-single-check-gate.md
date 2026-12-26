@@ -12,9 +12,12 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-22
+- **Date:** 2026-11-25
+
 ## Status
 
-Accepted (operator, 2026-11-25). Implemented by flext-infra #2791 (`4bf12d062d`)
+Implemented by flext-infra #2791 (`4bf12d062d`)
 and the fixed-point convergence of `feat/check-converges`.
 
 Amended 2026-11-29 (operator): expose the existing complete check phase through
@@ -52,7 +55,8 @@ and CI could not tell a forgotten local step from a real defect.
    `import-normalization` law on Rope, and then every generation (operator,
    2026-12-22); it verifies nothing and replaces no gate.
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
-   gen (this same verb) → fix → fmt to a fixed point: passes repeat until the working tree stops
+   gen (this same verb) → fix → fmt to a fixed point:
+   passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
    Then the read-only gates run. Target contract: `ai-hub wip save` runs this
    local `make check` once and records a receipt bound to the exact tree it
@@ -72,13 +76,13 @@ and CI could not tell a forgotten local step from a real defect.
 4. Locks change only through `make upg`.
 5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
    `tests-full`). Here `mod-full` is the internal admission label elected for
-   public `make mod` without `RULES` or `LAWS`, not a public Make target.
+   public `make mod` without `RULES`, not a public Make target.
    Preserve that distinction in examples; do not add a compatibility target.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
-   validation → `make tests` → save (runs `make check` once and records the tree
-   receipt) → PR → merge → release deploy.
+   validation → save (its commit hook runs `make setup`, `make check` and
+   `make tests` once, in this order) → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
 7. FLEXT consumes ai-hub only as the attestation signer and verifier
    executable; FLEXT code never imports it.

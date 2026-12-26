@@ -35,18 +35,18 @@
 
 - **flext-dbt-ldap**
 
-    - `reportUntypedBaseClass`: base tipada em flext-core; em `protocols.py` passamos a
-      usar `p_core.Service[...]` (import de `flext_core.protocols.FlextProtocols`) em vez
-      de `p_ldap.Service[...]`, para o tipo da base ser resolvido.
+  - `reportUntypedBaseClass`: base tipada em flext-core; em `protocols.py` passamos a
+    usar `p_core.Service[...]` (import de `flext_core.protocols.FlextProtocols`) em vez
+    de `p_ldap.Service[...]`, para o tipo da base ser resolvido.
 
 - **flext-tap-ldif**
 
-    - Settings: `create_for_development` / `create_for_production` / `create_for_testing`
-      passam a usar `overrides: p.SettingsOverridesModel` e defaults em modelos
-      explícitos, mantendo `model_validate(...)` sem interfaces genéricas.
-    - Utilities: erro pyrefly “bad-assignment / breaking cycles” resolvido na raiz
-      extraindo a construção do record para `build_record_from_lines()` com tipagem forte;
-      sem supressão inline e sem promover fronteiras genéricas.
+  - Settings: `create_for_development` / `create_for_production` / `create_for_testing`
+    passam a usar `overrides: p.SettingsOverridesModel` e defaults em modelos
+    explícitos, mantendo `model_validate(...)` sem interfaces genéricas.
+  - Utilities: erro pyrefly “bad-assignment / breaking cycles” resolvido na raiz
+    extraindo a construção do record para `build_record_from_lines()` com tipagem forte;
+    sem supressão inline e sem promover fronteiras genéricas.
 
 - **Stubs de terceiros**: a projeção `typings/generated` foi retirada. Bibliotecas
   sem tipagem são consumidas por protocolos `p.*` na fronteira (como `ldap3`).
@@ -57,17 +57,17 @@
 ## Atualizações (continuação do plano)
 
 - **flext-core**
-    - **FlextSettings.**init\*\*\*\*: Removida abordagem permissiva de cast em fronteira
-      de biblioteca; fronteira segue contrato de modelo explícito e validação direta.
+  - **FlextSettings.**init\*\*\*\*: Removida abordagem permissiva de cast em fronteira
+    de biblioteca; fronteira segue contrato de modelo explícito e validação direta.
 - **flext-dbt-ldap**
-    - **Unreachable**: Helper `_entry_attrs_mapping(entry)` no módulo;
-      `normalize_attributes` / `_get_object_classes` e `dbt_client._matches_schema` usam
-      esse helper. Import de `_entry_attrs_mapping` movido para o topo de `dbt_client.py`
-      (lint PLC0415).
+  - **Unreachable**: Helper `_entry_attrs_mapping(entry)` no módulo;
+    `normalize_attributes` / `_get_object_classes` e `dbt_client._matches_schema` usam
+    esse helper. Import de `_entry_attrs_mapping` movido para o topo de `dbt_client.py`
+    (lint PLC0415).
 - **flext-tap-ldif**
-    - **Unreachable**: removido `return` inalcançável em `ldif_processor.py`. **tests**:
-      `t` em `**all**` de `tests/typings.py`. **Singer\*Message**: `model_validate({...})`
-      em `utilities.py`. Check passa sem override adicional.
+  - **Unreachable**: removido `return` inalcançável em `ldif_processor.py`. **tests**:
+    `t` em `**all**` de `tests/typings.py`. **Singer\*Message**: `model_validate({...})`
+    em `utilities.py`. Check passa sem override adicional.
 
 Regra: qualquer novo override deve ser um axioma declarado no SSOT de tooling
 (`flext-infra/config/tooling.yaml`); este documento não é um registro de exceções.

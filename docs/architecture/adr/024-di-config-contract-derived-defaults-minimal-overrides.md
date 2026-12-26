@@ -11,15 +11,15 @@
 
 - [Context](#context)
 - [Decision](#decision)
-    - [D1. A repository declares only facts about itself](#d1-a-repository-declares-only-facts-about-itself)
-    - [D2. The library ships generic defaults only](#d2-the-library-ships-generic-defaults-only)
-    - [D3. Injection, not discovery](#d3-injection-not-discovery)
-    - [D4. Derive, never redeclare](#d4-derive-never-redeclare)
-    - [D5. Pull, never push](#d5-pull-never-push)
-    - [D6. Rules are data at their owner](#d6-rules-are-data-at-their-owner)
-    - [D7. Versions only through locks](#d7-versions-only-through-locks)
-    - [Fact owners](#fact-owners)
-    - [Commented-defaults generator](#commented-defaults-generator)
+  - [D1. A repository declares only facts about itself](#d1-a-repository-declares-only-facts-about-itself)
+  - [D2. The library ships generic defaults only](#d2-the-library-ships-generic-defaults-only)
+  - [D3. Injection, not discovery](#d3-injection-not-discovery)
+  - [D4. Derive, never redeclare](#d4-derive-never-redeclare)
+  - [D5. Pull, never push](#d5-pull-never-push)
+  - [D6. Rules are data at their owner](#d6-rules-are-data-at-their-owner)
+  - [D7. Versions only through locks](#d7-versions-only-through-locks)
+  - [Fact owners](#fact-owners)
+  - [Commented-defaults generator](#commented-defaults-generator)
 - [Consequences](#consequences)
 - [Rejected alternatives](#rejected-alternatives)
 - [Verification contract](#verification-contract)
@@ -39,7 +39,7 @@
 - **Supersedes:** ADR-022 in full; ADR-003 §1 ("a typed manifest owns repository
   topology"). Absorbs the operator decision of 2026-10-02 recorded on `flext-a0cjp`
   (`.gitmodules` is the sole composition owner).
-- **Complements:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
+- **Relates to:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
   ADR-005 never declared), ADR-010 (standardization via codegen), ADR-018 (derive >
   list; a generator propagates, never compensates).
 - **Tracking:** `flext-itpd1.11` (epic), `flext-a0cjp`, `flext-bvswv`, `flext-rg5ns`,

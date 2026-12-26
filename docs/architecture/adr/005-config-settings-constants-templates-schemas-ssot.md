@@ -4,12 +4,12 @@
 
 - [Context](#context)
 - [Decision](#decision)
-    - [1. Each concern has exactly one owner](#1-each-concern-has-exactly-one-owner)
-    - [Domain boundaries and value flow (amended 2026-10-28)](#domain-boundaries-and-value-flow-amended-2026-10-28)
-    - [2. Facade and layer direction is strict](#2-facade-and-layer-direction-is-strict)
-    - [3. Repository conformance is data-driven](#3-repository-conformance-is-data-driven)
-    - [4. Rendering and application are deterministic transactions](#4-rendering-and-application-are-deterministic-transactions)
-    - [5. Migration is deletion-first](#5-migration-is-deletion-first)
+  - [1. Each concern has exactly one owner](#1-each-concern-has-exactly-one-owner)
+  - [Domain boundaries and value flow (amended 2026-10-28)](#domain-boundaries-and-value-flow-amended-2026-10-28)
+  - [2. Facade and layer direction is strict](#2-facade-and-layer-direction-is-strict)
+  - [3. Repository conformance is data-driven](#3-repository-conformance-is-data-driven)
+  - [4. Rendering and application are deterministic transactions](#4-rendering-and-application-are-deterministic-transactions)
+  - [5. Migration is deletion-first](#5-migration-is-deletion-first)
 - [6. Enforcement is declarative data over a rope-semantic engine](#6-enforcement-is-declarative-data-over-a-rope-semantic-engine)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
@@ -298,10 +298,10 @@ Across packages:
 - `flext-infra` consumes those public primitives for generation and enforcement, and
   owns ALL static enforcement rules as config data (§6).
 
-Consumers use only `u.Cli.config_load`, `u.Cli.config_load_dir`,
-`u.Cli.yaml_validate_schema`, and `u.Cli.render_template` for the corresponding
-operations. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or Click implementations in
-`flext-infra` are invalid.
+Consumers use only `u.Cli.config_load`, `u.Cli.schema_validate`, and
+`u.Cli.template_render` for the corresponding operations; `FlextConfig` reads a
+directory of configuration files. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or
+Click implementations in `flext-infra` are invalid.
 
 ### 3. Repository conformance is data-driven
 

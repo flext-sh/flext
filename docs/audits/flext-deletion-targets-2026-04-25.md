@@ -3,9 +3,9 @@
 <!-- TOC START -->
 
 - [Section 1 — Pattern violations (Phase 2.1)](#section-1-pattern-violations-phase-21)
-    - [1.1 — Tier-whitelist (banned-lib imports outside flext-core)](#11-tier-whitelist-banned-lib-imports-outside-flext-core)
-    - [1.2 — Silent-failure violations](#12-silent-failure-violations)
-    - [1.3 — Codegen census (namespace violations)](#13-codegen-census-namespace-violations)
+  - [1.1 — Tier-whitelist (banned-lib imports outside flext-core)](#11-tier-whitelist-banned-lib-imports-outside-flext-core)
+  - [1.2 — Silent-failure violations](#12-silent-failure-violations)
+  - [1.3 — Codegen census (namespace violations)](#13-codegen-census-namespace-violations)
 - [Section 2 — Upstream-symbol duplicates (Phase 2.3)](#section-2-upstream-symbol-duplicates-phase-23)
 - [Section 3 — Service-responsibility duplicates](#section-3-service-responsibility-duplicates)
 - [Section 4 — Pre-existing complexity (Phase 2.5 exit-gate)](#section-4-pre-existing-complexity-phase-25-exit-gate)
@@ -183,9 +183,9 @@ project / one module at a time) — which is the design intent.
         --apply
     ```
 
-    The rewrite is origin-aware: only occurrences whose defining module resolves
-    inside the rename catalog's origin package are renamed; homonyms are skipped
-    with a warning. Without `--apply` the verb reports without writing.
+   The rewrite is origin-aware: only occurrences whose defining module resolves
+   inside the rename catalog's origin package are renamed; homonyms are skipped
+   with a warning. Without `--apply` the verb reports without writing.
 
 4. Verify net-negative LOC delta and 0 ruff + 0 pyrefly post-change (verb's safety gate
    enforces this).

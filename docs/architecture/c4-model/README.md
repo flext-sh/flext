@@ -8,17 +8,17 @@
 
 - [Table of Contents](#table-of-contents)
 - [📋 C4 Model Levels](#c4-model-levels)
-    - [1. System Context Diagram](#1-system-context-diagram)
-    - [2. Container Diagram](#2-container-diagram)
-    - [3. Component Diagrams](#3-component-diagrams)
-    - [4. Code Diagrams](#4-code-diagrams)
+  - [1. System Context Diagram](#1-system-context-diagram)
+  - [2. Container Diagram](#2-container-diagram)
+  - [3. Component Diagrams](#3-component-diagrams)
+  - [4. Code Diagrams](#4-code-diagrams)
 - [🎯 FLEXT Architecture Overview](#flext-architecture-overview)
 - [🏗 Key Architectural Patterns](#key-architectural-patterns)
-    - [Foundation Layer (flext-core)](#foundation-layer-flext-core)
-    - [Application Layer](#application-layer)
-    - [Infrastructure Layer](#infrastructure-layer)
-    - [Data Integration Layer (Singer Platform)](#data-integration-layer-singer-platform)
-    - [Runtime Layer](#runtime-layer)
+  - [Foundation Layer (flext-core)](#foundation-layer-flext-core)
+  - [Application Layer](#application-layer)
+  - [Infrastructure Layer](#infrastructure-layer)
+  - [Data Integration Layer (Singer Platform)](#data-integration-layer-singer-platform)
+  - [Runtime Layer](#runtime-layer)
 - [📊 Architecture Quality Attributes](#architecture-quality-attributes)
 - [🔗 Related Documentation](#related-documentation)
 
@@ -70,7 +70,7 @@ FLEXT is an enterprise-grade data integration platform built with:
 
 ### Application Layer
 
-- **flext-api** - REST API framework with OpenAPI support
+- **flext-api** - Outbound HTTP client library ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed)
 - **flext-auth** - Authentication and authorization services
 - **flext-web** - Web application framework
 - **flext-cli** - Command-line interface utilities

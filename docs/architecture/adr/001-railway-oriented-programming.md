@@ -7,18 +7,16 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-    - [Positive](#positive)
-    - [Negative](#negative)
+  - [Positive](#positive)
+  - [Negative](#negative)
 - [Related Documents](#related-documents)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
 <!-- TOC END -->
 
-**Status**: Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
-
-**Amendment status**: ACCEPTED TARGET for error boundaries and logging
-
-**Reviewed**: 2026-12-08
+- **Status:** Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
+- **Amendment status:** ACCEPTED TARGET for error boundaries and logging
+- **Reviewed:** 2026-12-08
 
 The `r[T]` contract is implemented. Core publishes the required logging methods;
 consumer adoption and boundary behavior require runtime qualification at the

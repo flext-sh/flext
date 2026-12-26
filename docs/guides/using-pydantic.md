@@ -12,17 +12,17 @@
 - [What consumers never do](#what-consumers-never-do)
 - [Enforcement](#enforcement)
 - [Static and runtime typing evidence](#static-and-runtime-typing-evidence)
-    - [Analyzer rule review](#analyzer-rule-review)
-    - [Analyzer declaration owners](#analyzer-declaration-owners)
+  - [Analyzer rule review](#analyzer-rule-review)
+  - [Analyzer declaration owners](#analyzer-declaration-owners)
 - [Source-derived protocol contracts](#source-derived-protocol-contracts)
-    - [Dependency documentation references](#dependency-documentation-references)
+  - [Dependency documentation references](#dependency-documentation-references)
 
 <!-- TOC END -->
 
 ## Authority
 
 The canonical, source-cited law is the `pydantic-development` skill
-(`~/agents/skills/technology/pydantic-development/`, distributed to every agent home)
+(in the operator's governance catalog, distributed to every agent home)
 and the `rules/python/pydantic.md` rule. This guide maps that law onto the FLEXT
 facades. The declared dependency floor governs which APIs a project may use;
 the selected lock and the runtime actually loaded must agree with that contract.
@@ -161,9 +161,11 @@ and its adapter translates a foreign payload once when the meanings differ.
 Do not translate an already matching model into another dict-shaped DTO merely
 because the call crosses a package boundary.
 
-`api.py` elects concrete adapters and constructs port-bearing services. It reads
-the validated settings/config owners and passes the needed values or contracts
-to those collaborators. Leaf models never acquire runtime knobs, open files,
+The owning service declares its ports and selects their implementations; `api.py` is
+only the MRO facade over them
+([ADR-019 Decision 2](../architecture/adr/019-service-contract-ports-operations.md#decision)).
+The service reads the validated settings/config owners and passes the needed values or
+contracts to those collaborators. Leaf models never acquire runtime knobs, open files,
 resolve services or read globals to discover dependencies. The port-free
 singleton and bootstrap exceptions remain owned by ADR-019; this guide does not
 turn the service container into a protocol resolver.
@@ -342,9 +344,8 @@ second model for a shape an existing model already expresses, or call
 ## Enforcement
 
 Infra's existing typed rule catalogs own detection and migration. Python semantic
-refactors use the native Rope workspace/candidate/publisher; native ast-grep
-catalogs retain their declared independent mechanical and verification roles.
-Neither role permits another Python parser or a handwritten fleet rewrite.
+refactors use the native Rope workspace, candidate and publisher. No other Python parser
+and no handwritten fleet rewrite is permitted.
 The presence of a rule does not prove that every forbidden form is covered:
 retain positive, negative and fixed-point fixtures and real consumer evidence.
 `make mod` owns migration and `make check` owns residual findings. Tests exercise

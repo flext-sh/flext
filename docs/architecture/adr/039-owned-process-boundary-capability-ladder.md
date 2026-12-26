@@ -11,9 +11,12 @@
 
 <!-- TOC END -->
 
+- **Status:** Accepted (operator, 2026-12-12); partially implemented
+- **Date:** 2026-12-12
+
 ## Status
 
-Accepted (operator, 2026-12-12). Partially implemented in `flext-cli` (`u.Cli` runtime
+Partially implemented in `flext-cli` (`u.Cli` runtime
 spawn and process cleanup), read on its `0.12.0-dev` tip on 2026-12-23:
 
 - Done: the process-group rung on Linux. A member in state `Z` counts as gone and a live
@@ -75,8 +78,8 @@ order; it has to work in every environment, with and without support."
       outside state `Z`; on Darwin the existing `killpg`/`proc_pidinfo` path; on
       Windows the existing kill-on-close Job Object.
 
-    Every supported environment has at least the third rung, so the boundary works with
-    and without kernel support.
+   Every supported environment has at least the third rung, so the boundary works with
+   and without kernel support.
 
 3. **No fallback.** The capability probe is read-only and runs before any effect. Once a
    mechanism is selected, its failure (spawn, signal, probe) terminates the invocation

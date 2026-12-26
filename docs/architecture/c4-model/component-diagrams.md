@@ -10,15 +10,15 @@
 - [4. LDAP Service Components](#4-ldap-service-components)
 - [5. Singer Platform Components](#5-singer-platform-components)
 - [Component Interaction Patterns](#component-interaction-patterns)
-    - [1. Request-Response Pattern](#1-request-response-pattern)
-    - [2. Event-Driven Pattern](#2-event-driven-pattern)
-    - [3. Pipeline Pattern](#3-pipeline-pattern)
-    - [4. CQRS Pattern](#4-cqrs-pattern)
-    - [5. Railway Pattern](#5-railway-pattern)
+  - [1. Request-Response Pattern](#1-request-response-pattern)
+  - [2. Event-Driven Pattern](#2-event-driven-pattern)
+  - [3. Pipeline Pattern](#3-pipeline-pattern)
+  - [4. CQRS Pattern](#4-cqrs-pattern)
+  - [5. Railway Pattern](#5-railway-pattern)
 - [Technology Stack by Component](#technology-stack-by-component)
-    - [Runtime Components](#runtime-components)
-    - [Python Components (FLEXT Services)](#python-components-flext-services)
-    - [Common Patterns](#common-patterns)
+  - [Runtime Components](#runtime-components)
+  - [Python Components (FLEXT Services)](#python-components-flext-services)
+  - [Common Patterns](#common-patterns)
 
 <!-- TOC END -->
 
@@ -27,22 +27,22 @@
 ## Table of Contents
 
 - [FLEXT Component Diagrams](#flext-component-diagrams)
-    - [Overview](#overview)
-    - [1. Pipeline Runtime Service Components](#1-pipeline-runtime-service-components)
-    - [2. FLEXT Core Service Components](#2-flext-core-service-components)
-    - [3. API Gateway Components](#3-api-gateway-components)
-    - [4. LDAP Service Components](#4-ldap-service-components)
-    - [5. Singer Platform Components](#5-singer-platform-components)
-    - [Component Interaction Patterns](#component-interaction-patterns)
-        - [1. Request-Response Pattern](#1-request-response-pattern)
-        - [2. Event-Driven Pattern](#2-event-driven-pattern)
-        - [3. Pipeline Pattern](#3-pipeline-pattern)
-        - [4. CQRS Pattern](#4-cqrs-pattern)
-        - [5. Railway Pattern](#5-railway-pattern)
-    - [Technology Stack by Component](#technology-stack-by-component)
-        - [Runtime Components](#runtime-components)
-        - [Python Components (FLEXT Services)](#python-components-flext-services)
-        - [Common Patterns](#common-patterns)
+  - [Overview](#overview)
+  - [1. Pipeline Runtime Service Components](#1-pipeline-runtime-service-components)
+  - [2. FLEXT Core Service Components](#2-flext-core-service-components)
+  - [3. API Gateway Components](#3-api-gateway-components)
+  - [4. LDAP Service Components](#4-ldap-service-components)
+  - [5. Singer Platform Components](#5-singer-platform-components)
+  - [Component Interaction Patterns](#component-interaction-patterns)
+    - [1. Request-Response Pattern](#1-request-response-pattern)
+    - [2. Event-Driven Pattern](#2-event-driven-pattern)
+    - [3. Pipeline Pattern](#3-pipeline-pattern)
+    - [4. CQRS Pattern](#4-cqrs-pattern)
+    - [5. Railway Pattern](#5-railway-pattern)
+  - [Technology Stack by Component](#technology-stack-by-component)
+    - [Runtime Components](#runtime-components)
+    - [Python Components (FLEXT Services)](#python-components-flext-services)
+    - [Common Patterns](#common-patterns)
 
 ## Overview
 
@@ -200,9 +200,14 @@ graph TB
 
 ## 3. API Gateway Components
 
+> **Target view, not a running system (2026-12-24).** No repository deploys an API
+> gateway, and `flext-api` is an outbound HTTP client library with no port or router
+> ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed). The gateway
+> below is a role without an owner.
+
 ```mermaid
 graph TB
-    subgraph APIGateway["API Gateway (flext-api)"]
+    subgraph APIGateway["API Gateway (no owner)"]
         %% HTTP Layer
         FastAPIRouter[FastAPI Router<br/>Request Routing]
         MiddlewareStack[Middleware Stack<br/>CORS, Auth, Rate Limiting]

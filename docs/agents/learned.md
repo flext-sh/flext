@@ -3,7 +3,7 @@
 <!-- TOC START -->
 
 - [Learned User Preferences](#learned-user-preferences)
-    - [Learned Workspace Facts](#learned-workspace-facts)
+  - [Learned Workspace Facts](#learned-workspace-facts)
 
 <!-- TOC END -->
 
@@ -24,21 +24,22 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
 - **Never wait for load and never stop on a heavy operation.** Keep executing the
   plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
   background or a subagent, never as a reason to block or stall. Apply the approved
-  [local validation cycle](#build--test); the commit
+  [local validation cycle](../../AGENTS.md#build--test); the commit
   hook and integration CI still validate their own candidate bytes. Review and
   follow the real laws, rules, skills, research and best practices
   before acting. Unhandled failures, suppressed diagnostics, unexplained output,
   gambiarras, undeclared fallbacks, unauthorized hooks, non-standard code, bad UX
   and latency above a few seconds block Done. Classify diagnostic impact and prove
   recovery under ADR-001; a WARNING label alone does not block completion.
-- **The declaration-projection phase within local `make check` uses typed AST,
-  never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
-  (no second parse/scan); stage budgets are typed configuration. The
-  `import-normalization` codemod runs on Rope before this phase, outside its budget
-  (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
-  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037 separately requires local
-  check to converge generation, repair and formatting before gates; CI check is
-  verify-only. The whole check is not limited to declaration projection.
+- **The declaration-projection phase within local `make check` is a callback of the
+  single Rope cycle and stays below twenty seconds** (operator order 2026-12-24, ADR-028
+  Decision 17; implementation pending). It reads the project that the cycle already
+  opened; a second project, a direct `ast` parse or `libcst` violates that contract.
+  Stage budgets are typed configuration. The `import-normalization` codemod runs before
+  this phase, outside its budget (ADR-037). ADR-037
+  separately requires local check to converge generation, repair and formatting before
+  gates; CI check is verify-only. The whole check is not limited to declaration
+  projection.
 - Before changing code, search libraries, the project, worktrees, local and remote
   branches, and pull requests. Adopt compatible work through the declared Git route,
   keep the rig on its integration tip, and develop in lanes under the Rig and Lane
@@ -86,7 +87,8 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
   select `develop` from a stale workspace summary.
 - Land the submodule commit first, then move the umbrella gitlink in a separate commit.
 - Gas City placement, preservation and retirement follow its currently selected
-  runtime owner and `~/agents/rules/coordination/gascity.md`. A historical sweep
+  runtime owner (the host runner's Gas City verbs) and
+  the lane-collision rule of the operator's governance catalog. A historical sweep
   marker never authorizes resetting a checkout or retiring another actor's work.
 - Fleet WIP may never be lost. Existing stashes are recovery incidents, not an
   allowed workflow. Preserve and reconcile their complete contents on the authorized

@@ -143,11 +143,11 @@ Publication, release, deployment, and activation use only the verbs declared by
 `make help`. A built site or local green run is not deployed evidence; the integrated
 runtime must be validated separately.
 
-For a project index in Notion, link the maintained source and the exact
-revision checked. Keep only the decision, consequence, open question and
-evidence in the index. Reuse a relation or a synchronized block for other
-views. A synchronized block shares content inside Notion. It does not track
-an upstream repository.
+For a project index in an external notes workspace, link the maintained source
+and the exact revision checked. Keep only the decision, consequence, open
+question and evidence in the index. Reuse a relation or a synchronized block for
+other views. A synchronized block shares content inside that workspace. It does
+not track an upstream repository.
 
 When an official copy is necessary, give it one owner and record repository,
 path, source commit, review date and verification result. On a relevant

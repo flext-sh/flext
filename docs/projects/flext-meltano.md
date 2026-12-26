@@ -5,10 +5,10 @@
 <!-- TOC START -->
 
 - [Status & health](#status-health)
-    - [Quality signals](#quality-signals)
+  - [Quality signals](#quality-signals)
 - [Quick start](#quick-start)
 - [Architecture & modules](#architecture-modules)
-    - [Key architectural patterns](#key-architectural-patterns)
+  - [Key architectural patterns](#key-architectural-patterns)
 - [Testing & quality](#testing-quality)
 - [Resources](#resources)
 - [Support & issues](#support-issues)
@@ -43,7 +43,7 @@ one typed surface.
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-meltano
+pip install flext-meltano
 ```
 
 ```python
