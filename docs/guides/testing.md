@@ -92,9 +92,10 @@ as the consumer pattern.
 
 1. Identify the real public operation, accepted inputs, outputs, errors and effects.
    List the existing scenarios before collapsing duplicate bodies.
-2. Put same-behavior cases in `c.Tests.MARK.parametrize`, with
-   `u.Tests.param(..., id=...)`. Keep setup, one public call and `tm` observations
-   visible. Do not add a generic dispatcher or duplicate the implementation.
+2. Put same-behavior cases in `pytest.mark.parametrize`, with
+   `pytest.param(..., id=...)`. Keep
+   setup, one public call and `tm` observations visible. Do not add a
+   generic dispatcher or duplicate the implementation.
 3. Keep config-owned expectations tied to typed config. Keep independently
    specified examples for domain behavior. Create mutable state afresh per case.
 4. Add missing boundary, failure and cleanup cases. Test the observable outcome
@@ -251,7 +252,8 @@ explicit `TESTS` selection, also deselects `slow`;
 its external-gate applicability remains with the same runner owner.
 `make tests-full` retains applicable `slow` items; harness gates keep their
 separate execution scope.
-The generated pre-commit hook runs the rows declared for its own context.
+The generated pre-commit hook runs the same cycle as CI, once and in this order:
+`make setup`, `make check`, `make tests`.
 No compatibility aliases or arbitrary pytest-argument passthrough belong to these
 operations. `TESTS` belongs only to the declared `tests` route; consult
 `make tests OPTIONS=Y` for the generated contract instead of inventing selectors.

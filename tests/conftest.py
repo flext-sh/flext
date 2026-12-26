@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from flext_ldif import FlextLdif
 from flext_tests import (
     FlextTestsConstants,
     FlextTestsModels,
@@ -97,6 +98,17 @@ def test_data_dir() -> Path:
 
     """
     return Path(__file__).parent / "fixtures" / "data"
+
+
+@pytest.fixture(scope="session")
+def ldif_client() -> FlextLdif:
+    """LDIF client the examples receive; its first construction builds the models.
+
+    Returns:
+        One client shared by every example test.
+
+    """
+    return FlextLdif()
 
 
 @pytest.fixture
