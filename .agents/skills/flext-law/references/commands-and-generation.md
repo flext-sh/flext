@@ -101,7 +101,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   There is no public `gen`,
   `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
   to a fixed point locally and verify-only in CI; locks change only through
-  `make upg`; the host load queue applies only to the full forms. `check-full`
+  `make upg`; the host load queue applies to every heavy verb (ADR-032). `check-full`
   requests the existing complete phase only at the operator's request under
   ADR-037; `make check CHECK_PHASE=complete` remains supported. Follow the
   operator-approved validation and delivery cycle in the root
