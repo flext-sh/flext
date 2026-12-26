@@ -389,11 +389,8 @@ consumed public signatures.
 
 Public signatures follow
 [ADR-028 Decision 7 item 1](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7):
-a replaced signature may stay as a marked pass-through for at most one week
-after its marked transition lands. Every reported use, including declared
-external consumers, is fixed immediately, and the pass-through is deleted when
-the week ends. An exception exists only when the operator documents and
-authorizes it.
+migrate callers immediately. Verify that only the old path warns and that
+its countdown starts with the first available version carrying the warning.
 
 ## Related
 

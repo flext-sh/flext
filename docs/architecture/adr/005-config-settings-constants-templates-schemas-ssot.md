@@ -403,11 +403,8 @@ path; migration to rope-only is in progress and tracked by beads `mro-wkii.4`,
   `PyModule.get_ast()`/`walk_ast_nodes` are deprecated in the static enforcement path
   and follow
   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
-  For each superseded path, the one-week window starts when its Rope replacement
-  introduces the marked transition. The mixed-engine snapshot above does not
-  establish that landing. Every reported use is fixed immediately and the old
-  path is deleted within that window, subject only to an exception documented
-  and authorized by the operator. One shared `rope_project` per run serves both
+  Migrate every reported use immediately. Apply the release-based deadline
+  only to public paths. One shared `rope_project` per run serves both
   detection and fix.
 
 ## Consequences
