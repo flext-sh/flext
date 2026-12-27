@@ -79,9 +79,7 @@ was not reproduced at that revision): a consumer imported
   ([`request.py:26`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/request.py#L26),
   [`async_request.py:28`](https://github.com/flext-sh/flext-api/blob/0.12.0-dev/src/flext_api/services/_services/async_request.py#L28));
 - the workspace detector is a service of the `workspace` subpackage and the
-  `flext_infra` root does not publish it; the `FlextInfra` facade imports it from that
-  subpackage
-  ([flext-infra `api.py`](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/api.py)).
+  `flext_infra` root does not publish it.
 
 The same consumer declares its own HTTP protocol that mirrors the `flext-api` client
 pair. At the revision read, the root offered no contract; flext-api #271 added

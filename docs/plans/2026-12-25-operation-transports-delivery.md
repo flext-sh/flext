@@ -129,9 +129,7 @@ change of step 5. The current `flext-infra` converts the imports of the whole pa
    host, `make setup` in a clone of a library member installs the pre-commit hook, and
    `git commit` runs its `setup`, `check` and `tests`. Without `make setup` the clone has
    no hook, and its commit proves nothing. A network that refuses the tool releases stops
-   `make upg`, and stops `make setup` where a tool such as Node is not cached. On the
-   shared host, use the host runner, as the
-   [workspace contract](../standards/workspace-contract.md) says.
+   `make upg`, and stops `make setup` where a tool such as Node is not cached.
 5. On the host, the queue runs one heavy verb at a time. A second manual check of the same
    content only makes the queue longer.
 
