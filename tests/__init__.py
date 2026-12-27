@@ -21,22 +21,22 @@ if TYPE_CHECKING:
         FlextRootSettings,
         FlextRootTypes,
         FlextRootUtilities,
-        c,
         config,
         d,
         h,
-        m,
         main,
-        p,
         r,
         settings,
-        t,
-        u,
         x,
     )
     from flext_oracle_wms import e
     from flext_tests import api, td, tf, tk, tm
     from tests.base import TestsFlextRootServiceBase, s
+    from tests.constants import TestsFlextRootConstants, c
+    from tests.models import TestsFlextRootModels, m
+    from tests.protocols import TestsFlextRootProtocols, p
+    from tests.typings import TestsFlextRootTypes, t
+    from tests.utilities import TestsFlextRootUtilities, u
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
@@ -48,25 +48,30 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextRootSettings": "flext",
     "FlextRootTypes": "flext",
     "FlextRootUtilities": "flext",
+    "TestsFlextRootConstants": ".constants",
+    "TestsFlextRootModels": ".models",
+    "TestsFlextRootProtocols": ".protocols",
     "TestsFlextRootServiceBase": ".base",
+    "TestsFlextRootTypes": ".typings",
+    "TestsFlextRootUtilities": ".utilities",
     "api": "flext_tests",
-    "c": "flext",
+    "c": ".constants",
     "config": "flext",
     "d": "flext",
     "e": "flext_oracle_wms",
     "h": "flext",
-    "m": "flext",
+    "m": ".models",
     "main": "flext",
-    "p": "flext",
+    "p": ".protocols",
     "r": "flext",
     "s": ".base",
     "settings": "flext",
-    "t": "flext",
+    "t": ".typings",
     "td": "flext_tests",
     "tf": "flext_tests",
     "tk": "flext_tests",
     "tm": "flext_tests",
-    "u": "flext",
+    "u": ".utilities",
     "x": "flext",
 }
 __all__ = (
@@ -78,7 +83,12 @@ __all__ = (
     "FlextRootSettings",
     "FlextRootTypes",
     "FlextRootUtilities",
+    "TestsFlextRootConstants",
+    "TestsFlextRootModels",
+    "TestsFlextRootProtocols",
     "TestsFlextRootServiceBase",
+    "TestsFlextRootTypes",
+    "TestsFlextRootUtilities",
     "api",
     "c",
     "config",
