@@ -72,9 +72,22 @@ imports, so the pull requests of this root repository wait for the members.
 
 - flext-target-oracle-wms: pass 1 is merged, and the converter changes nothing on its tip.
   Four forbidden forms wait for pass 2.
-- flext-tap-oracle: pass 1 has started and is not merged.
-- flext-oracle-oic, flext-tap-oracle-oic and flext-api: they wait for the merges of the
-  outbound HTTP work.
+- flext-tap-oracle: pass 1 changes no import. Its regeneration is
+  [#183](https://github.com/flext-sh/flext-tap-oracle/pull/183), which waits for a
+  recorded approval.
+- flext-oracle-oic and flext-api: free to convert. flext-tap-oracle-oic waits for the
+  open lane of the outbound HTTP work.
+
+**Open pull requests.** Each one states what it lacks.
+
+- flext-tests [#393](https://github.com/flext-sh/flext-tests/pull/393) keeps the temporary
+  files of a test run in memory. Merge it first: without it, a busy disk makes the hooks of
+  the other repositories cross the 2 s limit of a test.
+- flext-infra [#3640](https://github.com/flext-sh/flext-infra/pull/3640) selects tests by
+  the configuration that they read. Its second review asked for changes.
+- In this repository, [#1095](https://github.com/flext-sh/flext/pull/1095),
+  [#1096](https://github.com/flext-sh/flext/pull/1096) and
+  [#1097](https://github.com/flext-sh/flext/pull/1097) wait for the members.
 
 **Look out for**
 
