@@ -6,8 +6,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import ClassVar
-
 from flext_tests import FlextTestsConstants
 from tests import FlextRootConstants
 
@@ -17,9 +15,6 @@ class TestsFlextRootConstants(FlextRootConstants):
 
     class Tests(FlextTestsConstants.Tests):
         """Test infrastructure constants composing shared test + workspace parts."""
-
-        MODULE_VERSIONING: ClassVar[str] = "libs/versioning.py"
-        DEFAULT_BRANCH: ClassVar[str] = "main"
 
 
 c = TestsFlextRootConstants

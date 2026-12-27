@@ -7,7 +7,6 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated
 
 from flext_tests import FlextTestsModels
 from tests import FlextRootModels
@@ -31,32 +30,6 @@ class TestsFlextRootModels(FlextRootModels, FlextTestsModels):
             relative_path: str = FlextRootModels.Field(
                 description="Module path relative to the workspace root.",
             )
-
-        class SyncCall(FlextRootModels.Value):
-            """Workspace synchronization call record."""
-
-            action: Annotated[
-                str,
-                FlextRootModels.Field(
-                    description="Sync action performed (e.g. pull, push).",
-                ),
-            ]
-            repo: Annotated[
-                Path,
-                FlextRootModels.Field(description="Target repository root."),
-            ]
-
-        class RepoState(FlextRootModels.Value):
-            """Repository state snapshot."""
-
-            branch: Annotated[
-                str,
-                FlextRootModels.Field(description="Current branch name."),
-            ]
-            commit_sha: Annotated[
-                str,
-                FlextRootModels.Field(description="Current commit SHA."),
-            ]
 
 
 m = TestsFlextRootModels
