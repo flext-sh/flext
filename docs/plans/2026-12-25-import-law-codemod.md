@@ -5,8 +5,8 @@
   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 - **Place in the program:** lines 3, 6, 12 and 13 of the
   [order of the program](2026-12-25-retired-law-batches.md#order-of-the-program)
-- **State on 2026-12-25:** the plan is complete and no question of it is open; no step
-  has started
+- **State on 2026-12-27:** suspended by the operator; delivery 2b is merged and the
+  [handoff](#handoff) names the next step
 
 <!-- TOC START -->
 
@@ -37,43 +37,54 @@
 
 ## Handoff
 
-Snapshot of 2026-12-25, 17:38 (Brasilia). The work stopped by the operator's order. The
+Snapshot of 2026-12-27 (Brasilia). The plan is suspended by the operator's order. The
 tips win over this text; replace this section, do not add to it.
 
-**State.** The requirements, the evidence and the 16 deliveries are complete. No delivery
-has started, no branch holds code of this plan and no question of it is open.
+**State.** Delivery 2b is merged. No other delivery is. No FLEXT member counts as
+converted: a member counts only with zero files to change and zero places refused or
+warned about.
+
+**Order in force** (operator, 2026-12-27). The members convert in two passes, one pull
+request per member. Pass 1 applies what the codemod already repairs. Pass 2 comes after
+delivery 3, for the forms that get no verdict today. A gap of the codemod becomes a case in
+flext-infra, never a hand edit in a member. `ai-hub wip ship` keeps the whole-tree check of
+imports, so the pull requests of this root repository wait for the members.
 
 **Start here**
 
-1. Merge the repair of `flext-core` first, bead `flext-jtttp`: its tip `3d261613` does not
-   import. The [program plan](2026-12-25-program-completion.md#resume-here) has the detail.
-2. Prove that the tip of `flext-infra` is at zero. `0ebaffdf` compiles, and its `m` and `u`
-   open in a new process; its gates were not run.
-3. Measure again before delivery 1. The PRD measured `f8ade5ea`, and the deliveries name
-   files read at `3125364f`. Since then
-   [#3568](https://github.com/flext-sh/flext-infra/pull/3568),
-   [#3579](https://github.com/flext-sh/flext-infra/pull/3579),
-   [#3525](https://github.com/flext-sh/flext-infra/pull/3525),
-   [#3604](https://github.com/flext-sh/flext-infra/pull/3604) and
-   [#3606](https://github.com/flext-sh/flext-infra/pull/3606) touched the owners of this
-   law. Correct the PRD in the same pull request.
-4. Take deliveries 1 and 2a to 2d. They wait for nothing else and have different owners.
-5. Delivery 3 waits for 1, 2b, 2c and tasks 1 to 4 of the
+1. Correct the cycle that the normalizer creates in flext-tests: it turns
+   `flext_tests.m` into an import of `FlextTestsModels`, and `make gen` then refuses
+   `_models.matchers`, `_utilities.payload` and `models`. Until then flext-tests cannot
+   take the present flext-infra.
+2. Take 2c: only `_declaring_module` (`import_form_rules.py:458`) and `_import_origin`
+   (`import_law_rules.py:258`) follow an export to its owner. `lazy_source`
+   (`_policy/publication.py:150`) goes the opposite way and stays.
+3. Take 2d: `_side_file_name` and the key of its span are in `codemod/duplicate_apply.py`
+   and in `gates/duplication.py`. The model `JscpdFile` can own both.
+4. Take 2a: `codemod/_semantic_roots.py` is a deprecated pass-through dated 2027-01-02.
+   Move its readers, then delete it.
+5. Delivery 3 waits for 2c and tasks 1 to 4 of the
    [test-law plan](2026-12-25-test-law-codemod.md#handoff). It releases 4, 5 and 6, and
-   also task 12 of that plan.
+   also task 12 of that plan. Each case of delivery 1 lands with the step that corrects it.
+   The draft [#3635](https://github.com/flext-sh/flext-infra/pull/3635) holds the first ones.
+
+**Members**
+
+- flext-target-oracle-wms: pass 1 is merged, and the converter changes nothing on its tip.
+  Four forbidden forms wait for pass 2.
+- flext-tap-oracle: pass 1 has started and is not merged.
+- flext-oracle-oic, flext-tap-oracle-oic and flext-api: they wait for the merges of the
+  outbound HTTP work.
 
 **Look out for**
 
-- [#3605](https://github.com/flext-sh/flext-infra/pull/3605), a draft with conflicts, moves
-  the pytest plugin to `flext_infra._pytest`. Delivery 2d edits `pytest_surface.py` and
-  `test_runner.py`: take it after that pull request.
 - A move changes the path of files that other batches edit. Announce the folder, and merge
   on the same day.
 - The verdict is still a warning. It aborts a commit only at delivery 11, after the
   projects outside have converted.
+- The edit hook of the host gives a verdict 2 s. Measure delivery 3 with four calls at once.
 
-**Not proven.** No case of this plan ran against the present tip, and no consumer was
-proved at zero.
+**Not proven.** No member was proved at zero refused places.
 
 ## Goal prompt
 
@@ -543,7 +554,7 @@ the merge revision, the command and its decisive output.
 | -------- | ----------- | ------------ | -------- |
 | 1        | Not started |              |          |
 | 2a       | Not started |              |          |
-| 2b       | Not started |              |          |
+| 2b       | Merged      | [#3638](https://github.com/flext-sh/flext-infra/pull/3638) | `433b619de1`: one test of the `TYPE_CHECKING` guard |
 | 2c       | Not started |              |          |
 | 2d       | Not started |              |          |
 | 3        | Not started |              |          |

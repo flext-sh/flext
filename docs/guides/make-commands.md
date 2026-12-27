@@ -126,7 +126,7 @@ the general workflow below remains unchanged outside that task.
 ### Standard Lifecycle Sequence
 
 Follow the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
-from the active worktree root. It owns setup, one `make check` per slice,
+from the active worktree root. It owns setup, the commit hook's one `make check`,
 public runtime, tests, WIP publication, integration-tip merges and revalidation.
 Bare `make check` runs the primary phase. Complete acceptance remains a separate
 requirement: when explicitly required, invoke `make check-full`.

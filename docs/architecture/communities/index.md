@@ -14,8 +14,7 @@ Structural communities of the FLEXT workspace, detected from the code knowledge 
 one cohesive cluster — use it to navigate the architecture by responsibility instead of
 by directory layout.
 
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY. Regenerate with: code-review-graph update && code-review-graph wiki -->
-<!-- Source: CRG graph at .code-review-graph/graph.db → docs/architecture/communities/ -->
+<!-- The text is maintained by hand. The table comes from the CRG graph: code-review-graph update && code-review-graph wiki -->
 
 ## Purpose
 

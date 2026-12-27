@@ -14,7 +14,7 @@
 
 <!-- TOC END -->
 
-> **AUTO-GENERATED — DO NOT EDIT MANUALLY.** Sources: `docs/` tree (manual-curated), CRG
+> **Maintained by hand.** Sources: `docs/` tree (manual-curated), CRG
 > graph (code knowledge graph), and `mkdocstrings` directives (live from code).
 > How each part is updated: [Regeneration](#regeneration).
 
