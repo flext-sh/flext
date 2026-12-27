@@ -97,9 +97,8 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   add `WHAT=` or `PROJECT=` to setup, generation, repair, formatting, checking, or
   testing.
 - The common Make surface is `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
-  `tests`, `tests-full`, `help`, `build` and `clean` (ADR-037, flext-infra #2791).
-  There is no public `gen`,
-  `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
+  `tests`, `tests-full`, `gen`, `help`, `build` and `clean` (ADR-037, flext-infra
+  #2791). There is no public `fix`, `fmt` or `lock`: `make check` is the only gate, converging gen → fix → fmt
   to a fixed point locally and verify-only in CI; locks change only through
   `make upg`; the host load queue applies to every heavy verb (ADR-032). `check-full`
   requests the existing complete phase only at the operator's request under
@@ -118,8 +117,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   ADR-029 (`docs/architecture/adr/029-always-working-one-complete-cycle.md`)
   owns the current selection, recording and configured deadline contracts. No
   file/full compatibility aliases are added.
-  The 2026-10-26 operator order requires global Ruff, Pyrefly and pytest evidence
-  before advancement. Global source admission precedes native incremental pytest;
+  No global gate precedes the implementation or its proof at the real entry point;
   the full applicable checks still precede completion and integration. Existing
   receipt-based operations retain their declared admission contracts.
   Generation and modification complete their own coherent changes, including

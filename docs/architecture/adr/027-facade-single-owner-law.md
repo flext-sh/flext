@@ -132,7 +132,8 @@ facade-single-owner: flext_ldap/_models/entry.py:41
   consumers use the owner, and a second `make mod` produces no diff.
 - Gen fixture: duplicated and misplaced exports produce the exact findings.
 - Runtime proof: import every rewired facade from a neutral directory.
-- Fleet proof: `make check` twice and `make mod` twice with no diff; `make check` green.
+- Fleet proof: a second `make mod` produces no diff, and the commit hook's `make check`
+  is green.
 
 ## Rollout
 
