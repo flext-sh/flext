@@ -29,7 +29,7 @@ a decision without evidence is not a description of the code.
 | Decision | State          | Evidence                                                                                                                             |
 | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | 1        | Integrated     | [flext-core #928](https://github.com/flext-sh/flext-core/pull/928), [flext-cli #593](https://github.com/flext-sh/flext-cli/pull/593) |
-| 2 to 8   | Not integrated | none on an integration branch; the PRD has the order                                                                                 |
+| 2 to 8   | Not integrated | none on an integration branch; the [delivery plan](../../plans/2026-12-25-operation-transports-delivery.md) has the order            |
 
 ## Context
 

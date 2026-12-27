@@ -413,7 +413,7 @@ more coverage or CI savings before comparable runs establish it.
 ## Generated copies
 
 Generated member guides are projections of root documentation. Change the root source
-and regenerate with `make check`; never edit a projection directly.
+and regenerate with `make gen`; never edit a projection directly.
 
 The complete change follows **source → projection → real consumer → fixed point**:
 

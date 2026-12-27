@@ -79,15 +79,10 @@ Done means all of the following:
   agreement. No new failures are injected, and zero execution is not a passing receipt
   except where the canonical owner explicitly permits a typed cache hit.
 - Changed files are clean and scoped.
-- Nothing reaches `0.12.0-dev` except through the lane's own reviewed PR, following the
-  2026-12-26 cycle: complete implementation -> proof at the real entry point (up to 3
-  rounds per gap inside the same phase) -> regression test and `make lints` ->
-  independent review (reviewer fixes what it finds and lands the PR; whoever fixed does
-  not approve their own fix; reports only correctness, request, ADR, or regression
-  findings) -> one save (hook runs `make check` and tests) -> PR against `0.12.0-dev` ->
-  merge commit -> same proof on the integration tip -> close the bead with Implemented,
-  Verified, and Not verified. An approval waiver does not waive native gates, count
-  evidence, or post-merge proof.
+- Nothing reaches `0.12.0-dev` except through the lane's own reviewed PR, and every step
+  of the [validation cycle](../standards/workspace-contract.md#build--test) is complete,
+  up to the same proof on the integration tip and the closed bead. An approval waiver
+  does not waive native gates, count evidence, or post-merge proof.
 
 ## 6. Coordination protocol
 
@@ -127,16 +122,8 @@ replaces reviewed PR merge-commit evidence or runtime validation. Propagation re
 fresh native validation in the original target checkout against the integrated
 candidate. Record these boundaries separately in the active Bead.
 
-The following fresh evidence follows the 2026-12-26 cycle:
-
-- real public-surface QA for the changed behavior (before lints/tests; up to 3 fix
-  rounds inside the phase, then redesign or escalate to the operator);
-- regression test and `make lints`, followed by independent fresh-context review
-  (reviewer fixes what it finds and lands the PR; whoever fixed does not approve their
-  own fix);
-- one save (`ai-hub wip save`), whose commit hook runs `make check` and tests once on
-  the exact head; and
-- the same real public-surface QA repeated on the integration tip after merge.
+Each boundary needs the fresh evidence of its steps in the
+[validation cycle](../standards/workspace-contract.md#build--test).
 
 ### 8.1 Final worker lane
 
@@ -146,8 +133,9 @@ After the final lane edit, complete the real entry-point proof, regression test,
 ### 8.2 Updated worker lane before merge
 
 Before merging, non-destructively absorb the latest freshly fetched integration branch
-with `git merge --no-ff` and resolve conflicts without discarding WIP. Save once via
-`ai-hub wip save` so the commit hook runs `make check` and tests on the exact head.
+with `git merge --no-ff` and resolve conflicts without discarding WIP. What proves the
+merged head, and who approves a conflict resolution, is
+[ADR-029 cycle, step 7](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle).
 
 ### 8.3 Integration tip after merge
 

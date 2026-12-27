@@ -81,35 +81,32 @@ abstraction in the pull request; without one, the abstraction does not land.
 
 ## Build & Test
 
-Run every command from the workspace or worktree root through `make`; `make help` lists
-the verbs. On the shared host, run local work through the host runner.
+Run every command bare from the workspace or worktree root, with nothing in front of it:
+direnv gives the environment. `make help` lists the verbs.
 
 | Verb         | Use                                                             |
 | ------------ | --------------------------------------------------------------- |
 | `make setup` | install the committed locks; it never updates them              |
 | `make lints` | fast format, lint and type check between edits                  |
-| `make check` | the only gate: local runs converge and then verify; CI verifies |
+| `make check` | the only gate: converges locally; hook and CI only verify       |
 | `make tests` | incremental test selection; `TESTS=` names exact tests          |
+| `make gen`   | regenerates managed files and lazy exports; verifies nothing    |
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
-The commit hook runs one cycle, once and in this order: `make setup`, `make check`,
-`make tests`.
+The commit hook, and CI when it is active, run one cycle, once and in this order:
+`make setup`, `make check`, `make tests`.
 
-The cycle of one slice (operator order 2026-12-26; GSD method within the current flow,
-no plugin or `.planning/`, bead holds state, `ai-hub wip` drives, FLEXT SOP DONE
-defines done; up to 3 active epics in FLEXT, one per owner — a new one opens only when
-one closes, and the rest are merged, closed with proof, or queued without losing scope;
-phase 0 runs once per epic
-with SHA and date recorded on the bead, delta-only on resumption, and a new origin
-enters only the phase it affects) is: full implementation (after setup on a lane from
-the integration tip), proof at the real entry point (up to 3 rounds per gap; then
-redesign or escalate to the operator), regression test and `make lints`, independent
-review (fresh context; reviewer fixes and lands without approving their own fix;
-reports only correctness, request, ADR or regression findings), one WIP save (hook runs
-`make check` and tests), pull request, merge into the integration tip, the same proof
-on the tip, and close the bead. Order, budgets and gotchas:
-[workspace contract](docs/standards/workspace-contract.md#build--test).
+The cycle of one slice is setup on a lane from the integration tip, full implementation,
+proof at the real entry point, regression test and `make lints`, independent review, one
+recording per finished phase, merge of the integration tip with `git merge --no-ff`,
+pull request, merge, the same proof on the tip, and the bead closed. If the tip moved,
+the proof and the affected tests run again. An active author gets one return with the
+edit ready; otherwise the reviewer fixes it and takes it to the merge. Whoever repaired
+does not approve the repair. Only a defect that blocks
+the epic's next step, the tip or the runtime stops the epic. Steps, epic limits, budgets
+and gotchas: [workspace contract](docs/standards/workspace-contract.md#build--test);
+done: [definition](docs/ways-of-working/worker-lane-contract.md#5-definition-of-done).
 
 ### Production Readiness And Connectivity Tests
 
