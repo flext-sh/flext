@@ -286,6 +286,7 @@ longer declares it.
 ## Open decisions
 
 1. ADR-042: accepted by the operator on 2026-12-25.
+
 2. Authorize slice 2 under the lint-rule freeze of the
    [workspace contract](../../standards/workspace-contract.md). Key:
    `lint.flake8-tidy-imports.banned-api` in `flext-infra/config/tooling.yaml`. Old value:
@@ -295,11 +296,13 @@ longer declares it.
    time, each with its repair. No agent may add a name that the ledger does not assign.
    The [ledger](retired-rule-ledger.md#what-the-banned-api-key-receives) assigns
    `sys.dont_write_bytecode` and, with its repair, `unittest.mock`.
+
 3. Accepted by the operator on 2026-12-25: a protocol is generated only when something
    reads it. [ADR-018](../../architecture/adr/018-generator-declarations.md#model-and-service-protocol-projection)
    has the amended rule. The 854 above is a count of 2026-12-24 and authorizes no
    removal: slice 3 counts again, with nested classes (R-05) and with the projects outside
    this repository, before any protocol leaves.
+
 4. Accepted by the operator on 2026-12-25: `flext-cli` is the runtime owner of the Git
    capability. It is the lowest library that its consumers share, and it already owns
    processes and files. Only an operation that a program calls at run time moves;
@@ -307,6 +310,7 @@ longer declares it.
    size on that day: about 12,800 lines in `_utilities/_git` and `git.py`, and 155 `src`
    files of the host runner that import `flext_infra`, many only for its models. The Git
    move alone therefore does not meet R-08: slice 10 needs its own plan first.
+
 5. Authorized by the operator on 2026-12-25: the Ruff exception that lets tests use
    `assert` leaves. Key: `ruff.lint.per-file-ignores` in
    `flext-infra/src/flext_infra/config/tooling.yaml`. Old value: `tests/**/*.py: [assert]`.
@@ -322,14 +326,17 @@ longer declares it.
    outside this organization receives them with its next lock. Before that lock, its own
    plain `assert` statements are repaired, or the operator answers which test laws bind it
    (task 11 of the same plan).
+
 6. Refused by the operator on 2026-12-25: no diagnostic enters `pyrefly.errors`. The
    proposal was `explicit-any`, `method-assign`, `protected-access`,
    `incompatible-comparison`, `invalid-cast`, `non-exhaustive-match` and
    `unreachable-except-clause`. The two that hold lost laws have another tool in the
    [plan](../../plans/2026-12-25-retired-law-batches.md#native-options-first).
+
 7. Refused by the operator on 2026-12-25: `ruff.lint.flake8-bandit.check-typed-exception`
    and `ruff.lint.isort.required-imports` stay absent. Their laws have another tool in the
    same place.
+
 8. Accepted by the operator on 2026-12-25: `pydantic-adapter-typeform`,
    `pydantic-adapter-typeform-annotated-none` and `recursive-type-alias` are withdrawn.
    They answered to Pyright and Mypy, which are retired. Measured with Pyrefly 1.5.3 on
@@ -339,11 +346,13 @@ longer declares it.
    the checker. The ruling of 2026-10-31 in
    [ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md)
    on where `TypeForm` is imported from does not change.
+
 9. Accepted by the operator on 2026-12-25: `typing.cast` is forbidden everywhere, also in
    `flext-core`. A cast asserts a type and proves nothing. The repair goes from the
    outermost project to `flext-core`, and the `banned-api` row lands last. Calls bound to
    `typing.cast` on that day: 185, of which 118 in `src`, 65 in tests and 2 in examples;
    `flext-core` has 14 in `src` and 49 in tests. The 75 of the ledger counts another way.
+
 10. Accepted by the operator on 2026-12-25: a layer exists when the package declares
     something in it or composes two or more parents in it. `require-canonical-facade-family`, `require-service-facade-layers` and
     `require-family-base-module` are withdrawn. All 31 members already have the five
@@ -351,6 +360,11 @@ longer declares it.
     the package root, but only to one parent. The `t` of `flext-tap-ldif` declares nothing
     and joins `FlextMeltanoTypes` and `FlextLdifTypes`; the `t` of `flext-meltano` alone has
     no `Ldif`. Eight facades in six members have this form, and they stay.
+
+11. Choose where a public class of a utility domain goes, now that `u` publishes only
+    operations: [ADR-018](../../architecture/adr/018-generator-declarations.md) has the
+    two answers. Default until the answer: the domain stays refused, and its project does
+    not reach a `flext-infra` newer than 2026-12-24.
 
 ## Research evidence
 
