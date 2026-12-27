@@ -112,9 +112,11 @@ to a call.
 | R-15 | Proposed | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
 
 State at the tip on 2026-12-27: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and
-R-13, and `flext-auth` implements R-03. R-12 is delivered in `flext-oracle-wms` and
-`flext-oracle-oic`, and R-15 in `flext-oracle-oic`; both are open in
-`flext-tap-oracle-oic`. The steps are in the
+R-13, and `flext-auth` implements R-03
+([flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)). R-12 is delivered in
+`flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic`. The OIC library
+implements the proposed collection behavior of R-15. The tap now uses that library.
+The real identity request remains unverified. See the
 [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps).
 
 ## What each library contributes
@@ -162,7 +164,7 @@ migration record with its owner.
 | AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api` |
 | AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each |
 | AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client |
-| AC-9 | R-15        | a sign-in page, a missing `items` and an empty page that announces more all fail; zero records end with success |
+| AC-9 | R-15 (proposed) | a sign-in page, a missing `items` and an empty page that announces more all fail. A valid empty collection succeeds |
 
 ## Success metrics
 
@@ -207,14 +209,14 @@ step before it has moved through `make upg`.
 | 2     | `flext-api`            | Leaves `flext-web`; the asynchronous client and its port at the root   | R-11, R-13               | done, 2026-12-24                                         |
 | 3     | `flext-auth`           | `FlextAuthClientCredentials`                                           | R-03                     | done, 2026-12-25: flext-auth#215                         |
 | 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read                    | R-03, R-12, R-15         | done, 2026-12-27: flext-oracle-oic#213, #214             |
-| 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                        | R-12, R-15               | open; its bead and pull request are in the plan          |
+| 5     | `flext-tap-oracle-oic` | Uses the service of slice 4 | R-12, R-15 | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) merged. Acceptance remains open |
 | 6     | `flext-oracle-wms`     | One client                                                             | R-02, R-04, R-12         | done, 2026-12-27: flext-oracle-wms#192 to #194           |
 | 7     | `flext-quality`        | Notifications over `FlextApi`: done, 2026-12-24. Nothing else          | R-01                     | nothing: the package leaves                              |
 | 8     | internal consumers     | Their own migration record                                             | all                      | the slice that they consume                              |
 
-Until slice 5, the tap keeps live defects: it refuses every page that carries `hasMore`
-or `totalResults`, it corrupts a client secret with `&`, `%` or `+`, and an answer `{}`
-ends as an empty extraction. The published contract of the service, the steps and their
+Before slice 5, the tap refused every page that carried `hasMore` or `totalResults`,
+corrupted a client secret with `&`, `%` or `+` and treated an answer of `{}` as an empty
+extraction. The published contract of the service, the steps and their
 beads are in the
 [completion plan](../../plans/2026-12-25-outbound-http-completion.md).
 
@@ -258,7 +260,6 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | -------------- | ---------------------- | ---------- |
 | FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
 | FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
-
 | FLEXT operator | Pending: R-15 and AC-9 | [TODO]     |
 
 ## History

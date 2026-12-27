@@ -70,10 +70,6 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
    ends the scope. A call outside it opens and closes its own connection.
 7. **Shared response rule.** `u.Api.decode_response(response, Model)` requires a 2xx
    status and parses the wire bytes once. Its failure names the status, never the body.
-   Only HTTP says that an answer has no content: `HEAD`, 204 and 304
-   ([RFC 9110, section 6.4.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-6.4.1)).
-   Any other answer that declares JSON and is empty is a failure. An operation whose
-   published answer is only a status reads the status.
 8. **Library.** The client uses `httpx2`. The name stays inside `transport.py` and the
    `t` aliases.
 9. **Sized by consumers.** A capability enters with the consumer that needs it. Retry,
@@ -164,7 +160,7 @@ records what the published reference says.
 | ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`               | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
 | 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Merged in `flext-oracle-wms` and `flext-oracle-oic`; `flext-tap-oracle-oic` is open | the steps of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps), suspended on 2026-12-27 |
+| 12            | Merged in `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic` | [Steps 3–5](../../plans/2026-12-25-outbound-http-completion.md#steps). The real identity request remains unverified. |
 | Consumers     | Direction                                                                          | each keeps its own migration record                                                                            |
 
 ## Operator decisions

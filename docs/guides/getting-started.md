@@ -17,10 +17,9 @@ nearest package scope, and active Bead define the current contract.
 
 ## Prepare the workspace
 
-Bootstrap the checkout with `make setup`. Local agents use the installed host runner
-for subsequent commands. It delegates resource limits to FLEXT Infra and warns
-when the platform cannot enforce them. Keep internal recipes, hooks and CI on
-their native entry points.
+Bootstrap the checkout with `make setup`. Run every command bare from the checkout, with
+nothing in front of it: direnv gives the environment. Keep internal recipes, hooks and
+CI on their native entry points.
 
 ```bash
 make setup
@@ -52,7 +51,7 @@ workflow is repaired at the root Make owner and rerun through its declared verb.
 ## Documentation ownership
 
 Root guides under `docs/guides/` are writable sources. Member guides are managed link
-pages with an ownership header that point to the branch-matched root guide; `make check`
+pages with an ownership header that point to the branch-matched root guide; `make gen`
 regenerates them.
 
 ## Next steps

@@ -51,25 +51,31 @@ PRIORITY, in this order: lose no law and no business rule; do not generalize out
 domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
 change that adds more lines than it removes is redesigned.
 
-LOOP, one step per pull request (2026-12-26 single flow: GSD method without plugin or
-.planning/; bead holds state, ai-hub wip drives, FLEXT SOP DONE defines done; max 3
-active epics in FLEXT, one per owner — a new one opens only when one closes, and the
-rest are merged, closed with proof, or queued without losing scope; phase 0 runs once
-per epic with SHA and date on the bead, delta-only on resumption, and a new origin
-enters only the phase it affects):
-1. Start a lane from the integration tip and run make setup.
-2. Complete the implementation in src. Only a defect that blocks the epic's next step or
-   breaks the tip or runtime interrupts the epic; everything else becomes a bead with
-   proof and enters the queue.
+LOOP, one step per pull request (GSD method without plugin or .planning/; bead holds
+state, ai-hub wip drives, section 5 of docs/ways-of-working/worker-lane-contract.md
+defines done; max 3 active epics in FLEXT, one per owner — a new one opens only when one
+closes, and the rest are merged, closed with proof, or queued without losing scope;
+phase 0 runs once per epic with SHA and date on the bead, delta-only on resumption, and
+a new origin enters only the phase it affects):
+1. Start a lane from the integration tip, run make setup and confirm that the Git hooks
+   directory the worktree uses holds `pre-commit`: without it a commit runs no gate.
+2. Complete the implementation in src; run make upg when a supplier moved. Only a defect
+   that blocks the epic's next step or breaks the tip or runtime interrupts the epic. A
+   defect of the step's own diff or acceptance is fixed in the step; everything else
+   becomes a bead with proof and enters the queue.
 3. Prove it at the real entry point: the console command, the HTTP route, or the real
    service. Fix any gap inside the same phase, up to 3 rounds; after that, redesign the
    phase or escalate to the operator. A skipped test is not evidence.
 4. Add the regression test and run make lints.
 5. Independent fresh-context review (reports only correctness, request, ADR, or
-   regression findings). The reviewer fixes what it finds and lands the PR; whoever fixed
-   does not approve their own fix.
-6. Save once with ai-hub wip save (the commit hook runs make check and tests once; never
-   run a *-full verb or manual make check before save). Ship and land by merge commit.
+   regression findings). An active author gets one return with the edit ready; otherwise
+   the reviewer fixes it and takes it to the merge. Whoever repaired does not approve the
+   repair: another reviewer with fresh context does, before the save.
+6. Save once per finished phase with ai-hub wip save (the commit hook runs make check and tests once; never
+   run a *-full verb or a manual make check). Merge the integration tip with --no-ff. On
+   the merged head run make lints and make tests, record on the bead that make check is
+   not verified on that commit, and have that exact head reviewed; a fresh reviewer approves any conflict resolution. If
+   the tip moved, repeat the proof. Ship and land by merge commit.
 7. Run the same proof on the integration tip, update the row here, the state in the PRD,
    and close the bead with Implemented, Verified, and Not verified.
 Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.
@@ -121,8 +127,9 @@ together in a new process.
 | [flext-core #956](https://github.com/flext-sh/flext-core/pull/956)                                                                                                                                   | Draft, conflicts in 284 files | `flext-core` #951 and #955 removed the same engine. Carry only what the tip lacks, then close                                               |
 | [flext-cli #607](https://github.com/flext-sh/flext-cli/pull/607), [flext-cli #608](https://github.com/flext-sh/flext-cli/pull/608), [flext-cli #609](https://github.com/flext-sh/flext-cli/pull/609) | Conflicts                     | Old lanes kept as a record. Never merge whole: #609 says that it is superseded, #608 changes 303 files                                      |
 
-**Outbound HTTP, bead `flext-0kmbr`.** Nine changes are written and reviewed, and not
-merged. Each child bead has its commands and the exact patch. The code is in the lanes of
+**Outbound HTTP, bead `flext-0kmbr`.** The table records the nine changes still open
+on 2026-12-25. See [step A](#step-a-one-credential-and-one-http-client) for subsequent
+merges. Each child bead has its commands and the exact patch. The code is in the lanes of
 the shared host and in the branch `claude/carry-patches` of `flext-auth`, commit
 `94ac6844`. Delete that branch only after the last merge.
 
@@ -250,13 +257,13 @@ before you write code.
 | ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
 | 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
-| 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
+| 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
 | 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
 
-`flext-tap-oracle-oic` is frozen, and slice 5 still applies: it corrects a corrupted secret
-and deletes copies. It adds no capability.
+`flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
+without adding a capability.
 
-Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
+Slice 4 keeps the documented address `/ic/api/integration/v1` and the
 `integrationInstance` that the tap sends since
 [its pull request 191](https://github.com/flext-sh/flext-tap-oracle-oic/pull/191). Only a
 local server proved them: the exit of slice 5 is one run against a real Oracle

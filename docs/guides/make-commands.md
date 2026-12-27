@@ -40,7 +40,7 @@ projects that catalog; this guide records the invariants every declared verb kee
 ## Discover commands
 
 ```bash
-ai-hub run -- make help
+make help
 ```
 
 Help is available before provisioning. It lists the operations and named inputs
@@ -96,10 +96,10 @@ route and net-negative simplification of redundant implementation without reduce
 functionality. No duplicate engine, fallback, shim, suppression or weakened
 configuration is acceptance. Apply global `make-check` and `verification-loop`:
 record command, CWD, exit, scope and original receipt; exercise the public runtime
-and run applicable lint/type/test/docs gates. Run local `make check` once per slice;
-its internal convergence establishes the fixed point for generation, repair and
-formatting. Rerun after a causal repair or changed inputs, not as a separate
-unchanged-input proof run. Later edits invalidate overlapping evidence.
+and run applicable lint/type/test/docs gates. Run `make lints` between edits and, when a
+generator input changed, `make gen` until a second run changes nothing. The commit hook
+runs `make check`; never run it by hand. Rerun after a causal repair or changed inputs,
+not as a separate unchanged-input proof run. Later edits invalidate overlapping evidence.
 Root-only checks are not fleet proof; failures and unexecuted gates remain explicit.
 
 ## Canonical workflow
@@ -126,7 +126,7 @@ the general workflow below remains unchanged outside that task.
 ### Standard Lifecycle Sequence
 
 Follow the [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
-from the active worktree root. It owns setup, one `make check` per slice,
+from the active worktree root. It owns setup, the commit hook's one `make check`,
 public runtime, tests, WIP publication, integration-tip merges and revalidation.
 Bare `make check` runs the primary phase. Complete acceptance remains a separate
 requirement: when explicitly required, invoke `make check-full`.
@@ -139,7 +139,7 @@ Local `check` converges generation, repair and formatting before verifying its
 declared phase. When structural modification is required, invoke `make mod` after setup
 and before primary admission with a `RULES` selection of declared rule ids. It publishes
 the dependent projections required by its own change.
-Run `ai-hub run -- make upg` only when dependency resolution needs to change,
+Run `make upg` only when dependency resolution needs to change,
 then `make setup` to install that resolution and resume the cycle. Mutation and
 documentation generation finish before final runtime and test proof. `make build`
 packages an artifact when the active acceptance requires it. Runtime proof is
@@ -165,9 +165,9 @@ rewrites them.
 
 `make help` is the complete live inventory, also projected in the
 [Public Verb Matrix](#public-verb-matrix). Under
-[ADR-037](../architecture/adr/037-single-check-gate.md), generation,
-repair and formatting are internal phases of local `make check`; `gen`, `fix` and
-`fmt` are not public verbs. Repository-owned product commands join the catalog
+[ADR-037](../architecture/adr/037-single-check-gate.md), `make gen` is a public verb;
+repair and formatting are internal phases of local `make check`, and `fix` and `fmt`
+are not public verbs. Repository-owned product commands join the catalog
 through `Infra.codegen.repository.extra_verbs` or the declared capability owner,
 including the release phases below. No compatibility alias preserves a retired
 common verb.
@@ -500,7 +500,7 @@ The typed report retains the requested inventory and explicitly records pending
 applicability. Later gates elect their applicability after the prerequisites finish;
 that planning cannot delay the initial lint/type diagnostics or imply approval.
 
-Use `ai-hub run -- make check-full` for explicitly required remaining gates. Outside
+Use `make check-full` for explicitly required remaining gates. Outside
 the commit-hook context, that phase then requires the read-only projection verdict
 (`codegen conform --mode check`) and documentation validation and audit. Under
 `CI=Y`, complete checking retains the CI gate partition; it does not run every

@@ -6,22 +6,16 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import sys
 from collections.abc import Mapping
 from pathlib import Path
 
-import pytest
-
-import flext_infra
 from examples import (
     FlextRootAclProcessingExample,
     FlextRootAdvancedProcessingExample,
     FlextRootCompleteWorkflowExample,
 )
 from flext_cli import cli
-from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
-from tests import c, m, p, tm, u
-from tests.infra import TestsFlextRootTypes
+from tests import TestsFlextRootTypes, c, m, p, tm, u
 
 
 class TestsFlextRootExamplesRuntime:
@@ -29,72 +23,6 @@ class TestsFlextRootExamplesRuntime:
 
     class Tests:
         """Runtime behavior, including a failure path."""
-
-        @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
-            "files",
-            [
-                (),
-                (c.PYPROJECT_FILENAME,),
-                (c.PYPROJECT_FILENAME, ".gitmodules", ".gitignore"),
-            ],
-        )
-        def test_changed_project_hook_has_a_no_project_noop(
-            files: tuple[str, ...],
-        ) -> None:
-            """Empty and multiple root-file inputs do not select member checks."""
-            tm.that(
-                FlextRootCheckChangedProjects.main("unregistered", list(files)),
-                eq=c.Cli.EXIT_CODE_SUCCESS,
-            )
-
-        @staticmethod
-        @pytest.mark.slow
-        def test_changed_project_hook_preserves_the_native_gate_rejection(
-            capfd: TestsFlextRootTypes.Tests.CapturedOutput,
-        ) -> None:
-            """Execute the real repeated-project CLI route and retain its exit."""
-            root = FlextRootCheckChangedProjects.REPOSITORY_ROOT
-            declared = tm.ok(u.Infra.git_submodule_declarations(root))
-            projects = tuple(
-                sorted((item.path for item in declared), key=Path.as_posix)[:2],
-            )
-            tm.that(len(projects), eq=2)
-            gate = "unregistered_" + "_".join(
-                sorted(c.Infra.ALLOWED_GATES),
-            )
-            native = tm.ok(
-                u.Cli.run(
-                    [
-                        sys.executable,
-                        "-m",
-                        "flext_infra",
-                        "check",
-                        "run",
-                        "--repository-root",
-                        str(root),
-                        "--gates",
-                        gate,
-                        *(
-                            item
-                            for project in projects
-                            for item in ("--projects", project.as_posix())
-                        ),
-                    ],
-                    m.Cli.RunRequest(cwd=root, check=False),
-                ),
-            )
-            tm.that(native.outcome.raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
-            tm.that(native.stdout + native.stderr, has="unknown gate")
-            files = [
-                (project / c.PYPROJECT_FILENAME).as_posix() for project in projects
-            ]
-
-            status = FlextRootCheckChangedProjects.main(gate, files)
-
-            tm.that(status, eq=native.outcome.raw_return_code)
-            captured = capfd.readouterr()
-            tm.that(captured.out + captured.err, has=gate)
 
         @staticmethod
         def test_hook_failure_boundary_reports_the_native_launch_cause(

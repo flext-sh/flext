@@ -421,7 +421,7 @@ open. Where it differs from a bullet above, this subsection prevails.
    class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
-   sub-packages receives its generated initializer, so `import scripts.hooks`
+   sub-packages receives its generated initializer, so an import of one of them
    resolves for every tool, unless the project declares it a repository
    namespace, which stays implicit as packaging requires.
 

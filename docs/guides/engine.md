@@ -197,16 +197,7 @@ item 5).
 
 ## Measured limits of the locked Rope
 
-Measured on 2026-12-25 with the revision that `flext-infra` locked on that day,
-1.15.2+dc.13 (`94d01ea9`), by calling Rope itself on small projects. The lock has moved
-since: measure again before a rule depends on one of these rows. The engine can refuse a
-case before it reaches Rope.
-
-| Case                                                                | Result                                                                | What a rule does                                                              |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `organize_imports` over `from pkg.a import *` that only re-exports  | The import is deleted, and the file stays empty                       | Never organizes a package initializer; the generator owns it                  |
-| `Rename` of a Pydantic field                                        | `M(name="a")`, dictionary keys and JSON keep the old name, in silence | Treats a field name as a published contract: refuse, or move it with an alias |
-| `Restructure` over an expression with a comment inside              | The comment is lost                                                   | Refuses the site                                                              |
-| `Rename` of a PEP 695 type parameter                                | Refused with an error                                                 | Lists the site as refused                                                     |
-| `except A, B:` without parentheses (PEP 758)                        | Not parsed: the interpreter is Python 3.13                            | Nothing until the interpreter moves                                           |
-| `MultiProjectRefactoring`                                           | One project after another, with no common transaction                 | Computes every change first, then publishes producers before consumers        |
+[TODO] Reproduce the cases on the Rope revision locked by `flext-infra` before using
+them to justify a rule. The review found no measurement record for import organization,
+Pydantic field renames, comments in restructured expressions, type parameter renames,
+exception syntax or changes across projects.

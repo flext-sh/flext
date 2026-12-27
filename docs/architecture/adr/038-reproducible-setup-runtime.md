@@ -182,7 +182,7 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
 
 - `ai-hub wip save` runs the local `make check` once (converge generation → fix →
   format, then verify) and records a receipt bound to the exact tree it commits.
-  Agents never run `make check` by hand before save.
+  Agents never run `make check` by hand.
 - The pre-commit hook finds a valid receipt for the same tree and does not rerun
   the gates; a different tree reruns them: `make setup` (when decision-7 triggers
   below apply), `make check` and `make tests` on the index tree, one receipt per

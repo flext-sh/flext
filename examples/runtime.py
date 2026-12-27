@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import flext_ldif
 from examples import (
     ExamplesFlextRootConstants,
     FlextRootAclProcessingExample,
@@ -18,6 +17,7 @@ from examples import (
     m,
 )
 from flext_cli import cli
+from flext_ldif import ldif
 
 
 def main() -> int:
@@ -35,7 +35,7 @@ def main() -> int:
             or if the workflow status is not ``c.Status.COMPLETED``.
 
     """
-    client = flext_ldif.ldif()
+    client = ldif()
     ldif_content = (Path(__file__).parent / "templates" / "sample_acl.ldif").read_text(
         encoding="utf-8"
     )
