@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -12,7 +12,7 @@
 
 <!-- TOC END -->
 
-- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-22
+- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-25
 - **Date:** 2026-11-25
 
 ## Status
@@ -35,6 +35,9 @@ through a read-only freshness check
 Amended 2026-12-22 (operator: the statement that `gen` is not public "está
 errada"): `make gen` is a public verb again (item 1). `make check` stays the
 single gate. Implementation is tracked by `flext-sfy14`.
+
+Amended 2026-12-25 (operator, answer "Sim"): the host load queue applies to every
+heavy verb, as ADR-032 decides (item 5).
 
 ## Context
 
@@ -74,10 +77,11 @@ and CI could not tell a forgotten local step from a real defect.
    verifier executable; ADR-038 §7) and never reruns the gates; implementation
    remains tracked in `flext-7a8hs`.
 4. Locks change only through `make upg`.
-5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
-   `tests-full`). Here `mod-full` is the internal admission label elected for
-   public `make mod` without `RULES`, not a public Make target.
-   Preserve that distinction in examples; do not add a compatibility target.
+5. The host load queue applies to every heavy verb, not only to the full forms.
+   [ADR-032 Decision 12](032-host-wide-heavy-gate-admission.md#which-runs-queue)
+   owns the list and its exceptions. In that queue `mod-full` is the internal
+   admission label elected for public `make mod` without `RULES`, not a public Make
+   target. Preserve that distinction in examples; do not add a compatibility target.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
