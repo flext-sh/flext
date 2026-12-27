@@ -1,4 +1,4 @@
-# flext_cli.help_projection
+# flext_meltano.singer_testing
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_cli.help_projection
+::: flext_meltano.singer_testing
 
     options:
       show_root_heading: true
