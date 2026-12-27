@@ -150,15 +150,14 @@ consumers.
 
 ## (b) Central Beads contract
 
-- Rig-store commands run through the selected repository's generated environment:
-  `direnv exec <repo> bd ...`. City-store commands use the configured city scope
-  through `direnv exec <city-root> gc bd --city <city-root> ...`; never infer an endpoint
-  from another rig.
+- Rig-store commands run bare from the selected repository's checkout, and city-store
+  commands run as `gc bd --city <city-root> ...` from the city root: direnv gives each
+  its environment. Never infer an endpoint from another rig.
 - Activation comes from the generated `.envrc`/`.envrc.local` (AGENTS_GAS_CITY_ROOT +
   the city publication port + the rig metadata database)
-- Inspect configured identity with `direnv exec <repo> bd context --json`. Before
-  effects, verify access to the assigned Bead through that same selected environment,
-  for example `direnv exec <repo> bd show <assigned-bead> --json`. Configuration
+- Inspect configured identity with `ai-hub wip bead --no-update --action context`
+  from that checkout. Before effects, verify access to the assigned Bead there, for
+  example `ai-hub wip bead --no-update --bead <assigned-bead> --action show`. Configuration
   discovery alone does not prove database connectivity or current task ownership.
 - Endpoint identity repair belongs to the city owner for the selected rig through its
   authorized native route; it is not a routine worker action.

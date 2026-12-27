@@ -109,8 +109,9 @@ to a call.
 | R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
 | R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
 
-State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13. R-03 is
-ready in `flext-auth` and waits for its lock. R-12 has no code.
+State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13, and
+`flext-auth` implements R-03
+([flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)). R-12 has no code.
 
 ## What each library contributes
 
