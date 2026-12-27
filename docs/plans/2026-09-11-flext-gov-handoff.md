@@ -34,8 +34,8 @@
 - **Program**: `flext-gov` (epic bead `flext-ssnc7`) — governance rules + gates so
   consumers reuse canonical facades and duplication is gate-detected. Falls under
   ADR-015 + `docs/standards/consumption-law.md` (R1–R6).
-- **Sibling programs NOT run here**: agents WS-A..D and ai-hub WS-H1..H5 — other agents
-  coordinate via WS IDs.
+- **Sibling programs NOT run here**: governance catalog WS-A..D and host runner
+  WS-H1..H5 — other agents coordinate via WS IDs.
 - **Session date**: 2026-09-11. Last commits: see § Status table.
 
 ## 2. Authority resolution (strict order)
@@ -78,8 +78,8 @@ Hard refs for the fleet law themselves:
    `UV_PROJECT_ENVIRONMENT=${PWD}/.venv VIRTUAL_ENV=${PWD}/.venv` (leaked from direnv,
    poisoned primary venv once already — see memory `fleet-venv-hazard` and rule
    `flext-venv-hermeticity.md`).
-7. **crg = tool CLI only** (`code-review-graph`, ai-hub host-tools), never a code
-   dependency; rule `ban-ai-hub-crg-library-boundary.yml`.
+7. **crg = tool CLI only** (`code-review-graph`, host runner tools), never a code
+   dependency; rule: the CRG library-boundary ban.
 
 ## 4. Rebuilding the TODO list
 
@@ -117,8 +117,9 @@ place) │ └ `.1.1` open (validation twin synthetic RED→GREEN; starts after 
 `.2.1` open (planted-twin validation) ├ `.3` F3 in_progress (docs delivered to super
 lane; gates markdown pending) ├ `.4` F4 in_progress (budget gate derives ALLOWED_GATES;
 atomic primitives │ delivered; fsync/O_NOFOLLOW/EINTR + writer unification + telemetry
-pending) ├ `.5` F5 open (tags/AI_HUB_CONSUMER after F1+F4 land) ├ `.6` F6 open ├ `.7` F7
-open └ `.8` F-AGE in_progress — AWAITING OPERATOR APPROVAL (proposal section in plan)
+pending) ├ `.5` F5 open (tags/consumer contract after F1+F4 land) ├ `.6` F6 open ├
+`.7` F7 open └ `.8` F-AGE in_progress — AWAITING OPERATOR APPROVAL (proposal section in
+plan)
 
 Closed this session: none yet (kept honest — F1 close was reverted on self-audit; no
 push from any lane yet).
@@ -129,8 +130,8 @@ push from any lane yet).
   `0.12.0-dev` integration branches, respecting concurrent 0.12.0-dev churn absorb
   rules).
 - **A2**: crg build on integrated tips + optional daemon during wave.
-- **A3**: pilot P2 — pick one real consumer (ai-hub) for R1 RED→GREEN homologation; only
-  after84 P2 proves GREEN flip warn→hard + F5 tags.
+- **A3**: pilot P2 — pick one real consumer (host runner) for R1 RED→GREEN homologation;
+  only after84 P2 proves GREEN flip warn→hard + F5 tags.
 
 Each approval must be reconfirmed (do not extrapolate "already approved").
 

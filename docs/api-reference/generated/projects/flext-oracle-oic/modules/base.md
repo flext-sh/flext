@@ -1,10 +1,10 @@
 # flext_oracle_oic.base
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_oracle_oic.base
 

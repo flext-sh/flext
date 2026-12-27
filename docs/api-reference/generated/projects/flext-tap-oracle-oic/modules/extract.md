@@ -1,10 +1,10 @@
 # flext_tap_oracle_oic.extract
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_tap_oracle_oic.extract
 

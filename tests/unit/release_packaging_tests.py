@@ -48,6 +48,21 @@ class TestsFlextRootReleasePackaging:
 
             tm.ok(config_file.is_file())
 
+        def test_workspace_distributions_are_installed(self) -> None:
+            """Every local project probed by release must have installed metadata."""
+            repository_root = Path(__file__).resolve().parents[2]
+            loaded = u.config_load(repository_root / c.PYPROJECT_FILENAME)
+            tm.fail(loaded.failure)
+            sources = self._section_of(loaded.unwrap(), "tool", "uv", "sources")
+            members = {
+                name
+                for name, source in sources.items()
+                if isinstance(source, Mapping) and source.get("editable") is True
+            }
+            tm.ok(bool(members))
+            for name in sorted(members):
+                tm.ok(bool(importlib.metadata.version(name)))
+
         def test_workspace_console_scripts_are_registered(self) -> None:
             """Installed console scripts equal the pyproject declaration.
 

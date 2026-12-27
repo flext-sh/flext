@@ -20,7 +20,21 @@ if TYPE_CHECKING:
     from tests.infra.utilities import TestsFlextRootUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "TestsFlextRootConstants": ".constants",
+    "TestsFlextRootModels": ".models",
+    "TestsFlextRootProtocols": ".protocols",
+    "TestsFlextRootResult": ".result",
+    "TestsFlextRootTypes": ".typings",
+    "TestsFlextRootUtilities": ".utilities",
+    "c": ".constants",
+    "m": ".models",
+    "p": ".protocols",
+    "r": ".result",
+    "t": ".typings",
+    "u": ".utilities",
+}
+__all__ = (
     "TestsFlextRootConstants",
     "TestsFlextRootModels",
     "TestsFlextRootProtocols",
@@ -35,22 +49,4 @@ __all__: tuple[str, ...] = (
     "u",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "TestsFlextRootConstants": ".constants",
-        "TestsFlextRootModels": ".models",
-        "TestsFlextRootProtocols": ".protocols",
-        "TestsFlextRootResult": ".result",
-        "TestsFlextRootTypes": ".typings",
-        "TestsFlextRootUtilities": ".utilities",
-        "c": ".constants",
-        "m": ".models",
-        "p": ".protocols",
-        "r": ".result",
-        "t": ".typings",
-        "u": ".utilities",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

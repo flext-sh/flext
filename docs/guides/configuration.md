@@ -1,10 +1,11 @@
 # Configuration
 
-<!-- Revision 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-08.1; supersedes 2026-11-28.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
 - [Ownership order](#ownership-order)
+- [Configuration layers](#configuration-layers)
 - [Connect configuration to domain models](#connect-configuration-to-domain-models)
 - [Public exports manifest](#public-exports-manifest)
 - [Documentation configuration](#documentation-configuration)
@@ -14,9 +15,10 @@
 
 <!-- TOC END -->
 
-Configuration has one writable authority. Prefer typed `config/*.yaml` and settings; use
-`pyproject.toml` only for package and tool metadata that it owns. Derived files are
-generated projections.
+Configuration has one writable authority. Prefer typed `config/` files (YAML or TOML,
+[ADR-005](../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md))
+and settings; use `pyproject.toml` only for package and tool metadata that it owns.
+Derived files are generated projections.
 
 ## Ownership order
 
@@ -52,6 +54,25 @@ JSON validation remains distinct from strict Python validation when YAML sequenc
 must populate tuple fields. Config singleton allocation, identity equality and
 hashing remain with the config owner when schemas move to a pure helper.
 
+## Configuration layers
+
+`FlextConfig` merges the files of four places, from the lowest layer to the highest:
+
+1. the packaged `config/` directory;
+2. the system directories of `XDG_CONFIG_DIRS`, the first one last;
+3. the user directory, under `XDG_CONFIG_HOME`;
+4. the directory that `<PACKAGE>_CONFIG_DIR` names. It adds a layer and does not replace
+   the packaged defaults.
+
+Mappings merge key by key, and the highest layer wins every other value. Files with the
+same path in two layers are one document, so the higher layer replaces a list. Files with
+different paths concatenate their lists.
+
+`config` is reviewed policy and is frozen. `settings` holds runtime inputs and the
+directories derived from them. An import builds neither. The
+[flext-core settings guide](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/docs/guides/settings.md#configuration-layers)
+owns the full reference.
+
 ## Connect configuration to domain models
 
 `config`, `settings` and `m` all use typed validation, but their roles differ:
@@ -70,8 +91,9 @@ may be immutable while its owner supports runtime reconfiguration: runtime
 adjustability does not authorize direct field assignment or singleton replacement
 by a consumer. The generated settings select their scoped dotenv filename
 through the base settings resolver. An explicit `FLEXT_ENV_FILE` path takes
-precedence over the namespace-scoped dotenv file and the working-directory
-`.env`. Do not copy the source precedence into services or tests.
+precedence over the namespace-scoped dotenv file. The resolver does not load a
+working-directory `.env` implicitly. Do not copy source precedence into services
+or tests.
 
 The composition root reads validated policy and settings and passes the required
 values or typed collaborators into the domain. Domain model declarations do not
@@ -197,12 +219,12 @@ mkdocs.yml                     # generated configuration
 The offline references, full llms context and published CRG wiki are accepted
 targets in [ADR-018](../architecture/adr/018-generator-declarations.md), not an
 assertion that acquisition or publication is already active. CRG creates its own
-wiki; AI Hub authenticates its publication and Infra consumes that artifact in
+wiki; the host runner authenticates its publication and Infra consumes that artifact in
 the same documentation inventory. Do not copy the graph storage into `docs/`.
 
 Run each declared public verb from the active worktree root in its owned runtime.
 Execution deadlines and admission remain owned by the typed Make/tooling policy
-and the [canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md);
+and the canonical commands rule of the operator's governance catalog;
 this guide does not maintain another timeout wrapper or copy their configured limits.
 
 Generation and build do not replace the
@@ -219,8 +241,10 @@ before public runtime and final tests. Test validation retains the canonical
 Testmon cache. Do not invoke underlying tools or add undeclared project, file,
 pattern, phase, fix, or changed-only selectors.
 
-Warnings, missing tools, stale projections, and empty output are failures. Fix their
-canonical owner and rerun the same root verb.
+Apply [ADR-001](../architecture/adr/001-railway-oriented-programming.md#decision):
+a `WARNING` label alone does not block execution or override a native gate verdict.
+Missing or failed required tools, stale projections, and empty required output remain
+failures. Repair their canonical owner and rerun the same root verb.
 
 ## Related guides
 

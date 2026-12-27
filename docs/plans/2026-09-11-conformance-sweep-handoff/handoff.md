@@ -61,9 +61,9 @@ no SHA → prova de runtime.
 3. **Fechamento de bead** cita o escopo exato verde NO momento; pipeline parcial nunca
    citado como verde — resto vira bead nova.
 4. **Regra nova** vaía ao SSOT do dono com snapshot-test (precedente
-   `ban-ai-hub-crg-library-boundary.yml`).
-5. **Cápsula `~/agents` 9.477/9.488** — nenhum arquivo/índice novo sem ADR; absorção é
-   in-place no corpo de skill existente (feita: `fleet-lane-discipline`).
+   a regra de fronteira de biblioteca CRG).
+5. **Cápsula do catálogo de governança 9.477/9.488** — nenhum arquivo/índice novo sem
+   ADR; absorção é in-place no corpo de skill existente (feita: `fleet-lane-discipline`).
 6. **Pedidão ao operador sem resposta (§12)**: (a) Onda-P, (b) CRG padrão, (d) política
    de planos vivos na integração.
 
