@@ -127,8 +127,9 @@ together in a new process.
 | [flext-core #956](https://github.com/flext-sh/flext-core/pull/956)                                                                                                                                   | Draft, conflicts in 284 files | `flext-core` #951 and #955 removed the same engine. Carry only what the tip lacks, then close                                               |
 | [flext-cli #607](https://github.com/flext-sh/flext-cli/pull/607), [flext-cli #608](https://github.com/flext-sh/flext-cli/pull/608), [flext-cli #609](https://github.com/flext-sh/flext-cli/pull/609) | Conflicts                     | Old lanes kept as a record. Never merge whole: #609 says that it is superseded, #608 changes 303 files                                      |
 
-**Outbound HTTP, bead `flext-0kmbr`.** Nine changes are written and reviewed, and not
-merged. Each child bead has its commands and the exact patch. The code is in the lanes of
+**Outbound HTTP, bead `flext-0kmbr`.** The table records the nine changes still open
+on 2026-12-25. See [step A](#step-a-one-credential-and-one-http-client) for subsequent
+merges. Each child bead has its commands and the exact patch. The code is in the lanes of
 the shared host and in the branch `claude/carry-patches` of `flext-auth`, commit
 `94ac6844`. Delete that branch only after the last merge.
 
@@ -246,20 +247,23 @@ name, with `make tests TESTS=<file>`.
 
 ## Step A: one credential and one HTTP client
 
-Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. Lanes of
-bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. The steps
+with their beads and pull requests, the published contract of the Oracle service and what
+the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-completion.md),
+which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
+before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
 | ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
-| 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
-| 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
-| 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
+| 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
 
-`flext-tap-oracle-oic` is frozen, and slice 5 still applies: it corrects a corrupted secret
-and deletes copies. It adds no capability.
+`flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
+without adding a capability.
 
-Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
+Slice 4 keeps the documented address `/ic/api/integration/v1` and the
 `integrationInstance` that the tap sends since
 [its pull request 191](https://github.com/flext-sh/flext-tap-oracle-oic/pull/191). Only a
 local server proved them: the exit of slice 5 is one run against a real Oracle
