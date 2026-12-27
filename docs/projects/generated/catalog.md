@@ -11,7 +11,7 @@ package.
 
 | project | class | package | description |
 | --- | --- | --- | --- |
-| [flext-api](../../api-reference/generated/flext-api.md) | domain | `flext_api` | FLEXT API - High-Performance REST API with FastAPI |
+| [flext-api](../../api-reference/generated/flext-api.md) | domain | `flext_api` | FLEXT API - Typed HTTP Client |
 | [flext-auth](../../api-reference/generated/flext-auth.md) | domain | `flext_auth` | FLEXT Auth - Enterprise Authentication & Authorization Service |
 | [flext-cli](../../api-reference/generated/flext-cli.md) | domain | `flext_cli` | FLEXT CLI - Developer Command Line Interface |
 | [flext-core](../../api-reference/generated/flext-core.md) | domain | `flext_core` | Enterprise Foundation Framework - Modern Python 3.13 + Clean Architecture |

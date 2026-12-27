@@ -226,13 +226,16 @@ and members. The name of the old directory elects nothing.
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | A model, enumeration, constant, protocol or type alias                  | The private folder of its letter, such as `_models/_config/`                                      |
 | A class with only static or class methods and no state                  | `_utilities/_<domain>/`, behind the domain facade of `u`                                          |
-| A class that derives from the service base, or that orchestrates owners | `services/_<domain>/`, behind `services/<domain>.py`                                              |
+| The orchestration of a service class, or of a class that calls owners   | `services/_<domain>/`, behind `services/<domain>.py`                                              |
 | One of two or more implementations of the same declared port            | `adapters/`, as [ADR-019](../../architecture/adr/019-service-contract-ports-operations.md) admits |
 | A module where these kinds are mixed                                    | Each class goes to its own destination, in one candidate                                          |
 | A class that fits none, or two                                          | Refused with the mark; the project names the owner                                                |
 
-`flext-infra` already has `services/codegen.py` and `services/mod.py`: the code of
-`codegen/` and `codemod/` joins those owners and does not get a second facade.
+`flext-infra` already has `services/codegen.py` and `services/mod.py`: only the
+orchestration of `codegen/` and `codemod/` joins those owners, without a second
+facade, and their logic goes to the letters. What a module in `services/` may hold
+and import is
+[ADR-028 Decision 3](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-3).
 
 **What stays.** The operational facades of `flext-core` (`r`, `e`, `x`, `h`, `d`, `s`
 and their private folders), the generated trees such as `protos/`, and vendored code

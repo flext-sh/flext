@@ -1,4 +1,4 @@
-# flext_target_ldif.service_runtime
+# flext_api.async_client
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_target_ldif.service_runtime
+::: flext_api.async_client
 
     options:
       show_root_heading: true
