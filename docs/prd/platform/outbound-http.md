@@ -3,7 +3,8 @@
 - **Status:** Approved; R-14 is withdrawn
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer
+- **Target phase:** MVP is R-01 to R-09, R-11 to R-13 and R-15; R-10 waits for a consumer.
+  The operator suspended the delivery on 2026-12-27
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
@@ -108,9 +109,13 @@ to a call.
 | R-12 | Must     | A package reuses the service of the layer below, not a copy                                                | the OIC and WMS lineages                                                        |
 | R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
 | R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
+| R-15 | Must     | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
 
-State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13. R-03 is
-ready in `flext-auth` and waits for its lock. R-12 has no code.
+State at the tip on 2026-12-27: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and
+R-13, and `flext-auth` implements R-03. R-12 is delivered in `flext-oracle-wms` and
+`flext-oracle-oic`, and R-15 in `flext-oracle-oic`; both are open in
+`flext-tap-oracle-oic`. The steps are in the
+[completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps).
 
 ## What each library contributes
 
@@ -137,7 +142,7 @@ The client and the credential hold state, so they rise by port and not by inheri
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | `flext-tap-oracle-oic`    | Unencoded token form; one token per call; own dispatch and status checks                                            | Hold a port of the `flext-oracle-oic` record service; keep only streams and mapping                                | `authenticator.py` (132 lines), `client.py` (171), the paginator (148) |
 | `flext-oracle-oic`        | Own token flow, never renewed; `close()` looked up by name and never found                                          | `FlextAuthClientCredentials`; `with FlextApi(...)`; `decode_response`; publish the paginated read as one operation | Nine token and client methods of `ext_client.py` (169 lines)           |
-| `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator                                 | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`, `auth.py` (110 lines)                                |
+| `flext-oracle-wms`        | Two HTTP clients (`client.py` and `http_client.py`, 390 lines) and an authenticator                                 | One domain client over `FlextApi`; a credential port for the Basic header                                          | `http_client.py`; `auth.py` stays as the home of the credential port   |
 | `flext-quality`           | Three link checkers with `requests` and `aiohttp`; one repeats a failed request, which the engineering core forbids | None: the package leaves by [capability retirement](capability-retirement.md)                                      | The package, with its two HTTP libraries                               |
 | `flext-target-oracle-oic` | Declares `flext-api` and imports nothing from it                                                                    | Remove the dependency                                                                                              | One dependency                                                         |
 | `flext-infra`             | `urllib` and `http.client` for bootstrap provenance                                                                 | None: tooling runs before the package environment exists                                                           | Nothing                                                                |
@@ -157,6 +162,7 @@ migration record with its owner.
 | AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api` |
 | AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each |
 | AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client |
+| AC-9 | R-15        | a sign-in page, a missing `items` and an empty page that announces more all fail; zero records end with success |
 
 ## Success metrics
 
@@ -200,14 +206,17 @@ step before it has moved through `make upg`.
 | 1     | `flext-api`            | The client over `httpx2`, ports, effective settings                    | R-01, R-02, R-04 to R-09 | done, 2026-12-24                                         |
 | 2     | `flext-api`            | Leaves `flext-web`; the asynchronous client and its port at the root   | R-11, R-13               | done, 2026-12-24                                         |
 | 3     | `flext-auth`           | `FlextAuthClientCredentials`                                           | R-03                     | done, 2026-12-25: flext-auth#215                         |
-| 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read                    | R-03, R-12               | slice 3                                                  |
-| 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                        | R-12                     | slice 4                                                  |
-| 6     | `flext-oracle-wms`     | One client                                                             | R-02, R-04, R-12         | slice 3                                                  |
+| 4     | `flext-oracle-oic`     | Adopts the credential; publishes the paginated read                    | R-03, R-12, R-15         | done, 2026-12-27: flext-oracle-oic#213, #214             |
+| 5     | `flext-tap-oracle-oic` | Rises to the service of slice 4                                        | R-12, R-15               | open; its bead and pull request are in the plan          |
+| 6     | `flext-oracle-wms`     | One client                                                             | R-02, R-04, R-12         | done, 2026-12-27: flext-oracle-wms#192 to #194           |
 | 7     | `flext-quality`        | Notifications over `FlextApi`: done, 2026-12-24. Nothing else          | R-01                     | nothing: the package leaves                              |
 | 8     | internal consumers     | Their own migration record                                             | all                      | the slice that they consume                              |
 
-Until slice 5, the tap keeps a live defect: a client secret with `&`, `%` or `+` is
-corrupted.
+Until slice 5, the tap keeps live defects: it refuses every page that carries `hasMore`
+or `totalResults`, it corrupts a client secret with `&`, `%` or `+`, and an answer `{}`
+ends as an empty extraction. The published contract of the service, the steps and their
+beads are in the
+[completion plan](../../plans/2026-12-25-outbound-http-completion.md).
 
 ## Direction
 
@@ -224,7 +233,7 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 | Item                                                                                                                                 | Response                                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: keep the library's, after one real request                                             |
+| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: the library's stays; the published reference decides until a real instance answers     |
 | A consumer set `verify_ssl=False` while the setting had no effect                                                                    | Read each value before the upgrade; the setting now disables verification                                                              |
 | An older consumer lock cannot import the current `flext-api`                                                                         | Move that lock first; the failure exists on the tip, without this change                                                               |
 | The asynchronous port has the same shape as the synchronous one                                                                      | One contract test runs both clients against the same loopback server                                                                   |
@@ -248,6 +257,8 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
 | FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
 
+R-15 is recorded under the order to finish the plan; it has no decision of its own.
+
 ## History
 
 | Date       | Change                                                                         | Section             | Authority                         |
@@ -257,3 +268,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order | operator order to finish the plan |
 | 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |
 | 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
+| 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |

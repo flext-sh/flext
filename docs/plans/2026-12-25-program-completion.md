@@ -240,15 +240,18 @@ name, with `make tests TESTS=<file>`.
 
 ## Step A: one credential and one HTTP client
 
-Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. Lanes of
-bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. The steps
+with their beads and pull requests, the published contract of the Oracle service and what
+the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-completion.md),
+which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
+before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
 | ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
-| 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
 | 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
-| 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
 
 `flext-tap-oracle-oic` is frozen, and slice 5 still applies: it corrects a corrupted secret
 and deletes copies. It adds no capability.

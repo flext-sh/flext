@@ -70,6 +70,10 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
    ends the scope. A call outside it opens and closes its own connection.
 7. **Shared response rule.** `u.Api.decode_response(response, Model)` requires a 2xx
    status and parses the wire bytes once. Its failure names the status, never the body.
+   Only HTTP says that an answer has no content: `HEAD`, 204 and 304
+   ([RFC 9110, section 6.4.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-6.4.1)).
+   Any other answer that declares JSON and is empty is a failure. An operation whose
+   published answer is only a status reads the status.
 8. **Library.** The client uses `httpx2`. The name stays inside `transport.py` and the
    `t` aliases.
 9. **Sized by consumers.** A capability enters with the consumer that needs it. Retry,
@@ -91,8 +95,8 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
 The layers, the mechanism that carries each kind of reuse and the way a letter loads
 belong to the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md)
 and to [ADR-018](018-generator-declarations.md). This record adds what is specific to
-HTTP. The declarations already rise by MRO; these services are still copied above their
-owner:
+HTTP. The declarations already rise by MRO; on 2026-12-24 these services were copied
+above their owner:
 
 | Capability          | Owner in the hierarchy | Repeated in                                           | Lines |
 | ------------------- | ---------------------- | ----------------------------------------------------- | ----- |
@@ -103,15 +107,26 @@ owner:
 | HTTP client         | `flext-api`            | `flext-oracle-wms`, `http_client.py` and `auth.py`    | 500   |
 
 These 1,120 lines are candidates, not a promised balance: the replacement code is
-subtracted at each migration. The precedent is `flext-tap-ldap`, which went from 3,276 to
+subtracted at each migration. `_utilities/auth.py` of `flext-oracle-wms` stays, as the
+home of the credential port of the WMS account. The precedent is `flext-tap-ldap`, which went from 3,276 to
 914 lines when it became a thin driver
 ([ADR-006](006-thin-domain-drivers-over-meltano-bases.md#status)).
 
 The two OIC token requests are not identical. The library sends `scope` with the Basic
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
-requires `scope` and defines no `audience`, so the form of the library stays. One request
-against a real identity service confirms it before the tap loses its own.
+requires `scope` and defines no `audience`, so the form of the library stays.
+
+Amended on 2026-12-25: the published reference decides the request, because no real
+instance is available. The library itself disagreed with it in the address, in the scope
+and in the instance name. The
+[contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
+records each point. The merge does not wait for a real instance. The exit of slice 5
+does: one run against it, which confirms the table.
+
+A read of a collection has three outcomes: a page, the end, or a failure. An answer
+outside 2xx, a page without its declared field and a read that cannot advance are
+failures. None of them is an empty collection.
 
 ## Options and why the others fail
 
@@ -157,8 +172,8 @@ against a real identity service confirms it before the tap loses its own.
 | ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`               | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
 | 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
-| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
+| 12            | Merged in `flext-oracle-wms` and `flext-oracle-oic`; `flext-tap-oracle-oic` is open | the steps of the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps), suspended on 2026-12-27 |
+| Consumers     | Direction                                                                          | each keeps its own migration record                                                                            |
 
 ## Operator decisions
 
@@ -169,3 +184,9 @@ The operator approved the recommendations on 2026-12-24:
    [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.
+
+On 2026-12-25 the operator accepted that the operations of `flext-oracle-oic` without a
+published endpoint leave without the transition of
+[ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+On 2026-12-27 the operator extended it to the other names removed by
+[flext-oracle-oic #215](https://github.com/flext-sh/flext-oracle-oic/pull/215).
