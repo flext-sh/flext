@@ -1,4 +1,4 @@
-# flext_target_ldif.target
+# flext_tests.singer_target
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_target_ldif.target
+::: flext_tests.singer_target
 
     options:
       show_root_heading: true
