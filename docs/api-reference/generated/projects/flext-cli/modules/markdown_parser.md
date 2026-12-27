@@ -1,4 +1,4 @@
-# flext_target_ldif.errors
+# flext_cli.markdown_parser
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_target_ldif.errors
+::: flext_cli.markdown_parser
 
     options:
       show_root_heading: true
