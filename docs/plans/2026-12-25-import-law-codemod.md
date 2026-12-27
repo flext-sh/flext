@@ -362,7 +362,10 @@ The operator ordered the move on 2026-12-25. The PRD has the
 2. `flext-auth`: `providers/` and `_registry/`, 26 modules. It proves `adapters/`.
 3. `flext-ldif`: `servers/`, 77 modules. It proves nested folders and one large domain.
 
-**7c. `flext-infra`, one domain per pull request.** The codemod moves its own code last:
+**7c. `flext-infra`, one domain per pull request.** What a module in `services/` may hold
+and import is
+[ADR-028 Decision 3](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-3).
+The codemod moves its own code last:
 
 | Order | Domains                                                          | Why here                                                                    |
 | ----- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |

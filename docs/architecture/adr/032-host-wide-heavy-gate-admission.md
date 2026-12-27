@@ -296,12 +296,14 @@ busy all day.
     as `not executed: admission queue full` with the current holders, never as a
     pass. Agents' direct invocations of those tools are denied by the host's
     command guard.
-19. **Local commands.** Local agent commands run through the host's command
-    runner, which delegates to `flext-infra run -- COMMAND [ARG...]` in the same
-    environment (for example `make lints`). It applies the configured CPU and
-    memory budget to the command tree on Linux with a usable user scope; without a
-    resource backend it warns and runs once. Admission, CI and the Make recipes
-    are unchanged by it.
+19. **Local commands.** An agent runs a local command bare from its checkout (for
+    example `make lints`): direnv gives the environment, and no runner, priority
+    or time limit goes in front of it (operator order, 2026-12-27). The verbs
+    size their worker pools from `execution_budget`; a bare Make command gets no
+    priority change, `ai-hub wip` lowers its own priority, and neither gets a kernel
+    CPU or memory limit (item 16). `flext-infra run` is retired
+    and leaves the code after its last caller, the host's command runner, drops it.
+    Admission, CI and the Make recipes do not change.
 
 ## Options considered
 
@@ -359,13 +361,13 @@ table.
 | 7, 8          | Implemented. The execution-context guide still computes `(1 + 1) × 2`; item 16 governs                                                                                                                                           | flext-infra #3151, `config/infra.yaml`                                                        |
 | 9, 10, 11     | Implemented                                                                                                                                                                                                                      | flext-infra #3100, `_utilities/gate_admission.py`                                             |
 | 12            | Direction for light runs: `light_test_verb` is absent and `_tests` admits selected runs too.                                                                                                                                     | `services/cli_routes_workspace.py`                                                            |
-| 13            | Direction: only the CI changed-path filter exists (`docs_only_globs`); the hook has none, no `c.Infra` suffix constant exists, and no public `docs` verb exists (`PUBLIC_VERBS`; [ADR-037](037-single-check-gate.md) lists none) | `templates/project/base/.github/workflows/ci.yml.j2`                                          |
+| 13            | Partial: on `docs_only_globs` paths CI skips the make steps and the regenerated member hooks skip tests; the root hook is not regenerated, and no `c.Infra` suffix constant or public `docs` verb exists ([ADR-037](037-single-check-gate.md))      | `config/codegen.yaml`, `templates/project/base/.pre-commit-config.yaml.j2`, `ci.yml.j2`       |
 | 14            | Implemented                                                                                                                                                                                                                      | `config/infra.yaml`, `_utilities/gate_admission.py`                                           |
 | 15            | Phase order implemented; preflight implemented in part (toolchain, repeat limit, `mod` selection)                                                                                                                                | flext-infra #2426, `check/workspace_check.py`                                                 |
 | 16            | Implemented. [ADR-029](029-always-working-one-complete-cycle.md) still states a load average of 20 and two workers for `tests-full`; items 9 and 16, later dated, govern                                                         | flext-infra #3054, `config/codegen.yaml`                                                      |
 | 17            | Implemented, not re-checked                                                                                                                                                                                                      | flext-cli #550                                                                                |
 | 18            | Consumer side not checked                                                                                                                                                                                                        | none                                                                                          |
-| 19            | Implemented                                                                                                                                                                                                                      | flext-infra #3248, `services/run_platform.py`                                                 |
+| 19            | Partial: agents run commands bare; `flext-infra run` is still in the code because the host's command runner calls it                                                                                                             | flext-infra #3248, `services/run_platform.py`                                                 |
 
 ## References
 
@@ -397,3 +399,4 @@ table.
 | 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33       |
 | 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34       |
 | 2026-12-25 | Kernel pressure for CPU and disk replaces the load per CPU                                                                           | Decision 9        | flext-giyik.1, flext-infra #3560 |
+| 2026-12-27 | Local commands run bare; the command runner is retired                                                                               | Decision 19       | 2026-12-27, flext-npv2p          |
