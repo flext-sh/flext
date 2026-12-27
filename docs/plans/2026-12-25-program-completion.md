@@ -1,11 +1,12 @@
 # FLEXT Program Completion: One Plan over the Open Requirements
 
-<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
 
 - [Goal prompt](#goal-prompt)
+- [Resume here](#resume-here)
 - [Order of work](#order-of-work)
 - [Step 0: finish what is open](#step-0-finish-what-is-open)
   - [Locks](#locks)
@@ -50,19 +51,27 @@ PRIORITY, in this order: lose no law and no business rule; do not generalize out
 domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
 change that adds more lines than it removes is redesigned.
 
-LOOP, one step per pull request:
-1. Branch from the integration tip. Run make setup and confirm that
-   .git/hooks/pre-commit exists: without it a commit runs no gate.
-2. Prove zero on the untouched tip. A red tip is corrected first, in its own pull request.
-3. Write the failing test, then the smallest change.
-4. Prove it at the real entry point: the console command, the HTTP route, or the real
-   service. A skipped test is not evidence.
-5. Run make upg when a supplier moved, make gen until it writes nothing, make lints, make
-   tests. The commit hook runs setup, check and tests once. Never run a *-full verb to
-   prove a step.
-6. Read the tips and Notion again. Merge the moved tip with --no-ff, open the pull
-   request, and merge it by merge commit when its required checks are green.
-7. Update the row here, the state in the PRD, and the bead, with the evidence.
+LOOP, one step per pull request (2026-12-26 single flow: GSD method without plugin or
+.planning/; bead holds state, ai-hub wip drives, FLEXT SOP DONE defines done; max 3
+active epics in FLEXT, one per owner — a new one opens only when one closes, and the
+rest are merged, closed with proof, or queued without losing scope; phase 0 runs once
+per epic with SHA and date on the bead, delta-only on resumption, and a new origin
+enters only the phase it affects):
+1. Start a lane from the integration tip and run make setup.
+2. Complete the implementation in src. Only a defect that blocks the epic's next step or
+   breaks the tip or runtime interrupts the epic; everything else becomes a bead with
+   proof and enters the queue.
+3. Prove it at the real entry point: the console command, the HTTP route, or the real
+   service. Fix any gap inside the same phase, up to 3 rounds; after that, redesign the
+   phase or escalate to the operator. A skipped test is not evidence.
+4. Add the regression test and run make lints.
+5. Independent fresh-context review (reports only correctness, request, ADR, or
+   regression findings). The reviewer fixes what it finds and lands the PR; whoever fixed
+   does not approve their own fix.
+6. Save once with ai-hub wip save (the commit hook runs make check and tests once; never
+   run a *-full verb or manual make check before save). Ship and land by merge commit.
+7. Run the same proof on the integration tip, update the row here, the state in the PRD,
+   and close the bead with Implemented, Verified, and Not verified.
 Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.
 
 NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
@@ -73,6 +82,93 @@ STOP AND ASK only for the entries of "Operator decisions".
 DONE: every row is merged, every success metric of the PRDs has its target, and each
 repository has zero errors and zero warnings in make check and make tests.
 ```
+
+## Resume here
+
+Read at the tips on 2026-12-25, 20:30 UTC. It ages in hours: repeat each reading before
+you trust it, and replace this section instead of adding to it.
+
+**Delivered that day.** The operator accepted ADR-041 and ADR-042 and answered PRD
+decisions 1 to 10 of [least code](../prd/infra/infra-least-code.md#open-decisions). The
+retired lazy engine left `flext-core`. The lossy targets and the saved position of the
+taps are corrected. Rename keeps payload strings. **No law of row 1 is applied yet**: every
+delivery of its [progress table](2026-12-25-retired-law-batches.md#progress) is open.
+
+**The tip of `flext-infra` broke three times that day.** Superseded branches and
+crossing repairs merged without a textual conflict and left code that did not import. It
+imports again since [flext-infra
+#3606](https://github.com/flext-sh/flext-infra/pull/3606), and [flext-infra
+#3604](https://github.com/flext-sh/flext-infra/pull/3604) then merged: `0ebaffdf` compiles and
+opens `m` and `u`. Before you use it, import the
+package and run `make lints`. Before you merge, read the pull requests that touch the
+same files.
+
+**The tip of `flext-core` does not import.** At `3d261613`, `from flext_core import m` stops
+with `NameError: name 'c' is not defined` in `_models/pydantic.py`: #955 removed the
+import that #952 still read. Every library that loads `m` stops with it. The repair is
+written and reviewed in the lane of bead `flext-jtttp`: save it, merge it and import the
+package at the merge commit. Do not write another one.
+The code is also in `refs/wip/checkpoint/sweep/flext-core-wip-flext-jtttp-86f9f4d0`: with it,
+`m` and `u` of `flext-core`, `flext-cli` `c23bbedc` and `flext-infra` `0ebaffdf` opened
+together in a new process.
+
+| Open pull request                                                                                                                                                                                    | State                         | What to do                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [flext #1079](https://github.com/flext-sh/flext/pull/1079)                                                                                                                                           | Draft, conflicts              | Corrected facts of the reuse PRDs, bead `flext-0kmbr`. Merge the tip into it                                                                |
+| [flext-infra #3605](https://github.com/flext-sh/flext-infra/pull/3605)                                                                                                                               | Draft, conflicts              | Keeps pytest out of production imports. It replaces [flext-infra #3598](https://github.com/flext-sh/flext-infra/pull/3598): retire that one |
+| [flext-infra #3607](https://github.com/flext-sh/flext-infra/pull/3607)                                                                                                                               | Conflicts, auto-merge on      | Continues #3603, which merged, bead `flext-pl4ym`. Merge the tip into it and review it                                                      |
+| [flext-meltano #241](https://github.com/flext-sh/flext-meltano/pull/241)                                                                                                                             | Draft, no conflict            | Returns the failure code of a refused configuration, bead `flext-0kmbr.8`                                                                   |
+| [flext-core #956](https://github.com/flext-sh/flext-core/pull/956)                                                                                                                                   | Draft, conflicts in 284 files | `flext-core` #951 and #955 removed the same engine. Carry only what the tip lacks, then close                                               |
+| [flext-cli #607](https://github.com/flext-sh/flext-cli/pull/607), [flext-cli #608](https://github.com/flext-sh/flext-cli/pull/608), [flext-cli #609](https://github.com/flext-sh/flext-cli/pull/609) | Conflicts                     | Old lanes kept as a record. Never merge whole: #609 says that it is superseded, #608 changes 303 files                                      |
+
+**Outbound HTTP, bead `flext-0kmbr`.** Nine changes are written and reviewed, and not
+merged. Each child bead has its commands and the exact patch. The code is in the lanes of
+the shared host and in the branch `claude/carry-patches` of `flext-auth`, commit
+`94ac6844`. Delete that branch only after the last merge.
+
+| Bead             | Repository             | What it delivers                                                   | Waits for   |
+| ---------------- | ---------------------- | ------------------------------------------------------------------ | ----------- |
+| `flext-0kmbr.8`  | `flext-meltano`        | Pull request 241, in the table above                               | nothing     |
+| `flext-0kmbr.3`  | `flext-infra`          | The generated facade keeps the names of a subpackage               | nothing     |
+| `flext-0kmbr.1`  | `flext-auth`           | The session ends with its token; no secret in a text               | nothing     |
+| `flext-0kmbr.9`  | `flext-api`            | An empty JSON answer is valid only for HEAD, 204 and 304           | nothing     |
+| `flext-0kmbr.2`  | `flext-oracle-wms`     | One client; the account goes only to the configured instance       | nothing     |
+| `flext-0kmbr.4`  | `flext-oracle-oic`     | The token of `flext-auth`; a complete paginated read or a failure  | nothing     |
+| `flext-0kmbr.7`  | `flext`                | ADR-040, the PRD and the plan of outbound HTTP                     | nothing     |
+| `flext-0kmbr.6`  | `flext-oracle-oic`     | Only the operations that Oracle publishes                          | `.4`        |
+| `flext-0kmbr.5`  | `flext-tap-oracle-oic` | The tap reads through the client of the library                    | `.4`, `.8`  |
+
+Redirects are not in this list. The operator confirmed on 2026-12-25 that they are
+withdrawn. The code that followed them is kept in commit `c5eadf41` of the same branch.
+
+The list of pull requests covers `flext`, `flext-auth`, `flext-cli`, `flext-core`,
+`flext-infra` and `flext-meltano`. The session that wrote it could not list the pull
+requests of about twenty other members: list them first.
+
+**Next actions, in this order**
+
+1. Merge the repair of `flext-core` (`flext-jtttp`). A lock that moves before it stops the
+   project that takes it.
+2. Clear the two tables above.
+3. Take the operator's answer to decision 11. Without it, a project whose `u` has a public
+   class cannot reach the current `flext-infra`, and step 3b of the
+   [operations plan](2026-12-25-operation-transports-delivery.md#steps) and the locks wait.
+4. Move the [locks](#locks), `flext-cli` first, then `flext-web` (`flext-bgi9a`), which
+   releases step 5 of the operations.
+5. Start deliveries 1, 2c, 3a, 3c, 3d and 4a of the laws: they wait for nothing. The
+   [test-law plan](2026-12-25-test-law-codemod.md) has its own hand-off. Take 3d
+   first, because `production-usage` can change what a program does: it makes a method
+   private without a look at the subclasses.
+6. Take row 7 when a session is free.
+
+**Not proven, and nobody may report it as done**
+
+- `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
+- No pipeline of the connectors has a proven run.
+- The complete suite of `flext-infra` did not run. Two slow files were red:
+  `test_codegen_candidate_bootstrap.py` (case `root-source`) and
+  `test_gen_respects_invocation_scope.py`. They provision tools from the network.
+- GitHub Actions did not run the main CI. The evidence is the commit hook of each clone.
 
 ## Order of work
 
@@ -88,8 +184,10 @@ repository has zero errors and zero warnings in make check and make tests.
 | 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1             |
 | 7   | Six libraries without a consumer leave the workspace                           | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | nothing                              |
 
-Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to
-4 have different owners and can run at the same time. Row 6 comes after the import laws
+Take row 7 as soon as you can: each later row then changes six libraries less. Keep at
+most 3 active epics at once, one per owner (a new one opens only when one closes; the
+rest are merged, closed with proof, or queued without losing scope). Row 6 comes after
+the import laws
 because both rewrite the same facades. The consumers receive each change by
 their own delivery rules: the laws by the last line of row 1, the operations by the last
 step of row 2. Governance of data waits for the
@@ -123,9 +221,9 @@ works.
 
 ### Locks
 
-On 2026-12-25 the 31 locks named five revisions of the Rope fork and fourteen of
-`flext-infra`. A repository behind the tip is judged by old laws, so its zero proves
-little.
+On 2026-12-25 at 20:25 UTC the 31 locks named six revisions of the Rope fork and
+nineteen of `flext-infra`; nine locks have the newest Rope, `064cc93e`. A repository
+behind the tip is judged by old laws, so its zero proves little.
 
 - [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
   request each. Correct in the same request what the new revision reports. Start with
@@ -190,10 +288,14 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
   hides `str(error)`; `error.errors()` still has the input.
 - [ ] Keep a credential out of the text form of the model that holds it, in each library.
   A received or stored secret is a `t.SecretStr`. An issued token stays text for its
-  consumer and declares `repr=False`. `flext-auth` does since
-  [pull request 221](https://github.com/flext-sh/flext-auth/pull/221). Decide each field
-  by what it holds: a rule by name would also catch `token_type` and `token_endpoint`.
-  A JSON dump of a model with a secret gives the mask, so never build a request from it.
+  consumer and declares `repr=False`. `flext-auth` does since pull requests
+  [221](https://github.com/flext-sh/flext-auth/pull/221) and
+  [222](https://github.com/flext-sh/flext-auth/pull/222). Decide each field by what it
+  holds: a rule by name would also catch `token_type` and `token_endpoint`,
+  and would miss a password in a field called `credential`. List every text field.
+  A JSON dump of a model with a secret holds the mask. The reader of that dump must
+  refuse it: until the second of those requests, `update_config` of `flext-auth`
+  accepted the mask, which anybody knows, as the signing key. Test the refusal.
 
 ## Step C: connectors become declarations
 
@@ -314,10 +416,16 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open, and no row waits for them:
+Still open, and the locks wait for the first one:
 
-1. **Archive each repository that left.** Ask at step E, one by one.
-2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
+1. **Where a public class of `u` goes**, decision 11 of the
+   [PRD](../prd/infra/infra-least-code.md#open-decisions). `u` publishes only
+   operations, so the generator refuses a domain that publishes a class. Publish only
+   operations and move the classes that hold state to `m` or to their service, or let
+   the generator publish classes. Recommended: the first, because one letter keeps one
+   role. Default until the answer: the domain stays refused.
+2. **Archive each repository that left.** Ask at step E, one by one.
+3. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
    locked packages with a wheel for 3.13, only `pyyaml-ft` has none for 3.14; it comes from
    `libcst`, which is leaving. No suite ran on 3.14 yet.
 
