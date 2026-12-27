@@ -49,9 +49,9 @@ merges. Supersedes the 2026-11-16 rig-first order.)**
   tip.
 - Every change closes with a merged pull request (merge commit). Never push commits
   directly to `0.12.0-dev`, `upload-*` or `main`, including conflict resolutions and
-  pin updates. The independent reviewer fixes what it finds and lands the PR by merge
-  commit; another reviewer with fresh context approves that repair. Only the operator
-  performs an administrative merge.
+  pin updates. Who repairs a finding and who approves the repair is
+  [ADR-029 cycle, step 5](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle).
+  Only the operator performs an administrative merge.
 - Resuming a lane starts by merging the integration tip (`--no-ff`) and resolving
   every conflict before any other step; a pull request never waits conflicted.
 - The reviewer merges, never forge auto-merge: on the exact green head, one subject
@@ -515,7 +515,7 @@ this contract adds:
   lint or test run. A gap it finds is fixed inside the same phase.
 - The independent review reports only correctness, request, ADR, or regression findings.
 - The recording is `ai-hub wip save`. Its commit hook is bound to the exact tree it
-  commits (ADR-037, ADR-038 §7). Never run `make check` by hand before save. After a
+  commits (ADR-037, ADR-038 §7). Never run `make check` by hand. After a
   failure, fix the cause and save again.
 - The pull request and merge run through `ai-hub wip ship` and `land`, with a merge
   commit on the exact head.
@@ -674,8 +674,8 @@ phases inside `make check`, followed by its validation gates; `make build` produ
 a built artifact when applicable. No separate documentation lifecycle bypasses
 those owners.
 
-**Working method (light-process execution).** A heavy verb (`make check`,
-`make tests`, `make upg`) never ends a turn and is never a reason
+**Working method (light-process execution).** A heavy command
+(`ai-hub wip save`, `make tests`, `make upg`) never ends a turn and is never a reason
 to wait for host load. Start it as a background process or in a subagent, then
 continue the same slice with diff review and doc/ADR/AGENTS/Bead alignment.
 Run the operator-approved local validation cycle above. The commit hook (and required

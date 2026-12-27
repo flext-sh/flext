@@ -257,8 +257,8 @@ once; cross-lane concurrency is owned by the host admission queue.
 
 6. **Independent review.** A fresh-context reviewer checks the diff against the request,
    rules, and ADRs, reporting only correctness, request, ADR, or regression findings.
-   The reviewer fixes what it finds and lands the PR; another reviewer with fresh
-   context approves that repair.
+   Who repairs and who approves the repair is
+   [ADR-029, step 5](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle).
 
 7. **Diff hygiene.** Review `git status`, `git diff`, and the staged stat; explicit paths
    only; no generated projection edited by hand, no secret, no unrelated file; every
@@ -266,8 +266,7 @@ once; cross-lane concurrency is owned by the host admission queue.
 
 8. **One save per finished phase (`ai-hub wip save`).** The commit hook runs
    `make check` (verification only, [ADR-037](../architecture/adr/037-single-check-gate.md))
-   and tests once on the exact head; never run `make check` by hand before save. Zero
-   findings, no new suppression, no unexpected skip.
+   and tests once on the exact head; never run `make check` by hand. Zero findings, no new suppression, no unexpected skip.
 
 9. **Pull request and merge.** Absorb the integration tip again as in item 1; if it
    moved, repeat the runtime proof and the affected tests.
@@ -301,8 +300,8 @@ passing count transferred to new source is not completion evidence.
 - The worker implements one Bead, proves it at the real entry point, adds the
   regression test, and runs `make lints`.
 - The independent reviewer (fresh context) reports only correctness, request, ADR, or
-  regression findings, fixes what it finds, and lands the PR. Another reviewer
-  with fresh context approves that repair. Review never waives a native gate.
+  regression findings, under step 5 of the ADR-029 cycle. Review never waives a native
+  gate.
 - The coordinator keeps the epic limits of the
   [validation cycle](workspace-contract.md#build--test) and lane retirement with
   preservation proof.

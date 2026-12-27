@@ -16,8 +16,7 @@ is the bind stage and always runs. The work cycle is:
 1. Perfect the law at its single owner (stage, rule YAML, Rope rule or generator), with
    fixtures and the native test. Never edit a violating source by hand, except a site
    no rule can express (ADR-028 Decision 8 item 1).
-2. Run setup and check from the active workspace root through the canonical Make
-   dispatcher. Diagnose and repair the owner, then repeat setup after changes.
+2. Run `make setup` and `make lints` from the active workspace root. Diagnose and repair the owner, then repeat setup after changes.
 3. For an admitted semantic refactoring, use root `make mod` with the required
    `RULES` selection declared by `make help`; do not add mod to the ordinary check
    cycle.

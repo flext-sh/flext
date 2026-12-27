@@ -213,9 +213,10 @@ its own shutdown time; charging them to an item budget fails healthy runs.
    or escalate to the operator.
 4. Regression test and `make lints`. When a generator input changed, run `make gen` until
    a second run changes nothing; a stale lock needs `make upg`.
-5. Independent review in fresh context. The reviewer fixes what it finds and takes it to
-   the merge; another reviewer with fresh context approves that repair before the
-   recording.
+5. Independent review in fresh context, before the recording. An active author gets one
+   return with the edit ready; otherwise the reviewer fixes it and takes it to the merge.
+   Whoever repaired does not approve the repair: another reviewer with fresh context
+   does, before the recording.
 6. One recording per finished phase, by explicit paths. Its commit hook runs the gate
    once: `make setup` when a setup input changed, `make check`, which changes nothing there: it fails on a stale lock or
    projection and runs the primary phase (Ruff lint and Pyrefly) at zero findings
@@ -232,8 +233,9 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 7. Merge of the integration tip into the lane with `--no-ff`. The merged head needs
    `make check` and `make tests` proven on that exact commit; a clean merge does not fire
    the commit hook. Until the landing verb proves that commit by itself (`aihub-tit9c`),
-   run `make lints` and the tests of what the merge changed on the merged head, and have
-   that exact head reviewed; never run `make check` by hand. If the tip moved, the
+   run `make lints` and `make tests` on the merged head, record on the bead that
+   `make check` is not verified on that commit, and have that exact head reviewed; never
+   run `make check` by hand. If the tip moved, the
    runtime proof and the affected tests run again. A conflict resolution is new work: a
    fresh reviewer approves it before the merge.
 8. Fast-forward push, pull request to the integration branch, CI green when it is
@@ -275,7 +277,8 @@ its own shutdown time; charging them to an item budget fails healthy runs.
   this order on 2026-12-25; it replaces the longer sequence of
   `operator-order-2026-11-15-commit-ci-sequence`.
 - When CI is active, pull requests merge only on green CI that verified the
-  attestation of their merge tree; no gate runs on the integration branch after the merge.
+  attestation of their merge tree; after `flext-7a8hs` lands, no gate runs on the
+  integration branch after the merge.
 
 ## Current state and recovery order
 

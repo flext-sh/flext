@@ -68,12 +68,13 @@ a new origin enters only the phase it affects):
    phase or escalate to the operator. A skipped test is not evidence.
 4. Add the regression test and run make lints.
 5. Independent fresh-context review (reports only correctness, request, ADR, or
-   regression findings). The reviewer fixes what it finds and lands the PR; another
-   reviewer with fresh context approves that repair.
+   regression findings). An active author gets one return with the edit ready; otherwise
+   the reviewer fixes it and takes it to the merge. Whoever repaired does not approve the
+   repair: another reviewer with fresh context does, before the save.
 6. Save once per finished phase with ai-hub wip save (the commit hook runs make check and tests once; never
-   run a *-full verb or manual make check before save). Merge the integration tip with
-   --no-ff. On the merged head run make lints and the tests of what the merge changed, and
-   have that exact head reviewed; a fresh reviewer approves any conflict resolution. If
+   run a *-full verb or a manual make check). Merge the integration tip with --no-ff. On
+   the merged head run make lints and make tests, record on the bead that make check is
+   not verified on that commit, and have that exact head reviewed; a fresh reviewer approves any conflict resolution. If
    the tip moved, repeat the proof. Ship and land by merge commit.
 7. Run the same proof on the integration tip, update the row here, the state in the PRD,
    and close the bead with Implemented, Verified, and Not verified.

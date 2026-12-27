@@ -90,6 +90,7 @@ direnv gives the environment. `make help` lists the verbs.
 | `make lints` | fast format, lint and type check between edits                  |
 | `make check` | the only gate: converges locally; hook and CI only verify       |
 | `make tests` | incremental test selection; `TESTS=` names exact tests          |
+| `make gen`   | regenerates managed files and lazy exports; verifies nothing    |
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
@@ -100,8 +101,9 @@ The cycle of one slice is setup on a lane from the integration tip, full impleme
 proof at the real entry point, regression test and `make lints`, independent review, one
 recording per finished phase, merge of the integration tip with `git merge --no-ff`,
 pull request, merge, the same proof on the tip, and the bead closed. If the tip moved,
-the proof and the affected tests run again. The reviewer fixes what it finds and lands
-it; another reviewer with fresh context approves that repair. Only a defect that blocks
+the proof and the affected tests run again. An active author gets one return with the
+edit ready; otherwise the reviewer fixes it and takes it to the merge. Whoever repaired
+does not approve the repair. Only a defect that blocks
 the epic's next step, the tip or the runtime stops the epic. Steps, epic limits, budgets
 and gotchas: [workspace contract](docs/standards/workspace-contract.md#build--test);
 done: [definition](docs/ways-of-working/worker-lane-contract.md#5-definition-of-done).
