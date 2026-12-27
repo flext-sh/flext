@@ -127,8 +127,8 @@ on that commit. A dispatch cannot supply the title or authorize a new head.
    There is no separate tool and no per-project value.
 2. Convergence (generation, repairs and formatting) stays local in `make check`
    (items 2-3); CI and the commit hook still converge nothing. A failed
-   freshness check is remedied by a local `make check` (or `make upg` for locks)
-   and committing the result.
+   freshness check is remedied by `make gen` (or `make upg` for locks) and
+   committing the result.
 3. Consumers receive the gate through the generated Makefile, hook and CI on
    `make setup` or `make upg`; no project is edited by hand.
 4. Rationale: a projection rendered by an older flext-infra (for example
