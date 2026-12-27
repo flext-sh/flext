@@ -173,8 +173,8 @@ decision: native TOML in `FlextConfig`; accepted contract, implementation tracke
    rule above, and it exists because a strict model rejects the ISO text of the same
    value. YAML documents keep the JSON-compatible contract unchanged.
 3. A file inside a subdirectory whose name is a declared field of the class
-   contributes to the section named by its path: `config/DcFinan/layouts/nibo.toml`
-   feeds `DcFinan.layouts.nibo`. The directory carries the exact field name; below it,
+   contributes to the section named by its path: `config/<Domain>/layouts/<name>.toml`
+   feeds `<Domain>.layouts.<name>`. The directory carries the exact field name; below it,
    a hyphen in a path segment reads as an underscore. A subdirectory that names no
    declared field, such as `config/rules/`, is not a configuration source.
 4. A file at the top of `config/` keeps its explicit envelope. `CONFIG_FILENAMES` still

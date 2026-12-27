@@ -32,16 +32,16 @@ explicit connection injection described in the surrounding text.
 Sources: flext-law `:31-50,100-102`, `internal-clean-architecture` `:15-19`, ADR-010
 `:104-105`.
 
-| Layer            | File or folder                                                 | Role                                                          | May import                                                                                   |
-| ---------------- | -------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| External input   | `_settings.py`, `settings` singleton                           | Environment and CLI knobs                                     | stdlib, Pydantic (through the core), upstream base                                           |
-| Business facts   | `_config.py`, `config/*.yaml`, `config` singleton              | Validated rules                                               | Same                                                                                         |
-| Declarations     | `c → t → p → m → u`                                            | Data, types, contracts, models, helpers                       | The lower layer; reverse imports only under `TYPE_CHECKING`                                  |
-| Project base     | `base.py`                                                      | `class Flext<X>ServiceBase(s[...])`, `s = …`, runtime hook    | Declarations                                                                                 |
-| Use cases        | `services/`                                                    | One service per use case                                      | Declarations and `p` ports at runtime; never an adapter, executable, global or other service |
-| Adapters         | A package folder outside `services/` (for example `adapters/`) | Implement ports                                               | Declarations and the owner's third-party libraries (tier-whitelist)                          |
-| Composition root | `api.py`                                                       | **Only** place that builds adapters and port-bearing services | Everything above                                                                             |
-| Transport        | `cli.py`                                                       | Translates input and propagates the first failure             | `api.py` and `flext-cli`                                                                     |
+| Layer            | File or folder                                                 | Role                                                          | May import                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| External input   | `_settings.py`, `settings` singleton                           | Environment and CLI knobs                                     | stdlib, Pydantic (through the core), upstream base                                                                                                         |
+| Business facts   | `_config.py`, `config/*.yaml`, `config` singleton              | Validated rules                                               | Same                                                                                                                                                       |
+| Declarations     | `c → t → p → m → u`                                            | Data, types, contracts, models, helpers                       | The lower layer; reverse imports only under `TYPE_CHECKING`                                                                                                |
+| Project base     | `base.py`                                                      | `class Flext<X>ServiceBase(s[...])`, `s = …`, runtime hook    | Declarations                                                                                                                                               |
+| Use cases        | `services/`                                                    | One service per use case                                      | The imports of [ADR-028 Decision 3](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-3); never another service |
+| Adapters         | A package folder outside `services/` (for example `adapters/`) | Implement ports                                               | Declarations and the owner's third-party libraries (tier-whitelist)                                                                                        |
+| Composition root | `api.py`                                                       | **Only** place that builds adapters and port-bearing services | Everything above                                                                                                                                           |
+| Transport        | `cli.py`                                                       | Translates input and propagates the first failure             | `api.py` and `flext-cli`                                                                                                                                   |
 
 Existence rule (D1 = A, S7): `api.py` exists only when the project composes services;
 `cli.py` only with a console script **and** operations. The kernel has neither, nor
@@ -176,8 +176,9 @@ print(service.execute().unwrap().model_dump(mode="json"))
   `def name(self, request: p.<Ns>.Request) -> p.Result[X]`, with the concrete model
   declared once as `@h.handler(command=m.<Ns>.Request)`; a docstring; not async, not
   generic; no `*args`/`**kwargs`, keyword-only parameters or defaults.
-- **Scope, publication and invocation:** proposed in
-  [ADR-041](../../architecture/adr/041-one-operation-every-transport.md), not integrated.
+- **Scope, publication and invocation:** decided in
+  [ADR-041](../../architecture/adr/041-one-operation-every-transport.md), whose status
+  table names what is integrated.
 - **Discovery:** `u.service_operations(ServiceType)` is **lazy** (called by a transport,
   never at class creation) and returns frozen `m.ServiceOperation` values. It raises
   `TypeError` naming the operation, annotation, module and fix on a wrong shape, a

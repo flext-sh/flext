@@ -2,7 +2,7 @@
 # @flext-owner: flext-infra/config/codegen.yaml + flext-infra/src/flext_infra/templates/project/base/pyproject.toml.j2
 # @flext-adjust: MANAGED=conflict_sections + overwrite_project_keys. CUSTOM=preserve_project_keys and [tool.*] outside conflict_sections. Never edit this projection.
 # @flext-regenerate: make check
-# @flext-rendered-by: flext-infra 0.12.20
+# @flext-rendered-by: flext-infra 0.12.21
 [build-system]
 build-backend = "hatchling.build"
 requires = ["hatchling"]
@@ -250,6 +250,7 @@ project-excludes = [
   "**/.claude/**",
   "**/.codex/**",
   "**/.cursor/**",
+  "**/.dolt/**",
   "**/.gemini/**",
   "**/.git/**",
   "**/.hypothesis/**",
@@ -445,6 +446,7 @@ extend-exclude = [
   "**/.claude/**",
   "**/.codex/**",
   "**/.cursor/**",
+  "**/.dolt/**",
   "**/.gemini/**",
   "**/.git/**",
   "**/.hypothesis/**",
@@ -542,6 +544,8 @@ msg = "Use cli.render_table from flext_cli."
 [tool.ruff.lint.flake8-tidy-imports.banned-api.typer]
 msg = "Use cli.create_app_with_common_params / cli.register_command from flext_cli."
 
+[tool.ruff.lint.flake8-tidy-imports.banned-api."sys.dont_write_bytecode"]
+msg = "Keep bytecode enabled: without it every process recompiles its sources."
 [tool.ruff.lint.isort]
 combine-as-imports = true
 force-single-line = false
@@ -626,7 +630,7 @@ whitelines = 1
 [tool.uv]
 link-mode = "clone"
 override-dependencies = [
-  "rope @ git+https://github.com/marlon-costa-dc/rope.git@8de14ffe4873b407a7ce29be789c03a7d7ff50aa",
+  "rope @ git+https://github.com/marlon-costa-dc/rope.git@dc-use",
   "flext-api",
   "flext-auth",
   "flext-ldif",

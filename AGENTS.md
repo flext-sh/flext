@@ -21,6 +21,8 @@ FLEXT facts every task needs.
 | What a consumer may import               | [consumption law](docs/standards/consumption-law.md)                                                                                     |
 | What to reuse, and what may become FLEXT | [ADR-009 §8–§9](docs/architecture/adr/009-ecosystem-coordination-and-library-evaluation.md#8-extraction-gate-for-any-new-flext--package) |
 | Work on imports, module places or names  | [import-law PRD](docs/prd/infra/import-law-codemod.md) and its [plan](docs/plans/2026-12-25-import-law-codemod.md)                       |
+| Work on any other retired law or codemod | [plan of the retired laws](docs/plans/2026-12-25-retired-law-batches.md), which orders the codemod program                               |
+| Which open requirement to take next      | [program plan](docs/plans/2026-12-25-program-completion.md): it orders the others and has the prompt that starts an agent                |
 | One member's facts                       | that member's `AGENTS.md`                                                                                                                |
 | Work, status and evidence                | the active Bead                                                                                                                          |
 
@@ -34,8 +36,8 @@ Before writing code, stop at the first step that serves the need:
    the `u` that owns the domain.
 4. **Extend the one owner** that lacks it, and rewire its consumers in the same change.
 5. **Extract a new shared capability** to the lowest common ancestor of its consumers
-   ([overview](docs/architecture/overview.md#add-something-where-it-goes)), only through the ADR-009 §8 gate: two real
-   consumers and fewer lines after than before.
+   ([overview](docs/architecture/overview.md#add-something-where-it-goes)), only through
+   the ADR-009 §8 gate: two real consumers and fewer lines after than before.
 
 A refactor that grows the code is redesigned. Name the consumer of every new
 abstraction in the pull request; without one, the abstraction does not land.
@@ -91,13 +93,22 @@ the verbs. On the shared host, run local work through the host runner.
 | `make mod`   | admitted semantic refactoring                                   |
 | `make upg`   | the only writer of locks                                        |
 
-The commit hook and CI run one cycle, once and in this order: `make setup`,
-`make check`, `make tests`.
+The commit hook runs one cycle, once and in this order: `make setup`, `make check`,
+`make tests`.
 
-The cycle of one slice is setup, edit, the host runner's WIP save (which runs
-`make check` once), proof at the real entry point, `make tests`, merge of the
-integration tip with `git merge --no-ff`, and a merged pull request. Order, budgets
-and gotchas:
+The cycle of one slice (operator order 2026-12-26; GSD method within the current flow,
+no plugin or `.planning/`, bead holds state, `ai-hub wip` drives, FLEXT SOP DONE
+defines done; up to 3 active epics in FLEXT, one per owner — a new one opens only when
+one closes, and the rest are merged, closed with proof, or queued without losing scope;
+phase 0 runs once per epic
+with SHA and date recorded on the bead, delta-only on resumption, and a new origin
+enters only the phase it affects) is: full implementation (after setup on a lane from
+the integration tip), proof at the real entry point (up to 3 rounds per gap; then
+redesign or escalate to the operator), regression test and `make lints`, independent
+review (fresh context; reviewer fixes and lands without approving their own fix;
+reports only correctness, request, ADR or regression findings), one WIP save (hook runs
+`make check` and tests), pull request, merge into the integration tip, the same proof
+on the tip, and close the bead. Order, budgets and gotchas:
 [workspace contract](docs/standards/workspace-contract.md#build--test).
 
 ### Production Readiness And Connectivity Tests

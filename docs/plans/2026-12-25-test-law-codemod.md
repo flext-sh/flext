@@ -8,6 +8,7 @@
 
 <!-- TOC START -->
 
+- [Handoff](#handoff)
 - [Goal prompt](#goal-prompt)
 - [Global constraints](#global-constraints)
 - [Evidence](#evidence)
@@ -29,6 +30,7 @@
 - [Task 9: delete what the group replaces](#task-9-delete-what-the-group-replaces)
 - [Task 10: the other batches](#task-10-the-other-batches)
 - [Task 11: consumers outside this organization](#task-11-consumers-outside-this-organization)
+- [Task 12: one access to pytest](#task-12-one-access-to-pytest)
 - [Review focus](#review-focus)
 - [Operator decisions](#operator-decisions)
 
@@ -50,7 +52,79 @@ R-17 to R-20 of the [PRD](../prd/infra/infra-least-code.md#requirements), the
 [retired rule ledger](../prd/infra/retired-rule-ledger.md) and the
 [testing standard](../standards/testing.md).
 
-**State:** documented, not started. This change wrote text only.
+**State:** stopped by the operator on 2026-12-25 at 17:21 (Brasilia). No task is merged.
+The [handoff](#handoff) says where each one stands.
+
+## Handoff
+
+Snapshot of 2026-12-25, 17:23 (Brasilia). The beads, the branches and the checkboxes are
+the live state: read them first, and delete this section when tasks 1 and 12 are merged.
+
+### What is written and not finished
+
+| Work                                                        | Bead          | Where the code is                                                                                                              | Proved                                                                                                                                                                                                                         | Missing                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tm.that` names the expected value                          | `flext-6y2n7` | `flext-tests`, lane `wip/flext-6y2n7`; copy in the branch `transfer/matcher-failure-messages` (`ab9692ba`)                     | `make lints` with zero errors                                                                                                                                                                                                  | The commit hook was still waiting in the host queue. Affected test: `tests/unit/_matchers/test_that_collections.py`. Then the pull request, the review and the merge |
+| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | On the tip of `flext-infra` since 16:58, by [#3600](https://github.com/flext-sh/flext-infra/pull/3600), whose title says "wip" | Read at `0ebaffdf`: the enums and the generated protocols are there, and the three owners without code left `config/infra.yaml`. The seven cases of the vocabulary pass there; 15 others of the file need Mise and did not run | `make gen` that writes nothing, `make lints`, the whole test file and the review. Compare the lane `wip/flext-lksgb` with the tip and carry only what it lacks       |
+
+The jobs already in the host queue were left to finish. They can write in these two
+lanes and open a draft pull request for the first one. Nothing else starts by itself.
+
+### Next steps, in order
+
+1. Merge the tip of `flext-infra` into the lane of task 1. The lane was born before two
+   crossing repairs broke the import of `u`, and
+   [#3606](https://github.com/flext-sh/flext-infra/pull/3606) corrected the tip: at
+   `97762962`, `u` opens in a new process. Repeat that check before any `make upg`.
+2. Finish the two rows above. `ai-hub wip claim` replaces the whole scope of a bead: pass
+   every path each time, or the save is refused.
+3. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
+   [#3598 and #3605](#what-moved-around-this-plan) first.
+4. Task 4, then tasks 5 to 9 in order.
+5. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+   merged. It does not wait for tasks 5 to 9.
+6. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
+
+### What was learned, so that nobody measures it again
+
+- Ruff applies its `pytest` rules only to the native name. The other two names hide 67
+  findings in six members: 47 in `flext-infra`, 8 in `flext-cli`, 6 in `flext-core`, 3 in
+  `flext-tests`, 2 in `flext-quality` and 1 in `flext-api`.
+- The row of task 12 needs no engine change: 264 of 264 uses in `flext-cli`.
+- One guard form for every `assert` creates findings. The [three forms](#task-5-the-assert-row)
+  are the rule, and the prototype that measured them read text: it is not code to reuse.
+- `tm.that(..., truth=True)` fails without text on purpose. `test_validation.py` of
+  `flext-tests` pins it, so that a failure never formats the subject. Do not "repair" it.
+- The two hand-written tables had diverged in both directions: three owners without code,
+  and `census-inline`, which has code and was refused.
+- `t.DocumentInput` accepts an enum or a tuple, not a union: write
+  `t.DocumentInput[Enum] | None`.
+- A pattern `${a}.${b}` matches nothing in a common row, without an error.
+- A cloud session without Mise cannot run `make`. It can edit, run Ruff and Pyrefly from
+  the environment of `flext-infra`, and run a Rope row on a disposable copy. The gates
+  need the host, through `ai-hub`, and its queue can take more than an hour.
+
+### Not checked
+
+- No test of the two changes above ran to its end.
+- `make check` and `make tests` were not run in any consumer: the zero before the
+  batches is still to be proved in each project.
+- The counts of 7,788 and 5 uses are text counts of the tips of the afternoon.
+
+### What moved around this plan
+
+| Pull request or branch of `flext-infra`                                                                                           | Effect here                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [#3598](https://github.com/flext-sh/flext-infra/pull/3598) and [#3605](https://github.com/flext-sh/flext-infra/pull/3605), open   | They move the pytest plugin out of `u` and change `test_runner.py`. Task 12 deletes `nodes` after them, from the new place |
+| [#3496](https://github.com/flext-sh/flext-infra/pull/3496), closed without merge                                                  | It no longer blocks task 3                                                                                                 |
+| [#3525](https://github.com/flext-sh/flext-infra/pull/3525) and [#3568](https://github.com/flext-sh/flext-infra/pull/3568), merged | They changed `_semantic_cutover/`, `batch_apply.py` and the owner routes: read them before tasks 3 and 10                  |
+
+### Operator decisions
+
+All those of [this plan](#operator-decisions) are answered. Do not ask again: `tm` in every
+project; native `import pytest`; no access through `flext-infra`; the Ruff exception leaves
+last. The consumers, their order and their own open decision are in the operator's
+governance catalog.
 
 ## Goal prompt
 
@@ -60,7 +134,7 @@ Copy this block to any agent that has Git access to the repositories.
 GOAL: finish docs/plans/2026-12-25-test-law-codemod.md of github.com/flext-sh/flext,
 branch 0.12.0-dev, from the first unchecked step to the last.
 
-READ FIRST, at the current tip: that plan; AGENTS.md of flext and of flext-infra;
+READ FIRST, at the current tip: that plan, starting with its Handoff; AGENTS.md of flext and of flext-infra;
 ADR-028 Decisions 8, 18 and 21; docs/guides/codemod-rules.md;
 src/flext_infra/config/rules/rope/README.md of flext-infra. The code wins over the plan
 when they differ: correct the plan in the same pull request.
@@ -78,7 +152,9 @@ LOOP, one task per pull request:
 3. Make the smallest change that passes them. Rope only: no new `ast` or `libcst`.
 4. Prove it at the real entry point: the rule on a disposable checkout of the pilot, the
    independent count, the second run without edits, the type checker, the affected tests.
-5. Run `make check`, then `make tests`. A red gate is yours: correct its cause.
+5. Run make lints and the affected tests through make tests, then commit: the hook runs
+   make check once. Never run make check by hand, never run a *-full verb, and put no shell
+   timeout around a verb. A red gate is yours: correct its cause.
 6. Merge the moved tip with --no-ff, open the pull request, and merge it by merge commit
    when its required checks are green. Never push to the integration branch, force-push,
    rebase shared work, skip a hook or suppress a finding.
@@ -86,8 +162,8 @@ LOOP, one task per pull request:
 
 STOP AND ASK only for the entries of "Operator decisions".
 DONE: every box is checked, `make mod` with each group changes nothing in the 31 members
-and in the consumers of task 11, no refused site is left, and every repository has zero
-errors and zero warnings in `make check` and `make tests`.
+and in the consumers of task 11, no refused site is left, and every repository has zero errors and zero warnings in the
+gate of its last commit and in make tests.
 ```
 
 ## Global constraints
@@ -98,7 +174,7 @@ errors and zero warnings in `make check` and `make tests`.
 - A row matches by native identity. Spelling alone never admits an edit or a deletion.
 - Published files are never rolled back; a defect is corrected forward.
 - Lint keys are frozen. Only the entry in [Operator decisions](#operator-decisions) may
-  change, after the operator accepts it.
+  change; the operator authorized it on 2026-12-25.
 - Tests use the real planner over real files. No mock, no fake, no patched engine.
 
 ## Evidence
@@ -112,6 +188,7 @@ is a count that does not use the rule.
 | `assert ${predicate}` to `if not (…): tm.reject()` in `flext-cli/tests`                  | 35 matches, 35 by the independent count, 5 files; second run: 0 edits                     | Task 5      |
 | The four changed test modules, before and after                                          | 91 passed, 91 passed; Pyrefly: 0 errors, 0 errors                                         | Task 5      |
 | Message, walrus, f-string, inner comment, PEP 695 function, `except AssertionError`      | Correct output                                                                            | Task 5      |
+| PEP 696 defaults on a class, a function and an alias; `match`; `except*` (note 1)        | Every `assert` matched, the output compiles, second run: 0 edits                          | Task 5      |
 | `tm` is a local name or a parameter                                                      | Refused: destination is shadowed                                                          | Keep        |
 | A comment after the statement, on the same line                                          | The whole plan stops with `ValueError`                                                    | Task 3      |
 | `x = 1; assert x`, or `if x: assert y` on one line                                       | The whole plan stops; the valid module beside it is not repaired                          | Task 3      |
@@ -122,6 +199,10 @@ is a count that does not use the rule.
 | `${mp}.setattr(${target}, ${value})` with `mp: instance=_pytest.monkeypatch.MonkeyPatch` | Finds both annotated fixtures, ignores a same-named method, misses an unannotated fixture | Task 7      |
 | `${matcher}(${subject}, none=False)` with an empty goal                                  | Matches by identity, then stops: the test body would be empty                             | Task 6      |
 | Overlay owners `semantic:test-*` and `callback:namespace-relocations`                    | The enum rejects both phases; the callback map has no such entry                          | Task 1      |
+
+Note 1: measured on the Rope restructure alone, version 1.15.2+dc.13 at `94d01ea98`, on
+one short source per form. It does not prove the row, whose planner adds the import and
+the binding, so task 5 repeats these forms.
 
 Sites in the authored tests of the 31 members at the tips of 13:46, read by syntax only,
 so they size the work and do not authorize an edit: 36 `assert` (32 in `flext-cli`), 11
@@ -135,15 +216,16 @@ and 16 tests of `flext-tests` because they test the matcher itself.
 
 ## Do not generalize here
 
-| Tempting rule                                         | Why it is wrong                                                                             | Correct domain                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `tm.that(x, eq=x)` is always a tautology              | It is the behavior under test in `flext-tests`, and it can test an authored `__eq__`        | No automatic verdict                                             |
-| Every use of `monkeypatch` is a double                | `setenv`, `delenv` and `chdir` are the sandbox the law requires                             | `setattr`, `delattr`, `setitem`, `delitem`                       |
-| `c.X` compared with a literal freezes configuration   | A local variable called `settings` or `config` is not the facade                            | The native identity of the facade, or no match                   |
-| Convert `==` and `in` to `tm.that(a, eq=b)`           | `in` reverses the order of evaluation, and `isinstance` loses the type narrowing            | One guard form for every predicate                               |
-| `f() is f()` is a self comparison                     | Two calls are two observations                                                              | Not a match                                                      |
-| Attributes that end in `_calls` are recorders         | It is spelling: the name proves nothing about the object                                    | Resolved by hand                                                 |
-| A test without a visible matcher proves nothing       | It can prove that a call does not raise, or observe through a helper                        | Resolved by hand                                                 |
+| Tempting rule                                       | Why it is wrong                                                                                  | Correct domain                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `tm.that(x, eq=x)` is always a tautology            | It is the behavior under test in `flext-tests`, and it can test an authored `__eq__`             | No automatic verdict                           |
+| Every use of `monkeypatch` is a double              | `setenv`, `delenv` and `chdir` are the sandbox the law requires                                  | `setattr`, `delattr`, `setitem`, `delitem`     |
+| `c.X` compared with a literal freezes configuration | A local variable called `settings` or `config` is not the facade                                 | The native identity of the facade, or no match |
+| Write every predicate as `if not (…): tm.reject()`  | In a governance consumer it added 355 Ruff findings for 574 asserts, and the failure has no text | [The three forms](#task-5-the-assert-row)      |
+| Convert `in` to `tm.that(b, has=a)`                 | It reverses the order of evaluation, and `(1, 2) in [(1, 2)]` fails                              | The whole predicate with `truth=True`          |
+| `f() is f()` is a self comparison                   | Two calls are two observations                                                                   | Not a match                                    |
+| Attributes that end in `_calls` are recorders       | It is spelling: the name proves nothing about the object                                         | Resolved by hand                               |
+| A test without a visible matcher proves nothing     | It can prove that a call does not raise, or observe through a helper                             | Resolved by hand                               |
 
 ## Shortest path
 
@@ -160,15 +242,8 @@ Each step uses a tool that exists. Nothing here needs a new script or service.
 5. Merge by task. A small merged pull request costs less than a long branch, because many
    sessions change `flext-infra` on the same day.
 
-On 2026-12-25 these branches of `flext-infra` were open on files this plan also changes.
-Read their state again before you start:
-
-| Branch or pull request                                                       | Shared file                             | Effect on this plan                                       |
-| ---------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------- |
-| [#3496](https://github.com/flext-sh/flext-infra/pull/3496)                   | `_semantic_cutover/`, codemod tests     | Task 3 starts after it is merged or closed                |
-| `claude/unread-source-captures`                                              | `_semantic_cutover/`, `batch_apply.py`  | Task 3 merges with it                                     |
-| [#3568](https://github.com/flext-sh/flext-infra/pull/3568)                   | The import law and `workspace/`         | The batch Facades reads its rule about owner routes first |
-| `wip/bootstrap-on-rope`                                                      | `_protocol_models/`                     | It removes plain `ast`; the batch Engine counts after it  |
+The [handoff](#what-moved-around-this-plan) lists the pull requests on the same files. Read
+their state again before you start.
 
 ## Reuse, correct and move
 
@@ -189,11 +264,15 @@ What the plan changes in code that exists, instead of adding code beside it.
 A rule runs only over a repository that is already clean, so that every new finding is its
 own.
 
-1. Before: `make check` and `make tests` exit with zero errors, zero warnings, and no
-   unexpected skip. Record revision, commands and counts. If the repository is not clean,
-   correct it first, in its own pull request.
+1. Before: the tip has zero errors, zero warnings and no unexpected skip. The proof is the
+   receipt of its gate, from the commit hook or from CI, then `make lints` and `make tests`
+   on the untouched tip. Record revision, commands and counts. If the repository is not
+   clean or has no receipt, correct it first, in its own pull request, whose commit runs
+   the gate.
 2. Run the group, then the second run without edits.
-3. After: the same two commands, with the same zeros. The number of collected tests changes
+3. After: the same proof, with the same zeros. The commit hook runs `make check` once;
+   nobody runs it by hand
+   ([validation cycle](../standards/workspace-contract.md#build--test)). The number of collected tests changes
    only by the tests the report lists as retired.
 4. A finding that appears is a defect of the rule: correct it at its owner and run again
    from a clean tree. Never add a suppression, a threshold, a skip or a hand edit of the
@@ -211,7 +290,7 @@ table only says what to look at here.
 | KISS and YAGNI            | Which step of the ladder was enough, and who consumes each new field today?                                 | [ADR-042](../architecture/adr/042-least-code-owner-ladder.md)                                                                                      |
 | SOLID, CA and DI          | Does the planner receive the workspace as a port, and does no service hold a rule or a declaration?         | [ADR-028 Decisions 3 and 16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)                         |
 | Pydantic 2                | Is the row validated once, when it loads, by its model, with no parser written by hand?                     | [Using Pydantic](../guides/using-pydantic.md)                                                                                                      |
-| Python 3.13 and PEPs      | Do the fixtures cover PEP 695 and PEP 701 syntax, and is every parameter typed?                             | [Testing standard](../standards/testing.md#pep-contracts-and-generated-signatures)                                                                 |
+| Python 3.13 and PEPs      | Do the fixtures cover PEP 695, PEP 696 and PEP 701 syntax, and is every parameter typed?                    | [Testing standard](../standards/testing.md#pep-contracts-and-generated-signatures)                                                                 |
 | pytest                    | Do the tests use real files, the public route, one behavior each, and stable ids?                           | [Testing standard](../standards/testing.md#behavior-contract-and-case-design)                                                                      |
 
 ## Derive the laws from the retired catalog
@@ -238,21 +317,22 @@ For each batch:
    treats in another way is a decision: write the reason beside it.
 4. Name the domain. State one project or tier where the same form is lawful, and the fact
    that separates it. Spelling, such as a file name or a suffix, is not that fact.
-5. Update the state of each id in the [ledger](../prd/infra/retired-rule-ledger.md#lost). No id
-   leaves the ledger without a test that holds its form.
+5. Update the state of each id in the
+   [ledger](../prd/infra/retired-rule-ledger.md#lost). No id leaves the ledger without a
+   test that holds its form.
 
-| Batch        | Lost ids | Uses in the members | Try first                                                        | Limit of the domain                                                                      |
-| ------------ | -------: | ------------------: | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Tests        |       44 |                 339 | Tasks 1 to 9 of this plan                                        | The tests of the matchers, and projects that do not depend on `flext-tests`              |
-| Engine       |        6 |                 148 | `banned-api` for `ast` and `libcst`                              | Only `flext-infra`; slices 6 to 8 of the PRD empty it first                              |
-| Descriptions |        6 |                 545 | One row for the field call                                       | Models of external payloads with a description from their schema                         |
-| Constants    |       10 |                 444 | The phase `constant-consumers`                                   | A value with the same digits and another meaning is not the same constant                |
-| Errors       |       19 |                  79 | `result-failure-rebind` with variants                            | Boundaries that translate a native error on purpose                                      |
-| Pydantic     |       32 |                 470 | The `pydantic-*` rows that exist, without their closed scope     | Settings, external contracts that accept extra fields, and the foundation itself         |
-| Runtime      |       15 |                 141 | `banned-api`                                                     | The one owner of each capability                                                         |
-| Modules      |       10 |               4,357 | The phase `class-nesting`                                        | Generated modules, and source text that is the input of an engine                        |
-| Annotations  |       28 |               2,288 | Pyrefly, then the annotation-member planner                      | Constructors, validators and schema metadata keep the model                              |
-| Facades      |       27 |              16,035 | The generator and `facade-components`                            | External consumers with their own facade root                                            |
+| Batch        | Lost ids | Uses in the members | Try first                                                    | Limit of the domain                                                              |
+| ------------ | -------: | ------------------: | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Tests        |       44 |                 339 | Tasks 1 to 9 of this plan                                    | The tests of the matchers, and projects that do not depend on `flext-tests`      |
+| Engine       |        6 |                 148 | A refuse row for `ast`                                       | Only `flext-infra`, except one law; slice 8 of the PRD empties it first          |
+| Descriptions |        6 |                 545 | One row for the field call                                   | Models of external payloads with a description from their schema                 |
+| Constants    |       10 |                 444 | The phase `constant-consumers`                               | A value with the same digits and another meaning is not the same constant        |
+| Errors       |       19 |                  79 | `result-failure-rebind` with variants                        | Boundaries that translate a native error on purpose                              |
+| Pydantic     |       32 |                 470 | The `pydantic-*` rows that exist, without their closed scope | Settings, external contracts that accept extra fields, and the foundation itself |
+| Runtime      |       13 |                 141 | `banned-api`                                                 | The one owner of each capability                                                 |
+| Modules      |       10 |               4,357 | The phase `class-nesting`                                    | Generated modules, and source text that is the input of an engine                |
+| Annotations  |       27 |               2,288 | Pyrefly, then the annotation-member planner                  | Constructors, validators and schema metadata keep the model                      |
+| Facades      |       27 |              16,035 | The generator and `facade-components`                        | External consumers with their own facade root                                    |
 
 The batch of each id is a column of the ledger. The uses are the counts of the ledger, an
 upper bound of the work.
@@ -262,17 +342,23 @@ upper bound of the work.
 Rows go to `src/flext_infra/config/rules/rope/contracts.yaml` of `flext-infra`, all with
 `group: tests` and `scope.files: ["tests/**/*.py", "**/tests/**/*.py", "**/conftest.py"]`.
 
-| Id                        | Matches                                                                                                                      | Verdict                                                                        | Replaces in the ledger                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| `test-assert-to-matcher`  | `assert ${predicate}`; variant `assert ${predicate}, ${message}`                                                             | Repair: `if not (${predicate}):` then `tm.reject()` or `tm.reject(${message})` | `ban-test-assert` and the `rewire-test-assert-*` ids          |
-| `test-declaration-exists` | `${matcher}(${subject}, none=False)`, `matcher: name=flext_tests.tm.that`, `subject` resolved to a class, function or module | Retire                                                                         | part of `ban-test-implementation-shape`                       |
-| `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                                         | part of `ban-test-tautology`                                  |
-| `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                                         | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
+| Id                        | Matches                                                                                                                      | Verdict                                                | Replaces in the ledger                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------- |
+| `test-assert-to-matcher`  | `assert ${predicate}`; variant `assert ${predicate}, ${message}`                                                             | Repair in one of [three forms](#task-5-the-assert-row) | `ban-test-assert` and the `rewire-test-assert-*` ids          |
+| `test-declaration-exists` | `${matcher}(${subject}, none=False)`, `matcher: name=flext_tests.tm.that`, `subject` resolved to a class, function or module | Retire                                                 | part of `ban-test-implementation-shape`                       |
+| `test-assert-constant`    | `assert True`; variants for the other constant truths the ledger lists                                                       | Retire                                                 | part of `ban-test-tautology`                                  |
+| `test-patched-attribute`  | `${mp}.setattr(...)`, `delattr`, `setitem`, `delitem`, `mp: instance=_pytest.monkeypatch.MonkeyPatch`                        | Refuse                                                 | `ban-test-doubles`, with `unittest.mock` left to `banned-api` |
 
-`pytest` names stay with `ban-noncanonical-import`, which already judges them. A law of
+`import pytest` is the form in tests; [task 12](#task-12-one-access-to-pytest) converts the
+others to it. A law of
 the ledger that is not in this table keeps its state there. Task 9 updates the ledger.
 
 ## Task 1: an owner without code fails when it loads
+
+**On the tip, not proved:** [#3600](https://github.com/flext-sh/flext-infra/pull/3600), bead
+`flext-lksgb`, see the [handoff](#handoff). The fields of the model use
+the enums, so Pydantic refuses an unknown name and the tables leave. The cases went into
+`tests/unit/codemod/test_rename_campaign_mod.py`, beside the ones that load the same file.
 
 **Files:** modify `src/flext_infra/_models/_config/refactor_campaigns.py`,
 `src/flext_infra/services/mod.py`, `config/infra.yaml` of `flext-infra`; test
@@ -290,7 +376,7 @@ The semantic ids derive from `c.Infra.SemanticCutoverPhase`: `semantic:<value>`,
   `infra.yaml` constructs its phase or its callback.
 - [ ] Run both and see them fail: the first accepts the ids, the second names three owners.
 - [ ] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
-- [ ] Run `make check`, `make tests`, commit, merge.
+- [ ] Run `make lints` and `make tests`, commit, merge.
 
 The laws of the three deleted ids do not leave: ADR-028 Enforcement keeps them, and
 tasks 4 to 7 restore the assert law. `ban-noncanonical-import` judges the test imports.
@@ -309,7 +395,7 @@ module of the Rope fork when the check needs a project; test
   `annotation_member_source`, whose own planner reads `${receiver}.${member}`, still load.
 - [ ] Test `test_packaged_and_overlay_catalogs_load`: no existing row is refused. A row
   that is refused never worked: correct it here, and record the sites it missed.
-- [ ] Implement, `make check`, `make tests`, commit, merge.
+- [ ] Implement, `make lints`, `make tests`, commit, merge.
 
 Rows of this shape are in the catalogs today: `core-rewire-protocol-root-holder` in the
 packaged one, and one in the overlay of a consumer. On 2026-12-25 the shape matched nothing
@@ -337,7 +423,7 @@ No new report type: the `codemod` gate already speaks `Issue`.
 - [ ] Run them and see the `ValueError` of `_require_contract_evaluation`.
 - [ ] Replace the raise of a site by its refusal. A defect of the catalog still raises.
 - [ ] Run the existing `test_rope_contract*.py` without changing an expected refusal
-  into an edit. `make check`, `make tests`, commit, merge.
+  into an edit. `make lints`, `make tests`, commit, merge.
 
 ## Task 4: one group, one call
 
@@ -356,7 +442,7 @@ optional when `files` is given, so that a row can name the test trees of every p
 - [ ] Test `test_scope_by_files_reaches_only_tests`: the same statement in `src/` keeps
   its bytes. Test `test_empty_scope_is_refused`: a scope without `targets` and `files`
   raises.
-- [ ] Implement, `make check`, `make tests`, commit, merge.
+- [ ] Implement, `make lints`, `make tests`, commit, merge.
 
 ## Task 5: the assert row
 
@@ -368,8 +454,28 @@ sources in `tests/fixtures/test-laws/`.
 is added only to a module that pytest collects or that already imports `tests`; any
 other module is refused.
 
+**The three forms.** The [guide](../guides/using-flext-tests.md#workspace-assertion-standard)
+owns them. The row picks the first that applies:
+
+1. A condition that narrows a type or short-circuits (`is None`, `isinstance`, a bare name
+   or attribute, `and`, `or`, a conditional expression), or a message that is not a string
+   literal: one negated branch that calls `tm.reject()`. Write the negation in its direct
+   form, `if x is None:` and not `if not (x is not None):`, or Ruff reports it.
+2. One `==` or `!=`: `tm.that(a, eq=b)` or `ne=b`. It keeps the order of evaluation and
+   names both operands in the failure. Sixteen pairs, among them NaN, tuple with list,
+   model with dict and an authored `__eq__`, gave the same verdict as the native operator.
+3. Every other condition, whole: `tm.that(condition, truth=True)`.
+
+Measured on 2026-12-25 in a governance consumer, 574 asserts of one line, with its own Ruff
+policy: form 1 for all of them adds 355 findings, 20 of them of complexity; form 3 for all
+adds none and loses the narrowing; the three forms, chosen by a prototype that reads text,
+add 10. The row must add none.
+
+- [ ] Test `test_the_repair_adds_no_lint_finding`: the project's Ruff policy reports the
+  same findings before and after the group, on one source per form.
 - [ ] Test each row of [Evidence](#evidence) that task 5 names, on real sources: message,
-  walrus, f-string, inner comment, multiline, PEP 695, `except AssertionError`.
+  walrus, f-string, inner comment, multiline, PEP 695, PEP 696 defaults, `match`,
+  `except*`, `except AssertionError`.
 - [ ] Test `test_message_stays_lazy`: a message with an effect runs only when it fails.
 - [ ] Test `test_narrowing_survives`: after `assert isinstance(x, str)`, the next line uses
   a `str` method and Pyrefly reports nothing.
@@ -377,7 +483,7 @@ other module is refused.
 - [ ] Test `test_second_run_changes_nothing`.
 - [ ] Add the row to the overlay catalog of `flext-cli`, run the group, and record: matches
   plus refusals equal the independent count; the changed tests pass; Pyrefly adds no error.
-- [ ] Move the row to the packaged catalog, `make check`, `make tests`, commit, merge.
+- [ ] Move the row to the packaged catalog, `make lints`, `make tests`, commit, merge.
 
 ## Task 6: retire a test with proof
 
@@ -405,12 +511,13 @@ value.
 - [ ] Test `test_module_without_tests_leaves`, and keep it when it declares anything else.
 - [ ] Prove that `production-usage` gives the same plan as before the move, and that the
   moved code no longer imports `ast`.
-- [ ] `make check`, `make tests`, commit, merge.
+- [ ] `make lints`, `make tests`, commit, merge.
 
 ## Task 7: the rows that refuse
 
-**Files:** `contracts.yaml` (row `test-patched-attribute`), `_models/codemod.py`: `verdict:
-refuse` on a row, exclusive with `goal`; test `tests/unit/codemod/test_test_law_rows.py`.
+**Files:** `contracts.yaml` (row `test-patched-attribute`), `_models/codemod.py`: `goal`
+becomes optional, and a row without it refuses its sites. No second key is added, and an
+empty `goal` still deletes the statement; test `tests/unit/codemod/test_test_law_rows.py`.
 
 - [ ] Test `test_annotated_monkeypatch_mutation_is_named`, for the four methods and an alias
   of the parameter.
@@ -419,7 +526,7 @@ refuse` on a row, exclusive with `goal`; test `tests/unit/codemod/test_test_law_
 - [ ] Prove that Ruff `unannotated-parameter` is active for `tests/` in the generated policy
   of the pilot. It closes the case that Rope cannot see; without it this row has a silent
   miss and does not land.
-- [ ] `make check`, `make tests`, commit, merge.
+- [ ] `make lints`, `make tests`, commit, merge.
 
 ## Task 8: pilot, fleet, and the refused sites
 
@@ -441,25 +548,24 @@ refuse` on a row, exclusive with `goal`; test `tests/unit/codemod/test_test_law_
 
 - [ ] Delete the overlay rows of `flext-infra/config/rules/rope/contracts.yaml` whose census
   is zero and that forbid no form (`infra-tests-*`, `infra-cli-*`), each with its test.
-- [ ] Give each ledger id of [The rows](#the-rows) its new state and its test. An id that a
-  row holds only in part stays "held in part", with the missing form named.
+- [ ] Give each ledger id of [The rows](#the-rows) its new state and its test. An id
+  that a row holds only in part stays "held in part", with the missing form named.
+- [ ] Close the missing forms of the test ids that another tool holds in part:
+  `ban-loose-test-function`, `ban-pytest-hook-outside-conftest`, `ban-test-doubles`,
+  `ban-test-private-access`, `ban-test-tautology` and
+  `tests-fixture-method-missing-staticmethod`. Carry the old examples that still pass.
 - [ ] Replace "Decided, not built" and "Not active" in the guide and in ADR-028 Enforcement.
 - [ ] Record the lines removed and added in `src`. More added than removed sends the change
   back to the first step of the ladder.
 
 ## Task 10: the other batches
 
-One batch per group, in the order of the table in
-[Derive the laws](#derive-the-laws-from-the-retired-catalog): small and mechanical first,
-the facades last. Each batch repeats tasks 5 to 9 with its own rows.
+The [plan of the retired laws](2026-12-25-retired-law-batches.md) owns the other nine
+batches: 61 laws with their old ids, tool, result and near miss, the native options and
+the reduction that come first, and the order of the whole program. Each batch repeats
+tasks 5 to 9 with its own rows, and updates the progress table of that plan.
 
-- [ ] Engine, Descriptions and Constants.
-- [ ] Errors, Pydantic and Runtime.
-- [ ] Modules and Annotations.
-- [ ] Facades, after the generated facades reach the target of
-  [ADR-018](../architecture/adr/018-generator-declarations.md).
-- [ ] The 47 ids "held in part": close the forms that still pass, at the tool that holds
-  the rest.
+- [ ] Every batch of that plan is merged.
 
 ## Task 11: consumers outside this organization
 
@@ -476,6 +582,47 @@ operator's governance catalog, in its PRD
   prove zero again, and merge by the consumer's own delivery rules.
 - [ ] Bring each case that the rule treated wrongly back as a fixture in `flext-infra`.
 
+## Task 12: one access to pytest
+
+Tests use `import pytest`. `FlextInfraTestRunner.nodes` and `c.Tests.MARK` leave them. The
+reason is a silent miss: Ruff reports the `pytest` rules only for the native name.
+
+**Evidence, 2026-12-25.** The same wrong test gives five findings with `pytest` and none
+through either of the other names. In the 31 members the tests use the first name 7,788
+times and the second 5; with the native name 67 findings appear in six members, 47 of
+them in `flext-infra`. On a disposable copy of `flext-cli`, one common row of the
+catalog, with no change to the engine, matched 264 uses, the number of the independent
+count, removed the import that was left without use, and changed nothing in the second
+run. The declared Ruff fixes then sorted the imports, and eight findings that the old
+name had hidden were left.
+
+```yaml
+- id: test-runner-nodes-to-pytest
+  group: tests
+  pattern: '${runner}.nodes'
+  goal: 'pytest'
+  arguments:
+    runner: name=flext_infra.test_runner.FlextInfraTestRunner
+  imports:
+    pytest: import pytest
+```
+
+**Before it starts:** step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+merged. Until then `ban-noncanonical-import` reports `import pytest`, and the conversion
+would add warnings.
+
+- [ ] Add the row and its twin for `c.Tests.MARK`, with a shadowed `pytest` as a refused
+  case.
+- [ ] Run it member by member, `flext-infra` last. Correct the findings that appear in the
+  same pull request, at the test: a `match=`, one statement in the block, a raw pattern.
+- [ ] Change the template `tests/test_api.py.j2` of `flext-infra` in the same release.
+- [ ] Let the pytest plugin modules of `flext-infra` import `pytest`, which
+  [ADR-028](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)
+  admits for them, and delete `FlextInfraTestRunner.nodes`.
+- [ ] Keep the annotation types in one owner: `t.Tests` of `flext-tests` repeats
+  `t.Infra.TestRunner`, and both say that they are the only one.
+- [ ] Delete `c.Tests.MARK` when its last use leaves.
+
 ## Review focus
 
 Most likely to hurt a user of the codemod, each with the task that tests it:
@@ -489,14 +636,19 @@ Most likely to hurt a user of the codemod, each with the task that tests it:
 ## Operator decisions
 
 1. **The Ruff exception for `assert` in tests**, decision 5 of the
-   [PRD](../prd/infra/infra-least-code.md#open-decisions). If accepted, Ruff detects the form
-   in every project and task 5 is only its repair. It lands after task 8, not before. If
-   refused, the row detects and repairs, and nothing else changes.
+   [PRD](../prd/infra/infra-least-code.md#open-decisions). **Authorized on 2026-12-25:**
+   the row leaves after task 8, when no plain `assert` is left in the tests, and not
+   before. The `B101` skip of the security gate leaves in the same change. Ruff then
+   detects the form in every project and task 5 is only its repair.
 2. **Names of `pytest` in tests.** The guides promised `u.Tests.param` and `u.Tests.raises`,
    which no package publishes; the tests use `FlextInfraTestRunner.nodes` in 1,546 places,
    and a consumer already has a row that converts to it.
-   Either `flext-tests` publishes the two names and a row moves the uses, or the current
-   form is the canonical one. This plan assumes the current form and moves nothing.
+   **Answered on 2026-12-25:** tests import `pytest` directly, and the access through
+   `flext-infra` leaves. `flext-tests` publishes neither name: with the native import nobody
+   needs them, and a second name hides the Ruff rules.
+   [Task 12](#task-12-one-access-to-pytest) converts the uses.
 3. **Which test laws bind a consumer.** ADR-028 covers the FLEXT projects. A consumer can
-   have an accepted law that says the opposite, for example that its tests use native
-   `pytest`. The operator decides per consumer before task 11.
+   have an accepted law that says the opposite, for example on how a
+   test asserts. The operator decides per consumer before task 11. Native `pytest` is no
+   longer such a case: FLEXT admits it. **Answered on 2026-12-25 for how a test asserts:**
+   `tm`, in every project that depends on `flext-tests`.

@@ -6,7 +6,7 @@
 > correção e formatação são também fases do `make check`; o texto abaixo
 > registra a decisão como foi tomada.
 
-<!-- Revision 2026-12-25.1; supersedes 2026-12-23.3; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.2; supersedes 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -98,7 +98,8 @@ outside the facades across 12 repositories.
     helpers of the same package may depend on one another only when their native
     ownership and acyclic proposed graph are proven under [ADR-005 §2](005-config-settings-constants-templates-schemas-ssot.md#2-facade-and-layer-direction-is-strict);
     none imports its own `c/t/p/m/u` family. Every other module imports only the
-    Python standard library and FLEXT packages.
+    Python standard library and FLEXT packages; a module in `services/` imports the
+    narrower set of [Decision 3](#decision-3).
 
 ### Decision 2
 
@@ -118,6 +119,18 @@ outside the facades across 12 repositories.
     - no `Protocol` classes (→ `p`);
     - no models, `dict`/`TypedDict` payload contracts or settings (→ `m`);
     - no reusable helper functions or nested helpers (→ `u`).
+  2. **A module in `services/` holds orchestration only.** It imports only `config`,
+    `settings`, the letters (`c`, `t`, `p`, `m`, `u`, `r`, `e`, `h`, `x`, `s`),
+    `adapters`, its own package's `base.py`, its own private parts and the `api` of
+    other FLEXT libraries. It never imports another service; `x.py` with `_x/` is one
+    service. From the standard library it imports only `typing`, `collections.abc` and
+    `types`; any other module of it enters only in an import used just for types. The
+    constants, types, protocols, models and helper logic found in `services/` move to
+    their owner letter, `config` or `settings`. In flext-infra, only the orchestration
+    of `codegen/` and `codemod/` moves to `services/`; their logic goes to the letters.
+    The rule warns in every project until the conversion ends, and then it is an error
+    in all of them at once. It has no pending list and no per-project switch
+    ([Decision 21](#decision-21), item 2).
 
 ### Decision 4
 
@@ -408,6 +421,12 @@ stale embedded code is incomplete, never a follow-up item.
     whose generated lazy `__init__` publishes its direct declaring module: the
     declared facade surface at the package root, or the owning family package
     (`_models`, `_utilities`, …) for family declarations and composition.
+    Operator decision 2026-12-25 (`flext-4rjo3.1`): the owning family package and every
+    other package below the root are routes only for the project that owns them. A
+    reader of another project enters through the root alone; when only a subpackage
+    publishes the name, that subpackage is diagnosis, and the owner publishes the name
+    in one of the forms of
+    [P-02](../../prd/platform/root-publication.md#requirements).
     Descendant exports are not automatically lifted into ancestor initializers.
     A child's `__all__` describes that child's surface; it does not authorize an
     ancestor to publish every internal subclass. Preserve declared facade letters
@@ -1479,9 +1498,21 @@ repair that breaks code is a grave defect. The retired ast-grep catalog is read 
 Git history to derive fewer and more general rules, and the corrections also reach every
 project that uses FLEXT, which pulls them with its own verbs
 ([ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md)). The
-[import-law PRD](../../prd/infra/import-law-codemod.md) states the requirements, the
-near misses of each law and the conflicts that wait for the operator; the admitted forms
-of the accepted ADRs stay until an order names them.
+[import-law PRD](../../prd/infra/import-law-codemod.md) states the requirements and the
+near misses of each law; the admitted forms of the accepted ADRs stay until an order names
+them.
+
+*Answers of 2026-12-25.* The operator answered the three conflicts of that order:
+
+- Generated subfacades: "sim, elas tem que importar, mas pelo init e nunca pelo modulo".
+  The import inside a method of a generated subfacade stays, and it names the lazy package,
+  never the module.
+- Folders outside the closed list of places, such as `codegen/` and `gates/`: they are
+  moved into the list, by the codemod.
+- `pytest` imported directly in tests: admitted. `src` keeps the limit of
+  [Decision 10](#decision-10). The operator also ordered that access through
+  `FlextInfraTestRunner` leaves ("o acesso da infra tem que ser exterminado"), so the
+  native import is the one form in tests: no facade publishes a second one.
 
 *State on 2026-12-25.* `ban-noncanonical-import` judges the import form and only warns
 until every project is converted. It is not yet item 4: it walks the syntax tree beside
@@ -1556,7 +1587,8 @@ architecture link.
   modules its `pytest11` entry points register, flext-tests `_fixtures/*` included)
   are layer-0 for that plugin's foundation libraries (pytest, hypothesis); the catalog
   derives them from the entry points, and nothing else is allowed there.
-- **Allowed roots outside the facades:** stdlib (derived from `sys.stdlib_module_names`),
+- **Allowed roots outside the facades** (`services/` is narrower,
+  [Decision 3](#decision-3)): stdlib (derived from `sys.stdlib_module_names`),
   `__future__`, the module's own package root, and FLEXT-family roots (derived from
   installed distribution metadata). No library list exists anywhere. The one declared
   exception is the stdlib backports in tooling `lazy-init.stdlib-backports`
@@ -1687,7 +1719,9 @@ flext-core or flext-tests. The ids name the deleted rules. Restoration belongs t
 ledger above.
 
 - Expectations written with a plain `assert` instead of `tm`: `ban-test-assert`. Ruff's
-  `assert` (`S101`) exception in `tests/` does not lift this law. The contract planner
+  `assert` (`S101`) exception in `tests/` does not lift this law, and the operator
+  authorized its removal on 2026-12-25, when no plain `assert` is left
+  ([PRD, decision 5](../../prd/infra/infra-least-code.md#open-decisions)). The contract planner
   already lowers the statement; no row asks it to (measured 2026-12-25,
   [plan](../../plans/2026-12-25-test-law-codemod.md#evidence)).
 - Test doubles: `ban-test-doubles`, `ban-test-fakes`, `ban-test-double-infix-name`,
