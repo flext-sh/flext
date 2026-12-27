@@ -9,8 +9,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Annotated
 
-from flext import FlextRootModels
 from flext_tests import FlextTestsModels
+from tests import FlextRootModels
 
 
 class TestsFlextRootModels(FlextRootModels, FlextTestsModels):

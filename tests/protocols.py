@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
-from flext import FlextRootProtocols
 from flext_tests import FlextTestsProtocols
+from tests import FlextRootProtocols
 
 if TYPE_CHECKING:
     from importlib.machinery import ModuleSpec

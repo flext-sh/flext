@@ -9,9 +9,8 @@ from __future__ import annotations
 from json import dumps
 from pathlib import Path
 
-import flext_infra
-from tests import c, t, tm
-from tests.infra import TestsFlextRootModels
+from flext_infra import FlextInfraTestRunner
+from tests import TestsFlextRootModels, c, t, tm
 
 
 class TestsFlextRootInfraModels:
@@ -52,9 +51,7 @@ class TestsFlextRootInfraModels:
                     schema["properties"][name]["description"],
                     eq=model.model_fields[name].description,
                 )
-                with flext_infra.FlextInfraTestRunner.nodes.raises(
-                    c.ValidationError
-                ) as captured:
+                with FlextInfraTestRunner.nodes.raises(c.ValidationError) as captured:
                     model.model_validate_json(value.model_dump_json(exclude={name}))
                 tm.that(
                     any(
@@ -68,9 +65,9 @@ class TestsFlextRootInfraModels:
             for invalid_path in invalid_paths:
                 payload = value.model_dump(mode="json")
                 payload["anchor_file"] = invalid_path
-                with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
+                with FlextInfraTestRunner.nodes.raises(c.ValidationError):
                     model.model_validate_json(dumps(payload))
-            with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
+            with FlextInfraTestRunner.nodes.raises(c.ValidationError):
                 model.model_validate_json("{")
 
 
