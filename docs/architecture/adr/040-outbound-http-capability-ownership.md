@@ -115,18 +115,10 @@ home of the credential port of the WMS account. The precedent is `flext-tap-ldap
 The two OIC token requests are not identical. The library sends `scope` with the Basic
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
-requires `scope` and defines no `audience`, so the form of the library stays.
-
-Amended on 2026-12-25: the published reference decides the request, because no real
-instance is available. The library itself disagreed with it in the address, in the scope
-and in the instance name. The
+requires `scope` and defines no `audience`, so the form of the library stays. One request
+against a real identity service confirms it before the tap loses its own. The
 [contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
-records each point. The merge does not wait for a real instance. The exit of slice 5
-does: one run against it, which confirms the table.
-
-A read of a collection has three outcomes: a page, the end, or a failure. An answer
-outside 2xx, a page without its declared field and a read that cannot advance are
-failures. None of them is an empty collection.
+records what the published reference says.
 
 ## Options and why the others fail
 

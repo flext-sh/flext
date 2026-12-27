@@ -1,9 +1,9 @@
 # Outbound HTTP requirements
 
-- **Status:** Approved; R-14 is withdrawn
+- **Status:** R-01 to R-13 approved; R-14 withdrawn; R-15 proposed
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09, R-11 to R-13 and R-15; R-10 waits for a consumer.
+- **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer.
   The operator suspended the delivery on 2026-12-27
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
@@ -109,7 +109,7 @@ to a call.
 | R-12 | Must     | A package reuses the service of the layer below, not a copy                                                | the OIC and WMS lineages                                                        |
 | R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
 | R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
-| R-15 | Must     | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
+| R-15 | Proposed | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
 
 State at the tip on 2026-12-27: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and
 R-13, and `flext-auth` implements R-03. R-12 is delivered in `flext-oracle-wms` and
@@ -233,7 +233,7 @@ Read on 2026-12-24. Each line says what to prepare for, not what to adopt now.
 
 | Item                                                                                                                                 | Response                                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: the library's stays; the published reference decides until a real instance answers     |
+| The library and the tap ask OIC for a token in two different ways                                                                    | The issuer documents `scope` and no `audience`: keep the library's, after one real request                                             |
 | A consumer set `verify_ssl=False` while the setting had no effect                                                                    | Read each value before the upgrade; the setting now disables verification                                                              |
 | An older consumer lock cannot import the current `flext-api`                                                                         | Move that lock first; the failure exists on the tip, without this change                                                               |
 | The asynchronous port has the same shape as the synchronous one                                                                      | One contract test runs both clients against the same loopback server                                                                   |
@@ -247,7 +247,9 @@ workspace.
 
 ## Open decisions
 
-None. R-14 was withdrawn on 2026-12-25. Redirects enter with the first consumer that needs
+R-15 and AC-9 wait for the operator's decision. The code of slice 4 already behaves so.
+
+R-14 was withdrawn on 2026-12-25. Redirects enter with the first consumer that needs
 them, by item 9 of ADR-040, and the credential rule of R-02 then applies at every hop.
 
 ## Approval
@@ -257,7 +259,7 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
 | FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
 
-R-15 is recorded under the order to finish the plan; it has no decision of its own.
+| FLEXT operator | Pending: R-15 and AC-9 | [TODO]     |
 
 ## History
 

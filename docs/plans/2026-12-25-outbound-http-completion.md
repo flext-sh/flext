@@ -125,4 +125,6 @@ code. They are kept here because the same mistakes can appear in the steps that 
 | Does the client follow redirects?                                                                                                                                                                                              | No. Accepted and withdrawn on 2026-12-25, with the retirement of `flext-quality`, its only consumer ([capability retirement](../prd/platform/capability-retirement.md#open-decisions))                               |
 | Which paging contract does the WMS tap follow?                                                                                                                                                                                 | The published Oracle WMS Cloud REST API, 2026-12-27; not tested on a real WMS                                                                                                                                       |
 
-No question is open.
+| May the settings of `flext-tap-oracle-oic` that [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) renames or removes leave without the one-week transition of ADR-028 Decision 7? | Open. The pull request waits for it |
+| Are R-15 and AC-9 of the [requirements](../prd/platform/outbound-http.md#requirements) approved? | Open. The code of step 4 already behaves so |
+| Does the tap lose its own token request before one request against a real identity service? | Open. ADR-040 asks for that request first |
