@@ -11,15 +11,16 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import pytest
+
+import flext_infra
 from examples import (
     FlextRootAclProcessingExample,
     FlextRootAdvancedProcessingExample,
     FlextRootCompleteWorkflowExample,
 )
-from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
-
 from flext_cli import cli
 from flext_ldif import FlextLdif
+from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
 from tests import c, m, p, tm, u
 from tests.infra import TestsFlextRootTypes
 
@@ -31,7 +32,7 @@ class TestsFlextRootExamplesRuntime:
         """Runtime behavior, including a failure path."""
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "files",
             [
                 (),
@@ -64,7 +65,7 @@ class TestsFlextRootExamplesRuntime:
                 sorted(c.Infra.ALLOWED_GATES),
             )
             native = tm.ok(
-                u.Cli.run_raw(
+                u.Cli.run(
                     [
                         sys.executable,
                         "-m",
@@ -81,7 +82,7 @@ class TestsFlextRootExamplesRuntime:
                             for item in ("--projects", project.as_posix())
                         ),
                     ],
-                    cwd=root,
+                    m.Cli.RunRequest(cwd=root, check=False),
                 ),
             )
             tm.that(native.outcome.raw_return_code, ne=c.Cli.EXIT_CODE_SUCCESS)
@@ -103,7 +104,7 @@ class TestsFlextRootExamplesRuntime:
         ) -> None:
             """The shared CLI boundary exposes a real missing executable failure."""
             missing = tmp_path / "missing-hook-runtime"
-            result = u.Cli.run_raw([str(missing)])
+            result = u.Cli.run([str(missing)], m.Cli.RunRequest(check=False))
             tm.fail(result)
 
             status = cli.finalize_result(result)
