@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-20.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-20.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -29,6 +29,9 @@ os projetos e flext-infra"): the commit hook and CI fail on a stale projection
 through a read-only freshness check
 ([Amendment 2026-12-20](#amendment-2026-12-20-projection-freshness-in-hook-and-ci)).
 
+Amended 2026-12-20 (operator): reserve `make check` for automatic execution
+in pre-commit and CI when enabled. Use `make lints` for interactive checks.
+
 ## Context
 
 The common Make surface exposed `gen`, `fix`, `fmt` and `lock` beside `check`.
@@ -45,16 +48,15 @@ and CI could not tell a forgotten local step from a real defect.
 1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
    `tests`, `tests-full`, `help`, `build` and `clean`. `gen`, `fix`, `fmt` and `lock`
    are not public.
-2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
+2. The local pre-commit cycle invoked by `ai-hub wip save` owns automatic
+   `make check` (default `CHECK_PHASE=primary`). Local convergence runs
    gen → fix → fmt to a fixed point: passes repeat until the working tree stops
    changing, and a tree still moving after a bounded number of passes fails.
-   Then the read-only gates run. Target contract: `ai-hub wip save` runs this
-   local `make check` once and records a receipt bound to the exact tree it
-   commits. The pre-commit hook finds a valid receipt for the same tree and does
-   not rerun the gates; a different tree reruns them. Agents never run
-   `make check` by hand before save.
-3. In current CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` skips convergence
-   and runs its read-only verification phase. CI still executes `make setup`,
+   Then the read-only gates run. Under the receipt contract, save records
+   the verified tree. Only an identical tree can reuse that receipt.
+   Never run `make check` manually.
+3. In CI (`GITHUB_ACTIONS` sets `CI := Y`), `make check` skips convergence
+   and runs its read-only verification phase. When enabled, CI executes `make setup`,
    `make check` and `make tests`. The accepted attestation target replaces gate
    execution: pull-request CI runs only `make verify-attestation` against the
    signed tag `attest/gates/v4/<tree>/<gate>/<sha256>` (ai-hub signer and
@@ -68,15 +70,15 @@ and CI could not tell a forgotten local step from a real defect.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
 6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
-   validation → `make tests` → save (runs `make check` once and records the tree
-   receipt) → PR → merge → release deploy.
+   validation → `make lints` → focused `make tests` → `ai-hub wip save`
+   (automatic pre-commit) → PR → merge → release deploy.
    Work from another lane is adopted with `git cherry-pick -x`.
 7. FLEXT consumes ai-hub only as the attestation signer and verifier
    executable; FLEXT code never imports it.
 
 `make check-full` selects the existing `check` owner's `complete` phase only at
 the operator's request. It retains the ordinary `pre-check` and `post-check`
-hooks, context partitions and supported `make check CHECK_PHASE=complete` form.
+hooks and context partitions. Phase selection does not authorize manual checks.
 
 **Verification scope, 2026-12-13.** `make lints` is the existing read-only
 format, lint and Pyrefly selection for the repository itself; it does not execute
@@ -91,6 +93,13 @@ build can qualify a documentation-only merge difference; it does not make an
 earlier test run evidence for another tree. Keep each receipt's command, selected
 population, environment and conclusion attached to its own revision.
 
+Release dispatch requests CI on the release branch and passes the expected
+commit. The final `proof` check requires the event SHA, checked-out SHA and
+requested SHA to agree. It requires successful CI on dispatch. Only a
+non-draft pull request may reuse verified evidence for the same tree.
+Release plan checks the open release pull request's actual title and version
+on that commit. A dispatch cannot supply the title or authorize a new head.
+
 ## Amendment 2026-12-20: Projection Freshness in Hook and CI
 
 1. The commit hook (pre-commit stage) and CI run a read-only
@@ -101,10 +110,10 @@ population, environment and conclusion attached to its own revision.
    committed lock freshness check (ADR-030) stays in the same read-only
    prerequisite. Any difference fails loudly and names the drifting paths.
    There is no separate tool and no per-project value.
-2. Convergence (generation, repairs and formatting) stays local in `make check`
-   (items 2-3); CI and the commit hook still converge nothing. A failed
-   freshness check is remedied by a local `make check` (or `make upg` for locks)
-   and committing the result.
+2. Convergence belongs to the automatic local pre-commit cycle (item 2).
+   Freshness verification itself stays read-only in the hook and CI.
+   Repair drift at the generator or configuration owner, use targeted
+   `make upg` for locks and save the converged tree through `ai-hub wip save`.
 3. Consumers receive the gate through the generated Makefile, hook and CI on
    `make setup` or `make upg`; no project is edited by hand.
 4. Rationale: a projection rendered by an older flext-infra (for example
