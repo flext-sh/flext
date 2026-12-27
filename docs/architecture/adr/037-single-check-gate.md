@@ -65,7 +65,7 @@ and CI could not tell a forgotten local step from a real defect.
    local `make check` once and records a receipt bound to the exact tree it
    commits. The pre-commit hook finds a valid receipt for the same tree and does
    not rerun the gates; a different tree reruns them. Agents never run
-   `make check` by hand before save. *Amended 2026-12-22 (operator):* a run in
+   `make check` by hand. *Amended 2026-12-22 (operator):* a run in
    which the codemod had to repair a violation does not pass the commit
    ([ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8));
    decided, not yet active.
