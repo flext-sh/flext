@@ -452,9 +452,9 @@ is named under each, and their return as rules is tracked in `flext-brr3y` (epic
   constant. A renderer exists (`_utilities/_codemod/type_set_rules.py`: it elects
   the set by value and fails on two constants holding the same set, naming both
   paths), but no caller runs it, so the law is without detection.
-- **No deprecation window in this pipeline.** Every consumer of a renamed or moved
-  name in the governed roots is rewired in the same cutover, so no pass-through or
-  compatibility read survives.
+- **Atomic consumer migration.** Rewire every governed caller in the same
+  cutover. For a public path, preserve the marked delegation under
+  [ADR-028 Decision 7](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
 
 A package initializer never publishes a child package object. Consumers import a
 child's names from the child package (ADR-028).

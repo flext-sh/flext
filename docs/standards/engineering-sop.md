@@ -68,9 +68,12 @@ governance catalog; this paragraph applies it to every FLEXT lane.
    regardless of provenance. Re-read the tree, attribute intent, and integrate.
 5. **Collaborate.** Announce material findings, blockers, and integration state to
    affected participants. One active integration candidate per lane.
-6. **One slice at a time.** `make check`/`make upg` when sources, dependencies, or generated
-   surfaces change; commit through the hook, which runs the gates; `merge --no-ff` the
-   integration tip; push; pull request. For internal repositories, verify that the
+6. **One slice at a time.** Merge the integration tip with `--no-ff`. For public
+   API changes, migrate consumers across the complete worktree and run
+   `make upg`, `make gen`, `make lints` and `make tests` in order before commit
+   and push. Verify the [public migration](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
+   and attach the results to the Bead. Commit through the hook, push the
+   validated revision and open the pull request. For internal repositories, verify that the
    active ruleset for the target integration or production branch requires the declared
    CI checks and that their workflows report success on the exact PR head. Repair
    missing or failing checks at their owner before merging. Prove the merged runtime.
