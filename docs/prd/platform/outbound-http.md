@@ -50,9 +50,9 @@ declared setting.
 
 Retry, circuit breaker, response cache, HTTP/3, GraphQL, WebSocket, streaming, request
 hooks, metrics inside the client, ready-made clients per vendor, runtime OpenAPI
-discovery and a generic paginator. Only the OIC lineage paginates, by offset, so its loop
-has one owner: `flext-oracle-oic`. gRPC and plugin operations have no caller outside
-their packages.
+discovery and a generic paginator. Two lineages paginate, each in its own way: OIC by
+offset, owned by `flext-oracle-oic`, and WMS by page number, in the streams of
+`flext-tap-oracle-wms`. gRPC and plugin operations have no caller outside their packages.
 
 ## Users and use cases
 
