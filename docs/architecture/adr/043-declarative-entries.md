@@ -20,7 +20,7 @@
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED, 2026-12-28, awaiting the operator's approval of this text
+- **Status:** ACCEPTED, 2026-12-28, by the operator
 - **Date:** 2026-12-28
 - **Scope:** collections of same-type items declared in configuration across FLEXT
   packages and consumers: the base types in `flext-core` and their specialization by
@@ -37,8 +37,9 @@
 
 ## Status
 
-PROPOSED. This ADR becomes ACCEPTED only when the operator approves the text. No code
-may be written before that approval (AI Hub bead `aihub-mzyfg.1`).
+ACCEPTED by the operator on 2026-12-28 (AI Hub epic `aihub-mzyfg`). Implementation of
+the base in `flext-core` and its specialization in `flext-ldif` is phase 1
+(`aihub-mzyfg.2`).
 
 ## Context
 
@@ -157,7 +158,7 @@ An `AttributeRule` has exactly these keys:
 | `required` | `true`, `false`                          | `false` | The attribute must be present after defaults.                                                                                                            |
 | `many`     | `true`, `false`                          | `false` | `text` only: the value is a sequence of strings read as `tuple[str, ...]`.                                                                               |
 | `values`   | list of strings                          | empty   | `text` only: the closed set of accepted values.                                                                                                          |
-| `pattern`  | regular expression                       | absent  | `text` only: the value must match the whole expression.                                                                                                  |
+| `pattern`  | regular expression                       | absent  | `text` only: the value must match the expression (`re.search`; anchor with `^` and `$` for the whole value).                                             |
 | `default`  | a value of the declared syntax           | absent  | Applied when the attribute is absent.                                                                                                                    |
 | `when`     | mapping attribute to list of values      | empty   | The attribute may appear only while each named sibling has one of the listed values; with `required`, it must appear.                                    |
 | `disjoint` | list of sibling attributes               | empty   | The keys of this `map` or `entry` attribute cannot collide with the keys of the named siblings (MCP: `credentials` against `environment` and `headers`). |
@@ -261,7 +262,9 @@ server 'semgrep': attribute 'url' is not allowed when transport is 'stdio'
 The refused cases are: unknown kind, unknown attribute, missing required attribute,
 value of the wrong syntax, value outside `values`, value not matching `pattern`,
 attribute present while `when` is not satisfied, key collision with `disjoint`, duplicate
-id inside a kind, and missing `kind` for a `syntax: entry` rule.
+id inside a kind, and missing `kind` for a `syntax: entry` rule. A value of the wrong
+shape raises `TypeError`; a violated rule raises `ValueError`; both messages carry the
+same names.
 
 ### 6. Behavior by dependency injection
 
@@ -336,6 +339,7 @@ A domain with rules of its own inherits from the base:
 
 ## History
 
-| Date       | Change              | Authority                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------- |
-| 2026-12-28 | Created as PROPOSED | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg` |
+| Date       | Change                   | Authority                                                  |
+| ---------- | ------------------------ | ---------------------------------------------------------- |
+| 2026-12-28 | Created as PROPOSED      | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg` |
+| 2026-12-28 | ACCEPTED by the operator | Operator answer of 2026-12-28 ("sim, aprovado, siga")      |
