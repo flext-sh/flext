@@ -202,8 +202,9 @@ values:
 ### 5. Single validation at load
 
 The schema validates the whole document once, when its configuration domain is loaded
-(universal law 5: validate at the boundary). Every refusal names the kind, the entry id
-and the attribute, for example:
+(universal law 5: validate at the boundary). Every refusal of an entry names the kind,
+the entry id and the attribute; a refusal of the schema itself names the kind and the
+attribute. For example:
 
 ```text
 mcp.server 'semgrep': attribute 'url' is not allowed when transport is 'stdio'
