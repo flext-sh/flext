@@ -262,7 +262,9 @@ server 'semgrep': attribute 'url' is not allowed when transport is 'stdio'
 The refused cases are: unknown kind, unknown attribute, missing required attribute,
 value of the wrong syntax, value outside `values`, value not matching `pattern`,
 attribute present while `when` is not satisfied, key collision with `disjoint`, duplicate
-id inside a kind, and missing `kind` for a `syntax: entry` rule.
+id inside a kind, and missing `kind` for a `syntax: entry` rule. A value of the wrong
+shape raises `TypeError`; a violated rule raises `ValueError`; both messages carry the
+same names.
 
 ### 6. Behavior by dependency injection
 

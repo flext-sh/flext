@@ -115,7 +115,8 @@ ADR-043; remodel the data first.
 ### Each option, with valid and invalid examples
 
 The examples use the domain `demo`. Each invalid document is passed to
-`EntryCatalog.from_document` and raises `ValueError` with the shown message.
+`EntryCatalog.from_document` and raises `ValueError` for a violated rule (or
+`TypeError` for a value of the wrong shape) with the shown message.
 
 **`syntax: text`** (default): one string.
 
