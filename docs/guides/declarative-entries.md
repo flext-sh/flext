@@ -103,7 +103,7 @@ a kind that declares them is refused when the schema is parsed.
 | `required` | boolean                                  | `false` | Must be present after defaults.                                                   |
 | `many`     | boolean                                  | `false` | `text` only: sequence of strings (`tuple[str, ...]`).                             |
 | `values`   | list of strings                          | empty   | `text` only: closed set of accepted values.                                       |
-| `pattern`  | regular expression                       | absent  | `text` only: the whole value must match.                                          |
+| `pattern`  | regular expression                       | absent  | `text` only: searched in the text (anchor with `^` and `$` for the whole value).  |
 | `default`  | value of the declared syntax             | absent  | Applied when the attribute is absent.                                             |
 | `when`     | mapping attribute to list of values      | empty   | Allowed only while each named sibling has one of the listed values.               |
 | `disjoint` | list of sibling attributes               | empty   | Keys of this `map` or `entry` cannot collide with the keys of the named siblings. |
@@ -258,7 +258,8 @@ Invalid:
 widget 'alpha': attribute 'mode' must be one of ['fast', 'safe']; got 'turbo'
 ```
 
-**`pattern`**: regular expression that must match the whole text value.
+**`pattern`**: regular expression searched in the text value (anchor with `^` and `$` to
+match the whole value).
 
 ```yaml
 demo:
