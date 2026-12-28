@@ -197,7 +197,7 @@ candidate; acceptance never proves fleet stability.
 - [ADR-042: Least-Code Owner Ladder for a Law](042-least-code-owner-ladder.md)
   — **ACCEPTED** (2026-12-25, operator)
 - [ADR-043: Declarative Entries — One Entry Model, a YAML Schema per Kind, Typed Reading](043-declarative-entries.md)
-  — **PROPOSED** (2026-12-28; awaiting the operator's approval of the text)
+  — **ACCEPTED** (2026-12-28, operator)
 
 > **Numbering evidence:** the recorded future-line (`0.13.0-dev`) catalog associates
 > ADR-011/012 with the forward line and ADR-012 with worktree transaction performance

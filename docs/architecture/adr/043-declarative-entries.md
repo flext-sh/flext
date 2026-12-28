@@ -20,7 +20,7 @@
 
 <!-- TOC END -->
 
-- **Status:** PROPOSED, 2026-12-28, awaiting the operator's approval of this text
+- **Status:** ACCEPTED, 2026-12-28, by the operator
 - **Date:** 2026-12-28
 - **Scope:** collections of same-type items declared in configuration across FLEXT
   packages and consumers: the base types in `flext-core` and their specialization by
@@ -37,8 +37,9 @@
 
 ## Status
 
-PROPOSED. This ADR becomes ACCEPTED only when the operator approves the text. No code
-may be written before that approval (AI Hub bead `aihub-mzyfg.1`).
+ACCEPTED by the operator on 2026-12-28 (AI Hub epic `aihub-mzyfg`). Implementation of
+the base in `flext-core` and its specialization in `flext-ldif` is phase 1
+(`aihub-mzyfg.2`).
 
 ## Context
 
@@ -336,6 +337,7 @@ A domain with rules of its own inherits from the base:
 
 ## History
 
-| Date       | Change              | Authority                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------- |
-| 2026-12-28 | Created as PROPOSED | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg` |
+| Date       | Change                   | Authority                                                  |
+| ---------- | ------------------------ | ---------------------------------------------------------- |
+| 2026-12-28 | Created as PROPOSED      | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg` |
+| 2026-12-28 | ACCEPTED by the operator | Operator answer of 2026-12-28 ("sim, aprovado, siga")      |
