@@ -87,7 +87,7 @@ A single item with fixed fields that never grows stays an ordinary Pydantic mode
 
 ### 2. Anatomy
 
-Four public types in `flext-core`, declared in `src/flext_core/_models/entry.py` and
+Five public types in `flext-core`, declared in `src/flext_core/_models/entry.py` and
 exported by the `m` facade:
 
 | Type            | Responsibility                                                                                                                                                |
@@ -96,6 +96,7 @@ exported by the `m` facade:
 | `Entry`         | Identity and typed reading: `id`, `kind`, `enabled`, the attributes and the readers of [Decision 4](#4-reading).                                              |
 | `AttributeRule` | The declaration of one attribute of one kind (the closed vocabulary of [Decision 3](#3-closed-vocabulary-of-the-schema)).                                     |
 | `EntryCatalog`  | The kinds and entries of one domain: normalizes the flat form, applies defaults, validates once and refuses unknown kind, unknown attribute and duplicate id. |
+| `EntryView`     | Frozen base of the consumer's typed view over one entry: holds `entry: t.Port[p.Entry]` and exposes `id`, `kind` and `enabled`.                               |
 
 The YAML keeps the flat form. A domain declares `kinds` (kind to attributes) and one
 collection per kind; each item is `id`, optional `enabled` and its attributes at the
@@ -174,25 +175,72 @@ not fit is solved by remodeling the data first:
 
 ### 4. Reading
 
-A service reads an entry only through the typed readers, which always return concrete
-values:
+Reading has two layers: the generic contract on `Entry` and one typed view per kind in the
+consumer.
 
-| Reader               | Return type           | Used with                    |
-| -------------------- | --------------------- | ---------------------------- |
-| `has_attribute(key)` | `bool`                | any attribute                |
-| `value(key)`         | `str`                 | `syntax: text`, not `many`   |
-| `values(key)`        | `tuple[str, ...]`     | `syntax: text`, `many: true` |
-| `number(key)`        | `float`               | `syntax: number`             |
-| `flag(key)`          | `bool`                | `syntax: flag`               |
-| `options(key)`       | `Mapping[str, str]`   | `syntax: map`                |
-| `entries(key)`       | `tuple[p.Entry, ...]` | `syntax: entry`              |
+**Generic contract (`m.Entry` / `p.Entry`).** Used by generic code, the catalog and
+domain specializations such as `flext-ldif`. The reader name is the schema syntax and
+every reader returns a concrete type:
 
+| Schema syntax        | Reader               | Return type           |
+| -------------------- | -------------------- | --------------------- |
+| `text`               | `text(key)`          | `str`                 |
+| `text`, `many: true` | `texts(key)`         | `tuple[str, ...]`     |
+| `number`             | `number(key)`        | `float`               |
+| `flag`               | `flag(key)`          | `bool`                |
+| `map`                | `mapping(key)`       | `Mapping[str, str]`   |
+| `entry`              | `entries(key)`       | `tuple[p.Entry, ...]` |
+| any attribute        | `has_attribute(key)` | `bool`                |
+
+**Typed view per kind (`m.EntryView`).** The consumer declares one view per kind in its
+own `m` namespace: a subclass of `m.EntryView` with one property per key a service
+consumes, each property a one-line call to the generic reader with the key member:
+
+```python
+class McpServerEntry(m.EntryView):
+    @property
+    def transport(self) -> str:
+        return self.entry.text(c.AiHub.McpKey.TRANSPORT)
+
+    @property
+    def command(self) -> tuple[str, ...]:
+        return self.entry.texts(c.AiHub.McpKey.COMMAND)
+
+    @property
+    def environment(self) -> Mapping[str, str]:
+        return self.entry.mapping(c.AiHub.McpKey.ENVIRONMENT)
+
+    @property
+    def credentials(self) -> tuple[p.Entry, ...]:
+        return self.entry.entries(c.AiHub.McpKey.CREDENTIALS)
+
+    @property
+    def timeout_seconds(self) -> float:
+        return self.entry.number(c.AiHub.McpKey.TIMEOUT_SECONDS)
+```
+
+Service usage:
+
+```python
+route = m.AiHub.McpServerEntry(entry=catalog.entry("server", "semgrep"))
+route.transport         # str
+route.command           # tuple[str, ...]
+route.environment       # Mapping[str, str]
+route.credentials       # tuple[p.Entry, ...]
+route.timeout_seconds  # float
+```
+
+- `m.EntryView` is a frozen model holding `entry: t.Port[p.Entry]` (excluded from
+  serialization) and exposes `id`, `kind` and `enabled`. It adds no schema and no
+  validation.
+- A property exists only for a key a service consumes: a new key in the schema needs no
+  Python, and code appears only when a service reads it.
 - The keys used in Python are declared once in a `StrEnum` in the `c` family of the
-  consuming package (for example `c.AiHub.McpKey`), and a test compares the enum with
-  the schema of its kind.
-- A service annotates an entry as `p.Entry`, the generated protocol of
-  [ADR-018](018-generator-declarations.md). The concrete `m.Entry` stays inside the
-  family that declares it.
+  consuming package (for example `c.AiHub.McpKey`), and a test compares the enum with the
+  schema of its kind.
+- A service annotates an entry input as `p.Entry`, the generated protocol of
+  [ADR-018](018-generator-declarations.md). The concrete `m.Entry` stays inside the family
+  that declares it.
 - There is no `Any`, no `JsonValue` to narrow in the consumer and no raw access to the
   underlying mapping.
 - Reading an attribute the kind does not declare raises `KeyError` naming kind, id and
@@ -207,7 +255,7 @@ the entry id and the attribute; a refusal of the schema itself names the kind an
 attribute. For example:
 
 ```text
-mcp.server 'semgrep': attribute 'url' is not allowed when transport is 'stdio'
+server 'semgrep': attribute 'url' is not allowed when transport is 'stdio'
 ```
 
 The refused cases are: unknown kind, unknown attribute, missing required attribute,
@@ -248,13 +296,14 @@ A domain with rules of its own inherits from the base:
 
 ### 9. Rejected alternatives
 
-| Alternative                                          | Why it is rejected                                                                                                           |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| One Pydantic model per item (the status quo)         | Every new key is a Python change; models and mirrored protocols grow with every attribute.                                   |
-| Typed envelope with open extension (`extra="allow"`) | Loses validation at load and leaks untyped values to consumers; violates the Pydantic boundary contract and universal law 5. |
-| Schema-less map (`Mapping[str, JsonValue]`)          | No validation and no closed vocabulary; every consumer narrows JSON and re-implements the rules.                             |
-| JSON Schema as the validation engine                 | A second validation engine outside Pydantic and FLEXT, with no typed readers; JSON Schema remains for external boundaries.   |
-| Python registry or factory per kind                  | Re-creates a plugin registry; universal law 4 and FLEXT ADR-019 forbid selecting an implementation through a registry.       |
+| Alternative                                          | Why it is rejected                                                                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One Pydantic model per item (the status quo)         | Every new key is a Python change; models and mirrored protocols grow with every attribute.                                                             |
+| Typed envelope with open extension (`extra="allow"`) | Loses validation at load and leaks untyped values to consumers; violates the Pydantic boundary contract and universal law 5.                           |
+| Schema-less map (`Mapping[str, JsonValue]`)          | No validation and no closed vocabulary; every consumer narrows JSON and re-implements the rules.                                                       |
+| JSON Schema as the validation engine                 | A second validation engine outside Pydantic and FLEXT, with no typed readers; JSON Schema remains for external boundaries.                             |
+| Python registry or factory per kind                  | Re-creates a plugin registry; universal law 4 and FLEXT ADR-019 forbid selecting an implementation through a registry.                                 |
+| Dynamic `__getattr__` on a generic `Entry`           | No static type: Pyrefly cannot check the reader and any name would bypass the closed schema vocabulary; the typed view keeps attribute access checked. |
 
 ## Consequences
 
@@ -265,6 +314,11 @@ A domain with rules of its own inherits from the base:
   refusal at load and the `StrEnum`-against-schema test replace that check.
 - A domain that needs its own validation keeps it in its own `m` namespace, inheriting
   the common reading.
+- A service reads entries through a typed view of its own `m` namespace; the view adds
+  no schema and no validation, and a key consumed by no service has no Python property.
+- A refusal of an entry names the kind, the entry id and the attribute; a refusal of
+  the schema names the kind and the attribute. The domain name is the configuration
+  path of the Pydantic error, not a prefix repeated in every catalog message.
 
 ## Verification contract
 

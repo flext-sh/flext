@@ -9,6 +9,9 @@
   - [Each option, with valid and invalid examples](#each-option-with-valid-and-invalid-examples)
 - [3. Declaring entries](#3-declaring-entries)
 - [4. Reading in a service](#4-reading-in-a-service)
+  - [Generic readers](#generic-readers)
+  - [Typed view per kind](#typed-view-per-kind)
+  - [Refusals](#refusals)
 - [5. Wiring behavior with dependency injection](#5-wiring-behavior-with-dependency-injection)
 - [6. Specializing the base](#6-specializing-the-base)
 - [7. Recipes](#7-recipes)
@@ -78,12 +81,13 @@ catalog = m.EntryCatalog.from_document(
     },
 )
 widget = catalog.entry("widget", "alpha")
-print(widget.value("name"), widget.number("count"))
+print(widget.text("name"), widget.number("count"))
 # first 1.0
 ```
 
-The same item without `count` still reads `1.0`, because defaults are applied once
-during normalization.
+The `demo:` key is the configuration domain; `m.EntryCatalog.from_document` receives
+its value (the mapping with `kinds` and the collections). The same item without `count`
+still reads `1.0`, because defaults are applied once during normalization.
 
 ## 2. Declaring a kind
 
@@ -125,11 +129,11 @@ demo:
       name: first
 ```
 
-The reader is `value("name")`. Invalid: `name: 12` is refused because the value is not
+The reader is `text("name")`. Invalid: `name: 12` is refused because the value is not
 text:
 
 ```text
-demo.widget 'alpha': attribute 'name' expects text; got number 12
+widget 'alpha': attribute 'name' expects text; got number 12
 ```
 
 **`syntax: number`**: one number.
@@ -146,7 +150,7 @@ demo:
 The reader is `number("count")` (`float`). Invalid: `count: many`:
 
 ```text
-demo.widget 'alpha': attribute 'count' expects a number; got text 'many'
+widget 'alpha': attribute 'count' expects a number; got text 'many'
 ```
 
 **`syntax: flag`**: one boolean.
@@ -163,7 +167,7 @@ demo:
 The reader is `flag("active")` (`bool`). Invalid: `active: yes-please`:
 
 ```text
-demo.widget 'alpha': attribute 'active' expects a flag; got text 'yes-please'
+widget 'alpha': attribute 'active' expects a flag; got text 'yes-please'
 ```
 
 **`syntax: map`**: a string-to-string mapping.
@@ -178,10 +182,10 @@ demo:
       environment: {MODE: fast}
 ```
 
-The reader is `options("environment")` (`Mapping[str, str]`). Invalid: a list value:
+The reader is `mapping("environment")` (`Mapping[str, str]`). Invalid: a list value:
 
 ```text
-demo.widget 'alpha': attribute 'environment' expects a map; got list
+widget 'alpha': attribute 'environment' expects a map; got list
 ```
 
 **`syntax: entry`**: nested entries, a mapping from destination name to attributes.
@@ -203,7 +207,7 @@ The reader is `entries("credential")` (`tuple[p.Entry, ...]`); each returned ent
 `id == "API_TOKEN"` and `kind == "credential"`. Invalid when `kind` is omitted:
 
 ```text
-demo.kinds.widget: attribute 'credential' uses syntax 'entry' without 'kind'
+kind 'widget': attribute 'credential' uses syntax 'entry' without 'kind'
 ```
 
 **`required`**: the attribute must exist after defaults.
@@ -218,10 +222,10 @@ demo:
 Invalid:
 
 ```text
-demo.widget 'alpha': attribute 'name' is required
+widget 'alpha': attribute 'name' is required
 ```
 
-**`many`**: `text` only, read as `values(key) -> tuple[str, ...]`.
+**`many`**: `text` only, read as `texts(key) -> tuple[str, ...]`.
 
 ```yaml
 demo:
@@ -236,7 +240,7 @@ demo:
 Invalid (`many` on a number):
 
 ```text
-demo.kinds.widget: attribute 'count' uses 'many' with syntax 'number'; 'many' requires 'text'
+kind 'widget': attribute 'count' uses 'many' with syntax 'number'; 'many' requires 'text'
 ```
 
 **`values`**: closed set for a text attribute.
@@ -251,7 +255,7 @@ demo:
 Invalid:
 
 ```text
-demo.widget 'alpha': attribute 'mode' must be one of ['fast', 'safe']; got 'turbo'
+widget 'alpha': attribute 'mode' must be one of ['fast', 'safe']; got 'turbo'
 ```
 
 **`pattern`**: regular expression that must match the whole text value.
@@ -266,7 +270,7 @@ demo:
 Invalid:
 
 ```text
-demo.widget 'alpha': attribute 'slug' does not match '^[a-z][a-z0-9-]*$'; got 'Alpha'
+widget 'alpha': attribute 'slug' does not match '^[a-z][a-z0-9-]*$'; got 'Alpha'
 ```
 
 **`default`**: applied when the attribute is absent, before the other validations.
@@ -295,7 +299,7 @@ demo:
 Valid: `transport: stdio` with `command: [run]`. Invalid: `transport: stdio` with `url`:
 
 ```text
-demo.widget 'alpha': attribute 'url' is not allowed when transport is 'stdio'
+widget 'alpha': attribute 'url' is not allowed when transport is 'stdio'
 ```
 
 **`disjoint`**: the keys of this `map` or `entry` attribute cannot collide with the keys
@@ -318,7 +322,7 @@ demo:
 Invalid when both write the same key:
 
 ```text
-demo.widget 'alpha': attribute 'bindings' key 'MODE' collides with 'environment'
+widget 'alpha': attribute 'bindings' key 'MODE' collides with 'environment'
 ```
 
 **`kind`**: only with `syntax: entry`; names the kind validated for each nested entry.
@@ -334,13 +338,13 @@ demo:
 
 **Refusals of the document as a whole:**
 
-| Invalid document                             | Message                                                             |
-| -------------------------------------------- | ------------------------------------------------------------------- |
-| Two entries with the same id                 | `demo.widget: duplicate id 'alpha'`                                 |
-| A collection whose kind is not declared      | `demo: unknown kind 'gadget'`                                       |
-| An attribute the kind does not declare       | `demo.widget 'alpha': unknown attribute 'color'`                    |
-| The reserved name `id` declared as attribute | `demo.kinds.widget: 'id' is a reserved entry key`                   |
-| An unknown schema key such as `min`          | `demo.kinds.widget: attribute 'count' has unknown schema key 'min'` |
+| Invalid document                             | Message                                                         |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Two entries with the same id                 | `widget: duplicate id 'alpha'`                                  |
+| A collection whose kind is not declared      | `demo: unknown kind 'gadget'`                                   |
+| An attribute the kind does not declare       | `widget 'alpha': unknown attribute 'color'`                     |
+| The reserved name `id` declared as attribute | `kind 'widget': 'id' is a reserved entry key`                   |
+| An unknown schema key such as `min`          | `kind 'widget': attribute 'count' has unknown schema key 'min'` |
 
 ## 3. Declaring entries
 
@@ -404,43 +408,87 @@ class DemoKey(StrEnum):
     CREDENTIALS = "credentials"
 ```
 
-| Reader                     | Return type           | Attribute syntax     |
-| -------------------------- | --------------------- | -------------------- |
-| `entry.has_attribute(key)` | `bool`                | any                  |
-| `entry.value(key)`         | `str`                 | `text`               |
-| `entry.values(key)`        | `tuple[str, ...]`     | `text`, `many: true` |
-| `entry.number(key)`        | `float`               | `number`             |
-| `entry.flag(key)`          | `bool`                | `flag`               |
-| `entry.options(key)`       | `Mapping[str, str]`   | `map`                |
-| `entry.entries(key)`       | `tuple[p.Entry, ...]` | `entry`              |
+### Generic readers
 
-A service receives the catalog or the entries it needs through its constructor (never
-by reading the global facade inside the service) and annotates each entry with `p.Entry`:
+The reader name is the schema syntax:
+
+| Schema syntax        | Reader                     | Return type           |
+| -------------------- | -------------------------- | --------------------- |
+| `text`               | `entry.text(key)`          | `str`                 |
+| `text`, `many: true` | `entry.texts(key)`         | `tuple[str, ...]`     |
+| `number`             | `entry.number(key)`        | `float`               |
+| `flag`               | `entry.flag(key)`          | `bool`                |
+| `map`                | `entry.mapping(key)`       | `Mapping[str, str]`   |
+| `entry`              | `entry.entries(key)`       | `tuple[p.Entry, ...]` |
+| any attribute        | `entry.has_attribute(key)` | `bool`                |
+
+### Typed view per kind
+
+A service declares one view per kind in its own `m` namespace: a subclass of
+`m.EntryView` with one property per key it consumes, each property a one-line call to
+the generic reader with the key member.
 
 ```python
-from flext_core import p
+from collections.abc import Mapping
+
+from flext_core import m, p
 
 
-class DemoService:
-    def __init__(self, entries: tuple[p.Entry, ...]) -> None:
-        self._entries = entries
+class DemoWidgetEntry(m.EntryView):
+    @property
+    def name(self) -> str:
+        return self.entry.text(DemoKey.NAME)
 
-    def names(self) -> tuple[str, ...]:
-        return tuple(entry.value("name") for entry in self._entries)
+    @property
+    def count(self) -> float:
+        return self.entry.number(DemoKey.COUNT)
+
+    @property
+    def tags(self) -> tuple[str, ...]:
+        return self.entry.texts(DemoKey.TAGS)
+
+    @property
+    def environment(self) -> Mapping[str, str]:
+        return self.entry.mapping(DemoKey.ENVIRONMENT)
+
+    @property
+    def credentials(self) -> tuple[p.Entry, ...]:
+        return self.entry.entries(DemoKey.CREDENTIALS)
 ```
+
+Usage in a service:
+
+```python
+class DemoService:
+    def __init__(self, widget: DemoWidgetEntry) -> None:
+        self._widget = widget
+
+    def label(self) -> str:
+        return f"{self._widget.name} x{self._widget.count:g}"
+```
+
+`m.EntryView` is a frozen model holding `entry: t.Port[p.Entry]` (excluded from
+serialization) and exposes `id`, `kind` and `enabled`. The view adds no schema and no
+validation; it only names the keys the service consumes. A key that no service consumes
+needs no property.
+
+A service annotates entry inputs as `p.Entry`; the concrete `m.Entry` stays inside the
+family that declares it.
+
+### Refusals
 
 Reading an attribute that the kind does not declare raises `KeyError` naming kind, id
 and key:
 
 ```text
-demo.widget 'alpha': unknown attribute 'color'
+widget 'alpha': unknown attribute 'color'
 ```
 
 Using the wrong reader for the declared syntax raises `TypeError` naming kind, id, key
 and syntax:
 
 ```text
-demo.widget 'alpha': attribute 'count' is declared as number; value() expects text
+widget 'alpha': attribute 'count' is declared as number; text() expects text
 ```
 
 ## 5. Wiring behavior with dependency injection
@@ -485,7 +533,7 @@ def compose(
     remote: Provider,
 ) -> Provider:
     providers: dict[str, Provider] = {"local": local, "remote": remote}
-    return build(entry.value("provider"), providers)
+    return build(entry.text("provider"), providers)
 ```
 
 The map lives in the composition root of the owning service, like
@@ -558,7 +606,7 @@ kinds:
 ```
 
 Add `READABLE = "requires_readable"` to `c.AiHub.McpKey` and read it with
-`entry.values(c.AiHub.McpKey.READABLE)` where a service needs it.
+`entry.texts(c.AiHub.McpKey.READABLE)` where a service needs it.
 
 **New kind:** add the block under `kinds`, declare the nested attribute with
 `syntax: entry, kind: <new-kind>`, and test its invalid inputs at the load.
@@ -626,7 +674,7 @@ def test_unknown_attribute_is_refused_with_kind_id_and_key() -> None:
                 "widgets": [{"id": "alpha", "name": "first", "color": "red"}],
             },
         )
-    assert str(error.value) == "demo.widget 'alpha': unknown attribute 'color'"
+    assert str(error.value) == "widget 'alpha': unknown attribute 'color'"
 ```
 
 Test every refused case of
@@ -636,16 +684,16 @@ test that the consumer `StrEnum` matches its kind schema.
 
 ### Common errors and how to fix them
 
-| Message                                                                              | Cause                                     | Fix                                                    |
-| ------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------ |
-| `demo.widget 'alpha': unknown attribute 'color'`                                     | Key not declared in `kinds.<kind>`        | Declare it in the schema or fix the entry key.         |
-| `demo.widget 'alpha': attribute 'name' is required`                                  | Required attribute absent without default | Add the attribute to the entry or give it a `default`. |
-| `demo.widget 'alpha': attribute 'url' is not allowed when transport is 'stdio'`      | Attribute outside its `when`              | Remove it or change the sibling value.                 |
-| `demo.widget 'alpha': attribute 'bindings' key 'MODE' collides with 'environment'`   | Same key in a `disjoint` attribute        | Rename or remove one of the keys.                      |
-| `demo.widget: duplicate id 'alpha'`                                                  | Two items with the same `id` in one kind  | Give each item a unique `id`.                          |
-| `demo: unknown kind 'gadget'`                                                        | Collection key has no matching kind       | Declare the kind or fix the collection name.           |
-| `demo.kinds.widget: attribute 'credential' uses syntax 'entry' without 'kind'`       | Nested entry without `kind`               | Add `kind: <kind>`.                                    |
-| `demo.widget 'alpha': attribute 'count' is declared as number; value() expects text` | Wrong reader for the declared syntax      | Use `number()` instead of `value()`.                   |
+| Message                                                                        | Cause                                     | Fix                                                    |
+| ------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------ |
+| `widget 'alpha': unknown attribute 'color'`                                    | Key not declared in `kinds.<kind>`        | Declare it in the schema or fix the entry key.         |
+| `widget 'alpha': attribute 'name' is required`                                 | Required attribute absent without default | Add the attribute to the entry or give it a `default`. |
+| `widget 'alpha': attribute 'url' is not allowed when transport is 'stdio'`     | Attribute outside its `when`              | Remove it or change the sibling value.                 |
+| `widget 'alpha': attribute 'bindings' key 'MODE' collides with 'environment'`  | Same key in a `disjoint` attribute        | Rename or remove one of the keys.                      |
+| `widget: duplicate id 'alpha'`                                                 | Two items with the same `id` in one kind  | Give each item a unique `id`.                          |
+| `demo: unknown kind 'gadget'`                                                  | Collection key has no matching kind       | Declare the kind or fix the collection name.           |
+| `kind 'widget': attribute 'credential' uses syntax 'entry' without 'kind'`     | Nested entry without `kind`               | Add `kind: <kind>`.                                    |
+| `widget 'alpha': attribute 'count' is declared as number; text() expects text` | Wrong reader for the declared syntax      | Use `number()` instead of `text()`.                    |
 
 ## Related
 
