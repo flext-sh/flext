@@ -15,7 +15,9 @@ from examples import (
     FlextRootCompleteWorkflowExample,
 )
 from flext_cli import cli
-from tests import TestsFlextRootTypes, c, m, p, tm, u
+from scripts.hooks.check_changed_projects import FlextRootCheckChangedProjects
+from tests import c, m, p, tm, u
+from tests.infra import TestsFlextRootTypes
 
 
 class TestsFlextRootExamplesRuntime:

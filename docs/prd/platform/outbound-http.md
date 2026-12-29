@@ -111,8 +111,8 @@ to a call.
 | R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
 | R-15 | Proposed | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
 
-State at the tip on 2026-12-27: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and
-R-13, and `flext-auth` implements R-03
+State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13, and
+`flext-auth` implements R-03
 ([flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)). R-12 is delivered in
 `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic`. The OIC library
 implements the proposed collection behavior of R-15. The tap now uses that library.
