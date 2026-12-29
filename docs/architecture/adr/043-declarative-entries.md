@@ -16,6 +16,7 @@
   - [9. Rejected alternatives](#9-rejected-alternatives)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
+- [Amendment 2026-12-29 — Structured JSON values](#amendment-2026-12-29--structured-json-values)
 - [History](#history)
 
 <!-- TOC END -->
@@ -152,17 +153,17 @@ The public API of the base is:
 
 An `AttributeRule` has exactly these keys:
 
-| Key        | Accepted values                          | Default | Meaning                                                                                                                                                  |
-| ---------- | ---------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `syntax`   | `text`, `number`, `flag`, `map`, `entry` | `text`  | Type of the attribute value: one string, one number, one boolean, a string-to-string mapping, or nested entries.                                         |
-| `required` | `true`, `false`                          | `false` | The attribute must be present after defaults.                                                                                                            |
-| `many`     | `true`, `false`                          | `false` | `text` only: the value is a sequence of strings read as `tuple[str, ...]`.                                                                               |
-| `values`   | list of strings                          | empty   | `text` only: the closed set of accepted values.                                                                                                          |
-| `pattern`  | regular expression                       | absent  | `text` only: the value must match the expression (`re.search`; anchor with `^` and `$` for the whole value).                                             |
-| `default`  | a value of the declared syntax           | absent  | Applied when the attribute is absent.                                                                                                                    |
-| `when`     | mapping attribute to list of values      | empty   | The attribute may appear only while each named sibling has one of the listed values; with `required`, it must appear.                                    |
-| `disjoint` | list of sibling attributes               | empty   | The keys of this `map` or `entry` attribute cannot collide with the keys of the named siblings (MCP: `credentials` against `environment` and `headers`). |
-| `kind`     | a declared kind name                     | absent  | `syntax: entry` only: the kind of the nested entries.                                                                                                    |
+| Key        | Accepted values                                  | Default | Meaning                                                                                                                                                  |
+| ---------- | ------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `syntax`   | `text`, `number`, `flag`, `map`, `json`, `entry` | `text`  | Type of the attribute value: one string, one number, one boolean, a string-to-string mapping, any JSON-compatible value, or nested entries.              |
+| `required` | `true`, `false`                                  | `false` | The attribute must be present after defaults.                                                                                                            |
+| `many`     | `true`, `false`                                  | `false` | `text` only: the value is a sequence of strings read as `tuple[str, ...]`.                                                                               |
+| `values`   | list of strings                                  | empty   | `text` only: the closed set of accepted values.                                                                                                          |
+| `pattern`  | regular expression                               | absent  | `text` only: the value must match the expression (`re.search`; anchor with `^` and `$` for the whole value).                                             |
+| `default`  | a value of the declared syntax                   | absent  | Applied when the attribute is absent.                                                                                                                    |
+| `when`     | mapping attribute to list of values              | empty   | The attribute may appear only while each named sibling has one of the listed values; with `required`, it must appear.                                    |
+| `disjoint` | list of sibling attributes                       | empty   | The keys of this `map` or `entry` attribute cannot collide with the keys of the named siblings (MCP: `credentials` against `environment` and `headers`). |
+| `kind`     | a declared kind name                             | absent  | `syntax: entry` only: the kind of the nested entries.                                                                                                    |
 
 There is no rule language. Unknown schema keys are refused when the document is
 validated. Enlarging the vocabulary requires an amendment to this ADR. A case that does
@@ -190,6 +191,7 @@ every reader returns a concrete type:
 | `number`             | `number(key)`        | `float`               |
 | `flag`               | `flag(key)`          | `bool`                |
 | `map`                | `mapping(key)`       | `Mapping[str, str]`   |
+| `json`               | `payload(key)`       | `t.JsonValue`         |
 | `entry`              | `entries(key)`       | `tuple[p.Entry, ...]` |
 | any attribute        | `has_attribute(key)` | `bool`                |
 
@@ -337,9 +339,28 @@ A domain with rules of its own inherits from the base:
   (ledger); invalid entries refused at load; a new route declared only in YAML and
   called without touching Python.
 
+## Amendment 2026-12-29 — Structured JSON values
+
+Operator authorization of 2026-12-29 ("vc que faz tudo, está autorizado") adds one
+syntax to the closed vocabulary so declarative entries can carry the structured
+configuration of AI Hub agent surfaces (phase 3, `aihub-mzyfg.4`):
+
+- `syntax: json` accepts any JSON-compatible value: text, number, boolean, null, list or
+  object, nested arbitrarily.
+The value is preserved verbatim (no whitespace
+  stripping) and read with `payload(key) -> t.JsonValue`; the reader is named `payload`
+  because `json` is a method of Pydantic's `BaseModel`.
+- `many`, `values`, `pattern`, `disjoint` and `kind` keep their existing restrictions
+  and are refused with `syntax: json` by the same rules.
+- A consumer that needs a typed value validates the returned JSON once through its owning
+  Pydantic model at its typed view.
+- Every other decision, including the closed vocabulary and the amendment requirement,
+  is unchanged.
+
 ## History
 
-| Date       | Change                   | Authority                                                  |
-| ---------- | ------------------------ | ---------------------------------------------------------- |
-| 2026-12-28 | Created as PROPOSED      | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg` |
-| 2026-12-28 | ACCEPTED by the operator | Operator answer of 2026-12-28 ("sim, aprovado, siga")      |
+| Date       | Change                                                   | Authority                                                                                                 |
+| ---------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 2026-12-28 | Created as PROPOSED                                      | Operator decision of 2026-12-28, AI Hub epic `aihub-mzyfg`                                                |
+| 2026-12-28 | ACCEPTED by the operator                                 | Operator answer of 2026-12-28 ("sim, aprovado, siga")                                                     |
+| 2026-12-29 | Amendment: `syntax: json` added to the closed vocabulary | Operator authorization of 2026-12-29 ("vc que faz tudo, está autorizado"), AI Hub phase 3 `aihub-mzyfg.4` |
