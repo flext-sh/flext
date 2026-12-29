@@ -55,6 +55,8 @@ shared owner rather than copying engineering law into each package.
 - [Using flext-tests](using-flext-tests.md) — test builders, fixtures, and assertion helpers.
 - [Using Pydantic](using-pydantic.md) — strict Pydantic v2 models, `ConfigDict`, and
   boundary validation (`ADR-008`).
+- [Declarative Entries](declarative-entries.md) — one `Entry` model, a YAML schema per
+  `kind`, typed reading, DI and the flext-ldif specialization (`ADR-043`).
 
 ### Refactoring, Automation & Migration
 

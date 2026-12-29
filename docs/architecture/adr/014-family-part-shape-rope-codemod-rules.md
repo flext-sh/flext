@@ -519,6 +519,22 @@ ledger over the same Rope workspace. Execution truth and the correction series (
 live in bead `flext-4psys`; the measurements are recorded once in the ADR-028 amendment
 and are not repeated here.
 
+## Amendment 2026-12-28 — Declarative entries in the family shape
+
+[ADR-043](043-declarative-entries.md) adds the declarative entry base. Its place in the
+families is fixed:
+
+- `m` (in `flext-core`, `_models/entry.py`) declares `Entry`, `AttributeMap`,
+  `AttributeRule` and `EntryCatalog`; protocols are generated per ADR-018.
+- `p.Entry` is the generated protocol that consumers annotate.
+- `c` owns each consumer's key `StrEnum`.
+- `t` owns the attribute-value alias when a field needs it; readers still return
+  concrete types.
+- `u` and services read only through the typed readers of `Entry`; no `Any` and no raw
+  mapping access.
+- A domain specializing the base (`flext-ldif`) does it inside its own `m` namespace,
+  inheriting the reading; `flext-core` never imports a domain package.
+
 ## History
 
 | Date       | Change                                                                                                                                                                                                                                                                   | Section                                        | Authority                                                                                             |
