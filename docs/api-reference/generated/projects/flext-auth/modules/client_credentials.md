@@ -1,4 +1,4 @@
-# flext_infra.protocols_bootstrap
+# flext_auth.client_credentials
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_infra.protocols_bootstrap
+::: flext_auth.client_credentials
 
     options:
       show_root_heading: true

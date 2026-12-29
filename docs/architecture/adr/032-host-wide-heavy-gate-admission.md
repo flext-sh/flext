@@ -296,12 +296,14 @@ busy all day.
     as `not executed: admission queue full` with the current holders, never as a
     pass. Agents' direct invocations of those tools are denied by the host's
     command guard.
-19. **Local commands.** Local agent commands run through the host's command
-    runner, which delegates to `flext-infra run -- COMMAND [ARG...]` in the same
-    environment (for example `make lints`). It applies the configured CPU and
-    memory budget to the command tree on Linux with a usable user scope; without a
-    resource backend it warns and runs once. Admission, CI and the Make recipes
-    are unchanged by it.
+19. **Local commands.** An agent runs a local command bare from its checkout (for
+    example `make lints`): direnv gives the environment, and no runner, priority
+    or time limit goes in front of it (operator order, 2026-12-27). The verbs
+    size their worker pools from `execution_budget`; a bare Make command gets no
+    priority change, `ai-hub wip` lowers its own priority, and neither gets a kernel
+    CPU or memory limit (item 16). `flext-infra run` is retired
+    and leaves the code after its last caller, the host's command runner, drops it.
+    Admission, CI and the Make recipes do not change.
 
 ## Options considered
 
@@ -397,3 +399,4 @@ table.
 | 2026-12-24 | A commit-hook run no longer holds a batch start under load                                                                           | Decision 9        | 2026-12-24, flext-sfy14.33       |
 | 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34       |
 | 2026-12-25 | Kernel pressure for CPU and disk replaces the load per CPU                                                                           | Decision 9        | flext-giyik.1, flext-infra #3560 |
+| 2026-12-27 | Local commands run bare; the command runner is retired                                                                               | Decision 19       | 2026-12-27, flext-npv2p          |

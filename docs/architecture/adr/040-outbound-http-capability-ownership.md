@@ -91,8 +91,8 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
 The layers, the mechanism that carries each kind of reuse and the way a letter loads
 belong to the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md)
 and to [ADR-018](018-generator-declarations.md). This record adds what is specific to
-HTTP. The declarations already rise by MRO; these services are still copied above their
-owner:
+HTTP. The declarations already rise by MRO; on 2026-12-24 these services were copied
+above their owner:
 
 | Capability          | Owner in the hierarchy | Repeated in                                           | Lines |
 | ------------------- | ---------------------- | ----------------------------------------------------- | ----- |
@@ -103,7 +103,8 @@ owner:
 | HTTP client         | `flext-api`            | `flext-oracle-wms`, `http_client.py` and `auth.py`    | 500   |
 
 These 1,120 lines are candidates, not a promised balance: the replacement code is
-subtracted at each migration. The precedent is `flext-tap-ldap`, which went from 3,276 to
+subtracted at each migration. `_utilities/auth.py` of `flext-oracle-wms` stays, as the
+home of the credential port of the WMS account. The precedent is `flext-tap-ldap`, which went from 3,276 to
 914 lines when it became a thin driver
 ([ADR-006](006-thin-domain-drivers-over-meltano-bases.md#status)).
 
@@ -111,7 +112,9 @@ The two OIC token requests are not identical. The library sends `scope` with the
 header; the tap sends `audience` with the secret in the form. The
 [token endpoint reference](https://docs.oracle.com/en/cloud/paas/identity-cloud/rest-api/op-oauth2-v1-token-post.html)
 requires `scope` and defines no `audience`, so the form of the library stays. One request
-against a real identity service confirms it before the tap loses its own.
+against a real identity service confirms it before the tap loses its own. The
+[contract table](../../plans/2026-12-25-outbound-http-completion.md#contract-of-the-oracle-integration-service)
+records what the published reference says.
 
 ## Options and why the others fail
 
@@ -157,8 +160,8 @@ against a real identity service confirms it before the tap loses its own.
 | ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`               | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
 | 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
-| 12            | Direction                                                                          | the gap table above; no service migrated                                                                       |
-| Consumers     | Direction                                                                          | none migrated; order in the requirements                                                                       |
+| 12            | Merged in `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic` | [Steps 3–5](../../plans/2026-12-25-outbound-http-completion.md#steps). The real identity request remains unverified. |
+| Consumers     | Direction                                                                          | each keeps its own migration record                                                                            |
 
 ## Operator decisions
 
@@ -169,3 +172,9 @@ The operator approved the recommendations on 2026-12-24:
    [flext-api #269](https://github.com/flext-sh/flext-api/pull/269).
 2. Multipart upload waits: one internal consumer does not justify a shared capability.
 3. `flext-grpc` and `flext-plugin` are frozen until a consumer exists.
+
+On 2026-12-25 the operator accepted that the operations of `flext-oracle-oic` without a
+published endpoint leave without the transition of
+[ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
+On 2026-12-27 the operator extended it to the other names removed by
+[flext-oracle-oic #215](https://github.com/flext-sh/flext-oracle-oic/pull/215).
