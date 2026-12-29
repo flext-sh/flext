@@ -97,17 +97,17 @@ a kind that declares them is refused when the schema is parsed.
 
 ### The closed vocabulary
 
-| Key        | Values                                   | Default | Meaning                                                                           |
-| ---------- | ---------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| `syntax`   | `text`, `number`, `flag`, `map`, `entry` | `text`  | Type of the value.                                                                |
-| `required` | boolean                                  | `false` | Must be present after defaults.                                                   |
-| `many`     | boolean                                  | `false` | `text` only: sequence of strings (`tuple[str, ...]`).                             |
-| `values`   | list of strings                          | empty   | `text` only: closed set of accepted values.                                       |
-| `pattern`  | regular expression                       | absent  | `text` only: searched in the text (anchor with `^` and `$` for the whole value).  |
-| `default`  | value of the declared syntax             | absent  | Applied when the attribute is absent.                                             |
-| `when`     | mapping attribute to list of values      | empty   | Allowed only while each named sibling has one of the listed values.               |
-| `disjoint` | list of sibling attributes               | empty   | Keys of this `map` or `entry` cannot collide with the keys of the named siblings. |
-| `kind`     | a declared kind name                     | absent  | `syntax: entry` only: kind of the nested entries.                                 |
+| Key        | Values                                           | Default | Meaning                                                                           |
+| ---------- | ------------------------------------------------ | ------- | --------------------------------------------------------------------------------- |
+| `syntax`   | `text`, `number`, `flag`, `map`, `json`, `entry` | `text`  | Type of the value.                                                                |
+| `required` | boolean                                          | `false` | Must be present after defaults.                                                   |
+| `many`     | boolean                                          | `false` | `text` only: sequence of strings (`tuple[str, ...]`).                             |
+| `values`   | list of strings                                  | empty   | `text` only: closed set of accepted values.                                       |
+| `pattern`  | regular expression                               | absent  | `text` only: searched in the text (anchor with `^` and `$` for the whole value).  |
+| `default`  | value of the declared syntax                     | absent  | Applied when the attribute is absent.                                             |
+| `when`     | mapping attribute to list of values              | empty   | Allowed only while each named sibling has one of the listed values.               |
+| `disjoint` | list of sibling attributes                       | empty   | Keys of this `map` or `entry` cannot collide with the keys of the named siblings. |
+| `kind`     | a declared kind name                             | absent  | `syntax: entry` only: kind of the nested entries.                                 |
 
 Anything else is refused. Adding an option to the vocabulary requires an amendment to
 ADR-043; remodel the data first.
@@ -187,6 +187,39 @@ The reader is `mapping("environment")` (`Mapping[str, str]`). Invalid: a list va
 
 ```text
 widget 'alpha': attribute 'environment' expects a map; got list
+```
+
+**`syntax: json`**: any JSON-compatible value (text, number, boolean, null, list or
+object), preserved verbatim.
+
+```yaml
+demo:
+  kinds:
+    widget:
+      structured: {syntax: json}
+  widgets:
+    - id: alpha
+      structured:
+        retries: 3
+        nested: {enabled: true}
+        labels: [one, " two "]
+        empty: null
+```
+
+The reader is `payload("structured")` (`t.JsonValue`): the value is returned exactly as
+declared, including nested objects, lists and whitespace. The reader is named `payload`
+because `json` is a method of Pydantic's `BaseModel`. Invalid: a `many` option on a `json`
+attribute:
+
+```text
+kind 'widget': attribute 'structured' uses 'many' with syntax 'json'; 'many' requires 'text'
+```
+
+A consumer that needs a typed value validates the returned JSON once through its owning
+Pydantic model at its typed view. Invalid reader for a `text` attribute:
+
+```text
+widget 'alpha': attribute 'name' is declared as text; payload() expects json
 ```
 
 **`syntax: entry`**: nested entries, a mapping from destination name to attributes.
@@ -421,6 +454,7 @@ The reader name is the schema syntax:
 | `number`             | `entry.number(key)`        | `float`               |
 | `flag`               | `entry.flag(key)`          | `bool`                |
 | `map`                | `entry.mapping(key)`       | `Mapping[str, str]`   |
+| `json`               | `entry.payload(key)`       | `t.JsonValue`         |
 | `entry`              | `entry.entries(key)`       | `tuple[p.Entry, ...]` |
 | any attribute        | `entry.has_attribute(key)` | `bool`                |
 
