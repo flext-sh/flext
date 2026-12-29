@@ -16,7 +16,7 @@
 
 > **AUTO-GENERATED — DO NOT EDIT MANUALLY.** Sources: `docs/` tree (manual-curated), CRG
 > graph (code knowledge graph), and `mkdocstrings` directives (live from code).
-> Regenerate with: `make check`
+> Regenerate with: `ai-hub run -- make check`
 
 ## Purpose
 
@@ -169,7 +169,7 @@ The knowledge index is refreshed by the codegen conform transaction. From the wo
 root:
 
 ```bash
-make check
+ai-hub run -- make check
 ```
 
 - **Manual & Curated** sections are authored by hand and synced via PR review.

@@ -14,11 +14,9 @@
 
 <!-- TOC END -->
 
-**Status**: Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
-
-**Amendment status**: ACCEPTED TARGET for error boundaries and logging
-
-**Reviewed**: 2026-12-08
+- **Status:** Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
+- **Amendment status:** ACCEPTED TARGET for error boundaries and logging
+- **Reviewed:** 2026-12-08
 
 The `r[T]` contract is implemented. Core publishes the required logging methods;
 consumer adoption and boundary behavior require runtime qualification at the
@@ -61,11 +59,11 @@ Only the process owner or supervisor decides termination; logging records that
 decision. Propagation does not log the same failure again. Native diagnostics
 remain in the receipt or log alongside the concise CLI message.
 
-| Level | FLEXT handling contract |
-| --- | --- |
-| `WARNING` | Evidence establishes no functional impact. Report the condition; its label alone does not block execution or completion. A failed capability cannot be reclassified as a warning. |
-| `ERROR` | An explicit owner policy has recovered the failure with verified postconditions, or permits a daemon loop to continue after failure. Preserve the failed operation and distinguish verified recovery from permitted continuation. |
-| `FATAL` | At a CLI boundary, emit once for the final failed exit, including a controlled nonzero exit. A daemon emits FATAL only on grave unrecoverable termination. Only the process owner or supervisor terminates, preserving the original cause, diagnostic and nonzero status. |
+| Level     | FLEXT handling contract                                                                                                                                                                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WARNING` | Evidence establishes no functional impact. Report the condition; its label alone does not block execution or completion. A failed capability cannot be reclassified as a warning.                                                                                         |
+| `ERROR`   | An explicit owner policy has recovered the failure with verified postconditions, or permits a daemon loop to continue after failure. Preserve the failed operation and distinguish verified recovery from permitted continuation.                                         |
+| `FATAL`   | At a CLI boundary, emit once for the final failed exit, including a controlled nonzero exit. A daemon emits FATAL only on grave unrecoverable termination. Only the process owner or supervisor terminates, preserving the original cause, diagnostic and nonzero status. |
 
 No retry, fallback or alternate path is invented to meet those classifications.
 A failed recovery is evaluated by its remaining impact and retained as failure.
@@ -81,7 +79,7 @@ every failed Result. Defaults and recovery combinators require the same declared
 domain policy and cannot erase evidence.
 
 **Provider and qualification.** Core publishes these methods in its existing
-[logging owner](https://github.com/flext-sh/flext-core/blob/6bf8d156a1f86258aa7042e86e44b22bca9fbbfb/src/flext_core/_utilities/logging.py),
+[logging owner](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_utilities/logging.py),
 composed into the public `u` facade. Verify the installed provider's actual
 signature before a consumer calls it. Missing capability is fixed upstream, never
 through a consumer wrapper, fallback logger or manually authored facade projection.

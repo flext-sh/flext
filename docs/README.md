@@ -25,6 +25,7 @@ Project-specific implementation guidance stays in each package's own `README.md`
   and the engineering conformance review shared by workspace and member docs.
 - [Documentation Index](index.md)
 - [Architecture Index](architecture/README.md)
+- [PRD Index](prd/README.md)
 - [Guides Index](guides/README.md)
 - [Projects Index](projects/README.md)
 - [API Reference Index](api-reference/README.md)
