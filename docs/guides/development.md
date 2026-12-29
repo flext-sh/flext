@@ -53,8 +53,9 @@ retains and uses Testmon; a direct test-runner invocation is invalid evidence.
   Use canonical Pydantic presets and typed ports, not model-local algorithms.
 - Search and reuse domain-owned public helpers first. SSOT, YAGNI, DRY, and SOLID
   prohibit speculative abstractions and parallel/divergent implementations.
-- Inject `p` ports at the `api` composition root; keep Clean Architecture dependencies
-  inward and config/settings at layer zero, with no runtime import of build tooling.
+- Declare `p` ports on the owning service, which selects their implementations;
+  keep Clean Architecture dependencies inward and config/settings at layer zero,
+  with no runtime import of build tooling.
 - Tests use public facades, `tm`, the unified `conftest.py`, and typed shared fixtures.
 - Mocks, fakes, stubs, patching, private construction, duplicated setup, and hardcoded
   project-owned values are prohibited.
@@ -64,7 +65,9 @@ retains and uses Testmon; a direct test-runner invocation is invalid evidence.
 ## Documentation ownership
 
 Root guides are the writable source for generated member guides. Update the root source,
-then use `make check`; never hand-edit generated copies.
+then use `make check`; never hand-edit the generated member pages, which link the
+branch-matched root guide instead of copying it
+([ADR-010](../architecture/adr/010-unified-project-standardization-via-codegen.md#member-guide-link-pages-amended-2026-12-12)).
 
 ## Related guides
 

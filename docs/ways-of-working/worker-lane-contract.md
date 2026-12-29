@@ -31,8 +31,9 @@ the canonical authorities first; this file only adds lane discipline.
 - Universal skills: `~/.agents/skills/project-wide/shell/make-check/SKILL.md`,
   `~/.agents/skills/agent-wide/verification/verification-loop/SKILL.md`
 - Config/settings SSOT: [ADR-005][adr-005]
-- Command and test policy: `~/agents/rules/workflow/canonical-commands.md`
-- Inter-session mail: `~/agents/rules/coordination/inter-session-mail.md`
+- Command and test policy: the canonical-commands rule of the operator's governance
+  catalog
+- Inter-session mail: the inter-session mail rule of the operator's governance catalog
 
 [governance-md]: ../GOVERNANCE.md
 [adr-005]: ../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md

@@ -82,7 +82,7 @@ another repository) before the slice lands; it is never narrowed, skipped or sup
    `docs/v8-service-base-plan`: this plan and ADR-019 (Proposed), gates, PR, merge.
 4. **Beads:** renumbered, new beads created, dependencies added; cross-notes on
    `flext-v3mzx`, `flext-edcqq`, `flext-itpd1.3` (gitlink divergence evidence), and the
-   epic linked to the ai-hub plan v3 phase 1.1 (`aihub-5j4cw`).
+   epic linked to the host runner plan v3 phase 1.1 (a private epic).
 
 ## F1 — Contract core (flext-core)
 
