@@ -33,9 +33,10 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
   recovery under ADR-001; a WARNING label alone does not block completion.
 - **The declaration-projection phase within local `make check` uses typed AST,
   never Rope, and stays below twenty seconds.** Reuse the existing parsed inventory
-  (no second parse/scan); Rope semantic refactoring belongs to `make mod`; stage
-  budgets are typed configuration. A generation phase that opens a Rope workspace
-  or re-parses sources violates that contract. ADR-037 separately requires local
+  (no second parse/scan); stage budgets are typed configuration. The
+  `import-normalization` codemod runs on Rope before this phase, outside its budget
+  (ADR-037); other Rope semantic refactoring belongs to `make mod`. A projection
+  phase that opens a Rope workspace or re-parses sources violates that contract. ADR-037 separately requires local
   check to converge generation, repair and formatting before gates; CI check is
   verify-only. The whole check is not limited to declaration projection.
 - Before changing code, search libraries, the project, worktrees, local and remote

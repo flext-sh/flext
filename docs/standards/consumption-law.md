@@ -133,14 +133,16 @@ exact gate evidence in its active Bead.
 own declaration placement: `c` owns constants, `t` type aliases, `p` protocols and
 `m` Pydantic data models. Protocol signatures and Pydantic validation follow their
 declared contracts; they do not authorize reusable application behavior in those
-families. `u` owns reusable behavior. Bases, services, the API composition root and
+families. `u` owns reusable behavior. Bases, services, the API facade and
 the thin CLI compose those capabilities within their declared responsibilities.
 Operational facades retain their own contracts; they are not classified as methodless
 data merely because they have short public names.
 
 **Reverse imports**: `TYPE_CHECKING`-only. `c` never imports `m` at runtime.
 
-**One public `api.py` per package** as composition root; thin `cli.py`.
+**One public `api.py` per package**, the MRO facade over the ports; thin `cli.py`. The
+owning service selects each implementation
+([ADR-019 Decision 2](../architecture/adr/019-service-contract-ports-operations.md#decision)).
 
 **Internals**: under `_[module]/*.py` starting with `base.py`.
 
