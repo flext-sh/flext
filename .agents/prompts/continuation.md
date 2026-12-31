@@ -20,7 +20,7 @@ Read, in order:
   merge that integration tip with `--no-ff`, resolving conflicts locally before
   continuing. The rig only receives validated merges; `0.13.0-dev` stays untouched
   until the operator opens it.
-- Use Gas City Beads as the sole work tracker, through the `ai-hub wip` verbs run bare
+- Where Beads is selected, use Gas City Beads as the sole work tracker, through the `ai-hub wip` verbs run bare
   from the checkout: inspect the selected Bead, claim it, and record evidence there.
 - Use only root `make` commands for FLEXT validation. Never use direct tool commands to
   bypass the project dispatcher.

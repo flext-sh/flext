@@ -24,7 +24,10 @@ FLEXT facts every task needs.
 | Work on any other retired law or codemod | [plan of the retired laws](docs/plans/2026-12-25-retired-law-batches.md), which orders the codemod program                               |
 | Which open requirement to take next      | [program plan](docs/plans/2026-12-25-program-completion.md): it orders the others and has the prompt that starts an agent                |
 | One member's facts                       | that member's `AGENTS.md`                                                                                                                |
-| Work, status and evidence                | the active Bead                                                                                                                          |
+| Work, status and evidence                | the active Bead where Beads is selected; otherwise the pull request                                                                      |
+
+Beads is optional: FLEXT never requires, validates or writes `.beads`, and no Beads
+hook blocks anything.
 
 ## Least Code First
 
@@ -100,7 +103,7 @@ The commit hook, and CI when it is active, run one cycle, once and in this order
 The cycle of one slice is setup on a lane from the integration tip, full implementation,
 proof at the real entry point, regression test and `make lints`, independent review, one
 recording per finished phase, merge of the integration tip with `git merge --no-ff`,
-pull request, merge, the same proof on the tip, and the bead closed. If the tip moved,
+pull request, merge, the same proof on the tip, and the bead closed where Beads is selected. If the tip moved,
 the proof and the affected tests run again. An active author gets one return with the
 edit ready; otherwise the reviewer fixes it and takes it to the merge. Whoever repaired
 does not approve the repair. Only a defect that blocks
