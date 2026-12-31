@@ -155,8 +155,8 @@ owned by the FLEXT side. Laws: [ADR-028](../architecture/adr/028-facade-boundary
 - Every other retired law by codemod (P0, operator order 2026-12-25): the [plan of the
   retired laws](../plans/2026-12-25-retired-law-batches.md) has the order of the whole
   program, one goal prompt for any agent with Git access, and 61 laws that take 178 old
-  ids. The operator refused new lint keys on 2026-12-25, so each law has its row or its
-  phase. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, or delivery
+  ids. On 2026-12-25 the operator authorized one new lint key, `ruff.lint.isort.required-imports`,
+  and refused the others, so each other law has its row or its phase. Bead `flext-brr3y.17`, restoration `flext-brr3y.16`. Next: line 1, or delivery
   2c, 3a, 3c or 4a. No operator decision of the PRD is open.
 - One Rope cycle (P0, operator order 2026-12-24): `libcst` leaves 11 files, `ast.parse`
   leaves 59, and the projection becomes a callback, in slices 5 to 8 of the
