@@ -185,5 +185,7 @@ in the commit.
 A site with no rope-expressible equivalent (for example, runtime-object
 semantics: `is`-identity, `__mro__` of live classes, protocol checks) is
 reported as `BLOCKED-ON-ROPE-CAPABILITY` with the rope API evaluated, and
-stays untouched until the operator rules; an alternative parser is never
-silently kept.
+keeps its source; an alternative parser is never silently kept. The site stays
+a violation and the rule is completed at its owner
+([ADR-028 Decision 21](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21),
+item 5).
