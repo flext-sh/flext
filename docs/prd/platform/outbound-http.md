@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer.
-  The operator suspended the delivery on 2026-12-27
+  The operator suspended the delivery on 2026-12-27 and ordered it finished on 2026-12-31
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
@@ -272,3 +272,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |
 | 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
 | 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |
+| 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order               | operator order to finish          |
