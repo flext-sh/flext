@@ -236,7 +236,7 @@ on the staged provider reproduces the run.
 
 | Workspace declaration                                                                                                                                             | Infra implementation                                                                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Codemod native utilities](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/_codemod/native_package_utilities.py) |
+| [ADR-028 Decision 17](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) requires one snapshot/planner per repository. | [Workspace snapshot owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/workspace_snapshot.py)                |
 | [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18) owns one generalized source rule per law.     | The authored catalog is the single rule owner; repository plans bind computed facts to it.                                                          |
 
 Every finding is the native match; no Python admission runs after the scan. A
@@ -646,13 +646,11 @@ the call evaluates B before A. A nearby expression with observable effects is a
 required counterexample to the claim that this rewrite always preserves order.
 The pattern alone does not establish that those effects are absent.
 
-The comparison fixture
-also expects different lazy and eager event sequences for the original assertion
-and the rewritten call. Python evaluates an
+Python evaluates an
 [assertion message](https://docs.python.org/3.13/reference/simple_stmts.html#the-assert-statement)
 only after its condition fails; a call argument is evaluated before the call.
-A test that accepts both traces does not prove unchanged behavior. The runtime
-counterexample must compare each admitted form against the same intended
+A test that accepts both evaluation orders does not prove unchanged behavior. The
+runtime counterexample must compare each admitted form against the same intended
 observable contract, including the successful path where the message is unused.
 
 The correction belongs to the existing admission and rewrite owner. Preserve the
@@ -660,7 +658,7 @@ required evaluation or establish and test the precise preconditions for an
 equivalent emitted form. Until then, retain the source and report the unproved
 precondition through the existing receipt. This qualification does not disable
 the mandatory unsafe-fix channel or change rule severity, scope or `unfixable`
-policy. The cited source and fixture establish a qualification gap; the complete
+policy. The cited source establishes a qualification gap; the complete
 native transformation pipeline was not executed in this documentation review.
 
 Classify a finding against its actual law: language/type requirement, accepted FLEXT

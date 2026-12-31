@@ -198,7 +198,7 @@ the published integrated SHA as well.
    coordinator maintains dependencies, integration decisions, and the serialized window
    of generation, environment, and gates.
 2. Preserve WIP and review commits staged by explicit path. Reconcile superseded
-   tips under [fleet integration continuity](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#fleet-integration-continuity).
+   tips under [lane convergence and safe retirement](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#conventions--patterns).
 3. Publish members before updating the root gitlinks. Push fast-forward; divergence
    requires absorption through merge and revalidation, never rebase or force-push.
 4. Revalidate gates, generation convergence, and runtime on the published integrated
