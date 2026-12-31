@@ -124,7 +124,8 @@ Source, generated consumers, runtime proof and integration remain separate state
 3. **Only a blocking defect stops the epic.** A defect that blocks the epic's next step,
    the integration tip or the runtime is fixed immediately at its owner. A defect of the
    slice's own diff or acceptance is part of the slice and is never recorded unfixed.
-   Every other defect becomes a bead with its proof and enters the queue.
+   Every other defect is recorded with its proof in the work record (a Bead where
+   Beads is selected, otherwise the pull request) and enters the queue.
 
 4. **No incomplete or red code reaches a published or integration line.** Red or
    incomplete work is committed only on a lane branch and pushed only to a
@@ -189,7 +190,7 @@ Source, generated consumers, runtime proof and integration remain separate state
 > flext-7a8hs. Until it lands, CI keeps executing the gates.
 
 A slice is complete only when every step below has passed, in this order, with the
-command, working directory, exit code and decisive output recorded on its bead:
+command, working directory, exit code and decisive output recorded in its work record:
 
 No global gate precedes the implementation or its proof. After source changes, refresh
 the affected evidence; a green member or a stale whole-workspace run does not replace it.
@@ -233,7 +234,7 @@ its own shutdown time; charging them to an item budget fails healthy runs.
 7. Merge of the integration tip into the lane with `--no-ff`. The merged head needs
    `make check` and `make tests` proven on that exact commit; a clean merge does not fire
    the commit hook. Until the landing verb proves that commit by itself (`aihub-tit9c`),
-   run `make lints` and `make tests` on the merged head, record on the bead that
+   run `make lints` and `make tests` on the merged head, record in the work record that
    `make check` is not verified on that commit, and have that exact head reviewed; never
    run `make check` by hand. If the tip moved, the
    runtime proof and the affected tests run again. A conflict resolution is new work: a
@@ -242,7 +243,7 @@ its own shutdown time; charging them to an item budget fails healthy runs.
    active, merge. Until `flext-7a8hs` lands, active CI runs the gates; after it, no gate
    runs again on the integration branch, because the merged tree is the attested tree.
 9. The proof of item 3 again, on the integration tip.
-10. Bead closed with four-source evidence.
+10. Work record closed with four-source evidence.
 
 ## Prohibited
 

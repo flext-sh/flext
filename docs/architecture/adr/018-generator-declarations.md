@@ -35,10 +35,10 @@ consumer; FLEXT neither imports AI Hub/CRG nor implements another wiki renderer.
 Only the elected checkout's current graph and authenticated source state support
 current evidence. Native summaries retain explicit coverage limits and cannot
 prove absence or complete source coverage. ADRs own decisions, CRG describes
-observed structure, and Beads owns intent, acceptance and execution evidence.
+observed structure, and the work record owns intent, acceptance and execution evidence.
 Confirmed CRG findings update the existing canonical issue when equivalent;
 distinct work receives a linked issue only after source/runtime verification.
-Wiki generation never creates or closes Beads by itself.
+Wiki generation never creates or closes work records by itself.
 
 <!-- TOC START -->
 
@@ -1438,7 +1438,7 @@ consumes this contract and links back to this decision.
 
 Order of execution (operator): law → extermination of lists, manual declarations and
 their permissions → generator/detector/fix repair → census by the validator → automatic
-correction (`make mod`) → consumers → strict compliance → close. One bead per phase;
+correction (`make mod`) → consumers → strict compliance → close. One recorded unit per phase;
 work in the authorized shared-workspace boundary; preserve published effects and
 concurrent WIP; never a manual mass fix. The 2026-10-29 recovery supersession
 above requires authenticated fix-forward reconciliation of an unsuccessful
@@ -1494,8 +1494,8 @@ transaction's partial effects, without restoring its preimages.
   `make fix` are no-ops, on every repository.
 - Logical LOC measured by the canonical verb before the first commit and after the last;
   the delta is recorded on `flext-0in0k`.
-- `bd lint --json` clean for every bead of the epic; each closes with SHA, command and
-  exit code.
+- `bd lint --json` clean for every bead of the epic where Beads is selected; each phase
+  record closes with SHA, command and exit code.
 
 ## 0.13 unified planning reconciliation (documentation only)
 

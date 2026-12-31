@@ -88,7 +88,7 @@ validation. It owns the operation order and unchanged-input convergence proof.
 These are requirements, not green receipts; see the
 [stabilization runbook](ways-of-working/stabilization-checkpoint-0.12.md).
 
-Beads records execution state, not runtime truth. Local/private plans remain session
+The work record holds execution state, not runtime truth. Local/private plans remain session
 context and are not automatic authority or publication sources.
 
 ## Scope Boundary

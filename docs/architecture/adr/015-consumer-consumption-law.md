@@ -156,7 +156,7 @@ runtime-census consumer cutover is still pending:
 Follow root `AGENTS.md` for current workspace/orchestration ownership and
 [ADR-029](029-always-working-one-complete-cycle.md) for admission, the complete
 cycle and integrated proof. Global Git governance owns preservation and reviewed
-non-rewriting landing. Close Beads only with registered state, integration history,
+non-rewriting landing. Close work only with registered state, integration history,
 measured reality and integrated code.
 
 Zero residue follows

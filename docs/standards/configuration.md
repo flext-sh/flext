@@ -81,7 +81,7 @@ A missing command or tool, warning, stale projection or second-run mutation is a
 at its canonical owner.
 
 This standard records requirements, not runtime results. Fleet stability needs complete
-evidence on published integrated SHAs before another cycle begins. Beads records
+evidence on published integrated SHAs before another cycle begins. The work record holds
 execution state; it is not runtime authority. Local/private plans remain session
 context, not publication sources or substitutes for the typed owner and real consumer
 evidence.
