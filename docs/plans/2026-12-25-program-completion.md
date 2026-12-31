@@ -91,57 +91,59 @@ repository has zero errors and zero warnings in make check and make tests.
 
 ## Resume here
 
-Read on 2026-12-31 between 13:40 and 14:00 UTC, from GitHub and from a new Python 3.13
-environment. It ages in hours: repeat each reading before you trust it, and replace this
-section instead of adding to it.
+Read at the tips on 2026-12-31, 13:50 UTC. It ages in hours: repeat each reading before
+you trust it, and replace this section instead of adding to it.
 
-**The published tips import.** `flext-core` `e61a2205`, `flext-cli` `e0674be9`,
-`flext-infra` `05f45152` and `flext-tests` install from Git together; `m` and `u` of the
-first three and `tm` open, and `python -m flext_infra --help` runs. The `NameError` of
-2026-12-25 is closed.
+**The tips import.** `flext-core` `e61a22050`, `flext-cli` `e0674be92` and `flext-infra`
+`05f45152` open together in a new process, and `python -m flext_infra --help` answers.
+The interpreter was the root environment, with its older Rope lock.
 
-**The older pull requests are merged.** Those that this section listed for `flext`,
-`flext-core`, `flext-cli` and `flext-infra` have merged. `flext-meltano` #241 was not read.
-[flext #1104](https://github.com/flext-sh/flext/pull/1104) is open.
+**The locks lag behind the producers.** The 32 locks name nine revisions of the Rope
+fork, three of them at `d5d3826a`, and 30 of them name 17 revisions of `flext-infra`. The
+root lock pins Rope `be0f37cd`, 17 commits behind its members. A repository behind the tip
+is judged by old laws, so its zero proves little. See [Locks](#locks).
 
-**What got worse or did not move.**
+**The Rope fork is behind upstream.** `dc-use` is six commits behind `python-rope/rope`.
+Among them, [rope#1000](https://github.com/python-rope/rope/pull/1000) preserves explicit
+lazy imports and [rope#1068](https://github.com/python-rope/rope/pull/1068) fixes line
+splitting on form feeds and Unicode line separators.
 
-| Measure                                           | 2026-12-25 | 2026-12-31                 |
-| ------------------------------------------------- | ---------- | -------------------------- |
-| Rope revisions in the 31 locks                    | 6          | 9; 3 locks have `d5d3826a` |
-| `flext-infra` revisions in the locks              | 19         | 17; no lock has `05f45152` |
-| `ast.parse` calls in the `src` of `flext-infra`   | 153 in 56  | 141 in 48 files            |
-| Deliveries of the retired laws with a recorded PR | none       | none                       |
+**Pull requests.** The nine that the previous reading listed as open are merged. Read the
+current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
+for [step 0](#step-0-finish-what-is-open).
 
-The root gitlinks of `flext-core` (`3ba297bd`), `flext-cli` (`9eefcc1e`) and `flext-infra`
-(`0ebaffdf`) are behind the tips. `flext-infra` merged codemod changes on 2026-12-31
-(#3677 to #3686) that the [progress table](2026-12-25-retired-law-batches.md#progress)
-does not record: read them before you start a delivery, or you build it twice.
+**Waiting for the operator:** decision 11 of
+[least code](../prd/infra/infra-least-code.md#open-decisions). Until it is answered, a
+project with a public class in a utility domain does not reach a `flext-infra` newer
+than 2026-12-24.
 
-**Next actions, in this order**
+**Next actions.** This order replaces the row order of [order of work](#order-of-work)
+while this section stands.
 
-1. Close what is open, one owner for each topic: adopt each branch, or retire it with its
-   reason ([step 0](#step-0-finish-what-is-open)).
-2. Take delivery 3d of the laws: `production-usage` can change what a program does,
-   because it makes a method private without a look at the subclasses.
-3. Take [step E](#step-e-code-without-a-consumer-leaves). Six members that leave are six
-   locks that need no upgrade.
-4. Move the [locks](#locks) of the members that stay, `flext-cli` first, then the root
-   gitlinks.
-5. Record in the progress table the codemod that merged since 2026-12-25, then take
-   deliveries 1, 2c, 3a, 3c and 4a.
-6. Prove value with a user: one real run of `flext-tap-oracle-wms`, and the first
-   delivery that each consumer project puts ahead of refactoring.
+1. Close what is open, one owner for each topic ([step 0](#step-0-finish-what-is-open)).
+2. Take [step E](#step-e-code-without-a-consumer-leaves) first: each of the six members
+   that leave has its own lock, and none of the six then needs an upgrade.
+3. Correct delivery 3d in `flext-infra` before any more laws are applied:
+   `production-usage` makes a method private without a look at the subclasses, so it can
+   change what a program does.
+4. Move the [locks](#locks) of the members that stay, `flext-cli` first, which also
+   carries the correction of 3d, then move the root gitlinks.
+5. Record in the [progress table](2026-12-25-retired-law-batches.md#progress) the codemod
+   that merged since 2026-12-25 before you start a delivery, or you build it twice. No row
+   names a pull request yet.
+6. Prove value with a user: one real run of `flext-tap-oracle-wms`.
 
-Decision 11 stops only the projects whose `u` publishes a class. The other actions do not
-wait for it.
+Decision 11 stops only the projects whose `u` publishes a class.
 
-**Not proven, and nobody may report it as done**
+**Not rechecked since 2026-12-25, and nobody may report it as done**
 
 - `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
 - No pipeline of the connectors has a proven run.
-- The complete suites did not run for this reading.
-- The import proof above is not an automatic gate: nothing repeats it after a merge.
+- The complete suite of `flext-infra` did not run, and two slow files were red:
+  `test_codegen_candidate_bootstrap.py` (case `root-source`) and
+  `test_gen_respects_invocation_scope.py`.
+- GitHub Actions did not run the main CI. The evidence was the commit hook of each clone.
+- The bead states of `flext-0kmbr` (outbound HTTP).
 
 ## Order of work
 
@@ -194,8 +196,8 @@ works.
 
 ### Locks
 
-On 2026-12-31 the 31 locks named nine revisions of the Rope fork and seventeen of
-`flext-infra`; three locks have the newest Rope, `d5d3826a`. A repository
+On 2026-12-31 the 31 member locks named nine revisions of the Rope fork and seventeen of
+`flext-infra`; three have the newest Rope, `d5d3826a`. A repository
 behind the tip is judged by old laws, so its zero proves little.
 
 - [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
@@ -219,12 +221,12 @@ the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-compl
 which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
 before you write code.
 
-| Slice | Repository             | Refactor what exists                                                                                                                           | Exit                                                                                     |
-| ----- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)                                                                        | A secret with `&`, `%` and `+` reaches the server unchanged                              |
-| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214)          | One paginated read, tested against a local HTTP server                                   |
+| Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
+| ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
 | 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
-| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194)           | The account goes only to the configured instance                                         |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
 
 `flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
 without adding a capability.
@@ -392,7 +394,7 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open, and the locks wait for the first one:
+Still open. The locks of a project whose `u` publishes a class wait for the first one:
 
 1. **Where a public class of `u` goes**, decision 11 of the
    [PRD](../prd/infra/infra-least-code.md#open-decisions). `u` publishes only
