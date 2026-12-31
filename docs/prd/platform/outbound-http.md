@@ -272,3 +272,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |
 | 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
 | 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |
+| 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order               | operator order to finish          |

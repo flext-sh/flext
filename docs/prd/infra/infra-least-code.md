@@ -361,11 +361,14 @@ longer declares it.
     and joins `FlextMeltanoTypes` and `FlextLdifTypes`; the `t` of `flext-meltano` alone has
     no `Ldif`. Eight facades in six members have this form, and they stay.
 
-11. Settled by the law in force, with no new answer needed: `u` publishes only operations
+11. Closed on 2026-12-31 by reading the law in force, not by a new answer of the operator:
+    `u` holds behavior only
     ([ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md),
-    Decision 4, and Decision 21, item 2). The project moves each public class of `u` to `m`
-    or to the service that owns its state, and then takes the current `flext-infra`. Only a
-    change to the generator so that `u` publishes classes would need the operator.
+    Decision 4), and no other form is admitted (Decision 21, item 2). Each public class of
+    `u` moves to the family of its kind. A class that holds state and methods has no family
+    by kind; this page derives that it belongs to the service that owns the state. The
+    project then takes the current `flext-infra`. Letting `u` publish classes would change
+    the law and needs the operator.
 
 ## Research evidence
 

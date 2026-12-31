@@ -112,10 +112,10 @@ splitting on form feeds and Unicode line separators.
 current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
 for [step 0](#step-0-finish-what-is-open).
 
-**Nothing here waits for the operator.** Decision 11 of
-[least code](../prd/infra/infra-least-code.md#open-decisions) is settled by the law in
-force: a project with a public class in a utility domain moves the class to `m` or to its
-service, and then takes the current `flext-infra`.
+**Decision 11 no longer waits for the operator.** The law in force settles it, as
+[least code](../prd/infra/infra-least-code.md#open-decisions) records: a project with a
+public class in a utility domain moves the class to the family of its kind or to the
+service that owns its state, and then takes the current `flext-infra`.
 
 **Next actions.** This order replaces the row order of [order of work](#order-of-work)
 while this section stands.

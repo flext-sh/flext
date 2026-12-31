@@ -997,9 +997,10 @@ imports each of the five letters and loads none of them.
   - Another module reads the operations of the facade, not the facade as a module object.
 - **A public class in `u` is refused.** A call cannot answer for a class, so a domain that
   publishes one is refused. [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md),
-  Decision 4, gives `u` behavior only, and Decision 21, item 2, admits no other form: the
-  class moves to `m` or to the service that owns its state. No agent changes the generator
-  to admit classes; that change would need the operator.
+  Decision 4, gives `u` behavior only and sends a class to the family of its kind;
+  Decision 21, item 2, admits no other form. Two answers were put to the operator on
+  2026-12-25. The law in force already gives the first one, so no project waits. No agent
+  changes the generator to admit classes; that change needs the operator.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
