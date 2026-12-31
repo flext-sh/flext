@@ -112,10 +112,10 @@ splitting on form feeds and Unicode line separators.
 current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
 for [step 0](#step-0-finish-what-is-open).
 
-**Decision 11 no longer waits for the operator.** The law in force settles it, as
-[least code](../prd/infra/infra-least-code.md#open-decisions) records: a project with a
-public class in a utility domain moves the class to the family of its kind or to the
-service that owns its state, and then takes the current `flext-infra`.
+**Decision 11 no longer waits for the operator.** The law in force refuses a public class
+in a utility domain, and [least code](../prd/infra/infra-least-code.md#open-decisions),
+item 11, says where the class goes and which part is derived. The project moves the class
+and then takes the current `flext-infra`.
 
 **Next actions.** This order replaces the row order of [order of work](#order-of-work)
 while this section stands.
@@ -392,7 +392,7 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open. None of them stops a step:
+Still open. Neither stops the locks; the first is asked inside step E:
 
 1. **Archive each repository that left.** Ask at step E, one by one.
 2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
