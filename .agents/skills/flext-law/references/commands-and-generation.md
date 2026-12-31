@@ -23,7 +23,8 @@ is the bind stage and always runs. The work cycle is:
 4. Apply the root Build & Test cycle (`AGENTS.md#build--test`): no-change projection,
    real public runtime and tests for the affected repositories. Keep the fresh
    import and model-construction behavior required by the active acceptance.
-5. Commit by explicit paths and record the bead evidence.
+5. Commit by explicit paths and record the evidence in the bead where Beads is selected;
+   otherwise in the pull request.
 
 The operator order of 2026-12-24 (ADR-028 Decision 17) ends direct use of `ast` and
 `libcst`. The declaration-projection phase within local `make check` is a callback of the

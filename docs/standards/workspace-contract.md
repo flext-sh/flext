@@ -171,8 +171,9 @@ Consumer adoption requires runtime qualification at the installed revision.
 1. **Interruption rule.** Only a defect that blocks the epic's next step
    or breaks the integration tip or runtime stops the epic; fix it at its owner
    immediately. A defect of the slice's own diff or acceptance is part of the slice and
-   is never recorded unfixed. Every other defect becomes a bead with proof and enters
-   the queue. Do not close a phase while carrying blocking unresolved defects. A
+   is never recorded unfixed. Every other defect is recorded with proof (as a bead where
+   Beads is selected; otherwise in the pull request) and enters the queue.
+   Do not close a phase while carrying blocking unresolved defects. A
    diagnostic label alone establishes neither a defect nor readiness; apply ADR-001 to
    its evidenced functional impact.
 2. **Strict change control.** Preserve functionality and business rules unless the
@@ -249,7 +250,7 @@ scope-specific delta.
 | Architecture | the accepted, topic-owning record in `docs/architecture/adr/`                                   | precise technical decisions, their scope, consequences, and supersession links                                     |
 | FLEXT        | this root file and `.agents/skills/flext-law/SKILL.md`                                          | workspace routing, FLEXT-wide application and enforcement of accepted decisions, Make control plane, and fleet law |
 | Scope        | the nearest member or standalone `AGENTS.md`                                                    | only narrower domain facts, public surfaces, and explicit exclusions                                               |
-| Execution    | the active Bead                                                                                 | current intent, ownership, dependencies, phase, evidence, and stop condition; never a conflicting design decision  |
+| Execution    | the active Bead where Beads is selected; otherwise the pull request                             | current intent, ownership, dependencies, phase, evidence, and stop condition; never a conflicting design decision  |
 
 The host runner distributes and validates managed projections; it does not become the
 authority for global or FLEXT law. The local provider exposes the exact branch-matched
