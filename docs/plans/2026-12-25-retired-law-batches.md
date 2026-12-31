@@ -204,8 +204,8 @@ of [the native options](#native-options-first), 11e to the layers that he
 [withdrew](#laws-whose-reason-ended), and nobody uses them again. Several
 deliveries change the Catalog: merge the tip before each one, and keep each row whole.
 
-**What can start today:** line 1, and 2c, 3a, 3c, 3d, 4a and 8m. The rest waits for one of
-these.
+**What can start today:** line 1, and 2c, 3a, 3c, 3d, 4a and 8m. The rest waits for
+one of these.
 
 ### Prompt for one delivery
 
@@ -1240,7 +1240,7 @@ detail of their own lines.
 | 8j       | *Runtime*                                         | Not started                                                                      |              |          |
 | 8k       | *Runtime*                                         | Not started                                                                      |              |          |
 | 8l       | *Runtime*                                         | Not started                                                                      |              |          |
-| 8m       | *Annotations*                                     | Not started                                                                      |              |          |
+| 8m       | *Annotations*                                     | Ready to start                                                                   |              |          |
 | 9a       | *Engine*                                          | Not started                                                                      |              |          |
 | 9b       | *Engine*                                          | Not started                                                                      |              |          |
 | 10a      | *Modules*                                         | Not started                                                                      |              |          |
