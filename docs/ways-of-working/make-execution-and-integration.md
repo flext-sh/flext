@@ -53,7 +53,7 @@ the exact revisions and remaining checks.
 
 Start with the symptom. Follow the link to the owner, reproduce the behavior
 and attach the before and after evidence to the same change. Keep the current
-implementation state, owner and remaining work in the existing Bead. Use the
+implementation state, owner and remaining work in the existing work record. Use the
 [October handoff](make-consolidation-handoff.md) for historical context only.
 
 | Symptom                                    | First question                                     | Action                                                     |
@@ -1301,7 +1301,7 @@ each affected consumer.
 
 Update this root-owned procedure in the same change that alters a contract.
 Keep the public command guide, typed policy and ADRs authoritative. Use the
-existing Bead for execution state and the PR for review evidence. New
+existing work record for execution state and the PR for review evidence. New
 measurements belong to a dated cohort. Preserve earlier observations and
 record the first revision that invalidates a recommendation.
 

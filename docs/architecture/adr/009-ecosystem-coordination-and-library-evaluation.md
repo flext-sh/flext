@@ -246,7 +246,7 @@ These are required receipts, not results produced by this documentation reconcil
    identified integrated candidate, with commands, working directories, exits and scope.
 2. The coordination document `docs/architecture/ecosystem-coordination.md` stays
    consistent with this ADR and each owner-local ADR.
-3. Each open-library candidate has a Bead recording its verdict and trigger.
+3. Each open-library candidate has a work record of its verdict and trigger.
 4. No new `flext-*` package lands without a recorded two-consumer, deletion-positive
    extraction proof.
 5. Static-consumer docs mode has a real non-FLEXT consumer receipt; Office completion

@@ -23,7 +23,8 @@ is the bind stage and always runs. The work cycle is:
 4. Apply the root Build & Test cycle (`AGENTS.md#build--test`): no-change projection,
    real public runtime and tests for the affected repositories. Keep the fresh
    import and model-construction behavior required by the active acceptance.
-5. Commit by explicit paths and record the bead evidence.
+5. Commit by explicit paths and record the evidence in the bead where Beads is selected;
+   otherwise in the pull request.
 
 The operator order of 2026-12-24 (ADR-028 Decision 17) ends direct use of `ast` and
 `libcst`. The declaration-projection phase within local `make check` is a callback of the
@@ -70,7 +71,7 @@ before provision succeeds. Native declarations and lock consistency replace the
 stronger independent pre-install supplier admission; post-provision provenance does
 not attest an earlier install. Preserve actual source-authenticated imports as a
 separate runtime guard, not a bootstrap dependency. These are target contracts;
-the active Bead and coordinator own implementation, runtime/gate and rollout evidence.
+the work record and coordinator own implementation, runtime/gate and rollout evidence.
 
 Keep the independently consumed post-install stdlib guard and hand off to existing
 typed environment, lock and provenance owners as soon as the installed runtime
@@ -159,7 +160,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   advisory-gate list, single-file guard or validator bypass exists; a derivation
   replaces each, and the permission that tolerated a hack dies in the same commit.
   Every module is one nested class with nothing loose; the existing rules for that are
-  `error`. Exceptions exist only by explicit operator authorization, one bead each.
+  `error`. Exceptions exist only by explicit operator authorization, one record each.
 - Symbol placement and nesting are discovered from the live typed module path, native
   Rope bindings, scopes, declarations and MRO, and LSP references. Hand-maintained symbol/class mapping catalogs, copied
   path registries, inert entries, and review-only confidence lists are forbidden;

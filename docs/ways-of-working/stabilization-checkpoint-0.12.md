@@ -17,7 +17,7 @@
 
 The dated status and checkpoints below are historical evidence, not current runtime,
 queue, ownership, or gate receipts. Current execution follows the branch-matched law
-and the active Bead; historical selectors and manual repair approaches do not override
+and the work record; historical selectors and manual repair approaches do not override
 the canonical cycle.
 
 For the current Make consolidation campaign, consult `flext-9t6gn` and its dated
@@ -150,6 +150,8 @@ consumers.
 
 ## (b) Central Beads contract
 
+The bead and tracker steps in this section apply only where Beads is selected.
+
 - Rig-store commands run bare from the selected repository's checkout, and city-store
   commands run as `gc bd --city <city-root> ...` from the city root: direnv gives each
   its environment. Never infer an endpoint from another rig.
@@ -186,7 +188,7 @@ For each increment the coordinator verifies implementation, real runtime, the
 applicable lint, type, test, documentation and build gates, and required CI on
 the exact PR head. Land under the [Rig and Lane Contract](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#rig-and-lane-contract).
 Start the next increment after post-merge proof. Phase closure requires the
-canonical tracker.
+work record.
 
 For cross-repository changes, order the commits by the producer/consumer contract and
 validate every intermediate composition before landing it. Do not rely on simultaneous
@@ -202,7 +204,7 @@ the published integrated SHA as well.
    requires absorption through merge and revalidation, never rebase or force-push.
 4. Revalidate gates, generation convergence, and runtime on the published integrated
    SHA; a local checkpoint or test does not prove fleet stability.
-5. The coordinator records in the Bead the command, cwd, exit, decisive output, SHAs,
+5. The coordinator records in the work record the command, cwd, exit, decisive output, SHAs,
    and review/CI/runtime receipts; it closes only obligations with delivered proof.
 
 Delivery of a validated slice does not establish global fleet stabilization or close

@@ -13,7 +13,7 @@
 <!-- TOC END -->
 
 Work from the FLEXT workspace root. The root `AGENTS.md`, branch-matched `flext-law`,
-nearest package scope, and active Bead define the current contract.
+nearest package scope, and work record define the current contract.
 
 ## Prepare the workspace
 

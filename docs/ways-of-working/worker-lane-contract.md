@@ -5,7 +5,7 @@
 <!-- TOC START -->
 
 - [Canonical authorities](#canonical-authorities)
-- [1. One lane, one bead, one worktree](#1-one-lane-one-bead-one-worktree)
+- [1. One lane, one worktree](#1-one-lane-one-worktree)
 - [2. Gates only through root Make verbs](#2-gates-only-through-root-make-verbs)
 - [3. Cooperative git](#3-cooperative-git)
 - [4. Beads evidence and state](#4-beads-evidence-and-state)
@@ -20,8 +20,9 @@
 <!-- TOC END -->
 
 Every light worker owns one branch and one dedicated worktree, and exactly one bead
-where Beads is selected. Read
-the canonical authorities first; this file only adds lane discipline.
+where Beads is selected; every
+Bead step below applies only there, otherwise the pull request carries it. Read the
+canonical authorities first; this file only adds lane discipline.
 
 ## Canonical authorities
 
@@ -39,12 +40,14 @@ the canonical authorities first; this file only adds lane discipline.
 [governance-md]: ../GOVERNANCE.md
 [adr-005]: ../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md
 
-## 1. One lane, one bead, one worktree
+## 1. One lane, one worktree
 
-Claim exactly one bead and stay inside the worktree created for it. Do not edit paths
+Where Beads is selected, claim exactly one bead. Stay inside the worktree created for the
+lane. Do not edit paths
 outside your declared scope. Operator-authorized adoption of reviewed, committed work
 uses `git cherry-pick -x` or `git merge --no-ff`, with source SHA, provenance, scope,
-and authorization recorded in the Bead and PR. Never copy raw WIP, environments, caches,
+and authorization recorded in the pull request, and in the Bead where Beads is selected.
+Never copy raw WIP, environments, caches,
 or generated projections from another lane. Notify the lead through canonical mail
 before adoption; preserve unrelated work and route blockers to their owners, never
 bypass them.

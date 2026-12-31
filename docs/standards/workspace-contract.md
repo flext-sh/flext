@@ -2,7 +2,7 @@
 
 <!-- Revision 2026-12-24.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
-Operational detail of the [root contract](../../AGENTS.md), read on demand by the task
+Operational detail of the [root contract](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md), read on demand by the task
 that needs it. The text moved here unchanged from `AGENTS.md` on 2026-12-24. The
 universal law, the topic-owning ADR and the root contract prevail over it, in that
 order; a paragraph an ADR already owns is deleted here, never edited in both.
@@ -82,16 +82,16 @@ shared-worktree contract, which kept long-running WIP in the rig checkout.
   gitlink is synced to it, and that difference is never committed. A recorded gitlink
   behind the member's integration tip is a different case: it is advanced on purpose,
   through a lane, with `pin --member PATH`
-  ([lane commands](../../.agents/skills/wip/references/commands.md)). Every gitlink at
+  ([lane commands](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/wip/references/commands.md)). Every gitlink at
   its member tip is the open work of `flext-izg0x`
   ([root plan](../plano/03-workspace-raiz.md)), and
   [ADR-030](../architecture/adr/030-member-locks-composition-upg-guard.md#the-upgrade-guard)
   owns the comparison that `make upg` needs before a lock. It applies hotfixes through
   the validated gitflow route and is the base local consumers use. `upload-20261007` is
   a lane, promoted into `0.12.0-dev` once green.
-- Operate Git, GitHub and Beads through the host runner's WIP verbs in the target
+- Operate Git, GitHub and any selected Beads through the host runner's WIP verbs in the target
   checkout's shell. The coordinator resumes and closes one existing lane at a time. The
-  [WIP skill](../../.agents/skills/wip/SKILL.md) owns local candidate selection and
+  [WIP skill](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/wip/SKILL.md) owns local candidate selection and
   reporting missing operations to the host runner. Use the documented worktree placement
   in the lane-collision rule of the operator's governance catalog.
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
@@ -171,8 +171,9 @@ Consumer adoption requires runtime qualification at the installed revision.
 1. **Interruption rule.** Only a defect that blocks the epic's next step
    or breaks the integration tip or runtime stops the epic; fix it at its owner
    immediately. A defect of the slice's own diff or acceptance is part of the slice and
-   is never recorded unfixed. Every other defect becomes a bead with proof and enters
-   the queue. Do not close a phase while carrying blocking unresolved defects. A
+   is never recorded unfixed. Every other defect is recorded with proof (as a bead where
+   Beads is selected; otherwise in the pull request) and enters the queue.
+   Do not close a phase while carrying blocking unresolved defects. A
    diagnostic label alone establishes neither a defect nor readiness; apply ADR-001 to
    its evidenced functional impact.
 2. **Strict change control.** Preserve functionality and business rules unless the
@@ -204,8 +205,8 @@ Consumer adoption requires runtime qualification at the installed revision.
    skills and Beads must always be consulted, aligned and adjusted before code").
    Before any
    code, every slice consults, aligns and adjusts, in this order: memory (tracker
-   memories, `bd memories <keyword>`), `AGENTS.md`, documentation, ADRs, rules,
-   skills and Beads, then approved plans, specifications and command contracts.
+   memories where selected, `bd memories <keyword>`), `AGENTS.md`, documentation, ADRs, rules,
+   skills and the work record, then approved plans, specifications and command contracts.
    The 2026-10-28 operator correction requires completing the affected owner updates,
    not only consulting them, before code. They are brought to the
    newest operator rulings first; only then is code written. Update affected owners
@@ -249,7 +250,7 @@ scope-specific delta.
 | Architecture | the accepted, topic-owning record in `docs/architecture/adr/`                                   | precise technical decisions, their scope, consequences, and supersession links                                     |
 | FLEXT        | this root file and `.agents/skills/flext-law/SKILL.md`                                          | workspace routing, FLEXT-wide application and enforcement of accepted decisions, Make control plane, and fleet law |
 | Scope        | the nearest member or standalone `AGENTS.md`                                                    | only narrower domain facts, public surfaces, and explicit exclusions                                               |
-| Execution    | the active Bead                                                                                 | current intent, ownership, dependencies, phase, evidence, and stop condition; never a conflicting design decision  |
+| Execution    | the active Bead where Beads is selected; otherwise the pull request                             | current intent, ownership, dependencies, phase, evidence, and stop condition; never a conflicting design decision  |
 
 The host runner distributes and validates managed projections; it does not become the
 authority for global or FLEXT law. The local provider exposes the exact branch-matched
@@ -369,7 +370,7 @@ versioned with the code.
 
 Composition is identical in both modes: global authority → applicable accepted ADR for
 technical decisions → this branch-matched root and its local `flext-law` for application
-and enforcement → the member's scope-only delta → the active Bead for execution state.
+and enforcement → the member's scope-only delta → the work record for execution state.
 The host runner only projects the managed sections. A member file adds domain specifics
 and exclusions; it never copies or replaces either parent or ADR.
 
@@ -380,7 +381,7 @@ and exclusions; it never copies or replaces either parent or ADR.
 | Foundation facades / result / DI | `flext-core/src/flext_core/`       | `c,t,p,m,u` + `r,e,x,h,d,s`; every pkg's base                                                                                                                                                                                                                                                                                                                                                                   |
 | Build/codegen/enforcement        | `flext-infra/src/flext_infra/`     | drives standard Make generation, conform, and lint rules                                                                                                                                                                                                                                                                                                                                                        |
 | Test fixtures & builders         | `flext-tests/src/flext_tests/`     | public test facades and typed fixtures; unified `conftest.py` pattern                                                                                                                                                                                                                                                                                                                                           |
-| Architectural decisions          | `docs/architecture/adr/`           | Topic-owning accepted ADRs are the technical source of truth; [ADR-028 Decisions 15–18](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) cover capability boundaries, CA/DI, native workspace/refactoring ownership, and generalized rules. The ADR index records maturity; Beads record implementation state. |
+| Architectural decisions          | `docs/architecture/adr/`           | Topic-owning accepted ADRs are the technical source of truth; [ADR-028 Decisions 15–18](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) cover capability boundaries, CA/DI, native workspace/refactoring ownership, and generalized rules. The ADR index records maturity; work records hold implementation state. |
 | Workspace composition            | `.gitmodules`                      | sole member-list owner (ADR-024); each repository's `config/codegen.yaml` holds its own declarations and deltas                                                                                                                                                                                                                                                                                                 |
 | A Singer connector               | `flext-{tap,target,dbt}-<domain>/` | thin driver over `flext-meltano` bases (ADR-006)                                                                                                                                                                                                                                                                                                                                                                |
 
@@ -412,7 +413,7 @@ not from strict typing or the other FLEXT rules.
 
 Task-scoped exception: `flext-0029c` uses the direct public `flext-infra` CLI
 for native-bootstrap diagnosis, runtime, refactoring and gates; Make integration
-comes last. See [local FLEXT law](../../.agents/skills/flext-law/references/commands-and-generation.md#sources-generation-and-commands)
+comes last. See [local FLEXT law](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/flext-law/references/commands-and-generation.md#sources-generation-and-commands)
 for the bounded route. The general Make-only guidance below remains unchanged
 outside that task; its documentation-only slice executes neither surface.
 
@@ -508,7 +509,7 @@ global governance is reconciled at its source and propagated, never patched
 inside the managed block above.
 
 **Operator-approved validation cycle.** It is the GSD method inside the current flow,
-without a plugin or `.planning/`: the bead holds state, `ai-hub wip` drives, and the
+without a plugin or `.planning/`: the work record holds state, `ai-hub wip` drives, and the
 [definition of done](../ways-of-working/worker-lane-contract.md#5-definition-of-done)
 closes it. Its steps and their order are
 [the ADR-029 cycle](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle);
@@ -524,11 +525,11 @@ this contract adds:
   failure, fix the cause and save again.
 - The pull request and merge run through `ai-hub wip ship` and `land`, with a merge
   commit on the exact head.
-- The bead closes with Implemented, Verified, and Not verified.
+- The work record closes with Implemented, Verified, and Not verified.
 
 Up to 3 epics are active in FLEXT, one per owner. A new one opens only when one closes;
 the rest are merged, closed with proof, or queued without losing scope. Phase 0 runs a
-full critique once per epic with SHA and date recorded on the bead; resumption checks
+full critique once per epic with SHA and date recorded in the work record; resumption checks
 only the delta since then, and a new origin enters the phase it affects without blocking
 the others. Defects follow item 1 of the
 [completion contract](#engineering-and-phase-completion-contract).
@@ -623,7 +624,7 @@ rejected. Collection, session setup, fixture teardown and plugin bookkeeping bel
 the suite deadline. In-process CLI coverage calls `u.Tests.cli_in_process`; a local
 environment/stream/signal runner is a defect.
 
-Consult and align the affected README, guides, AGENTS, ADRs, Beads and canonical skills
+Consult and align the affected README, guides, AGENTS, ADRs, the work record and canonical skills
 before code. Establish real public behavior before changing tests, then run the
 applicable gates. Test expectations use public contracts and the same typed
 configuration owners, not mocks, tautologies or copied settings.
@@ -682,7 +683,7 @@ those owners.
 **Working method (light-process execution).** A heavy command
 (`ai-hub wip save`, `make tests`, `make upg`) never ends a turn and is never a reason
 to wait for host load. Start it as a background process or in a subagent, then
-continue the same slice with diff review and doc/ADR/AGENTS/Bead alignment.
+continue the same slice with diff review and doc/ADR/AGENTS/work-record alignment.
 Run the operator-approved local validation cycle above. The commit hook (and required
 integration CI when enabled) on the exact head remains integration evidence
 ([engineering SOP §1 item 6](engineering-sop.md#1-development-lifecycle)),
@@ -1218,7 +1219,7 @@ CLI + pytest plugin, **never imported at runtime**.
 - **Safe retirement:** worktree/ref cleanup requires byte, index, and untracked-content
   preservation, published integration-ancestor proof, and no active session or locked
   WIP. Reconcile obsolete contributions under
-  [fleet integration continuity](../../.agents/skills/flext-law/references/integration-and-tracker.md#fleet-integration-continuity).
+  [fleet integration continuity](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/flext-law/references/integration-and-tracker.md#fleet-integration-continuity).
 - **Executable guard contract:** fail fast on unsafe creation/removal while leaving
   preservation checkpoints and merge-forward recovery available. Implementation belongs
   to the existing infra Git service candidate (`flext-itpd1.3.26`); this is a contract,
@@ -1290,7 +1291,7 @@ you structural context (callers, dependents, test coverage) that file search can
   pytest's own basetemp retention); no verb or fixture copies it per run, and a run
   removes its own temporary files, also when stopped (epic `flext-b4gw3`).
 - **Never wait for load and never stop on a heavy operation.** Keep executing the
-  plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
+  plan (`git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
   background or a subagent, never as a reason to block or stall. Apply the approved
   [local validation cycle](#build--test); the commit
   hook and integration CI still validate their own candidate bytes. Review and
@@ -1320,7 +1321,7 @@ you structural context (callers, dependents, test coverage) that file search can
   read-only checks are clean and its real public behavior is proven. Smell and other
   applicable audits belong to check, not extra common Make verbs. Do not close while
   required gates fail or the diff introduces violations.
-- Reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
+- Where Beads is selected, reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
   with evidence of command, working directory, exit status, and decisive output. Do
   not bulk-relabel.
 - Keep the project green at every step. Integration requires the declared native

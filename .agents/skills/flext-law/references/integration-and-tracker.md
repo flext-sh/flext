@@ -26,7 +26,7 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
   untracked contributions. Adopt the useful changes first. If the obsolete tip
   still lacks ancestry, record it as the second parent of a merge on the delivery
   lane. Verify the merge and its first parent have the same Git tree ID and
-  record it, both parents and the disposition in the Bead. Before authorized
+  record it, both parents and the disposition in the work record. Before authorized
   retirement, the coordinator verifies regenerated projections, the staged content
   and resulting tree, the PR merge, and ancestry on the freshly fetched, qualified
   integration revision.
@@ -36,7 +36,7 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
 
 ## Tracker: central Beads via direnv
 
-This section applies only where Beads is selected; Beads is optional and never blocks.
+This section applies only where Beads is selected; Beads is optional.
 
 - The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
   tracker operations. Its Beads provider inherits the checkout environment and
@@ -64,10 +64,11 @@ adds these boundaries:
 
 - Read one entire plan, its companions, addenda and attachments; classify every claim
   against current authority and evidence. Transfer useful guidance to the smallest
-  maintained documentation, ADR or skill owner and valid pending work to Beads before
+  maintained documentation, ADR or skill owner and valid pending work to the work
+  record before
   retirement. Reconciliation does not authorize implementing historical proposals.
 - Retire only the exact reviewed path after complete transfer, attachment accounting,
-  backlink repair and validation are recorded in Beads. Re-read source revisions and
+  backlink repair and validation are recorded there. Re-read source revisions and
   shared destinations immediately before deletion; changed inputs require renewed
   adjudication. No bulk deletion, next-plan advance or inferred disposition while the
   current plan has unresolved doubt or incomplete transfer. Collection and private-plan
