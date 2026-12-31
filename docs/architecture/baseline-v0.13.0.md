@@ -83,7 +83,7 @@ This baseline governs:
 - the taxonomy of `tests/`, `examples/`, and `scripts/`
 
 Per-project docs consume accepted decisions and distinguish current runtime from
-forward targets. The ADR index owns maturity and the active Beads own implementation
+forward targets. The ADR index owns maturity and the work records own implementation
 and acceptance evidence; this baseline does not supersede either.
 
 ## Forward Public Surface

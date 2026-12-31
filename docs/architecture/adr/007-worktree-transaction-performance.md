@@ -83,7 +83,7 @@ Every performance change in this area must:
 - not introduce compatibility shims, fallbacks, or old+new coexistence;
 - update this ADR and `docs/standards/performance-profiling.md` when it changes the
   profiling protocol or adds/removes a fast path;
-- be landed through scoped commits and fast-forward pushes with Bead evidence.
+- be landed through scoped commits and fast-forward pushes with recorded evidence.
 
 Long commands emit causal progress within one minute. Keep locks, bounded resources, and
 the persistent testmon cache. Helm operations remain serialized.

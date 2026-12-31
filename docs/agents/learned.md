@@ -22,9 +22,9 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
   pytest's own basetemp retention); no verb or fixture copies it per run, and a run
   removes its own temporary files, also when stopped (epic `flext-b4gw3`).
 - **Never wait for load and never stop on a heavy operation.** Keep executing the
-  plan (`bd`, `git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
+  plan (`git`, diffs, reads, owner code); heavy `make check`/`make upg` run in the
   background or a subagent, never as a reason to block or stall. Apply the approved
-  [local validation cycle](../../AGENTS.md#build--test); the commit
+  [local validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test); the commit
   hook and integration CI still validate their own candidate bytes. Review and
   follow the real laws, rules, skills, research and best practices
   before acting. Unhandled failures, suppressed diagnostics, unexplained output,
@@ -52,7 +52,7 @@ Extraído de `AGENTS.md` em 2026-12-16; conteúdo preservado.
   read-only checks are clean and its real public behavior is proven. Smell and other
   applicable audits belong to check, not extra common Make verbs. Do not close while
   required gates fail or the diff introduces violations.
-- Reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
+- Where Beads is selected, reassess beads one at a time: one `val<YYYYMMDDTHHMM>` label per remeasured bead,
   with evidence of command, working directory, exit status, and decisive output. Do
   not bulk-relabel.
 - Keep the project green at every step. Integration requires the declared native gates,
