@@ -117,6 +117,24 @@ for [step 0](#step-0-finish-what-is-open).
 project with a public class in a utility domain does not reach a `flext-infra` newer
 than 2026-12-24.
 
+**Next actions.** This order replaces the row order of [order of work](#order-of-work)
+while this section stands.
+
+1. Close what is open, one owner for each topic ([step 0](#step-0-finish-what-is-open)).
+2. Take [step E](#step-e-code-without-a-consumer-leaves) first: each of the six members
+   that leave has its own lock, and none of the six then needs an upgrade.
+3. Correct delivery 3d in `flext-infra` before any more laws are applied:
+   `production-usage` makes a method private without a look at the subclasses, so it can
+   change what a program does.
+4. Move the [locks](#locks) of the members that stay, `flext-cli` first, which also
+   carries the correction of 3d, then move the root gitlinks.
+5. Record in the [progress table](2026-12-25-retired-law-batches.md#progress) the codemod
+   that merged since 2026-12-25 before you start a delivery, or you build it twice. No row
+   names a pull request yet.
+6. Prove value with a user: one real run of `flext-tap-oracle-wms`.
+
+Decision 11 stops only the projects whose `u` publishes a class.
+
 **Not rechecked since 2026-12-25, and nobody may report it as done**
 
 - `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
@@ -178,8 +196,8 @@ works.
 
 ### Locks
 
-On 2026-12-25 at 20:25 UTC the 31 locks named six revisions of the Rope fork and
-nineteen of `flext-infra`; nine locks have the newest Rope, `064cc93e`. A repository
+On 2026-12-31 the 31 member locks named nine revisions of the Rope fork and seventeen of
+`flext-infra`; three have the newest Rope, `d5d3826a`. A repository
 behind the tip is judged by old laws, so its zero proves little.
 
 - [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
@@ -203,12 +221,12 @@ the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-compl
 which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
 before you write code.
 
-| Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
-| ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
-| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
+| Slice | Repository             | Refactor what exists                                                                                                                           | Exit                                                                                     |
+| ----- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)                                                                        | A secret with `&`, `%` and `+` reaches the server unchanged                              |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214)          | One paginated read, tested against a local HTTP server                                   |
 | 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
-| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194)           | The account goes only to the configured instance                                         |
 
 `flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
 without adding a capability.
@@ -376,7 +394,7 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open, and the locks wait for the first one:
+Still open. The locks of a project whose `u` publishes a class wait for the first one:
 
 1. **Where a public class of `u` goes**, decision 11 of the
    [PRD](../prd/infra/infra-least-code.md#open-decisions). `u` publishes only
