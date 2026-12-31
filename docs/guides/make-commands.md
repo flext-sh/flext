@@ -78,7 +78,7 @@ dependency and data boundaries additionally follow the canonical global
 `~/.agents/skills/`. Read their procedures, not a copied local substitute.
 
 Before generation or structural modification, record the domain owner, declaration family,
-namespace, affected consumers and obsolete paths in the active Bead. FLEXT law's
+namespace, affected consumers and obsolete paths in the work record. FLEXT law's
 **Architecture and imports** owns facade MRO `c -> t -> p -> m -> u`, inward
 dependencies, data-only declarations and explicit `p`-port/`api` composition.
 Root **Architecture Overview** owns config/settings as layer-zero SSOT with no

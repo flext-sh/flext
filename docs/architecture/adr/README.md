@@ -22,10 +22,11 @@ Read the [governance authority route](../../GOVERNANCE.md#authority) and
 before applying an ADR. Operator and universal governance remain higher authority. For
 technical design, the accepted ADR that owns the topic is the precise decision source;
 root and member `AGENTS.md` files route and enforce that decision, while skills and
-supporting docs consume it without creating a competing design. Beads own work scope,
-ownership, status, and evidence, not architecture. Proposed ADRs are not accepted
+supporting docs consume it without creating a competing design. The work record (a Bead where
+Beads is selected, otherwise the pull request) owns scope, ownership, status and
+evidence, not architecture. Proposed ADRs are not accepted
 contracts, and an accepted ADR is not proof that its implementation is complete. Record
-implementation and acceptance evidence in Beads. A generated `TODO.md` projection, where
+implementation and acceptance evidence there. A generated `TODO.md` projection, where
 present, is updated through its owner, never by hand.
 
 Catalog classifications describe recorded decision maturity, not fresh runtime receipts.
@@ -211,7 +212,7 @@ candidate; acceptance never proves fleet stability.
 
 **Recovery ownership (2026-09-17):** `flext-itpd1.3` coordinates the current cycle under
 `flext-itpd1`; sibling owners are `flext-itpd1.2` (documentation) and `flext-itpd1.4`
-(Make machinery). Beads records execution state, not runtime truth. See the
+(Make machinery). The work record holds execution state, not runtime truth. See the
 [stabilization runbook](../../ways-of-working/stabilization-checkpoint-0.12.md).
 Local/private plans remain session context, never automatic authority or publication
 sources; only actual consumer and gate receipts prove behavior.

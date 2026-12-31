@@ -27,7 +27,7 @@ holds only the procedure.
    `if not (condition): tm.reject(...)`. Never an empty `if condition: pass` branch.
 4. Use `tm` in every test you write or change. Existing asserts are converted in mass by
    the flext-infra codemod, never by hand; that conversion does not exist today and no
-   gate detects a bare `assert` in a test (`flext-brr3y`). Report the need to that bead.
+   gate detects a bare `assert` in a test (`flext-brr3y`). Report the need in the work record.
 
 ## Examples
 
