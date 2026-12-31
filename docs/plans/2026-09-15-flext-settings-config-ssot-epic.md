@@ -44,7 +44,7 @@ como singleton em todos os módulos (incluindo as fachadas `c,t,p,m,u`). A sess�
 | -------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dono     | `flext-core`                                            | Ciclo de vida do singleton autoritativo (decision 1-3 do ADR-016), cache de resolução de namespaces, `_merge_overrides` sem dump+revalidate por clone |
 | Frota    | 31 membros `flext-*`                                    | Bootstrap `settings`/`config` via `fetch_global()`, testes de contrato before/after, remoção de hacks de isolamento                                   |
-| Externos | `~/ai-hub` e os demais consumidores externos declarados | Consumo tipado pela fachada (ADR-015 R1); extinção de resolução local de env/config; prova de import/identidade em runtime nos branches de integração |
+| Externos | host runner e demais consumidores externos declarados   | Consumo tipado pela fachada (ADR-015 R1); extinção de resolução local de env/config; prova de import/identidade em runtime nos branches de integração |
 
 ## 3. Ondas da sessão dedicada
 
@@ -74,7 +74,7 @@ como singleton em todos os módulos (incluindo as fachadas `c,t,p,m,u`). A sess�
 - [ ] flext-oracle-wms unit verde em ≥8 seeds aleatórias consecutivas.
 - [ ] Nenhum sítio de construção de settings/config fora da fachada na frota (detector
       canônico, não grep).
-- [ ] Externos (`ai-hub` e demais consumidores) com runtime comprovado nos branches
+- [ ] Externos (host runner e demais consumidores) com runtime comprovado nos branches
       de integração.
 - [ ] Recibos cProfile anexados ao bead; ADR-016 Accepted; docs/skills atualizados no
       mesmo ciclo.

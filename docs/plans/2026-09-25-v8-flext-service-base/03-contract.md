@@ -22,7 +22,7 @@ makes each piece available is in parentheses.
 The LDAP signatures below describe the dated target contract, not a declaration
 that every proposed search/port symbol is currently exported. Each executable
 block is independent and demonstrates the same service/port/composition/CLI
-mechanism with a real serialization capability: `p.Model` and
+mechanism with a real serialization capability: `p.BaseModel` and
 `m.ConfigDocument`. No synthetic directory adapter or incomplete provider stands
 in for LDAP behavior. The domain contract remains the search request/result and
 explicit connection injection described in the surrounding text.
@@ -103,7 +103,7 @@ print(service.execute().unwrap().model_dump(mode="json"))
 from flext_core import m, p
 
 document = m.ConfigDocument.model_validate_json('{"data":{"name":"example"}}')
-print(isinstance(document, p.Model))
+print(isinstance(document, p.BaseModel))
 print(document.model_dump(mode="json"))
 ```
 
@@ -169,22 +169,20 @@ print(service.execute().unwrap().model_dump(mode="json"))
 
 ## 5. Operations are the API (S3)
 
-- **Which methods:** plain functions (per `inspect.getattr_static`), public, declared in
-  MRO classes below `FlextService`. Excluded: every name in `dir(FlextService)` even
-  when overridden (`execute`, `track`, `model_*`, …), properties, computed fields,
-  classmethods, staticmethods, Pydantic validators and serializers.
+- **Which methods:** plain public functions declared in MRO classes below `FlextService`
+  and decorated with `@h.handler(...)` (a command) or `@h.query(...)` (a read). A method
+  without that declaration is not an operation.
 - **Shape:** `def name(self) -> p.Result[X]` or
-  `def name(self, request: M) -> p.Result[X]` with `M` a Pydantic model subclass; a
-  one-line docstring; not async, not generic; no `*args`/`**kwargs`, keyword-only
-  parameters or defaults. The return type is left to the static checkers.
-- **Discovery:** `u.service_operations(ServiceType)` is **lazy** (called by the CLI and
-  tools, never at class creation) and returns frozen `m.ServiceOperation` values (name,
-  summary, request model or `None`). Annotation resolution without `eval`: read
-  `inspect.get_annotations(func)` unevaluated, require a dotted name, resolve its first
-  part in `func.__globals__` and the rest by `getattr`, require a Pydantic model
-  subclass. It raises `TypeError` naming the operation, annotation, module and fix on a
-  wrong shape, a missing docstring, an unresolvable name, a sibling-class name
-  collision, or a service with zero operations.
+  `def name(self, request: p.<Ns>.Request) -> p.Result[X]`, with the concrete model
+  declared once as `@h.handler(command=m.<Ns>.Request)`; a docstring; not async, not
+  generic; no `*args`/`**kwargs`, keyword-only parameters or defaults.
+- **Scope, publication and invocation:** proposed in
+  [ADR-041](../../architecture/adr/041-one-operation-every-transport.md), not integrated.
+- **Discovery:** `u.service_operations(ServiceType)` is **lazy** (called by a transport,
+  never at class creation) and returns frozen `m.ServiceOperation` values. It raises
+  `TypeError` naming the operation, annotation, module and fix on a wrong shape, a
+  missing docstring, a request that is not a protocol, missing model metadata, a
+  sibling-class name collision, or a service with zero operations.
 
 ## 6. Derived CLI (`cli.py`, S5)
 
@@ -192,7 +190,7 @@ print(service.execute().unwrap().model_dump(mode="json"))
 from typing import override
 
 from flext_cli import cli
-from flext_core import m, p, r, s, t
+from flext_core import h, m, p, r, s, t
 
 
 class DocumentService(s[p.BaseModel]):
@@ -203,6 +201,7 @@ class DocumentService(s[p.BaseModel]):
         description="Validated model supplied by the composition root.",
     )
 
+    @h.query()
     def snapshot(self) -> p.Result[p.BaseModel]:
         """Return the injected validated document.
 

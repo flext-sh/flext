@@ -38,9 +38,9 @@ rtk git rev-parse HEAD origin/0.12.0-dev
 rtk gh pr view 861 --json url,state,isDraft,headRefOid,baseRefName,mergeStateStatus,statusCheckRollup
 
 direnv exec "${HOME}/flext" gc rig list --json
-direnv exec "${HOME}/flext" gc bd --city "${HOME}/gc" \
-  show aihub-l42it --rig aihub --json
 ```
+
+Then read the private coordination item through the city-scoped `gc bd show`.
 
 Expected freshness facts at handoff creation:
 
@@ -48,7 +48,7 @@ Expected freshness facts at handoff creation:
 - fetched integration `0f5d0cd7042caba1eca841e9678a2229606c0182`;
 - PR head still points to `44b3381e...`, state `OPEN`, draft `true`, merge state
   `BEHIND`;
-- Gas City root `${HOME}/gc` is running while the `flext` and `aihub` rigs are
+- Gas City root `${HOME}/gc` is running while the `flext` and host runner rigs are
   suspended;
 - the Beads read fails closed with `PROJECT IDENTITY MISMATCH`, local project ID
   `5e6a1521-55b4-4d51-9920-f683fa085f58`, served database project ID

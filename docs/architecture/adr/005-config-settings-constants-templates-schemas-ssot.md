@@ -156,6 +156,40 @@ the document mapping. The declaration owner binds that metadata through native
 validation before effects. A document cannot select its own operational origin,
 and ordinary Python/JSON construction retains its declared input contract.
 
+**Amendment 2026-12-22 — native TOML source and path-derived sections (operator
+decision: native TOML in `FlextConfig`; accepted contract, implementation tracked by
+`flext-itpd1.11.9`).**
+
+1. `FlextConfig` reads `.toml` beside `.yaml` and `.yml`, from the packaged
+   `config/` directory and from the operator overlay, through the same source and with
+   the same list-aware merge. Within one directory the `.yaml` files merge first, then
+   `.yml`, then `.toml`, then the section files of item 3; the overlay still follows the
+   packaged files. A key repeated inside one document stays a loud error in both
+   formats. This adds a format to the existing entry owner; consumers still never
+   declare their own loader.
+2. A TOML offset date-time, local date-time, local date or local time is a typed
+   scalar of the document grammar. It reaches the domain model as the matching
+   `datetime`, `date` or `time`. This is the only exception to the JSON-compatible
+   rule above, and it exists because a strict model rejects the ISO text of the same
+   value. YAML documents keep the JSON-compatible contract unchanged.
+3. A file inside a subdirectory whose name is a declared field of the class
+   contributes to the section named by its path: `config/DcFinan/layouts/nibo.toml`
+   feeds `DcFinan.layouts.nibo`. The directory carries the exact field name; below it,
+   a hyphen in a path segment reads as an underscore. A subdirectory that names no
+   declared field, such as `config/rules/`, is not a configuration source.
+4. A file at the top of `config/` keeps its explicit envelope. `CONFIG_FILENAMES` still
+   replaces discovery in the packaged directory, sections included, and may name a
+   `.toml` file. `frozen`, `extra="forbid"`, the transform hook and the in-place reload
+   keep their current contract.
+5. When `fetch_global` or the in-place reload rejects a value, a note on the error names
+   the files, or the environment, that supply it after the merge; a file whose value was
+   replaced is not named. Direct construction adds no such note. When the documents do
+   not hold the rejected location itself, as with a missing field or a tagged-union
+   branch, the note names every source of the nearest enclosing section. A document that
+   does not decode or parse names only its own file.
+
+The location of `config/` is not decided here; `flext-1engx.14` owns it.
+
 A package adds only its own namespace and inherits upstream same-letter facades.
 It neither renames upstream domains nor folds a sibling namespace into its own.
 Cross-domain dependencies consume the declaring facade or an authored minimal
@@ -199,6 +233,16 @@ composed through the public facade and MRO, with no loose helper or compatibilit
 Preserve generated lazy exports through `__init__.py`. Model annotations resolve at
 their declaring owner through runtime-safe imports. Eager-export rewrites, compatibility
 aliases, and `model_rebuild` are not import-cycle repairs.
+
+**Nothing is instantiated at import (operator order 2026-12-09/10; epic
+`flext-v4rtx`).** `settings` and `config` are lazy entries that call `fetch_global()`
+on first access, the one declared singleton axiom
+([ADR-016 item 6](016-settings-config-singleton-contract.md#decision)). Import
+direction between the letters is owned by the
+[ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)
+letter binding; caches, `ClassVar` contents, request context and import weight
+follow the operator decisions of 2026-12-10 recorded in
+[ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
 
 Constant-family initialization may reuse a value from its pure declaring leaf,
 but cannot read the composite `c` facade while that facade is being assembled.
@@ -254,10 +298,10 @@ Across packages:
 - `flext-infra` consumes those public primitives for generation and enforcement, and
   owns ALL static enforcement rules as config data (§6).
 
-Consumers use only `u.Cli.config_load`, `u.Cli.config_load_dir`,
-`u.Cli.yaml_validate_schema`, and `u.Cli.render_template` for the corresponding
-operations. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or Click implementations in
-`flext-infra` are invalid.
+Consumers use only `u.Cli.config_load`, `u.Cli.schema_validate`, and
+`u.Cli.template_render` for the corresponding operations; `FlextConfig` reads a
+directory of configuration files. Direct YAML, TOML, JSON Schema, Jinja2, Typer, or
+Click implementations in `flext-infra` are invalid.
 
 ### 3. Repository conformance is data-driven
 

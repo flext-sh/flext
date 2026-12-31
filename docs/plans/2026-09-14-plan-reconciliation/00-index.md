@@ -57,11 +57,11 @@ Current execution evidence and unresolved work stay in `flext-ro6mj.1`.
 | Who composes missing facade capabilities?     | [Generator owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/_utilities/codegen_facades.py)                                                                                                                                        | Authored definitions, references, imports or inheritance change               |
 | What must never be rediscovered from history? | [Audit corrections and accepted decisions](handoff.md)                                                                                                                                                                                                          | Fresh owner evidence disproves a claim; annotate the correction               |
 
-Cross-repository package direction is `agents` producer → AI Hub installed consumer →
-managed FLEXT projections. Verify the resolved lock/installed commit, not merely
-matching source branches. The source bundle owns skills and their resources; AI Hub owns
-provider rendering and publication. Never copy skill trees manually. Installed package
-defaults are not writable repository policy.
+Cross-repository package direction is governance catalog producer → host runner
+installed consumer → managed FLEXT projections. Verify the resolved lock/installed
+commit, not merely matching source branches. The source bundle owns skills and their
+resources; the host runner owns provider rendering and publication. Never copy skill
+trees manually. Installed package defaults are not writable repository policy.
 
 Before accepting a continuation, identify the exact source SHA, integration SHA, PR
 head, last executed gate, first failure and next authorized action. Fetch Git before

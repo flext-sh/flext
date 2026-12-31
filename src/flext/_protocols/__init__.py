@@ -19,23 +19,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextModelsRootProtocolsGeneratedValue": ".generated_models_value",
+    "FlextRootProtocolsBase": ".base",
+    "FlextRootProtocolsConfig": ".config",
+}
+__all__ = (
     "FlextModelsRootProtocolsGeneratedValue",
     "FlextRootProtocolsBase",
     "FlextRootProtocolsConfig",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextModelsRootProtocolsGeneratedValue": ".generated_models_value",
-        "FlextRootProtocolsBase": ".base",
-        "FlextRootProtocolsConfig": ".config",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextModelsRootProtocolsGeneratedValue",
-        "FlextRootProtocolsConfig",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

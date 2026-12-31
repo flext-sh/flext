@@ -20,21 +20,17 @@ if TYPE_CHECKING:
     from tests.unit.release_packaging_tests import TestsFlextRootReleasePackaging
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "TestsFlextRootDockerQualityDockerfiles": ".docker_quality_mock_tests",
+    "TestsFlextRootExamplesRuntime": ".examples_runtime_tests",
+    "TestsFlextRootInfraModels": ".infra_models_tests",
+    "TestsFlextRootReleasePackaging": ".release_packaging_tests",
+}
+__all__ = (
     "TestsFlextRootDockerQualityDockerfiles",
     "TestsFlextRootExamplesRuntime",
     "TestsFlextRootInfraModels",
     "TestsFlextRootReleasePackaging",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "TestsFlextRootDockerQualityDockerfiles": ".docker_quality_mock_tests",
-        "TestsFlextRootExamplesRuntime": ".examples_runtime_tests",
-        "TestsFlextRootInfraModels": ".infra_models_tests",
-        "TestsFlextRootReleasePackaging": ".release_packaging_tests",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
