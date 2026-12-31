@@ -1200,7 +1200,7 @@ CLI + pytest plugin, **never imported at runtime**.
     rule-violating example is a defect fixed with the change that made it stale.
 - **Multi-agent tree:** fix-forward only, never `git reset/checkout/restore/clean/stash`
   shared work; commit by explicit paths (never `git add -A`); coordinate via beads
-  (`bd`).
+  (`bd`) where selected, otherwise the pull request.
 - **Continuous lane convergence:** accumulated local/remote branches and worktrees without
   integration are SUPER CRITICAL: they cause duplicate/discontinued work and integration
   wars. Keep the latest configured integration tip stable and your own lane synchronized;
