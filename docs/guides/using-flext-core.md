@@ -59,7 +59,7 @@ named capabilities and singletons with distinct responsibilities:
 | `FlextCore`, `core`           | Compose the foundation's registry and dispatcher services                   | Use the composed public facade; inject application dependencies at the application root |
 | `FlextSettings`, `settings`   | Read and validate external inputs                                           | Reuse the process singleton or an explicitly constructed isolated settings class        |
 | `FlextConfig`, `config`       | Load and derive typed configuration                                         | Consume the validated owner rather than parsing the same configuration again            |
-| `FlextStrictYamlConfigSource` | Supply strict YAML settings input                                           | Configure at the settings owner; do not create a competing YAML loader                  |
+| `FlextStrictYamlConfigSource` | Supply strict YAML or TOML config input                                     | Configure at the settings owner; do not create a competing config loader                |
 | `FlextContainer`              | Manage explicitly named infrastructure registrations                        | Restrict construction and lookup to composition                                         |
 | `FlextContext`                | Carry execution context and metadata                                        | Pass the context explicitly to the consuming boundary                                   |
 | `FlextRegistry`               | Register services, plugins and handler bindings against an explicit runtime | Preserve payload identity and registry ownership                                        |
@@ -103,24 +103,33 @@ listing merged in
 [flext-core #846](https://github.com/flext-sh/flext-core/pull/846) at
 [`d60fe521`](https://github.com/flext-sh/flext-core/commit/d60fe521cae45eca96c3c55c788cee8b2dcce862).
 Its strict-shape, typed-refusal and parity acceptance remain owed under
-ADR-028 Decision 20 items 7-9. That merge also does not establish the lazy
-runtime's refusal, cause-preservation or descendant-cache acceptance. The
-generator, fleet propagation and strict gate remain the following stages
-under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
+ADR-028 Decision 20 items 7-9. ~~That merge also does not establish the lazy
+runtime's refusal, cause-preservation or descendant-cache acceptance.~~
+(Superseded 2026-12-10: typed-refusal and descendant-cache acceptance are no
+longer owed; the lazy runtime has no stand-ins or caches of predicted members,
+see below.) The generator, fleet propagation and strict gate remain the
+following stages under `flext-j56gi`, `flext-r01ic` and `flext-jedsn`.
 
-Each kind of class has one form. The lazy runtime is owned by
-[ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);
-the service-operation catalogue by
+Each kind of class has one form. ~~The lazy runtime is owned by
+[ADR-018, lazy discovery on use](../architecture/adr/018-generator-declarations.md#lazy-discovery-on-use-amended-2026-12-04);~~
+Superseded 2026-12-10. The lazy runtime follows
+[ADR-018, no pre-discovery](../architecture/adr/018-generator-declarations.md#no-pre-discovery-amended-2026-12-10)
+and
+[Import the real parts](../architecture/adr/018-generator-declarations.md#import-the-real-parts-operator-decision-2026-12-10):
+`import pkg` loads nothing; the package map holds export name to module; the
+first access imports that module and its real parts through the native MRO; a
+missing name raises `AttributeError`; there are no stand-ins. The
+service-operation catalogue is owned by
 [ADR-028 Decision 20](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20).
 
-| Kind                                  | Form                                                               | Prohibited                                                    |
-| ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- |
-| Namespace part (`c`, `t`, `p`, `u`)   | Plain class, with no state and no metaclass                        | Inheriting a model, protocol or ABC; declaring a field        |
-| Facade root                           | Generated                                                          | Hand-written lazy wiring                                      |
-| Model and service                     | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers | An own metaclass                       |
-| Protocol                              | A `Protocol` inheriting only protocols, in `_protocols/`           | Inheriting a concrete class                                   |
-| Service operation                     | Public method with `h.handler(command=<model>)` for commands with input, `h.handler(command=None, options=m.DecoratorConfig(default=True))` for input-less commands, `@h.query(command=<model>)` for queries with input, or `@h.query()` for input-less queries | Static spec, name convention, `getattr` by name               |
-| Import                                | `from <package> import X`, through the lazy initializer            | Importing a module file; authored `import_module`             |
+| Kind                                | Form                                                                                                                                                                                                                                                            | Prohibited                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Namespace part (`c`, `t`, `p`, `u`) | Plain class, with no state and no metaclass                                                                                                                                                                                                                     | Inheriting a model, protocol or ABC; declaring a field |
+| Facade root                         | Generated                                                                                                                                                                                                                                                       | Hand-written lazy wiring                               |
+| Model and service                   | Models derive `m.BaseModel`; services derive `FlextService` (`s[T]`), per ADR-019; may inherit lower layers                                                                                                                                                     | An own metaclass                                       |
+| Protocol                            | A `Protocol` inheriting only protocols, in `_protocols/`                                                                                                                                                                                                        | Inheriting a concrete class                            |
+| Service operation                   | Public method with `h.handler(command=<model>)` for commands with input, `h.handler(command=None, options=m.DecoratorConfig(default=True))` for input-less commands, `@h.query(command=<model>)` for queries with input, or `@h.query()` for input-less queries | Static spec, name convention, `getattr` by name        |
+| Import                              | `from <package> import X`, through the lazy initializer                                                                                                                                                                                                         | Importing a module file; authored `import_module`      |
 
 ## Result flow
 
@@ -179,13 +188,13 @@ Subprojects extend `FlextSettings` with their own `env_prefix`:
 ```python
 from __future__ import annotations
 
-from flext_core import FlextSettings, m
+from flext_core import FlextSettings, FlextSettingsConfig
 
 
 class GreetingSettings(FlextSettings):
     """Greeting settings read from ``GREETING_*`` environment variables."""
 
-    model_config = m.SettingsConfigDict(env_prefix="GREETING_")
+    model_config = FlextSettingsConfig.SettingsConfigDict(env_prefix="GREETING_")
 ```
 
 Family internals may consume settings/config through the acyclic layer-zero contract.
@@ -196,14 +205,14 @@ classes, singleton identity and the current loading-performance contract.
 
 ## Configuration sources
 
-Repository YAML declarations live in the root `config/` tree and ship through the
-declared distribution mechanism. Read them through `FlextConfig` and the standard
-distribution-tree resolver so the same contract works from an editable workspace,
-wheel or source distribution. Do not join package-relative paths or reconstruct a
+Repository YAML or TOML declarations live in the root `config/` tree and ship through
+the declared distribution mechanism. Read them through `FlextConfig` and the standard
+distribution-tree resolver so the same contract works from an editable workspace, wheel
+or source distribution. Do not join package-relative paths or reconstruct a
 configuration parser in the consumer.
 
-`FlextStrictYamlConfigSource` is the settings-source boundary for YAML input. Its
-strict parsing and failure behavior belong to that owner. Typed settings/config
+`FlextStrictYamlConfigSource` is the settings-source boundary for YAML and TOML input.
+Its strict parsing and failure behavior belong to that owner. Typed settings/config
 values remain the source of expected configurable values in tests and executable
 documentation; examples and golden files must not freeze today's project defaults.
 
@@ -230,8 +239,9 @@ if not resolved.success or resolved.value != expected_service:
 ## Context, registry and dispatcher
 
 `core` currently exposes registry and dispatcher services through cooperative MRO.
-Applications compose their own adapters and services in their own `api.py`; they do
-not use the foundation singleton as an application service locator.
+Each application service selects the implementations of its own ports, and the
+application's `api.py` is the MRO facade over its services;
+applications do not use the foundation singleton as an application service locator.
 
 An execution context carries metadata without selecting implementations. Inject a
 registry's runtime explicitly and retain its dispatcher for that runtime. A handler
@@ -306,8 +316,8 @@ if not result.success or result.value != expected_greeting:
 
 ## Ports and composition
 
-An application composition root constructs adapters and passes them to its
-services. A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
+The owning service declares its ports and selects their implementations.
+A dependency uses `t.Port[p.X]`, with a runtime-checkable protocol and an
 excluded field declaration, so service construction validates the supplied
 collaborator without serializing it into the request or response.
 

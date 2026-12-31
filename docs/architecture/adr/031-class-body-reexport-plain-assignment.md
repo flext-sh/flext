@@ -23,7 +23,7 @@
   (or any object) as a class-body attribute — notably the test-utilities namespace
   pattern (`class Tests(...)` with re-export aliases) in `flext-core`
   `tests/utilities.py` and its analogues in other members.
-- **Complements:** ADR-014 (family part shape), ADR-018 (generator declarations
+- **Relates to:** ADR-014 (family part shape), ADR-018 (generator declarations
   law — generated re-exports follow the same rule), ADR-021 (lint repair channel —
   `UP040` fixes must not violate this law).
 - **Measured evidence:** `flext-core` batch 1 of the strict ruff plan.

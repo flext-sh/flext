@@ -147,7 +147,8 @@ Application and orchestration code should target:
   a deprecated pass-through for at most one week, every use fixed immediately.
   The public `u` utility facade remains an owner; it is not the retired runtime class.
 - Ownership migration:
-  - value and container normalization → `u` (`FlextUtilities`) and native Pydantic v2 serialization
+  - value and container normalization → `u` (`FlextUtilities`) and native
+    Pydantic v2 serialization
   - metadata and UTC timestamp validation → `m` (`FlextModels`) field validators
   - dependency wiring and container creation → explicit composition under ADR-019
   - logger creation → the existing public logging utility

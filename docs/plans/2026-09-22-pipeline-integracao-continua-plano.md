@@ -30,8 +30,8 @@ controlado).
 
 **Arquitetura:** workspace FLEXT (raiz `0.12.0-dev` + 31 submódulos) reconciliada na
 workspace de recuperação `~/flext-worktrees/rope-recovery-20260921`; contrato `.venv`
-corrigido no dono (`flext-infra` template+config) e regenerado; pipeline AI Hub
-(`${HOME}/ai-hub`, ccs, cliproxy) sob épicos `aihub-6k1` reconciliado com
+corrigido no dono (`flext-infra` template+config) e regenerado; pipeline do host
+runner (checkout dele, ccs, cliproxy) sob um épico privado reconciliado com
 `flext-itpd1.3`.
 
 **Spec:** mensagem do operador de 2026-09-22 (5 seções) + achados da auditoria.
@@ -61,7 +61,7 @@ agir.
 ## Passo 0 — Registro e trackers
 
 - [ ] 1. Gravar este plano e o MD de achados em `docs/plans/`.
-- [ ] 2. Reconciliar Beads: ligar `aihub-6k1` ↔ `flext-itpd1.3` (nota de correlação
+- [ ] 2. Reconciliar Beads: ligar o épico privado ↔ `flext-itpd1.3` (nota de correlação
       mútua); eliminar dos textos critérios antigos (3 faixas / conclusão após 1 ciclo);
       criar bead para os "192 achados" (reproduzir na fase 1C) e para o marcador do
       cenário de substituição de ambiente.
@@ -103,7 +103,7 @@ agir.
       `BORROW_RUNTIME_VENV_RECIPE` (`:500-503`); introduzir rejeição `-L` de `.venv` e
       `.venv/bin` antes de qualquer efeito (precedente mise `:253-285`); absorver bead
       `flext-bxo4y`.
-- [ ] 3. Regenerar consumidores (`make gen`: 32 Makefiles + ai-hub pelos beads
+- [ ] 3. Regenerar consumidores (`make gen`: 32 Makefiles + host runner pelos beads
       `flext-zxwqa`/`2nwjy`/`ts0t9`/`t9fay`); remover documentação que autoriza
       ambientes emprestados.
 - [ ] 4. Dar rota canônica executável ao cenário de substituição de ambiente hoje
@@ -123,7 +123,7 @@ sem bloquear o ci"):
 - [ ] 3. Revisar o conjunto de regras ANTES de `make mod` (catálogo completo sem
       seletor), preservar checkpoint, rodar sem escritores concorrentes; efeitos
       inválidos corrigidos no dono; nunca excluir regra/teste para verde.
-- [ ] 4. CI AI Hub: resolver PR #854 — regenerar as 3 projeções divergentes no branch
+- [ ] 4. CI do host runner: resolver PR #854 — regenerar as 3 projeções divergentes no branch
       (`scripts/__init__.py`, `_installed_runtime/__init__.py`,
       `_session_learning/__init__.py`), finalizar commit sem WIP e título convencional,
       reexecutar CI; validar empacotamento determinístico pelo consumidor real; fechar
@@ -135,18 +135,18 @@ sem bloquear o ci"):
       exit 0); `check` executa com findings do flext-infra em nível warning
       (não-bloqueante) conforme re-escopo.
 - [ ] 6. Suíte completa dentro do orçamento tipado: investigar causa (cf.
-      `aihub-kvx0x.6.2`: 1903 testes, 600 s, kill -15; `flext-yjjim`); nunca inflacionar
+      item privado de timeout: 1903 testes, 600 s, kill -15; `flext-yjjim`); nunca inflacionar
       limites.
 
 **Gate F1:** raiz+31 membros+consumidores funcionando na versão integrada; merges
 `--no-ff`; membros publicados antes dos gitlinks; ciclo nativo verde com prova de
-convergência; CI AI Hub verde no PR promovido.
+convergência; CI do host runner verde no PR promovido.
 
 ## Fase 2 — Incrementos funcionais
 
 Cada incremento: integração, publicação pelo dono, prova antes do seguinte.
 
-- [ ] **2.1 Credenciais automáticas** (`aihub-6k1.29`): ai-hub executa
+- [ ] **2.1 Credenciais automáticas** (item privado): o host runner executa
       `ccs tokens --api-key-only` via configuração tipada de comandos (sem shell; flag
       existe em `ccs/src/commands/tokens-command.ts:9,76,99`), captura sem registrar
       segredo, distribui pelo mecanismo existente systemd-creds
@@ -155,7 +155,7 @@ Cada incremento: integração, publicação pelo dono, prova antes do seguinte.
       antes da publicação. Segredo de gerenciamento pelo contrato CCS existente +
       config/env CLIProxy. _Observável:_ ativação/rotação sem export manual;
       ausência/inválida = erro causal.
-- [ ] **2.2 Descoberta e sondagem independentes da seleção** (`aihub-6k1.28`; desacoplar
+- [ ] **2.2 Descoberta e sondagem independentes da seleção** (item privado; desacoplar
       `model_pipeline/cycle.py:70-119`, segunda leitura `:92`): inventário pelo registro
       vivo com publicação ativa ou vazia; resolução compartilhada inventário+sondagem
       validando modelo, variante, seletor e credencial; aliases normais restritos à

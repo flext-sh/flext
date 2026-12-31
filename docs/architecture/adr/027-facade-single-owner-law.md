@@ -23,7 +23,7 @@
 - **Date:** 2026-10-24
 - **Scope:** every facade family (`c`, `t`, `p`, `m`, `u` and the operational families)
   of every internal FLEXT project, enforced by flext-infra in `make check` and `make mod`
-- **Complements:** ADR-014 (family shape), ADR-018 (generator declarations: derive,
+- **Relates to:** ADR-014 (family shape), ADR-018 (generator declarations: derive,
   never list; generators propagate, never compensate), ADR-023 (repair phases)
 - **Tracking:** `flext-vjj1s.11`
 
