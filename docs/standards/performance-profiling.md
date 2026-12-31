@@ -38,7 +38,7 @@ Testmon cache.
 
 ## Evidence
 
-Record on the active Bead:
+Record in the work record:
 
 - exact root Make command, working directory, exit code, and decisive output;
 - baseline and optimized wall time;

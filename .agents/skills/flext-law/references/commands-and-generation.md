@@ -71,7 +71,7 @@ before provision succeeds. Native declarations and lock consistency replace the
 stronger independent pre-install supplier admission; post-provision provenance does
 not attest an earlier install. Preserve actual source-authenticated imports as a
 separate runtime guard, not a bootstrap dependency. These are target contracts;
-the active Bead and coordinator own implementation, runtime/gate and rollout evidence.
+the work record and coordinator own implementation, runtime/gate and rollout evidence.
 
 Keep the independently consumed post-install stdlib guard and hand off to existing
 typed environment, lock and provenance owners as soon as the installed runtime
@@ -160,7 +160,7 @@ and cold-bootstrap proof. Do not restore the retired pre-install admission.
   advisory-gate list, single-file guard or validator bypass exists; a derivation
   replaces each, and the permission that tolerated a hack dies in the same commit.
   Every module is one nested class with nothing loose; the existing rules for that are
-  `error`. Exceptions exist only by explicit operator authorization, one bead each.
+  `error`. Exceptions exist only by explicit operator authorization, one record each.
 - Symbol placement and nesting are discovered from the live typed module path, native
   Rope bindings, scopes, declarations and MRO, and LSP references. Hand-maintained symbol/class mapping catalogs, copied
   path registries, inert entries, and review-only confidence lists are forbidden;

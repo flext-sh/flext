@@ -20,8 +20,9 @@
 <!-- TOC END -->
 
 Every light worker owns one branch and one dedicated worktree, and exactly one bead
-where Beads is selected. Read
-the canonical authorities first; this file only adds lane discipline.
+where Beads is selected; every
+Bead step below applies only there, otherwise the pull request carries it. Read the
+canonical authorities first; this file only adds lane discipline.
 
 ## Canonical authorities
 

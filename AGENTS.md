@@ -26,8 +26,10 @@ FLEXT facts every task needs.
 | One member's facts                       | that member's `AGENTS.md`                                                                                                                |
 | Work, status and evidence                | the active Bead where Beads is selected; otherwise the pull request                                                                      |
 
-Beads is optional: FLEXT never requires, validates, blocks on or writes `.beads`. Beads,
-Gas City and other runtime blocks are defined and activated only by AI Hub.
+Beads is optional: FLEXT never requires, validates, blocks on or writes `.beads`. Only AI
+Hub defines and activates runtime blocks; where it has Beads active, the Bead is required
+at runtime, never as a git rule. "Selected" means that; the work record is that Bead,
+otherwise the pull request.
 
 ## Least Code First
 
