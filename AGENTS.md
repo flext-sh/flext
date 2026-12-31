@@ -77,6 +77,9 @@ abstraction in the pull request; without one, the abstraction does not land.
 - Lint and type rules are frozen: each change needs the operator's authorization naming
   the key, the old value, the new value and the reason
   ([detail](docs/standards/workspace-contract.md#lint-rule-change-freeze-inviolable--operator-order-2026-10-28)).
+- Beads is optional. Where ai-hub has enabled it, it is required at runtime, never by
+  Git. `.beads` is ai-hub runtime: no FLEXT generator, hook or check writes it, requires
+  it or blocks because of it.
 - Code, comments, docstrings and documentation in this repository are in English.
 
 ## Build & Test
