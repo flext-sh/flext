@@ -25,7 +25,7 @@
 - **Scope:** `config/workspace.yaml` (manifest SSOT), `flext-infra`
   (`ExternalConsumerSpec`, `workspace/propagation.py`), the five declared external
   consumers, and every future out-of-workspace repository the manifest admits.
-- **Complements:** ADR-003 (workspace topology — the manifest is the SSOT for who is
+- **Relates to:** ADR-003 (workspace topology — the manifest is the SSOT for who is
   in the fleet and who visits it), ADR-008 (neutral consumer boundaries), ADR-015
   (consumption law — consumers consume through published refs and their own verbs),
   ADR-021 (the `make fix` those lanes run carries the mandatory unsafe-fix channel),

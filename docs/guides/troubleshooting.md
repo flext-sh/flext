@@ -39,7 +39,7 @@ changed-only, fix, or phase selectors.
 
 After correcting the source, resume the
 [workspace validation cycle](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#build--test)
-at `make check`. Run `make setup` first when the repair changes setup inputs,
+at `make lints`. Run `make setup` first when the repair changes setup inputs,
 such as locks, dependencies or toolchain. The cycle owns convergence, public runtime,
 tests and renewed integration evidence; semantic refactoring runs only when the
 admitted repair requires it.
@@ -50,8 +50,8 @@ or cache-clearing test runs do not count as evidence.
 ## Documentation failures
 
 For stale member guides, change the matching root file under `docs/guides/` and run
-`make check`. Generated member guides carry their source and exact regeneration
-command in the header; never patch those projections.
+`make gen`. Generated member guides name their source and regeneration command in
+the header; never patch those projections.
 
 For a docs audit failure, remove the invalid command or test-double example at the
 canonical root source. Do not add an allowlist or weaken the audit.
@@ -67,7 +67,7 @@ while ordinary prose remains valid. A dated document that records a real machine
 path may be listed by its exact Markdown path under that policy's
 `historical_evidence_files`; a directory prefix does not exempt later documents.
 Add only files whose observed path is necessary to preserve the historical record,
-then run `make check` to regenerate the projection.
+then run `make gen` to regenerate the projection.
 
 ## Test failures
 

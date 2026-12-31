@@ -21,25 +21,60 @@ if TYPE_CHECKING:
         FlextRootSettings,
         FlextRootTypes,
         FlextRootUtilities,
-        c,
         config,
         d,
         h,
-        m,
         main,
-        p,
         r,
         settings,
-        t,
-        u,
         x,
     )
     from flext_oracle_wms import e
     from flext_tests import api, td, tf, tk, tm
     from tests.base import TestsFlextRootServiceBase, s
+    from tests.constants import TestsFlextRootConstants, c
+    from tests.models import TestsFlextRootModels, m
+    from tests.protocols import TestsFlextRootProtocols, p
+    from tests.typings import TestsFlextRootTypes, t
+    from tests.utilities import TestsFlextRootUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextRootCli": "flext",
+    "FlextRootConfig": "flext",
+    "FlextRootConstants": "flext",
+    "FlextRootModels": "flext",
+    "FlextRootProtocols": "flext",
+    "FlextRootSettings": "flext",
+    "FlextRootTypes": "flext",
+    "FlextRootUtilities": "flext",
+    "TestsFlextRootConstants": ".constants",
+    "TestsFlextRootModels": ".models",
+    "TestsFlextRootProtocols": ".protocols",
+    "TestsFlextRootServiceBase": ".base",
+    "TestsFlextRootTypes": ".typings",
+    "TestsFlextRootUtilities": ".utilities",
+    "api": "flext_tests",
+    "c": ".constants",
+    "config": "flext",
+    "d": "flext",
+    "e": "flext_oracle_wms",
+    "h": "flext",
+    "m": ".models",
+    "main": "flext",
+    "p": ".protocols",
+    "r": "flext",
+    "s": ".base",
+    "settings": "flext",
+    "t": ".typings",
+    "td": "flext_tests",
+    "tf": "flext_tests",
+    "tk": "flext_tests",
+    "tm": "flext_tests",
+    "u": ".utilities",
+    "x": "flext",
+}
+__all__ = (
     "FlextRootCli",
     "FlextRootConfig",
     "FlextRootConstants",
@@ -48,7 +83,12 @@ __all__: tuple[str, ...] = (
     "FlextRootSettings",
     "FlextRootTypes",
     "FlextRootUtilities",
+    "TestsFlextRootConstants",
+    "TestsFlextRootModels",
+    "TestsFlextRootProtocols",
     "TestsFlextRootServiceBase",
+    "TestsFlextRootTypes",
+    "TestsFlextRootUtilities",
     "api",
     "c",
     "config",
@@ -70,38 +110,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextRootCli": "flext",
-        "FlextRootConfig": "flext",
-        "FlextRootConstants": "flext",
-        "FlextRootModels": "flext",
-        "FlextRootProtocols": "flext",
-        "FlextRootSettings": "flext",
-        "FlextRootTypes": "flext",
-        "FlextRootUtilities": "flext",
-        "TestsFlextRootServiceBase": ".base",
-        "api": "flext_tests",
-        "c": "flext",
-        "config": "flext",
-        "d": "flext",
-        "e": "flext_oracle_wms",
-        "h": "flext",
-        "m": "flext",
-        "main": "flext",
-        "p": "flext",
-        "r": "flext",
-        "s": ".base",
-        "settings": "flext",
-        "t": "flext",
-        "td": "flext_tests",
-        "tf": "flext_tests",
-        "tk": "flext_tests",
-        "tm": "flext_tests",
-        "u": "flext",
-        "x": "flext",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

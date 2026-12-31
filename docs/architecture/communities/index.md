@@ -14,8 +14,7 @@ Structural communities of the FLEXT workspace, detected from the code knowledge 
 one cohesive cluster — use it to navigate the architecture by responsibility instead of
 by directory layout.
 
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY. Regenerate with: code-review-graph update && code-review-graph wiki -->
-<!-- Source: CRG graph at .code-review-graph/graph.db → docs/architecture/communities/ -->
+<!-- The text is maintained by hand. The table comes from the CRG graph: code-review-graph update && code-review-graph wiki -->
 
 ## Purpose
 
@@ -94,13 +93,12 @@ From the workspace root:
 
 ```bash
 code-review-graph update && code-review-graph wiki
-make check
 ```
 
 The CRG graph is built by `code-review-graph build` and kept in sync incrementally by
 `code-review-graph watch` (or on-demand via `code-review-graph update`). Community pages
-are emitted to `$CODE_REVIEW_GRAPH_DATA_DIR/wiki/` (or `.code-review-graph/wiki/`), and
-governed workspace projections are synchronized via `make check`.
+are emitted to `$CODE_REVIEW_GRAPH_DATA_DIR/wiki/` (or `.code-review-graph/wiki/`); no Make
+verb copies them here.
 
 ## See Also
 

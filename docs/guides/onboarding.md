@@ -70,9 +70,8 @@ Warnings, empty collection, missing tools, and suppressed failures remain explic
 
 ## Generated surfaces
 
-Change the source owner, then run `make check` once through the validation cycle
-above; its internal convergence establishes the fixed point. After a failure,
-correct the cause and run it again. Run `make setup` first when the change affects
+Change the source owner, then run `make gen` until a second run changes nothing. After a
+failure, correct the cause and run it again. Run `make setup` first when the change affects
 setup inputs, such as locks, dependencies or toolchain. Use `make mod` only when
 the admitted change requires semantic refactoring.
 
