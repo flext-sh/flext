@@ -57,8 +57,13 @@ Two operator rulings bind every FLEXT model (root `AGENTS.md`
 | Outcomes                      | `r` / `p.Result[T]`                                      | Convert `ValidationError` once at the declared ingress boundary; preserve its cause |
 | Runtime knobs                 | `settings.<Namespace>.*` (pydantic-settings)             | read through the singleton, never `os.environ`                                      |
 | Static rules                  | `config.<Namespace>.*` from `config/` YAML or TOML files | read through the singleton                                                          |
+| Same-type items in config     | `m.Entry` / `m.EntryCatalog` (ADR-043)                   | Read typed attributes through `p.Entry`; keys come from a `c` `StrEnum`             |
 
 Only flext-core imports `pydantic`, `pydantic_settings` or `pydantic_core`.
+
+Collections of items of the same type declared in configuration are declarative
+entries: see [declarative entries](declarative-entries.md) and
+[ADR-043](../architecture/adr/043-declarative-entries.md).
 
 Configuration annotations follow the type owner: declare model metadata as
 `ClassVar[t.ConfigDict]` and construct its value with `m.ConfigDict(...)`.

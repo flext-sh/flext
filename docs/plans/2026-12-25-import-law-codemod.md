@@ -5,11 +5,12 @@
   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
 - **Place in the program:** lines 3, 6, 12 and 13 of the
   [order of the program](2026-12-25-retired-law-batches.md#order-of-the-program)
-- **State on 2026-12-25:** the plan is complete and no question of it is open; no step
-  has started
+- **State on 2026-12-27:** suspended by the operator; delivery 2b is merged and the
+  [handoff](#handoff) names the next step
 
 <!-- TOC START -->
 
+- [Handoff](#handoff)
 - [Goal prompt](#goal-prompt)
 - [Shortest path](#shortest-path)
 - [Stay aligned with the other sessions](#stay-aligned-with-the-other-sessions)
@@ -33,6 +34,70 @@
 - [Progress](#progress)
 
 <!-- TOC END -->
+
+## Handoff
+
+Snapshot of 2026-12-27 (Brasilia). The plan is suspended by the operator's order. The
+tips win over this text; replace this section, do not add to it.
+
+**State.** Delivery 2b is merged. No other delivery is. No FLEXT member counts as
+converted: a member counts only with zero files to change and zero places refused or
+warned about.
+
+**Order in force** (operator, 2026-12-27). The members convert in two passes, one pull
+request per member. Pass 1 applies what the codemod already repairs. Pass 2 comes after
+delivery 3, for the forms that get no verdict today. A gap of the codemod becomes a case in
+flext-infra, never a hand edit in a member. `ai-hub wip ship` keeps the whole-tree check of
+imports, so the pull requests of this root repository wait for the members.
+
+**Start here**
+
+1. Correct the cycle that the normalizer creates in flext-tests: it turns
+   `flext_tests.m` into an import of `FlextTestsModels`, and `make gen` then refuses
+   `_models.matchers`, `_utilities.payload` and `models`. Until then flext-tests cannot
+   take the present flext-infra.
+2. Take 2c: only `_declaring_module` (`import_form_rules.py:458`) and `_import_origin`
+   (`import_law_rules.py:258`) follow an export to its owner. `lazy_source`
+   (`_policy/publication.py:150`) goes the opposite way and stays.
+3. Take 2d: `_side_file_name` and the key of its span are in `codemod/duplicate_apply.py`
+   and in `gates/duplication.py`. The model `JscpdFile` can own both.
+4. Take 2a: `codemod/_semantic_roots.py` is a deprecated pass-through dated 2027-01-02.
+   Move its readers, then delete it.
+5. Delivery 3 waits for 2c and tasks 1 to 4 of the
+   [test-law plan](2026-12-25-test-law-codemod.md#handoff). It releases 4, 5 and 6, and
+   also task 12 of that plan. Each case of delivery 1 lands with the step that corrects it.
+   The draft [#3635](https://github.com/flext-sh/flext-infra/pull/3635) holds the first ones.
+
+**Members**
+
+- flext-target-oracle-wms: pass 1 is merged, and the converter changes nothing on its tip.
+  Four forbidden forms wait for pass 2.
+- flext-tap-oracle: pass 1 changes no import. Its regeneration is
+  [#183](https://github.com/flext-sh/flext-tap-oracle/pull/183), which waits for a
+  recorded approval.
+- flext-oracle-oic and flext-api: free to convert. flext-tap-oracle-oic waits for the
+  open lane of the outbound HTTP work.
+
+**Open pull requests.** Each one states what it lacks.
+
+- flext-tests [#393](https://github.com/flext-sh/flext-tests/pull/393) keeps the temporary
+  files of a test run in memory. Merge it first: without it, a busy disk makes the hooks of
+  the other repositories cross the 2 s limit of a test.
+- flext-infra [#3640](https://github.com/flext-sh/flext-infra/pull/3640) selects tests by
+  the configuration that they read. Its second review asked for changes.
+- In this repository, [#1095](https://github.com/flext-sh/flext/pull/1095),
+  [#1096](https://github.com/flext-sh/flext/pull/1096) and
+  [#1097](https://github.com/flext-sh/flext/pull/1097) wait for the members.
+
+**Look out for**
+
+- A move changes the path of files that other batches edit. Announce the folder, and merge
+  on the same day.
+- The verdict is still a warning. It aborts a commit only at delivery 11, after the
+  projects outside have converted.
+- The edit hook of the host gives a verdict 2 s. Measure delivery 3 with four calls at once.
+
+**Not proven.** No member was proved at zero refused places.
 
 ## Goal prompt
 
@@ -321,15 +386,18 @@ The operator ordered the move on 2026-12-25. The PRD has the
 2. `flext-auth`: `providers/` and `_registry/`, 26 modules. It proves `adapters/`.
 3. `flext-ldif`: `servers/`, 77 modules. It proves nested folders and one large domain.
 
-**7c. `flext-infra`, one domain per pull request.** The codemod moves its own code last:
+**7c. `flext-infra`, one domain per pull request.** What a module in `services/` may hold
+and import is
+[ADR-028 Decision 3](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-3).
+The codemod moves its own code last:
 
-| Order | Domains                                                          | Why here                                                                |
-| ----- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1     | `transformers/`, `maintenance/`, `check/`, `release/`            | Few modules, few readers                                                |
-| 2     | `_pytest/`, `_cprofile/`, `_preview/`, `_conform/`, root modules | They have the names in text                                             |
-| 3     | `docs/`, `deps/`, `validate/`, `workspace/`, `gates/`            | Medium domains; `gates/` is the first candidate to `adapters/`          |
-| 4     | `codegen/`, into the existing `services/codegen.py`              | The generator must render the same bytes after the move                 |
-| 5     | `refactor/`, `codemod/`, with the existing `services/mod.py`     | The engine that moves: the run loads no moved module after it publishes |
+| Order | Domains                                                          | Why here                                                                    |
+| ----- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1     | `transformers/`, `maintenance/`, `check/`, `release/`            | Few modules, few readers                                                    |
+| 2     | `_pytest/`, `_cprofile/`, `_preview/`, `_conform/`, root modules | They have the names in text                                                 |
+| 3     | `docs/`, `deps/`, `validate/`, `workspace/`, `gates/`            | Medium domains; `gates/` is the first candidate to `adapters/`              |
+| 4     | `codegen/`: orchestration to `services/codegen.py`               | Logic goes to the letters; the generator must render the same bytes         |
+| 5     | `refactor/`, `codemod/`: orchestration to `services/mod.py`      | Logic goes to the letters; the run loads no moved module after it publishes |
 
 **7d. The other members.** They move in step 9, in the same run as the other laws.
 
@@ -499,7 +567,7 @@ the merge revision, the command and its decisive output.
 | -------- | ----------- | ------------ | -------- |
 | 1        | Not started |              |          |
 | 2a       | Not started |              |          |
-| 2b       | Not started |              |          |
+| 2b       | Merged      | [#3638](https://github.com/flext-sh/flext-infra/pull/3638) | `433b619de1`: one test of the `TYPE_CHECKING` guard |
 | 2c       | Not started |              |          |
 | 2d       | Not started |              |          |
 | 3        | Not started |              |          |

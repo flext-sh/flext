@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from flext import FlextRootTypes
 from flext_tests import FlextTestsTypes
+from tests import FlextRootTypes
 
 
 class TestsFlextRootTypes(FlextRootTypes):

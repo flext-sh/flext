@@ -90,6 +90,13 @@ conformance nor the semantic safety of an automatic fix.
   contracts.
 - Declaration layers contain data only. Runtime behavior belongs in `u`, base, services,
   `api.py`, or `cli.py`.
+- A collection of items of the same type declared in configuration that grows without
+  changing the algorithm is a declarative entry
+  ([ADR-043](../architecture/adr/043-declarative-entries.md)): `kinds` in YAML,
+  `m.EntryCatalog` on load, keys in a `c` `StrEnum`, annotation `p.Entry`. A single
+  fixed-field block, observed state, operation result or external protocol contract
+  stays a Pydantic model. A new item is YAML; a new key is one line in the schema;
+  behavior named by the data is injected at the composition root.
 
 Pydantic 2 is mandatory. Ruff is the one formatter and linter and Pyrefly the one
 type checker (operator order 2026-11-13 `ag-6w7a`; global

@@ -39,9 +39,8 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
 - The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
   tracker operations. Its Beads provider inherits the checkout environment and
   resolves the endpoint from the city's published state.
-- Every `bd` invocation runs inside the rig checkout environment
-  (`direnv exec <repo> bd ...`). Never call `bd` with a manually exported port,
-  host, or database.
+- Run every tracker command bare from the rig checkout: direnv gives its environment.
+  Never export a port, host, or database by hand.
 - The activation contract is generated, not hand-written: `.envrc` / `.envrc.local`
   carry `AGENTS_GAS_CITY_ROOT` (city identity), the port from the city's runtime
   publication (`.gc/runtime/packs/dolt/dolt-state.json`), and the rig's database from
@@ -51,8 +50,8 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
 - A rig keeps its own database identity on the city's single managed Dolt server.
   Identity mismatch is repaired only with the native
   `gc rig set-endpoint <rig> --inherit` run in the city; a metadata read is not
-  connectivity proof. Prove it with a real `direnv exec <repo> bd show <id> --json`
-  and record that result with `ai-hub wip status --beads <id> --json`.
+  connectivity proof. Prove it with a real read of a bead from the checkout,
+  `ai-hub wip bead --no-update --bead <id> --action show`, and record that result.
 
 ## Approved plan reconciliation and TODO projection
 

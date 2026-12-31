@@ -6,8 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext import FlextRootUtilities
 from flext_tests import FlextTestsUtilities
+from tests import FlextRootUtilities
 
 
 class TestsFlextRootUtilities(FlextRootUtilities, FlextTestsUtilities):

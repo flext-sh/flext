@@ -178,9 +178,9 @@ test helper `reset_for_testing` did it, and it raised.
 
 ## Amendment (2026-12-25): one inherited hook publishes the singletons
 
-**Maturity: ACCEPTED** by the operator on 2026-12-25; not implemented. Requirement R-11 of
-the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md) has its acceptance
-and its delivery slice.
+**Maturity: ACCEPTED** by the operator on 2026-12-25; not implemented. Requirement R-11
+of the [hierarchical reuse PRD](../../prd/platform/hierarchical-reuse.md) has its
+acceptance and its delivery slice.
 
 **Context.** Item 6 asks for lazy `settings` and `config` entries. Each package wrote the
 module function that serves them, so the same function exists 60 times.
@@ -195,8 +195,8 @@ module function that serves them, so the same function exists 60 times.
    classes inherit from it.
 3. Each `_settings.py` and `_config.py` keeps one line, for example
    `__getattr__ = FlextApiConfig.lazy_global("config")`. No module defines the function.
-4. The base holds no instance and adds no lifecycle. `fetch_global` stays the one axiom of
-   item 6.
+4. The base holds no instance and adds no lifecycle. `fetch_global` stays the one axiom
+   of item 6.
 
 **Evidence.** On copies of the tips of `flext-core`, `flext-cli` and `flext-api` of
 2026-12-25, the six entries returned the instance of `fetch_global()` and refused an

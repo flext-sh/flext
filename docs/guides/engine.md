@@ -7,6 +7,7 @@
 - [Deprecation window](#deprecation-window)
 - [Correction authority](#correction-authority)
 - [Blocked capabilities](#blocked-capabilities)
+- [Measured limits of the locked Rope](#measured-limits-of-the-locked-rope)
 
 <!-- TOC END -->
 
@@ -193,3 +194,10 @@ keeps its source; an alternative parser is never silently kept. The site stays
 a violation and the rule is completed at its owner
 ([ADR-028 Decision 21](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21),
 item 5).
+
+## Measured limits of the locked Rope
+
+[TODO] Reproduce the cases on the Rope revision locked by `flext-infra` before using
+them to justify a rule. The review found no measurement record for import organization,
+Pydantic field renames, comments in restructured expressions, type parameter renames,
+exception syntax or changes across projects.

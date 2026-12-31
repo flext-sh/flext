@@ -340,6 +340,11 @@ that relied on identity equality are rewired fleet-wide by rule. This is the
 Pydantic way the operator ruled on 2026-10-25 (tracker memory
 `operator-ruling-2026-10-25-entity-equality-pydantic-way`; ADR-028 Decision 14).
 
+Collections of same-type items declared in configuration are `m.Entry` values read
+from `m.EntryCatalog`, with keys in a `c` `StrEnum` and services annotating `p.Entry`.
+See [declarative entries](declarative-entries.md) and
+[ADR-043](../architecture/adr/043-declarative-entries.md).
+
 ## Need -> capability -> benefit
 
 | Need               | Capability                                           | Benefit                                                     |

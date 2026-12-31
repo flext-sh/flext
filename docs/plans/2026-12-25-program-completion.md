@@ -1,11 +1,12 @@
 # FLEXT Program Completion: One Plan over the Open Requirements
 
-<!-- Revision 2026-12-25.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
+<!-- Revision 2026-12-25.4; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos.
 -->
 
 <!-- TOC START -->
 
 - [Goal prompt](#goal-prompt)
+- [Resume here](#resume-here)
 - [Order of work](#order-of-work)
 - [Step 0: finish what is open](#step-0-finish-what-is-open)
   - [Locks](#locks)
@@ -50,19 +51,33 @@ PRIORITY, in this order: lose no law and no business rule; do not generalize out
 domain; delete code; reuse what exists; move it to its correct owner; correct logic. A
 change that adds more lines than it removes is redesigned.
 
-LOOP, one step per pull request:
-1. Branch from the integration tip. Run make setup and confirm that
-   .git/hooks/pre-commit exists: without it a commit runs no gate.
-2. Prove zero on the untouched tip. A red tip is corrected first, in its own pull request.
-3. Write the failing test, then the smallest change.
-4. Prove it at the real entry point: the console command, the HTTP route, or the real
-   service. A skipped test is not evidence.
-5. Run make upg when a supplier moved, make gen until it writes nothing, make lints, make
-   tests. The commit hook runs setup, check and tests once. Never run a *-full verb to
-   prove a step.
-6. Read the tips and Notion again. Merge the moved tip with --no-ff, open the pull
-   request, and merge it by merge commit when its required checks are green.
-7. Update the row here, the state in the PRD, and the bead, with the evidence.
+LOOP, one step per pull request (GSD method without plugin or .planning/; bead holds
+state, ai-hub wip drives, section 5 of docs/ways-of-working/worker-lane-contract.md
+defines done; max 3 active epics in FLEXT, one per owner — a new one opens only when one
+closes, and the rest are merged, closed with proof, or queued without losing scope;
+phase 0 runs once per epic with SHA and date on the bead, delta-only on resumption, and
+a new origin enters only the phase it affects):
+1. Start a lane from the integration tip, run make setup and confirm that the Git hooks
+   directory the worktree uses holds `pre-commit`: without it a commit runs no gate.
+2. Complete the implementation in src; run make upg when a supplier moved. Only a defect
+   that blocks the epic's next step or breaks the tip or runtime interrupts the epic. A
+   defect of the step's own diff or acceptance is fixed in the step; everything else
+   becomes a bead with proof and enters the queue.
+3. Prove it at the real entry point: the console command, the HTTP route, or the real
+   service. Fix any gap inside the same phase, up to 3 rounds; after that, redesign the
+   phase or escalate to the operator. A skipped test is not evidence.
+4. Add the regression test and run make lints.
+5. Independent fresh-context review (reports only correctness, request, ADR, or
+   regression findings). An active author gets one return with the edit ready; otherwise
+   the reviewer fixes it and takes it to the merge. Whoever repaired does not approve the
+   repair: another reviewer with fresh context does, before the save.
+6. Save once per finished phase with ai-hub wip save (the commit hook runs make check and tests once; never
+   run a *-full verb or a manual make check). Merge the integration tip with --no-ff. On
+   the merged head run make lints and make tests, record on the bead that make check is
+   not verified on that commit, and have that exact head reviewed; a fresh reviewer approves any conflict resolution. If
+   the tip moved, repeat the proof. Ship and land by merge commit.
+7. Run the same proof on the integration tip, update the row here, the state in the PRD,
+   and close the bead with Implemented, Verified, and Not verified.
 Use the ai-hub verbs for lanes, pull requests and gates; "Automations" names them.
 
 NEVER: rebase, force-push, reset, stash or roll back shared work; skip a hook; suppress a
@@ -73,6 +88,60 @@ STOP AND ASK only for the entries of "Operator decisions".
 DONE: every row is merged, every success metric of the PRDs has its target, and each
 repository has zero errors and zero warnings in make check and make tests.
 ```
+
+## Resume here
+
+Read at the tips on 2026-12-31, 13:50 UTC. It ages in hours: repeat each reading before
+you trust it, and replace this section instead of adding to it.
+
+**The tips import.** `flext-core` `e61a22050`, `flext-cli` `e0674be92` and `flext-infra`
+`05f45152` open together in a new process, and `python -m flext_infra --help` answers.
+The interpreter was the root environment, with its older Rope lock.
+
+**The locks lag behind the producers.** The 32 locks name nine revisions of the Rope
+fork, three of them at `d5d3826a`, and 30 of them name 17 revisions of `flext-infra`. The
+root lock pins Rope `be0f37cd`, 17 commits behind its members. A repository behind the tip
+is judged by old laws, so its zero proves little. See [Locks](#locks).
+
+**The Rope fork is behind upstream.** `dc-use` is six commits behind `python-rope/rope`.
+Among them, [rope#1000](https://github.com/python-rope/rope/pull/1000) preserves explicit
+lazy imports and [rope#1068](https://github.com/python-rope/rope/pull/1068) fixes line
+splitting on form feeds and Unicode line separators.
+
+**Pull requests.** The nine that the previous reading listed as open are merged. Read the
+current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
+for [step 0](#step-0-finish-what-is-open).
+
+**Decision 11 no longer waits for the operator.** The law in force refuses a public class
+in a utility domain, and [least code](../prd/infra/infra-least-code.md#open-decisions),
+item 11, says where the class goes and which part is derived. The project moves the class
+and then takes the current `flext-infra`.
+
+**Next actions.** This order replaces the row order of [order of work](#order-of-work)
+while this section stands.
+
+1. Close what is open, one owner for each topic ([step 0](#step-0-finish-what-is-open)).
+2. Take [step E](#step-e-code-without-a-consumer-leaves) first: each of the six members
+   that leave has its own lock, and none of the six then needs an upgrade.
+3. Correct delivery 3d in `flext-infra` before any more laws are applied:
+   `production-usage` makes a method private without a look at the subclasses, so it can
+   change what a program does.
+4. Move the [locks](#locks) of the members that stay, `flext-cli` first, which also
+   carries the correction of 3d, then move the root gitlinks.
+5. Record in the [progress table](2026-12-25-retired-law-batches.md#progress) the codemod
+   that merged since 2026-12-25 before you start a delivery, or you build it twice. No row
+   names a pull request yet.
+6. Prove value with a user: one real run of `flext-tap-oracle-wms`.
+
+**Not rechecked since 2026-12-25, and nobody may report it as done**
+
+- `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
+- No pipeline of the connectors has a proven run.
+- The complete suite of `flext-infra` did not run, and two slow files were red:
+  `test_codegen_candidate_bootstrap.py` (case `root-source`) and
+  `test_gen_respects_invocation_scope.py`.
+- GitHub Actions did not run the main CI. The evidence was the commit hook of each clone.
+- The bead states of `flext-0kmbr` (outbound HTTP).
 
 ## Order of work
 
@@ -88,8 +157,10 @@ repository has zero errors and zero warnings in make check and make tests.
 | 6   | Smaller letters and one settings hook                                          | [Step D](#step-d-smaller-letters-and-one-settings-hook)                                                     | the import laws of row 1             |
 | 7   | Six libraries without a consumer leave the workspace                           | [Step E](#step-e-code-without-a-consumer-leaves)                                                            | nothing                              |
 
-Take row 7 as soon as you can: each later row then changes six libraries less. Rows 1 to 4
-have different owners and can run at the same time. Row 6 comes after the import laws
+Take row 7 as soon as you can: each later row then changes six libraries less. Keep at
+most 3 active epics at once, one per owner (a new one opens only when one closes; the
+rest are merged, closed with proof, or queued without losing scope). Row 6 comes after
+the import laws
 because both rewrite the same facades. The consumers receive each change by
 their own delivery rules: the laws by the last line of row 1, the operations by the last
 step of row 2. Governance of data waits for the
@@ -123,9 +194,9 @@ works.
 
 ### Locks
 
-On 2026-12-25 the 31 locks named five revisions of the Rope fork and fourteen of
-`flext-infra`. A repository behind the tip is judged by old laws, so its zero proves
-little.
+On 2026-12-31 the 31 member locks named nine revisions of the Rope fork and seventeen of
+`flext-infra`; three have the newest Rope, `d5d3826a`. A repository
+behind the tip is judged by old laws, so its zero proves little.
 
 - [ ] Run `make upg` in each repository, in the order of the dependencies, one pull
   request each. Correct in the same request what the new revision reports. Start with
@@ -142,20 +213,23 @@ name, with `make tests TESTS=<file>`.
 
 ## Step A: one credential and one HTTP client
 
-Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. Lanes of
-bead `flext-0kmbr` were open on 2026-12-25: read them before you write code.
+Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. The steps
+with their beads and pull requests, the published contract of the Oracle service and what
+the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-completion.md),
+which the operator suspended on 2026-12-27 and ordered finished on 2026-12-31. Read the
+bead of a slice under `flext-0kmbr` before you write code.
 
-| Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
-| ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
-| 4     | `flext-oracle-oic`     | Delete its token flow and use slice 3; publish the paginated read                    | One paginated read, tested against a local HTTP server                   |
-| 5     | `flext-tap-oracle-oic` | Delete token, client and pagination; use slice 4. Correct the inverted bases of `u`  | The tap sends the same records with fewer lines                          |
-| 6     | `flext-oracle-wms`     | Delete its HTTP client and use `FlextApi`                                            | The account goes only to the configured instance                         |
+| Slice | Repository             | Refactor what exists                                                                                                                           | Exit                                                                                     |
+| ----- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)                                                                        | A secret with `&`, `%` and `+` reaches the server unchanged                              |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214)          | One paginated read, tested against a local HTTP server                                   |
+| 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194)           | The account goes only to the configured instance                                         |
 
-`flext-tap-oracle-oic` is frozen, and slice 5 still applies: it corrects a corrupted secret
-and deletes copies. It adds no capability.
+`flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
+without adding a capability.
 
-Slice 4 keeps the documented address `/ic/api/integration/v1` and the optional
+Slice 4 keeps the documented address `/ic/api/integration/v1` and the
 `integrationInstance` that the tap sends since
 [its pull request 191](https://github.com/flext-sh/flext-tap-oracle-oic/pull/191). Only a
 local server proved them: the exit of slice 5 is one run against a real Oracle
@@ -182,6 +256,22 @@ Requirements: [service composition](../prd/platform/service-composition.md), sli
   [pull request 210](https://github.com/flext-sh/flext-db-oracle/pull/210):
   a failed statement printed every row of the batch to the log. Look for the same defect
   in the clients of LDAP, OIC and WMS.
+- [ ] Hide the input in the adapters of `flext-core`. On 2026-12-25 the validation error
+  of 25 adapters, such as `u.json_mapping_adapter()`, showed the value it refused. All of
+  them call `u.type_adapter`, which today is the Pydantic class itself. Give that name one
+  owner that adds `hide_input_in_errors`, and no copy in a consumer. Pydantic refuses a
+  configuration for a type that is a model; the FLEXT models have the option already. It
+  hides `str(error)`; `error.errors()` still has the input.
+- [ ] Keep a credential out of the text form of the model that holds it, in each library.
+  A received or stored secret is a `t.SecretStr`. An issued token stays text for its
+  consumer and declares `repr=False`. `flext-auth` does since pull requests
+  [221](https://github.com/flext-sh/flext-auth/pull/221) and
+  [222](https://github.com/flext-sh/flext-auth/pull/222). Decide each field by what it
+  holds: a rule by name would also catch `token_type` and `token_endpoint`,
+  and would miss a password in a field called `credential`. List every text field.
+  A JSON dump of a model with a secret holds the mask. The reader of that dump must
+  refuse it: until the second of those requests, `update_config` of `flext-auth`
+  accepted the mask, which anybody knows, as the signing key. Test the refusal.
 
 ## Step C: connectors become declarations
 
@@ -192,13 +282,14 @@ targets are done: each one stores or refuses, and three are proven on a real ser
   `FlextMeltanoSingerTesting.tap_tests`, as `flext-tap-ldif` does. A tap that needs a
   server uses the shared container of `flext-tests`.
 - [ ] Declare the standard target tests of the SDK the same way, in `flext-meltano`,
-  beside the storage contract `FlextTestsSingerTargetContract`.
+  beside the storage contract `FlextTestsSingerTargetContract`. A target needs both: a
+  target that discards every record passes the 16 standard tests of `singer-sdk` 0.54.9.
 - [ ] Convert the WMS tap first, after slice 6 of step A: it is the only one that a
   pipeline declares to read data.
 - [ ] Then convert `flext-tap-oracle`, which has no consumer that reads data: use the
   inherited base instead of reading the whole table, take the access from
-  `flext-db-oracle`, and delete its command line. This also closes the `--help` failure of
-  bead `flext-jt87g`.
+  `flext-db-oracle`, and delete its command line. This also closes the `--help` failure
+  of bead `flext-jt87g`.
 - [ ] Use `FetchRequest.start_value` in each driver whose source documents a filter.
 - [ ] Leave the six [frozen connectors](../prd/platform/capability-retirement.md#open-decisions)
   as they are: corrections and upgrades only.
@@ -301,7 +392,7 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open, and no row waits for them:
+Still open. Neither stops the locks; the first is asked inside step E:
 
 1. **Archive each repository that left.** Ask at step E, one by one.
 2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235

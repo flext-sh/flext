@@ -1,4 +1,4 @@
-# flext_infra.syntax_tree
+# flext_cli.schema_validator
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_infra.syntax_tree
+::: flext_cli.schema_validator
 
     options:
       show_root_heading: true

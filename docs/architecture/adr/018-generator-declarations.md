@@ -421,7 +421,7 @@ open. Where it differs from a bullet above, this subsection prevails.
    class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
-   sub-packages receives its generated initializer, so `import scripts.hooks`
+   sub-packages receives its generated initializer, so an import of one of them
    resolves for every tool, unless the project declares it a repository
    namespace, which stays implicit as packaging requires.
 
@@ -981,9 +981,29 @@ imports each of the five letters and loads none of them.
   operator confirmed the exception on 2026-12-25 with one condition: the import names the
   lazy package, never the module
   ([answer 1](../../prd/infra/import-law-codemod.md#operator-answers)). The module
-  budget of `u` does not change (operator, 2026-12-24). *Decided, not yet active:* the
-  codemod is to write this form; its current executor still composes the classes of the
-  private folder by MRO (bead `flext-aa018`).
+  budget of `u` does not change (operator, 2026-12-24). *Active since 2026-12-25*
+  ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512)): the
+  generator writes one class of calls for each part, and refuses the domain when a
+  public name has no call form.
+- **What an author does with a refused domain.** Proven on one consumer, on 2026-12-25:
+  - Code of the facade that uses a part moves to a class in a part of `_<domain>/`. The
+    facade only inherits that class, and the generator replaces the base with calls.
+  - `name = staticmethod(function)` becomes a method with its signature and docstring.
+  - A method with a decorator of the project keeps it on an inner method, and the public
+    method calls it. The inner name is unique in `u`: the MRO joins every domain, so two
+    parts with the same inner name would call each other.
+  - An instance method without state becomes a class method.
+  - A private type in a signature moves to `t`.
+  - Another module reads the operations of the facade, not the facade as a module object.
+- **A public class in `u` is refused.** A call cannot answer for a class, so a domain that
+  publishes one is refused. [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md),
+  Decision 4, gives `u` behavior only and sends a class to the family of its kind;
+  Decision 21, item 2, admits no other form. On 2026-12-25 two answers were put to the
+  operator: publish only operations and move the classes that hold state, or let the
+  generator publish classes. The law in force excludes the second, so no project waits.
+  Where a class with state and methods goes is derived in the
+  [least-code requirements](../../prd/infra/infra-least-code.md#open-decisions), item 11.
+  No agent changes the generator to admit classes; that change needs the operator.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
@@ -1116,8 +1136,21 @@ existing flext-infra projection owner. Its input is the complete authenticated
 AST source inventory of the elected repository/workspace, including `src`,
 `tests`, `examples`, `scripts` and every other discovered Python module. These
 examples are not a closed tier list. Projection follows declared source identities,
-inheritance, nested facade ownership and specialization;
-neither filename spelling nor an existing consumer reference limits coverage.
+inheritance, nested facade ownership and specialization; filename spelling never
+limits coverage.
+
+**Amended on 2026-12-25 by the operator:** a protocol is projected only when something
+reads it. Until then this record said that a missing consumer reference does not limit
+coverage, and the universal law admits nothing without a consumer. A reference in the
+source to a protocol that does not exist yet is a consumer, so new code still gets its
+protocol from one `make gen`. "No consumer" is an accounted disposition, not an omission.
+A public protocol may be read only by another repository, and
+[ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md) forbids a list of
+consumers here. Until slice 3 of the
+[PRD](../../prd/infra/infra-least-code.md#delivery-order) counts those readers and says how
+the generator learns of them, the projection keeps its present coverage and no published
+protocol leaves.
+
 Every discovered model and service receives an accounted classification and
 projection disposition. Unresolved identities fail with their original cause;
 they are not omitted or normalized into an empty successful projection.

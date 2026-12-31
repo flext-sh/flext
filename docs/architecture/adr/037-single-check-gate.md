@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-22.2; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -12,7 +12,7 @@
 
 <!-- TOC END -->
 
-- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-22
+- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-25
 - **Date:** 2026-11-25
 
 ## Status
@@ -35,6 +35,9 @@ through a read-only freshness check
 Amended 2026-12-22 (operator: the statement that `gen` is not public "está
 errada"): `make gen` is a public verb again (item 1). `make check` stays the
 single gate. Implementation is tracked by `flext-sfy14`.
+
+Amended 2026-12-25 (operator, answer "Sim"): the host load queue applies to every
+heavy verb, as ADR-032 decides (item 5).
 
 ## Context
 
@@ -62,7 +65,7 @@ and CI could not tell a forgotten local step from a real defect.
    local `make check` once and records a receipt bound to the exact tree it
    commits. The pre-commit hook finds a valid receipt for the same tree and does
    not rerun the gates; a different tree reruns them. Agents never run
-   `make check` by hand before save. *Amended 2026-12-22 (operator):* a run in
+   `make check` by hand. *Amended 2026-12-22 (operator):* a run in
    which the codemod had to repair a violation does not pass the commit
    ([ADR-028 Decision 8](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-8));
    decided, not yet active.
@@ -74,16 +77,15 @@ and CI could not tell a forgotten local step from a real defect.
    verifier executable; ADR-038 §7) and never reruns the gates; implementation
    remains tracked in `flext-7a8hs`.
 4. Locks change only through `make upg`.
-5. The host load queue applies only to the full forms (`check-full`, `mod-full`,
-   `tests-full`). Here `mod-full` is the internal admission label elected for
-   public `make mod` without `RULES`, not a public Make target.
-   Preserve that distinction in examples; do not add a compatibility target.
+5. The host load queue applies to every heavy verb, not only to the full forms.
+   [ADR-032 Decision 12](032-host-wide-heavy-gate-admission.md#which-runs-queue)
+   owns the list and its exceptions. In that queue `mod-full` is the internal
+   admission label elected for public `make mod` without `RULES`, not a public Make
+   target. Preserve that distinction in examples; do not add a compatibility target.
    The [owning Make template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/Makefile.j2)
    derives the admission label separately from `PUBLIC_VERBS`.
-6. Delivery order: fetch + `merge --no-ff` of the integration tip → runtime
-   validation → save (its commit hook runs `make setup`, `make check` and
-   `make tests` once, in this order) → PR → merge → release deploy.
-   Work from another lane is adopted with `git cherry-pick -x`.
+6. Delivery order: [ADR-029](029-always-working-one-complete-cycle.md#the-cycle). A
+   release deploys after the merge. Work from another lane is adopted with `git cherry-pick -x`.
 7. FLEXT consumes ai-hub only as the attestation signer and verifier
    executable; FLEXT code never imports it.
 
@@ -123,8 +125,8 @@ on that commit. A dispatch cannot supply the title or authorize a new head.
    There is no separate tool and no per-project value.
 2. Convergence (generation, repairs and formatting) stays local in `make check`
    (items 2-3); CI and the commit hook still converge nothing. A failed
-   freshness check is remedied by a local `make check` (or `make upg` for locks)
-   and committing the result.
+   freshness check is remedied by `make gen` (or `make upg` for locks) and
+   committing the result.
 3. Consumers receive the gate through the generated Makefile, hook and CI on
    `make setup` or `make upg`; no project is edited by hand.
 4. Rationale: a projection rendered by an older flext-infra (for example

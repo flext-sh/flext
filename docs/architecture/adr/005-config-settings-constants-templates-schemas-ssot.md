@@ -173,8 +173,8 @@ decision: native TOML in `FlextConfig`; accepted contract, implementation tracke
    rule above, and it exists because a strict model rejects the ISO text of the same
    value. YAML documents keep the JSON-compatible contract unchanged.
 3. A file inside a subdirectory whose name is a declared field of the class
-   contributes to the section named by its path: `config/DcFinan/layouts/nibo.toml`
-   feeds `DcFinan.layouts.nibo`. The directory carries the exact field name; below it,
+   contributes to the section named by its path: `config/<Domain>/layouts/<name>.toml`
+   feeds `<Domain>.layouts.<name>`. The directory carries the exact field name; below it,
    a hyphen in a path segment reads as an underscore. A subdirectory that names no
    declared field, such as `config/rules/`, is not a configuration source.
 4. A file at the top of `config/` keeps its explicit envelope. `CONFIG_FILENAMES` still
@@ -453,3 +453,19 @@ path; migration to rope-only is in progress and tracked by beads `mro-wkii.4`,
   `flext-1wjg1` plus separate authorization) and approval of the documented contracts
   and consumer migration matrix. Current 0.12 validation, bug fixes and documentation
   continue under their owners; the ADR's proposal/status is unchanged.
+
+## Amendment 2026-12-28 — Collections of same-type items are declarative entries
+
+Operator decision of 2026-12-28 (AI Hub epic `aihub-mzyfg`), implemented by
+[ADR-043](043-declarative-entries.md):
+
+- A collection of items of the same type declared in configuration that grows without
+  changing the algorithm is validated on load as a `m.EntryCatalog` (ADR-043). Its
+  schema per `kind` is configuration data of the same governed document, under
+  `kinds`, and that single load validation is its only validation.
+- `m` owns `Entry`, `AttributeMap`, `AttributeRule` and `EntryCatalog`; `c` owns the
+  `StrEnum` of keys used in Python; `p.Entry` is the generated protocol.
+- The old per-item Pydantic model is deleted in the same phase; no alias, fallback or
+  second validation is kept.
+- A single block of fixed fields, observed state, operation results and external
+  protocol contracts remain ordinary Pydantic models.
