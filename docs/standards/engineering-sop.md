@@ -78,7 +78,8 @@ governance catalog; this paragraph applies it to every FLEXT lane.
    export fixes where indicated. If a repair is missing, fix the codemod at its owner.
    Rerun the same measurement against the unchanged budget. Never patch imports or
    generated exports by hand or relax the limit.
-8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. The
+8. **Lane discipline.** One branch, one worktree, one pull request, and one Bead where
+   Beads is selected. The
    validation cycle also owns the epic limits and phase 0.
 
 ## 2. PR readiness gate
