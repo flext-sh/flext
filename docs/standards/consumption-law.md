@@ -26,7 +26,7 @@
 >
 > **Status**: See the [ADR index](../architecture/adr/README.md) for decision maturity.
 > This page is not a rollout receipt; current enforcement and gate evidence belong to
-> the typed owners and active Beads.
+> the typed owners and work records.
 >
 > **Version**: 0.12.x line; forward baseline 0.13.0.
 
@@ -79,7 +79,7 @@ installed/editable venv surface. A local venv (branch tips) and a pinned CI chec
 
 **Ownership**: ADR-018 owns the declaration contract; the existing Infra initializer
 planner and renderer own its implementation. Current generation and consumer evidence
-belongs to the active Bead, not to this explanatory standard.
+belongs to the work record, not to this explanatory standard.
 
 ---
 
@@ -121,7 +121,7 @@ settings and qlty repair guidance; qlty owns its smell thresholds. Do not copy m
 settings or gate IDs into this standard. The jscpd semantic pass requires its declared
 embeddings host; if it is unavailable, that pass is `NOT EXECUTED`, not a successful
 zero-finding result. Use the affected project's declared command surface and report the
-exact gate evidence in its active Bead.
+exact gate evidence in its work record.
 
 ---
 
@@ -233,7 +233,7 @@ Canonical global Git governance owns preservation refs, reviewed publication and
 non-rewriting merges. This standard does not create a separate formula, WIP or
 landing procedure.
 
-Beads closes work only with registered state, integration history, measured reality
+Work closes only with registered state, integration history, measured reality
 and current integrated code. Superproject gitlinks advance only after their member
 commits are available on the declared remote integration branches.
 
@@ -244,7 +244,7 @@ new owner, without parallel behavior. Rewire the complete fleet and external cen
 then delete the old signature when no use remains. Unmarked legacy and zero-use
 survivors are defects.
 
-**Enforcement**: Workflow gates + bead verification + CI.
+**Enforcement**: Workflow gates + work-record verification + CI.
 
 ---
 

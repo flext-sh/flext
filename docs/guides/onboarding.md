@@ -26,7 +26,7 @@ Read, in order:
 2. the workspace root law (`AGENTS.md`) and exact local
    FLEXT law (`.agents/skills/flext-law/SKILL.md`);
 3. the nearest package `AGENTS.md`;
-4. the active Bead and its current evidence.
+4. the work record and its current evidence.
 
 Confirm the package's canonical config, settings, public API, and owned `c`, `t`, `p`,
 `m`, and `u` surfaces before adding or moving a symbol.

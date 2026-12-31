@@ -41,7 +41,8 @@ authorize any additional frozen rule, severity or scope change.
 
 ## Runtime and lane ownership
 
-- A lane worktree lives at `~/<project>-wip-<bead-id>` and is removed after its work
+- A lane worktree lives at `~/<project>-wip-<lane-id>` (the Bead id where Beads is selected) and is removed
+  after its work
   merges (the lane rule,
   `~/agents/rules/coordination/lane-collision.md`).
 - Runtime belongs to the checkout. A linked worktree owns its `<RUNTIME_ROOT>/.venv`.
