@@ -70,8 +70,9 @@ the live state: read them first, and delete this section when tasks 1 and 12 are
 
 ### Next steps, in order
 
-1. For task 1, run `make tests` with the whole test file and `make gen`, which must write
-   nothing: both are still pending.
+1. Task 1 is proved on `flext-infra` `379135e8b0` (2026-12-31): the whole test file
+   passed (45 tests), `make lints` had zero findings and `make gen` wrote nothing. The
+   red run of its two new tests before the change was not recorded.
 2. Tasks 2 and 3, each in its own lane.
 3. Task 4, then tasks 5 to 9 in order.
 4. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
@@ -370,8 +371,7 @@ The semantic ids derive from `c.Infra.SemanticCutoverPhase`: `semantic:<value>`,
   operation through `mod`.
 - [ ] Run both and see them fail: the first accepts the ids, the second names three owners.
 - [x] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
-- [ ] Run `make lints` and `make tests`, commit, merge (merged and `make lints` clean;
-  `make tests` pending).
+- [x] Run `make lints` and `make tests`, commit, merge.
 
 The laws of the three deleted ids do not leave: ADR-028 Enforcement keeps them, and
 tasks 4 to 7 restore the assert law. `ban-noncanonical-import` judges the test imports.
