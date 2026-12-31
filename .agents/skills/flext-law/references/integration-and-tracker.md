@@ -34,24 +34,10 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
   Report behind/ahead counts, unpublished WIP, and remaining red gates explicitly;
   neither a fetch nor a synchronization merge proves the integration is stable.
 
-## Tracker: central Beads via direnv
+## Tracker
 
-- The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
-  tracker operations. Its Beads provider inherits the checkout environment and
-  resolves the endpoint from the city's published state.
-- Run every tracker command bare from the rig checkout: direnv gives its environment.
-  Never export a port, host, or database by hand.
-- The activation contract is generated, not hand-written: `.envrc` / `.envrc.local`
-  carry `AGENTS_GAS_CITY_ROOT` (city identity), the port from the city's runtime
-  publication (`.gc/runtime/packs/dolt/dolt-state.json`), and the rig's database from
-  `.beads/metadata.json` (`dolt.mode: server`). If a generation erases the server
-  choice, fix the model or template owner and regenerate; never initialize an embedded
-  database or persist host/port manually.
-- A rig keeps its own database identity on the city's single managed Dolt server.
-  Identity mismatch is repaired only with the native
-  `gc rig set-endpoint <rig> --inherit` run in the city; a metadata read is not
-  connectivity proof. Prove it with a real read of a bead from the checkout,
-  `ai-hub wip bead --no-update --bead <id> --action show`, and record that result.
+Beads is optional and belongs to the ai-hub runtime. A FLEXT checkout never renders,
+tracks or requires `.beads/`, and no tracker hook blocks a FLEXT command.
 
 ## Approved plan reconciliation and TODO projection
 
