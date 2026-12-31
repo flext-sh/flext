@@ -13,15 +13,17 @@
 
 ## Problem
 
-Facade letters (`c`, `t`, `p`, `m`, `u`) must not load heavy third-party
-libraries at import time. ADR-018 ("Structure of every facade letter") states:
+The `c`, `t`, `p` and `m` letters must not load heavy third-party libraries at
+import time; `u` is bounded by its module budget. ADR-018 ("Structure of every
+facade letter") states:
 
 - **`m` — no library type in a field.** Pydantic evaluates every field when the
   model class is created, so a field typed with a library class or with an alias
   of a deferred holder loads the library at import.
-- **`u` — light boundary, private adapters.** The facade composes a boundary
-  class whose methods delegate at call time. Modules that import the
-  distribution are adapters in a private subpackage.
+- **`u` — domain facade composed by MRO** (operator, 2026-12-22). A domain facade
+  module (`_utilities/xlsx.py`) is the facade of the classes in
+  `_utilities/_xlsx/*.py` and stays composed in `u`. It has no delegating boundary,
+  and the pattern below does not apply to it.
 
 When a settings or config module needs a type from a heavy library (e.g.
 `pydantic_settings.SettingsConfigDict`), importing it at module level in `m`
