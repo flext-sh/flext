@@ -159,7 +159,8 @@ missing projections authorize a concrete-model typing exception or protocol shim
 - For a CLI/API service change, follow ADR-019 items 4–5 (`docs/architecture/adr/019-service-contract-ports-operations.md#decision`)
   and ADR-028 Decision 20 (`docs/architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-20`).
   Trace the subcommand and API call to one service handler and its injected ports.
-  Update the owning docs, ADR, memory and Bead before code and at each step.
+  Update the owning docs, ADR, memory and Bead (where Beads is selected; otherwise the
+  pull request) before code and at each step.
   Record every consumer moved, the removal of the old path in the same phase and
   the real CLI/API results on each synchronized integration tip before advancing.
 - Outside that migration, a removed or renamed public signature with consumers follows the

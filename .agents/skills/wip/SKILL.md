@@ -42,7 +42,7 @@ entry point. It does not own the WIP lifecycle.
 
 ## Key rules
 
-- One Bead, one branch, one worktree, one PR.
+- One branch, one worktree, one PR, and one Bead where Beads is selected.
 - Fix at cause; no suppressions, fallbacks, shims, or mocked owners.
 - Follow the Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) for merge authority and method.
 - Workspace sync, cleanup, PR lifecycle and RCA evidence capture belong to AI Hub.

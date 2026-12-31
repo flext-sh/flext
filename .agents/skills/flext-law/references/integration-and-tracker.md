@@ -36,7 +36,7 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
 
 ## Tracker: central Beads via direnv
 
-This section applies only where Beads is selected; Beads is optional and never blocks.
+This section applies only where Beads is selected; Beads is optional.
 
 - The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
   tracker operations. Its Beads provider inherits the checkout environment and
