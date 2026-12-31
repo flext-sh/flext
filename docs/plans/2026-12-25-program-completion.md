@@ -112,10 +112,10 @@ splitting on form feeds and Unicode line separators.
 current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
 for [step 0](#step-0-finish-what-is-open).
 
-**Waiting for the operator:** decision 11 of
-[least code](../prd/infra/infra-least-code.md#open-decisions). Until it is answered, a
-project with a public class in a utility domain does not reach a `flext-infra` newer
-than 2026-12-24.
+**Decision 11 no longer waits for the operator.** The law in force refuses a public class
+in a utility domain, and [least code](../prd/infra/infra-least-code.md#open-decisions),
+item 11, says where the class goes and which part is derived. The project moves the class
+and then takes the current `flext-infra`.
 
 **Next actions.** This order replaces the row order of [order of work](#order-of-work)
 while this section stands.
@@ -132,8 +132,6 @@ while this section stands.
    that merged since 2026-12-25 before you start a delivery, or you build it twice. No row
    names a pull request yet.
 6. Prove value with a user: one real run of `flext-tap-oracle-wms`.
-
-Decision 11 stops only the projects whose `u` publishes a class.
 
 **Not rechecked since 2026-12-25, and nobody may report it as done**
 
@@ -218,8 +216,8 @@ name, with `make tests TESTS=<file>`.
 Requirements: [outbound HTTP](../prd/platform/outbound-http.md), slices 3 to 6. The steps
 with their beads and pull requests, the published contract of the Oracle service and what
 the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-completion.md),
-which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
-before you write code.
+which the operator suspended on 2026-12-27 and ordered finished on 2026-12-31. Read the
+bead of a slice under `flext-0kmbr` before you write code.
 
 | Slice | Repository             | Refactor what exists                                                                                                                           | Exit                                                                                     |
 | ----- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -394,16 +392,10 @@ Answered on 2026-12-25:
 | Where the connectors run                | No run is proven; `flext-tap-oracle-wms` converts first: [connector PRD](../prd/data/connector-drivers.md#open-decisions)                                                                  |
 | Redirects in the HTTP client            | Withdrawn with their only consumer: [outbound HTTP](../prd/platform/outbound-http.md#open-decisions)                                                                                       |
 
-Still open. The locks of a project whose `u` publishes a class wait for the first one:
+Still open. Neither stops the locks; the first is asked inside step E:
 
-1. **Where a public class of `u` goes**, decision 11 of the
-   [PRD](../prd/infra/infra-least-code.md#open-decisions). `u` publishes only
-   operations, so the generator refuses a domain that publishes a class. Publish only
-   operations and move the classes that hold state to `m` or to their service, or let
-   the generator publish classes. Recommended: the first, because one letter keeps one
-   role. Default until the answer: the domain stays refused.
-2. **Archive each repository that left.** Ask at step E, one by one.
-3. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
+1. **Archive each repository that left.** Ask at step E, one by one.
+2. **Python 3.14 in the CI matrix.** Default: with the next upgrade cycle. Of the 235
    locked packages with a wheel for 3.13, only `pyyaml-ft` has none for 3.14; it comes from
    `libcst`, which is leaving. No suite ran on 3.14 yet.
 

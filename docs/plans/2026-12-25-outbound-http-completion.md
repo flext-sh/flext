@@ -1,6 +1,6 @@
 # Outbound HTTP: steps, service contract and findings
 
-- **Status:** The operator suspended the plan on 2026-12-27. Step 5 merged, with acceptance still open.
+- **Status:** The operator suspended the plan on 2026-12-27 and ordered it finished on 2026-12-31. Step 5 merged, with acceptance still open.
 - **Requirements:** [outbound HTTP PRD](../prd/platform/outbound-http.md)
 - **Law:** [ADR-040](../architecture/adr/040-outbound-http-capability-ownership.md)
 - **Order:** [step A of the program plan](2026-12-25-program-completion.md#step-a-one-credential-and-one-http-client)
