@@ -150,9 +150,7 @@ consumers.
 
 ## (b) Central Beads contract
 
-This section applies only where Beads is selected.
-
-
+The bead and tracker steps in this section apply only where Beads is selected.
 
 - Rig-store commands run bare from the selected repository's checkout, and city-store
   commands run as `gc bd --city <city-root> ...` from the city root: direnv gives each

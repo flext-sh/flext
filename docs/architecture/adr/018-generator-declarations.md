@@ -1494,8 +1494,8 @@ transaction's partial effects, without restoring its preimages.
   `make fix` are no-ops, on every repository.
 - Logical LOC measured by the canonical verb before the first commit and after the last;
   the delta is recorded on `flext-0in0k`.
-- Each phase record (`bd lint --json` clean where Beads is selected) closes with SHA, command and
-  exit code.
+- `bd lint --json` clean for every bead of the epic where Beads is selected; each phase
+  record closes with SHA, command and exit code.
 
 ## 0.13 unified planning reconciliation (documentation only)
 

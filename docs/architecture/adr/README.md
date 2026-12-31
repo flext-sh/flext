@@ -23,8 +23,8 @@ before applying an ADR. Operator and universal governance remain higher authorit
 technical design, the accepted ADR that owns the topic is the precise decision source;
 root and member `AGENTS.md` files route and enforce that decision, while skills and
 supporting docs consume it without creating a competing design. The work record (a Bead where
-Beads is selected, otherwise the pull request) owns scope, status and evidence, not
-architecture. Proposed ADRs are not accepted
+Beads is selected, otherwise the pull request) owns scope, ownership, status and
+evidence, not architecture. Proposed ADRs are not accepted
 contracts, and an accepted ADR is not proof that its implementation is complete. Record
 implementation and acceptance evidence there. A generated `TODO.md` projection, where
 present, is updated through its owner, never by hand.
