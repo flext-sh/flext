@@ -27,7 +27,8 @@ FLEXT facts every task needs.
 | Work, status and evidence                | the active Bead where Beads is selected; otherwise the pull request                                                                      |
 
 Beads is optional: FLEXT never requires, validates, blocks on or writes `.beads`. Beads,
-Gas City and other runtime blocks are defined and activated only by AI Hub.
+Gas City and other runtime blocks are defined and activated only by AI Hub. Where AI Hub
+has enabled Beads, it is required at runtime, never by Git.
 
 ## Least Code First
 

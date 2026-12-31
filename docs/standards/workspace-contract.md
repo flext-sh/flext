@@ -94,6 +94,9 @@ shared-worktree contract, which kept long-running WIP in the rig checkout.
   [WIP skill](../../.agents/skills/wip/SKILL.md) owns local candidate selection and
   reporting missing operations to the host runner. Use the documented worktree placement
   in the lane-collision rule of the operator's governance catalog.
+- Beads is optional. Every Bead mention in this contract applies only where ai-hub has
+  enabled Beads for the repository, and is then enforced at runtime, never by Git.
+  Elsewhere the branch and the pull request carry the work, with no wait and no failure.
 - Runtime belongs to the checkout: a linked worktree owns its `<RUNTIME_ROOT>/.venv`.
   The ledger key is the superproject root when the checkout has one, otherwise the main
   worktree root; the Git common directory is never the runtime. An attached member
