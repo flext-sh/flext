@@ -19,7 +19,8 @@
 
 <!-- TOC END -->
 
-Every light worker owns exactly one bead in one branch and one dedicated worktree. Read
+Every light worker owns one branch and one dedicated worktree, and exactly one bead
+where Beads is selected. Read
 the canonical authorities first; this file only adds lane discipline.
 
 ## Canonical authorities
