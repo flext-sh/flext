@@ -221,12 +221,12 @@ the reviews found are in the [outbound HTTP plan](2026-12-25-outbound-http-compl
 which the operator suspended on 2026-12-27. Read the bead of a slice under `flext-0kmbr`
 before you write code.
 
-| Slice | Repository             | Refactor what exists                                                                 | Exit                                                                     |
-| ----- | ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)              | A secret with `&`, `%` and `+` reaches the server unchanged              |
-| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214) | One paginated read, tested against a local HTTP server |
+| Slice | Repository             | Refactor what exists                                                                                                                           | Exit                                                                                     |
+| ----- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 3     | `flext-auth`           | Done: [flext-auth#215](https://github.com/flext-sh/flext-auth/pull/215)                                                                        | A secret with `&`, `%` and `+` reaches the server unchanged                              |
+| 4     | `flext-oracle-oic`     | Done: [#213](https://github.com/flext-sh/flext-oracle-oic/pull/213) and [#214](https://github.com/flext-sh/flext-oracle-oic/pull/214)          | One paginated read, tested against a local HTTP server                                   |
 | 5     | `flext-tap-oracle-oic` | [#192](https://github.com/flext-sh/flext-tap-oracle-oic/pull/192) replaced token, client and pagination with slice 4. Verify the bases of `u`. | The tap sends the same records with fewer lines. Real service verification remains open. |
-| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194) | The account goes only to the configured instance |
+| 6     | `flext-oracle-wms`     | Done: [#192](https://github.com/flext-sh/flext-oracle-wms/pull/192) to [#194](https://github.com/flext-sh/flext-oracle-wms/pull/194)           | The account goes only to the configured instance                                         |
 
 `flext-tap-oracle-oic` is frozen. Slice 5 addressed a corrupted secret and removed copies
 without adding a capability.
