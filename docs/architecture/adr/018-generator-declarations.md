@@ -814,7 +814,7 @@ registered as a lazy export in the generated package ``__init__.py`` (PEP 562
 (``m``) no longer owns the library types; consumers import the public root
 export (``from flext_core import FlextSettingsConfig``) and use
 ``FlextSettingsConfig.SettingsConfigDict`` instead of ``m.SettingsConfigDict``.
-Removed ``m`` names with real consumers keep a marked one-week pass-through
+Migrate the consumers and remove the old ``m`` names in the same delivery
 (ADR-028 Decision 7 item 1). Until ``c`` stops importing ``FlextConfig`` (which
 imports ``pydantic_settings`` at module level), touching ``m`` still loads the
 library through ``c``; that chain is a tracked follow-up.
@@ -906,7 +906,7 @@ rule of the facade letter structure is completed as follows.
   only package `__init__.py` files and the lazy import modules load a module
   directly.
 - **Renames.** The existing library-named members violate Decision 15 and are
-  renamed with `make mod`, under the deprecated-signature window of
+  renamed with `make mod` in the same delivery as the migration under
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
   for every external reader:
   - `c.Infra.Cst` becomes the lazy entry `FlextInfraSyntaxTree` (its node
