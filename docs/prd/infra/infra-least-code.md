@@ -361,10 +361,11 @@ longer declares it.
     and joins `FlextMeltanoTypes` and `FlextLdifTypes`; the `t` of `flext-meltano` alone has
     no `Ldif`. Eight facades in six members have this form, and they stay.
 
-11. Choose where a public class of a utility domain goes, now that `u` publishes only
-    operations: [ADR-018](../../architecture/adr/018-generator-declarations.md) has the
-    two answers. Default until the answer: the domain stays refused, and its project does
-    not reach a `flext-infra` newer than 2026-12-24.
+11. Settled by the law in force, with no new answer needed: `u` publishes only operations
+    ([ADR-028](../../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md),
+    Decision 4, and Decision 21, item 2). The project moves each public class of `u` to `m`
+    or to the service that owns its state, and then takes the current `flext-infra`. Only a
+    change to the generator so that `u` publishes classes would need the operator.
 
 ## Research evidence
 

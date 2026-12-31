@@ -4,7 +4,7 @@
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
 - **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer.
-  The operator suspended the delivery on 2026-12-27
+  The operator suspended the delivery on 2026-12-27 and ordered it finished on 2026-12-31
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
 - **Related ADRs:** [ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md)
