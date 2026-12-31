@@ -52,7 +52,8 @@ R-17 to R-20 of the [PRD](../prd/infra/infra-least-code.md#requirements), the
 [retired rule ledger](../prd/infra/retired-rule-ledger.md) and the
 [testing standard](../standards/testing.md).
 
-**State:** stopped by the operator on 2026-12-25 at 17:21 (Brasilia). No task is merged.
+**State:** stopped by the operator on 2026-12-25 at 17:21 (Brasilia). Task 1 was merged by 2026-12-31;
+no other task is.
 The [handoff](#handoff) says where each one stands.
 
 ## Handoff
@@ -60,30 +61,21 @@ The [handoff](#handoff) says where each one stands.
 Snapshot of 2026-12-25, 17:23 (Brasilia). The beads, the branches and the checkboxes are
 the live state: read them first, and delete this section when tasks 1 and 12 are merged.
 
-### What is written and not finished
+### Finished since the snapshot (2026-12-31)
 
-| Work                                                        | Bead          | Where the code is                                                                                                              | Proved                                                                                                                                                                                                                         | Missing                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tm.that` names the expected value                          | `flext-6y2n7` | `flext-tests`, lane `wip/flext-6y2n7`; copy in the branch `transfer/matcher-failure-messages` (`ab9692ba`)                     | `make lints` with zero errors                                                                                                                                                                                                  | The commit hook was still waiting in the host queue. Affected test: `tests/unit/_matchers/test_that_collections.py`. Then the pull request, the review and the merge |
-| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | On the tip of `flext-infra` since 16:58, by [#3600](https://github.com/flext-sh/flext-infra/pull/3600), whose title says "wip" | Read at `0ebaffdf`: the enums and the generated protocols are there, and the three owners without code left `config/infra.yaml`. The seven cases of the vocabulary pass there; 15 others of the file need Mise and did not run | `make gen` that writes nothing, `make lints`, the whole test file and the review. Compare the lane `wip/flext-lksgb` with the tip and carry only what it lacks       |
-
-The jobs already in the host queue were left to finish. They can write in these two
-lanes and open a draft pull request for the first one. Nothing else starts by itself.
+| Work                                                        | Bead          | Merged by                                                                                                                                                                       | Proved                                                                                                      |
+| ----------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `tm.that` names the expected value                          | `flext-6y2n7` | [flext-tests#390](https://github.com/flext-sh/flext-tests/pull/390), with the one red test repaired by [#393](https://github.com/flext-sh/flext-tests/pull/393)                  | `test_that_collections.py`: 88 passed at `3d1fe2fa`; independent review                                      |
+| [Task 1](#task-1-an-owner-without-code-fails-when-it-loads) | `flext-lksgb` | [flext-infra#3600](https://github.com/flext-sh/flext-infra/pull/3600) and [#3689](https://github.com/flext-sh/flext-infra/pull/3689)                                             | every name of both vocabularies runs through `mod`; `make lints` with zero findings; independent review     |
 
 ### Next steps, in order
 
-1. Merge the tip of `flext-infra` into the lane of task 1. The lane was born before two
-   crossing repairs broke the import of `u`, and
-   [#3606](https://github.com/flext-sh/flext-infra/pull/3606) corrected the tip: at
-   `97762962`, `u` opens in a new process. Repeat that check before any `make upg`.
-2. Finish the two rows above. `ai-hub wip claim` replaces the whole scope of a bead: pass
-   every path each time, or the save is refused.
-3. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
+1. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
    [#3598 and #3605](#what-moved-around-this-plan) first.
-4. Task 4, then tasks 5 to 9 in order.
-5. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+2. Task 4, then tasks 5 to 9 in order.
+3. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
    merged. It does not wait for tasks 5 to 9.
-6. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
+4. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
 
 ### What was learned, so that nobody measures it again
 
@@ -106,7 +98,6 @@ lanes and open a draft pull request for the first one. Nothing else starts by it
 
 ### Not checked
 
-- No test of the two changes above ran to its end.
 - `make check` and `make tests` were not run in any consumer: the zero before the
   batches is still to be proved in each project.
 - The counts of 7,788 and 5 uses are text counts of the tips of the afternoon.
@@ -355,8 +346,8 @@ the ledger that is not in this table keeps its state there. Task 9 updates the l
 
 ## Task 1: an owner without code fails when it loads
 
-**On the tip, not proved:** [#3600](https://github.com/flext-sh/flext-infra/pull/3600), bead
-`flext-lksgb`, see the [handoff](#handoff). The fields of the model use
+**Merged:** [#3600](https://github.com/flext-sh/flext-infra/pull/3600) and
+[#3689](https://github.com/flext-sh/flext-infra/pull/3689), bead `flext-lksgb`. The fields of the model use
 the enums, so Pydantic refuses an unknown name and the tables leave. The cases went into
 `tests/unit/codemod/test_rename_campaign_mod.py`, beside the ones that load the same file.
 
@@ -369,13 +360,13 @@ the enums, so Pydantic refuses an unknown name and the tables leave. The cases w
 The semantic ids derive from `c.Infra.SemanticCutoverPhase`: `semantic:<value>`, plus
 `semantic:cutover`. The two hand-written tables in `validate_owner` leave.
 
-- [ ] Test `test_owner_without_an_implementation_is_refused`: `ModOwnerSpec` raises for
+- [x] Test `test_owner_names_one_operation_that_the_code_runs`: `ModOwnerSpec` raises for
   `semantic:test-assert-to-matcher`, `semantic:test-namespace-import` and
   `callback:namespace-relocations`.
-- [ ] Test `test_every_declared_owner_resolves`: each owner of the packaged and overlay
-  `infra.yaml` constructs its phase or its callback.
+- [x] Test `test_every_declared_owner_resolves`: each name of both vocabularies runs its
+  operation through `mod`.
 - [ ] Run both and see them fail: the first accepts the ids, the second names three owners.
-- [ ] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
+- [x] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
 - [ ] Run `make lints` and `make tests`, commit, merge.
 
 The laws of the three deleted ids do not leave: ADR-028 Enforcement keeps them, and
