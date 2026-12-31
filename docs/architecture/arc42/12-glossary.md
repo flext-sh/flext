@@ -31,7 +31,7 @@ Terms are defined once here; other documents link instead of redefining.
 | **Facet**         | One of the canonical declaration surfaces of a package (`c`, `t`, `p`, `m`, config, settings). Facets are pure declaration — no behavior. |
 | **Private facet** | The `_constants/`, `_models/`, `_protocols/`, `_typings/`, `_utilities/` modules behind a public facade.                                  |
 | **SSOT**          | Single Source of Truth — exactly one canonical owner per concern; everything else links or consumes.                                      |
-| **Lane**          | A disjoint file-ownership scope claimed by one agent for parallel work, tracked in Beads.                                                 |
+| **Lane**          | A disjoint file-ownership scope claimed by one agent for parallel work, tracked in its work record.                                                 |
 
 ## 12.2 Facade Aliases
 
@@ -65,7 +65,7 @@ Terms are defined once here; other documents link instead of redefining.
 
 | Term                  | Definition                                                                                                           |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Bead**              | A unit of tracked work in the `bd` ledger (epic, task, bug); the mandatory work record for multi-agent sessions.     |
+| **Bead**              | A unit of tracked work in the `bd` ledger (epic, task, bug); required at runtime only where AI Hub has Beads active.     |
 | **Gate**              | A quality check that must be green before work lands (lint, typecheck, tests, docs audit).                           |
 | **Docs phase**        | One stage of the docs pipeline: `generate` (mutating, selector-free default), `build` (strict), `validate`, `audit`. |
 | **Generated surface** | Files under `docs/**/generated/` reproduced by the engine; read-only for humans.                                     |

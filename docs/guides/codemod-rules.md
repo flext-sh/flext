@@ -593,7 +593,7 @@ pending, with the missing command/environment, rather than as a pass.
 
 ## Workflow
 
-1. Reconcile the owning ADR, existing Bead, plan and catalog before code.
+1. Reconcile the owning ADR, existing work record, plan and catalog before code.
 2. Extend the existing native owner and public-boundary fixtures, preserving
    positive, negative, metadata and consumer cases.
 3. Review the diff the rule produces on its fixtures and on the pilot.

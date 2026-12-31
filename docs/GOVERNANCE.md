@@ -105,7 +105,7 @@ decision.
 Forward obligations on every code, docs, and example slice — applied while
 writing, before any review. The law owns the rules; this table only routes each
 invariant to its canonical authority and never restates it. Record how each
-invariant was satisfied in the active Bead before completion; place declarations
+invariant was satisfied in the work record before completion; place declarations
 through `make mod` and regenerate projections through `make check`.
 
 | Invariant          | Always                                                                                                                                                                          | Canonical authority                                                                                                                                                                                                                                                                                                      |
@@ -131,7 +131,7 @@ through `make mod` and regenerate projections through `make check`.
 ## Engineering Conformance Review
 
 Use this review route before accepting a change; the linked law owns the rules,
-not this checklist. Record decisions and evidence in the active Bead.
+not this checklist. Record decisions and evidence in the work record.
 
 | Review                    | Required evidence and canonical reference                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -185,8 +185,8 @@ validation uses the root Make dispatcher and every Python test run retains the c
 testmon cache; never run bare `ruff`, `pyrefly`, or `pytest` commands. Ruff is the one
 formatter and linter and Pyrefly the one type checker (operator order 2026-11-13 `ag-6w7a`).
 
-Record every red or green result with its exit code and decisive output in the active
-workspace Bead.
+Record every red or green result with its exit code and decisive output in the work
+record.
 
 For the worker lane contract, see
 [`ways-of-working/worker-lane-contract.md`](ways-of-working/worker-lane-contract.md).

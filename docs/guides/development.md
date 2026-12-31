@@ -12,7 +12,7 @@
 
 <!-- TOC END -->
 
-The root `AGENTS.md`, branch-matched `flext-law`, nearest package scope, and active Bead
+The root `AGENTS.md`, branch-matched `flext-law`, nearest package scope, and work record
 define the development contract. This page is the executable summary, not a second
 policy owner. Resolve them through the [governance router](../GOVERNANCE.md), and
 record its [engineering conformance review](../GOVERNANCE.md#engineering-conformance-review)

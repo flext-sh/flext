@@ -3,6 +3,7 @@
 `ai-hub wip --help` lists the verbs and `ai-hub wip <verb> --help` owns their options.
 When this page and the installed CLI disagree, the CLI is right: fix this page.
 
+Bead verbs and flags apply only where Beads is selected.
 Lane verbs take `--bead ID`; inside a lane checkout it defaults to the lane's Bead.
 
 ## Inspect

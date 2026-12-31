@@ -15,7 +15,7 @@
 <!-- TOC END -->
 
 This standard summarizes the root `AGENTS.md` and branch-matched `flext-law`. Those
-authorities, the nearest package scope, and the active Bead own execution.
+authorities, the nearest package scope, and the work record own execution.
 
 Provider-neutral engineering law is owned by the operator's governance catalog. Installed
 and generated instructions consume that authority; they are not competing sources.

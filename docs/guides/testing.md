@@ -19,8 +19,8 @@ workspace root `AGENTS.md` and the nearest package scope remain authoritative.
 
 Whether Beads is selected is decided by the Beads traceability rule of the
 operator's governance catalog. Tracker operations go through
-the host runner's WIP verbs; its Gas City verbs own Gas City runtime state. The active
-Bead owns the declared scope and evidence. A running supervisor or session is not
+the host runner's WIP verbs; its Gas City verbs own Gas City runtime state. The work
+record owns the declared scope and evidence. A running supervisor or session is not
 project runtime or test acceptance, and orchestration is not a workaround for a
 missing native environment. Do not assume another city's activation or connection
 settings.

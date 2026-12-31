@@ -173,7 +173,7 @@ role keeps ai-hub (a heavy flext-infra consumer) green.
    stable rule snapshots (or regeneration only via `make mod-snapshots` with documented
    intent), functional proof on a real fixture, high net LOC reduction with the superseded
    owner fully exterminated in the same change (no dual paths; extraction slices
-   F1.1/F1.2 may be neutral), bead with evidence, no-ff merge from the integration tip.
+   F1.1/F1.2 may be neutral), recorded evidence, no-ff merge from the integration tip.
 8. **ai-hub consumption stays green.** Every slice that changes CLI routes, config
    shapes, or rule declarations ships with the corresponding ai-hub adjustment in the
    same wave (standing

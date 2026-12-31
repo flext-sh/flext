@@ -56,7 +56,7 @@ service/CLI handling and Core's public logging methods. Apply its CLI/daemon
 severity, recovery and provider-qualification contract; neither a warning label
 nor propagation of a failed Result chooses process termination.
 Before code changes, consult, align and adjust memory (tracker memories), `AGENTS.md`,
-docs, README, ADRs, rules, applicable local and global skills, Beads, approved
+docs, README, ADRs, rules, applicable local and global skills, the work record, approved
 plans and command contracts at their
 canonical owners, in `docs/standards/workspace-contract.md` contract item 8's order (operator order
 2026-10-25, tracker memory `operator-order-2026-10-25-docs-first-before-code`);

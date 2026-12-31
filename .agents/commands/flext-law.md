@@ -25,7 +25,7 @@ simplification, reduction or deviation. For declaration projection and `make mod
 [ADR-018](../../docs/architecture/adr/018-generator-declarations.md), including its
 2026-10-29 error-handling and 2026-12-24 projection amendments, with
 `~/agents/rules/runtime/atomic-effects.md` for the current cooperative publication,
-receipt and fix-forward recovery contracts. The active Bead records implementation
+receipt and fix-forward recovery contracts. The work record holds implementation
 and verification separately.
 Source validation, generated publication and installed consumption remain separate
 receipts under the existing verification owner.
@@ -68,7 +68,7 @@ The older protocol/stub
 plan's supersession notice distinguishes this authorized first-party generation
 from the retained SDK and local-stub prohibition. Preserve the MRO/environment
 plan's acceptance while following the operator's protocol-first sequence; the
-active Bead records receipts and does not redefine the architecture.
+work record holds receipts and does not redefine the architecture.
 
 For structural cleanup, also compose the canonical global `search-first`, `yagni`,
 `ssot`, `solid`, `simplify`, and `dry` skills in that order. Execute rewires through
