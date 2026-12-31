@@ -124,33 +124,11 @@ candidate; acceptance never proves fleet stability.
 - [ADR-027: Facade Single-Owner Law](027-facade-single-owner-law.md)
   — **PROPOSED** (implementation tracking: `flext-vjj1s.11`; no acceptance or rollout
   evidence is implied)
-- [ADR-028: Facade Boundary — External Libraries, Orchestrators, Declarative Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md)
-  — **ACCEPTED** (operator orders 2026-10-24/25; Decisions 15–19 are accepted technical
-  contracts:
-  [Decision 15](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15),
-  [Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16),
-  [Decision 17](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17),
-  [Decision 18](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18),
-  and
-  [Decision 19](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-19).
-  Implementation tracking: `flext-43iz8` for Decision 5 static-enforcement migration,
-  `flext-1engx.15` for Decisions 16–17 and zero-quality exit, `flext-13s6n` for Decision
-  18 rule projection. Decision 8 was amended 2026-10-28 (generated projections are
-  gate-clean by construction, zero manual or automated post-adjustment; campaign
-  `flext-pipol`). Decision 17 was amended 2026-10-28 into its complete rope-only
-  interpreter law (single loop/index/transaction, native refactorings first, CA/DI
-  `p.Infra` surfaces, per-repository isolation, deprecated-signature window for
-  superseded routes, BLOCKED-ON-ROPE-CAPABILITY reporting, LibCST carve-out
-  superseded; campaign engine map is the living census; cutover tracked on
-  `flext-u9h2i` under campaign `flext-pipol`) and on 2026-12-24 (the projection exception
-  is withdrawn: one Rope cycle with callbacks, no direct `ast`, no `libcst`).
-  Decision 18 was amended 2026-10-28 with
-  the fix-form mandate (every declarative rule carries its generalized fix; a
-  detection-only rule is a defect when a fix is expressible). The external deprecation
-  census `flext-1engx.11` applies to the Decision 7 compatibility window. Decisions 7
-  and 20 were amended 2026-12-05 (one-week warning window, `flext-e5neh`;
-  exceptions only when the operator documents and authorizes them; strict listing,
-  `flext-8ljsv`). These Beads track work; they do not establish completion.)
+- [ADR-028: Facade boundaries, orchestration and automated enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md)
+  — **ACCEPTED**. See [public migrations](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7),
+  [import rules](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10),
+  [enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21)
+  and [verified coverage](028-facade-boundary-orchestrators-declarative-enforcement.md#state-of-implementation).
 - [ADR-029: Always Working — One Complete Cycle Per Slice](029-always-working-one-complete-cycle.md)
   — **ACCEPTED** (operator orders 2026-10-24; the project and its runtime work 100% of
   the time; one active slice completes setup → check → tests, runtime proof and

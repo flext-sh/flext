@@ -173,8 +173,8 @@ decision: native TOML in `FlextConfig`; accepted contract, implementation tracke
    rule above, and it exists because a strict model rejects the ISO text of the same
    value. YAML documents keep the JSON-compatible contract unchanged.
 3. A file inside a subdirectory whose name is a declared field of the class
-   contributes to the section named by its path: `config/DcFinan/layouts/nibo.toml`
-   feeds `DcFinan.layouts.nibo`. The directory carries the exact field name; below it,
+   contributes to the section named by its path: `config/<Domain>/layouts/<name>.toml`
+   feeds `<Domain>.layouts.<name>`. The directory carries the exact field name; below it,
    a hyphen in a path segment reads as an underscore. A subdirectory that names no
    declared field, such as `config/rules/`, is not a configuration source.
 4. A file at the top of `config/` keeps its explicit envelope. `CONFIG_FILENAMES` still
@@ -403,11 +403,8 @@ path; migration to rope-only is in progress and tracked by beads `mro-wkii.4`,
   `PyModule.get_ast()`/`walk_ast_nodes` are deprecated in the static enforcement path
   and follow
   [ADR-028 Decision 7 item 1](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
-  For each superseded path, the one-week window starts when its Rope replacement
-  introduces the marked transition. The mixed-engine snapshot above does not
-  establish that landing. Every reported use is fixed immediately and the old
-  path is deleted within that window, subject only to an exception documented
-  and authorized by the operator. One shared `rope_project` per run serves both
+  Migrate every reported use immediately. Apply the release-based deadline
+  only to public paths. One shared `rope_project` per run serves both
   detection and fix.
 
 ## Consequences
