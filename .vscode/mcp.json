@@ -2,8 +2,8 @@
   "servers": {
     "code-review-graph": {
       "command": "code-review-graph",
-      "args": ["serve", "--repo", "~/flext"],
-      "cwd": "~/flext",
+      "args": ["serve", "--repo", "${workspaceFolder}"],
+      "cwd": "${workspaceFolder}",
       "type": "stdio"
     }
   }

@@ -36,6 +36,8 @@ Part of [flext-law](../SKILL.md); the same authority order applies.
 
 ## Tracker: central Beads via direnv
 
+This section applies only where Beads is selected; Beads is optional and never blocks.
+
 - The Rig and Lane Contract (`AGENTS.md#rig-and-lane-contract`) owns
   tracker operations. Its Beads provider inherits the checkout environment and
   resolves the endpoint from the city's published state.
@@ -70,7 +72,7 @@ adds these boundaries:
   adjudication. No bulk deletion, next-plan advance or inferred disposition while the
   current plan has unresolved doubt or incomplete transfer. Collection and private-plan
   publication require their own authorization; this contract enables neither.
-- Beads remains the sole execution truth. The approved `TODO.md` contract is an
+- Where selected, Beads remains the sole execution truth. The approved `TODO.md` contract is an
   AI Hub-generated, **versioned projection**, never a manually maintained checklist.
   Explicit Bead project metadata references AI Hub's canonical project identity; its
   typed owner defines the key. Do not infer ownership or reuse Jira's `external_ref`.
