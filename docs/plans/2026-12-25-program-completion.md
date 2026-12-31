@@ -98,15 +98,15 @@ you trust it, and replace this section instead of adding to it.
 `05f45152` open together in a new process, and `python -m flext_infra --help` answers.
 The interpreter was the root environment, with its older Rope lock.
 
-**The locks lag behind the producers.** Across 32 locks, the Rope fork appears at six
-revisions (22 locks, three of them at `d5d3826a`) and `flext-infra` at 17 (30 locks). The
+**The locks lag behind the producers.** The 32 locks name nine revisions of the Rope
+fork, three of them at `d5d3826a`, and 30 of them name 17 revisions of `flext-infra`. The
 root lock pins Rope `be0f37cd`, 17 commits behind its members. A repository behind the tip
 is judged by old laws, so its zero proves little. See [Locks](#locks).
 
-**The Rope fork misses upstream lazy-import fixes.** `dc-use` is six commits behind
-`python-rope/rope`, among them
-[rope#1000](https://github.com/python-rope/rope/pull/1000), which preserves explicit lazy
-imports, and [rope#1068](https://github.com/python-rope/rope/pull/1068).
+**The Rope fork is behind upstream.** `dc-use` is six commits behind `python-rope/rope`.
+Among them, [rope#1000](https://github.com/python-rope/rope/pull/1000) preserves explicit
+lazy imports and [rope#1068](https://github.com/python-rope/rope/pull/1068) fixes line
+splitting on form feeds and Unicode line separators.
 
 **Pull requests.** The nine that the previous reading listed as open are merged. Read the
 current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
@@ -121,7 +121,10 @@ than 2026-12-24.
 
 - `flext-tap-oracle-oic` ran only against a local server, never a real Oracle Integration.
 - No pipeline of the connectors has a proven run.
-- The complete suite of `flext-infra` did not run.
+- The complete suite of `flext-infra` did not run, and two slow files were red:
+  `test_codegen_candidate_bootstrap.py` (case `root-source`) and
+  `test_gen_respects_invocation_scope.py`.
+- GitHub Actions did not run the main CI. The evidence was the commit hook of each clone.
 - The bead states of `flext-0kmbr` (outbound HTTP).
 
 ## Order of work
