@@ -161,7 +161,9 @@ The following example tests the toolkit's actual public payload contract:
 ```python
 from __future__ import annotations
 
-from tests import c, r, tm, u
+import pytest
+
+from tests import r, tm
 
 
 class TestsPublicResultContract:
@@ -171,11 +173,11 @@ class TestsPublicResultContract:
         """Public result contract cases."""
 
     @staticmethod
-    @c.Tests.MARK.parametrize(
+    @pytest.mark.parametrize(
         "payload",
         [
-            u.Tests.param("", id="empty-payload-is-success"),
-            u.Tests.param("ação", id="unicode-payload-is-preserved"),
+            pytest.param("", id="empty-payload-is-success"),
+            pytest.param("ação", id="unicode-payload-is-preserved"),
         ],
     )
     def test_success_preserves_payload(payload: str) -> None:
@@ -191,10 +193,9 @@ class TestsPublicResultContract:
 
 ## Declarative public contracts
 
-The example uses real facade exports: `c.Tests.MARK` is the native pytest marker
-generator; `u.Tests.param` and `pytest.raises` expose native pytest functions
-through their shared owner. There is no per-project wrapper, dispatch table or
-new declarative language. `tm` remains the assertion owner.
+The example imports `pytest` in its native form (operator, 2026-12-25), so that Ruff
+applies its `pytest` rules. There is no facade, per-project wrapper, dispatch table or new
+declarative language for `param`, `raises` or `mark`. `tm` remains the assertion owner.
 
 For a project operation, replace only the operation-specific data and public
 call, then compare its observed result with an independent expectation. Use the
@@ -204,7 +205,7 @@ together and different lifecycle conditions in separate tests.
 
 | Need                                       | Existing public surface                         | Design constraint                                                              |
 | ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------ |
-| Named input/output cases                   | `c.Tests.MARK.parametrize` and `u.Tests.param`  | Stable IDs; required empty tables fail collection                              |
+| Named input/output cases                   | `pytest.mark.parametrize` and `pytest.param`    | Stable IDs; required empty tables fail collection                              |
 | Success or failure                         | `tm.ok`, `tm.fail`, `tm.that`                   | Validate payload/diagnostic, not only state                                    |
 | Exceptions                                 | `pytest.raises`                                 | Assert the documented category and public detail; do not catch every exception |
 | Fresh structured data                      | `m.Tests`, `u.Tests` and `td` where declared    | Construct through the actual typed owner; no copied schema                     |
@@ -248,9 +249,13 @@ passing test if teardown failed.
 ## Workspace Assertion Standard
 
 This contract applies to first-party workspace roots, attached members, and
-standalone packages. `flext-tests` owns matcher behavior; the universal
-`rewire-test-assert-*` catalog in `flext-infra` owns automated migration. Project
-facades may reexport the canonical `tm`, but never implement a competing matcher
+standalone packages. `flext-tests` owns matcher behavior and `flext-infra` owns the
+automated migration. The duty to use `tm` binds, but today nothing in flext-infra detects
+a bare `assert` in a test or converts it: the `rewire-test-assert-*` rules were deleted
+on 2026-12-14, and `semantic:test-assert-to-matcher` is declared without an implementation.
+Its return is tracked in `flext-brr3y`; the gaps are listed in
+[ADR-028, Enforcement](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
+Project facades may reexport the canonical `tm`, but never implement a competing matcher
 or a project-specific assertion rewrite.
 
 | Intent                                    | Public pattern                                                                   | Required invariant                                                                                                                 |
@@ -302,11 +307,8 @@ unresolved or unadmitted findings remain open rather than being classified green
   `or`, conditional expression) in one negated branch that calls `tm.reject()`.
   It must not introduce assignments that change the election of global,
   nonlocal, or local names.
-- Convert existing asserts with the owner catalog, never by hand:
-  `make mod RULES=<rewire-test-assert-* id>`; the generated import header binds
-  `tm` (`make mod RULES=import-header--tests` when a selection leaves it
-  unbound), and `rewire-test-reject-pass-branch*` folds an empty-branch shape
-  written by an older rewrite.
+- Write new tests with `tm`. Convert existing asserts in mass with the owner's
+  automation, never by hand; that automation is not active today (`flext-brr3y`).
 - Use `settings_factory` when a project-specific settings subclass is required.
 - Use `tm.ok(result)` and `tm.fail(result)` for result assertions; inspect state
   properties directly only when that state query is the behavior under test.

@@ -14,11 +14,9 @@
 
 <!-- TOC END -->
 
-**Status**: Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
-
-**Amendment status**: ACCEPTED TARGET for error boundaries and logging
-
-**Reviewed**: 2026-12-08
+- **Status:** Accepted — CURRENT IMPLEMENTATION for the `r[T]` baseline
+- **Amendment status:** ACCEPTED TARGET for error boundaries and logging
+- **Reviewed:** 2026-12-08
 
 The `r[T]` contract is implemented. Core publishes the required logging methods;
 consumer adoption and boundary behavior require runtime qualification at the
@@ -81,7 +79,7 @@ every failed Result. Defaults and recovery combinators require the same declared
 domain policy and cannot erase evidence.
 
 **Provider and qualification.** Core publishes these methods in its existing
-[logging owner](https://github.com/flext-sh/flext-core/blob/6bf8d156a1f86258aa7042e86e44b22bca9fbbfb/src/flext_core/_utilities/logging.py),
+[logging owner](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_utilities/logging.py),
 composed into the public `u` facade. Verify the installed provider's actual
 signature before a consumer calls it. Missing capability is fixed upstream, never
 through a consumer wrapper, fallback logger or manually authored facade projection.

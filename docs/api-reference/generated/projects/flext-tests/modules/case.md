@@ -1,10 +1,10 @@
 # flext_tests.case
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_tests.case
 

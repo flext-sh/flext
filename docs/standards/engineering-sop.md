@@ -38,7 +38,7 @@ request when no tracker is available.
 - Beads is execution truth where the tracker is selected and available. Without one,
   every Bead step in this SOP is carried by the pull request and nothing waits, blocks,
   or fails for lack of a Bead
-  ([Beads traceability](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/beads-traceability.md)).
+  (the Beads traceability rule of the operator's governance catalog).
   A report, a commit, or a green local run is not delivery.
 - One owner per rule. This SOP is the only pre-PR SOP; a second document restating it
   is a duplicate owner and is removed in favor of this one.
@@ -52,8 +52,8 @@ FLEXT, PEP, Pydantic, Python 3.13+, CA/DI, SSOT, SOLID, DRY, and YAGNI. Before a
 any symbol, prove the capability does not already exist in the project or in an earlier
 layer; the first attempt to add is refused until that proof is recorded, and the
 existing owner is extended instead of a second one beside it. A change that grows the
-code is redesigned before it lands. The universal owner is law 2 in
-`~/agents/rules/law.md`; this paragraph applies it to every FLEXT lane.
+code is redesigned before it lands. The universal owner is law 2 of the operator's
+governance catalog; this paragraph applies it to every FLEXT lane.
 
 1. **Fix at the cause.** Reproduce through the canonical entry point, bind the failing
    artifact to its revision, and prove the mechanism (debug, trace, profile) before
@@ -68,21 +68,18 @@ code is redesigned before it lands. The universal owner is law 2 in
    regardless of provenance. Re-read the tree, attribute intent, and integrate.
 5. **Collaborate.** Announce material findings, blockers, and integration state to
    affected participants. One active integration candidate per lane.
-6. **One slice at a time.** `make check`/`make upg` when sources, dependencies, or generated
-   surfaces change; commit through the hook, which runs the gates; `merge --no-ff` the
-   integration tip; push; pull request. For internal repositories, verify that the
-   active ruleset for the target integration or production branch requires the declared
-   CI checks and that their workflows report success on the exact PR head. Repair
-   missing or failing checks at their owner before merging. Prove the merged runtime.
-   Run long waits in the background without duplicating local gates.
-7. **RCA gate.** A red gate found mid-slice is fixed in the same slice at its owner. No
-   new feature starts on a known-defective base. For an import budget failure, apply
-   the applicable `flext-infra` codemods through `make mod` in the affected project,
-   including lazy export fixes where indicated. If a repair is missing, fix the
-   codemod at its owner. Rerun the same measurement against the unchanged budget.
-   Never patch imports or generated exports by hand or relax the limit.
+6. **One slice at a time.** Follow the
+   [validation cycle](workspace-contract.md#build--test). Run long waits in the background
+   without duplicating local gates.
+7. **Interruption rule.** Defects follow item 1 of the
+   [completion contract](workspace-contract.md#engineering-and-phase-completion-contract).
+   For an import budget failure that blocks the slice, apply the applicable
+   `flext-infra` codemods through `make mod` in the affected project, including lazy
+   export fixes where indicated. If a repair is missing, fix the codemod at its owner.
+   Rerun the same measurement against the unchanged budget. Never patch imports or
+   generated exports by hand or relax the limit.
 8. **Lane discipline.** One Bead, one branch, one worktree, one pull request. The
-   worker implements and reports; the coordinator merges, closes, and retires.
+   validation cycle also owns the epic limits and phase 0.
 
 ## 2. PR readiness gate
 
@@ -104,7 +101,7 @@ change stays on its lane.
 | Diff               | Net-neutral or negative; every added line has a current consumer                |
 | Evidence           | Exact command, working directory, exit status, decisive output recorded         |
 | Remote             | Lane merged forward from integration tip, conflicts resolved, no conflict block |
-| CI                 | Required checks green on the exact head that will merge                         |
+| CI                 | When enabled, required checks green on the exact head that will merge           |
 
 WIP uses a merge commit on the exact green head, one subject per PR, even when
 the repository offers squash. A merge needing elevated privileges runs only with
@@ -124,7 +121,7 @@ A lane that cannot merge green within its session is split, not extended.
 ## 3. Test performance
 
 The timeout ladder, per-item slow bound, and run deadline are policy-owned by the shared
-[canonical commands rule](https://github.com/datacosmos-br/agents/blob/dev/rules/workflow/canonical-commands.md)
+canonical commands rule of the operator's governance catalog
 and applied by the typed `flext-infra` tooling SSOT and its runner. Read them from that
 owner; never restate, duplicate, or raise a limit to make a test fit. Remove the latency
 or split the case.
@@ -194,6 +191,10 @@ coverage.
    coverage reconciliation on the Bead and pull request.
 5. Never prune to make CI green, and never remove connectivity, security, or regression
    coverage without an equal or stronger replacement.
+6. The codemod retires a test only under the proof of
+   [ADR-028 Decision 21](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-21).
+   A site it refuses comes here: rewrite the scenario or delete the test under the
+   two steps above that allow each. No refused site stays in the tree.
 
 ### 4.2 Implementation-detail protocol
 
@@ -234,9 +235,9 @@ once; cross-lane concurrency is owned by the host admission queue.
    integration tip absorbed.
 
     ```bash
-    ai-hub run -- git fetch origin 0.12.0-dev
-    ai-hub run -- git merge --no-ff origin/0.12.0-dev
-    ai-hub run -- git merge-base --is-ancestor origin/0.12.0-dev HEAD
+    git fetch origin 0.12.0-dev
+    git merge --no-ff origin/0.12.0-dev
+    git merge-base --is-ancestor origin/0.12.0-dev HEAD
     ```
 
 2. **Reuse.** The Bead records the search across the project and earlier layers, the
@@ -246,32 +247,36 @@ once; cross-lane concurrency is owned by the host admission queue.
 3. **Cause.** The RCA record names cause, mechanism, owner, failing entrypoint, and the
    re-exercise result on the Bead.
 
-4. **Generation.** Run local `make check` once per slice. Its native convergence
-   receipt must prove a fixed point with no further changes. Rerun after a causal
-   repair or changed inputs. No generated projection is edited by hand.
+4. **Runtime proof.** Complete the implementation in `src/` and prove the changed
+   public behavior through the real consumer or entrypoint, with command, working
+   directory, exit status, and decisive output. Fix any gap inside the same phase, up
+   to 3 rounds; after that, redesign the phase or escalate to the operator.
 
-5. **Static gates.** The commit hook and the required integration CI run them on the
-   exact head; that output is the evidence. Zero findings, no new suppression.
+5. **Regression test and `make lints`.** Only after the real entry-point proof passes,
+   add or update the regression test and run `make lints`.
 
-6. **Tests.** Run by the same hook and CI over the complete applicable population, with
-   no unexpected skip, warning, empty selection, or retry; record wall time when timing
-   changed.
+6. **Independent review.** A fresh-context reviewer checks the diff against the request,
+   rules, and ADRs, reporting only correctness, request, ADR, or regression findings.
+   Who repairs and who approves the repair is
+   [ADR-029, step 5](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle).
 
-7. **Runtime.** Prove the changed public behavior through the real consumer or
-   entrypoint, with command, working directory, exit status, and decisive output.
-
-8. **Diff hygiene.** Review `git status`, `git diff`, and the staged stat; explicit paths
+7. **Diff hygiene.** Review `git status`, `git diff`, and the staged stat; explicit paths
    only; no generated projection edited by hand, no secret, no unrelated file; every
    added line has a current consumer and a proven absent capability.
 
-9. **Pull request.** One Bead, one subject, RCA and evidence in the body, green head,
-   no conflict, independent review requested.
+8. **One save per finished phase (`ai-hub wip save`).** The commit hook runs
+   `make check` (verification only, [ADR-037](../architecture/adr/037-single-check-gate.md))
+   and tests once on the exact head; never run `make check` by hand. Zero findings, no new suppression, no unexpected skip.
 
-10. **Integration.** The coordinator merges the reviewed green head and reruns the
-    boundary on the merged revision.
+9. **Pull request and merge.** Absorb the integration tip again as in item 1; if it
+   moved, repeat the runtime proof and the affected tests.
+   [ADR-029, step 7](../architecture/adr/029-always-working-one-complete-cycle.md#the-cycle)
+   says what proves the merged head. One Bead, one subject, RCA and evidence in the body, no conflict; `ship` and `land` by merge commit.
 
-11. **Closure.** Bead evidence updated, post-merge proof recorded, lane retired only with
-    ancestry and content preservation proof.
+10. **Post-merge proof.** Rerun the same real entry-point proof on the integration tip.
+
+11. **Closure.** Close the Bead with Implemented, Verified, and Not verified; retire the
+    lane only with ancestry and content preservation proof.
 
 ## 6. Evidence contract
 
@@ -292,13 +297,16 @@ passing count transferred to new source is not completion evidence.
 
 ## 7. Roles, exceptions, and escalation
 
-- The worker implements one Bead, runs the boundary, and reports evidence. The worker
-  never merges, closes the Bead, or retires the lane.
-- The reviewer checks behavior, cause, test quality, latency, and scope. Review never
-  waives a native gate.
-- The coordinator owns integration, merge authority, closures, and lane retirement.
-- Administrative merge is allowed only when review is the sole missing requirement, every
-  required check is green on the exact head, and the operator authorized it.
+- The worker implements one Bead, proves it at the real entry point, adds the
+  regression test, and runs `make lints`.
+- The independent reviewer (fresh context) reports only correctness, request, ADR, or
+  regression findings, under step 5 of the ADR-029 cycle. Review never waives a native
+  gate.
+- The coordinator keeps the epic limits of the
+  [validation cycle](workspace-contract.md#build--test) and lane retirement with
+  preservation proof.
+- Administrative merge is allowed only when review is the sole missing requirement,
+  required enabled checks are green on the exact head, and the operator authorized it.
 - The standing test exceptions are the connectivity prerequisite skip, the
   deprecated-signature window, and the test-idiom rules explicitly justified per rule in
   root `AGENTS.md`. The `make upg` lock guard is the one explicit operator exception: a

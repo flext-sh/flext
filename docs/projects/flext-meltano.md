@@ -43,7 +43,7 @@ one typed surface.
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-meltano
+pip install flext-meltano
 ```
 
 ```python

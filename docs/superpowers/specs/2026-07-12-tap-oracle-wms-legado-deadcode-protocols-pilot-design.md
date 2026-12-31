@@ -43,8 +43,8 @@ This pilot proves the complete template on ONE uncontested, fully-green, leaf pr
 
 Dead-code is judged against: **flext monorepo `src/` + these external consumers**:
 the declared external consumers (three consumer repositories with 88, 60 and 58
-importing files) and `../.ai-hub` (25). `legado/` is **excluded from every search**
-(archival false-consumers). `meltano/`
+importing files) and the host runner's checkout (25). `legado/` is **excluded from
+every search** (archival false-consumers). `meltano/`
 dir = 0 code imports. `flext-(tap|target|dbt)-*` are
 **end-users validated via their public CLI**, not by external refs.
 

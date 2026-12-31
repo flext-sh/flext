@@ -48,8 +48,8 @@ and never introduces its own.
 2. D-ASK: on doubt or conflict, stop and ask one precise question; a conflict between
    two operator orders is presented side by side with numbers.
 3. Settled decisions are not reopened: D1 = A (2026-09-25); D3 = pure DI, definitive, no
-   S2b (2026-09-26); D2 is asked when infra adoption starts; decision 4 of the ai-hub
-   plan v3; module limit 200 logical lines (2026-09-26, supersedes D-CAP 1000); D-SET
+   S2b (2026-09-26); D2 is asked when infra adoption starts; decision 4 of the host
+   runner plan v3; module limit 200 logical lines (2026-09-26, supersedes D-CAP 1000); D-SET
    (`config.<Ns>`/`settings.<Ns>`), D-CI, D-VENV, admin merge authorized when the
    touched gates are green.
 4. An exception to a rule exists only with explicit operator authorization recorded on a

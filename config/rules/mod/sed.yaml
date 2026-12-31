@@ -54,15 +54,6 @@ rules:
   find: '^from (flext_(?:api|ldap|ldif|observability|plugin|quality)) import (?![^\n]*\bu\b)([^\n]+)$'
   replace: 'from \1 import \2, u'
   flags: [ MULTILINE ]
-- id: docs-auth-bind-runtime-password
-  description: Reuse the prompted password across registration and authentication.
-  include: [ docs/projects/flext-auth.md ]
-  find: '(?<!password = getpass\("Password: "\)\n\n)^auth = FlextAuth\.quick_start\(create_admin_user=False\)$'
-  replace: |-
-    password = getpass("Password: ")
-
-    auth = FlextAuth.quick_start(create_admin_user=False)
-  flags: [ MULTILINE ]
 - id: docs-auth-register-with-runtime-password
   description: Replace the final literal credential argument in the authored registration example, preserving its keyword name.
   include: [ docs/projects/flext-auth.md ]

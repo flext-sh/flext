@@ -17,7 +17,7 @@
 This standard summarizes the root `AGENTS.md` and branch-matched `flext-law`. Those
 authorities, the nearest package scope, and the active Bead own execution.
 
-Provider-neutral engineering law is owned by `~/agents/rules/law.md`. Installed
+Provider-neutral engineering law is owned by the operator's governance catalog. Installed
 and generated instructions consume that authority; they are not competing sources.
 External forks retain their upstream-specific architecture and delivery workflow.
 
@@ -32,7 +32,7 @@ External forks retain their upstream-specific architecture and delivery workflow
   direction.
 - Put generic reusable declarations and behavior in the package's canonical `c`, `t`,
   `p`, `m`, or `u` facade.
-- Wire dependencies once through typed `p` protocols at the public composition root.
+- Wire dependencies once, through typed `p` protocols, in the service that owns them.
 - Remove replaced owners after every consumer is rewired. Compatibility aliases,
   duplicate registries, fallback paths, and temporary bridges are prohibited.
 - Apply DDD, Clean Architecture, DI, DRY, YAGNI, SSOT, KISS and SOLID.
@@ -68,7 +68,7 @@ Pyrefly policy includes the declared generic-facade `bad-override` axiom; a gree
 check and an `@override` decorator therefore do not certify all substitution
 contracts. Preserve those axioms at their typed owner and qualify changes with the
 locked checker, a real rejection case and the affected public consumers. The
-[tooling owner](https://github.com/flext-sh/flext-infra/blob/a5ac14bf954795b86aaec00def9c53d1c29ad2a7/src/flext_infra/config/tooling.yaml#L343-L452)
+[tooling owner](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/config/tooling.yaml#L343-L452)
 records the policy examined in this review.
 
 A runtime-checkable protocol establishes member presence, not signature or return
@@ -90,6 +90,13 @@ conformance nor the semantic safety of an automatic fix.
   contracts.
 - Declaration layers contain data only. Runtime behavior belongs in `u`, base, services,
   `api.py`, or `cli.py`.
+- A collection of items of the same type declared in configuration that grows without
+  changing the algorithm is a declarative entry
+  ([ADR-043](../architecture/adr/043-declarative-entries.md)): `kinds` in YAML,
+  `m.EntryCatalog` on load, keys in a `c` `StrEnum`, annotation `p.Entry`. A single
+  fixed-field block, observed state, operation result or external protocol contract
+  stays a Pydantic model. A new item is YAML; a new key is one line in the schema;
+  behavior named by the data is injected at the composition root.
 
 Pydantic 2 is mandatory. Ruff is the one formatter and linter and Pyrefly the one
 type checker (operator order 2026-11-13 `ag-6w7a`; global
@@ -138,6 +145,8 @@ with a separately maintained command-line list.
 - Facades import their owned concrete subclasses or subfacades and publish them
   only through the canonical base-class namespace. Compose meaningful facades by
   MRO, not fragments with hidden sibling-state or cooperative-mixin requirements.
+  A generated domain facade is the exception: its methods import the classes of its
+  private folder, and it does not inherit them.
   Keep implementation bodies in their owners, not duplicated in facade wrappers.
 - Only the owning facade imports its implementation modules. Consumers, including
   tests, use the facade rather than private module paths. Cross-domain dependencies

@@ -39,7 +39,7 @@
     - [Web Layer](#web-layer)
       - [FLEXT Web UI](#flext-web-ui)
     - [API Layer](#api-layer)
-      - [API Gateway (flext-api)](#api-gateway-flext-api)
+      - [API Gateway (no owner)](#api-gateway-no-owner)
       - [Authentication Service (flext-auth)](#authentication-service-flext-auth)
     - [Core Services](#core-services)
       - [Core Service (flext-core)](#core-service-flext-core)
@@ -100,7 +100,7 @@ graph TB
         WebUI[FLEXT Web UI<br/>React/TypeScript<br/>Port 3000]
 
         %% API Layer
-        APIGateway[API Gateway<br/>flext-api<br/>Port 8081]
+        APIGateway[API Gateway<br/>no owner yet]
 
         %% Authentication
         AuthService[Authentication Service<br/>flext-auth<br/>Port 8082]
@@ -224,10 +224,13 @@ graph TB
 
 ### API Layer
 
-#### API Gateway (flext-api)
+#### API Gateway (no owner)
 
-- **Technology**: Python 3.13+ with FastAPI
-- **Port**: 8081
+> **Target view, not a running system (2026-12-24).** No repository deploys an API
+> gateway, and `flext-api` is an outbound HTTP client library with no port or router
+> ([ADR-040](../adr/040-outbound-http-capability-ownership.md), proposed). The gateway
+> below is a role without an owner.
+
 - **Responsibilities**:
   - Central API endpoint for all client requests
   - Request routing and load balancing
