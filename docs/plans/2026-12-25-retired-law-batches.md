@@ -1240,7 +1240,7 @@ detail of their own lines.
 | 8j       | *Runtime*                                         | Not started                                                                      |              |          |
 | 8k       | *Runtime*                                         | Not started                                                                      |              |          |
 | 8l       | *Runtime*                                         | Not started                                                                      |              |          |
-| 8m       | *Annotations*                                     | Not started                                                                      |              |          |
+| 8m       | *Annotations*                                     | Ready to start                                                                   |              |          |
 | 9a       | *Engine*                                          | Not started                                                                      |              |          |
 | 9b       | *Engine*                                          | Not started                                                                      |              |          |
 | 10a      | *Modules*                                         | Not started                                                                      |              |          |
