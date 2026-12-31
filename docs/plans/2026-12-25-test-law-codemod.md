@@ -70,12 +70,13 @@ the live state: read them first, and delete this section when tasks 1 and 12 are
 
 ### Next steps, in order
 
-1. Tasks 2 and 3, each in its own lane. They do not wait for task 1. Check the note on
-   [#3598 and #3605](#what-moved-around-this-plan) first.
-2. Task 4, then tasks 5 to 9 in order.
-3. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
+1. For task 1, run `make tests` with the whole test file and `make gen`, which must write
+   nothing: both are still pending.
+2. Tasks 2 and 3, each in its own lane.
+3. Task 4, then tasks 5 to 9 in order.
+4. Task 12 starts when step 3 of the [import-law plan](2026-12-25-import-law-codemod.md) is
    merged. It does not wait for tasks 5 to 9.
-4. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
+5. The Ruff exception for `assert` leaves after task 8. Then tasks 10 and 11.
 
 ### What was learned, so that nobody measures it again
 
@@ -95,6 +96,9 @@ the live state: read them first, and delete this section when tasks 1 and 12 are
 - A cloud session without Mise cannot run `make`. It can edit, run Ruff and Pyrefly from
   the environment of `flext-infra`, and run a Rope row on a disposable copy. The gates
   need the host, through `ai-hub`, and its queue can take more than an hour.
+- `ai-hub wip claim` replaces the whole scope of a bead: pass every path each time, or the
+  save is refused.
+- Before any `make upg`, check that `u` of `flext-infra` imports in a new process.
 
 ### Not checked
 
@@ -106,7 +110,7 @@ the live state: read them first, and delete this section when tasks 1 and 12 are
 
 | Pull request or branch of `flext-infra`                                                                                           | Effect here                                                                                                                |
 | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [#3598](https://github.com/flext-sh/flext-infra/pull/3598) and [#3605](https://github.com/flext-sh/flext-infra/pull/3605), open   | They move the pytest plugin out of `u` and change `test_runner.py`. Task 12 deletes `nodes` after them, from the new place |
+| [#3598](https://github.com/flext-sh/flext-infra/pull/3598) and [#3605](https://github.com/flext-sh/flext-infra/pull/3605), merged | They moved the pytest plugin out of `u` and changed `test_runner.py`. Task 12 deletes `nodes` from the new place |
 | [#3496](https://github.com/flext-sh/flext-infra/pull/3496), closed without merge                                                  | It no longer blocks task 3                                                                                                 |
 | [#3525](https://github.com/flext-sh/flext-infra/pull/3525) and [#3568](https://github.com/flext-sh/flext-infra/pull/3568), merged | They changed `_semantic_cutover/`, `batch_apply.py` and the owner routes: read them before tasks 3 and 10                  |
 
@@ -353,21 +357,21 @@ the enums, so Pydantic refuses an unknown name and the tables leave. The cases w
 
 **Files:** modify `src/flext_infra/_models/_config/refactor_campaigns.py`,
 `src/flext_infra/services/mod.py`, `config/infra.yaml` of `flext-infra`; test
-`tests/unit/codemod/test_owner_declarations.py`.
+`tests/unit/codemod/test_rename_campaign_mod.py`.
 
 **Interfaces:** produces one vocabulary of callback names, `c.Infra.ModCallback`
 (`StrEnum`), read by `ModOwnerSpec.validate_owner` and by `FlextInfraModHandlers._callback`.
 The semantic ids derive from `c.Infra.SemanticCutoverPhase`: `semantic:<value>`, plus
 `semantic:cutover`. The two hand-written tables in `validate_owner` leave.
 
-- [x] Test `test_owner_names_one_operation_that_the_code_runs`: `ModOwnerSpec` raises for
-  `semantic:test-assert-to-matcher`, `semantic:test-namespace-import` and
-  `callback:namespace-relocations`.
+- [x] Test `test_owner_names_one_operation_that_the_code_runs`: loading the config refuses
+  an unknown phase or callback and a selector that disagrees with its field.
 - [x] Test `test_every_declared_owner_resolves`: each name of both vocabularies runs its
   operation through `mod`.
 - [ ] Run both and see them fail: the first accepts the ids, the second names three owners.
 - [x] Derive both vocabularies and delete the three declarations from `config/infra.yaml`.
-- [ ] Run `make lints` and `make tests`, commit, merge.
+- [ ] Run `make lints` and `make tests`, commit, merge (merged and `make lints` clean;
+  `make tests` pending).
 
 The laws of the three deleted ids do not leave: ADR-028 Enforcement keeps them, and
 tasks 4 to 7 restore the assert law. `ban-noncanonical-import` judges the test imports.
