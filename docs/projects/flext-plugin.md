@@ -63,8 +63,11 @@ covers the full lifecycle, and each of these operations returns `r[T]`:
 ## Architecture & modules
 
 - **Facade**: `api.py` defines `FlextPluginApi`. It inherits
-  `FlextPluginPlatform.PluginPlatformService`, and its `__init__` receives `registry`,
-  `discovery`, `loader`, `executor` and `runtime_settings`.
+  `FlextPluginPlatform.PluginPlatformService`, which declares the ports `registry`,
+  `discovery`, `loader` and `executor` as fields and composes the default registry
+  ([ADR-019 Decision 2](../architecture/adr/019-service-contract-ports-operations.md#decision)).
+  `api.py` constructs no implementation; those ports and `runtime_settings` are keyword
+  arguments.
 - **Platform utilities** (`_utilities/`): `plugin_platform` holds the plugin operations,
   `implementations` the file-backed adapters published in `u.Plugin`, and `metadata` the
   plugin metadata helpers.
