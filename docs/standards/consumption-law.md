@@ -203,8 +203,8 @@ Releases (wheel + sdist artifacts) at per-repository SEMVER (`0.12.x`) determine
 - `gc-mail` ceremony protocol: `[coord] [@city-hall] gate-window START <repo> release-build`
   before merge/cut and `[coord] landed <repo> v0.12.x` naming downstream consumers
   (the host runner and every other declared consumer) before `gate-window END`
-- Consumer SSOT projection: external consumers (such as the host runner) declare
-  `@v0.12.x` tag refs in
+- Consumer SSOT projection: between releases, external consumers (such as the host
+  runner) follow the integration branch; on a release they declare `@v0.12.x` tag refs in
   `config/codegen.yaml` (`branch_policy.integration_branch`, `project.flext_source`, and
   per-distribution overrides in `toolchain.uv_override_dependencies` + `tools.yaml`
   `uv-tools`) and project `pyproject.toml` via `make check` and `uv.lock` via `make upg`
