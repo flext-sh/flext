@@ -96,7 +96,7 @@ Use the existing native pytest exports: `c.Tests.MARK.parametrize` for case
 selection and `u.Tests.param(..., id=...)` for a named row. These expose pytest's
 objects through the canonical facade; they are not a new test language.
 Assertions remain `tm.that`, `tm.ok`, `tm.fail` and the other declared matchers.
-Use `u.Tests.raises` for a documented exception contract.
+Use `pytest.raises` for a documented exception contract.
 
 - Give each row a stable behavior ID. A failing ID must identify the violated
   contract without opening a generic dispatcher or decoding positional flags.
