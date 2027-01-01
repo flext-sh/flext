@@ -41,7 +41,7 @@ project builds on. Package description: "Enterprise Foundation Framework — Mod
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-core
+pip install flext-core
 ```
 
 ```python

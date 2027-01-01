@@ -23,7 +23,7 @@
 - **Date:** 2026-10-24
 - **Scope:** every facade family (`c`, `t`, `p`, `m`, `u` and the operational families)
   of every internal FLEXT project, enforced by flext-infra in `make check` and `make mod`
-- **Complements:** ADR-014 (family shape), ADR-018 (generator declarations: derive,
+- **Relates to:** ADR-014 (family shape), ADR-018 (generator declarations: derive,
   never list; generators propagate, never compensate), ADR-023 (repair phases)
 - **Tracking:** `flext-vjj1s.11`
 
@@ -132,7 +132,8 @@ facade-single-owner: flext_ldap/_models/entry.py:41
   consumers use the owner, and a second `make mod` produces no diff.
 - Gen fixture: duplicated and misplaced exports produce the exact findings.
 - Runtime proof: import every rewired facade from a neutral directory.
-- Fleet proof: `make check` twice and `make mod` twice with no diff; `make check` green.
+- Fleet proof: a second `make mod` produces no diff, and the commit hook's `make check`
+  is green.
 
 ## Rollout
 

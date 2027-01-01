@@ -19,6 +19,7 @@
 
 - **Status:** ACCEPTED (operator approval 2026-10-08, tracker memory
   `operator-ruling-2026-10-08-npm-free-toolchain`)
+- **Date:** 2026-10-08
 - **Amended:** operator rulings of 2026-10-09, recorded in the selected native
   Beads stores as `operator-ruling-2026-10-09-setup-resilient` (FLEXT) and
   `operator-ruling-2026-10-09-bun-project-everywhere` (AI Hub primary
@@ -30,7 +31,7 @@
 - **Scope:** `flext-infra` `toolchain.tools`, every generated `.mise.toml`,
   `mise.lock`, `Makefile`, and the `markdown-format` gate.
 - **Bead:** `flext-0shvv`
-- **Complements:** ADR-004 (generated Make), ADR-005 (SSOT), ADR-010
+- **Relates to:** ADR-004 (generated Make), ADR-005 (SSOT), ADR-010
   (standardization).
 
 ## Context

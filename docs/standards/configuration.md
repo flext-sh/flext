@@ -15,14 +15,16 @@
 Configuration is executable architecture. Every fact has one typed owner and every
 projection is derived from that owner.
 
-Typed `config/*.yaml` and settings own operational values, project-controlled behavior
-and environment-tunable knobs. Package metadata is not a second store for those values;
+Typed `config/` files (YAML or TOML,
+[ADR-005](../architecture/adr/005-config-settings-constants-templates-schemas-ssot.md))
+and settings own operational values, project-controlled behavior and
+environment-tunable knobs. Package metadata is not a second store for those values;
 generators derive managed metadata and other projections.
 
 ## Ownership
 
 - `config/workspace.yaml` owns workspace topology and member association.
-- Package `config/*.yaml` files own package policy and business rules.
+- Package `config/` files own package policy and business rules.
 - `flext-infra/config/codegen.yaml` owns fleet generation and toolchain policy.
 - `flext-infra/config/tooling.yaml` owns tool configuration and policy, not a separate
   toolchain version catalog.

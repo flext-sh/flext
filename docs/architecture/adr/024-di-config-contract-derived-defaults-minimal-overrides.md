@@ -39,7 +39,7 @@
 - **Supersedes:** ADR-022 in full; ADR-003 §1 ("a typed manifest owns repository
   topology"). Absorbs the operator decision of 2026-10-02 recorded on `flext-a0cjp`
   (`.gitmodules` is the sole composition owner).
-- **Complements:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
+- **Relates to:** ADR-005 (config/settings SSOT — this ADR adds the override-layer law
   ADR-005 never declared), ADR-010 (standardization via codegen), ADR-018 (derive >
   list; a generator propagates, never compensates).
 - **Tracking:** `flext-itpd1.11` (epic), `flext-a0cjp`, `flext-bvswv`, `flext-rg5ns`,
@@ -176,11 +176,11 @@ The accepted target lists these fields for retirement: `checkout`, `state`,
 evidence that every field has no live consumer. The workspace currently pins
 `flext-infra` at `86d1dd78abb041843b793e708fef768b58de05a8`. At that revision,
 `Infra.codegen.repository.docs_audit` remains consumed: the
-[workspace detector](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/workspace/detector.py)
+[workspace detector](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/workspace/detector.py)
 passes it to the render context, the
-[documentation policy template](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
+[documentation policy template](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/templates/project/base/docs/docs_config.json.j2)
 renders `docs/docs_config.json`, and the
-[auditor checks](https://github.com/flext-sh/flext-infra/blob/86d1dd78abb041843b793e708fef768b58de05a8/src/flext_infra/docs/_auditor/checks.py)
+[auditor checks](https://github.com/flext-sh/flext-infra/blob/0.12.0-dev/src/flext_infra/docs/_auditor/checks.py)
 read that policy through `docs_audit_policy`. The
 [troubleshooting guide](../../guides/troubleshooting.md#documentation-failures)
 documents this current path. Its retirement still requires consumer migration and

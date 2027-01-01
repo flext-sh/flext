@@ -62,9 +62,9 @@ the reconciliation delivery.
 | [ADR-028 Decisions 15–16](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-15) | [Current authoritative decisions](#current-authoritative-decisions): Inject generic capabilities and isolate dialects                |
 | [ADR-028 Decisions 17–18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17) | [Current authoritative decisions](#current-authoritative-decisions): Reuse native analysis and refactoring through existing adapters |
 
-Provider-neutral skills, roles, rules and evaluations are authored in `~/agents/`
-and projected through the existing publisher. FLEXT contributes its local delta;
-its 60-second verb deadline and subsecond loading contract are not global defaults.
+Provider-neutral skills, roles, rules and evaluations are authored in the operator's
+governance catalog and projected through the existing publisher. FLEXT contributes its
+local delta; its 60-second verb deadline and subsecond loading contract are not global defaults.
 The stabilization owner supplies the integrated runtime/toolchain/CI matrix before the
 long refactor is admitted. Consumer evidence supplements that matrix; it cannot replace
 the producer handoff or close the neutral ACL epic `flext-ejsdr`.
@@ -150,15 +150,14 @@ consumers.
 
 ## (b) Central Beads contract
 
-- Rig-store commands run through the selected repository's generated environment:
-  `direnv exec <repo> bd ...`. City-store commands use the configured city scope
-  through `direnv exec <city-root> gc bd --city <city-root> ...`; never infer an endpoint
-  from another rig.
+- Rig-store commands run bare from the selected repository's checkout, and city-store
+  commands run as `gc bd --city <city-root> ...` from the city root: direnv gives each
+  its environment. Never infer an endpoint from another rig.
 - Activation comes from the generated `.envrc`/`.envrc.local` (AGENTS_GAS_CITY_ROOT +
   the city publication port + the rig metadata database)
-- Inspect configured identity with `direnv exec <repo> bd context --json`. Before
-  effects, verify access to the assigned Bead through that same selected environment,
-  for example `direnv exec <repo> bd show <assigned-bead> --json`. Configuration
+- Inspect configured identity with `ai-hub wip bead --no-update --action context`
+  from that checkout. Before effects, verify access to the assigned Bead there, for
+  example `ai-hub wip bead --no-update --bead <assigned-bead> --action show`. Configuration
   discovery alone does not prove database connectivity or current task ownership.
 - Endpoint identity repair belongs to the city owner for the selected rig through its
   authorized native route; it is not a routine worker action.
@@ -198,7 +197,7 @@ the published integrated SHA as well.
    coordinator maintains dependencies, integration decisions, and the serialized window
    of generation, environment, and gates.
 2. Preserve WIP and review commits staged by explicit path. Reconcile superseded
-   tips under [fleet integration continuity](https://github.com/flext-sh/flext/blob/0.12.0-dev/.agents/skills/flext-law/SKILL.md#fleet-integration-continuity).
+   tips under [lane convergence and safe retirement](https://github.com/flext-sh/flext/blob/0.12.0-dev/AGENTS.md#conventions--patterns).
 3. Publish members before updating the root gitlinks. Push fast-forward; divergence
    requires absorption through merge and revalidation, never rebase or force-push.
 4. Revalidate gates, generation convergence, and runtime on the published integrated
@@ -233,8 +232,8 @@ State verified after the dedicated agent cycle (evidence: bead `flext-v4fmn`,
   fixed-point/`fix`/`fmt` green across the fleet; the flext-tests payload accepts
   `GenericAlias`/`UnionType`/`TypeAliasType` as textual atoms.
 - **Pending (tracked)**: namespace/census structural wave (ast-grep rules through
-  `make mod`, post-integration — bead `flext-1tcsp`); ai-hub ghost daemon
-  (`aihub-yr5ft`); ai-hub services package split (`aihub-30jaq`).
+  `make mod`, post-integration — bead `flext-1tcsp`); the host runner's ghost daemon
+  and services package split (private tracker items).
 
 ## (f) Checkpoint 2026-09-21 — SSOT budget extermination, tracker audit, integration campaign
 
