@@ -15,13 +15,13 @@
 
 - [Context](#context)
 - [Decision](#decision)
-  - [1. Semantic facade ownership](#1-semantic-facade-ownership)
-  - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
-  - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
-  - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
-  - [4. Centralized backup cycle](#4-centralized-backup-cycle)
-  - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
-  - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
+    - [1. Semantic facade ownership](#1-semantic-facade-ownership)
+    - [2. Declarative Rope rules (one YAML file per rule)](#2-declarative-rope-rules-one-yaml-file-per-rule)
+    - [3. Shared change cycle (Rope replication)](#3-shared-change-cycle-rope-replication)
+    - [3b. rope-in-gen (one engine, two modes)](#3b-rope-in-gen-one-engine-two-modes)
+    - [4. Centralized backup cycle](#4-centralized-backup-cycle)
+    - [5. Gate alignment (one law, shared consumers)](#5-gate-alignment-one-law-shared-consumers)
+    - [6. Native tool responsibilities (amended by ADR-028)](#6-native-tool-responsibilities-amended-by-adr-028)
 - [Consequences](#consequences)
 - [Verification contract](#verification-contract)
 - [References](#references)
@@ -167,6 +167,8 @@ the positive, counterexample and fixed-point evidence.
 
 **Qualification record, 2026-12-13.** The isolated
 [Infra rule at 7889dc47](https://github.com/flext-sh/flext-infra/blob/7889dc477fdf3e3bafe1b63e89c4a87388a0b0f5/src/flext_infra/config/rules/ast-grep/rules/rewire-mro-membership-to-issubclass.yml)
+(at that historical revision; the ast-grep catalog was later exterminated,
+[flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 with ast-grep 0.51.3 applied four edits to a temporary test module. A second
 scan found zero matches. Direct inheritance stayed true. A registered virtual
 subclass changed from false to true. Two observable operand reads ran in the
