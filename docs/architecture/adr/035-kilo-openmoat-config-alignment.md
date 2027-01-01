@@ -6,8 +6,8 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-  - [Positive](#positive)
-  - [Negative](#negative)
+    - [Positive](#positive)
+    - [Negative](#negative)
 - [Implementation](#implementation)
 - [Related](#related)
 
