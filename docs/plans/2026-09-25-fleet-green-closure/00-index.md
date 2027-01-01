@@ -3,7 +3,7 @@ title: FLEXT fleet green closure execution handoff
 updated_at: 2026-09-25T17:27:00Z
 integration_branch: 0.12.0-dev
 current_phase: phases/03-infra-test-convergence.md
-coordination_item: aihub-l42it
+coordination_item: private tracker item
 ---
 
 ## FLEXT fleet green closure handoff
@@ -31,9 +31,9 @@ Read these files in order:
 4. [Beads reconciliation](bead-reconciliation.md)
 5. [Current phase](phases/03-infra-test-convergence.md)
 
-Beads remains the execution tracker. The selected coordination record is `aihub-l42it`,
-but its store currently fails closed with a project identity mismatch. Do not
-initialize, recreate, redirect, or substitute a database. Reconcile the configured Gas
+Beads remains the execution tracker. The selected coordination record is a private
+tracker item, but its store currently fails closed with a project identity mismatch. Do
+not initialize, recreate, redirect, or substitute a database. Reconcile the configured Gas
 City route before the next Beads mutation.
 
 The first authorized repository effect is the selector-free command below. It reruns the

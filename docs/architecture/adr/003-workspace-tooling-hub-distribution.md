@@ -173,6 +173,15 @@ editor environment paths use the same election; no environment is borrowed
 merely because it exists nearby. The configuration declares a generation token
 for that environment; publication resolves it to native VS Code tokens.
 
+Operator decision 2026-12-21 supersedes that member binding for the committed
+editor projection: a repository's versioned `.vscode/settings.json` always
+binds that repository's own `.venv`,
+`${workspaceFolder}/.venv/bin/python` in every topology, because a subproject
+cloned alone keeps its environment inside itself. The shared workspace runtime
+remains the execution environment of an attached member and a local
+convenience; it never rewrites a member's committed editor settings. The
+runtime owner above still elects the interpreter that executes verbs and gates.
+
 This amendment is a target contract, not proof of implementation or editor
 activation. Verification covers workspace, attached member and independent
 checkout imports, valid and invalid public consumers, generated fixed point,

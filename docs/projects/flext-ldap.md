@@ -37,7 +37,7 @@ Operations Library for FLEXT Framework".
 ## Quick start
 
 ```bash
-ai-hub run -- pip install flext-ldap
+pip install flext-ldap
 ```
 
 ```python

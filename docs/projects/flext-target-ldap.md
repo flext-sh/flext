@@ -51,8 +51,8 @@ The target consumes Singer JSONL on stdin through the `flext-meltano` router. Ru
 from a Singer pipeline (for example via Meltano) or programmatically:
 
 ```python
-# FlextTargetLdap().cli_main() drains Singer JSONL from stdin and returns 0;
-# any failed message raises SystemExit(1).
+# FlextTargetLdap().cli_main(["--config", "target.json"]) reads Singer JSONL from stdin
+# and returns the exit code: 0 stored, 1 failed, 2 wrong usage.
 ```
 
 ## Architecture & modules
@@ -96,8 +96,8 @@ src/flext_target_ldap/
 - **Failure behavior (changed 2026-10-25)**: a RECORD without `stream`, a line that is
   not valid JSON, and a RECORD whose `record` is not a mapping all fail. Failures
   surface as `r.fail` through the base drain and `cli_main` exits with status 1. STATE
-  flushes every sink. Blank lines and non-object JSON lines are skipped by the
-  `flext-meltano` router. The console script reads no configuration-file argument.
+  flushes every sink and then returns the position. A JSON line that is not an object
+  fails. The console script reads `--config FILE`, a flat JSON of target settings.
 - **Facade exports**: the package root lazily exports the canonical aliases `c`, `m`,
   `p`, `t`, `u`, and `settings`, plus `d/e/h/r/s/x` re-exported from `flext_ldap`.
 

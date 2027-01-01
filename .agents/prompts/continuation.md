@@ -20,9 +20,8 @@ Read, in order:
   merge that integration tip with `--no-ff`, resolving conflicts locally before
   continuing. The rig only receives validated merges; `0.13.0-dev` stays untouched
   until the operator opens it.
-- Use Gas City Beads as the sole work tracker. Run every tracker command as
-  `direnv exec <repo> bd ...`: prime the context, inspect the selected Bead, claim it,
-  and record evidence there.
+- Use Gas City Beads as the sole work tracker, through the `ai-hub wip` verbs run bare
+  from the checkout: inspect the selected Bead, claim it, and record evidence there.
 - Use only root `make` commands for FLEXT validation. Never use direct tool commands to
   bypass the project dispatcher.
 - Keep the implementation focused on the assigned live Bead. Do not perform branch
@@ -35,12 +34,13 @@ Read, in order:
 
 Keep every unresolved failure owned and evidenced. Follow the operator-approved
 validation cycle in the root [Build & Test contract](../../AGENTS.md#build--test):
-setup, convergent check, real public runtime, tests and revalidation after merging
-the current integration tip. Apply its setup loop and two no-change projection
-requirement; do not reconstruct a different sequence here.
+setup, real public runtime, regression test and `make lints`, review, commit hook, and
+revalidation after merging the current integration tip. Do not reconstruct a different
+sequence here.
 
-`make check` owns generation, repair and formatting internally. `make mod` is only
-for an admitted semantic refactoring; `make upg` is the only lock-writing command.
+`make gen` regenerates projections, until a second run changes nothing. The commit hook
+runs `make check`; never run it by hand. `make mod` is only for an admitted semantic
+refactoring; `make upg` is the only lock-writing command.
 Use `make build` when the applicable runtime proof needs the release artifact.
 Complete-population checks and tests run only when the active acceptance requires
 them, not as an additional routine cycle.

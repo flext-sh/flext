@@ -27,17 +27,15 @@ Scope: the root repository, gitlinks, root gates, docs and release. Laws:
   plan at a time, classified against live owners and Beads, its knowledge transferred to
   docs and memory. Remains: the old plan corpus. Next: continue one plan at a time; this
   plan is its FLEXT destination.
-- `flext-xc2n6` (P2, epic) - Plan absorption. Remains: the Notion mirror and the Jira
-  COSM206 alignment phase (Jira unavailable, needs the operator's go-ahead). Next:
-  align when those sources are available.
+- `flext-xc2n6` (P2, epic) - Plan absorption. Remains: the external notes mirror and
+  the Jira COSM206 alignment phase (Jira unavailable, needs the operator's go-ahead).
+  Next: align when those sources are available.
 
 ## Without an owning bead yet
 
-- Root PRs: flext#850 and flext#851 are green and awaiting merge; triage flext#840 and
-  flext#842 (P1).
-- Release: v0.12.4 (infra#3203) awaits landing; the release stamp re-records only the
-  root version (P1).
-- ADR-039 owned process boundary: the capability-ladder implementation remains (P3).
+- Release: the release stamp re-records only the root version (P1).
+- [ADR-039](../architecture/adr/039-owned-process-boundary-capability-ladder.md#status)
+  owned process boundary: the Linux process-group rung is done (flext-cli#590). Remains:
+  the cgroup v2 and PID-namespace rungs, the preflight probe and the report of the
+  selected mechanism (P3).
 - Root packaged data: the ADR is still missing (P3).
-- Delete the duplicate branch `docs/derivation-caches-guide-20261212` (#852
-  duplicate) (P3).

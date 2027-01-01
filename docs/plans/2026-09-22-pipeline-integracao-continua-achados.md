@@ -22,11 +22,7 @@ recommendations. Resolve the active lane from the tracker before any command.
   - [B.4 Atualização de Python](#b4-atualizacao-de-python)
   - [B.5 Consumidores e documentação](#b5-consumidores-e-documentacao)
 - [C. make mod e orçamento de suíte](#c-make-mod-e-orcamento-de-suite)
-- [D. Pipeline AI Hub (ccs / CLIProxy / systemd)](#d-pipeline-ai-hub-ccs-cliproxy-systemd)
-  - [D.1 Workspaces](#d1-workspaces)
-  - [D.2 Mapa de componentes (arquivo:linha)](#d2-mapa-de-componentes-arquivolinha)
-  - [D.3 CI AI Hub — divergência confirmada](#d3-ci-ai-hub-divergencia-confirmada)
-  - [D.4 Épico e evidências](#d4-epico-e-evidencias)
+- [D. Pipeline do host runner (ccs / CLIProxy / systemd)](#d-pipeline-do-host-runner-ccs-cliproxy-systemd)
 - [E. Beads relevantes inventariados (leitura)](#e-beads-relevantes-inventariados-leitura)
 - [F. Lacunas de evidência (a fechar na execução)](#f-lacunas-de-evidencia-a-fechar-na-execucao)
 
@@ -35,7 +31,8 @@ recommendations. Resolve the active lane from the tracker before any command.
 Data: 2026-09-22 · Modo: somente-leitura (3 explorações + leitura inline) · Branch:
 `0.12.0-dev` Plano associado:
 `docs/plans/2026-09-22-pipeline-integracao-continua-plano.md` Escopo: recuperação de
-integração FLEXT, contrato `.venv`, `make mod`, pipeline AI Hub (ccs/CLIProxy), CI.
+integração FLEXT, contrato `.venv`, `make mod`, pipeline do host runner
+(ccs/CLIProxy), CI.
 
 > Evidência citada como `arquivo:linha`. Nada foi mutado durante a auditoria
 > (explorações 100% leitura; Bash bloqueado no modo plano na sessão que produziu estes
@@ -152,7 +149,7 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 ### B.5 Consumidores e documentação
 
 - Regeneração: os 32 Makefiles (raiz + 31 membros) via `make gen`; o mesmo gerador
-  projeta consumidores externos (ai-hub) — beads `flext-zxwqa` (68 commits atrás),
+  projeta consumidores externos (o host runner) — beads `flext-zxwqa` (68 commits atrás),
   `flext-2nwjy`, `flext-ts0t9`, `flext-t9fay`.
 - Documentação que ainda autoriza ambiente emprestado: os comentários dos próprios
   Makefiles (`Makefile:467-503`, replicados em 32 árvores) + varredura pendente em
@@ -176,85 +173,19 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
 
 ---
 
-## D. Pipeline AI Hub (ccs / CLIProxy / systemd)
+## D. Pipeline do host runner (ccs / CLIProxy / systemd)
 
-### D.1 Workspaces
+O inventário do pipeline de modelos do host runner (workspaces, mapa de componentes,
+divergência de CI do PR dele e épico com evidências) pertence a esse projeto e fica
+fora deste documento público. Para o flext restam:
 
-- `${HOME}/ai-hub` — branch `dev`, **clean**, @ `80c15e20f` (sync com
-  origin/dev).
-- `${HOME}/ccs` — `main` @ `7a5f9875` (8.9.0-fd.17); dirty leve
-  (`.beads/config.yaml`, AGENTS/CLAUDE, backups mcp).
-- `${HOME}/cliproxy` — branch `fix/quota-suspension-recovery` @ `c64dcefc`
-  ("accept an empty direct-models projection per ADR-0023");
-  **upstream `[gone]` — não publicado**.
-
-### D.2 Mapa de componentes (arquivo:linha)
-
-- **ccs**: flag `--api-key-only` existe só no ccs
-  (`ccs/src/commands/tokens-command.ts:9,76,99`). Provisioning ai-hub:
-  `ai-hub/config/tools.yaml:131-149`. **Zero referências em ai-hub** (rg
-  `api-key-only|api_key_only|apiKeyOnly` → 0) — incremento 1 pendente (bead
-  `aihub-6k1.29`).
-- **Inventário vivo**: `ai-hub/config/models.yaml:8-13` (`CLIPROXY_BASE_ENDPOINT`,
-  `/v0/management/model-inventory`, probe `/v1`); adapter
-  `model_pipeline/inventory.py:58-90`.
-- **Sondagem**: `models.yaml:143-160` (timeout 10s, max_tokens 2048, paralelismo 16,
-  rotas anthropic/openai); runner `model_pipeline/probe.py`.
-- **4 faixas**: `models.yaml:18-42` (balanced/fast/frontier/most-capable + mínimos de
-  contexto/saída); contrato ADR-0023 (`docs/adr/0023-…four-independent-lanes.md`).
-- **Ciclo 600 s**: `models.yaml:5-6`; daemon `model_pipeline_daemon.py:384`; READY só
-  após publicação completa (`:206-216`, `:369-381`); fail-loud `restart: no` (`:273-275`
-  systemctl).
-- **Acoplamento descoberta×seleção** (incremento 2 pendente):
-  `model_pipeline/cycle.py:70-119`, segunda leitura de inventário em `:92` (comentário
-  CAS de fatos stale). Bead `aihub-6k1.28`.
-- **Publicação**: snapshot `model_pipeline/snapshot.py:142-144` (target `ccs`,
-  `CCS_MODEL_PIPELINE_ENDPOINT` = `127.0.0.1:3184/api/config/model-pipeline`,
-  `services.yaml:114`); recibo `PublicationReceiptV3` (`state.py:121-142`); relatórios
-  `ai-hub-models.md/.json` (`models.yaml:180-185`, `retained_snapshots: 2`); consumidor
-  de aliases `model_pipeline/consumer.py:21,65-131` (falha alto em drift).
-- **systemd/credenciais**: unidades em `config/services.yaml` (ccs-cliproxy `:48-61`,
-  ccs-dashboard `:62-81`, ai-hub-model-pipeline `:82-117` notify); render
-  `generate_systemd_units.py:225` com `LoadCredentialEncrypted=` `:245-249`; mecanismo
-  existente de credenciais = **systemd-creds** (`host_runtime.yaml:61-62`; escrita
-  `_host_runtime/credentials.py:37` `_COMMAND="systemd-creds"`; leitura
-  `_credential_source.py` — só `CREDENTIALS_DIRECTORY` em systemd ou env em foreground);
-  daemon não imprime segredo (`model_pipeline_daemon.py:323-336`).
-
-### D.3 CI AI Hub — divergência confirmada
-
-- PR **#854** `[WIP] Keep installed runtime wheels reproducible and workspaces isolated`
-  (`fix/editable-runtime-assets`, não-draft): `ci` FAILURE, `merge-guard` FAILURE,
-  `release-plan` FAILURE (run 35744553820).
-  - **WIP no commit**: guard rejeita subject `^\[WIP\]|^WIP|^wip` em dev ("WIP head
-    cannot merge into dev: [WIP] preserve deterministic installed wheel identity…").
-  - **WIP no título**: release-plan falhou com
-    `PR_TITLE: [WIP] Restore editable setup without release artifacts`.
-  - **3 projeções regeradas** (step "gen fixed point (blocking)", gerador republicou →
-    árvore suja → exit 1): `scripts/__init__.py`,
-    `src/ai_hub/services/_installed_runtime/__init__.py`,
-    `src/ai_hub/services/_session_learning/__init__.py`.
-  - Local dev estava clean — a divergência existe **só no branch do PR**.
-- dev tip com runs FAILURE: CI `35746445654`, Docs `35746445781`; PR #836 (dev→main) CI
-  `35746454609`.
-- Outros PRs: #856/#855 drafts, #842-#838 dependabot, #836 release.
-
-### D.4 Épico e evidências
-
-- `aihub-6k1` [EPIC P0 in_progress] "Model Pipeline v3 four lanes + CLIProxy execution
-  resilience". Sequência registrada (nota 2026-09-22): **.30 setup → .29 credenciais →
-  inventário vazio → .28 descoberta+probe desacoplada → ciclos cliente real (3 antes + 3
-  depois do reinício)** — bate com a ordem do operador. `.30` IN_PROGRESS; `.29`/`.28`
-  OPEN; `.25` (release/ativação) OPEN; bugs `.9` (serviço forking vs systemctl restart),
-  `.18`, `.21`, `.23` OPEN.
-- **Reconciliação aihub-6k1 ↔ flext-itpd1.3: NÃO registrada** (única nota cruzada é
-  sobre flext-cpzjo, absorvida-em:None). Pendência da Fase 0.
-- **Timeout da suíte**: `aihub-kvx0x.6.2` [BUG P0 in_progress] — "make test no worktree
-  hook-convergence coleta 1903 testes, excede orçamento global 600 s, encerrado com
-  raw_return_code=-15". Correlatos: `aihub-jlp8n.6`, `aihub-6k1.21`.
-- **192 achados: SEM registro** em qualquer bead (busca "192" em flext e aihub → vazio).
-  Análogos: `flext-67w2d` (272 findings), `flext-cpkk`, `flext-d7uhm` (64). Exige
-  reprodução via `make check` na recuperação e registro em bead próprio.
+- `${HOME}/cliproxy` — branch `fix/quota-suspension-recovery` @ `c64dcefc`;
+  **upstream `[gone]` — não publicado** (lacuna F.3).
+- **Reconciliação do épico de pipeline do host runner ↔ flext-itpd1.3: NÃO
+  registrada**. Pendência da Fase 0.
+- **192 achados: SEM registro** em qualquer bead. Análogos: `flext-67w2d` (272
+  findings), `flext-cpkk`, `flext-d7uhm` (64). Exige reprodução via `make check` na
+  recuperação e registro em bead próprio.
 
 ---
 
@@ -268,7 +199,7 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
   gerado hardcode `.venv/bin/python`).
 - make mod: `flext-5fxu6.4.11`, `flext-k7vvp`, `flext-ujjrk`, `flext-ronp2`,
   `flext-vjj1s.3`, `flext-t5uhw`, `flext-d7uhm`.
-- ai-hub geração: `flext-zxwqa`, `flext-2nwjy`, `flext-ts0t9`, `flext-t9fay`.
+- Geração do host runner: `flext-zxwqa`, `flext-2nwjy`, `flext-ts0t9`, `flext-t9fay`.
 - Orçamentos: `flext-ss5r9`, `flext-maygx`, `flext-oftik`, `flext-pffx4`, `flext-t9q8h`,
   `flext-yjjim`.
 - P0 novos: `flext-dk13k` (fix-enforcement corrompe flext-core), `flext-2muq7` (script
@@ -283,7 +214,7 @@ Dono canônico (header dos 32 Makefiles): `flext-infra/config/codegen.yaml` +
    registrar contagem e donos em bead novo (ligado a `flext-itpd1.3`).
 2. **Marcador do cenário de substituição de ambiente não localizado** — localizar na
    execução com `rg -n 'skip|marker|deselect' … | rg -i 'env|venv|replace|swap'` em
-   `flext-infra/tests` e `ai-hub/tests` + markers em pyproject; dar rota canônica
+   `flext-infra/tests` e nos testes do host runner + markers em pyproject; dar rota canônica
    executável.
 3. **cliproxy upstream `[gone]`** — publicar branch antes de qualquer integração que o
    referencie.

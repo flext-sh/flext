@@ -8,6 +8,7 @@
 - [Command and test examples](#command-and-test-examples)
 - [Authoring](#authoring)
 - [Docstrings](#docstrings)
+- [Module documentation](#module-documentation)
 - [Generation and validation](#generation-and-validation)
 - [Publication](#publication)
 
@@ -85,6 +86,32 @@ ignored rules.
 
 See [Python docstring standards](docstrings/PEP257-GOOGLE-RUFF.md).
 
+## Module documentation
+
+Every maintained module has one module card in the document that owns it: the
+package README or `docs/guides/<module>.md` of the repository that owns the module.
+The superproject index links to the member card; it never copies it.
+
+A module card states, in this order:
+
+| Field           | Meaning                                                                        |
+| --------------- | ------------------------------------------------------------------------------ |
+| What it is      | One sentence naming the module boundary.                                       |
+| What it does    | The observable responsibilities, one bullet each.                              |
+| Owner           | The rule, config or document that owns its behavior.                           |
+| Public contract | The entry points consumers may use: CLI verb, API, Make target, facade export. |
+| Dependencies    | The ports it consumes, inward only.                                            |
+| Consumers       | Who calls it.                                                                  |
+| Decision        | The ADR that originated it, linked.                                            |
+| Code            | The canonical path and `file:line` where the module starts.                    |
+
+Facts come from the code or their typed owner, never copied by hand: names, entry
+points, paths and counts. Generated pages are projections owned by
+[Writable owners](#writable-owners); edit the generator, never the output. A module
+removed loses its card in the same change. Rules and decisions are cited by their
+code (for example `R-PY`); the index keeps the legend mapping each code to its rule.
+The card explains the module, not an incident: no dates, beads or stories.
+
 ## Generation and validation
 
 There is no common `docs` verb. Authored documentation and generator changes follow
@@ -116,11 +143,11 @@ Publication, release, deployment, and activation use only the verbs declared by
 `make help`. A built site or local green run is not deployed evidence; the integrated
 runtime must be validated separately.
 
-For a project index in Notion, link the maintained source and the exact
-revision checked. Keep only the decision, consequence, open question and
-evidence in the index. Reuse a relation or a synchronized block for other
-views. A synchronized block shares content inside Notion. It does not track
-an upstream repository.
+For a project index in an external notes workspace, link the maintained source
+and the exact revision checked. Keep only the decision, consequence, open
+question and evidence in the index. Reuse a relation or a synchronized block for
+other views. A synchronized block shares content inside that workspace. It does
+not track an upstream repository.
 
 When an official copy is necessary, give it one owner and record repository,
 path, source commit, review date and verification result. On a relevant

@@ -1,9 +1,10 @@
 # ADR-018 — Generator Declarations Law
 
-> **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
-> nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
-> correção e formatação são fases do `make check`; o texto abaixo registra a
-> decisão como foi tomada.
+> **Nota (27/11/2026, emendada em 22/12/2026):** os verbos `make fix` e
+> `make fmt` citados nesta ADR foram retirados pela
+> [ADR-037](037-single-check-gate.md); `make gen` voltou a ser público. Geração,
+> correção e formatação são também fases do `make check`; o texto abaixo
+> registra a decisão como foi tomada.
 
 ## Offline dependency and architecture references (amended 2026-10-28)
 
@@ -45,7 +46,6 @@ Wiki generation never creates or closes Beads by itself.
 - [Context](#context)
 - [Decision](#decision)
   - [Nested facade projection](#nested-facade-projection)
-- [Status. Decided; generator change and consumer rewiring pending.](#status-decided-generator-change-and-consumer-rewiring-pending)
   - [Model and service protocol projection](#model-and-service-protocol-projection)
   - [Single-read, single-batch publication (amended 2026-10-28, campaign flext-pipol)](#single-read-single-batch-publication-amended-2026-10-28-campaign-flext-pipol)
 - [Consequences](#consequences)
@@ -62,7 +62,7 @@ Wiki generation never creates or closes Beads by itself.
   `make fix`, the namespace validator and its gates) and every consumer of them: the
   `flext` workspace and its 31 members, and every external consumer workspace and its
   FLEXT subprojects.
-- **Complements:** ADR-010 (standardization via codegen), ADR-014 (family shape +
+- **Relates to:** ADR-010 (standardization via codegen), ADR-014 (family shape +
   codemod rules), ADR-017 (parametrized rule surfaces). Supersedes every filename→letter
   table, closed folder list and advisory-gate list those ADRs tolerated.
 - **Rule owner (routing reconciled 2026-10-26):** this branch-matched ADR and the
@@ -144,8 +144,11 @@ bytes, parse a replacement module or inject that replacement into the native
 module cache. Repair the operation that produced the invalid candidate.
 
 The 2026-11-01 projection correction below confines this semantic refactoring
-contract to `make mod`; `make gen` consumes declarations without changing authored
-structure. Preserve existing class/member shapes, bodies and public functionality.
+contract to `make mod`; the projection phase of `make gen` consumes declarations
+without changing authored structure. *Amended 2026-12-22 (operator):* before that
+phase, `make gen` runs the `import-normalization` codemod on Rope
+([ADR-037](037-single-check-gate.md#decision)). Preserve existing class/member
+shapes, bodies and public functionality.
 Compose the existing typed owners through CA and explicit DI to reduce coupling
 and the execution chain; do not replace it with wrappers or another engine.
 
@@ -157,8 +160,10 @@ Contract" remains mandatory; no clean or quiet workspace prerequisite applies to
 this projection.
 
 The generator applies [ADR-014's semantic ownership](014-family-part-shape-rope-codemod-rules.md#1-semantic-facade-ownership)
-recursively: a direct family domain facade composes the declarations in its private
-`_domain/` directory by MRO, and nested private directories repeat that pattern.
+recursively: a direct family domain facade owns the declarations in its private
+`_domain/` directory and imports them inside the methods that use them
+([`u` rule](#structure-of-every-facade-letter-amended-2026-11-12)); nested private
+directories repeat that pattern.
 Each generated lazy `__init__.py` reflects only its immediate modules' explicit
 `__all__`; a subdirectory declares no short alias and an ancestor never republishes
 leaf implementations around their owner. A source move and the affected subfacade and
@@ -170,16 +175,25 @@ Exported data classes retain their nominal identity. In particular, a subclass o
 native data type is a published member, not a namespace composition base; exporting
 two such classes never combines their instance layouts in the facade's MRO.
 
+**Withdrawn in part, 2026-12-24.** The operator ended direct use of the standard-library
+AST. The projection reads its declarations from the one Rope project of the cycle, as a
+callback
+([ADR-028 Decision 17, amendment 2026-12-24](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-17)).
+The other limits of the next paragraph stay: no moves, no consumer rewrites, identical
+bytes on the second run and less than 20 seconds. Implementation pending.
+
 **Projection-engine correction, approved 2026-11-01.** The incident mandate
 supersedes the 2026-10-29 requirement to use native semantic machinery during
-generation. `make gen` projects declarations through one typed, invocation-local
-source inventory parsed with the standard-library AST. It opens no Rope projects,
-moves no modules, rewrites no consumers and runs no semantic convergence loop.
+generation. The projection phase of `make gen` projects declarations through one
+typed, invocation-local source inventory parsed with the standard-library AST. It
+opens no Rope projects, moves no modules, rewrites no consumers and runs no semantic
+convergence loop.
 Family composition and direct exports retain all declared module correspondence,
 types and identities. Missing or ambiguous declarations fail explicitly; generated
 initializers and existing generated filenames never become declaration authorities.
-The second generation must produce identical bytes, and the canonical generation
-budget is below 20 seconds. Semantic discovery, structural repair, consumer
+The second generation must produce identical bytes, and the budget of this
+projection phase is below 20 seconds; the codemod that `make gen` runs before it is
+not part of that budget. Semantic discovery, structural repair, consumer
 rewiring and source movement remain owned by `make mod` and its native workspace.
 This separation introduces no substitute semantic engine or alternate publisher.
 
@@ -312,7 +326,10 @@ section is history and governs nothing.*
   decision D1.)*
 - These two are the only deferral forms outside `__init__.py` and `flext.lazy`.
   Method-local imports, operation registries, module-object attribute access and
-  `TYPE_CHECKING` class splits remain prohibited.
+  `TYPE_CHECKING` class splits remain prohibited. The one exception for a method-local
+  import is the generated subfacade, as stated in the `u` rule of
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)
+  (operator, 2026-12-24).
 
 ##### Stand-in composition law (amended 2026-11-14)
 
@@ -404,7 +421,7 @@ open. Where it differs from a bullet above, this subsection prevails.
    class the letter is bound to; a base read through
    the package's own letter is already forbidden (ENFORCE-051), so the planner
    needs no alias resolution. A directory that holds only
-   sub-packages receives its generated initializer, so `import scripts.hooks`
+   sub-packages receives its generated initializer, so an import of one of them
    resolves for every tool, unless the project declares it a repository
    namespace, which stays implicit as packaging requires.
 
@@ -439,6 +456,10 @@ open. Where it differs from a bullet above, this subsection prevails.
   be. Beads: `flext-hj6q0` and its children.
 
 ##### Lazy discovery on use (amended 2026-12-04)
+
+Decision items 1, 3 and 4 were in force again from 2026-12-22 to 2026-12-24. They are
+history; the form in force is
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22).
 
 The operator approved this amendment on 2026-12-04 (epic `flext-v4rtx`, bead
 `flext-6fekf`). It retires the stand-in. Where it differs
@@ -529,10 +550,11 @@ anything.*
   into the blocking runtime counter test of
   [no pre-discovery](#no-pre-discovery-amended-2026-12-10).)* Counters that do
   not vary with host load, not wall time:
-  stand-ins built = 0; parts imported = parts used; ~~parts decoded never
+  stand-ins built = 0; ~~parts imported = parts used~~; ~~parts decoded never
   exceed the parts in the C3 chain up to and including the owner (measured
   reference: 226 of 725 for `flext-infra --help`, 511 of 1,128 for
-  `ai-hub --help`)~~; parts imported equal the owners of the names actually used.
+  `ai-hub --help`)~~; ~~parts imported equal the owners of the names actually
+  used~~.
   ~~A test asserts that bound. The baseline is
   flext-core `lazy.discovery_stats`, recorded by
   `tests/benchmark/test_lazy_performance.py`: import builds 52 stand-ins, and
@@ -621,6 +643,9 @@ anything.*
 
 ##### No pre-discovery (amended 2026-12-10)
 
+In force whole since 2026-12-24 (operator), with the form stated in
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22).
+
 The operator ordered this on 2026-12-10 (decision D3; epic `flext-v4rtx`, bead
 `flext-6fekf`; acceptance under `flext-qhekj`), translated from Portuguese:
 stand-ins and any other pre-discovery are absolutely forbidden, statically (in
@@ -633,20 +658,25 @@ the native MRO. Where it differs from any text above, this subsection prevails.
 
 - **Forbidden, statically and dynamically.** Stand-ins, `FlextLazyMember`,
   `FlextLazyInstance`; member, base or class-linearization tables, caches or
-  metadata; any reading of bytecode, source or AST at runtime (`dis`, `get_code`,
-  `co_consts`, `ast`); `deferred_members`, `defer_lazy_bases`,
-  `defer_lazy_instances`, `eager_dunders`; `id()`-keyed caches; pydantic inside the
-  lazy machinery; any `try`/`except` fallback.
+  metadata in generated output or built at import or startup (the cache write of
+  a package export on first use is required, not forbidden); any reading of bytecode,
+  source or AST at runtime (`dis`, `get_code`, `co_consts`, `ast`); `deferred_members`,
+  `defer_lazy_bases`, `defer_lazy_instances`, `eager_dunders`; `id()`-keyed caches;
+  pydantic inside the lazy machinery; any `try`/`except` fallback.
 - **Generated initializer.** It carries only `_LAZY_IMPORTS: {name:
-  "module[:attr]"}`, `__all__ = tuple(_LAZY_IMPORTS)` and `install_lazy_exports`.
+  "module[:attr]"}`, `__all__` as a literal tuple of the same names and
+  `install_lazy_exports`.
   No eager dunder exists: `__version__` is a lazy entry like any other name.
-- **Runtime.** It uses the standard library only (`importlib`, `sys`, `types`).
-  Resolution is PEP 562 `__getattr__`, then `import_module`, then `getattr`, then
-  one cache write in the module globals. A name the code does not bind raises
-  `AttributeError`; a part that fails to import raises its own error with its
-  cause. There is no fallback.
-- **Facades.** A facade is composed by the native MRO when it is accessed; a heavy
-  capability is a separate lazy export that never sits in an eager MRO.
+- **Runtime.** It uses the standard library only. A package export resolves by
+  PEP 562 `__getattr__`, then `import_module`, then `getattr`, then one cache write
+  in the module globals. A name the code does not bind raises `AttributeError`; a
+  part that fails to import raises its own error with its cause. There is no
+  fallback. The members of a facade letter resolve by the native MRO.
+- **Facades.** A facade is composed by the native MRO when it is accessed. ~~A heavy
+  capability is a separate lazy export that never sits in an eager MRO.~~
+  **Superseded in `u` on 2026-12-22 (operator)** by the domain facade form of the
+  `u` rule in [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12);
+  it stands for the other letters.
 - **Enforcement (no return): four blockers.** Each fails the build on its own.
     1. Rule `ban-lazy-prediscovery` fails on every form above in every repository
      and tier (src, tests, examples, scripts and generated output), and its
@@ -658,10 +688,11 @@ the native MRO. Where it differs from any text above, this subsection prevails.
      first access to a letter exceeds its module budget (R6 of
      [ADR-028 Decision 16](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)).
     4. The runtime counter test, run in every project through the flext-tests
-     pytest plugin, fails unless stand-ins built = 0 and parts imported = the
-     owners actually used.
+     pytest plugin, fails unless stand-ins built = 0 and `import pkg` loads
+     no part.
 - **Counters.** Of the three acceptance counters of the 2026-12-04 amendment,
-  stand-ins built = 0 and parts imported = owners used are carried into blocker 4.
+  stand-ins built = 0 and parts imported are carried into blocker 4, the second as
+  that blocker states it.
   The third, parts decoded, is dead: decoding is pre-discovery, so the counter
   has nothing to measure and no budget replaces it.
 - **Status.** Decided; implementation pending under epic `flext-v4rtx` (slices S1
@@ -674,6 +705,9 @@ the native MRO. Where it differs from any text above, this subsection prevails.
   decision D1).
 
 ###### Import the real parts (operator decision 2026-12-10)
+
+In force whole since 2026-12-24 (operator); see
+[dynamic resolution on use](#dynamic-resolution-on-use-restored-2026-12-22).
 
 Operator decision of 2026-12-10, "Import the real parts". It completes and, where
 they differ, prevails over the member-level resolution described above (item 3 of
@@ -694,12 +728,80 @@ marked superseded).
   `settings` and `config` are package-map entries whose owner obtains the instance
   through `fetch_global()` on first access (singleton axiom above;
   [ADR-016 item 6](016-settings-config-singleton-contract.md#decision)).
-- **Heavy capabilities.** A heavy capability is a separate export and never sits
-  in an eager MRO.
-- **Owner defect.** A facade that cannot compose this way (an import cycle or a
-  heavy part) is an owner defect, repaired at the owner; it is never worked around
-  with member-level laziness.
-- **Accepted cost.** Touching a facade loads all of its parts.
+- **Heavy capabilities.** Outside `u`, a heavy capability is a separate export and
+  never sits in an eager MRO. In `u` its domain facade is composed by MRO
+  (operator, 2026-12-22; `u` rule in
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
+- **Owner defect.** A facade that cannot compose this way (an import cycle or,
+  outside `u`, a heavy part) is an owner defect, repaired at the owner; it is never
+  worked around with member-level laziness.
+- **Accepted cost.** Touching a facade loads all of its parts. *Amended
+  2026-12-22 (operator):* that cost is bounded by the module budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+  No part delegates to an adapter to escape it: the parts are composed by MRO and
+  imported by name (`from <pkg> import <Name>`). The private folder of a generated
+  domain facade is not one of these parts: the methods of the facade import its
+  classes, as stated in the `u` rule of
+  [facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)
+  (operator, 2026-12-24).
+
+###### Dynamic resolution on use restored (2026-12-22)
+
+*The heading keeps its name because other documents link to it. The form below is the
+one of 2026-12-24.*
+
+**Operator orders of 2026-12-24**, verbatim: "extermine isso e use apenas a forma sstrict
+dinamic import com cache que temos documentado, ele tem o melhor desempenho de todos";
+"FlextLazyNamespace <<< tem que exterminar por copmleto e todo sempre". Asked what leaves
+flext-core, the operator chose "Sai o motor inteiro" (the whole engine leaves). `FlextLazy`
+stays in `flext_core/lazy.py`, only for package exports, by the later order of the same
+day: the `_LAZY_IMPORTS` map with its cache remains, and opening a facade loads its parts
+again.
+
+The form in force is:
+
+- **Package map.** The only lazy form is the generated `_LAZY_IMPORTS` map of a package,
+  resolved on first use by PEP 562 `__getattr__`, then `importlib.import_module`, then
+  `getattr`, then one cache write in the package's globals. The next read is native.
+- **Facade.** A facade is a class whose bases are its real parts, imported by name from
+  the lazy package that publishes them and composed by the native MRO.
+  [Import the real parts](#import-the-real-parts-operator-decision-2026-12-10) is in
+  force whole. A domain facade does not inherit the classes of its private folder; the
+  [`u` rule](#structure-of-every-facade-letter-amended-2026-11-12)
+  states how it reaches them.
+- **Weight.** Opening a letter loads its parts, so the budget of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)
+  is met by the imports: in every FLEXT library of the chain, down to flext-core, every
+  module, internal ones included, imports through a lazy `__init__` (operator,
+  2026-12-24). Only the `__init__.py` files and the lazy modules of flext-core are
+  exempt. A letter that still loads too many modules of one
+  library has its facade divided. The budget is never
+  raised, and the measured count only goes down.
+- **Retired for good.** `FlextLazyNamespace`, `FlextLazyNamespaceMeta`,
+  `lazy_namespace`, `FlextLazyDecoder`, reading the code of the classes at run time, and
+  the generator that writes facades for them. No metaclass resolves members and no
+  runtime step changes the bases of a class.
+- **Forbidden, as before.** A stand-in in any form; a member or linearization table in
+  generated output; `import <package>` used as a namespace (`flext_infra.c.X`), which
+  the codemod rewrites to `from <package> import c`; a module-path import; a
+  pre-generated help page or any shortcut before the real CLI.
+- **Whole law.** The gain exists only when every import of the chain follows
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  one module outside it loads the chain again.
+- **Acceptance.** Measured in a new process, through the real path: `import <package>`
+  loads no part; stand-ins built equal 0; the modules loaded by each letter, by the CLI
+  and by a real verb stay within the budget. Until the operator turns enforcement on,
+  exceeding the budget is a warning.
+
+*History.* From 2026-12-22 to 2026-12-24 this subsection required a letter to find the
+owner of each name on first use, by reading the code of its parts. The engine reached the
+flext-core tip in [#922](https://github.com/flext-sh/flext-core/pull/922) and its
+generator the flext-infra tip in
+[#3452](https://github.com/flext-sh/flext-infra/pull/3452). No project facade used it.
+
+*Active.* The engine left the flext-core tip in
+[#951](https://github.com/flext-sh/flext-core/pull/951), and flext-infra has no generator
+for it. `LAZY_REMOVED_NAMES` lists its names, and no initializer may publish them.
 
 ##### Lazy adapter pattern for heavy settings libraries (amended 2026-12-10)
 
@@ -717,9 +819,10 @@ Removed ``m`` names with real consumers keep a marked one-week pass-through
 imports ``pydantic_settings`` at module level), touching ``m`` still loads the
 library through ``c``; that chain is a tracked follow-up.
 
-This follows ADR-018's "u — light boundary, private adapters" rule: a class that
-subclasses a library class is an adapter, a plain lazy export of its own, and no
-facade composes it.
+A settings class that subclasses a library class is a plain lazy export of its
+own, and `m` does not compose it. This pattern is for settings libraries only; in
+`u` the domain facade form applies (operator, 2026-12-22; see
+[facade letter structure](#structure-of-every-facade-letter-amended-2026-11-12)).
 
 Measured: ``import flext_core`` no longer loads ``pydantic_settings``
 (``pydantic_settings in sys.modules == False``); import time 163 ms → 152 ms.
@@ -752,7 +855,6 @@ Where it differs from any text in this ADR, this amendment prevails.
   `TYPE_CHECKING`, or a family initializer exports a surface. The fresh-import
   gate adds: `import pkg; pkg.c; pkg.t` loads no surface distribution.
 - **Status.** Decided; generator change and consumer rewiring pending.
--
 
 ##### Heavy library holders of `c` and `t` (amended 2026-12-12)
 
@@ -786,15 +888,23 @@ rule of the facade letter structure is completed as follows.
   of the holder rule no longer applies to a heavy library.
 - **Annotation aliases.** [ADR-028 Decision 2](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-2)
   still holds: annotations read `t.<Ns>.<Capability>.<Name>`. The typings holder
-  imports no library. Each PEP 695 alias value reads the runtime class through
+  imports no library. ~~Each PEP 695 alias value reads the runtime class through
   the package object. Python evaluates an alias value only when `__value__` is
   read, so composing `t` loads nothing, and a read resolves through the lazy
-  export to the library's own class.
-- **Operation-scoped libraries.** A library that only one operation reads (the
+  export to the library's own class.~~ **Superseded on 2026-12-22** by
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  reading through a package object is forbidden. The only form is
+  `from <pkg> import <Name>`, with the domain facade form of the `u` rule below;
+  the budget stays that of
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16).
+- ~~**Operation-scoped libraries.** A library that only one operation reads (the
   pytest runner's Testmon data in its config recorder) is resolved inside that
   operation with `importlib.import_module`. Its annotations import under
   `TYPE_CHECKING`, and the module that declares the operation imports no such
-  library.
+  library.~~ **Superseded on 2026-12-22** by
+  [ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10):
+  only package `__init__.py` files and the lazy import modules load a module
+  directly.
 - **Renames.** The existing library-named members violate Decision 15 and are
   renamed with `make mod`, under the deprecated-signature window of
   [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7)
@@ -809,9 +919,14 @@ rule of the facade letter structure is completed as follows.
 - **Cross-package holders (2026-12-14).** The generated root export
   `FlextInfraTestRunner` owns the runner SDK. The test tier binds its own
   decorators and constants there. Its type holder inherits
-  `t.Infra.TestRunner`. A type alias resolves through the package when
-  Python evaluates its value. The pytest plugin remains an installed entry
-  point outside the utilities MRO.
+  `t.Infra.TestRunner`. ~~A type alias resolves through the package when
+  Python evaluates its value.~~ The pytest plugin remains an installed entry
+  point outside the utilities MRO. *Amended 2026-12-22 (operator):* reading
+  through a package object is forbidden
+  ([ADR-028 Decision 10](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-10)),
+  and under
+  [ADR-028 R6](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-16)
+  no `src` module reads this holder: only the test tier loads it.
 - **Runtime evidence.** Fresh processes importing each of `c`, `t`, `p`,
   `m` and `u` in flext-infra and ai-hub loaded no pytest, LibCST, Rope
   or GitPython. Accessing `t.Infra.TestRunner.Config.__value__` returned
@@ -854,13 +969,41 @@ imports each of the five letters and loads none of them.
   field carries an own enum whose values a contract test binds to the installed
   library, a protocol the library object satisfies, or `Hashable` when the
   object is only an identity key.
-- **`u` — light boundary, private adapters.** The facade composes a boundary
-  class whose methods delegate at call time. The modules that import the
-  distribution are adapters in a private subpackage. A class that subclasses a
-  library class is an adapter: it is a plain lazy export of its own, and no
-  facade composes it. A boundary reaches an adapter through its
-  subpackage object at call time (`_xlsx.FlextCliUtilitiesXlsxRenderer`,
-  `_rope.FlextInfraRopeProject`), never through a name bound at import.
+- **`u`: domain facade and its private folder.** A domain facade module
+  (`_utilities/xlsx.py`) is a common class that `u` composes by native MRO. The classes
+  of its private folder (`_utilities/_xlsx/*.py`) are not its bases and are not imported
+  at its top. Each method that needs one imports it by name from the folder's lazy
+  package, inside the method: `from flext_cli._utilities._xlsx import <Name>`. Opening
+  `u` loads `_utilities/xlsx.py` and nothing under `_xlsx/`. A heavy third-party library
+  (openpyxl, git, rope) is imported only by the classes of the private folder. The same
+  form holds in every facade family: an import inside a method is allowed only in the
+  generated subfacades of the facade families, and stays prohibited everywhere else. The
+  operator confirmed the exception on 2026-12-25 with one condition: the import names the
+  lazy package, never the module
+  ([answer 1](../../prd/infra/import-law-codemod.md#operator-answers)). The module
+  budget of `u` does not change (operator, 2026-12-24). *Active since 2026-12-25*
+  ([flext-infra #3512](https://github.com/flext-sh/flext-infra/pull/3512)): the
+  generator writes one class of calls for each part, and refuses the domain when a
+  public name has no call form.
+- **What an author does with a refused domain.** Proven on one consumer, on 2026-12-25:
+  - Code of the facade that uses a part moves to a class in a part of `_<domain>/`. The
+    facade only inherits that class, and the generator replaces the base with calls.
+  - `name = staticmethod(function)` becomes a method with its signature and docstring.
+  - A method with a decorator of the project keeps it on an inner method, and the public
+    method calls it. The inner name is unique in `u`: the MRO joins every domain, so two
+    parts with the same inner name would call each other.
+  - An instance method without state becomes a class method.
+  - A private type in a signature moves to `t`.
+  - Another module reads the operations of the facade, not the facade as a module object.
+- **A public class in `u` is refused.** A call cannot answer for a class, so a domain that
+  publishes one is refused. [ADR-028](028-facade-boundary-orchestrators-declarative-enforcement.md),
+  Decision 4, gives `u` behavior only and sends a class to the family of its kind;
+  Decision 21, item 2, admits no other form. On 2026-12-25 two answers were put to the
+  operator: publish only operations and move the classes that hold state, or let the
+  generator publish classes. The law in force excludes the second, so no project waits.
+  Where a class with state and methods goes is derived in the
+  [least-code requirements](../../prd/infra/infra-least-code.md#open-decisions), item 11.
+  No agent changes the generator to admit classes; that change needs the operator.
 - **Imports go through the package.** A runtime import of a deferred export
   names its package, never its declaring module: the module path bypasses the
   lazy entry and loads the library.
@@ -879,6 +1022,9 @@ imports each of the five letters and loads none of them.
 - **Acceptance.** For each of `c`, `t`, `p`, `m` and `u`, a fresh process
   imports the letter and holds no import package of a declared distribution in
   `sys.modules`; a deferred member read afterwards is the library's own object.
+  *Amended 2026-12-22 (operator):* `u` is accepted by its R6 budget instead, and a
+  library loaded by a composed domain facade counts in that budget; `import u`
+  still loads no Pydantic.
 
 **Error-handling amendment, 2026-10-29.** Generation handles operational and
 domain failures through the existing typed models/results and publisher at the
@@ -990,8 +1136,21 @@ existing flext-infra projection owner. Its input is the complete authenticated
 AST source inventory of the elected repository/workspace, including `src`,
 `tests`, `examples`, `scripts` and every other discovered Python module. These
 examples are not a closed tier list. Projection follows declared source identities,
-inheritance, nested facade ownership and specialization;
-neither filename spelling nor an existing consumer reference limits coverage.
+inheritance, nested facade ownership and specialization; filename spelling never
+limits coverage.
+
+**Amended on 2026-12-25 by the operator:** a protocol is projected only when something
+reads it. Until then this record said that a missing consumer reference does not limit
+coverage, and the universal law admits nothing without a consumer. A reference in the
+source to a protocol that does not exist yet is a consumer, so new code still gets its
+protocol from one `make gen`. "No consumer" is an accounted disposition, not an omission.
+A public protocol may be read only by another repository, and
+[ADR-024](024-di-config-contract-derived-defaults-minimal-overrides.md) forbids a list of
+consumers here. Until slice 3 of the
+[PRD](../../prd/infra/infra-least-code.md#delivery-order) counts those readers and says how
+the generator learns of them, the projection keeps its present coverage and no published
+protocol leaves.
+
 Every discovered model and service receives an accounted classification and
 projection disposition. Unresolved identities fail with their original cause;
 they are not omitted or normalized into an empty successful projection.
@@ -1085,7 +1244,9 @@ invocation; `make check` compares its drift
 without mutation. Authored annotation and layout cutover, structural consumer
 rewiring and obsolete-owner retirement belong to `make mod`, under
 [ADR-010's operation ownership](010-unified-project-standardization-via-codegen.md#3b-semantic-discovery-and-automated-rewiring).
-Generation does not execute an authored codemod or invoke `make mod`. The existing
+The projection phase executes no codemod and invokes no `make mod`; the
+`make gen` verb runs the `import-normalization` codemod before it (amended
+2026-12-22, [ADR-037](037-single-check-gate.md#decision)). The existing
 modification candidate includes dependent protocols, facades and lazy exports
 through their existing projection owner as coherent migration effects; it neither
 invokes `make gen` nor implements another generator.
@@ -1122,7 +1283,7 @@ reuse native caches and changed resources refresh incrementally under the
 transaction contract below.
 
 Complete this entire pattern before extending the same native mechanism to other
-expensive ast-grep patterns. Profile the real path with cProfile, tune
+expensive patterns. Profile the real path with cProfile, tune
 the measured owner through CA/DI and existing native capabilities, and preserve
 all detection and runtime behavior. The first pilots are distant from core and
 follow the existing S5 order: `flext-dbt-ldif`, then `flext-tap-ldif`, then
@@ -1169,7 +1330,8 @@ runtime proof, applicable native gates and integration closure before beginning
 another pattern. A passing pilot never authorizes switching patterns while that
 rollout or any affected consumer remains incomplete.
 The existing five-second transaction and general sixty-second Make budgets remain;
-the 2026-11-01 correction requires generation itself below twenty seconds.
+the 2026-11-01 correction requires the declaration-projection phase below twenty
+seconds; the codemod that `make gen` runs before it is not part of that budget.
 Stage budgets and counters remain configuration-owned. Source authentication and
 frozen analyzer rules remain unchanged. Recovery follows the
 2026-10-29 fix-forward supersession below; own-effects rollback is no longer authorized.

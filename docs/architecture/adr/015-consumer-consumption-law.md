@@ -24,9 +24,11 @@
 
 <!-- TOC END -->
 
-## Status
+- **Status:** CURRENT IMPLEMENTATION (accepted 2026-09-11)
+- **Date:** 2026-09-11
+- **Relates to:** ADR-018, ADR-028, ADR-029
 
-CURRENT IMPLEMENTATION (accepted 2026-09-11)
+## Status
 
 > **Nota (27/11/2026):** os verbos `make gen`, `make fix` e `make fmt` citados
 > nesta ADR foram retirados pela [ADR-037](037-single-check-gate.md). Geração,
@@ -209,7 +211,9 @@ deleted when the week ends.
 
 - `docs/standards/consumption-law.md` (canonical R1-R6 text)
 - `flext_core._utilities.family_surface` (R1 derivation SSOT)
-- `flext-infra/src/flext_infra/config/rules/ast-grep/rules/namespace-law.yml` (R1 path checks)
+- `flext_infra._utilities._import_law._policy.namespace` (R1 path checks;
+  superseded ast-grep catalog:
+  [flext-sh/flext-infra#890](https://github.com/flext-sh/flext-infra/pull/890))
 - `flext_infra.gates.duplication` (R2 enforcement)
 - `flext-infra/src/flext_infra/config/codegen.yaml` (R4/R5 config SSOT)
 - `docs/GOVERNANCE.md` (R6 router)

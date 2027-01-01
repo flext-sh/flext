@@ -8,6 +8,11 @@
 > **Amended by ADR-018** (generator declarations): its filename-to-letter tables, closed
 > folder lists and advisory-gate lists are superseded; see
 > [ADR-018](018-generator-declarations.md).
+>
+> **Note (2026-12-23):** flext-infra removed the ast-grep engine on 2026-12-20. Where this
+> record assigns ast-grep a role, its rewrite role moved to Rope and the text rules; the
+> detection still missing is listed in
+> [ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement).
 
 <!-- TOC START -->
 
@@ -43,7 +48,7 @@
 - **Current execution:** `flext-9t6gn`; the dated
   [restart handoff](../../ways-of-working/make-consolidation-handoff.md)
   distinguishes source changes from runtime and integration acceptance.
-- **Complements:** ADR-003 (topology/profiles), ADR-004 (Make/codegen SSOT ownership),
+- **Relates to:** ADR-003 (topology/profiles), ADR-004 (Make/codegen SSOT ownership),
   ADR-005 (config/settings/constants/templates/schemas SSOT and facade layering),
   ADR-007 (operational kernel/CLI/transactional conform), ADR-008 (neutral consumer
   boundaries), ADR-009 (ecosystem coordination).
@@ -317,12 +322,17 @@ classes, files, confidence labels, or rewrite targets is a second owner and is
 prohibited. Unknown or ambiguous ownership fails at the classifier; it never falls back
 to a guessed namespace or an inert/manual-review entry.
 
-`make mod` owns this cutover. It inventories every governed repository, applies safe
-ast-grep rewrites, performs semantic consumer rewiring, removes the superseded owner,
+`make mod` owns this cutover. It inventories every governed repository, applies the
+declared safe rewrites, performs semantic consumer rewiring, removes the superseded owner,
 and then validates Ruff, Pyrefly, and local LSP diagnostics before accepting the fixed
 point. Detection-only findings keep the invocation red but do not prevent independent
 actionable rewrites from being applied first. Every phase emits causal progress in less
 than 60 seconds; quiet, truncated, capped, or warning-suppressing evidence is invalid.
+
+The declared safe rewrites are the Rope contracts and the text rules of flext-infra. This
+record first named ast-grep for them; flext-infra removed that engine on 2026-12-20.
+[ADR-028, Enforcement](028-facade-boundary-orchestrators-declarative-enforcement.md#enforcement)
+lists the detection that is still missing.
 
 **Shared semantic publication.** Generation and structural modification reuse the same
 typed project information, Rope engine, source authority and transaction publisher.
@@ -335,12 +345,18 @@ selected managed output. Handwritten changes are adoption inputs with explicit o
 not permission to overwrite authored regions because a render differs. Every consumed
 source identity and destination preimage is authenticated before publication.
 
-Git repositories and local Git operations are owned by `flext-infra`; GitHub and the CRG
-runtime are owned by ai-hub. FLEXT may consume public ai-hub commands, hooks, MCP
-routes, or `ai-hub-*` daemons as optional discovery enrichment. It never imports ai-hub
-or CRG as a library. Absence of that optional host runtime does not fail the
-deterministic local cutover; if an available integration is selected, its first error
-propagates without normalization.
+Git repositories and local Git operations are owned by `flext-infra`. **Amended on
+2026-12-25 by the operator:** the Git operations that a program calls at run time move to
+`flext-cli`, because no program imports `flext-infra` at run time; receipts and attestation
+stay in `flext-infra`
+([PRD, decision 4](../../prd/infra/infra-least-code.md#open-decisions)). Until that move
+lands, the present code stays the only owner.
+
+GitHub and the CRG runtime are owned by ai-hub. FLEXT may consume public ai-hub commands,
+hooks, MCP routes, or `ai-hub-*` daemons as optional discovery enrichment. It never
+imports ai-hub or CRG as a library. Absence of that optional host runtime does not
+fail the deterministic local cutover; if an available integration is selected, its first
+error propagates without normalization.
 
 ### 4. Three ordered phases (same strategy as ADR-007/008/009)
 
