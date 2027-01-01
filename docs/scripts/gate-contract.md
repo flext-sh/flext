@@ -192,8 +192,11 @@ Do not write validation artifacts to `.sisyphus/`.
   `fix_script`, `fix_instruction`, `fix_description`.
 - Nested `fix:` metadata in `rules.yml` is invalid.
 - If `fix_auto: true`, the fix mechanism must be executable and target files must exist.
-- Prefer `type: ast-grep` rules; use `type: custom` only when AST matching is not
-  applicable.
+- The skill validator accepts `type: custom` rules with a non-empty `script`
+  pointing to an existing file. Other rule types fail validation.
+- Keep structural rewrites in the native Rope codemod cycle and textual rules
+  in the owning `contracts.yaml` catalog, as defined by
+  [ADR-028 Decision 18](../architecture/adr/028-facade-boundary-orchestrators-declarative-enforcement.md#decision-18).
 
 ### Report JSON Structure
 

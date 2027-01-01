@@ -203,7 +203,10 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   the project's `custom.mk` (included by the Makefile; its setup pre/post hooks
   run inside setup). Other
   files are omitted because setup never reads them. Every other commit runs
-  `make check` and `make tests` against the environment already installed.
+  `make check` and `make tests` against the environment already installed, except that
+  a commit changing only `docs_only_globs` paths skips the tests row
+  ([ADR-032](032-host-wide-heavy-gate-admission.md), item 13, operator decision of
+  2026-12-12).
   `make upg` writes gitlinks and locks together; the target contract is that the
   sibling identity gate (decision 6, implementation pending) refuses a gitlink
   bump without its lock change.

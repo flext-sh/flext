@@ -292,7 +292,8 @@ data, never machinery. New inviolable rules (bind every `flext-(tap|target|dbt)-
 
    records stay in Singer-native `JsonMapping` (the wire shape).
 
-5. **Layering law:** `services/*` import only `c,t,p,m,u` + `s` from `base.py`; helpers
+5. **Layering law:** `services/*` follow the import and content boundary of
+   [ADR-028 Decision 3](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-3); helpers
 
    live in `_utilities/*`; `utilities.py` is an MRO of `_utilities/*` mixins + composed
 
@@ -310,8 +311,8 @@ data, never machinery. New inviolable rules (bind every `flext-(tap|target|dbt)-
    2026-10-24): `<pkg>.api:main`, declared as `main = cli.entry(<facade>)`; the
    meltano base drives `singer_sdk` through `Tap.invoke`/`Target.invoke`, discovery
    and sync, never through Click `main()`. `<pkg>.cli:main` and `Service().cli_main`
-   stay as deprecated pass-throughs for at most one week, every use fixed
-   immediately (ADR-028 Decision 7 item 1).
+   leave in the same delivery as their consumers migrate to `<pkg>.api:main`
+   (ADR-028 Decision 7 item 1).
 
 **Pilot result (flext-tap-ldap):** src 3276 → 914 LOC (−72%); deleted
 
