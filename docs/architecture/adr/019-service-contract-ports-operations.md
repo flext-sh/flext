@@ -129,6 +129,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    the supplied instance. Current annotation support also resolves aliases, generic
    origins and concrete classes; it does not recursively validate generic arguments.
    This runtime support does not replace Protocol-based dependency declarations.
+
 2. **Composition root — pure DI, definitive.** `api.py` is the only place that
    constructs adapters and port-bearing services, by constructor injection.
    Services never call `fetch_global()`, port-free ones included (amended
@@ -138,14 +139,16 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    container and no `FlextService.compose(container)` (operator ruling 2026-09-26; the
    conditional slice S2b is removed). The container stays a truthful registry of named
    infrastructure (S2), never a port resolver.
+
 3. **Truthful runtime.** The settings hook is read through `p.RuntimeBootstrapProvider`
    (no new base method, so no fleet-wide `@override` sweep); runtime seeds are
    `t.Port[p.X | None]`; validated construction replaces `model_copy(update=)`;
    `unwrap()` re-raises the carried exception itself and preserves available
    `error`, `error_code` and `error_data` in a JSON exception note. Without a carried
    exception, it raises `RuntimeError`. This behavior is verified in
-   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/_result/behavior.py#L61-L73).
+   [Core 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_result/behavior.py#L61-L73).
    The container rejects duplicate, empty and reserved registrations.
+
 4. **Operations are the API.** An operation is a public `def` decorated with
    `h.handler(...)` or `h.query(...)`; a method without that declaration is not an
    operation and is never exposed, in every project (operator decision 2026-12-05).
@@ -169,6 +172,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    its request protocols, tracked by `flext-vjj1s.8`. It preserves the runtime
    operation metadata, schema binding and authored DI ports described here;
    projection is not a substitute for their real runtime acceptance.
+
 5. **One transport contract (amended 2026-10-24).** Operations are the only public
    surface a transport serves. Adapters derive everything from
    `u.service_operations` and never take a hand-kept route, command or option list:
@@ -186,14 +190,15 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
       adapter, and failures leave with their original cause, mapped to an exit status or
       HTTP status by one table per transport over `c.ErrorCode`.
 
-   **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
-   `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
-   subcommand from the same service handler the API uses. Callers supply request data and
-   receive the operation's result. Only the composition root for that operation
-   binds concrete adapters to typed ports through `flext-core`. Keep service
-   construction and adapter selection private. Move all consumers, preserve
-   behavior and delete the replaced path in the same phase. Do not introduce
-   fallbacks, placeholders, compatibility wrappers or a deprecation window.
+    **Atomic CLI/API migration** (`operator-order-2026-12-16-flext-cli-api-atomic`,
+    `flext-itpd1.11.8.11`). In every FLEXT project, derive each `flext-cli`
+    subcommand from the same service handler the API uses. Callers supply request data and
+    receive the operation's result. Only the composition root for that operation
+    binds concrete adapters to typed ports through `flext-core`. Keep service
+    construction and adapter selection private. Move all consumers, preserve
+    behavior and delete the replaced path in the same phase. Do not introduce
+    fallbacks, placeholders, compatibility wrappers or a deprecation window.
+
 6. **No fake facades (operator decision D1 = A).** An unused `api.py`, `cli.py`,
    `base.py` or console script is not created merely to satisfy layout. NS-LAYOUT
    derives when a project must provide `api.py`
@@ -204,8 +209,10 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    services by name. This target does not certify current runtime compliance.
    Superseded for command transports by the 2026-11-19 amendment above: a route
    binds to its declared owning service.
+
 7. **Consumers first.** A base contract contracts only after every consumer declared
    what it uses; every base slice revalidates its consumers before merge.
+
 8. **Execution law for every slice.** Module size follows the owning project's typed
    `loc_cap.max_lines` declaration; this ADR does not freeze a separate numeric cap.
    Refactors remove confirmed duplication while preserving behavior.
@@ -215,6 +222,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    A red has no "foreign" category: every red in a slice's blast radius is fixed at its
    owner (in its own small PR when it lives in another repository) before the slice
    lands; it is never narrowed, skipped or suppressed.
+
 9. **Services are Pydantic consumers by MRO.** Each project's `base.py` specializes
    `s`; domain services inherit it and their model-owned port options. Requests,
    outputs, state and port fields belong to `m`, capabilities to `p`, aliases to
@@ -223,6 +231,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
    the API root with every dependency supplied (services never call `fetch_global()`,
    ADR-016 item 6), not through `with_settings()` that reconstructs a class without
    its required ports.
+
 10. **One registry and dispatch owner.** `FlextRegistry` consumes an explicitly
     supplied runtime. `FlextDispatcher` owns atomic handler registration and
     immutable execution snapshots. Discovery receives an explicit module and
@@ -232,11 +241,13 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     without promising rollback of effects already executed. Plugin payloads retain
     identity; removal deletes real storage before ownership bookkeeping. Separate
     API instances share a registry only when composition explicitly injects it.
+
 11. **No unsupported-policy success.** Handler metadata may order discovery by
     priority, never authorize command replacement. Timeout and middleware are
     rejected when the selected executor cannot implement them; defaults must not
     silently request an unsupported policy. This is not permission to build another
     executor in a consumer.
+
 12. **Results compose; they are not reimplemented.** Return an existing Result
     directly when its contract already fits. Use `map` for pure value changes,
     `flat_map` for Result-producing operations and `from_failure` when changing
@@ -244,6 +255,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
     control flow when a combinator's exception behavior differs from the boundary.
     Do not stringify failures or turn them into defaults. Parse once at ingress and
     serialize once at transport egress; owned models remain models between services.
+
 13. **Transport surface (2026-10-24).** `m.ServiceSurface` describes a facade as
     operations plus sub-service groups, which are model fields with `exclude=True`, so
     there is no registry or list of groups. `u.provide_service` builds the facade at
@@ -311,7 +323,7 @@ and an automatic CLI for every member (plan V7), with fakes removed and real wir
 - Closure: this ADR moves to ACCEPTED with the merged SHAs and receipts of S1–S10.
 
 **Implementation census, 2026-12-13.** The inspected
-[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/52bf77d0fc34597678e82edf2c243c9706f7ec09/src/flext_core/api.py)
+[Core API at 52bf77d0](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/api.py)
 still constructs the shared `core` facade through `FlextCore.fetch_global()` at
 import. Its presence is an implementation gap against the explicit-composition
 target, not an exception for new services. Container test results alone do not

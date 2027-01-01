@@ -7,8 +7,8 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
-  - [Positive](#positive)
-  - [Negative](#negative)
+    - [Positive](#positive)
+    - [Negative](#negative)
 - [Related Documents](#related-documents)
 - [0.13 unified planning reconciliation (documentation only)](#013-unified-planning-reconciliation-documentation-only)
 
@@ -81,7 +81,7 @@ every failed Result. Defaults and recovery combinators require the same declared
 domain policy and cannot erase evidence.
 
 **Provider and qualification.** Core publishes these methods in its existing
-[logging owner](https://github.com/flext-sh/flext-core/blob/6bf8d156a1f86258aa7042e86e44b22bca9fbbfb/src/flext_core/_utilities/logging.py),
+[logging owner](https://github.com/flext-sh/flext-core/blob/0.12.0-dev/src/flext_core/_utilities/logging.py),
 composed into the public `u` facade. Verify the installed provider's actual
 signature before a consumer calls it. Missing capability is fixed upstream, never
 through a consumer wrapper, fallback logger or manually authored facade projection.

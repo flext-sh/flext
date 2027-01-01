@@ -13,9 +13,9 @@
 - [6. Coordination protocol](#6-coordination-protocol)
 - [7. Anti-patterns that burned us](#7-anti-patterns-that-burned-us)
 - [8. Three-boundary validation contract](#8-three-boundary-validation-contract)
-  - [8.1 Final worker lane](#81-final-worker-lane)
-  - [8.2 Updated worker lane before merge](#82-updated-worker-lane-before-merge)
-  - [8.3 Original target after integration](#83-original-target-after-integration)
+    - [8.1 Final worker lane](#81-final-worker-lane)
+    - [8.2 Updated worker lane before merge](#82-updated-worker-lane-before-merge)
+    - [8.3 Original target after integration](#83-original-target-after-integration)
 
 <!-- TOC END -->
 
