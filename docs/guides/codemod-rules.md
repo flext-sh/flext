@@ -306,14 +306,28 @@ which already classify a member and its owner. The restored repair keeps this co
   renamed to `Name` through the native Rename before the move. A collision at
   the source or the destination, or a quoted forward reference to the name,
   stops the relocation with the first failure.
-- **Behavior.** A module-level function moves whole. A static or class method
-  is transferred into the destination owner class by the native class transfer
-  and rejected whole when a reference is unproven (the rejection is logged and
-  the finding stays). Instance methods, properties and dunders need a receiver
-  rewrite that no derivation supplies and stay findings.
+- **Behavior.** A module-level function moves whole to the utilities family of
+  its tier (`FlextInfraUtilitiesRopeClassMove.family_declaration_target_file`
+  with `family="u"`), including tests, examples and scripts. A static or class
+  method is transferred into the destination owner class by the native class
+  transfer and rejected whole when a reference is unproven (the rejection is
+  logged and the finding stays). Instance methods, properties and dunders need
+  a receiver rewrite that no derivation supplies and stay findings.
 - **Nesting yields.** Class nesting leaves a typing declaration outside the
   typings family, and a function in a constants, typings or models module,
   at module level so this relocation finds it.
+- **Utilities only.** A loose helper outside the utilities family is a
+  violation in every tracked Python tier: `src`, `scripts`, `tests`,
+  `examples`, `conftest.py`, executable fixtures, docstrings and Python
+  Markdown blocks. The closed native exceptions are executable `main()`, the
+  PEP 562 `__getattr__`/`__dir__` singletons, the `flext_core.lazy` bootstrap,
+  pytest hooks and fixtures in ``conftest.py``, Protocol stubs, Pydantic
+  validators/computed fields and generated code. Select the phase alone with
+  `make mod RULES=semantic:declaration-relocation`; in a workspace the
+  declaration search follows the complete MRO of every governed project, in
+  both directions, through the same Rope workspace. Validation is `make lints`
+  on the complete workspace and `make tests` on the adjusted project (all
+  projects when run at the `flext` workspace root).
 
 ### One construction owner: the model, never the protocol
 
