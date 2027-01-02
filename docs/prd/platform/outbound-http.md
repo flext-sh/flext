@@ -118,7 +118,9 @@ State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13
 `flext-auth` implements R-03
 ([flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)). R-12 is delivered in
 `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic`. The OIC library
-implements the collection behavior of R-15. The tap now uses that library.
+implements R-15 in part, and the tap uses that library. One case is open: a page
+without `hasMore` that is shorter than `limit` ends the read as complete, although the
+server may have capped it.
 The real identity request remains unverified. See the
 [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps).
 
@@ -255,7 +257,8 @@ workspace.
 No requirement waits for a decision. The questions still open about the delivery are in
 the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#operator-decisions).
 
-R-15 and AC-9 were approved on 2027-01-02. The code of slice 4 already behaves so.
+R-15 and AC-9 were approved on 2027-01-02. The approval does not close the
+implementation: see the state under [Requirements](#requirements).
 
 R-14 was withdrawn on 2026-12-25. Redirects enter with the first consumer that needs
 them, by item 9 of ADR-040, and the credential rule of R-02 then applies at every hop.
