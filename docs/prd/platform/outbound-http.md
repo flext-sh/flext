@@ -127,15 +127,15 @@ Each library adds one subject and inherits the rest. The mechanism of each kind 
 is in the [hierarchical reuse](hierarchical-reuse.md#which-mechanism-carries-what)
 requirements.
 
-| Library          | Publishes                                                                       | Reuses                              | Never contains                      |
-| ---------------- | ------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------- |
-| `flext-core`     | results, settings, `t.Port`, service base                                       | nothing                             | an HTTP name                        |
-| `flext-cli`      | JSON, files, processes                                                          | core                                | a client                            |
-| `flext-api`      | `p.Api.Requester`, `p.Api.CallCredentials`, `FlextApi`, `u.Api.decode_response` | settings of core, JSON of cli       | a token flow, a server              |
-| `flext-auth`     | `FlextAuthClientCredentials`, which satisfies `p.Api.CallCredentials`           | the client of `flext-api`           | its own HTTP client                 |
-| `flext-oracle-*` | endpoints, models and pagination of one product                                 | client and credential               | a header, a status check, a token   |
-| Taps and targets | streams and record mapping                                                      | the service of the product, by port | a client, a credential, a paginator |
-| Applications     | their domain                                                                    | the highest library that they use   | an import of an HTTP library        |
+| Library          | Publishes                                                                                               | Reuses                              | Never contains                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------- |
+| `flext-core`     | results, settings, `t.Port`, service base                                                               | nothing                             | an HTTP name                        |
+| `flext-cli`      | JSON, files, processes                                                                                  | core                                | a client                            |
+| `flext-api`      | `p.Api.Requester`, `p.Api.AsyncRequester`, `p.Api.CallCredentials`, `FlextApi`, `u.Api.decode_response` | settings of core, JSON of cli       | a token flow, a server              |
+| `flext-auth`     | `FlextAuthClientCredentials`, which satisfies `p.Api.CallCredentials`                                   | the client of `flext-api`           | its own HTTP client                 |
+| `flext-oracle-*` | endpoints, models and pagination of one product                                                         | client and credential               | a header, a status check, a token   |
+| Taps and targets | streams and record mapping                                                                              | the service of the product, by port | a client, a credential, a paginator |
+| Applications     | their domain                                                                                            | the highest library that they use   | an import of an HTTP library        |
 
 The letters rise by MRO, so an application reads `m.Api.HttpRequest` from its own `m`.
 The client and the credential hold state, so they rise by port and not by inheritance.

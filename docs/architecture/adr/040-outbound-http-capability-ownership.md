@@ -55,9 +55,10 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
 
 1. **One owner per direction.** `flext-api` owns outbound HTTP; `flext-web` owns inbound
    HTTP. `flext-api` is a client library, not a gateway.
-2. **Two ports, both structural.** `p.Api.Requester` executes one prepared request.
-   `p.Api.CallCredentials` returns the headers that authenticate one call. A service
-   declares the port it needs as `t.Port[...]` and selects its implementation
+2. **Two ports, both structural.** `p.Api.Requester` executes one prepared request, and
+   `p.Api.AsyncRequester` is its asynchronous form. `p.Api.CallCredentials` returns the
+   headers that authenticate one call. A service declares the port it needs as
+   `t.Port[...]` and selects its implementation
    ([ADR-019 Decision 2](019-service-contract-ports-operations.md#decision)).
 3. **Credentials stay on their origin.** The client adds injected credentials only to the
    scheme, host and port of `settings.Api.base_url`. An explicit request header wins. A
