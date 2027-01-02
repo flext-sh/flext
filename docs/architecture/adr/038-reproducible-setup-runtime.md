@@ -21,7 +21,7 @@
 
 <!-- TOC END -->
 
-- **Status:** Accepted (operator, 2026-11-26), amended 2026-12-10; implementation
+- **Status:** Accepted (operator, 2026-11-26), amended 2027-01-02; implementation
   pending
 - **Date:** 2026-11-26
 - **Relates to:** ADR-003, ADR-024, ADR-030, ADR-037
@@ -37,6 +37,8 @@ Amended 2026-11-26 (decision 9): projections are independent of the checkout.
 Amended 2026-12-05 (decision 7): the hook's setup row is conditional (order 13).
 Amended 2026-12-10 (decision 7): one receipt per tree, recorded by `ai-hub wip save`
 (order 14).
+Amended 2027-01-02 (decision 7, operator answer "Autorizo"): a documentation-only
+commit runs only `make docs`.
 
 ## Operator orders (2026-11-26, translated from Portuguese)
 
@@ -204,9 +206,10 @@ HEAD. Member CI checks out the member alone and installs the member's own lock.
   run inside setup). Other
   files are omitted because setup never reads them. Every other commit runs
   `make check` and `make tests` against the environment already installed, except that
-  a commit changing only `docs_only_globs` paths skips the tests row
-  ([ADR-032](032-host-wide-heavy-gate-admission.md), item 13, operator decision of
-  2026-12-12).
+  a commit changing only `docs_only_globs` paths runs `make docs` in their place
+  and records the `docs` receipt for that tree
+  ([ADR-032](032-host-wide-heavy-gate-admission.md), item 13, operator decisions of
+  2026-12-12 and 2027-01-02). A commit with documentation and code runs all three.
   `make upg` writes gitlinks and locks together; the target contract is that the
   sibling identity gate (decision 6, implementation pending) refuses a gitlink
   bump without its lock change.

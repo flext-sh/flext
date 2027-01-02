@@ -1,6 +1,6 @@
 # ADR-037: `make check` Is the Single Gate
 
-<!-- Revision 2026-12-25.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
+<!-- Revision 2027-01-02.1; Marlon Costa <marlon.costa@datacosmos.com.br>; Datacosmos. -->
 
 <!-- TOC START -->
 
@@ -12,7 +12,7 @@
 
 <!-- TOC END -->
 
-- **Status:** Accepted (operator, 2026-11-25), amended 2026-12-25
+- **Status:** Accepted (operator, 2026-11-25), amended 2027-01-02
 - **Date:** 2026-11-25
 
 ## Status
@@ -39,6 +39,12 @@ single gate. Implementation is tracked by `flext-sfy14`.
 Amended 2026-12-25 (operator, answer "Sim"): the host load queue applies to every
 heavy verb, as ADR-032 decides (item 5).
 
+Amended 2027-01-02 (operator, answer "Autorizo"): `make docs` is a public verb
+(item 1) and the only gate of a documentation-only commit, as
+[ADR-032 Decision 13](032-host-wide-heavy-gate-admission.md#which-runs-queue)
+decides. `make check` stays the single gate of every other commit.
+Implementation is tracked by `flext-v4rtx.10`.
+
 ## Context
 
 The common Make surface exposed `gen`, `fix`, `fmt` and `lock` beside `check`.
@@ -53,10 +59,12 @@ and CI could not tell a forgotten local step from a real defect.
 > gates.
 
 1. The common verbs are `setup`, `upg`, `mod`, `check`, `check-full`, `lints`,
-   `tests`, `tests-full`, `gen`, `help`, `build` and `clean`. `fix`, `fmt` and `lock`
-   are not public. `make gen` runs the lazy import codemod, which is the existing
-   `import-normalization` law on Rope, and then every generation (operator,
-   2026-12-22); it verifies nothing and replaces no gate.
+   `docs`, `tests`, `tests-full`, `gen`, `help`, `build` and `clean`. `fix`, `fmt`
+   and `lock` are not public. `make gen` runs the lazy import codemod, which is the
+   existing `import-normalization` law on Rope, and then every generation (operator,
+   2026-12-22); it verifies nothing and replaces no gate. `make docs` is read-only:
+   it compares every generated documentation page with its render, then runs the
+   Markdown gates declared in `make.docs_gates` (operator, 2027-01-02).
 2. Outside CI, `make check` (default `CHECK_PHASE=primary`) first converges
    gen (this same verb) → fix → fmt to a fixed point:
    passes repeat until the working tree stops
@@ -122,7 +130,10 @@ on that commit. A dispatch cannot supply the title or authorize a new head.
    as publication, without effects), and compares it with the tree. The
    committed lock freshness check (ADR-030) stays in the same read-only
    prerequisite. Any difference fails loudly and names the drifting paths.
-   There is no separate tool and no per-project value.
+   There is no separate tool and no per-project value. *Amended 2027-01-02
+   (operator):* in the commit hook, a documentation-only commit runs `make docs`
+   in place of `make check`. It compares only the generated documentation pages,
+   because the commit changes no lock and no other projection.
 2. Convergence (generation, repairs and formatting) stays local in `make check`
    (items 2-3); CI and the commit hook still converge nothing. A failed
    freshness check is remedied by `make gen` (or `make upg` for locks) and
