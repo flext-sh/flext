@@ -108,9 +108,16 @@ Among them, [rope#1000](https://github.com/python-rope/rope/pull/1000) preserves
 lazy imports and [rope#1068](https://github.com/python-rope/rope/pull/1068) fixes line
 splitting on form feeds and Unicode line separators.
 
-**Pull requests.** The nine that the previous reading listed as open are merged. Read the
-current ones with `ai-hub wip pr-list` in each repository. Lanes and branches still wait
-for [step 0](#step-0-finish-what-is-open).
+**Stabilization checkpoint (2027-01-02 UTC, `flext-tgeup`).** Finish active work
+through integration and runtime verification before starting a new feature.
+[FLEXT #1104](https://github.com/flext-sh/flext/pull/1104) was closed after independent
+confirmation that its published head has the same tree and ordered parents as the
+merge commit of [FLEXT #993](https://github.com/flext-sh/flext/pull/993). Its branch and
+staged work remain preserved for [step 0](#step-0-finish-what-is-open). The only open pull
+request found across the 31 members at this checkpoint was
+[Infra #3733](https://github.com/flext-sh/flext-infra/pull/3733). Refresh the inventory
+before acting. Each owner records the integrated SHA, passing gate and review, runtime
+verification where applicable, and branch disposition on its work record.
 
 **Decision 11 no longer waits for the operator.** The law in force refuses a public class
 in a utility domain, and [least code](../prd/infra/infra-least-code.md#open-decisions),
