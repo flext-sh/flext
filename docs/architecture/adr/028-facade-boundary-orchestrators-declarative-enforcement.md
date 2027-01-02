@@ -471,12 +471,19 @@ is computed from facts the sources already declare:
   letters come from the elected upstream.
 - The elected upstream is a direct parent of the package's own facade for that
   letter, never a more distant ancestor: a package whose `m` extends
-  `FlextInfraModels` imports `m` from `flext_infra`, not from `flext_core`. With
-  several direct parents, the project's declared primary upstream wins; without a
-  declaration, the parent with the longest chain of FLEXT libraries wins. The
-  other parents complement it: a member that only one of them exposes comes from
-  that parent. A tie without a declaration is refused, never guessed (operator,
-  2027-01-02).
+  `FlextInfraModels` imports `m` from `flext_infra`, not from `flext_core`.
+  Only parents that expose every member the module reads compete. Among them:
+  1. the primary upstream wins. The project declares it once, for all letters,
+     in `Infra.tooling.import-law.primary-upstream` of `config/tooling.yaml`;
+  2. otherwise the longest chain wins. The chain is measured per letter: the
+     number of distinct FLEXT packages that publish that letter's facade in the
+     parent's MRO, the parent included (`flext_infra.m` composes `flext_cli`
+     and `flext_core`, so its chain is 3);
+  3. a tie is refused, never guessed, and the refusal names the key to declare.
+
+  A member that only one parent exposes comes from that parent, even when
+  another is primary (operator, 2027-01-02). Until every project is converted,
+  the rule only warns and a tie keeps the current import.
 - Placement is calculated. An executed read needs a runtime binding: a class
   base, a decorator, a class keyword, a default value, a `type` statement value,
   or a construction that evaluates its annotations at runtime, such as a Pydantic
