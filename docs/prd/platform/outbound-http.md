@@ -258,12 +258,13 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 
 ## Approval
 
-| Stakeholder    | Decision               | Date       |
-| -------------- | ---------------------- | ---------- |
-| FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
-| FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
-| FLEXT operator | Pending: R-15 and AC-9 | [TODO]     |
-| FLEXT operator | Approved: HTTP law     | 2027-01-02 |
+| Stakeholder    | Decision                                                            | Date       |
+| -------------- | ------------------------------------------------------------------- | ---------- |
+| FLEXT operator | Approved: R-01 to R-13                                              | 2026-12-24 |
+| FLEXT operator | Withdrawn: R-14                                                     | 2026-12-25 |
+| FLEXT operator | Pending: R-15 and AC-9                                              | [TODO]     |
+| FLEXT operator | Approved: HTTP law                                                  | 2027-01-02 |
+| FLEXT operator | Approved: asynchronous port and bootstrap exception in the HTTP law | 2027-01-02 |
 
 ## History
 
@@ -277,3 +278,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |
 | 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order               | operator order to finish          |
 | 2027-01-02 | The goal on HTTP libraries is now law, ADR-040 item 13                         | goals, approval     | operator decision                 |
+| 2027-01-02 | Item 13 names the asynchronous port and the bootstrap exception                | approval            | operator decision                 |

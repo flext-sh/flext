@@ -87,10 +87,12 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     says.
     A second implementation above the owner is a defect, not a specialization.
 13. **Outbound HTTP law.** Every outbound HTTP call goes through `flext-api`. The
-    service declares `t.Port[p.Api.Requester]` or `t.Port[p.Api.CallCredentials]`. It
-    imports no HTTP library, except a transport it owns; it builds no authentication
-    header and does not repeat the status check. A missing capability enters `flext-api`
-    together with the consumer that uses it.
+    service declares `t.Port[p.Api.Requester]`, its asynchronous form
+    `t.Port[p.Api.AsyncRequester]`, or `t.Port[p.Api.CallCredentials]`. It imports no
+    HTTP library, except a transport it owns; it builds no authentication header and
+    does not repeat the status check. A missing capability enters `flext-api` together
+    with the consumer that uses it. Tooling of `flext-infra` that runs before the
+    package environment exists is outside this law and may use the standard library.
 
 ## Reuse in the HTTP lineage
 
@@ -188,4 +190,6 @@ On 2026-12-27 the operator extended it to the other names removed by
 
 On 2027-01-02 the operator approved the outbound HTTP law, item 13, with the exception
 "except a transport it owns". The [PRD](../../prd/platform/outbound-http.md#goals)
-already carried that exception as a goal.
+already carried that exception as a goal. Later that day the operator approved two
+additions to item 13: the asynchronous port, requirement R-13 of the PRD, and the
+bootstrap exception, which the PRD already allowed.
