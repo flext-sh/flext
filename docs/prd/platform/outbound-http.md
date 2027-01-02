@@ -45,7 +45,9 @@ declared setting.
 ## Goals
 
 - Every migration removes more lines than it adds.
-- No consumer imports an HTTP library, except a transport it owns.
+- No consumer imports an HTTP library, except a transport it owns
+  ([ADR-040](../../architecture/adr/040-outbound-http-capability-ownership.md#decision),
+  item 13).
 
 ## Non-goals
 
@@ -261,6 +263,7 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | FLEXT operator | Approved: R-01 to R-13 | 2026-12-24 |
 | FLEXT operator | Withdrawn: R-14        | 2026-12-25 |
 | FLEXT operator | Pending: R-15 and AC-9 | [TODO]     |
+| FLEXT operator | Approved: HTTP law     | 2027-01-02 |
 
 ## History
 
@@ -273,3 +276,4 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
 | 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |
 | 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order               | operator order to finish          |
+| 2027-01-02 | The goal on HTTP libraries is now law, ADR-040 item 13                         | goals, approval     | operator decision                 |
