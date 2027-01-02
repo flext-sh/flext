@@ -13,7 +13,8 @@
 
 <!-- TOC END -->
 
-- **Status:** ACCEPTED, 2026-12-24, by the operator, items 1 to 12
+- **Status:** ACCEPTED by the operator, items 1 to 12 on 2026-12-24 and item 13 on
+  2027-01-02
 - **Date:** 2026-12-24
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
 - **PRD:** [outbound HTTP](../../prd/platform/outbound-http.md), a slice of
@@ -85,6 +86,11 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     package above reuses it, as the [PRD](../../prd/platform/hierarchical-reuse.md#which-mechanism-carries-what)
     says.
     A second implementation above the owner is a defect, not a specialization.
+13. **Outbound HTTP law.** Every outbound HTTP call goes through `flext-api`. The
+    service declares `t.Port[p.Api.Requester]` or `t.Port[p.Api.CallCredentials]`. It
+    imports no HTTP library, except a transport it owns; it builds no authentication
+    header and does not repeat the status check. A missing capability enters `flext-api`
+    together with the consumer that uses it.
 
 ## Reuse in the HTTP lineage
 
@@ -156,12 +162,13 @@ records what the published reference says.
 
 ## State of implementation
 
-| Decision item | Status                                                                             | Durable evidence                                                                                               |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`               | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review           |
-| 11            | Merged in `flext-api`                                                              | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock |
+| Decision item | Status                                                                      | Durable evidence                                                                                                     |
+| ------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`        | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
+| 11            | Merged in `flext-api`                                                       | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock       |
 | 12            | Merged in `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic` | [Steps 3–5](../../plans/2026-12-25-outbound-http-completion.md#steps). The real identity request remains unverified. |
-| Consumers     | Direction                                                                          | each keeps its own migration record                                                                            |
+| 13            | Law recorded; no new gate comes with this record                            | the migration of each caller stays in its own record                                                                 |
+| Consumers     | Direction                                                                   | each keeps its own migration record                                                                                  |
 
 ## Operator decisions
 
@@ -178,3 +185,7 @@ published endpoint leave without the transition of
 [ADR-028 Decision 7](028-facade-boundary-orchestrators-declarative-enforcement.md#decision-7).
 On 2026-12-27 the operator extended it to the other names removed by
 [flext-oracle-oic #215](https://github.com/flext-sh/flext-oracle-oic/pull/215).
+
+On 2027-01-02 the operator approved the outbound HTTP law, item 13, with the exception
+"except a transport it owns". The [PRD](../../prd/platform/outbound-http.md#goals)
+already carried that exception as a goal.
