@@ -1,9 +1,10 @@
 # Outbound HTTP requirements
 
-- **Status:** R-01 to R-13 approved; R-14 withdrawn; R-15 proposed
+- **Status:** R-01 to R-13 and R-15 approved; R-14 withdrawn
 - **Owner:** FLEXT operator
 - **Decision date:** 2026-12-24
-- **Target phase:** MVP is R-01 to R-09 and R-11 to R-13; R-10 waits for a consumer.
+- **Target phase:** MVP is R-01 to R-09, R-11 to R-13 and R-15; R-10 waits
+  for a consumer.
   The operator suspended the delivery on 2026-12-27 and ordered it finished on 2026-12-31
 - **Domain:** platform, one slice of the
   [hierarchical reuse requirements](hierarchical-reuse.md)
@@ -111,13 +112,13 @@ to a call.
 | R-12 | Must     | A package reuses the service of the layer below, not a copy                                                | the OIC and WMS lineages                                                        |
 | R-13 | Must     | Depend on "execute one request" in asynchronous code too                                                   | an internal consumer injects both forms; `flext-quality` awaits its link checks |
 | R-14 | Won't    | Withdrawn on 2026-12-25: follow redirects up to a declared limit                                           | its only consumer, `flext-quality`, leaves the workspace                        |
-| R-15 | Proposed | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
+| R-15 | Must     | Read a collection whole, or fail: an answer without its declared field is not an empty collection          | `flext-oracle-oic`, `flext-tap-oracle-oic`                                      |
 
 State at the tip: `flext-api` implements R-01, R-02, R-04 to R-09, R-11 and R-13, and
 `flext-auth` implements R-03
 ([flext-auth #215](https://github.com/flext-sh/flext-auth/pull/215)). R-12 is delivered in
 `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic`. The OIC library
-implements the proposed collection behavior of R-15. The tap now uses that library.
+implements the collection behavior of R-15. The tap now uses that library.
 The real identity request remains unverified. See the
 [completion plan](../../plans/2026-12-25-outbound-http-completion.md#steps).
 
@@ -156,17 +157,17 @@ migration record with its owner.
 
 ## Acceptance criteria
 
-| ID   | Requirement | Pass condition                                                            |
-| ---- | ----------- | ------------------------------------------------------------------------- |
-| AC-1 | all         | the consumer's own suite passes before and after, with no test weakened   |
-| AC-2 | all         | the real entry point answers against its real or loopback peer            |
-| AC-3 | all         | the removed names have zero references in the repository                  |
-| AC-4 | goals       | the diff removes more lines than it adds                                  |
-| AC-5 | all         | `make check` and `make tests` are green on the merged revision            |
-| AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api` |
-| AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each |
-| AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client |
-| AC-9 | R-15 (proposed) | a sign-in page, a missing `items` and an empty page that announces more all fail. A valid empty collection succeeds |
+| ID   | Requirement | Pass condition                                                                                                      |
+| ---- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| AC-1 | all         | the consumer's own suite passes before and after, with no test weakened                                             |
+| AC-2 | all         | the real entry point answers against its real or loopback peer                                                      |
+| AC-3 | all         | the removed names have zero references in the repository                                                            |
+| AC-4 | goals       | the diff removes more lines than it adds                                                                            |
+| AC-5 | all         | `make check` and `make tests` are green on the merged revision                                                      |
+| AC-6 | R-11        | `flext-web`, FastAPI and Uvicorn are absent from an installed `flext-api`                                           |
+| AC-7 | R-12        | the token, the client and the pagination of OIC exist in one package each                                           |
+| AC-8 | R-13        | one contract test passes with the synchronous and the asynchronous client                                           |
+| AC-9 | R-15        | a sign-in page, a missing `items` and an empty page that announces more all fail. A valid empty collection succeeds |
 
 ## Success metrics
 
@@ -251,7 +252,10 @@ workspace.
 
 ## Open decisions
 
-R-15 and AC-9 wait for the operator's decision. The code of slice 4 already behaves so.
+No requirement waits for a decision. The questions still open about the delivery are in
+the [completion plan](../../plans/2026-12-25-outbound-http-completion.md#operator-decisions).
+
+R-15 and AC-9 were approved on 2027-01-02. The code of slice 4 already behaves so.
 
 R-14 was withdrawn on 2026-12-25. Redirects enter with the first consumer that needs
 them, by item 9 of ADR-040, and the credential rule of R-02 then applies at every hop.
@@ -262,20 +266,21 @@ them, by item 9 of ADR-040, and the credential rule of R-02 then applies at ever
 | -------------- | ------------------------------------------------------------------- | ---------- |
 | FLEXT operator | Approved: R-01 to R-13                                              | 2026-12-24 |
 | FLEXT operator | Withdrawn: R-14                                                     | 2026-12-25 |
-| FLEXT operator | Pending: R-15 and AC-9                                              | [TODO]     |
 | FLEXT operator | Approved: HTTP law                                                  | 2027-01-02 |
 | FLEXT operator | Approved: asynchronous port and bootstrap exception in the HTTP law | 2027-01-02 |
+| FLEXT operator | Approved: R-15 and AC-9                                             | 2027-01-02 |
 
 ## History
 
-| Date       | Change                                                                         | Section             | Authority                         |
-| ---------- | ------------------------------------------------------------------------------ | ------------------- | --------------------------------- |
-| 2026-12-24 | First version, accepted with ADR-040                                           | all                 | operator decision                 |
-| 2026-12-24 | Measured state, metrics, direction and R-13; form of the PRD standard          | all                 | operator request of 2026-12-24    |
-| 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order | operator order to finish the plan |
-| 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order               | operator order to finish the plan |
-| 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order | operator decision                 |
-| 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order | operator order to suspend         |
-| 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order               | operator order to finish          |
-| 2027-01-02 | The goal on HTTP libraries is now law, ADR-040 item 13                         | goals, approval     | operator decision                 |
-| 2027-01-02 | Item 13 names the asynchronous port and the bootstrap exception                | approval            | operator decision                 |
+| Date       | Change                                                                         | Section                | Authority                         |
+| ---------- | ------------------------------------------------------------------------------ | ---------------------- | --------------------------------- |
+| 2026-12-24 | First version, accepted with ADR-040                                           | all                    | operator decision                 |
+| 2026-12-24 | Measured state, metrics, direction and R-13; form of the PRD standard          | all                    | operator request of 2026-12-24    |
+| 2026-12-24 | Slices 1 and 2 done, slice 7 begun; R-13 delivered; R-14 found while migrating | requirements, order    | operator order to finish the plan |
+| 2026-12-25 | Slice 3 done; slices 4 and 6 wait for nothing                                  | order                  | operator order to finish the plan |
+| 2026-12-25 | R-14 withdrawn: its only consumer leaves the workspace                         | requirements, order    | operator decision                 |
+| 2026-12-27 | Slices 4 and 6 done; R-15 and AC-9 recorded; delivery suspended                | requirements, order    | operator order to suspend         |
+| 2026-12-31 | Delivery resumed: the operator ordered the pending work finished               | order                  | operator order to finish          |
+| 2027-01-02 | The goal on HTTP libraries is now law, ADR-040 item 13                         | goals, approval        | operator decision                 |
+| 2027-01-02 | Item 13 names the asynchronous port and the bootstrap exception                | approval               | operator decision                 |
+| 2027-01-02 | R-15 and AC-9 approved                                                         | requirements, approval | operator decision                 |
