@@ -206,16 +206,21 @@ busy all day.
       deadlines (2 s ordinary, 20 s slow, 240 s per member suite). It arms those
       native runner deadlines at start and no route budget; exceeding them is a
       defect, never a reason to queue.
-13. **Documentation-only changes skip the tests route.** A change is
-    documentation-only when every changed path carries a documentation suffix,
-    from one constant owned by `flext-infra` (`c.Infra`); no consumer declares its
-    own. Such a change runs only `make docs`: no tests, no rest of `make check`,
-    and no heavy admission. Any other changed path keeps every route. `flext-infra`
-    generation (`make gen`) renders the rule into the commit hook, with the hook
-    runner's changed-file filter, and into the CI workflow, with the pull
-    request's changed paths; it is never written by hand in a consumer. The skip
-    is visible and is never reported as a test pass. Operator decision of
-    2026-12-12: "Docs-only pula a fila de testes".
+13. **Documentation-only changes run only `make docs`.** A change is
+    documentation-only when every changed path matches `docs_only_globs`, the one
+    list `flext-infra` owns (`config/codegen.yaml`); no consumer declares its own.
+    The list includes `AGENTS.md`, governance documents and ADRs. Such a change
+    runs only `make docs` ([ADR-037](037-single-check-gate.md#decision), item 1):
+    no tests, no rest of `make check`, and no heavy admission. Any other changed
+    path keeps every route, and a change with documentation and code also runs
+    `make docs`. `flext-infra` generation (`make gen`) renders the rule into the
+    commit hook, with the hook runner's changed-file filter, and into the CI
+    workflow, with the pull request's changed paths; it is never written by hand
+    in a consumer. The skip is visible and is never reported as a test pass or as
+    a `make check` pass: `make docs` records its own receipt, which proves only a
+    documentation-only commit. Operator decision of 2026-12-12: "Docs-only pula a
+    fila de testes"; operator answer of 2027-01-02, "Autorizo", to `make docs`, its
+    receipt and this scope.
 
 ### Repeat limit and early failure
 
@@ -361,7 +366,7 @@ table.
 | 7, 8          | Implemented. The execution-context guide still computes `(1 + 1) × 2`; item 16 governs                                                                                                                                           | flext-infra #3151, `config/infra.yaml`                                                        |
 | 9, 10, 11     | Implemented                                                                                                                                                                                                                      | flext-infra #3100, `_utilities/gate_admission.py`                                             |
 | 12            | Direction for light runs: `light_test_verb` is absent and `_tests` admits selected runs too.                                                                                                                                     | `services/cli_routes_workspace.py`                                                            |
-| 13            | Partial: CI and the member hooks skip tests on `docs_only_globs` paths; the root hook is not regenerated, and no `c.Infra` suffix constant or public `docs` verb exists ([ADR-037](037-single-check-gate.md) lists none)         | `config/codegen.yaml`, `templates/project/base/.pre-commit-config.yaml.j2`, `ci.yml.j2`       |
+| 13            | Partial: CI and the member hooks skip tests on `docs_only_globs` paths; `make docs`, its hook row and its receipt are in progress (flext-v4rtx.10); CI still runs `make check` for a documentation-only change                   | `config/codegen.yaml`, `templates/project/base/.pre-commit-config.yaml.j2`, `ci.yml.j2`       |
 | 14            | Implemented                                                                                                                                                                                                                      | `config/infra.yaml`, `_utilities/gate_admission.py`                                           |
 | 15            | Phase order implemented; preflight implemented in part (toolchain, repeat limit, `mod` selection)                                                                                                                                | flext-infra #2426, `check/workspace_check.py`                                                 |
 | 16            | Implemented. [ADR-029](029-always-working-one-complete-cycle.md) still states a load average of 20 and two workers for `tests-full`; items 9 and 16, later dated, govern                                                         | flext-infra #3054, `config/codegen.yaml`                                                      |
@@ -400,3 +405,4 @@ table.
 | 2026-12-24 | One turn per commit; a batch run that waited too long starts between two commits                                                     | Decision 3, 7, 9  | 2026-12-24, flext-sfy14.34       |
 | 2026-12-25 | Kernel pressure for CPU and disk replaces the load per CPU                                                                           | Decision 9        | flext-giyik.1, flext-infra #3560 |
 | 2026-12-27 | Local commands run bare; the command runner is retired                                                                               | Decision 19       | 2026-12-27, flext-npv2p          |
+| 2027-01-02 | `make docs` is public, records its own receipt and also runs for a mixed change; one glob list replaces the suffix constant          | Decision 13       | 2027-01-02, flext-v4rtx.10       |
