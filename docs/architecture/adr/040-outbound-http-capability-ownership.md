@@ -13,8 +13,8 @@
 
 <!-- TOC END -->
 
-- **Status:** ACCEPTED by the operator, items 1 to 12 on 2026-12-24 and item 13 on
-  2027-01-02
+- **Status:** ACCEPTED by the operator, items 1 to 12 on 2026-12-24, item 13 and
+  the empty-answer rule of item 7 on 2027-01-02
 - **Date:** 2026-12-24
 - **Scope:** outbound HTTP of every FLEXT member and consumer.
 - **PRD:** [outbound HTTP](../../prd/platform/outbound-http.md), a slice of
@@ -55,9 +55,10 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
 
 1. **One owner per direction.** `flext-api` owns outbound HTTP; `flext-web` owns inbound
    HTTP. `flext-api` is a client library, not a gateway.
-2. **Two ports, both structural.** `p.Api.Requester` executes one prepared request.
-   `p.Api.CallCredentials` returns the headers that authenticate one call. A service
-   declares the port it needs as `t.Port[...]` and selects its implementation
+2. **Two ports, both structural.** `p.Api.Requester` executes one prepared request, and
+   `p.Api.AsyncRequester` is its asynchronous form. `p.Api.CallCredentials` returns the
+   headers that authenticate one call. A service declares the port it needs as
+   `t.Port[...]` and selects its implementation
    ([ADR-019 Decision 2](019-service-contract-ports-operations.md#decision)).
 3. **Credentials stay on their origin.** The client adds injected credentials only to the
    scheme, host and port of `settings.Api.base_url`. An explicit request header wins. A
@@ -71,6 +72,11 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
    ends the scope. A call outside it opens and closes its own connection.
 7. **Shared response rule.** `u.Api.decode_response(response, Model)` requires a 2xx
    status and parses the wire bytes once. Its failure names the status, never the body.
+   The client reads no JSON from an answer to `HEAD`, a 204 or a 304, which have no
+   content by
+   [RFC 9110, section 6.4](https://datatracker.ietf.org/doc/html/rfc9110#section-6.4).
+   Any other empty answer typed `application/json` or `application/vnd` is a failure.
+   `decode_response` fails on every empty answer: it has nothing to build a model from.
 8. **Library.** The client uses `httpx2`. The name stays inside `transport.py` and the
    `t` aliases.
 9. **Sized by consumers.** A capability enters with the consumer that needs it. Retry,
@@ -87,10 +93,12 @@ secret with `&`, `%` or `+` is corrupted, and it requests a token for every call
     says.
     A second implementation above the owner is a defect, not a specialization.
 13. **Outbound HTTP law.** Every outbound HTTP call goes through `flext-api`. The
-    service declares `t.Port[p.Api.Requester]` or `t.Port[p.Api.CallCredentials]`. It
-    imports no HTTP library, except a transport it owns; it builds no authentication
-    header and does not repeat the status check. A missing capability enters `flext-api`
-    together with the consumer that uses it.
+    service declares `t.Port[p.Api.Requester]`, its asynchronous form
+    `t.Port[p.Api.AsyncRequester]`, or `t.Port[p.Api.CallCredentials]`. It imports no
+    HTTP library, except a transport it owns; it builds no authentication header and
+    does not repeat the status check. A missing capability enters `flext-api` together
+    with the consumer that uses it. Tooling of `flext-infra` that runs before the
+    package environment exists is outside this law and may use the standard library.
 
 ## Reuse in the HTTP lineage
 
@@ -162,13 +170,14 @@ records what the published reference says.
 
 ## State of implementation
 
-| Decision item | Status                                                                      | Durable evidence                                                                                                     |
-| ------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 1 to 10       | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`        | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
-| 11            | Merged in `flext-api`                                                       | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock       |
-| 12            | Merged in `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic` | [Steps 3–5](../../plans/2026-12-25-outbound-http-completion.md#steps). The real identity request remains unverified. |
-| 13            | Law recorded; no new gate comes with this record                            | the migration of each caller stays in its own record                                                                 |
-| Consumers     | Direction                                                                   | each keeps its own migration record                                                                                  |
+| Decision item   | Status                                                                      | Durable evidence                                                                                                     |
+| --------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1 to 10         | Merged in `flext-api`, `flext-plugin`, `flext-auth` and `flext-grpc`        | [flext-api #265](https://github.com/flext-sh/flext-api/pull/265), 93 tests and an independent review                 |
+| 7, empty answer | Merged in `flext-api`                                                       | [flext-api #277](https://github.com/flext-sh/flext-api/pull/277)                                                     |
+| 11              | Merged in `flext-api`                                                       | [flext-api #270](https://github.com/flext-sh/flext-api/pull/270); FastAPI and Uvicorn are absent from its lock       |
+| 12              | Merged in `flext-oracle-wms`, `flext-oracle-oic` and `flext-tap-oracle-oic` | [Steps 3–5](../../plans/2026-12-25-outbound-http-completion.md#steps). The real identity request remains unverified. |
+| 13              | Law recorded; no new gate comes with this record                            | the migration of each caller stays in its own record                                                                 |
+| Consumers       | Direction                                                                   | each keeps its own migration record                                                                                  |
 
 ## Operator decisions
 
@@ -188,4 +197,9 @@ On 2026-12-27 the operator extended it to the other names removed by
 
 On 2027-01-02 the operator approved the outbound HTTP law, item 13, with the exception
 "except a transport it owns". The [PRD](../../prd/platform/outbound-http.md#goals)
-already carried that exception as a goal.
+already carried that exception as a goal. Later that day the operator approved two
+additions to item 13: the asynchronous port, requirement R-13 of the PRD, and the
+bootstrap exception, which the PRD already allowed.
+
+On the same day the operator approved the empty-answer rule of item 7. The code of
+`flext-api` has behaved so since 2026-12-27.
