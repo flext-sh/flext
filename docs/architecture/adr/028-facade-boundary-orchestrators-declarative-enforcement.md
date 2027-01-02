@@ -469,6 +469,14 @@ is computed from facts the sources already declare:
   flext_core._typings import FlextTypesCore` is forbidden there). Letters earlier
   than L in `import-layer-order` come from the own package root; L and later
   letters come from the elected upstream.
+- The elected upstream is a direct parent of the package's own facade for that
+  letter, never a more distant ancestor: a package whose `m` extends
+  `FlextInfraModels` imports `m` from `flext_infra`, not from `flext_core`. With
+  several direct parents, the project's declared primary upstream wins; without a
+  declaration, the parent with the longest chain of FLEXT libraries wins. The
+  other parents complement it: a member that only one of them exposes comes from
+  that parent. A tie without a declaration is refused, never guessed (operator,
+  2027-01-02).
 - Placement is calculated. An executed read needs a runtime binding: a class
   base, a decorator, a class keyword, a default value, a `type` statement value,
   or a construction that evaluates its annotations at runtime, such as a Pydantic
